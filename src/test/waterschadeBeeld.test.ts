@@ -30,6 +30,15 @@ describe("waterschadeBeeld", () => {
     expect(b.bron.z).toBeCloseTo(b.leiding!.z + 1, 5);
   });
 
+  it("stopt bij een lek zonder staand water het spuiten en de plas, maar de vloer blijft nat", () => {
+    const b = waterschadeBeeld(invoer({ oorzaak: "lek", waterStaat: "nee" }));
+    expect(b.leiding?.spuit).toBe(false);
+    expect(b.plas).toBe(false);
+    expect(b.druppels).toBe(false);
+    expect(b.vloer).toBe(true);
+    expect(waterschadeBeeld(invoer({ oorzaak: "lek", waterStaat: "ja" })).leiding?.spuit).toBe(true);
+  });
+
   it("zet de leiding tegen de achtermuur van een kamer, niet in een gang", () => {
     const b = waterschadeBeeld(invoer({ oorzaak: "lek" }));
     const k = plan.kamers.find((kk) => kk.verdieping === 0 && b.leiding!.x >= kk.x && b.leiding!.x <= kk.x + kk.w && Math.abs(b.leiding!.z - kk.z) < 0.1);

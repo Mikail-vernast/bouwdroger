@@ -468,7 +468,7 @@ export default function Interieur(props: Props) {
     for (const m of Object.values(boven)) { m.clippingPlanes = [snij.boven]; m.transparent = true; natPatch(m, nat, "muur"); }
     const klassen = new Map(KLASSEN.map((k) => [k, maakKlasse(k)]));
     const schaduw = new MeshBasicMaterial({ map: schaduwTextuur(), transparent: true, opacity: 0.42, depthWrite: false, color: "#000000" });
-    // Cut by the house's section too (a doll's house view), like its walls.
+    // Ook gesneden door de doorsnede van het huis (een poppenhuisbeeld), zoals zijn muren.
     for (const m of [...Object.values(basis), ...Object.values(onder), ...Object.values(boven), ...klassen.values()]) snedePatch(m, nat);
     return { basis, onder, boven, klassen, schaduw, tex: Object.values(t) };
   }, [tex, snij, nat]);
@@ -481,7 +481,7 @@ export default function Interieur(props: Props) {
   const wijkMats = useMemo(() => new Map([...geo.wijkend].map(([g, klassen]) => [g, new Map([...klassen.keys()].map((k) => {
     const m = mats.klassen.get(k)!.clone();
     m.transparent = true;
-    // The clone lost the shader patch (not its userData): patch it again.
+    // De kloon verloor de shaderpatch (niet zijn userData): opnieuw patchen.
     m.userData.snedePatch = false;
     snedePatch(m, nat);
     return [k, m];

@@ -1,4 +1,4 @@
-import { BackSide, DoubleSide, FrontSide, type MeshStandardMaterial, Vector3, Vector4 } from "three";
+import { BackSide, DoubleSide, FrontSide, type Material, type Mesh, MeshDepthMaterial, type MeshStandardMaterial, type Object3D, RGBADepthPacking, Vector3, Vector4 } from "three";
 import type { Schade } from "../types";
 
 /*
@@ -336,14 +336,84 @@ float openNoise(vec2 p) {
   binnenkant tekent donker, als de snede op een bouwplan. Daarvoor tekent het materiaal ook zijn
   achterkant, maar alleen tijdens de doorsnede; anders gooit de shader die meteen weg, en de
   schaduw blijft zoals ze was. Uit (snede.z 0) tekent het materiaal zoals voordien.
+
+  Dubbelzijdig tekenen kost: elke achterkant wordt gerasterd en weggegooid. Daarom pas als een laag
+  de doorsnede kan gebruiken (snedeZijden aan, bij openVanuit); de vochtsimulator merkt er niets van.
 */
+interface SnedeStand { zijden: boolean; mats: Set<MeshStandardMaterial>; diepte: MeshDepthMaterial | null }
+const SNEDE = new WeakMap<NatUniforms, SnedeStand>();
+function snedeStand(u: NatUniforms): SnedeStand {
+  let st = SNEDE.get(u);
+  if (!st) { st = { zijden: false, mats: new Set(), diepte: null }; SNEDE.set(u, st); }
+  return st;
+}
+function zetZijde(m: MeshStandardMaterial, dubbel: boolean) {
+  const side = dubbel ? DoubleSide : FrontSide;
+  if (m.side === side) return;
+  m.side = side;
+  m.shadowSide = dubbel ? BackSide : null;
+  m.needsUpdate = true;
+}
+/** Laat de materialen met een snede hun achterkant tekenen (aan) of niet (uit): alleen nodig voor de doorsnede. */
+export function snedeZijden(u: NatUniforms, aan: boolean) {
+  const st = snedeStand(u);
+  if (st.zijden === aan) return;
+  st.zijden = aan;
+  for (const m of st.mats) zetZijde(m, aan);
+}
+
+/**
+ * De schaduw van wat de doorsnede wegsnijdt: three.js tekent schaduwen met een eigen
+ * dieptemateriaal, zonder de patch hierboven. Zonder dit wierp de weggesneden voorgevel nog schaduw
+ * in de opengewerkte kamer. Tijdens de doorsnede krijgen de gesneden meshes daarom een
+ * dieptemateriaal met dezelfde snede; erna weer het gewone.
+ */
+export function snedeSchaduw(wortel: Object3D | null, u: NatUniforms, aan: boolean) {
+  if (!wortel) return;
+  const st = snedeStand(u);
+  if (aan && !st.diepte) {
+    const d = new MeshDepthMaterial({ depthPacking: RGBADepthPacking });
+    d.onBeforeCompile = (sh) => {
+      sh.uniforms.uSnede = u.snede;
+      sh.vertexShader = "varying vec3 vSnedePos;\n" + sh.vertexShader.replace(
+        "#include <project_vertex>",
+        `#include <project_vertex>
+  vec4 snedeP = vec4(transformed, 1.0);
+#ifdef USE_INSTANCING
+  snedeP = instanceMatrix * snedeP;
+#endif
+  vSnedePos = (modelMatrix * snedeP).xyz;`,
+      );
+      sh.fragmentShader = "uniform vec4 uSnede;\nvarying vec3 vSnedePos;\n" + sh.fragmentShader.replace(
+        "#include <clipping_planes_fragment>",
+        "#include <clipping_planes_fragment>\n  if (uSnede.z > 0.5 && vSnedePos.z > uSnede.x && vSnedePos.y > uSnede.y) discard;",
+      );
+    };
+    d.customProgramCacheKey = () => "snede-diepte";
+    st.diepte = d;
+  }
+  wortel.traverse((o) => {
+    const me = o as Mesh;
+    if (!me.isMesh || !me.castShadow) return;
+    const m = me.material as Material | Material[];
+    if (Array.isArray(m) || !m.userData.snedePatch || m.alphaTest > 0) return;
+    if (aan) { if (!me.customDepthMaterial) { me.customDepthMaterial = st.diepte!; me.userData.snedeDiepte = true; } }
+    else if (me.userData.snedeDiepte) { me.customDepthMaterial = undefined; delete me.userData.snedeDiepte; }
+  });
+}
+
 export function snedePatch(m: MeshStandardMaterial, u: NatUniforms) {
   if (m.userData.snedePatch) return;
   m.userData.snedePatch = true;
-  // A clone of a patched material keeps userData but not the shader: it says what the side was.
+  // Een kloon van een gepatcht materiaal houdt zijn userData maar niet de shader: die zegt welke kant het had.
   const enkel = (m.userData.snedeEnkel as boolean | undefined) ?? m.side === FrontSide;
   m.userData.snedeEnkel = enkel;
-  if (enkel) { m.side = DoubleSide; m.shadowSide = BackSide; }
+  if (enkel) {
+    const st = snedeStand(u);
+    st.mats.add(m);
+    m.addEventListener("dispose", () => st.mats.delete(m));
+    zetZijde(m, st.zijden);
+  }
   const vorig = m.onBeforeCompile;
   const vorigeSleutel = m.customProgramCacheKey.bind(m);
   m.onBeforeCompile = (sh, r) => {

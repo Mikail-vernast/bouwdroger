@@ -2865,7 +2865,7 @@ export default function Waterschade3D({ beeld: beeldIn, schade, ronde = 0, label
   const plasR = useRef(0);
   const vorm = useRef<PlasVorm>({ x: 0, z: 0, r: 0 });
   const instroomR = useRef(0);
-  /** Hoe ver staand water vanuit de bron over de vloer uitgelopen is (m); 0 = alleen de plas. */
+  /** Hoe ver het binnengestroomde water nog reikt terwijl het terugtrekt (m); 0 = alleen de plas. */
   const staatR = useRef(0);
   /** Waar het water nu echt begint (de leiding schuift langs de muur weg van de meubels). */
   const bronNu = useRef<{ x: number; z: number } | null>(null);
@@ -2896,7 +2896,7 @@ export default function Waterschade3D({ beeld: beeldIn, schade, ronde = 0, label
   useEffect(() => {
     if (ronde === eersteRonde.current) return;
     peil.current = beeld.peil;
-    plasR.current = beeld.druppels || beeld.leiding ? plasMax(beeld) : 0;
+    plasR.current = beeld.plas && (beeld.druppels || beeld.leiding) ? plasMax(beeld) : 0;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ronde]);
   // Een andere vloer of een andere bron: het water begint opnieuw uit te lopen.
@@ -2928,22 +2928,15 @@ export default function Waterschade3D({ beeld: beeldIn, schade, ronde = 0, label
     s.yf = huis.yf; s.x = bron.x; s.z = bron.z;
     const speelt = beeld.fase === "oorzaak" || beeld.fase === "schade";
     // Door het dak giet het meteen: de kolom moet er al staan als het gat openscheurt.
-    spel.current = naar(spel.current, speelt && hier ? 1 : 0, dt * (beeld.dakGat ? 5 : 1.2));
+    spel.current = naar(spel.current, speelt && hier && (!beeld.dakGat || beeld.dakGat.giet) ? 1 : 0, dt * (beeld.dakGat ? 5 : 1.2));
     // Het water dat onder de deur door komt, breidt zich vanaf de deur uit over de vloer.
     instroomR.current = beeld.instroom && hier ? Math.min(14, instroomR.current + dt * 1.4) : beeld.instroom ? 0 : instroomR.current;
     // Stopt het binnenstromen (er staat geen water meer), dan trekt het water vanaf waar het stond
     // terug, in plaats van in één beeld te verdwijnen.
     if (!beeld.instroom && instroomR.current > 0) { staatR.current = Math.max(staatR.current, instroomR.current); instroomR.current = 0; }
-    // Staat er nog water: dan loopt het vanuit de plas over de hele vloer uit (eerst vlot, dan
-    // trager waar het dunner wordt), en pas als het uitgelopen is, stijgt het. Staat er geen
-    // water meer: dan trekt het terug tot de plas, en de vloer blijft nat. Voorheen stond de hele
-    // vloer in één beeld onder water, en verdween het ook weer in één beeld.
-    const staanDoel = hier && !beeld.instroom && (beeld.fase === "pompen" ? peil.current > 0.004 : beeld.peil > 0.004 && !film);
-    staatR.current = reduced
-      ? (staanDoel ? 16 : 0)
-      : staanDoel
-        ? Math.min(16, Math.max(staatR.current, plasR.current) + dt * (1.4 + 0.5 * staatR.current))
-        : Math.max(0, staatR.current - dt * 3.5);
+    // Staand water blijft het water van de animatie (de plas, het water dat binnenstroomde): het
+    // huis loopt niet verder onder. Stopt het binnenstromen, dan trekt dat water terug.
+    staatR.current = reduced ? 0 : Math.max(0, staatR.current - dt * 3.5);
     vorm.current = beeld.instroom && hier
       ? { x: beeld.instroom.x, z: beeld.instroom.z, r: instroomR.current }
       : { x: bron.x, z: bron.z, r: Math.max(plasR.current, staatR.current) };
@@ -2952,7 +2945,7 @@ export default function Waterschade3D({ beeld: beeldIn, schade, ronde = 0, label
       s.amt = doelAmt; s.r = beeld.r; s.muur = beeld.muur; s.strepen = beeld.strepen;
       s.vloer = beeld.vloer ? 1 : 0; s.schimmel = beeld.schimmel ? 1 : 0; s.roet = beeld.roet ? 1 : 0; s.oud = beeld.oud;
       peil.current = film ? 0 : beeld.peil;
-      plasR.current = (beeld.druppels || beeld.leiding) && !film ? plasMax(beeld) : 0;
+      plasR.current = beeld.plas && (beeld.druppels || beeld.leiding) && !film ? plasMax(beeld) : 0;
       spel.current = 0;
       return;
     }
@@ -2975,13 +2968,11 @@ export default function Waterschade3D({ beeld: beeldIn, schade, ronde = 0, label
     // Komt het water onder de deur door, dan loopt de vloer eerst onder (een dun laagje vanaf
     // de deur) en stijgt het pas daarna, rustig.
     const loopt = !!beeld.instroom && hier && beeld.fase === "oorzaak";
-    // Zonder instroom stijgt het water pas als het over de vloer uitgelopen is.
-    const uitgelopen = beeld.instroom ? 1 : klem((staatR.current - plasR.current - 0.5) / 4);
-    const doelPeil = beeld.fase === "pompen" ? (t < 1.2 ? peil.current : 0) : film ? 0 : loopt && instroomR.current < 3 ? Math.min(beeld.peil, 0.012) : beeld.peil * uitgelopen;
+    const doelPeil = beeld.fase === "pompen" ? (t < 1.2 ? peil.current : 0) : film ? 0 : loopt && instroomR.current < 3 ? Math.min(beeld.peil, 0.012) : beeld.peil;
     const zakt = beeld.fase === "pompen" ? Math.max(beeld.peil, 0.05) / (POMP_DUUR - 1.2) : 0.4;
     peil.current = naar(peil.current, hier ? doelPeil : 0, dt * (doelPeil > peil.current ? (loopt ? 0.07 : 0.12) : zakt));
     // De plas onder de druppels groeit met het lek, en droogt op tijdens het drogen.
-    const doelPlas = !hier || !(beeld.druppels || beeld.leiding) ? 0 : beeld.fase === "drogen" ? Math.max(0, plasMax(beeld) * (1 - t / 5)) : film ? plasR.current : plasMax(beeld);
+    const doelPlas = !hier || !beeld.plas || !(beeld.druppels || beeld.leiding || beeld.dakGat) ? 0 : beeld.fase === "drogen" ? Math.max(0, plasMax(beeld) * (1 - t / 5)) : film ? plasR.current : plasMax(beeld);
     // Onder een gat in het dak giet het: die plas groeit sneller dan die onder een druppel.
     // Bluswater ligt er al als het huis opengaat: het vuur is uit, er stroomt niets meer bij.
     plasR.current = beeld.brandRaam && hier && beeld.fase === "oorzaak" ? doelPlas : naar(plasR.current, doelPlas, dt * (beeld.dakGat ? 0.9 : 0.35));

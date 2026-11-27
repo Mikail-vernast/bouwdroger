@@ -26,30 +26,30 @@ export interface Meubel { vak: Vak; onder: number; top: number; /** Stands again
 export interface Wijk { groep: (m: Meubel) => string | null; zicht: { readonly current: Readonly<Record<string, number>> } }
 
 /**
- * Water damage spreading from one spot on one storey (nat.ts). A layer on top (the
- * drying simulator's water damage) changes it every frame: it is read, not rendered.
- * Without it, or at `amt` 0, the house draws exactly as before.
+ * Waterschade die zich vanuit één plek op één verdieping uitbreidt (nat.ts). Een laag erbovenop
+ * (de waterschade van de droogsimulator) past ze elk beeld aan: ze wordt gelezen, niet getekend.
+ * Zonder, of met `amt` 0, tekent het huis precies zoals voordien.
  */
 export interface Schade {
-  /** 0..1: how strongly the damage shows. */
+  /** 0..1: hoe sterk de schade te zien is. */
   amt: number;
-  /** Floor height of the damaged storey (HuisInfo.yf). */
+  /** Vloerhoogte van de beschadigde verdieping (HuisInfo.yf). */
   yf: number;
-  /** Where the water came in, in plan (world x/z), and how far it has spread in metres. */
+  /** Waar het water binnenkwam, in plan (wereld x/z), en hoe ver het zich uitbreidde in meter. */
   x: number; z: number; r: number;
-  /** How high the damp has risen up the walls, in metres (0 = not at all). */
+  /** Hoe hoog het vocht in de muren opgetrokken is, in meter (0 = niet). */
   muur: number;
-  /** 0..1: water running down the walls from above (a leak in the ceiling, rain). */
+  /** 0..1: water dat van boven langs de muren loopt (een lek in het plafond, regen). */
   strepen: number;
-  /** 0..1: the floor is wet. */
+  /** 0..1: de vloer is nat. */
   vloer: number;
-  /** 0..1: mould at the foot of the wet walls. */
+  /** 0..1: schimmel onderaan de natte muren. */
   schimmel: number;
-  /** 0..1: soot high on the walls (fire water). */
+  /** 0..1: roet hoog op de muren (bluswater). */
   roet: number;
-  /** 0..1: how long it has been wet: older tide marks, salt bloom and staining (optional). */
+  /** 0..1: hoe lang het al nat is: oudere vochtkringen, zoutuitbloei en vergeling (optioneel). */
   oud?: number;
-  /** A hatch cut into the floor (centre in plan and current half sizes, m): the floor is not drawn there (optional). */
+  /** Een luik in de vloer (midden in plan en huidige halve maten, m): daar wordt de vloer niet getekend (optioneel). */
   luik?: { x: number; z: number; hb: number; hd: number } | null;
 }
 
@@ -96,11 +96,11 @@ export interface IsoHouseProps {
    * and never loads its textures (the drying simulator).
    */
   kelder?: boolean;
-  /** Water damage on the open storey, changed by a layer every frame (see Schade). */
+  /** Waterschade op de open verdieping, elk beeld aangepast door een laag (zie Schade). */
   schade?: { readonly current: Schade };
   /**
-   * Open the storey by cutting the roof (and what lies above) away in a circle that grows from
-   * this point, instead of lifting it off: you look through a hole in the roof into the room.
+   * Open de verdieping door het dak (en wat erboven ligt) weg te snijden in een cirkel die vanuit
+   * dit punt groeit, in plaats van het op te tillen: je kijkt door een gat in het dak de kamer in.
    */
   openVanuit?: { x: number; z: number } | null;
 }

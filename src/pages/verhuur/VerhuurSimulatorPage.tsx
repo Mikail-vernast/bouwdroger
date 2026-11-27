@@ -322,9 +322,15 @@ const VerhuurSimulatorPage = () => {
   }, [wsOorzaak]);
   // Waterschade: wat het huis toont (waterschadeBeeld.ts) en de toestellen van de oplossingsfilm.
   const wsOplossing = soort === "water" && (wsScherm === 2 || wsScherm === 3);
+  // Alleen de antwoorden die het beeld bepalen: typen in de adres- en contactvelden maakt geen nieuw
+  // beeld (en geen nieuwe zoektocht naar een vrije plek in de 3D-laag) bij elke toets.
+  const wsA = useMemo(
+    () => (ws ? { oorzaak: ws.oorzaak, waterStaat: ws.waterStaat, plekken: ws.plekken, ruimtes: ws.ruimtes, nat: ws.nat, sinds: ws.sinds, schimmel: ws.schimmel } : null),
+    [ws?.oorzaak, ws?.waterStaat, ws?.plekken, ws?.ruimtes, ws?.nat, ws?.sinds, ws?.schimmel], // eslint-disable-line react-hooks/exhaustive-deps
+  );
   const wsBeeld = useMemo(
-    () => (soort === "water" && ws ? waterschadeBeeld({ a: ws, scherm: wsScherm, film: wsFilm, lagen, kamers, openingen: plan.openingen, ramen: plan.ramen, trappen: plan.trappen, w: breedte, l: WONING[woning].l, binnen: wsBinnen }) : null),
-    [soort, ws, wsScherm, wsFilm, lagen, kamers, plan.openingen, plan.ramen, plan.trappen, breedte, woning, wsBinnen],
+    () => (soort === "water" && wsA ? waterschadeBeeld({ a: wsA, scherm: wsScherm, film: wsFilm, lagen, kamers, openingen: plan.openingen, ramen: plan.ramen, trappen: plan.trappen, w: breedte, l: WONING[woning].l, binnen: wsBinnen }) : null),
+    [soort, wsA, wsScherm, wsFilm, lagen, kamers, plan.openingen, plan.ramen, plan.trappen, breedte, woning, wsBinnen],
   );
   // Na het effect hierboven: daar staat hier nog in of het huis open stond vóór de nieuwe oorzaak.
   const wsWasOpen = useRef(false);
@@ -385,8 +391,8 @@ const VerhuurSimulatorPage = () => {
   const wsToestelFase = wsFase === "plaatsen" || wsFase === "drogen";
 
   // Waterschade toont een bewoonde, afgewerkte woning.
-  // Before a phase is chosen (choosing rooms per floor) the rooms are shown furnished, so a
-  // visitor recognises bedroom, office and living room; from the phase on, the house shows the site.
+  // Voor er een fase gekozen is (kamers per verdieping kiezen) staan de kamers ingericht, zodat
+  // een bezoeker slaapkamer, bureau en leefruimte herkent; vanaf de fase toont het huis de werf.
   const zonderWater = materiaalVoor(stap >= 3 ? wat : null, stap >= 2 ? s.fase : null, FASE[antwoorden.fase].vocht);
   const materiaal = soort === "water"
     // Afgewerkt en bewoond; het nat zelf tekent de schadelaag (nat.ts), vanaf de plek waar het

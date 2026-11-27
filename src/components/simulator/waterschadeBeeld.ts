@@ -55,6 +55,8 @@ export interface WsBeeld {
   roet: boolean;
   /** Druppels van het plafond (een dak, een nat plafond). */
   druppels: boolean;
+  /** De plas waar het water binnenkwam; weg als er geen water meer staat (de vloer blijft nat). */
+  plas: boolean;
   /** Buiten: regen of water rond de woning. */
   regen: boolean;
   vloed: boolean;
@@ -196,6 +198,9 @@ export function waterschadeBeeld({ a, scherm, film, lagen, kamers, openingen, ra
   // Een overstroming waar geen water meer staat: het water is gezakt en het regent niet meer. Je
   // ziet wat bleef: een natte vloer en muren, geen water meer in huis of op straat.
   const gezakt = a.oorzaak === "overstroming" && a.waterStaat === "nee";
+  // Geen water meer: de bron is gestopt (de leiding spuit niet meer, het dak giet niet meer) en de
+  // plas is weg. Wat blijft, is de schade: natte vloer en muren.
+  const geenWater = a.waterStaat === "nee";
   const toonBinnen = fase !== "klaar" && (fase !== "oorzaak" || a.oorzaak === "lek" || staat || binnen);
   const natte = a.nat.length ? a.nat : (["vloer"] as Keuze["nat"][]);
   const langer = a.sinds === "langer" ? 0.2 : a.sinds === "week" ? 0.1 : 0;
@@ -217,9 +222,9 @@ export function waterschadeBeeld({ a, scherm, film, lagen, kamers, openingen, ra
           // Links van het rechtse dakraam (dakBouw: op 3/4 van de breedte, 80 cm breed), niet ertegen.
           x: Math.max(voorkamer.x + 0.8, Math.min(Math.min(voorkamer.x + voorkamer.w, w) - 1.3, w * 0.75 - 1.05)),
           z: Math.max(l / 2 + 0.8, Math.max(voorkamer.z + 0.8, Math.min(voorkamer.z + voorkamer.l, l) - 1.35)),
-          giet: schade,
+          giet: schade && !geenWater,
         }
-      : { x: w * 0.62, z: l * 0.74, giet: schade }
+      : { x: w * 0.62, z: l * 0.74, giet: schade && !geenWater }
     : null;
   const deur = a.oorzaak === "overstroming" && verd === 0 ? openingen.find((o) => o.soort === "voordeur" && o.verdieping === 0) : undefined;
   let bron = wsBron(a.oorzaak, verd, kamers, openingen, w, l);
@@ -252,12 +257,13 @@ export function waterschadeBeeld({ a, scherm, film, lagen, kamers, openingen, ra
     roet: a.oorzaak === "bluswater",
     // Bluswater komt van boven: binnen druppelt het nog uit het plafond.
     // Is een hogere verdieping ook nat, dan komt het water hier van boven: het druppelt door het plafond.
-    druppels: a.oorzaak === "dak" || a.oorzaak === "bluswater" || natte.includes("plafond") || a.plekken.some((p) => plekVerdieping(p, lagen) > verd),
+    druppels: !geenWater && (a.oorzaak === "dak" || a.oorzaak === "bluswater" || natte.includes("plafond") || a.plekken.some((p) => plekVerdieping(p, lagen) > verd)),
+    plas: !geenWater,
     // Een overstroming begint met een wolkbreuk: zo hard dat de straat volloopt.
-    regen: (a.oorzaak === "dak" && fase !== "klaar" && scherm < 2) || (a.oorzaak === "overstroming" && fase === "oorzaak" && !gezakt),
+    regen: (a.oorzaak === "dak" && fase !== "klaar" && scherm < 2 && !geenWater) || (a.oorzaak === "overstroming" && fase === "oorzaak" && !gezakt),
     vloed: a.oorzaak === "overstroming" && fase === "oorzaak" && !gezakt,
     brand: a.oorzaak === "bluswater" && fase === "oorzaak" && !binnen,
-    leiding: leiding && { ...leiding, spuit: schade },
+    leiding: leiding && { ...leiding, spuit: schade && !geenWater },
     dakGat,
     instroom: deur && schade && !gezakt ? { x: (deur.van + deur.tot) / 2, z: deur.vast, as: deur.as, b: Math.abs(deur.tot - deur.van) } : null,
     brandRaam,

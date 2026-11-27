@@ -44,9 +44,9 @@ interface Props {
   periode?: Periode;
   /** The sharpest size this device gets; the mini size always comes first. */
   doel: StraatMaat;
-  /** 0 closed .. 1 opened up: the front layer fades with the upper floors, over the open floor only. */
+  /** 0 dicht .. 1 opengewerkt: de voorlaag vervaagt met de verdiepingen erboven, alleen boven de open vloer. */
   open: { current: number };
-  /** Height of the cut through the open floor (yf + HC): where the visitor looks into the house. */
+  /** Hoogte van de snede door de open vloer (yf + HC): waar de bezoeker het huis in kijkt. */
   snede?: number;
   /** 1 .. 0 while an older street picture fades out over its successor (another width). */
   zicht?: { current: number };
@@ -116,22 +116,22 @@ function snijrand(put: Vak, d = 0.09): BufferGeometry {
 
 const HEEL = { current: 1 };
 
-/** Must match T in maten.ts: the outer walls stand outside 0..w and 0..l. */
+/** Moet gelijk zijn aan T in maten.ts: de buitenmuren staan buiten 0..w en 0..l. */
 const MUUR = 0.24;
 
 /**
- * The front layer fades only where the visitor looks into the opened house. Per pixel it
- * follows the view ray (parallel to KIJK: the camera is orthographic) down to the height of
- * the cut; inside the house's outline there, the pixel shows the open floor. Elsewhere,
- * over the facade, the plinth and the street, the layer stays: a car parked beside the house
- * is closer to the camera than its side wall, and fading it left the copy in the back layer,
- * which the house then covered, as if the house stood on the car.
+ * De voorlaag vervaagt alleen waar de bezoeker het opengewerkte huis in kijkt. Per pixel volgt
+ * ze de kijkstraal (evenwijdig aan KIJK: de camera is orthografisch) tot op de hoogte van de
+ * snede; binnen de omtrek van het huis daar toont de pixel de open vloer. Elders, over de gevel,
+ * de plint en de straat, blijft de laag: een auto naast het huis staat dichter bij de camera dan
+ * zijn zijgevel, en vervaagde die, dan bleef de kopie in de achterlaag over, die het huis dan
+ * bedekte, alsof het huis op de auto stond.
  */
 interface VoorUniforms {
   uVaag: { value: number };
   uSnede: { value: number };
   uHuis: { value: [number, number, number, number] };
-  /** The view axis for this corner: KIJK mirrored like the street picture (spiegel). */
+  /** De kijkas voor deze hoek: KIJK gespiegeld zoals het straatbeeld (spiegel). */
   uKijk: { value: Vector3 };
 }
 
