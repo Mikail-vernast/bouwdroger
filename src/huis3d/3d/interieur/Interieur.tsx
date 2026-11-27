@@ -28,7 +28,7 @@ import type { Kamer, Opening, Raam, Trap, Wand } from "../../woning";
 import type { Meubel, Wijk } from "../../types";
 import { Bouwer, muurMinGaten, type UvFn, type V3 } from "../geo";
 import { FH, H, HC, SLAB, T, TI, VENSTER_OP } from "../../maten";
-import { type NatUniforms, natPatch } from "../nat";
+import { type NatUniforms, natPatch, snedePatch } from "../nat";
 import { INTERIEUR } from "../bestanden";
 import { afwerkingVoor, type Afwerking, type Vloer } from "./palet";
 import { type LaagInrichting, type Manifest, richLaagIn, type Stuk } from "./plaatsing";
@@ -468,6 +468,8 @@ export default function Interieur(props: Props) {
     for (const m of Object.values(boven)) { m.clippingPlanes = [snij.boven]; m.transparent = true; natPatch(m, nat, "muur"); }
     const klassen = new Map(KLASSEN.map((k) => [k, maakKlasse(k)]));
     const schaduw = new MeshBasicMaterial({ map: schaduwTextuur(), transparent: true, opacity: 0.42, depthWrite: false, color: "#000000" });
+    // Cut by the house's section too (a doll's house view), like its walls.
+    for (const m of [...Object.values(basis), ...Object.values(onder), ...Object.values(boven), ...klassen.values()]) snedePatch(m, nat);
     return { basis, onder, boven, klassen, schaduw, tex: Object.values(t) };
   }, [tex, snij, nat]);
   useEffect(() => () => {
@@ -479,8 +481,11 @@ export default function Interieur(props: Props) {
   const wijkMats = useMemo(() => new Map([...geo.wijkend].map(([g, klassen]) => [g, new Map([...klassen.keys()].map((k) => {
     const m = mats.klassen.get(k)!.clone();
     m.transparent = true;
+    // The clone lost the shader patch (not its userData): patch it again.
+    m.userData.snedePatch = false;
+    snedePatch(m, nat);
     return [k, m];
-  }))])), [geo, mats]);
+  }))])), [geo, mats, nat]);
   // Their contact shadow, one material per group, faded with them.
   const wijkSchaduw = useMemo(() => new Map([...geo.afw.schaduwWijk.keys()].map((g) => [g, mats.schaduw.clone()])), [geo, mats]);
   useEffect(() => () => {

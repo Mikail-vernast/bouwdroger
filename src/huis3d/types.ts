@@ -25,6 +25,34 @@ export interface Meubel { vak: Vak; onder: number; top: number; /** Stands again
  */
 export interface Wijk { groep: (m: Meubel) => string | null; zicht: { readonly current: Readonly<Record<string, number>> } }
 
+/**
+ * Water damage spreading from one spot on one storey (nat.ts). A layer on top (the
+ * drying simulator's water damage) changes it every frame: it is read, not rendered.
+ * Without it, or at `amt` 0, the house draws exactly as before.
+ */
+export interface Schade {
+  /** 0..1: how strongly the damage shows. */
+  amt: number;
+  /** Floor height of the damaged storey (HuisInfo.yf). */
+  yf: number;
+  /** Where the water came in, in plan (world x/z), and how far it has spread in metres. */
+  x: number; z: number; r: number;
+  /** How high the damp has risen up the walls, in metres (0 = not at all). */
+  muur: number;
+  /** 0..1: water running down the walls from above (a leak in the ceiling, rain). */
+  strepen: number;
+  /** 0..1: the floor is wet. */
+  vloer: number;
+  /** 0..1: mould at the foot of the wet walls. */
+  schimmel: number;
+  /** 0..1: soot high on the walls (fire water). */
+  roet: number;
+  /** 0..1: how long it has been wet: older tide marks, salt bloom and staining (optional). */
+  oud?: number;
+  /** A hatch cut into the floor (centre in plan and current half sizes, m): the floor is not drawn there (optional). */
+  luik?: { x: number; z: number; hb: number; hd: number } | null;
+}
+
 /** What the 3D house draws (bouwdroger: the props of IsoHouse, the SVG house it replaces). */
 export interface IsoHouseProps {
   woning: Woning;
@@ -68,4 +96,11 @@ export interface IsoHouseProps {
    * and never loads its textures (the drying simulator).
    */
   kelder?: boolean;
+  /** Water damage on the open storey, changed by a layer every frame (see Schade). */
+  schade?: { readonly current: Schade };
+  /**
+   * Open the storey by cutting the roof (and what lies above) away in a circle that grows from
+   * this point, instead of lifting it off: you look through a hole in the roof into the room.
+   */
+  openVanuit?: { x: number; z: number } | null;
 }

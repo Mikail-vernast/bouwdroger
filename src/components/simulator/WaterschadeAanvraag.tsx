@@ -23,7 +23,7 @@ import { berichtVoorPortaal } from "./waterschadeBericht";
  * Alles wat de bezoeker invulde blijft staan als verzenden mislukt (zoals in V3Cta).
  */
 
-type Scherm = 0 | 1 | 2 | 3 | 4;
+export type Scherm = 0 | 1 | 2 | 3 | 4;
 const AANTAL_SCHERMEN = 4;
 
 const LEEG: Antwoorden = {
@@ -63,8 +63,8 @@ const OORZAAK_FOTO: Record<Exclude<Keuze["oorzaak"], "anders">, string> = {
 interface Props {
   /** Terug naar de keuze werf of waterschade. */
   onTerug: () => void;
-  /** Meldt elke wijziging, zodat het 3D-huis de natte verdiepingen kan tonen. */
-  onWijzig?: (antwoorden: Antwoorden) => void;
+  /** Meldt elke wijziging en elk scherm, zodat het 3D-huis het verhaal kan meespelen. */
+  onWijzig?: (antwoorden: Antwoorden, scherm: Scherm) => void;
 }
 
 export default function WaterschadeAanvraag({ onTerug, onWijzig }: Props) {
@@ -79,7 +79,7 @@ export default function WaterschadeAanvraag({ onTerug, onWijzig }: Props) {
   const [fout, setFout] = useState<string | null>(null);
   // Alleen bij een nieuw antwoord, niet bij een nieuwe callback van de ouder (die verandert elke render).
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => onWijzig?.(a), [a]);
+  useEffect(() => onWijzig?.(a, scherm), [a, scherm]);
 
   const zet = <K extends keyof Antwoorden>(k: K, v: Antwoorden[K]) => setA((p) => ({ ...p, [k]: v }));
   const wissel = <K extends "plekken" | "nat">(k: K, v: Antwoorden[K][number]) =>
@@ -92,9 +92,9 @@ export default function WaterschadeAanvraag({ onTerug, onWijzig }: Props) {
 
   /* Per scherm wat minstens nodig is om verder te mogen. */
   const klaar: Record<0 | 1 | 2 | 3, boolean> = {
-    0: !!a.oorzaak && !!a.waterStaat && !!a.hersteld,
+    0: !!a.oorzaak && !!a.waterStaat,
     1: a.plekken.length > 0 && !!a.ruimtes && a.nat.length > 0 && !!a.sinds,
-    2: a.postcode.trim().length > 3 && a.gemeente.trim().length > 1 && !!a.levering && !!a.verzekering && !!a.stroom,
+    2: a.postcode.trim().length > 3 && a.gemeente.trim().length > 1 && !!a.levering && !!a.verzekering && !!a.hersteld && !!a.stroom,
     // Telefoon is hier verplicht: bij waterschade bellen we terug. Mail eist het portaal.
     3: a.voornaam.trim().length > 1 && a.achternaam.trim().length > 1 && a.telefoon.replace(/\D/g, "").length >= 9 && isValidEmail(a.email),
   };
@@ -220,11 +220,6 @@ export default function WaterschadeAanvraag({ onTerug, onWijzig }: Props) {
               {keuzes(t.jaNee, a.waterStaat, (k) => zet("waterStaat", k), t.waterStaatVraag)}
             </div>
             {a.waterStaat === "ja" && <p className="ds-ws-tip">{t.waterStaatTip}</p>}
-            <div className="ds-kaart ds-ws-rij ds-ws-rij--stapel">
-              <b>{t.hersteldVraag}</b>
-              {keuzes(t.jaNeeWeet, a.hersteld, (k) => zet("hersteld", k), t.hersteldVraag)}
-            </div>
-            {a.hersteld === "nee" && <p className="ds-ws-tip">{t.hersteldTip}</p>}
           </>
         )}
 
@@ -274,6 +269,11 @@ export default function WaterschadeAanvraag({ onTerug, onWijzig }: Props) {
               )}
               <p className="ds-ws-noot">{t.rapportNoot}</p>
             </div>
+            <div className="ds-kaart ds-ws-rij ds-ws-rij--stapel">
+              <b>{t.hersteldVraag}</b>
+              {keuzes(t.jaNeeWeet, a.hersteld, (k) => zet("hersteld", k), t.hersteldVraag)}
+            </div>
+            {a.hersteld === "nee" && <p className="ds-ws-tip">{t.hersteldTip}</p>}
             <div className="ds-kaart ds-ws-rij ds-ws-rij--stapel">
               <b>{t.stroomVraag}</b>
               {keuzes(t.jaNeeWeet, a.stroom, (k) => zet("stroom", k), t.stroomVraag)}

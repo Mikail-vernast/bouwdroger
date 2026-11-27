@@ -923,6 +923,16 @@
 /* ───── 3D-woning (IsoHouse3D) ───── */
 .ds-iso3d{transition:opacity .4s ease}
 .ds-iso3d canvas{display:block}
+/* Waterschade: bij regen en een overstroming een grauwe, natte lucht over de hele tekening; na
+   een brand iets warmer en vaal. Een filter op het canvas: de 3D zelf blijft dezelfde scène. */
+.ds-stage .ds-iso3d canvas{transition:filter 1.4s ease}
+.ds-stage[data-ws-weer="regen"] .ds-iso3d canvas{filter:saturate(.72) brightness(.88) contrast(1.05) hue-rotate(-6deg)}
+.ds-stage[data-ws-weer="vloed"] .ds-iso3d canvas{filter:saturate(.8) brightness(.92) contrast(1.04)}
+.ds-stage[data-ws-weer="brand"] .ds-iso3d canvas{filter:saturate(.75) brightness(.9) sepia(.12)}
+/* Bliksem: twee korte flitsen over de tekening, één keer. */
+.ds-flits{position:absolute;inset:0;z-index:3;pointer-events:none;background:#eef3ff;opacity:0;mix-blend-mode:screen;animation:ds-flits 1.2s ease-out 1}
+@keyframes ds-flits{0%{opacity:0}5%{opacity:.85}11%{opacity:.08}17%{opacity:.6}38%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.ds-stage .ds-iso3d canvas{transition:none}.ds-flits{display:none}}
 /* The street render (3d/straat.tsx) fills the whole stage edge to edge, under the title
    and the legend: a fade into the paper read as a white glow around the street. The
    canvas leaves the grid; title and footer float over it on their own surfaces. */

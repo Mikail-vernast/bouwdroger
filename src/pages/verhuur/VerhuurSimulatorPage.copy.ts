@@ -59,7 +59,23 @@ export interface SimCopy {
   keuzeSub: string;
   keuzeTag: string;
   keuze: Record<"werf" | "water", { label: string; sub: string }>;
-  wsStage: { eyebrow: string; keuzeEyebrow: string; leeg: string; nat: (waar: string) => string; plek: Record<"kelder" | "gelijkvloers" | "verdieping" | "zolder", string> };
+  wsStage: {
+    eyebrow: string; keuzeEyebrow: string; leeg: string; nat: (waar: string) => string; plek: Record<"kelder" | "gelijkvloers" | "verdieping" | "zolder", string>;
+    /** "en" tussen twee verdiepingen: Nat: gelijkvloers en verdieping */
+    en: string;
+    /** wat het huis toont zodra de oorzaak gekozen is */
+    oorzaak: Record<"lek" | "overstroming" | "dak" | "bluswater" | "anders", string>;
+    /** de oplossingsfilm bij adres en contact */
+    aanpak: string; pompen: string; plaatsen: string; drogen: (n: number) => string; droog: string;
+    /** na het versturen */
+    verstuurd: string; terugbellen: string;
+    /** het kaartje bij het gat in het dak */
+    dakLabel: string;
+    /** het kaartje binnen, waar het regenwater door het dak de kamer in valt */
+    dakBinnen: string;
+    /** Een overstroming zonder staand water meer: het water is gezakt, wat blijft is nat. */
+    vloedWeg: string;
+  };
   funnel: {
     lieverBellen: string;
     /** de drie beloftes onder de keuze werf/waterschade */
@@ -257,7 +273,16 @@ export const COPY: Copy<SimCopy> = {
       werf: { label: "Een werf", sub: "Nieuwbouw of renovatie: chape, pleister of metselwerk" },
       water: { label: "Waterschade", sub: "Lek, overstroming of bluswater" },
     },
-    wsStage: { eyebrow: "Waterschade", keuzeEyebrow: "Droogsimulator", leeg: "Waar is het nat?", nat: (waar) => `Nat: ${waar}`, plek: { kelder: "kelder", gelijkvloers: "gelijkvloers", verdieping: "verdieping", zolder: "zolder" } },
+    wsStage: {
+      eyebrow: "Waterschade", keuzeEyebrow: "Droogsimulator", leeg: "Waar is het nat?", nat: (waar) => `Nat: ${waar}`, plek: { kelder: "kelder", gelijkvloers: "gelijkvloers", verdieping: "verdieping", zolder: "zolder" },
+      en: "en",
+      oorzaak: { lek: "Een leiding is gesprongen", overstroming: "Het water staat rond de woning", dak: "Regen dringt binnen via het dak", bluswater: "Bluswater na de brand", anders: "Waar is het nat?" },
+      aanpak: "Onze aanpak", pompen: "Eerst pompen we het water weg", plaatsen: "Dan zetten we de drogers neer", drogen: (n) => `${n} toestellen drogen uw woning`, droog: "Uw woning is weer droog",
+      verstuurd: "Aanvraag verstuurd", terugbellen: "We bellen u snel terug",
+      dakLabel: "Losgewaaide dakpannen",
+      dakBinnen: "Het regenwater valt de kamer in",
+      vloedWeg: "Het water is gezakt, alles is nog nat",
+    },
     funnel: {
       lieverBellen: "Liever bellen?",
       beloftes: ["Levering binnen 24 uur", "Gratis advies", "Geen spam"],
@@ -449,7 +474,16 @@ export const COPY: Copy<SimCopy> = {
       werf: { label: "Un chantier", sub: "Construction ou rénovation : chape, plâtre ou maçonnerie" },
       water: { label: "Dégât des eaux", sub: "Fuite, inondation ou eau d'extinction" },
     },
-    wsStage: { eyebrow: "Dégât des eaux", keuzeEyebrow: "Simulateur de séchage", leeg: "Où est-ce humide ?", nat: (waar) => `Humide : ${waar}`, plek: { kelder: "cave", gelijkvloers: "rez-de-chaussée", verdieping: "étage", zolder: "grenier" } },
+    wsStage: {
+      eyebrow: "Dégât des eaux", keuzeEyebrow: "Simulateur de séchage", leeg: "Où est-ce humide ?", nat: (waar) => `Humide : ${waar}`, plek: { kelder: "cave", gelijkvloers: "rez-de-chaussée", verdieping: "étage", zolder: "grenier" },
+      en: "et",
+      oorzaak: { lek: "Une conduite a éclaté", overstroming: "L'eau entoure la maison", dak: "La pluie entre par le toit", bluswater: "L'eau d'extinction après l'incendie", anders: "Où est-ce humide ?" },
+      aanpak: "Notre approche", pompen: "D'abord, nous pompons l'eau", plaatsen: "Puis nous installons les déshumidificateurs", drogen: (n) => `${n} appareils sèchent votre maison`, droog: "Votre maison est de nouveau sèche",
+      verstuurd: "Demande envoyée", terugbellen: "Nous vous rappelons rapidement",
+      dakLabel: "Tuiles arrachées",
+      dakBinnen: "La pluie tombe dans la pièce",
+      vloedWeg: "L'eau s'est retirée, tout est encore humide",
+    },
     funnel: {
       lieverBellen: "Vous préférez appeler ?",
       beloftes: ["Livraison dans les 24 h", "Conseil gratuit", "Pas de spam"],
@@ -640,7 +674,16 @@ export const COPY: Copy<SimCopy> = {
       werf: { label: "A building site", sub: "New build or renovation: screed, plaster or masonry" },
       water: { label: "Water damage", sub: "Leak, flooding or firefighting water" },
     },
-    wsStage: { eyebrow: "Water damage", keuzeEyebrow: "Drying simulator", leeg: "Where is it wet?", nat: (waar) => `Wet: ${waar}`, plek: { kelder: "basement", gelijkvloers: "ground floor", verdieping: "upper floor", zolder: "attic" } },
+    wsStage: {
+      eyebrow: "Water damage", keuzeEyebrow: "Drying simulator", leeg: "Where is it wet?", nat: (waar) => `Wet: ${waar}`, plek: { kelder: "basement", gelijkvloers: "ground floor", verdieping: "upper floor", zolder: "attic" },
+      en: "and",
+      oorzaak: { lek: "A pipe has burst", overstroming: "Water stands around the house", dak: "Rain gets in through the roof", bluswater: "Fire water after the fire", anders: "Where is it wet?" },
+      aanpak: "Our approach", pompen: "First we pump the water out", plaatsen: "Then we set up the dryers", drogen: (n) => `${n} machines dry your home`, droog: "Your home is dry again",
+      verstuurd: "Request sent", terugbellen: "We'll call you back soon",
+      dakLabel: "Tiles blown off",
+      dakBinnen: "Rain falls into the room",
+      vloedWeg: "The water has gone down, everything is still wet",
+    },
     funnel: {
       lieverBellen: "Rather call?",
       beloftes: ["Delivery within 24 h", "Free advice", "No spam"],

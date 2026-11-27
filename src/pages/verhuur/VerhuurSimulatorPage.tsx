@@ -1,9 +1,12 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import PageMeta from "@/components/PageMeta";
 import IsoHouse from "@/components/simulator/IsoHouse";
 import IsoHouseAuto from "@/components/simulator/IsoHouseAuto";
-import WaterschadeAanvraag from "@/components/simulator/WaterschadeAanvraag";
+import WaterschadeAanvraag, { type Scherm as WsScherm } from "@/components/simulator/WaterschadeAanvraag";
+import { POMP_DUUR, waterschadeBeeld, wsToestellen, type WsFilmFase } from "@/components/simulator/waterschadeBeeld";
+import type { Schade } from "@/huis3d/types";
+import { KELDER } from "@/huis3d/kelder";
 import type { Antwoorden as WsAntwoorden } from "@/components/simulator/WaterschadeAanvraag.copy";
 import { materiaalVoor } from "@/huis3d/materiaal";
 import { voorlaadToestellen } from "@/huis3d/3d/modellen";
@@ -99,6 +102,24 @@ function droogfilm(lagen: number, dagen: number, perLaag: number[]): Segment[] {
   }
   return uit;
 }
+/** De waterschadelaag van het 3D-huis: een eigen chunk, samen met three.js pas geladen als het huis in 3D staat. */
+const Waterschade3D = lazy(() => import("@/components/waterschade3d/Waterschade3D"));
+/** Hoe lang de oorzaak buiten in beeld blijft voor het huis opengaat (regen, overstroming, brand). */
+const WS_BUITEN = 4200;
+// Bij een lek in het dak opent de woning vroeg: het dak blijft liggen (openVanuit), dus van
+// buiten zie je het niet. Zo vroeg dat het ombouwen (een frame of zes) in het stilstaande begin
+// valt: op 1 s haperde de zoom naar het dak er midden in.
+const WS_BUITEN_DAK = 150;
+/** Een overstroming: de regen laat eerst de straat vollopen, dan de tuinen rond de woning, en het water stijgt, vóór het huis opengaat. */
+const WS_BUITEN_VLOED = 5600;
+/** Een brand: het vuur, de brandweer die aanrijdt en spuit, en het vuur dat onder het water zakt, vóór het huis opengaat. */
+const WS_BUITEN_BRAND = 4800;
+/** Zo lang duurt het voor een open huis weer dicht is (DUUR in IsoHouse3D, plus wat marge). */
+const WS_DICHT = 1000;
+/** Hoe lang de droge woning in beeld blijft voor "Opnieuw afspelen" verschijnt. */
+const WS_NAKIJKEN = 1.2;
+const GEEN_SCHADE: Schade = { amt: 0, yf: 0, x: 0, z: 0, r: 0, muur: 0, strepen: 0, vloer: 0, schimmel: 0, roet: 0 };
+
 /** Vaste lege lijst: een nieuwe [] bij elke render zou de film telkens herstarten. */
 const GEEN_PLAATSINGEN: Plaatsing[] = [];
 
@@ -188,8 +209,15 @@ const VerhuurSimulatorPage = () => {
    * maar meteen naar een aanvraag: die klant wil hulp, geen berekening (Brent, 23-11-2026).
    */
   const [soort, setSoort] = useState<"werf" | "water" | null>(null);
-  /** Wat de bezoeker bij waterschade aanvinkte: de natte verdiepingen kleuren in het 3D-huis. */
-  const [ws, setWs] = useState<Pick<WsAntwoorden, "plekken" | "nat"> | null>(null);
+  /** Wat de bezoeker bij waterschade antwoordde en op welk scherm hij staat: het 3D-huis speelt het verhaal mee. */
+  const [ws, setWs] = useState<WsAntwoorden | null>(null);
+  const [wsScherm, setWsScherm] = useState<WsScherm>(0);
+  /** De oplossingsfilm bij adres en contact: pomp, drogers, drogen. */
+  const [wsFilm, setWsFilm] = useState<WsFilmFase>("pompen");
+  const [wsFilmKlaar, setWsFilmKlaar] = useState(false);
+  const [wsRonde, setWsRonde] = useState(0);
+  /** De schade die de laag elke frame bijwerkt en het huis in zijn muren en vloeren tekent. */
+  const wsSchade = useRef<Schade>({ ...GEEN_SCHADE });
   const [stap, setStap] = useState(0);
   const [actief, setActief] = useState(0);
   const [handmatig, setHandmatig] = useState(false);
@@ -278,12 +306,92 @@ const VerhuurSimulatorPage = () => {
     [resultaat, kamers, plan.trappen, stap],
   );
 
-  // Waterschade toont een bewoonde, afgewerkte woning; nat zodra er een plek aangevinkt is.
+  // Bij regen, een overstroming of een brand zie je eerst buiten wat er gebeurde; na
+  // WS_BUITEN ms gaat het huis vanzelf open en zie je wat het binnen aanrichtte.
+  const [wsBinnen, setWsBinnen] = useState(false);
+  const wsOorzaak = soort === "water" ? ws?.oorzaak ?? null : null;
+  useEffect(() => {
+    setWsBinnen(false);
+    if (wsOorzaak !== "dak" && wsOorzaak !== "overstroming" && wsOorzaak !== "bluswater") return;
+    // Het dak is een kort shot: pannen weg, gat, water erin, en meteen naar binnen. Stond het huis
+    // nog open (een andere oorzaak), dan eerst helemaal dicht (900 ms): opent het al tijdens het
+    // sluiten, dan kan het dak niet blijven liggen en tilde het weg.
+    const dak = wsWasOpen.current ? WS_DICHT : WS_BUITEN_DAK;
+    const t = window.setTimeout(() => setWsBinnen(true), wsOorzaak === "dak" ? dak : wsOorzaak === "overstroming" ? WS_BUITEN_VLOED : wsOorzaak === "bluswater" ? WS_BUITEN_BRAND : WS_BUITEN);
+    return () => window.clearTimeout(t);
+  }, [wsOorzaak]);
+  // Waterschade: wat het huis toont (waterschadeBeeld.ts) en de toestellen van de oplossingsfilm.
+  const wsOplossing = soort === "water" && (wsScherm === 2 || wsScherm === 3);
+  const wsBeeld = useMemo(
+    () => (soort === "water" && ws ? waterschadeBeeld({ a: ws, scherm: wsScherm, film: wsFilm, lagen, kamers, openingen: plan.openingen, ramen: plan.ramen, trappen: plan.trappen, w: breedte, l: WONING[woning].l, binnen: wsBinnen }) : null),
+    [soort, ws, wsScherm, wsFilm, lagen, kamers, plan.openingen, plan.ramen, plan.trappen, breedte, woning, wsBinnen],
+  );
+  // Na het effect hierboven: daar staat hier nog in of het huis open stond vóór de nieuwe oorzaak.
+  const wsWasOpen = useRef(false);
+  useEffect(() => { wsWasOpen.current = wsBeeld?.open != null; });
+  // Bij een lek in het dak gaat het dak niet omhoog maar scheurt het vanuit het gat open.
+  const wsGat = wsBeeld?.dakGat && (wsBeeld.open == null || wsBeeld.open === lagen - 1) ? wsBeeld.dakGat : null;
+  const wsOpenVanuit = useMemo(() => (wsGat ? { x: wsGat.x, z: wsGat.z } : null), [wsGat?.x, wsGat?.z]); // eslint-disable-line react-hooks/exhaustive-deps
+  const wsPlaatsingen = useMemo(
+    () => (wsBeeld && wsOplossing ? wsToestellen(wsBeeld, ws?.ruimtes ?? null, kamers, plan.trappen, breedte, WONING[woning].l) : GEEN_PLAATSINGEN),
+    // Alleen opnieuw bij een andere vloer, bron of grootte: anders herstart de film.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [wsOplossing, wsBeeld?.open, wsBeeld?.bron.x, wsBeeld?.bron.z, wsBeeld?.r, ws?.ruimtes, kamers, plan.trappen, breedte, woning],
+  );
+  const wsFase = wsBeeld?.fase;
+  const wsN = wsPlaatsingen.length;
+  const wsFilmPlan = useMemo<FilmPlan>(
+    () => (wsFase === "drogen" ? { modus: "drogen", van: 0, tot: 1, duur: DROOG_DUUR } : { modus: "plaatsen", van: 0, tot: 0, duur: plaatsDuur(wsN), toestellen: wsN }),
+    [wsFase, wsN],
+  );
+  // Weg van adres en contact: de film begint de volgende keer opnieuw, bij de pomp.
+  useEffect(() => {
+    if (wsOplossing) return;
+    setWsFilm("pompen");
+    setWsFilmKlaar(false);
+  }, [wsOplossing]);
+  // De film loopt door zijn fases; plaatsen en drogen tellen vanaf het echte begin in 3D (FILM_START).
+  useEffect(() => {
+    if (!wsOplossing || wsFilmKlaar || !wsFase) return;
+    const duur = wsFase === "pompen" ? POMP_DUUR : wsFase === "plaatsen" ? plaatsDuur(wsN) : DROOG_DUUR + WS_NAKIJKEN;
+    const verder = () => {
+      if (wsFase === "pompen") setWsFilm("plaatsen");
+      else if (wsFase === "plaatsen") setWsFilm("drogen");
+      else setWsFilmKlaar(true);
+    };
+    let id = 0;
+    const zet = (start = performance.now()) => {
+      window.clearTimeout(id);
+      id = window.setTimeout(verder, Math.max(0, duur * 1000 - (performance.now() - start)));
+    };
+    const opStart = (e: Event) => zet((e as CustomEvent<number>).detail);
+    const opWacht = () => window.clearTimeout(id);
+    zet();
+    if (wsFase !== "pompen") {
+      window.addEventListener(FILM_START, opStart);
+      window.addEventListener(FILM_WACHT, opWacht);
+    }
+    return () => {
+      window.clearTimeout(id);
+      window.removeEventListener(FILM_START, opStart);
+      window.removeEventListener(FILM_WACHT, opWacht);
+    };
+  }, [wsOplossing, wsFilmKlaar, wsFase, wsN, wsRonde]);
+  const wsOpnieuw = () => {
+    setWsFilmKlaar(false);
+    setWsFilm("pompen");
+    setWsRonde((r) => r + 1);
+  };
+  const wsToestelFase = wsFase === "plaatsen" || wsFase === "drogen";
+
+  // Waterschade toont een bewoonde, afgewerkte woning.
   // Before a phase is chosen (choosing rooms per floor) the rooms are shown furnished, so a
   // visitor recognises bedroom, office and living room; from the phase on, the house shows the site.
   const zonderWater = materiaalVoor(stap >= 3 ? wat : null, stap >= 2 ? s.fase : null, FASE[antwoorden.fase].vocht);
   const materiaal = soort === "water"
-    ? materiaalVoor(wsPlekken.length ? "waterschade" : null, "afgewerkt", 1)
+    // Afgewerkt en bewoond; het nat zelf tekent de schadelaag (nat.ts), vanaf de plek waar het
+    // water binnenkwam. vocht 1: bij het drogen trekken de druppeltjes naar de drogers.
+    ? { ...materiaalVoor(null, "afgewerkt", 1), vocht: 1 }
     : stap < 2 ? { ...zonderWater, meubels: true } : zonderWater;
 
   // Het droogplan speelt als film (zie droogfilm): eerst plaatsen van onder naar
@@ -463,10 +571,19 @@ const VerhuurSimulatorPage = () => {
             : t.kop.aanHetWerk(aantalToestellen),
     },
   ][stap];
-  /** De verdieping die het huis bij waterschade toont: de hoogste natte (kelder = gelijkvloers). */
-  const wsVerd = wsPlekken.includes("zolder") ? lagen - 1 : wsPlekken.includes("verdieping") ? 1 : 0;
+  const wsKop = (() => {
+    const w = t.wsStage;
+    if (wsBeeld?.fase === "klaar") return { eyebrow: w.verstuurd, titel: w.terugbellen };
+    if (wsBeeld && wsOplossing) {
+      const titel = wsFilmKlaar ? w.droog : wsBeeld.fase === "pompen" ? w.pompen : wsBeeld.fase === "plaatsen" ? w.plaatsen : w.drogen(wsN);
+      return { eyebrow: w.aanpak, titel };
+    }
+    if (wsPlekken.length) return { eyebrow: w.eyebrow, titel: w.nat(wsPlekken.map((p) => w.plek[p]).join(` ${w.en} `)) };
+    if (ws?.oorzaak === "overstroming" && ws.waterStaat === "nee" && wsScherm === 0) return { eyebrow: w.eyebrow, titel: w.vloedWeg };
+    return { eyebrow: w.eyebrow, titel: ws?.oorzaak && wsScherm === 0 ? w.oorzaak[ws.oorzaak] : w.leeg };
+  })();
   const stageKop = soort === "water"
-    ? { eyebrow: t.wsStage.eyebrow, titel: wsPlekken.length ? t.wsStage.nat(wsPlekken.map((p) => t.wsStage.plek[p]).join(" en ")) : t.wsStage.leeg }
+    ? wsKop
     : soort === null
       ? { eyebrow: t.wsStage.keuzeEyebrow, titel: t.keuzeKop }
       : kop;
@@ -551,7 +668,7 @@ const VerhuurSimulatorPage = () => {
             </div>
 
             {soort === "water" ? (
-              <WaterschadeAanvraag onTerug={() => { setSoort(null); setWs(null); }} onWijzig={(a) => setWs({ plekken: a.plekken, nat: a.nat })} />
+              <WaterschadeAanvraag onTerug={() => { setSoort(null); setWs(null); setWsScherm(0); }} onWijzig={(a, sch) => { setWs(a); setWsScherm(sch); }} />
             ) : soort === null ? (
               <>
                 <div className="ds-body" key="keuze">
@@ -884,7 +1001,7 @@ const VerhuurSimulatorPage = () => {
           </section>
 
           {/* ───────────── tekening ───────────── */}
-          <section className="ds-stage" aria-label={t.tekening}>
+          <section className="ds-stage" aria-label={t.tekening} data-ws-weer={wsBeeld?.regen ? "regen" : wsBeeld?.vloed ? "vloed" : wsBeeld?.brand ? "brand" : undefined}>
             <div className="ds-shead">
               {/* Eigen klasse: de kop staat op een glasplaatje boven de tekening, zie droogsimulator.css. */}
               <div className="ds-shead-kop">
@@ -906,15 +1023,45 @@ const VerhuurSimulatorPage = () => {
                 openingen={plan.openingen}
                 trappen={plan.trappen}
                 ramen={plan.ramen}
-                open={soort === "water" ? wsPlekken.length > 0 : (stap >= 2 && !(stap === 4 && filmKlaar)) || (stap === 1 && toonPlan)}
-                actief={soort === "water" ? wsVerd : stap === 4 ? toonVerd : stap === 1 ? verd : 0}
-                plaatsingen={filmKlaar ? GEEN_PLAATSINGEN : plaatsingen}
-                werkend={stap === 4 && !!resultaat && !filmKlaar}
-                materiaal={stap === 4 && filmKlaar ? { ...materiaal, vocht: 0 } : materiaal}
+                {...(soort === "water"
+                  ? {
+                      open: wsBeeld?.open != null,
+                      actief: wsBeeld?.open ?? 0,
+                      // De kelder hoort bij het huis zodra hij aangevinkt is; getoond wordt hij als hij de natte vloer is.
+                      kelder: wsPlekken.includes("kelder") || wsBeeld?.open === KELDER,
+                      plaatsingen: wsToestelFase ? wsPlaatsingen : GEEN_PLAATSINGEN,
+                      werkend: wsToestelFase,
+                      materiaal,
+                      filmPlan: wsFilmPlan,
+                      filmRonde: wsRonde,
+                      schade: wsSchade,
+                      openVanuit: wsOpenVanuit,
+                      altijd: true,
+                      children: wsBeeld && (
+                        <Suspense fallback={null}>
+                          <Waterschade3D beeld={wsBeeld} schade={wsSchade} ronde={wsRonde} labels={{ dak: t.wsStage.dakLabel, dakBinnen: t.wsStage.dakBinnen }} />
+                        </Suspense>
+                      ),
+                    }
+                  : {
+                      open: (stap >= 2 && !(stap === 4 && filmKlaar)) || (stap === 1 && toonPlan),
+                      actief: stap === 4 ? toonVerd : stap === 1 ? verd : 0,
+                      plaatsingen: filmKlaar ? GEEN_PLAATSINGEN : plaatsingen,
+                      werkend: stap === 4 && !!resultaat && !filmKlaar,
+                      materiaal: stap === 4 && filmKlaar ? { ...materiaal, vocht: 0 } : materiaal,
+                      filmPlan: filmSeg,
+                      filmRonde: ronde,
+                    })}
                 cyclus={CYCLUS}
-                filmPlan={filmSeg}
-                filmRonde={ronde}
               />
+              {/* Onweer: een bliksemflits zodra regen als oorzaak gekozen wordt. */}
+              {wsOorzaak === "dak" && wsScherm === 0 && <div className="ds-flits" key={`flits-${ws?.oorzaak}`} aria-hidden="true" />}
+              {wsOplossing && wsFilmKlaar && (
+                <button type="button" className="ds-herhaal" onClick={wsOpnieuw}>
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4M2.5 2.5v3h3" /></svg>
+                  {t.opnieuwAfspelen}
+                </button>
+              )}
               {stap === 3 && wat && <Doorsnede wat={wat} pd={antwoorden.pd} cd={antwoorden.cd} />}
               {stap === 4 && resultaat && (
                 <DagTeller

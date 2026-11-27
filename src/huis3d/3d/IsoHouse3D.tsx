@@ -7,12 +7,14 @@ import {
   DirectionalLight,
   EdgesGeometry,
   type Group,
+  type Mesh,
   LineDashedMaterial,
   MeshBasicMaterial,
   MeshStandardMaterial,
   NeutralToneMapping,
   type OrthographicCamera,
   PCFShadowMap,
+  PerspectiveCamera,
   Plane,
   PMREMGenerator,
   RepeatWrapping,
@@ -27,7 +29,7 @@ import { BREEDTES, WONING, kamerNaam, woningTekst, type Dak, type Kamer, type Op
 import type { Hoek, IsoHouseProps } from "../types";
 import type { Materiaal } from "../materiaal";
 import { Bouwer, type Gat, muurMinGaten, type UvFn, type V3 } from "./geo";
-import { MAX_BRON, type NatUniforms, maakNat, natPatch } from "./nat";
+import { MAX_BRON, type NatUniforms, luikPatch, maakNat, natPatch, openPatch, snedePatch, zetSchade } from "./nat";
 import { richIn } from "./inrichting";
 import Interieur, { laadInterieurVooraf, type Meubel } from "./interieur/Interieur";
 import { INGERICHTE_KAMERS, vrijePlek } from "./interieur/plaatsing";
@@ -123,6 +125,8 @@ function maakMaterialen(tex: Record<TegelNaam, Texture>, m: Materiaal): MatSet {
     ["zink", s("#a7adb1", { metalness: 0.75, roughness: 0.32 })],
     ["zinkdak", s("#3a3d40", { metalness: 0.55, roughness: 0.45 })],
     ["boei", s("#2c2e31", { roughness: 0.6 })],
+    // The underside of a pitched roof, seen from the room under it (a section): a plastered slope.
+    ["dakbinnen", s("#e6e0d6", { roughness: 0.92 })],
     ["nok", s("#26282b", { roughness: 0.5 })],
     ["velux", s("#45484c", { metalness: 0.4, roughness: 0.4 })],
     ["pleister", s(m.muur, { map: t("pleister"), roughness: 0.95 })],
@@ -587,7 +591,7 @@ function dakBouw(b: Bouwer, { dak, w, l, buren, lagen, periode }: { dak: Dak; w:
     b.hexa("pannen", [
       [x0, yE - dik, zE], [x1, yE - dik, zE], [x1, yR - dik, mz], [x0, yR - dik, mz],
       [x0, yE, zE], [x1, yE, zE], [x1, yR, mz], [x0, yR, mz],
-    ], { onder: "boei", uvBoven: uvDak });
+    ], { onder: "dakbinnen", uvBoven: uvDak });
     // Boeiboord aan de goot en windveren langs de gevels.
     b.blok("boei", x0, x1, yE - 0.22, yE + 0.01, Math.min(zE, zE - kant * 0.03), Math.max(zE, zE - kant * 0.03));
     // Windveren alleen aan een vrije gevel.
@@ -618,7 +622,13 @@ function dakBouw(b: Bouwer, { dak, w, l, buren, lagen, periode }: { dak: Dak; w:
   b.cilinder("nok", [x0, yR + 0.02, mz], [x1, yR + 0.02, mz], 0.11, 14);
   // Schoorsteen op het achterste dakvlak, de nok verbergt zijn voet.
   const sx = w * 0.68;
-  b.blok("baksteen", sx, sx + 0.6, y + nok * 0.5, y + nok + 0.75, mz - 1.3, mz - 0.7, { boven: null });
+  // Its foot follows the slope, just under the tiles: in a section it may not hang into the room.
+  const voet = (z: number) => yR - ((yR - yE) * Math.abs(z - mz)) / (l / 2 + T + OV) - dik + 0.02;
+  const [cz0, cz1, ct] = [mz - 1.3, mz - 0.7, y + nok + 0.75];
+  b.hexa("baksteen", [
+    [sx, voet(cz0), cz0], [sx + 0.6, voet(cz0), cz0], [sx + 0.6, voet(cz1), cz1], [sx, voet(cz1), cz1],
+    [sx, ct, cz0], [sx + 0.6, ct, cz0], [sx + 0.6, ct, cz1], [sx, ct, cz1],
+  ], { onder: null, boven: null });
   b.blok("arduin", sx - 0.06, sx + 0.66, y + nok + 0.75, y + nok + 0.85, mz - 1.36, mz - 0.64);
   b.blok("zinkdak", sx + 0.18, sx + 0.42, y + nok + 0.85, y + nok + 1.0, mz - 1.12, mz - 0.88);
   // Twee dakramen in het voorste dakvlak.
@@ -704,6 +714,7 @@ const { rechts: RECHTS, op: OP } = VAST;
 function natPatchSet(set: MatSet, u: NatUniforms) {
   natPatch(set.get("pleister")!, u, "muur");
   natPatch(set.get("vloer")!, u, "vloer");
+  luikPatch(set.get("plaat")!, u);
 }
 
 /** Hoe lang (ms) de schuif van de vloeroppervlakte stil moet staan voor de straat volgt. */
@@ -783,6 +794,51 @@ export interface HuisInfo {
   kamers: Kamer[]; openingen: Opening[]; ramen: Raam[]; trappen: Trap[];
   /** The furniture on the active storey (empty until the interior has loaded). */
   meubels: Meubel[];
+  /**
+   * A layer that directs the camera itself (a shot through a hole in the roof): its centre in
+   * the world and its half height in metres. While set, the house eases over to it; set back to
+   * null, it eases back to its own frame. The layer moves it smoothly, the house only blends.
+   */
+  regie: { current: Regie | null };
+  /**
+   * With openVanuit: how far the roof is cut open (metres; null = follows `open`), and tiles
+   * missing from the front slope of a saddle roof: (column, row, on, 0), rows counted from the eave.
+   * `vlak` is that slope (read only): z and y of the eave, sine and cosine of the pitch.
+   * `midden` moves the centre of the cut (null = openVanuit); `onderDak` cuts only what lies under
+   * the front slope (a hole in the ceiling under the hole in the roof; the tiles stay).
+   */
+  dakSnede: { straal: number | null; pannen: Vector4; vlak: Vector4; midden: { x: number; z: number } | null; onderDak: boolean;
+    /**
+     * A section, like a doll's house with its front off: everything in front of z and above yMin
+     * goes, so the roof with its hole and the room under it show in one picture. The inner
+     * walls stand at full height meanwhile.
+     */
+    doorsnede: { z: number; yMin: number } | null };
+  /** The house's own materials (the roof tiles of this period, for a tile that blows off). */
+  materiaal: (naam: string) => MeshStandardMaterial | undefined;
+  /** Let a layer's material be cut open with the roof (what lies under the tiles) and by the section, see openPatch and snedePatch. */
+  snijMee: (m: MeshStandardMaterial) => void;
+}
+export interface Regie {
+  c: Vector3; e: number;
+  /**
+   * Field of view in degrees for a film shot: the camera stands on the same view line (from the
+   * front corner) at the distance where `e` is the half height at `c`. Below 0.3° (or left out)
+   * the house's own orthographic camera draws, and the two match: at that angle the perspective
+   * camera stands a kilometre back and is as good as parallel. So a shot can widen from the iso
+   * picture into a real fly-through and narrow back without a cut.
+   */
+  fov?: number;
+  /** For a film shot: the direction from `c` to the camera (unit); left out = the corner's view line. */
+  kijk?: Vector3;
+  /** Set by the house: it has handed over to this shot completely (only then a lens wider than parallel). */
+  klaar?: boolean;
+  /**
+   * Take over at once, without the blend: for a shot that starts exactly where the camera
+   * already is. Blending there let the house's own framing (a focus still settling) pull the
+   * picture in and out for half a second.
+   */
+  meteen?: boolean;
 }
 export const HuisContext = createContext<HuisInfo | null>(null);
 
@@ -830,6 +886,12 @@ function Scene(props: SceneProps) {
   const periode = periodeVan(props.periode);
   const nok = nokHoogte(dak, l, periode);
   const { gl, scene, camera, size } = useThree();
+  const zetCamera = useThree((st) => st.set);
+  // The house's own camera, kept even while a film shot draws with the perspective one.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const ortho = useMemo(() => camera as OrthographicCamera, []);
+  const persp = useMemo(() => new PerspectiveCamera(30, 1, 0.05, 2000), []);
+  const filmCam = useRef(false);
 
   const tex = useLoader(TextureLoader, URLS);
   const texturen = useMemo(() => Object.fromEntries(TEGEL_NAMEN.map((n, i) => [n, tex[i]])) as Record<TegelNaam, Texture>, [tex]);
@@ -858,6 +920,10 @@ function Scene(props: SceneProps) {
       omgeving: afgeleid(vast, (m) => { m.transparent = true; m.opacity = 0; }),
     };
     for (const set of Object.values(uit)) natPatchSet(set, nat);
+    // What lifts off when the storey opens can also be cut open from one point (openVanuit).
+    for (const m of [...uit.vaag.values(), ...uit.boven.values()]) openPatch(m, nat);
+    // And everything of the house can be cut by a section (dakSnede.doorsnede); the live street not.
+    for (const set of [uit.vast, uit.vaag, uit.onder, uit.boven]) for (const m of set.values()) snedePatch(m, nat);
     return uit;
   }, [texturen, snij, nat]);
   useEffect(() => () => {
@@ -1088,6 +1154,8 @@ function Scene(props: SceneProps) {
     });
   }, [plaatsingen, meubelsIn, meubelVakken, laagKamersAct]);
   const dakRef = useRef<Group>(null);
+  const dekSchaduwUit = useRef(false);
+  const snijdt = useRef(false);
   const binnenRef = useRef<Group>(null);
   const bladenRef = useRef<Group>(null);
   const actKamers = laagKamersAct;
@@ -1224,8 +1292,20 @@ function Scene(props: SceneProps) {
   const openStand = useMemo(() => ({ get current() { return anim.current.o.nu; } }), [anim]);
   const brandpunt = useRef<Brandpunt | null>(null);
   const focus = useRef<Focus>({ t: 0, c: new Vector3(), ex: 1, ey: 1 });
-  const huisInfo = useMemo<HuisInfo>(() => ({ woning, w, l, lagen, act, yf: yfAct, hoek, open: openStand, brandpunt, assen, kamers, openingen, ramen, trappen, meubels }),
-    [woning, w, l, lagen, act, yfAct, hoek, openStand, assen, kamers, openingen, ramen, trappen, meubels]);
+  const regie = useRef<Regie | null>(null);
+  /** How far the camera has handed over to the layer's direction (0..1), and its last shot to ease back from. */
+  const regieT = useRef(0);
+  const regieLaatst = useMemo(() => ({ c: new Vector3(), e: 1 }), []);
+  const dakSnede = useMemo(() => ({ straal: null as number | null, pannen: nat.pan.value, vlak: nat.vlak.value, midden: null as { x: number; z: number } | null, onderDak: false, doorsnede: null as { z: number; yMin: number } | null }), [nat]);
+  // Het voorste dakvlak van een zadeldak (dakBouw): waar de goot ligt en hoe steil het is.
+  useMemo(() => {
+    const run = l / 2 + T + OV, h = Math.atan(nok / run);
+    nat.vlak.value.set(l + T + OV, lagen * FH - 0.05, Math.sin(h), Math.cos(h));
+  }, [nat, l, lagen, nok]);
+  const materiaalVan = useCallback((naam: string) => sets.vast.get(naam), [sets]);
+  const snijMee = useCallback((m: MeshStandardMaterial) => { openPatch(m, nat); snedePatch(m, nat); }, [nat]);
+  const huisInfo = useMemo<HuisInfo>(() => ({ woning, w, l, lagen, act, yf: yfAct, hoek, open: openStand, brandpunt, assen, kamers, openingen, ramen, trappen, meubels, regie, dakSnede, materiaal: materiaalVan, snijMee }),
+    [woning, w, l, lagen, act, yfAct, hoek, openStand, assen, kamers, openingen, ramen, trappen, meubels, dakSnede, materiaalVan, snijMee]);
   const v = useMemo(() => new Vector3(), []);
 
   // Bouw-animaties. Een ander dak of meer/minder bouwlagen: de lagen erboven
@@ -1325,7 +1405,8 @@ function Scene(props: SceneProps) {
     zetAssen(assen, d.az);
     // The street is a picture for one corner: it fades out while the camera turns and back in
     // once it stands on the new corner (the picture swaps with the house, halfway through).
-    const straatDoel = draait ? 0 : 1;
+    // A wide film shot too: the picture only lines up with a parallel camera; then the live street.
+    const straatDoel = draait || (regie.current?.fov ?? 0) > 1.5 ? 0 : 1;
     straatHoek.current += (straatDoel - straatHoek.current) * Math.min(1, delta * 4);
     if (Math.abs(straatHoek.current - straatDoel) < 0.004) straatHoek.current = straatDoel;
     straatVol.current = straten.some((st) => st.geladen) ? straatHoek.current : 0;
@@ -1341,7 +1422,21 @@ function Scene(props: SceneProps) {
     const opn = kader(wNu, l, Math.min(0, camA * (FH + 0.6)), camA * FH + SLAB + H + 0.4, 1.3, 0, 0, assen);
     const k0 = { cx: dk.cx + (opn.cx - dk.cx) * camT, cy: dk.cy + (opn.cy - dk.cy) * camT, ex: dk.ex + (opn.ex - dk.ex) * camT, ey: dk.ey + (opn.ey - dk.ey) * camT };
     const focusBeweegt = volgFocus(focus.current, brandpunt.current, k0, assen, delta);
-    const k = mengFocus(k0, focus.current, assen);
+    let k = mengFocus(k0, focus.current, assen);
+    // A layer directing the camera: blend over to its shot (and back), the zoom geometrically so it never lurches.
+    const rg = regie.current;
+    if (rg) { regieLaatst.c.copy(rg.c); regieLaatst.e = rg.e; }
+    regieT.current = reduced || rg?.meteen ? (rg ? 1 : 0) : MathUtils.damp(regieT.current, rg ? 1 : 0, 5.5, Math.min(delta, 0.1));
+    // Snap the last bit (the smoothstep below makes it 0,1 % of the way): a film shot may only
+    // widen its lens once the house has handed over, so this must not take seconds.
+    if (Math.abs(regieT.current - (rg ? 1 : 0)) < 0.015) regieT.current = rg ? 1 : 0;
+    if (rg) rg.klaar = regieT.current === 1;
+    if (regieT.current > 0) {
+      const s = regieT.current * regieT.current * (3 - 2 * regieT.current);
+      const ry = regieLaatst.e, rx = ry * (size.width / Math.max(1, size.height));
+      const rcx = regieLaatst.c.dot(assen.rechts), rcy = regieLaatst.c.dot(assen.op);
+      k = { cx: k.cx + (rcx - k.cx) * s, cy: k.cy + (rcy - k.cy) * s, ex: k.ex * Math.pow(rx / k.ex, s), ey: k.ey * Math.pow(ry / k.ey, s) };
+    }
 
     // Walls and floor dry from the devices outward, on the film clock: a device
     // starts drying once it has landed, and at the end the patches cover all.
@@ -1361,16 +1456,64 @@ function Scene(props: SceneProps) {
     const sterkte = (0.7 + 0.3 * Math.min(1, materiaal.vocht)) * (1 - Math.max(0, (droog - 0.93) / 0.07));
     nat.muur.value = droogt && materiaal.muurNat ? sterkte : 0;
     nat.vloer.value = droogt && materiaal.vloerNat ? sterkte : 0;
-    const cam = camera as OrthographicCamera;
+    // Waterschade (optioneel): droogt mee met de toestellen en vloeit op het einde weg zoals hierboven.
+    zetSchade(nat, props.schade?.current, droogt ? droog : 0);
+    const cam = ortho;
     const doel = v.copy(assen.rechts).multiplyScalar(k.cx).addScaledVector(assen.op, k.cy);
     cam.position.copy(doel).addScaledVector(assen.kijk, 60);
     cam.up.set(0, 1, 0);
     cam.lookAt(doel);
     cam.zoom = Math.min(size.width / (2 * k.ex), size.height / (2 * k.ey));
     cam.updateProjectionMatrix();
+    // A film shot: the perspective camera on the same view line, at the distance where the
+    // shot's half height fits its field of view. Only once the house has handed over fully.
+    const shot = regieT.current === 1 && rg && (rg.fov ?? 0) >= 0.3 ? rg : null;
+    if (shot) {
+      const half = MathUtils.degToRad(shot.fov!) / 2, afstand = shot.e / Math.tan(half);
+      persp.position.copy(shot.c).addScaledVector(shot.kijk ?? assen.kijk, afstand);
+      persp.up.set(0, 1, 0);
+      persp.lookAt(shot.c);
+      persp.fov = shot.fov!;
+      persp.aspect = size.width / Math.max(1, size.height);
+      // Near and far round the house: a kilometre back the depth would smear otherwise.
+      persp.near = afstand > 80 ? afstand - 60 : 0.02;
+      persp.far = afstand + 120;
+      persp.updateProjectionMatrix();
+    }
+    if (!!shot !== filmCam.current) {
+      filmCam.current = !!shot;
+      zetCamera({ camera: shot ? persp : ortho });
+    }
 
-    // Deksel eraf: de lagen erboven en het dak tillen en vervagen.
-    const lift = (H + 3) * o;
+    // Deksel eraf: de lagen erboven en het dak tillen en vervagen. Of, met openVanuit, ze blijven
+    // liggen en worden vanuit dat punt in een groeiende cirkel weggesneden (de waterschade door het dak).
+    // Alleen een opening die zo begon, snijdt: sluit het huis na een andere opening, dan tilt het gewoon terug.
+    // Without openVanuit it never cuts, also not when it comes back while the house is still closing:
+    // a latch left on from an earlier cut tore the closing roof open with a white rim (lek → dak).
+    if (o <= 0.001 || !props.openVanuit) snijdt.current = o <= 0.001 && !!props.openVanuit;
+    const vanuit = snijdt.current ? props.openVanuit : null;
+    const lift = vanuit ? 0 : (H + 3) * o;
+    if (vanuit && o > 0.001 && (o < 0.999 || (dakSnede.straal !== null && dakSnede.straal < 50))) {
+      const rMax = Math.hypot(Math.max(vanuit.x, wNu - vanuit.x), Math.max(vanuit.z, l - vanuit.z)) + 2.5;
+      // Eerst snel open rond het gat, dan rustig uitlopend naar de randen.
+      const r = 0.25 + rMax * Math.pow(o, 1.25);
+      // The layer may hold the cut back (it opens as the camera goes through the hole); never wider than `open` allows.
+      const m = dakSnede.midden ?? vanuit;
+      nat.gat.value.set(m.x, m.z, dakSnede.straal === null ? r : Math.min(r, dakSnede.straal), dakSnede.onderDak ? -1 : 1e4);
+    } else nat.gat.value.w = 0;
+    const ds = vanuit ? dakSnede.doorsnede : null;
+    if (ds) nat.snede.value.set(ds.z, ds.yMin, 1, 0); else nat.snede.value.z = 0;
+    const dekZicht = vanuit ? (o < 0.999 || (dakSnede.straal !== null && dakSnede.straal < 50) || ds ? 1 : 0) : zicht;
+    // Het opengesneden dak werpt geen schaduw meer: anders lag de kamer eronder in het donker tot het weg was.
+    const schaduwUit = !!vanuit && o > 0.001;
+    if (schaduwUit !== dekSchaduwUit.current) {
+      dekSchaduwUit.current = schaduwUit;
+      for (const g of [bovenRef.current, dakRef.current]) g?.traverse((x) => {
+        const me = x as Mesh;
+        if (!me.isMesh) return;
+        if (schaduwUit) { me.userData.schaduw = me.castShadow; me.castShadow = false; } else me.castShadow = me.userData.schaduw ?? me.castShadow;
+      });
+    }
     // Lagen erboven: geschaald vanaf hun vloer, van de oude naar de nieuwe hoogte.
     const nNu = lagen - act - 1, nVan = Math.max(0, G.vanLagen - act - 1);
     const s0 = nNu > 0 ? Math.max(0.02, nVan / nNu) : 1;
@@ -1379,19 +1522,19 @@ function Scene(props: SceneProps) {
     if (bovenRef.current) {
       bovenRef.current.scale.y = s;
       bovenRef.current.position.y = lift + y0 * (1 - s);
-      bovenRef.current.visible = zicht > 0.01;
+      bovenRef.current.visible = dekZicht > 0.01;
     }
     // Dak: rijdt van de oude dakhoogte naar de nieuwe met een sprongetje, of valt
     // er van boven op als het een ander dak is (bij een ander woningtype rijdt het mee).
     const rit = (G.vanLagen - lagen) * FH * (1 - b);
     const sprong = G.nieuwDak ? 6 * Math.pow(1 - b, 2) : Math.sin(Math.PI * b) * 1.4 * (G.vanLagen !== lagen && !G.typeWissel ? 1 : 0);
-    if (dakRef.current) { dakRef.current.position.y = lift * 1.3 + rit + sprong; dakRef.current.visible = zicht > 0.01; }
-    const nuTransparant = zicht < 0.999;
+    if (dakRef.current) { dakRef.current.position.y = lift * 1.3 + rit + sprong; dakRef.current.visible = dekZicht > 0.01; }
+    const nuTransparant = dekZicht < 0.999;
     for (const m of vaagMats) {
-      m.opacity = zicht;
+      m.opacity = dekZicht;
       // A faded wall must stop writing depth: at opacity 0 it was still there for the depth test,
       // and hid the damp band and the smell in the rooms behind the cut front wall (Brent, 24-11-2026).
-      m.depthWrite = zicht > 0.98;
+      m.depthWrite = dekZicht > 0.98;
       if (nuTransparant !== transparant.current) { m.transparent = nuTransparant; m.needsUpdate = true; }
     }
     transparant.current = nuTransparant;
@@ -1400,7 +1543,10 @@ function Scene(props: SceneProps) {
 
     // Binnenwanden zakken tot de snijhoogte, deurbladen met hen mee.
     // Nieuwe kamers: wanden, deuren en inrichting groeien uit de vloer.
-    const wandH = (HC + (H - HC) * zicht) * Math.max(0.001, wg);
+    // In a section they stand at full height: there the roof is on, and you look into the room from the side.
+    const wandZicht = ds ? 1 : zicht;
+    zichtRef.current = wandZicht;
+    const wandH = (HC + (H - HC) * wandZicht) * Math.max(0.001, wg);
     if (binnenRef.current) binnenRef.current.scale.y = wandH / H;
     if (bladenRef.current) bladenRef.current.scale.y = Math.min(2.05, wandH) / 2.05;
     if (inrichtingRef.current) {
@@ -1419,10 +1565,11 @@ function Scene(props: SceneProps) {
     labelPos.forEach((p, i) => {
       const el = labels.current[i];
       if (!el) return;
-      v.copy(p).project(cam);
+      v.copy(p).project(filmCam.current ? persp : cam);
       const x = ((v.x + 1) / 2) * size.width, y = ((1 - v.y) / 2) * size.height;
       el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%)`;
-      el.style.opacity = String(o * wg);
+      // Under a roof that is still on (cut open from a point), the room names wait.
+      el.style.opacity = String(o * wg * (vanuit && dekZicht > 0 ? 0 : 1));
     });
 
     const beweegt = focusBeweegt || vervaagStraten() || draait || (straatHoek.current !== 0 && straatHoek.current !== 1) || G.wNu !== w || [A.o, A.cam, A.act, G.bouw, G.wand].some((tw) => tw.start < 0 || tw.nu !== tw.naar);
