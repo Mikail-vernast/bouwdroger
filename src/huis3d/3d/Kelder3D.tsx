@@ -225,7 +225,7 @@ const STUKKEN = [REK, WERKBANK, KETEL, DIEPVRIES, WIJNREK, DOZEN];
  * the cut would slice them), clear of the stair and its foot, and out of the far corners,
  * where the mould shows. Each piece takes the free spot nearest the middle of its wall.
  */
-function inrichten(B: Bouwer, w: number, l: number, hoek: Hoek, trap: Trap, yf: number) {
+function plaatsStukken(w: number, l: number, hoek: Hoek, trap: Trap) {
   const voorNabij = hoek.kant === "voor", rechtsNabij = hoek.zij === "rechts";
   const muren: Muur[] = [
     { as: "x", vast: 0, binnen: 1, lengte: w, ver: voorNabij },
@@ -242,7 +242,7 @@ function inrichten(B: Bouwer, w: number, l: number, hoek: Hoek, trap: Trap, yf: 
   // The stair, with room to walk round it, and a metre free at its foot.
   const voet = trap.richting > 0 ? { x0: trap.x - 1, x1: trap.x, z0: trap.z, z1: trap.z + trap.l } : { x0: trap.x + trap.w, x1: trap.x + trap.w + 1, z0: trap.z, z1: trap.z + trap.l };
   const bezet: Rechthoek[] = [{ x0: trap.x - 0.25, x1: trap.x + trap.w + 0.25, z0: trap.z - 0.25, z1: trap.z + trap.l + 0.25 }, voet];
-  const rnd = toeval(7);
+  const gekozen: { stuk: (typeof STUKKEN)[number]; m: Muur; u: number; vak: Rechthoek }[] = [];
   for (const stuk of STUKKEN) {
     let keus: { m: Muur; u: number } | null = null;
     for (const m of muren) {
@@ -260,6 +260,24 @@ function inrichten(B: Bouwer, w: number, l: number, hoek: Hoek, trap: Trap, yf: 
     if (!keus) continue;
     const { m, u } = keus;
     bezet.push(vak(m, u - 0.12, u + stuk.L + 0.12, 0, stuk.D + 0.1));
+    gekozen.push({ stuk, m, u, vak: vak(m, u, u + stuk.L, 0, stuk.D) });
+  }
+  return { gekozen, plek, vak };
+}
+
+/**
+ * The floor the cellar's contents stand on (x/z rectangles), for effects that must keep clear
+ * of them, like the water damage simulator's burst pipe.
+ */
+export function kelderBezet(w: number, l: number, hoek: Hoek, trappen: readonly Trap[]): { vak: Rechthoek }[] {
+  const trap: Trap = { ...kelderTrap(trappen, w), richting: hoek.zij === "rechts" ? -1 : 1 };
+  return plaatsStukken(w, l, hoek, trap).gekozen.map((g) => ({ vak: g.vak }));
+}
+
+function inrichten(B: Bouwer, w: number, l: number, hoek: Hoek, trap: Trap, yf: number) {
+  const { gekozen, plek, vak } = plaatsStukken(w, l, hoek, trap);
+  const rnd = toeval(7);
+  for (const { stuk, m, u } of gekozen) {
     const blok = (mat: string, u0: number, u1: number, n0: number, n1: number, y0: number, y1: number) => {
       const r = vak(m, u + u0, u + u1, n0, n1);
       B.blok(mat, r.x0, r.x1, yf + y0, yf + y1, r.z0, r.z1);

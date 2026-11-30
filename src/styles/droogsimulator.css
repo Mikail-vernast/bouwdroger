@@ -2429,3 +2429,7 @@
 @media (max-width:380px){
   .ds-wst-t small{display:none}
 }
+/* a storey that doesn't fit the cause: there, but out of reach */
+.ds-sim .ds-wst button:disabled{opacity:.38;cursor:not-allowed;box-shadow:none;background:rgba(255,255,255,.55)}
+.ds-sim .ds-wst button:disabled:hover{transform:none}
+.ds-wst button:disabled .w{fill:rgba(20,20,20,.12)}

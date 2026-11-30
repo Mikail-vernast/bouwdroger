@@ -5,6 +5,7 @@ import { CONTACT } from "@/lib/site";
 import { useCopy, useTaal } from "@/i18n/useTaal";
 import { COPY, heeftHerstel, type Antwoorden, type Keuze } from "./WaterschadeAanvraag.copy";
 import { berichtVoorPortaal } from "./waterschadeBericht";
+import { kanOp, passend } from "./waterschadeScene";
 import { HerstelIcoon, NatIcoon, RuimteIcoon, SchimmelIcoon, VerdiepIcoon, WaterStaatIcoon } from "./waterschadeIconen";
 
 /**
@@ -155,7 +156,7 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig }: Pr
   const doorTimer = useRef<number | null>(null);
   useEffect(() => () => { if (doorTimer.current) window.clearTimeout(doorTimer.current); }, []);
   const kiesOorzaak = (k: Keuze["oorzaak"]) => {
-    setA((p) => ({ ...p, oorzaak: k, hersteld: heeftHerstel(k) ? p.hersteld : null }));
+    setA((p) => ({ ...p, oorzaak: k, plekken: passend(k, p.plekken), hersteld: heeftHerstel(k) ? p.hersteld : null }));
     if (doorTimer.current) window.clearTimeout(doorTimer.current);
     doorTimer.current = window.setTimeout(() => setScherm(1), 280);
   };
@@ -214,10 +215,11 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig }: Pr
     vorm: "vier" | "drie" | "twee",
     meer = false,
     sub?: Partial<Record<K, string>>,
+    uit?: (k: K) => boolean,
   ) => (
     <div className={`ds-wst ds-wst--${vorm}`} role={meer ? "group" : "radiogroup"} aria-label={label}>
       {(Object.keys(opties) as K[]).map((k) => (
-        <button key={k} type="button" role={meer ? "checkbox" : "radio"} aria-checked={aan(k)} className={aan(k) ? "on" : undefined} onClick={() => klik(k)}>
+        <button key={k} type="button" role={meer ? "checkbox" : "radio"} aria-checked={aan(k)} disabled={uit?.(k)} className={aan(k) ? "on" : undefined} onClick={() => klik(k)}>
           <span className="ds-wst-ico">{icoon(k)}</span>
           <span className="ds-wst-t">
             <b>{opties[k]}</b>
@@ -264,7 +266,8 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig }: Pr
             <h2>{t.s1Kop}</h2>
             <div className="ds-kaart">
               <div className="ds-kaart-kop">{t.waarVraag}</div>
-              {tegels(t.plekken, (k) => a.plekken.includes(k), (k) => wissel("plekken", k), t.waarVraag, (k) => <VerdiepIcoon laag={k} />, "vier", true)}
+              {tegels(t.plekken, (k) => a.plekken.includes(k), (k) => wissel("plekken", k), t.waarVraag, (k) => <VerdiepIcoon laag={k} />, "vier", true, undefined, (k) => !kanOp(a.oorzaak, k))}
+              {a.oorzaak && t.plekNoot[a.oorzaak] && <p className="ds-ws-noot">{t.plekNoot[a.oorzaak]}</p>}
               <div className="ds-kaart-kop ds-ws-sub">{t.ruimtesVraag}</div>
               {tegels(t.ruimtes, (k) => a.ruimtes === k, (k) => zet("ruimtes", k), t.ruimtesVraag, (k) => <RuimteIcoon aantal={k} />, "drie")}
             </div>

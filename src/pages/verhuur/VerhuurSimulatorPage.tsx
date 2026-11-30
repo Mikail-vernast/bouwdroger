@@ -6,6 +6,7 @@ import IsoHouseAuto from "@/components/simulator/IsoHouseAuto";
 import WaterschadeAanvraag from "@/components/simulator/WaterschadeAanvraag";
 import type { Antwoorden as WsAntwoorden } from "@/components/simulator/WaterschadeAanvraag.copy";
 import { BLUS_OPEN, DAK_OPEN, lekKamer, OVERSTROMING_OPEN } from "@/components/simulator/waterschade/plaatsing";
+import { passend, wsScene } from "@/components/simulator/waterschadeScene";
 
 // The cause animation lives in the 3D chunk (it pulls in three.js): only loaded once a cause is picked.
 const OorzaakEffect = lazy(() => import("@/components/simulator/waterschade/OorzaakEffect"));
@@ -222,8 +223,10 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   // Bij waterschade is er geen woningvraag: het huis is een gewone halfopen woning, met een
   // zolder erbij als die nat is. De keuzes van de werf-flow blijven onaangeroerd.
   const wsPlekken = soort === "water" ? ws?.plekken ?? [] : [];
+  // Only the storeys that fit the cause count (waterschadeScene.ts): the form greys out the rest.
+  const wsPassend = soort === "water" ? passend(ws?.oorzaak ?? null, wsPlekken) : [];
   const huis: State = soort === "water"
-    ? { ...s, woning: "halfopen", dak: "zadeldak", verdiepingen: wsPlekken.includes("zolder") ? 3 : 2, kamers: [] }
+    ? { ...s, woning: "halfopen", dak: "zadeldak", verdiepingen: wsPassend.includes("zolder") ? 3 : 2, kamers: [] }
     : s;
   const antwoorden = volledig(huis, wat);
   const woning = antwoorden.woning;
@@ -479,20 +482,17 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
             : t.kop.aanHetWerk(aantalToestellen),
     },
   ][stap];
-  /** De verdieping die het huis bij waterschade toont: de hoogste natte (kelder = gelijkvloers). */
-  const wsVerd = wsPlekken.includes("zolder") ? lagen - 1 : wsPlekken.includes("verdieping") ? 1 : 0;
   /**
-   * A picked cause plays its animation in the house, on the storey where that cause happens (a
-   * leak: the bathroom; a roof: the top storey). The house stays there when the visitor ticks
-   * other storeys: the answers that follow (no water any more, repaired) play in that animation,
-   * and the ticked storeys go into the request. Only without an animation does the house follow them.
+   * Waterschade: the house opens on the storey the visitor ticked last, and the cause plays there
+   * (waterschadeScene.ts). Without a tick, the cause's own storey: a leak in the bathroom's storey,
+   * a flood and a fire on the ground floor, a roof under the roof. Ticking the cellar gives the
+   * house its cellar.
    */
   const wsOorzaak = soort === "water" ? ws?.oorzaak ?? null : null;
   const metEffect = wsOorzaak === "lek" || wsOorzaak === "overstroming" || wsOorzaak === "bluswater" || wsOorzaak === "dak";
-  // A leak plays in the bathroom's storey; a flood and a fire on the ground floor; a broken roof
-  // right under it, on the top storey.
-  const effectVerd = wsOorzaak === "lek" ? lekKamer(kamers)?.verdieping ?? 0 : wsOorzaak === "dak" ? lagen - 1 : 0;
-  const wsToonVerd = metEffect ? effectVerd : wsPlekken.length ? wsVerd : effectVerd;
+  const wsStandaard = wsOorzaak === "lek" ? lekKamer(kamers)?.verdieping ?? 0 : 0;
+  const scene = wsScene(wsOorzaak, wsPassend, wsStandaard);
+  const wsToonVerd = scene.verdieping;
   // A flood, a fire and a storm start outside with the house closed (the rising water; the fire
   // and the fire brigade; the tiles blowing off), then the house opens on the damage. The effect
   // follows the same clock.
@@ -506,7 +506,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
     return () => window.clearTimeout(id);
   }, [wsOorzaak, buitenEerst]);
   const stageKop = soort === "water"
-    ? { eyebrow: t.wsStage.eyebrow, titel: wsPlekken.length ? t.wsStage.nat(wsPlekken.map((p) => t.wsStage.plek[p]).join(" en ")) : t.wsStage.leeg }
+    ? { eyebrow: t.wsStage.eyebrow, titel: wsPassend.length ? t.wsStage.nat(wsPassend.map((p) => t.wsStage.plek[p]).join(" en ")) : t.wsStage.leeg }
     : kop;
 
   /** De lagen van deze fase; zonder lagen valt de diktevraag (stap 4) weg. */
@@ -939,8 +939,9 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                 openingen={plan.openingen}
                 trappen={plan.trappen}
                 ramen={plan.ramen}
-                open={soort === "water" ? wsPlekken.length > 0 || wsOorzaak === "lek" || (buitenEerst !== null && stormOpen) : (stap >= 2 && !(stap === 4 && filmKlaar)) || (stap === 1 && toonPlan)}
+                open={soort === "water" ? wsPassend.length > 0 || wsOorzaak === "lek" || (buitenEerst !== null && stormOpen) : (stap >= 2 && !(stap === 4 && filmKlaar)) || (stap === 1 && toonPlan)}
                 actief={soort === "water" ? wsToonVerd : stap === 4 ? toonVerd : stap === 1 ? verd : 0}
+                kelder={soort === "water" && scene.kelder}
                 plaatsingen={filmKlaar ? GEEN_PLAATSINGEN : plaatsingen}
                 werkend={stap === 4 && !!resultaat && !filmKlaar}
                 materiaal={stap === 4 && filmKlaar ? { ...materiaal, vocht: 0 } : materiaal}

@@ -61,6 +61,8 @@ export interface WaterschadeCopy {
   s1Kop: string;
   waarVraag: string;
   plekken: Record<Keuze["plek"], string>;
+  /** Why some storeys are greyed out for this cause. */
+  plekNoot: Partial<Record<Keuze["oorzaak"], string>>;
   ruimtesVraag: string;
   ruimtes: Record<Keuze["ruimtes"], string>;
   natVraag: string;
@@ -127,6 +129,7 @@ export const COPY: Copy<WaterschadeCopy> = {
     s1Kop: "Waar is het nat?",
     waarVraag: "Op welke verdieping?",
     plekken: { kelder: "Kelder", gelijkvloers: "Gelijkvloers", verdieping: "Verdieping", zolder: "Zolder" },
+    plekNoot: { overstroming: "Bij een overstroming komt het water van onderen binnen.", dak: "Bij een daklek komt het water binnen onder het dak.", bluswater: "Bluswater komt via de ramen binnen, niet in de kelder." },
     ruimtesVraag: "Hoeveel ruimtes?",
     ruimtes: { "1": "1 ruimte", "2-3": "2 tot 3", "4+": "4 of meer" },
     natVraag: "Wat is er nat?",
@@ -190,6 +193,7 @@ export const COPY: Copy<WaterschadeCopy> = {
     s1Kop: "Où est-ce humide ?",
     waarVraag: "À quel niveau ?",
     plekken: { kelder: "Cave", gelijkvloers: "Rez-de-chaussée", verdieping: "Étage", zolder: "Grenier" },
+    plekNoot: { overstroming: "Lors d'une inondation, l'eau entre par le bas.", dak: "Avec une fuite de toiture, l'eau entre sous le toit.", bluswater: "L'eau d'extinction entre par les fenêtres, pas dans la cave." },
     ruimtesVraag: "Combien de pièces ?",
     ruimtes: { "1": "1 pièce", "2-3": "2 à 3", "4+": "4 ou plus" },
     natVraag: "Qu'est-ce qui est mouillé ?",
@@ -253,6 +257,7 @@ export const COPY: Copy<WaterschadeCopy> = {
     s1Kop: "Where is it wet?",
     waarVraag: "On which floor?",
     plekken: { kelder: "Basement", gelijkvloers: "Ground floor", verdieping: "Upper floor", zolder: "Attic" },
+    plekNoot: { overstroming: "In a flood, the water comes in from below.", dak: "With a roof leak, the water comes in under the roof.", bluswater: "Firefighting water comes in through the windows, not in the cellar." },
     ruimtesVraag: "How many rooms?",
     ruimtes: { "1": "1 room", "2-3": "2 to 3", "4+": "4 or more" },
     natVraag: "What is wet?",
