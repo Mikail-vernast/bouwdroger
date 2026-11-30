@@ -217,6 +217,8 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
     er een veld voor heeft, reist het mee met de order.
   */
   const [stroom, setStroom] = useState<Stroom | null>(null);
+  /** Gsm: welk deelscherm van stap 4 — per laag één, daarna verwarming en stroom. */
+  const [deel3, setDeel3] = useState(0);
   /*
     Stap 2 vraagt drie dingen (oppervlakte, verdiepingen, ruimtes). Op een gsm past
     dat niet onder elkaar: de ruimtelijst stond er als een naamloze strook onderaan.
@@ -372,6 +374,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   const naar = (n: number) => {
     setStap(n);
     setDeel(0);
+    setDeel3(0);
     setToonPlan(false);
     // De verdieping die de bezoeker bij de ruimtes koos, blijft in beeld tot het droogplan;
     // daar kiest de film. Terug naar het gelijkvloers liet zijn kamers boven verdwenen lijken.
@@ -543,7 +546,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                   {/* Alleen de lagen die de bezoeker aanduidde. De bannervorm (foto over de
                       volle breedte) is voor het eigen scherm op gsm; onder de keuze op
                       desktop blijft elke laag een rij. */}
-                  {faseLagen.map((laag) => (
+                  {(samen ? faseLagen : faseLagen.slice(deel3, deel3 + 1)).map((laag) => (
                     <LaagKaart
                       key={laag}
                       laag={laag}
@@ -571,7 +574,8 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
       een kaart die groen stond — wie niets doet, heeft hier het juiste antwoord.
     */
     : stap === 2 ? { ok: samen ? !!drogen && !!wat : !!drogen, label: t.volgende }
-    : stap === 3 ? { ok: !!wat, label: t.toonPlan, melding: wat ? undefined : faseLagen.length > 1 ? t.minstensEen : t.nietsNat }
+    /* Op gsm heeft stap 4 deelschermen: pas op het laatste staat "toon mijn droogplan". */
+    : stap === 3 ? { ok: !!wat, label: gsm && deel3 < faseLagen.length + 1 ? t.volgende : t.toonPlan, melding: wat ? undefined : faseLagen.length > 1 ? t.minstensEen : t.nietsNat }
     : { ok: true, label: t.volgende };
 
   // Weergave volgens de klant (TVAC/HTVA); de prijs zelf blijft die van de catalogus.
@@ -859,13 +863,15 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
 
               {stap === 3 && (
                 <>
-                  {/* Op gsm staat de dikte hier; op desktop stond ze al bij de keuze. */}
-                  {!samen && (
+                  {/*
+                    Op gsm staat de dikte hier, één laag per scherm: wie chape én
+                    pleister droogt, zet eerst de chape en gaat dan door naar de
+                    pleister. Samen op één scherm werd een lijst om door te scrollen.
+                    Op desktop stond de dikte al bij de keuze.
+                  */}
+                  {!samen && deel3 < faseLagen.length && (
                     <>
                       <h2>{t.s4Kop}</h2>
-                      <p className="ds-sub">
-                        {faseLagen.length > 1 ? t.perLaag : t.eenLaag}{t.weetNiet}
-                      </p>
                       {diktePaneel}
                     </>
                   )}
@@ -882,6 +888,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                     antwoord dat hij al gegeven had. Antwoordt hij niet, dan rekent
                     `verwarmd` met wat bij die fase hoort.
                   */}
+                  {(samen || deel3 === faseLagen.length) && (
                   <div className="ds-kaart ds-stroom">
                     <div className="ds-dikte-kop">{t.warmKop}</div>
                     <div className="ds-stroomset" role="radiogroup" aria-label={t.warmKop}>
@@ -899,6 +906,8 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                       </button>
                     </div>
                   </div>
+                  )}
+                  {(samen || deel3 === faseLagen.length + 1) && (
                   <div className="ds-kaart ds-stroom">
                     <div className="ds-dikte-kop">{t.stroomKop}</div>
                     {/*
@@ -928,6 +937,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                     </div>
                     {stroom === "geen" && <p className="ds-stroom-let">{t.stroomWaarschuwing}</p>}
                   </div>
+                  )}
                 </>
               )}
 
@@ -1002,7 +1012,12 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
               <button className={stap === 4 && resultaat ? "ds-rond" : "ds-back"} type="button" aria-label={t.terug}
                 // De eerste vraag heeft geen vorige: de knop houdt zijn plaats, zodat de balk niet verspringt.
                 style={stap === 0 ? { visibility: "hidden" } : undefined}
-                onClick={() => (stap === 0 ? undefined : ruimteScherm ? setDeel(0) : naar(terug))}>
+                onClick={() =>
+                  stap === 0 ? undefined
+                  : ruimteScherm ? setDeel(0)
+                  : gsm && stap === 3 && deel3 > 0 ? setDeel3(deel3 - 1)
+                  : naar(terug)
+                }>
                 {stap === 4 && resultaat ? (
                   <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 4l-6 6 6 6" /></svg>
                 ) : (
@@ -1022,7 +1037,11 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                   maar wie de knop zoekt moet hem op elke stap op dezelfde plek vinden. */}
               {stap < 4 ? (
                 <button className="ds-next" type="button" disabled={!volgende.ok}
-                  onClick={() => (gsm && stap === 1 && deel === 0 ? setDeel(1) : naar(verder))}>
+                  onClick={() =>
+                    gsm && stap === 1 && deel === 0 ? setDeel(1)
+                    : gsm && stap === 3 && deel3 < faseLagen.length + 1 ? setDeel3(deel3 + 1)
+                    : naar(verder)
+                  }>
                   {volgende.label}
                 </button>
               ) : resultaat ? (
@@ -1219,10 +1238,16 @@ const VerhuurSimulatorPage = () => <DroogSimulator soort="werf" />;
 
 function Foto({ sleutel, children }: { sleutel: FotoSleutel; children: ReactNode }) {
   const src = fotoVoor(sleutel);
+  const desktopSrc = sleutel.startsWith("woning-") ? `/simulator/${sleutel}-foto-v1.webp` : null;
   // De woningkaarten zijn het eerste wat je ziet: niet lazy (dat stelt ze uit tot na de
   // layout, met lage prioriteit) maar meteen en met voorrang. React 18 kent
   // fetchPriority nog niet als prop, vandaar de attribuutnaam in kleine letters.
-  return src ? <img className="ds-foto" src={src.replace(/\.webp$/, "-640.webp")} srcSet={fotoSrcSet(src)} sizes="(max-width: 899px) 45vw, 22vw" alt="" decoding="async" {...{ fetchpriority: "high" }} /> : <>{children}</>;
+  return src ? (
+    <picture>
+      {desktopSrc && <source media="(min-width: 900px)" srcSet={`${desktopSrc.replace(/\.webp$/, "-640.webp")} 640w, ${desktopSrc} 1448w`} sizes="22vw" />}
+      <img className="ds-foto" src={src.replace(/\.webp$/, "-640.webp")} srcSet={fotoSrcSet(src)} sizes="(max-width: 899px) 45vw, 22vw" alt="" decoding="async" {...{ fetchpriority: "high" }} />
+    </picture>
+  ) : <>{children}</>;
 }
 
 /** "Gelijkvloers", "+ 1 verdiep", "+ 2 verdiepen + zolder" — what n bouwlagen mean under this roof. */

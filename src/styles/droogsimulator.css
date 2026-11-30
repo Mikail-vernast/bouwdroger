@@ -3198,3 +3198,14 @@
    uitweg het zwaarste element van de kaart. */
 .ds-dk-niet.on{background:#fff;box-shadow:inset 0 0 0 1.5px var(--wl);color:var(--ink)}
 .ds-dk-niet.on .vink{background:var(--ok);color:#fff;box-shadow:none}
+/* De vraag van dit scherm stond in een containerregel voor stap 3 op display:none
+   (die hoorde bij de oude fasevraag): op een gsm zag je geen titel meer. Die regel
+   staat op `.ds-sim[data-stap="2"] .ds-body h2`, dus dit moet even zwaar wegen. */
+.ds-sim[data-stap="2"] .ds-drogen-vak h2{display:block}
+/* Gsm, één laag per scherm: de inhoud begint bovenaan in plaats van in het midden
+   van een kaart die het hele scherm vult. */
+@media (max-width:899px){
+  .ds-sim[data-stap="3"] .ds-laagk-inh{justify-content:flex-start;gap:10px;padding:14px 14px 16px}
+  .ds-sim[data-stap="3"] .ds-laagk{align-items:stretch}
+  .ds-sim[data-stap="3"] .ds-kaart .ds-opp-schaal,.ds-sim[data-stap="3"] .ds-ware-schaal{display:flex}
+}
