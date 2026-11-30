@@ -1,34 +1,33 @@
-import type { Kamer } from "@/huis3d/woning";
+import type { Kamer, Vak, Wand } from "@/huis3d/woning";
+import { muurVan, type Muur } from "@/huis3d/3d/interieur/plaatsing";
 
 /*
   Where a cause of water damage happens in the 3D house. Pure: rooms in, metres out,
   so it can be tested without three.js.
 
   The camera looks at the house from a corner (`hoek`). In the opened storey the walls
-  nearest the camera are cut away, so an effect against a wall belongs on one of the two
-  far walls: the back wall seen from the front, the left wall seen from the right.
+  nearest the camera are cut away, so an effect in a wall belongs in one of the two far
+  walls: the back wall seen from the front, the left wall seen from the right.
+
+  Positions use the house's own wall frame (muurVan, the same one the furniture is placed
+  with): u along the wall, n into the room, n0 = the painted wall face. So the hole sits
+  exactly in the wall, not a few centimetres in front of it.
 */
 
 export interface Hoekzicht { kant: "voor" | "achter"; zij: "links" | "rechts" }
 
-/** The leak: a pipe along a far wall that bursts, a puddle that spreads, a wall that soaks up. */
+/** The leak: a hole broken into a far wall, with the burst pipe inside it. */
 export interface LekPlek {
   kamer: Kamer;
-  /** The wall the pipe runs along: "z" = parallel to the facade (back or front wall), "x" = a side wall. */
-  as: "x" | "z";
-  /** The wall's position on the other axis (inner face), and the direction into the room (+1/-1). */
-  vast: number;
-  binnen: 1 | -1;
-  /** The pipe's span along the wall, and where along it it bursts. */
-  van: number;
-  tot: number;
-  bres: number;
+  muur: Muur;
+  /** Centre of the hole along the wall (m from the wall's start). */
+  u: number;
 }
 
 /** Rooms where a leaking pipe is believable, best first. */
 const NATTE_KAMERS = ["Badkamer", "Wasplaats", "Keuken", "Toilet"];
 
-/** The room a leak plays in: a bathroom if the house has one, else another wet room, else any room. */
+/** The room a leak plays in: a bathroom if the storey has one, else another wet room, else any room. */
 export function lekKamer(kamers: Kamer[]): Kamer | null {
   for (const naam of NATTE_KAMERS) {
     const k = kamers.find((x) => x.naam === naam);
@@ -37,37 +36,58 @@ export function lekKamer(kamers: Kamer[]): Kamer | null {
   return kamers.find((x) => x.soort !== "circulatie") ?? null;
 }
 
-/** Inner face offset: rooms are drawn on the wall axes, half an interior wall stands in the room. */
-const WAND = 0.07;
+/** Half the width of the broken-out patch, and how far into the room it must stay clear. */
+export const GAT_HALF = 0.34;
+const VRIJ_DIEP = 0.75;
 
-export function lekPlek(kamer: Kamer, hoek: Hoekzicht): LekPlek {
-  const achterZ = hoek.kant === "voor" ? kamer.z : kamer.z + kamer.l;
-  const zijX = hoek.zij === "rechts" ? kamer.x : kamer.x + kamer.w;
-  // Never along the wall with the fittings (bath, sink unit): the pipe would run through them.
-  // Otherwise the longer far wall: more pipe, more room for the puddle.
-  const zWand = hoek.kant === "voor" ? "achter" : "voor";
-  const xWand = hoek.zij === "rechts" ? "links" : "rechts";
-  const langs = kamer.inrichting === zWand ? false : kamer.inrichting === xWand ? true : kamer.w >= kamer.l * 0.8;
-  if (langs) {
-    const binnen = hoek.kant === "voor" ? 1 : -1;
-    const van = kamer.x + 0.25, tot = kamer.x + kamer.w - 0.25;
-    return { kamer, as: "z", vast: achterZ + binnen * WAND, binnen, van, tot, bres: van + (tot - van) * 0.55 };
+const overlap = (a: Vak, b: Vak) => a.x0 < b.x1 && a.x1 > b.x0 && a.z0 < b.z1 && a.z1 > b.z0;
+
+/** The spot along wall `m` with nothing standing in front of it, nearest the middle; null if none. */
+export function vrijePlek(m: Muur, meubels: { vak: Vak }[]): number | null {
+  const vak = (u: number): Vak => {
+    const a = m.p(u - GAT_HALF, m.n0), b = m.p(u + GAT_HALF, m.n0 + VRIJ_DIEP);
+    return { x0: Math.min(a[0], b[0]), x1: Math.max(a[0], b[0]), z0: Math.min(a[1], b[1]), z1: Math.max(a[1], b[1]) };
+  };
+  let beste: number | null = null;
+  for (let u = GAT_HALF + 0.1; u <= m.L - GAT_HALF - 0.1 + 1e-6; u += 0.05) {
+    if (meubels.some((x) => overlap(vak(u), x.vak))) continue;
+    if (beste === null || Math.abs(u - m.L / 2) < Math.abs(beste - m.L / 2)) beste = u;
   }
-  const binnen = hoek.zij === "rechts" ? 1 : -1;
-  const van = kamer.z + 0.25, tot = kamer.z + kamer.l - 0.25;
-  return { kamer, as: "x", vast: zijX + binnen * WAND, binnen, van, tot, bres: van + (tot - van) * 0.5 };
+  return beste;
 }
 
-/** The timeline of the leak in seconds: how hard it sprays, how far the water has spread. */
+export function lekPlek(kamer: Kamer, hoek: Hoekzicht, meubels: { vak: Vak }[], w: number, l: number): LekPlek {
+  const zWand: Wand = hoek.kant === "voor" ? "achter" : "voor";
+  const xWand: Wand = hoek.zij === "rechts" ? "links" : "rechts";
+  // Never the wall with the fittings (bath, sink unit); then the longer far wall first.
+  const muren = [zWand, xWand]
+    .filter((wand) => wand !== kamer.inrichting)
+    .map((wand) => muurVan(kamer, wand, w, l))
+    .sort((a, b) => b.L - a.L);
+  if (!muren.length) muren.push(muurVan(kamer, zWand, w, l));
+  for (const m of muren) {
+    const u = vrijePlek(m, meubels);
+    if (u !== null) return { kamer, muur: m, u };
+  }
+  return { kamer, muur: muren[0], u: muren[0].L / 2 };
+}
+
+const ss = (a: number, b: number, x: number) => {
+  const k = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return k * k * (3 - 2 * k);
+};
+
+/** The moment the pipe bursts, in seconds after the house stands open. */
+export const BARST = 0.7;
+
+/** The timeline of the leak in seconds: how hard it sprays, how far the water has got. */
 export function lekTijdlijn(t: number, hersteld: boolean) {
-  const ss = (a: number, b: number, x: number) => {
-    const k = Math.min(1, Math.max(0, (x - a) / (b - a)));
-    return k * k * (3 - 2 * k);
-  };
-  // 0-0,6 s nothing (the house opens), then the pipe bursts, sprays for a few seconds and
-  // settles into a steady trickle. A repaired leak stops; the damage stays.
-  const straal = ss(0.6, 1.1, t) * (1 - ss(4.5, 6.5, t) * (hersteld ? 1 : 0.7));
-  const plas = ss(0.9, 7, t);
-  const muur = ss(1.4, 9, t);
-  return { straal, plas, muur };
+  // The pipe bursts, sprays hard for a few seconds and settles into a steady flow.
+  // A repaired leak stops; the damage stays.
+  const straal = ss(BARST, BARST + 0.25, t) * (1 - ss(5, 7, t) * (hersteld ? 1 : 0.55));
+  /** How far the water running down the wall has reached (0 = at the hole, 1 = the floor). */
+  const loop = ss(BARST + 0.1, BARST + 1.3, t);
+  const plas = ss(BARST + 0.6, 8, t);
+  const muur = ss(BARST + 0.4, 10, t);
+  return { straal, loop, plas, muur };
 }

@@ -84,3 +84,53 @@ void main() {
   gl_FragColor = vec4(kleur, (nat * donker + rand2 * 0.22) * uZicht);
 }
 `;
+
+/**
+ * Water running down a wall from a hole to the floor: a band that widens as it falls, with
+ * thin bright rivulets sliding down it. `uReik` 0..1 is how far down the front has got,
+ * `uSterk` how much water there is. The plane's top edge is the bottom of the hole.
+ */
+export const STROOM_FRAG = /* glsl */ `
+uniform float uTijd, uSterk, uReik, uZicht;
+uniform vec2 uMaat;
+varying vec2 vUv;
+${RUIS}
+void main() {
+  vec2 p = vUv * uMaat;
+  float val = uMaat.y - p.y;
+  if (val > uReik * uMaat.y + (ruis(vec2(p.x * 9.0, 2.0)) - 0.5) * 0.06) discard;
+  float slinger = (ruis(vec2(p.y * 2.6, 1.7)) - 0.5) * 0.12;
+  float half_ = 0.035 + val * 0.11;
+  float dx = abs(p.x - uMaat.x * 0.5 + slinger);
+  float band = 1.0 - smoothstep(half_ * 0.45, half_, dx);
+  float straal = smoothstep(0.5, 0.92, ruis(vec2(p.x * 42.0, p.y * 1.6 + uTijd * 4.2)));
+  float straal2 = smoothstep(0.62, 0.95, ruis(vec2(p.x * 23.0 + 5.0, p.y * 2.4 + uTijd * 2.7)));
+  float glim = max(straal, straal2 * 0.7);
+  float alpha = band * (0.3 + glim * 0.65) * uSterk * uZicht;
+  if (alpha < 0.01) discard;
+  vec3 kleur = mix(vec3(0.50, 0.63, 0.74), vec3(0.97, 0.99, 1.0), glim);
+  gl_FragColor = vec4(kleur, alpha);
+}
+`;
+
+/** The back of the broken-out patch: rough brick and mortar in shadow, darker towards the top. */
+export const GAT_FRAG = /* glsl */ `
+uniform vec2 uMaat;
+uniform float uNat;
+varying vec2 vUv;
+${RUIS}
+void main() {
+  vec2 p = vUv * uMaat;
+  vec2 b = vec2(p.x / 0.22 + (mod(floor(p.y / 0.065), 2.0)) * 0.5, p.y / 0.065);
+  vec2 f = fract(b);
+  // Mortar joints: about 1 cm, on a 22 x 6,5 cm brick.
+  float voeg = max(1.0 - smoothstep(0.03, 0.06, f.x), 1.0 - smoothstep(0.1, 0.18, f.y));
+  vec3 steen = mix(vec3(0.46, 0.30, 0.24), vec3(0.58, 0.40, 0.31), ruis(floor(b) * 3.1));
+  steen *= 0.85 + ruis(p * 40.0) * 0.25;
+  vec3 kleur = mix(steen, vec3(0.62, 0.60, 0.56), voeg);
+  // Shadow from the lip above, and soaked darker where the water came out.
+  kleur *= 0.55 + 0.45 * smoothstep(1.0, 0.25, vUv.y);
+  kleur *= 1.0 - uNat * 0.35;
+  gl_FragColor = vec4(kleur, 1.0);
+}
+`;
