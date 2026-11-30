@@ -8,12 +8,10 @@ import type { Antwoorden as WsAntwoorden } from "@/components/simulator/Watersch
 import { materiaalVoor } from "@/huis3d/materiaal";
 import { voorlaadToestellen } from "@/huis3d/3d/modellen";
 import { budget3D, heeftStraat, straatBeelden, voorlaad } from "@/huis3d/3d/bestanden";
-import { Bouwfilm, FaseKnoppen, FaseRegels } from "@/components/simulator/Bouwfilm";
 import { DROOG_DUUR, FILM_START, FILM_WACHT, filmStatus, plaatsDuur, voortgangNa, type FilmPlan } from "@/huis3d/film";
 import { fotoSrcSet, fotoVoor, huisFoto, type FotoSleutel } from "@/components/simulator/fotos";
 import {
   FASE,
-  dakTekst,
   faseInTaal,
   watTekst,
   woningTekst,
@@ -22,7 +20,6 @@ import {
   maxKamersBijOppervlakte,
   MAX_VERDIEPINGEN,
   MIN_KAMERS,
-  LAGEN_PER_FASE,
   WONING,
   geschatteOppervlakte,
   isMaatwerk,
@@ -106,23 +103,15 @@ const GEEN_PLAATSINGEN: Plaatsing[] = [];
 // Bouwfase vóór Materiaal: hoe ver de werf staat, bepaalt welke lagen nog nat kunnen zijn.
 // De namen staan in de COPY (`stappen`), in dezelfde volgorde.
 const WONINGEN: Woning[] = ["rijwoning", "halfopen", "open", "appartement"];
-const DAKEN: Dak[] = ["zadeldak", "plat", "lessenaar"];
-/**
- * Echte foto's voor het dakscherm: een bestaande woning herkent de bezoeker sneller dan het
- * gerenderde huis, dat bij elk dak hetzelfde blijft. Zonder eigen foto: de render van de simulator.
- */
-const DAK_FOTO: Partial<Record<Dak, string>> = {
-  zadeldak: "/simulator/dakfoto-zadeldak.webp",
-  plat: "/simulator/dakfoto-plat.webp",
-};
 // Korte daknamen voor de keuzeknoppen (drie op een half paneel): `dakKort` in de COPY.
 const MATEN = SIZE_VALUES.map(Number);
 /**
- * The slider steps: only the catalogue sizes. The werf simulator has no "more than the
- * largest" stop, so every answer ends on a package that exists (see werfSimulator.test.ts).
+ * De grenzen van de schuif: de kleinste en de grootste catalogusmaat. Daartussen
+ * loopt ze per 10 m² — het antwoord valt altijd in een pakket dat bestaat, want
+ * `pakketMaat` rondt naar boven af naar de eerstvolgende maat (zie werfSimulator.test.ts).
  */
-const OPP_STAPPEN = MATEN.map(String);
 const GROOTSTE = MATEN[MATEN.length - 1] ?? 300;
+const KLEINSTE = MATEN[0] ?? 40;
 
 interface State extends Omit<SimAnswers, "woning" | "wat" | "fase" | "verwarmt" | "ruimtes"> {
   woning: Woning | null;
@@ -194,12 +183,39 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   /** Telt op bij "opnieuw afspelen", zodat de film van vooraf aan begint. */
   const [ronde, setRonde] = useState(0);
   /** de fase waar de bezoeker in stap 3 naar wijst; de film toont ze al voor ze gekozen is */
-  const [faseToon, setFaseToon] = useState<Fase | null>(null);
   // Stap 2: het huis gaat open zodra de bezoeker aan de indeling werkt, en
   // weer dicht bij bouwlagen of dak — dan wil hij de woning zien.
   const [toonPlan, setToonPlan] = useState(false);
-  /** Stap 2 heeft twee schermen: eerst het dak (foto's), dan de opbouw van de woning. */
+  /*
+    Wat de bezoeker in het veld typt staat even los van `size`: tussen "1" en "140"
+    door zou elk tussengetal al op een pakketmaat springen en het veld onder zijn
+    vingers veranderen. Pas bij blur of Enter wordt het de dichtstbijzijnde maat.
+  */
+  /*
+    De schuif liep over de catalogusmaten (40, 60, 100, 140, …): tussen 100 en 140
+    zat niets, terwijl een bezoeker "ongeveer 120" wil kunnen zetten. Nu loopt ze
+    per 10 m². Het exacte getal staat in `m2` en in beeld; `size` blijft de maat
+    van het pakket waarin dat getal past (snapOppervlakte), want dát rekent.
+  */
+  const [m2, setM2] = useState(() => Number(START.size));
+  const [getypt, setGetypt] = useState<string | null>(null);
+  /** De lagen waarvan de bezoeker de dikte zelf zette: hun keuze wordt groen. */
+  const [laagGezet, setLaagGezet] = useState<string[]>([]);
+  /*
+    Stap 2 vraagt drie dingen (oppervlakte, verdiepingen, ruimtes). Op een gsm past
+    dat niet onder elkaar: de ruimtelijst stond er als een naamloze strook onderaan.
+    Daar krijgt ze een eigen scherm met een eigen kop; op desktop blijft alles samen.
+  */
+  const [gsm, setGsm] = useState(false);
   const [deel, setDeel] = useState<0 | 1>(0);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 899px)");
+    const kijk = () => setGsm(mq.matches);
+    kijk();
+    mq.addEventListener("change", kijk);
+    return () => mq.removeEventListener("change", kijk);
+  }, []);
+  const ruimteScherm = gsm && stap === 1 && deel === 1;
   const root = useRef<HTMLDivElement>(null);
 
   const wat = s.fase ? watVoor(s.fase, s.pd, s.cd) : null;
@@ -333,9 +349,8 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   };
 
   const naar = (n: number) => {
-    // Terug naar stap 2 komt op de opbouw uit, niet opnieuw op het dak.
-    setDeel(n === 1 && stap > 1 ? 1 : 0);
     setStap(n);
+    setDeel(0);
     setToonPlan(false);
     setActief(0);
     setSeg(0);
@@ -344,21 +359,67 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   };
 
   // Een andere fase kan lagen toevoegen of wegnemen: wat volgt vanzelf (watVoor).
-  const kiesFase = (f: Fase) => setS((p) => ({ ...p, fase: f }));
-
-  const kiesWoning = (w: Woning) =>
-    setS((prev) => {
-      // Hetzelfde type opnieuw aanklikken verandert niets: de keuzes van stap 2 blijven staan.
-      if (w === prev.woning) return prev;
-      // Niet meer bouwlagen dan dit type toelaat: open bebouwing met vier lagen past in geen pakket.
-      const verdiepingen = w === "appartement" ? 1 : Math.min(maxBouwlagen(w), Math.max(2, prev.verdiepingen));
-      // Een ander woningtype begint met zijn eigen standaarddak (zadeldak, plat bij
-      // een appartement); anders bleef het platte dak van een appartement hangen op
-      // elk huis dat je daarna koos. Hetzelfde type opnieuw kiezen houdt het dak.
-      const d = w === prev.woning ? prev.dak : WONING[w].dakToegelaten[0];
-      // Een ander woningtype heeft een andere indeling: de kamers beginnen opnieuw.
-      return { ...prev, woning: w, verdiepingen, dak: d, kamers: [], size: pakketMaat(geschatteOppervlakte(w, verdiepingen)) };
+  /*
+    Wat er nat is, vertaald naar wat de rekenkern kent: de chape is de laag `cd`,
+    de pleister `pd`. De fase blijft eronder bestaan — hij voedt het vochtbeeld in
+    de tekening en het droogplan — maar de bezoeker krijgt hem niet meer te zien.
+  */
+  type Drogen = "chape" | "pleister" | "beide";
+  const [drogen, setDrogen] = useState<Drogen | null>(null);
+  const kiesDrogen = (k: Drogen) =>
+    setS((p) => {
+      setDrogen(k);
+      return {
+        ...p,
+        fase: k === "chape" ? "chape" : "gepleisterd",
+        pd: k === "chape" ? "geen" : p.pd === "geen" ? DEFAULT_PD : p.pd,
+        cd: k === "pleister" ? "geen" : p.cd === "geen" ? DEFAULT_CD : p.cd,
+      };
     });
+
+  /*
+    De oppervlakte zetten: afgerond op 10 m², binnen wat de catalogus dekt.
+    `eigen` zegt of de bezoeker ze zelf zette. Zo ja, dan laat een wissel van
+    bouwlagen ze staan — anders schreef de schatting net uit over wat hij
+    zonet zelf had ingevuld.
+  */
+  /** De verdiepingen waarvan de bezoeker het aantal zelf zette: hun blokjes worden groen. */
+  const [geraakt, setGeraakt] = useState<number[]>([]);
+  const [kamerTekst, setKamerTekst] = useState<{ v: number; tekst: string } | null>(null);
+  const [zelfOpp, setZelfOpp] = useState(false);
+  const zetOpp = (n: number, eigen = false) => {
+    const g = Math.min(GROOTSTE, Math.max(KLEINSTE, Math.round(n / 10) * 10));
+    setM2(g);
+    setZelfOpp(eigen);
+    setS((p) => ({ ...p, size: pakketMaat(g) }));
+  };
+
+  /** Wat de bezoeker typt pas bij blur of Enter vastleggen. */
+  const legVast = () => {
+    const n = Number(getypt);
+    if (getypt !== null && n > 0) zetOpp(n, true);
+    setGetypt(null);
+  };
+
+  /*
+    Kiezen is hier het antwoord: er valt na een woningtype niets meer in te vullen
+    op dit scherm. Daarom gaat de simulator zelf door — met een korte pauze, zodat
+    het groene vinkje nog te zien is vóór het scherm wisselt. De knop "Volgende"
+    staat op deze stap dan ook niet meer (zie .ds-sim[data-stap="0"] .ds-next).
+  */
+  const kiesWoning = (w: Woning) => {
+    window.setTimeout(() => naar(1), 340);
+    // Hetzelfde type opnieuw aanklikken verandert niets: de keuzes van stap 2 blijven staan.
+    if (w === s.woning) return;
+    // Niet meer bouwlagen dan dit type toelaat: open bebouwing met vier lagen past in geen pakket.
+    const verdiepingen = w === "appartement" ? 1 : Math.min(maxBouwlagen(w), Math.max(2, s.verdiepingen));
+    // Een ander woningtype begint met zijn eigen standaarddak (zadeldak, plat bij een
+    // appartement); anders bleef het platte dak van een appartement hangen op elk huis
+    // dat je daarna koos. En de oppervlakte begint op de schatting voor dít type.
+    zetOpp(geschatteOppervlakte(w, verdiepingen));
+    // Een ander woningtype heeft een andere indeling: de kamers beginnen opnieuw.
+    setS((prev) => ({ ...prev, woning: w, verdiepingen, dak: WONING[w].dakToegelaten[0], kamers: [] }));
+  };
 
   /** Bouwlagen of dak gewijzigd: een laag die van soort verandert (zolder wordt verdieping) begint opnieuw. */
   const herschik = (prev: State, n: number, d: Dak) =>
@@ -373,12 +434,16 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   const zetLagen = (n: number) => {
     setToonPlan(false);
     setActief((a) => Math.min(a, n - 1));
-    setS((prev) => ({
-      ...prev,
-      verdiepingen: n,
-      kamers: herschik(prev, n, prev.dak),
-      size: pakketMaat(geschatteOppervlakte(prev.woning ?? "halfopen", n)),
-    }));
+    // De schatting hoort bij het nieuwe aantal bouwlagen, maar nooit over een maat
+    // die de bezoeker zelf heeft ingevuld.
+    if (!zelfOpp) zetOpp(geschatteOppervlakte(s.woning ?? "halfopen", n));
+    setS((prev) => ({ ...prev, verdiepingen: n, kamers: herschik(prev, n, prev.dak) }));
+    /*
+      Op een gsm is dit de laatste keuze van het scherm: dan gaat de simulator zelf
+      door naar de ruimtes, net als bij de woningkaart. Op desktop staat de
+      ruimtelijst op hetzelfde scherm — daar zou doorspringen een vraag overslaan.
+    */
+    if (gsm && stap === 1 && deel === 0) window.setTimeout(() => setDeel(1), 340);
   };
 
   const zetDak = (d: Dak) => {
@@ -389,6 +454,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   const zetAantal = (v: number, n: number) => {
     setToonPlan(true);
     setActief(v);
+    setGeraakt((g) => (g.includes(v) ? g : [...g, v]));
     setS((prev) => {
       const k = Array.from({ length: lagen }, (_, i) => prev.kamers[i] ?? standaardProgramma(woning, i, lagen, dak, breedte));
       k[v] = programmaVan(laagSoort(woning, v, lagen, dak), n, lagen);
@@ -397,11 +463,6 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   };
 
   /** Dak kiezen gaat na een korte pauze vanzelf door, zodat de keuze nog even zichtbaar is. */
-  const kiesDak = (d: Dak) => {
-    zetDak(d);
-    window.setTimeout(() => setDeel(1), 320);
-  };
-
   const kiesVerdieping = (v: number) => {
     setToonPlan(true);
     setActief(v);
@@ -428,49 +489,49 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
       .join(", ")
       .replace(/^\p{Ll}/u, (c) => c.toUpperCase());
   // Een appartement heeft altijd een plat dak: dan valt het dakscherm weg.
-  const toonDak = deel === 0 && WONING[woning].dakToegelaten.length > 1;
   const maat = maatwerk ? `${GROOTSTE}+ m²` : `± ${s.size} m²`;
   const schatting = geschatteOppervlakte(woning, lagen);
-  const opIk = Math.max(0, OPP_STAPPEN.indexOf(maatwerk ? "custom" : s.size));
-  const opSchat = Math.max(0, OPP_STAPPEN.indexOf(pakketMaat(schatting)));
+  /** Standen op de balk, in procent: wat de bezoeker zet en wat wij schatten. */
+  const opIk = ((m2 - KLEINSTE) / (GROOTSTE - KLEINSTE)) * 100;
+  const opSchat = ((Math.min(GROOTSTE, Math.max(KLEINSTE, schatting)) - KLEINSTE) / (GROOTSTE - KLEINSTE)) * 100;
   // Before a phase is chosen, neither answer is shown as picked.
   const verwarmd = s.verwarmt ?? (s.fase ? FASE[s.fase].verwarmtWaarschijnlijk : null);
 
-  const kop = [
-    { eyebrow: t.kop.stap1, titel: s.woning ? woningTekst(s.woning, taal).label : t.kop.welkeWoning },
-    {
-      // Na + of − toont de tekening één verdieping: zeg dan welke, anders weet je niet waar de kamer bijkwam.
-      eyebrow: toonPlan ? `${t.kop.stap2} · ${verdiepingNaam(verd, lagen, dak, taal)}` : t.kop.stap2,
-      titel: t.kop.lagenKamers(woningLagen(lagen, dak, t), totaalKamers),
-    },
-    { eyebrow: t.kop.stap3, titel: s.fase ? faseInTaal(s.fase, taal).label : t.kop.hoeVer },
-    { eyebrow: t.kop.stap4, titel: wat ? t.kop.nogNat(watTekst(wat, taal).label) : t.kop.watNat },
-    {
-      eyebrow: filmKlaar
-        ? t.kop.planKlaar
-        : t.kop.plan(filmSeg?.modus === "plaatsen" ? "plaatsen" : "drogen", verdiepingNaam(toonVerd, lagen, dak, taal)),
-      titel: !resultaat
-        ? t.kop.maatwerk
-        : filmKlaar
-          ? t.kop.droogKlaar
-          : filmSeg?.modus === "plaatsen"
-            ? t.kop.geplaatst
-            : t.kop.aanHetWerk(aantalToestellen),
-    },
-  ][stap];
   /** De verdieping die het huis bij waterschade toont: de hoogste natte (kelder = gelijkvloers). */
   const wsVerd = wsPlekken.includes("zolder") ? lagen - 1 : wsPlekken.includes("verdieping") ? 1 : 0;
-  const stageKop = soort === "water"
-    ? { eyebrow: t.wsStage.eyebrow, titel: wsPlekken.length ? t.wsStage.nat(wsPlekken.map((p) => t.wsStage.plek[p]).join(" en ")) : t.wsStage.leeg }
-    : kop;
-
   /** De lagen van deze fase; zonder lagen valt de diktevraag (stap 4) weg. */
-  const faseLagen = s.fase ? LAGEN_PER_FASE[s.fase] : (["pd", "cd"] as const);
-  const zonderLagen = faseLagen.length === 0;
-  const verder = stap === 2 && zonderLagen ? 4 : stap + 1;
-  const zichtbareStappen = STAPPEN.map((naam, i) => ({ naam, i })).filter(({ i }) => !(zonderLagen && i === 3));
+  const faseLagen: readonly ("pd" | "cd")[] =
+    drogen === "chape" ? ["cd"] : drogen === "pleister" ? ["pd"] : ["pd", "cd"];
+  /** Op desktop staan de keuze en de dikte op één scherm; de verwarming volgt erna. */
+  const samen = !gsm;
+  const verder = stap + 1;
+  const zichtbareStappen = STAPPEN.map((naam, i) => ({ naam, i }));
   const stapNr = zichtbareStappen.findIndex(({ i }) => i === stap) + 1;
-  const terug = stap === 4 && zonderLagen ? 2 : Math.max(0, stap - 1);
+  const terug = Math.max(0, stap - 1);
+
+  /*
+    De diktevraag staat op desktop ónder de keuze "wat wilt u drogen": wie chape
+    aanduidt, ziet de centimeters meteen op hetzelfde scherm. Op een gsm past dat
+    niet onder elkaar — daar blijft het een eigen stap. Hetzelfde stuk scherm,
+    twee plaatsen, dus staat het hier één keer.
+  */
+  const diktePaneel = (
+    <>
+                  {/* Alleen de lagen die de bezoeker aanduidde. De bannervorm (foto over de
+                      volle breedte) is voor het eigen scherm op gsm; onder de keuze op
+                      desktop blijft elke laag een rij. */}
+                  {faseLagen.map((laag) => (
+                    <LaagKaart
+                      key={laag}
+                      laag={laag}
+                      solo={!samen && faseLagen.length === 1}
+                      gezet={laagGezet.includes(laag)}
+                      gekozen={s[laag]}
+                      onKies={(v) => { setLaagGezet((g) => (g.includes(laag) ? g : [...g, laag])); setS((p) => ({ ...p, [laag]: v })); }}
+                    />
+                  ))}
+    </>
+  );
 
   /* ── de volgende-knop per stap ── */
   const volgende: { ok: boolean; label: string; melding?: string } =
@@ -481,7 +542,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
       dat de bezoeker dat nóg eens bevestigt gaf een uitgeschakelde knop naast
       een kaart die groen stond — wie niets doet, heeft hier het juiste antwoord.
     */
-    : stap === 2 ? { ok: !!s.fase, label: zonderLagen ? t.toonPlan : t.volgende }
+    : stap === 2 ? { ok: samen ? !!drogen && !!wat : !!drogen, label: t.volgende }
     : stap === 3 ? { ok: !!wat, label: t.toonPlan, melding: wat ? undefined : faseLagen.length > 1 ? t.minstensEen : t.nietsNat }
     : { ok: true, label: t.volgende };
 
@@ -517,9 +578,11 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
       />
       {/* Conversiepagina: geen sitemenu en geen footer, het hele scherm is de simulator. */}
       {soort !== "werf" && (
-        <a className="ds-bellen" href={`tel:${CONTACT.phoneE164}`}>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
-          {t.funnel.lieverBellen} <b>{CONTACT.phoneLocal}</b>
+        /* Een ronde knop in plaats van een brede balk: die balk lag over de legende
+           rechtsonder in de tekening. Het nummer komt pas bij hover/focus naar buiten. */
+        <a className="ds-bellen" href={`tel:${CONTACT.phoneE164}`} aria-label={`${t.funnel.lieverBellen} ${CONTACT.phoneLocal}`}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+          <span className="ds-bellen-t" aria-hidden="true"><span>{t.funnel.lieverBellen} <b>{CONTACT.phoneLocal}</b></span></span>
         </a>
       )}
       <div className="ds-app">
@@ -529,19 +592,9 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
 
           {/* ───────────── vraagpaneel ───────────── */}
           <section className="ds-panel" aria-label={t.vragen}>
-            <div className="ds-ptop">
-              <span className="ds-merk">
-                <span className="ds-merk-v"><img src="/simulator/merk-v.webp" alt="" width={159} height={140} /></span>
-                <span className="ds-merk-t">
-                  <img src="/simulator/merk-woord.webp" alt="Vernast" width={607} height={75} />
-                  <small>{t.droogsimulator}</small>
-                </span>
-              </span>
-              <span className="ds-count" hidden={soort !== "werf"}>
-                {stap < 4 ? <>{t.stapTeller[0]} <b>{stapNr}</b> {t.stapTeller[1]} {zichtbareStappen.length - 1}</> : t.droogplan}
-              </span>
-            </div>
-
+            {/* Het merk staat niet meer boven de vraag maar linksonder in de tekening
+                (zie .ds-merk--vlag): de vraag mag als eerste gelezen worden, en op een
+                gsm nam de kop met merk én stapteller een tiende van het paneel. */}
             {soort === "water" ? (
               // Terug vanaf de eerste vraag (of na het versturen): naar de waterschadepagina.
               <WaterschadeAanvraag
@@ -552,13 +605,10 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
               />
             ) : (
             <>
-            <div className="ds-body" key={`${stap}-${toonDak ? 0 : 1}`}>
+            <div className="ds-body" key={stap}>
               {stap === 0 && (
                 <>
                   <h2>{t.s1Kop}</h2>
-                  <p className="ds-sub">{t.s1Sub}</p>
-                  {/* Waterschade heeft een eigen simulator; wie hier verkeerd binnenkomt, vindt hem meteen. */}
-                  <Link className="ds-naar-ws" to={lp("/verhuur/waterschade-simulator")}>{t.naarWaterschade}</Link>
                   <div className="ds-cards" role="radiogroup" aria-label={t.typeWoning}>
                     {WONINGEN.map((w) => (
                       <button key={w} type="button" role="radio" aria-checked={s.woning === w} className={`ds-card${s.woning === w ? " sel" : ""}`} onClick={() => kiesWoning(w)}
@@ -572,16 +622,6 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                         </span>
                         <span className="ds-t">
                           <b>{woningTekst(w, taal).label}</b>
-                          {/*
-                            Het aantal gemene muren bepaalt hoeveel muuroppervlak er nat
-                            staat, dus dát is waar deze vraag over gaat. Het stond in
-                            grijze 11,5 px onder de naam, terwijl de vier gevelfoto's
-                            allemaal dezelfde rode baksteen tonen: aan de foto zie je het
-                            verschil niet en aan het bijschrift las je eroverheen. Het
-                            plattegrondje zet het ernaast — jouw woning zwart, de gemene
-                            muren rood.
-                          */}
-                          <small className="ds-muren"><MuurSchema woning={w} />{woningTekst(w, taal).sub}</small>
                         </span>
                       </button>
                     ))}
@@ -589,98 +629,131 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                 </>
               )}
 
-              {stap === 1 && toonDak && (
+              {stap === 1 && (
                 <>
-                  <h2>{t.s2DakKop}</h2>
-                  <p className="ds-sub">{t.s2DakSub}</p>
-                  <div className="ds-daken" role="radiogroup" aria-label={t.daktype}>
-                    {DAKEN.map((d) => {
-                      const eigen = DAK_FOTO[d];
-                      const foto = eigen ?? huisFoto(woning, d, lagen);
-                      return (
-                        <button key={d} type="button" role="radio" aria-checked={dak === d} className={`ds-dak${dak === d ? " sel" : ""}`} onClick={() => kiesDak(d)}>
-                          <img src={foto} srcSet={eigen ? undefined : fotoSrcSet(foto)} sizes="(max-width: 899px) 100vw, 30vw" alt="" loading="lazy" decoding="async" />
-                          <span className="ds-dak-t">
-                            <b>{dakTekst(d, taal).label}</b>
-                            <small>{t.dakHint[d]}</small>
-                          </span>
-                          <i className="ds-dak-v" aria-hidden="true">
-                            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5" /></svg>
-                          </i>
-                        </button>
-                      );
-                    })}
+                  {!ruimteScherm && (
+                  <>
+                  {/*
+                    De oppervlakte staat bovenaan: ze bepaalt het pakket, en het is de
+                    enige vraag van dit scherm die de bezoeker uit het hoofd kent.
+                    Invullen én schuiven — wie zijn maat kent zoekt ze niet op een balk,
+                    wie ze niet kent heeft aan de balk met maten meer dan aan een leeg veld.
+                  */}
+                  <div className={`ds-kaart ds-opp${zelfOpp ? " ds-opp--gezet" : ""}`}>
+                    <div className="ds-opp-kop">
+                      <span><b>{t.s2Kop}</b></span>
+                      <label className="ds-opp-invul">
+                        <input
+                          type="text"
+                          inputMode="numeric"
+                          value={getypt ?? String(m2)}
+                          aria-label={t.vloeroppervlakte}
+                          onFocus={(e) => e.currentTarget.select()}
+                          onChange={(e) => setGetypt(e.target.value.replace(/[^0-9]/g, "").slice(0, 4))}
+                          onBlur={legVast}
+                          onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); e.currentTarget.blur(); } }}
+                        />
+                        <span>m²</span>
+                      </label>
+                    </div>
+                    <div className="ds-opp-schuif" style={{ "--pos": `${opIk}%`, "--schat": `${opSchat}%` } as CSSProperties}>
+                      {/*
+                        De gevulde baan is een eigen element, niet de achtergrond van de
+                        schuifbalk: alleen zo kan het verloop blijven stromen terwijl de
+                        grens op de stand van de bol blijft staan.
+                      */}
+                      <span className="ds-opp-baan" aria-hidden="true"><i /></span>
+                      {/* De bol is ook een eigen element: de native thumb werd door Chrome
+                          afgeknipt op de hoogte van de balk, en een bol die niet rond is
+                          nodigt niet uit om te slepen. De input blijft erboven liggen. */}
+                      <span className="ds-opp-bolbaan" aria-hidden="true"><i /></span>
+                      <input
+                        type="range"
+                        min={KLEINSTE}
+                        max={GROOTSTE}
+                        step={10}
+                        value={m2}
+                        aria-label={t.vloeroppervlakte}
+                        aria-valuetext={t.tot(s.size)}
+                        onChange={(e) => { setGetypt(null); zetOpp(Number(e.target.value), true); }}
+                      />
+                      <i className="ds-opp-tick" aria-hidden="true" />
+                      {/* Maten op de lat: om de 50 m², precies waar de scheiding tussen twee vakken staat. */}
+                      <span className="ds-opp-schaal" aria-hidden="true">
+                        {[KLEINSTE, 90, 140, 190, 240, GROOTSTE].map((x) => (
+                          <span key={x} style={{ left: `${((x - KLEINSTE) / (GROOTSTE - KLEINSTE)) * 100}%` }}>{x}</span>
+                        ))}
+                        <small>m²</small>
+                      </span>
+                    </div>
                   </div>
-                </>
-              )}
 
-              {stap === 1 && !toonDak && (
-                <>
-                  <h2>{t.s2Kop}</h2>
                   <div className="ds-kaart">
                     <div className="ds-kaart-kop ds-kaart-kop--lagen">{t.verdiepen}</div>
                     <div className="ds-lagenkeuze" role="radiogroup" aria-label={t.verdiepen}>
                       {Array.from({ length: MAX_VERDIEPINGEN }, (_, i) => i + 1).map((n) => (
-                        <button key={n} type="button" role="radio" aria-checked={lagen === n} aria-label={woningLagen(n, dak, t)} disabled={n > maxLagen} className={`ds-laagtegel${lagen === n ? " on" : ""}`} onClick={() => zetLagen(n)}>
-                          <HuisIcoon dak={dak} lagen={n} />
-                          {n === 1 ? <b>{t.gelijkvloers}</b> : <b>+{n - 1}<small>{t.verdiepKort(n - 1)}</small></b>}
+                        <button key={n} type="button" role="radio" aria-checked={lagen === n} aria-label={woningLagen(n, dak, t)} disabled={n > maxLagen} className={`ds-laagtegel${lagen === n ? " on" : ""}${n === 1 ? " ds-laagtegel--gv" : ""}`} onClick={() => zetLagen(n)}>
+                          <TrapIcoon lagen={n} />
+                          {/* Alleen het getal: "+1 verdiep" naast "+2 verdiepen" las als vier verschillende vragen. */}
+                          <b>{n === 1 ? t.gelijkvloers : `+${n - 1}`}</b>
                         </button>
                       ))}
                     </div>
                   </div>
 
-                  <div className="ds-kaart ds-opp">
-                    <div className="ds-opp-kop">
-                      <span>
-                        <b>{t.vloeroppervlakte}</b>
-                        {/* Per bouwlaag, want dat is wat de bezoeker in de tekening ziet. Geen gevelmaat: de
-                            tekening kent maar drie breedtes, dus 40 m² zou "6,5 × 10 m" (65 m²) tonen. */}
-                        <small>{maatwerk ? t.maatwerkKlein : t.oppPerLaag(Math.round(Number(s.size) / lagen).toLocaleString(NUMBER_LOCALE[taal]))}</small>
-                      </span>
-                      <span className="ds-opp-getal">{maatwerk ? `${GROOTSTE}+` : s.size}<small>m²</small></span>
-                    </div>
-                    <div className="ds-opp-schuif" style={{ "--pos": `${(opIk / (OPP_STAPPEN.length - 1)) * 100}%`, "--schat": `${(opSchat / (OPP_STAPPEN.length - 1)) * 100}%` } as CSSProperties}>
-                      <input
-                        type="range"
-                        min={0}
-                        max={OPP_STAPPEN.length - 1}
-                        step={1}
-                        value={opIk}
-                        aria-label={t.vloeroppervlakte}
-                        aria-valuetext={maatwerk ? t.meerDan(GROOTSTE) : t.tot(s.size)}
-                        onChange={(e) => setS((p) => ({ ...p, size: OPP_STAPPEN[Number(e.target.value)] }))}
-                      />
-                      <i className="ds-opp-tick" aria-hidden="true" />
-                      <span className="ds-opp-schaal" aria-hidden="true"><span>{MATEN[0]} m²</span><span>{GROOTSTE} m²</span></span>
-                    </div>
-                    {!maatwerk && opIk !== opSchat && (
-                      <button type="button" className="ds-opp-terug" onClick={() => setS((p) => ({ ...p, size: OPP_STAPPEN[opSchat] }))}>
-                        {t.geschat(schatting)}
-                      </button>
-                    )}
-                  </div>
+                  </>
+                  )}
 
+                  {/* De ruimtes: op gsm een eigen scherm (zie ruimteScherm), op desktop gewoon de derde kaart. */}
+                  {(!gsm || deel === 1) && (
                   <div className="ds-kaart ds-ruimtes">
                     <div className="ds-kaart-kop ds-kaart-kop--rij">
-                      {t.kamersPerVerdieping}
+                      <span>{t.kamersPerVerdieping}</span>
                       <span>{t.inTotaal(totaalKamers)}</span>
                     </div>
-                    <small className="ds-ruimtes-uitleg">{t.kamersUitleg}</small>
                     {/* Bovenste verdieping bovenaan, zoals in het huis. Een tik op een rij toont die verdieping in de tekening. */}
                     <ul className="ds-laagrijen">
                       {programmas.map((p, v) => ({ p, v })).reverse().map(({ p, v }) => {
                         const naam = verdiepingNaam(v, lagen, dak, taal);
                         const toont = toonPlan && verd === v;
                         return (
-                          <li key={v} className={`ds-laagrij${toont ? " on" : ""}`}>
+                          <li key={v} className={`ds-laagrij${toont ? " on" : ""}${geraakt.includes(v) ? " gezet" : ""}`}>
+                            {/*
+                              Geen verzonnen kamernamen meer ("Leefruimte, keuken, toilet"):
+                              de simulator weet niet wat er in uw huis staat, en dat voorstel
+                              las als een bewering. Alleen de verdieping en het aantal.
+                            */}
                             <button type="button" className="ds-laagrij-naam" aria-pressed={toont} aria-label={t.toonInTekening(naam)} onClick={() => kiesVerdieping(v)}>
                               <b>{naam}</b>
-                              <small>{ruimtesVan(p)}</small>
                             </button>
+                            {/* Blokjes: zoveel als er kamers zijn. Op gsm maakt de tegel ze overbodig. */}
+                            <span className="ds-kamervakjes" aria-hidden="true">
+                              {Array.from({ length: Math.max(6, aantallen[v]) }, (_, i) => (
+                                <i key={i} className={i < aantallen[v] ? undefined : "leeg"} />
+                              ))}
+                            </span>
                             <span className="ds-kteller">
-                              <button type="button" aria-label={t.minderKamers(naam)} disabled={aantallen[v] <= MIN_KAMERS} onClick={() => zetAantal(v, aantallen[v] - 1)}>−</button>
-                              <output aria-live="polite">{aantallen[v]}</output>
-                              <button type="button" aria-label={t.meerKamers(naam)} disabled={aantallen[v] >= maxPer[v]} onClick={() => zetAantal(v, aantallen[v] + 1)}>+</button>
+                              {/* Tekens als tekst stonden een haar boven het midden van hun knop: de plus
+                                  van dit font zit op de wiskundige as, niet in het midden van de regel. */}
+                              <button type="button" aria-label={t.minderKamers(naam)} disabled={aantallen[v] <= MIN_KAMERS} onClick={() => zetAantal(v, aantallen[v] - 1)}>
+                                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M3.5 8h9" /></svg>
+                              </button>
+                              {/* Het getal is ook een veld: wie er acht heeft, tikt niet vijf keer op +. */}
+                              <input
+                                type="text"
+                                inputMode="numeric"
+                                className="ds-kamergetal"
+                                value={kamerTekst?.v === v ? kamerTekst.tekst : String(aantallen[v])}
+                                aria-label={t.zelfInvullen}
+                                onFocus={(e) => e.currentTarget.select()}
+                                onChange={(e) => setKamerTekst({ v, tekst: e.target.value.replace(/[^0-9]/g, "").slice(0, 2) })}
+                                onBlur={() => { if (kamerTekst?.v === v) { const g = Number(kamerTekst.tekst);
+                                  if (g > 0) zetAantal(v, Math.min(maxPer[v], Math.max(MIN_KAMERS, g))); } setKamerTekst(null); }}
+                                onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); e.currentTarget.blur(); } }}
+                              />
+                              <button type="button" aria-label={t.meerKamers(naam)} disabled={aantallen[v] >= maxPer[v]} onClick={() => zetAantal(v, aantallen[v] + 1)}>
+                                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M8 3.5v9M3.5 8h9" /></svg>
+                              </button>
                             </span>
                           </li>
                         );
@@ -688,35 +761,93 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                     </ul>
                     {volDoorOpp && <small className="ds-ruimtes-hint">{t.meerRuimtes}</small>}
                   </div>
+                  )}
                 </>
               )}
 
+              {/*
+                Niet meer "hoe ver staat de werf" met zes bouwfases: die volgorde
+                is ons verhaal, niet dat van de klant. Hij weet wat er nat is —
+                de chape, de pleister of allebei — en in de stap erna hoeveel
+                centimeter. De foto's van de bouwfases blijven: ze tonen waar het
+                vocht zit, en de keuze bepaalt nog altijd dezelfde lagen.
+              */}
               {stap === 2 && (
                 <>
-                  <h2>{t.s3Kop}</h2>
-                  <p className="ds-sub">{t.s3Sub}</p>
-                  <Bouwfilm fase={s.fase} toon={faseToon} onKies={kiesFase} />
-                  <div>
-                    <div className="ds-lbl">{t.kiesFase}</div>
-                    <FaseKnoppen fase={s.fase} onKies={kiesFase} onToon={setFaseToon} />
-                  </div>
-                  {s.fase && <FaseRegels key={s.fase} fase={s.fase} />}
                   {/*
-                    De verwarmingsvraag als twee situaties met een bewegend
-                    beeld: een flakkerende vlam en een draaiend ijsblokje.
-                    Ja/Nee verzwijgt waarom de vraag gesteld wordt — zonder
-                    verwarming komen er kachels in het pakket en dat kost geld,
-                    dus koos de bezoeker blind. Nu staat het gevolg in het
-                    antwoord zelf, en het beeld zegt het nog voor je leest.
-
-                    "Hoe snel moet het droog zijn?" stond hier ook. Weg: niemand
-                    kan dat vooraf beantwoorden, want de gewone termijn staat
-                    nergens — "snel" of "rustig" betekent dan niets. In het
-                    droogplan staat de termijn er wél. `volledig()` rekent
-                    intussen met "gemiddeld".
+                    De vraag staat onder de foto, vlak boven de knoppen waar ze
+                    over gaat: boven de foto las ze als een titel bij het beeld.
+                    Eén foto, klein gehouden — ze toont waar het over gaat, ze is
+                    niet het antwoord. de drie foto's naast elkaar
+                    waren drie kleine beelden waarop je het verschil tussen een
+                    chape en een pleistermuur juist niet zag. Nu toont één groot
+                    beeld wat je aanduidt — bij "allebei" de twee helften naast
+                    elkaar, tot er een foto is waar beide op staan.
                   */}
+                  <div className={`ds-drogen-beeld ds-drogen-beeld--${drogen ?? "chape"}`} aria-hidden="true">
+                    {drogen === "beide" ? (
+                      <>
+                        <img src={FASE.chape.foto} alt="" decoding="async" />
+                        <img src={FASE.gepleisterd.foto} alt="" decoding="async" />
+                      </>
+                    ) : (
+                      <img src={drogen === "pleister" ? FASE.gepleisterd.foto : FASE.chape.foto} alt="" decoding="async" />
+                    )}
+                  </div>
+                  <div className="ds-drogen-vraag">
+                    {/* Alleen de vraag: de drie knoppen eronder zeggen zelf al chape,
+                        pleister of allebei, en de centimeters komen vanzelf. */}
+                    <h2>{t.s3Kop}</h2>
+                  </div>
+                  <div className="ds-drogen" role="radiogroup" aria-label={t.s3Kop}>
+                    {(["chape", "pleister", "beide"] as const).map((k) => (
+                      <button
+                        key={k}
+                        type="button"
+                        role="radio"
+                        aria-checked={drogen === k}
+                        className={`ds-drogen-k${drogen === k ? " on" : ""}`}
+                        onClick={() => kiesDrogen(k)}
+                      >
+                        <i className="ds-drogen-ic" aria-hidden="true"><DroogIcoon wat={k} /></i>
+                        <b>{t.drogen[k][0]}</b>
+                        <small>{t.drogen[k][1]}</small>
+                      </button>
+                    ))}
+                  </div>
+                  {/* Desktop: de centimeters verschijnen hier zodra er een keuze is. */}
+                  {samen && drogen && (
+                    <div className="ds-drogen-dikte">
+                      {/* Eigen klasse: `.ds-lbl` wordt op deze stap door een containerregel
+                          verborgen, en die regel hoort bij de oude fasevraag. */}
+                      <div className="ds-dikte-kop">{t.diktesKop}</div>
+                      {diktePaneel}
+                    </div>
+                  )}
+                </>
+              )}
+
+              {stap === 3 && (
+                <>
+                  {/* Op gsm staat de dikte hier; op desktop stond ze al bij de keuze. */}
+                  {!samen && (
+                    <>
+                      <h2>{t.s4Kop}</h2>
+                      <p className="ds-sub">
+                        {faseLagen.length > 1 ? t.perLaag : t.eenLaag}{t.weetNiet}
+                      </p>
+                      {diktePaneel}
+                    </>
+                  )}
+                  {/*
+                    De verwarming is een eigen vraag, ná de dikte: zonder verwarming
+                    komen er kachels in het pakket en dat kost geld. Ja/nee verzwijgt
+                    dat; deze twee kaarten zetten het gevolg in het antwoord zelf,
+                    met een vlam en een ijsblokje die het al zeggen voor je leest.
+                  */}
+                  {samen && <h2>{t.warmKop}</h2>}
                   <div className="ds-warm">
-                    <div className="ds-lbl">{t.warmKop}</div>
+                    {!samen && <div className="ds-lbl">{t.warmKop}</div>}
                     <div className="ds-warmset" role="radiogroup" aria-label={t.warmKop}>
                       <button type="button" role="radio" aria-checked={verwarmd === true} className={`ds-warmk${verwarmd === true ? " on" : ""}`} onClick={() => setS((p) => ({ ...p, verwarmt: true }))}>
                         <Vlam />
@@ -728,25 +859,6 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                       </button>
                     </div>
                   </div>
-                </>
-              )}
-
-              {stap === 3 && (
-                <>
-                  <h2>{t.s4Kop}</h2>
-                  <p className="ds-sub">
-                    {faseLagen.length > 1 ? t.perLaag : t.eenLaag}{t.weetNiet}
-                  </p>
-                  {/* Alleen de lagen die er in deze fase al liggen: bij een chape is er nog geen pleister. */}
-                  {faseLagen.map((laag) => (
-                    <LaagKaart
-                      key={laag}
-                      laag={laag}
-                      solo={faseLagen.length === 1}
-                      gekozen={s[laag]}
-                      onKies={(v) => setS((p) => ({ ...p, [laag]: v }))}
-                    />
-                  ))}
                 </>
               )}
 
@@ -821,7 +933,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
               <button className={stap === 4 && resultaat ? "ds-rond" : "ds-back"} type="button" aria-label={t.terug}
                 // De eerste vraag heeft geen vorige: de knop houdt zijn plaats, zodat de balk niet verspringt.
                 style={stap === 0 ? { visibility: "hidden" } : undefined}
-                onClick={() => (stap === 0 ? undefined : stap === 1 && !toonDak && WONING[woning].dakToegelaten.length > 1 ? setDeel(0) : naar(terug))}>
+                onClick={() => (stap === 0 ? undefined : ruimteScherm ? setDeel(0) : naar(terug))}>
                 {stap === 4 && resultaat ? (
                   <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 4l-6 6 6 6" /></svg>
                 ) : (
@@ -837,14 +949,17 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                   ))}
                 </ol>
               )}
+              {/* De knop blijft staan, ook op de eerste stap: de keuze stuurt zelf door,
+                  maar wie de knop zoekt moet hem op elke stap op dezelfde plek vinden. */}
               {stap < 4 ? (
-                <button className="ds-next" type="button" disabled={!volgende.ok} onClick={() => (stap === 1 && toonDak ? setDeel(1) : naar(verder))}>
+                <button className="ds-next" type="button" disabled={!volgende.ok}
+                  onClick={() => (gsm && stap === 1 && deel === 0 ? setDeel(1) : naar(verder))}>
                   {volgende.label}
                 </button>
               ) : resultaat ? (
                 /* De knop naar het pakket staat in het droogplan zelf; hier blijft
                    alleen "opnieuw", anders staan er twee knoppen die hetzelfde doen. */
-                <button className="ds-rond ds-rond--rechts" type="button" aria-label={t.opnieuwBeginnen} title={t.opnieuw} onClick={() => { setS(START); naar(0); }}>
+                <button className="ds-rond ds-rond--rechts" type="button" aria-label={t.opnieuwBeginnen} title={t.opnieuw} onClick={() => { setS(START); setDrogen(null); setLaagGezet([]); naar(0); }}>
                   <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5M4 3v3.5h3.5" /></svg>
                 </button>
               ) : (
@@ -853,6 +968,8 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                   type="button"
                   onClick={() => {
                     setS(START);
+                    setDrogen(null);
+                    setLaagGezet([]);
                     naar(0);
                   }}
                 >
@@ -867,14 +984,20 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
           {/* ───────────── tekening ───────────── */}
           <section className="ds-stage" aria-label={t.tekening}>
             <div className="ds-shead">
-              {/* Eigen klasse: de kop staat op een glasplaatje boven de tekening, zie droogsimulator.css. */}
-              <div className="ds-shead-kop">
-                <p className="ds-eyebrow">{stageKop.eyebrow}</p>
-                <p className="ds-stitel" aria-live="polite">{stageKop.titel}</p>
+              {/* De legende in de rechterbovenhoek. De badge "Halfopen · 2 lagen · ± 140 m²"
+                  stond hier boven, maar herhaalde alleen de antwoorden die links in het
+                  paneel al staan — en die tekening toont ze zelf. */}
+              <div className="ds-shead-rechts">
+                <div className="ds-legend">
+                  <p>{t.legende}</p>
+                  <div>
+                    <span><i className="ds-l-droger" />{t.droger}</span>
+                    <span><i className="ds-l-fan" />{t.ventilator}</span>
+                    <span><i className="ds-l-kachel" />{t.kachel}</span>
+                    <span><i className="ds-l-nat" />{t.vocht}</span>
+                  </div>
+                </div>
               </div>
-              <span className="ds-badge" hidden={soort !== "werf"}>
-                {woningTekst(woning, taal).label} · {t.lagen(lagen)} · {maat}
-              </span>
             </div>
 
             <div className="ds-canvas">
@@ -917,6 +1040,9 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
             </div>
 
             <div className="ds-sfoot">
+              {/* Alleen het rode merkteken linksonder: het woordmerk met "DROOGSIMULATOR"
+                  eronder werd een tweede kop in een hoek waar niets te lezen valt. */}
+              <span className="ds-vlag"><img src="/simulator/merk-v.webp" alt="Vernast" width={159} height={140} /></span>
               {stap === 4 && lagen > 1 && (
                 <div className="ds-tabs" role="tablist" aria-label={t.verdieping}>
                   {Array.from({ length: lagen }, (_, v) => {
@@ -943,24 +1069,16 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                   })}
                 </div>
               )}
-              <div className="ds-cart">
-                <div className="ds-legend">
-                  <p>{t.legende}</p>
-                  <div>
-                    <span><i className="ds-l-droger" />{t.droger}</span>
-                    <span><i className="ds-l-fan" />{t.ventilator}</span>
-                    <span><i className="ds-l-kachel" />{t.kachel}</span>
-                    <span><i className="ds-l-nat" />{t.vocht}</span>
-                  </div>
-                </div>
-                {/* De prijs pas in het droogplan: tijdens de vragen leidt hij af van het antwoorden. */}
-                {stap === 4 && (
+              {/* De prijs pas in het droogplan: tijdens de vragen leidt hij af van het antwoorden.
+                  Zonder prijs ook geen leeg kader: de legende woont nu bovenaan. */}
+              {stap === 4 && (
+                <div className="ds-cart">
                   <div className="ds-cart-prijs">
                     <p>{t.uwPakket}</p>
                     {prijs ? <b>{prijs.tekst}</b> : <b className="dim">{t.kop.maatwerk}</b>}
                   </div>
-                )}
-              </div>
+                </div>
+              )}
             </div>
           </section>
         </main>
@@ -970,43 +1088,27 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   );
 }
 
-const VerhuurSimulatorPage = () => <DroogSimulator soort="werf" />;
-
 /*
-  Het verschil tussen rijwoning, halfopen en open bebouwing is het aantal
-  gemene muren, en net dát zie je op een gevelfoto nauwelijks: drie van de vier
-  foto's tonen dezelfde rode baksteen. Dit plaatje is een plattegrond van
-  bovenaf — jouw woning in het midden, de gemene muren rood — zodat de keuze te
-  zien is in plaats van te lezen.
+  Eén tekening van een hoek van een kamer, drie keer: bij chape licht de vloer op,
+  bij pleister de twee muren, bij allebei alles. Losse symbooltjes (een balk, een
+  vlak) vertelden niet waar ze zaten; hier zie je meteen welk deel van de kamer
+  nat is.
 */
-function MuurSchema({ woning }: { woning: Woning }) {
-  // Appartement krijgt bouwlagen in plaats van gemene muren: het bijschrift
-  // ernaast zegt "één of twee bouwlagen", en een plaatje dat iets anders
-  // beweert dan de tekst maakt het juist troebeler.
-  if (woning === "appartement") {
-    return (
-      <svg className="ds-muurschema" viewBox="0 0 60 30" aria-hidden="true">
-        <rect className="buur" x={14} y={2} width={32} height={11} rx={1.5} />
-        <rect className="mijn" x={14} y={17} width={32} height={11} rx={1.5} />
-      </svg>
-    );
-  }
-  const links = woning === "rijwoning";
-  const rechts = woning === "rijwoning" || woning === "halfopen";
+function DroogIcoon({ wat }: { wat: "chape" | "pleister" | "beide" }) {
+  const vloerAan = wat !== "pleister";
+  const muurAan = wat !== "chape";
   return (
-    <svg className="ds-muurschema" viewBox="0 0 60 30" aria-hidden="true">
-      {links && <rect className="buur" x={1} y={6} width={17} height={22} rx={1.5} />}
-      {rechts && <rect className="buur" x={42} y={6} width={17} height={22} rx={1.5} />}
-      <rect className="mijn" x={20} y={6} width={20} height={22} rx={1.5} />
-      {/* De gemene muur loopt door tot boven de blokken uit: zo valt de rode
-          streep op als de muur die gedeeld wordt, niet als een voeg. */}
-      {links && <line className="gemeen" x1={19} x2={19} y1={3} y2={29} />}
-      {rechts && <line className="gemeen" x1={41} x2={41} y1={3} y2={29} />}
+    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+      {/* linkermuur, rechtermuur, vloer — in die volgorde, zodat de vloer vooraan ligt */}
+      <path d="M3 16V7l9-5v9z" fill={muurAan ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" opacity={muurAan ? 1 : 0.35} />
+      <path d="M21 16V7l-9-5v9z" fill={muurAan ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" opacity={muurAan ? 0.72 : 0.35} />
+      <path d="M12 11l9 5-9 5-9-5z" fill={vloerAan ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" opacity={vloerAan ? 1 : 0.35} />
     </svg>
   );
 }
 
-/** Foto uit Astra als die er is, anders de tekening (`children`). Decoratief: de knop draagt de naam. */
+const VerhuurSimulatorPage = () => <DroogSimulator soort="werf" />;
+
 function Foto({ sleutel, children }: { sleutel: FotoSleutel; children: ReactNode }) {
   const src = fotoVoor(sleutel);
   // De woningkaarten zijn het eerste wat je ziet: niet lazy (dat stelt ze uit tot na de
@@ -1033,6 +1135,28 @@ function lagenUitleg(n: number, dak: Dak, t: SimCopy): string {
  * door on the left, two windows per storey. It carries the choice, so the
  * tile reads without its label.
  */
+/*
+  De verdiepingstegels droegen een huisje met ramen — vier keer hetzelfde huis in
+  34 px, waarop alleen de hoogte verschilde. Een trap zegt het in één blik: elke
+  trede is een verdieping, de vlakke plaat is een gelijkvloers.
+*/
+function TrapIcoon({ lagen }: { lagen: number }) {
+  const treden = Math.max(0, lagen - 1);
+  // Vaste trede en optrede, gecentreerd in het vak: zo groeit de trap mee met het
+  // aantal verdiepingen in plaats van telkens even hoog uitgerekt te worden.
+  const TREDE = 11, OPTREDE = 8, GROND = 38;
+  const x0 = (48 - treden * TREDE) / 2;
+  const d = treden === 0
+    ? `M10 ${GROND}V${GROND - 5}H38V${GROND}Z`
+    : `M${x0} ${GROND}${Array.from({ length: treden }, (_, i) => `V${GROND - (i + 1) * OPTREDE}H${x0 + (i + 1) * TREDE}`).join("")}V${GROND}Z`;
+  return (
+    <svg className="ds-hk-ico" viewBox="0 0 48 42" aria-hidden="true">
+      <path d={d} fill="currentColor" />
+      <line x1={3} x2={45} y1={37.4} y2={37.4} stroke="currentColor" strokeWidth={1.2} opacity={0.35} />
+    </svg>
+  );
+}
+
 function HuisIcoon({ dak, lagen }: { dak: Dak; lagen: number }) {
   const W = 36, x = 6, lh = 8, y1 = 38, y0 = y1 - lagen * lh;
   return (
@@ -1120,8 +1244,9 @@ const Vink = ({ grootte = 10 }: { grootte?: number }) => (
  * de keuzes Geen / de catalogusmaten / weet niet. "Geen" is een antwoord, geen
  * uitgeschakelde kaart: de laag is droog en telt niet mee.
  */
-function LaagKaart({ laag, gekozen, onKies, solo = false }: { laag: "pd" | "cd"; gekozen: string; onKies: (v: string) => void; solo?: boolean }) {
+function LaagKaart({ laag, gekozen, onKies, solo = false, gezet = false }: { laag: "pd" | "cd"; gekozen: string; onKies: (v: string) => void; solo?: boolean; gezet?: boolean }) {
   const t = useCopy(COPY);
+  const [getypt, setGetypt] = useState<string | null>(null);
   const L = { ...LAAG[laag], ...t.laag[laag] };
   const droog = gekozen === "geen";
   const onbekend = gekozen === "onbekend";
@@ -1129,16 +1254,45 @@ function LaagKaart({ laag, gekozen, onKies, solo = false }: { laag: "pd" | "cd";
   const foto = L.fotos[cm] ?? L.fotoStandaard;
   const fotoKlein = foto.replace(/\.webp$/, "-360.webp");
   const max = Math.max(...L.waarden.map(Number));
-  const keuzes: { v: string; groot: ReactNode; klein: string }[] = [
-    { v: "geen", groot: t.geen, klein: droog ? t.droogKlein : t.nietNat },
-    ...L.waarden.map((v) => ({ v, groot: <>{v}<small> cm</small></>, klein: v === L.standaard ? t.meest : "" })),
-    { v: "onbekend", groot: "?", klein: t.weetNietKlein },
-  ];
-  const dikte = droog ? <span className="ok">{t.droog}</span> : <>{onbekend ? "± " : ""}{cm}<small> cm</small></>;
+  /*
+    Geen "niet nat"-knop meer: wát er nat is, zegt de bezoeker een stap eerder.
+    Stond die hier toch, dan kon hij een laag kiezen en ze hier weer uitzetten —
+    twee plaatsen voor dezelfde vraag.
+  */
+  const keuzes: { v: string; groot: ReactNode; klein: string }[] =
+    L.waarden.map((v) => ({ v, groot: <>{v}<small> cm</small></>, klein: "" }));
+  /*
+    De dikte is ook een veld: wie weet dat zijn chape 7 cm is, typt dat liever dan
+    hem van de lat te plukken. Wat getypt wordt springt bij blur naar de
+    dichtstbijzijnde maat die de catalogus kent — 0 of minder betekent "niet nat".
+  */
+  const dichtbij = (n: number) =>
+    L.waarden.reduce((a, b) => (Math.abs(Number(b) - n) < Math.abs(Number(a) - n) ? b : a));
+  const dikte = (
+    <label className={`ds-laagk-veld${droog ? " uit" : ""}`}>
+      <input
+        type="text"
+        inputMode="numeric"
+        value={getypt ?? (droog ? "0" : String(cm))}
+        aria-label={t.dikte(L.titel)}
+        onFocus={(e) => e.currentTarget.select()}
+        onChange={(e) => setGetypt(e.target.value.replace(/[^0-9]/g, "").slice(0, 2))}
+        onBlur={() => {
+          if (getypt !== null && getypt !== "") {
+            const n = Number(getypt);
+            onKies(n <= 0 ? "geen" : dichtbij(n));
+          }
+          setGetypt(null);
+        }}
+        onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); e.currentTarget.blur(); } }}
+      />
+      <span>cm</span>
+    </label>
+  );
   // Solo (maar één laag in deze fase): de foto wordt een banner over de volle breedte die de vrije
   // hoogte opneemt, met naam en dikte erop; anders rekt één kaart uit tot gaten.
   return (
-    <section className={`ds-laagk${droog ? " uit" : ""}${solo ? " ds-laagk--solo" : ""}`} aria-label={L.titel}>
+    <section className={`ds-laagk${droog ? " uit" : ""}${solo ? " ds-laagk--solo" : ""}${gezet ? " gezet" : ""}`} aria-label={L.titel}>
       <figure className="ds-laagk-foto">
         <img src={fotoKlein} srcSet={`${fotoKlein} 360w, ${foto.replace(/\.webp$/, "-640.webp")} 640w, ${foto} ${L.fotoBreedte}w`} sizes={solo ? "(max-width: 899px) 92vw, 640px" : "(max-width: 899px) 30vw, 260px"} alt="" style={{ objectPosition: L.fotoPositie }} loading="lazy" decoding="async" />
         {droog && <span className="ds-laagk-badge">{t.nietNatBadge}</span>}
@@ -1147,7 +1301,7 @@ function LaagKaart({ laag, gekozen, onKies, solo = false }: { laag: "pd" | "cd";
             <span><h3>{L.titel}</h3>{L.onderschrift}</span>
             <output>{dikte}</output>
           </figcaption>
-        ) : <figcaption><b>{L.titel}</b>{L.onderschrift}</figcaption>}
+        ) : null}
       </figure>
       <div className="ds-laagk-inh">
         {!solo && (
@@ -1164,10 +1318,6 @@ function LaagKaart({ laag, gekozen, onKies, solo = false }: { laag: "pd" | "cd";
             <WareSchuif laag={laag} cm={cm} max={max} onKies={onKies} />
           </div>
           <div className="ds-ware-schaal">{Array.from({ length: max + 1 }, (_, i) => <span key={i}>{i}</span>)}</div>
-          <div className="ds-ware-droog" aria-hidden={!droog}>
-            <span className="bol"><Vink grootte={14} /></span>
-            <span><b>{t.laagDroog(L.titel)}</b><small>{t.telNiet}</small></span>
-          </div>
         </div>
         <div className="ds-dk" role="radiogroup" aria-label={t.dikte(L.titel)}>
           {keuzes.map((k) => (
@@ -1178,6 +1328,14 @@ function LaagKaart({ laag, gekozen, onKies, solo = false }: { laag: "pd" | "cd";
             </button>
           ))}
         </div>
+        {/*
+          Wie de dikte niet weet hoeft niet te gokken: één regel onder de knoppen,
+          niet als vierde knop ertussen — daar las "weet niet" als een lege maat.
+        */}
+        <button type="button" className={`ds-dk-niet${onbekend ? " on" : ""}`} aria-pressed={onbekend} onClick={() => onKies("onbekend")}>
+          <span className="vink"><Vink grootte={12} /></span>
+          {t.weetNietLang}
+        </button>
         <div className="ds-laagk-info" aria-live="polite">
           <span className="tip">{L.tip}</span>
         </div>

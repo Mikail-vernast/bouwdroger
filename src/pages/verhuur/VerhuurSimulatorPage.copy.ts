@@ -57,6 +57,8 @@ export interface SimCopy {
   typeWoning: string;
   /* stap 2 */
   s2Kop: string;
+  /** Eigen scherm op gsm: de ruimtes per verdieping. */
+  s2RuimtesKop: string;
   s2DakKop: string;
   keuzeKop: string;
   keuzeSub: string;
@@ -73,7 +75,6 @@ export interface SimCopy {
   /** "Stap" en "van" rond de cijfers in de teller bovenaan: Stap 2 van 4 */
   stapTeller: [string, string];
   dakHint: Record<Dak, string>;
-  kamersUitleg: string;
   meerRuimtes: string;
   /** de zolder zelf, als ruimte op de zolderverdieping */
   openZolder: string;
@@ -83,10 +84,11 @@ export interface SimCopy {
   daktype: string;
   verdiepen: string;
   gelijkvloers: string;
-  verdiepKort: (n: number) => string;
   kamersPerVerdieping: string;
   inTotaal: (n: number) => string;
   toonInTekening: (naam: string) => string;
+  /** Knop naast de getallenrij: zelf een aantal typen. */
+  zelfInvullen: string;
   minderKamers: (naam: string) => string;
   meerKamers: (naam: string) => string;
   vloeroppervlakte: string;
@@ -98,7 +100,8 @@ export interface SimCopy {
   oppPerLaag: (m2: string) => string;
   /* stap 3 */
   s3Kop: string;
-  s3Sub: string;
+  /** De drie dingen die nat kunnen zijn, met hun bijschrift. */
+  drogen: { chape: [string, string]; pleister: [string, string]; beide: [string, string] };
   kiesFase: string;
   verwarming: string;
   /*
@@ -126,6 +129,8 @@ export interface SimCopy {
   planKnopSub: string;
   /* stap 4 */
   s4Kop: string;
+  /** Kop boven de laagkaarten als ze onder de keuze staan (desktop). */
+  diktesKop: string;
   perLaag: string;
   eenLaag: string;
   weetNiet: string;
@@ -176,6 +181,8 @@ export interface SimCopy {
   nietNat: string;
   meest: string;
   weetNietKlein: string;
+  /** Onder de diktes: de uitweg voor wie het niet weet. */
+  weetNietLang: string;
   droog: string;
   nietNatBadge: string;
   dikteSleep: string;
@@ -251,10 +258,11 @@ export const COPY: Copy<SimCopy> = {
     stapVan: (nr, totaal, naam) => `Stap ${nr} van ${totaal}: ${naam}`,
     vraagVan: (nr, totaal) => `Vraag ${nr} van ${totaal}`,
     droogplan: "Droogplan",
-    s1Kop: "Wat voor woning droogt u?",
+    s1Kop: "Welk type woning heeft u?",
     s1Sub: "Zo weten we hoe de ruimtes liggen en waar de toestellen komen.",
     typeWoning: "Type woning",
-    s2Kop: "Hoe is uw woning opgebouwd?",
+    s2Kop: "Selecteer uw vloeroppervlakte",
+    s2RuimtesKop: "Hoeveel ruimtes per verdieping?",
     s2DakKop: "Welk dak heeft uw woning?",
     keuzeKop: "Wat moet er drogen?",
     keuzeSub: "Zo sturen we u meteen de juiste kant op.",
@@ -272,18 +280,17 @@ export const COPY: Copy<SimCopy> = {
     droogsimulator: "Droogsimulator",
     stapTeller: ["Stap", "van"],
     dakHint: { zadeldak: "Schuin, met een nok", plat: "Vlak, met een dakrand", lessenaar: "Schuin, naar één kant" },
-    kamersUitleg: "Elke afgesloten ruimte telt, ook toilet en berging. Gang en trap niet.",
+    zelfInvullen: "Zelf invullen",
     meerRuimtes: "Meer ruimtes? Kies een grotere oppervlakte.",
     openZolder: "Open ruimte",
     kamers: (n) => `${n} kamers`,
     dak: "Dak",
     dakAppartement: " · bij een appartement altijd plat",
     daktype: "Daktype",
-    verdiepen: "Verdiepen boven het gelijkvloers",
+    verdiepen: "Selecteer uw aantal verdiepingen",
     gelijkvloers: "Gelijkvloers",
-    verdiepKort: (n) => (n === 1 ? "verdiep" : "verdiepen"),
-    kamersPerVerdieping: "Ruimtes per verdieping",
-    inTotaal: (n) => `${n} in totaal`,
+    kamersPerVerdieping: "Selecteer het aantal kamers",
+    inTotaal: (n) => `samen ${n} ${n === 1 ? "kamer" : "kamers"}`,
     toonInTekening: (naam) => `Toon ${naam.toLowerCase()} in de tekening`,
     minderKamers: (naam) => `Eén ruimte minder: ${naam.toLowerCase()}`,
     meerKamers: (naam) => `Eén ruimte meer: ${naam.toLowerCase()}`,
@@ -293,8 +300,8 @@ export const COPY: Copy<SimCopy> = {
     meerDan: (m2) => `meer dan ${m2} m²`,
     tot: (m2) => `tot ${m2} m²`,
     oppPerLaag: (m2) => `± ${m2} m² per bouwlaag`,
-    s3Kop: "Hoe ver staat de werf?",
-    s3Sub: "Kies hoe ver de werken staan. De foto toont waar het vocht zit.",
+    s3Kop: "Wat wilt u drogen?",
+    drogen: { chape: ["Chape", "de dekvloer"], pleister: ["Pleister", "de muren"], beide: ["Allebei", "vloer én muren"] },
     kiesFase: "Kies uw fase",
     verwarming: "Is er verwarming?",
     warmKop: "Kan de woning warm gestookt worden?",
@@ -314,6 +321,7 @@ export const COPY: Copy<SimCopy> = {
     planKnop: "Bekijk uw pakket",
     planKnopSub: "Daar ziet u de prijs, de huurduur en de leverdatum.",
     s4Kop: "Hoe dik is het nat?",
+    diktesKop: "Selecteer de dikte van het materiaal",
     perLaag: "Kies per laag de dikte.",
     eenLaag: "Kies de dikte.",
     weetNiet: " Weet u het niet, dan rekenen wij met de gangbare maat.",
@@ -372,6 +380,7 @@ export const COPY: Copy<SimCopy> = {
     nietNat: "niet nat",
     meest: "meest",
     weetNietKlein: "weet niet",
+    weetNietLang: "Weet u het niet? Wij rekenen met de gangbare maat.",
     droog: "Droog",
     nietNatBadge: "Niet nat",
     dikteSleep: "Dikte in cm · sleep of kies",
@@ -446,10 +455,11 @@ export const COPY: Copy<SimCopy> = {
     stapVan: (nr, totaal, naam) => `Étape ${nr} sur ${totaal} : ${naam}`,
     vraagVan: (nr, totaal) => `Question ${nr} sur ${totaal}`,
     droogplan: "Plan de séchage",
-    s1Kop: "Quel type de logement séchez-vous ?",
+    s1Kop: "Quel type de logement avez-vous ?",
     s1Sub: "Nous savons ainsi comment les pièces sont disposées et où placer les appareils.",
     typeWoning: "Type de logement",
-    s2Kop: "Comment votre logement est-il construit ?",
+    s2Kop: "Sélectionnez votre surface au sol",
+    s2RuimtesKop: "Combien de pièces par étage ?",
     s2DakKop: "Quel toit a votre logement ?",
     keuzeKop: "Que faut-il sécher ?",
     keuzeSub: "Nous vous orientons ainsi directement dans la bonne direction.",
@@ -467,18 +477,17 @@ export const COPY: Copy<SimCopy> = {
     droogsimulator: "Simulateur de séchage",
     stapTeller: ["Étape", "sur"],
     dakHint: { zadeldak: "En pente, avec un faîte", plat: "Plat, avec un acrotère", lessenaar: "En pente, d'un seul côté" },
-    kamersUitleg: "Chaque pièce fermée compte, WC et débarras compris. Pas le couloir ni l'escalier.",
+    zelfInvullen: "Saisir soi-même",
     meerRuimtes: "Plus de pièces ? Choisissez une surface plus grande.",
     openZolder: "Espace ouvert",
     kamers: (n) => `${n} pièces`,
     dak: "Toit",
     dakAppartement: " · toujours plat pour un appartement",
     daktype: "Type de toit",
-    verdiepen: "Étages au-dessus du rez-de-chaussée",
+    verdiepen: "Sélectionnez le nombre d'étages",
     gelijkvloers: "Rez-de-chaussée",
-    verdiepKort: (n) => (n === 1 ? "étage" : "étages"),
-    kamersPerVerdieping: "Pièces par niveau",
-    inTotaal: (n) => `${n} au total`,
+    kamersPerVerdieping: "Sélectionnez le nombre de pièces",
+    inTotaal: (n) => `${n} ${n === 1 ? "pièce" : "pièces"} au total`,
     toonInTekening: (naam) => `Afficher ${naam.toLowerCase()} dans le dessin`,
     minderKamers: (naam) => `Une pièce de moins : ${naam.toLowerCase()}`,
     meerKamers: (naam) => `Une pièce de plus : ${naam.toLowerCase()}`,
@@ -488,8 +497,8 @@ export const COPY: Copy<SimCopy> = {
     meerDan: (m2) => `plus de ${m2} m²`,
     tot: (m2) => `jusqu'à ${m2} m²`,
     oppPerLaag: (m2) => `± ${m2} m² par niveau`,
-    s3Kop: "Où en est le chantier ?",
-    s3Sub: "Indiquez où en sont les travaux. La photo montre où se trouve l'humidité.",
+    s3Kop: "Que faut-il sécher ?",
+    drogen: { chape: ["Chape", "la chape"], pleister: ["Enduit", "les murs"], beide: ["Les deux", "sol et murs"] },
     kiesFase: "Choisissez votre phase",
     verwarming: "Y a-t-il du chauffage ?",
     warmKop: "Le logement peut-il être chauffé ?",
@@ -509,6 +518,7 @@ export const COPY: Copy<SimCopy> = {
     planKnop: "Voir votre formule",
     planKnopSub: "Vous y trouvez le prix, la durée de location et la date de livraison.",
     s4Kop: "Quelle épaisseur est humide ?",
+    diktesKop: "Sélectionnez l'épaisseur du matériau",
     perLaag: "Choisissez l'épaisseur de chaque couche.",
     eenLaag: "Choisissez l'épaisseur.",
     weetNiet: " Vous ne savez pas ? Nous calculons avec l'épaisseur courante.",
@@ -567,6 +577,7 @@ export const COPY: Copy<SimCopy> = {
     nietNat: "pas humide",
     meest: "courant",
     weetNietKlein: "je ne sais pas",
+    weetNietLang: "Vous ne savez pas ? Nous prenons l'épaisseur courante.",
     droog: "Sèche",
     nietNatBadge: "Pas humide",
     dikteSleep: "Épaisseur en cm · faites glisser ou choisissez",
@@ -640,10 +651,11 @@ export const COPY: Copy<SimCopy> = {
     stapVan: (nr, totaal, naam) => `Step ${nr} of ${totaal}: ${naam}`,
     vraagVan: (nr, totaal) => `Question ${nr} of ${totaal}`,
     droogplan: "Drying plan",
-    s1Kop: "What kind of property are you drying?",
+    s1Kop: "What type of property do you have?",
     s1Sub: "That tells us how the rooms are laid out and where the units will go.",
     typeWoning: "Type of property",
-    s2Kop: "How is your home built up?",
+    s2Kop: "Select your floor area",
+    s2RuimtesKop: "How many rooms per floor?",
     s2DakKop: "What roof does your home have?",
     keuzeKop: "What needs drying?",
     keuzeSub: "That way we send you the right way straight away.",
@@ -661,18 +673,17 @@ export const COPY: Copy<SimCopy> = {
     droogsimulator: "Drying simulator",
     stapTeller: ["Step", "of"],
     dakHint: { zadeldak: "Sloped, with a ridge", plat: "Flat, with a parapet", lessenaar: "Sloped to one side" },
-    kamersUitleg: "Every closed room counts, toilet and storage included. Not the hall or stairs.",
+    zelfInvullen: "Enter it yourself",
     meerRuimtes: "More rooms? Choose a larger floor area.",
     openZolder: "Open space",
     kamers: (n) => `${n} rooms`,
     dak: "Roof",
     dakAppartement: " · always flat for an apartment",
     daktype: "Roof type",
-    verdiepen: "Floors above the ground floor",
+    verdiepen: "Select the number of floors",
     gelijkvloers: "Ground floor",
-    verdiepKort: (n) => (n === 1 ? "floor" : "floors"),
-    kamersPerVerdieping: "Rooms per floor",
-    inTotaal: (n) => `${n} in total`,
+    kamersPerVerdieping: "Select the number of rooms",
+    inTotaal: (n) => `${n} ${n === 1 ? "room" : "rooms"} in total`,
     toonInTekening: (naam) => `Show ${naam.toLowerCase()} in the drawing`,
     minderKamers: (naam) => `One room fewer: ${naam.toLowerCase()}`,
     meerKamers: (naam) => `One more room: ${naam.toLowerCase()}`,
@@ -682,8 +693,8 @@ export const COPY: Copy<SimCopy> = {
     meerDan: (m2) => `more than ${m2} m²`,
     tot: (m2) => `up to ${m2} m²`,
     oppPerLaag: (m2) => `± ${m2} m² per floor`,
-    s3Kop: "How far along is the site?",
-    s3Sub: "Choose how far the works have got. The photo shows where the moisture is.",
+    s3Kop: "What needs drying?",
+    drogen: { chape: ["Screed", "the floor screed"], pleister: ["Plaster", "the walls"], beide: ["Both", "floor and walls"] },
     kiesFase: "Choose your stage",
     verwarming: "Is there heating?",
     warmKop: "Can the property be heated?",
@@ -703,6 +714,7 @@ export const COPY: Copy<SimCopy> = {
     planKnop: "View your package",
     planKnopSub: "There you will find the price, the rental period and the delivery date.",
     s4Kop: "How thick is the wet layer?",
+    diktesKop: "Select the material thickness",
     perLaag: "Choose the thickness of each layer.",
     eenLaag: "Choose the thickness.",
     weetNiet: " Not sure? Then we calculate with the usual thickness.",
@@ -761,6 +773,7 @@ export const COPY: Copy<SimCopy> = {
     nietNat: "not wet",
     meest: "most common",
     weetNietKlein: "don't know",
+    weetNietLang: "Not sure? We use the usual thickness.",
     droog: "Dry",
     nietNatBadge: "Not wet",
     dikteSleep: "Thickness in cm · drag or choose",

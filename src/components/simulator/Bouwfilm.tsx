@@ -243,7 +243,14 @@ export function Bouwfilm({ fase, toon, onKies }: { fase: Fase | null; toon: Fase
   const F = faseInTaal(FASE_ORDER[toont], taal);
   const pinKant = F.pin.x > 55 ? " links" : F.pin.x > 28 ? " onder" : "";
 
+  /*
+    De gegevens van de fase stonden als witte tekst over de foto. Op een donkere
+    ruwbouwfoto las dat nog, op een afgewerkte keuken niet meer — en de maat van
+    het vocht verdronk in het beeld. Ze staan nu in een eigen strook onder de
+    foto, in het gebroken wit van het paneel.
+  */
   return (
+    <>
     <div className="ds-bf" onPointerDown={neer} onPointerMove={beweeg} onPointerUp={los} onPointerCancel={los}>
       {FASE_ORDER.map((f, i) => (
         <img
@@ -265,6 +272,18 @@ export function Bouwfilm({ fase, toon, onKies }: { fase: Fase | null; toon: Fase
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg>
         {t.bekijk}
       </button>
+      {/* De vochtmeter hoort bij het beeld: onder de foto stond ze naast dezelfde
+          melding die de speld al geeft. */}
+      <span className="ds-bf-meter" aria-hidden="true">
+        <small>{t.vocht}</small>
+        <span className="ds-bf-drup">
+          {[1, 2, 3, 4, 5].map((n) => (
+            <span key={n} className={n <= F.druppels ? "vol" : undefined}><Druppel /></span>
+          ))}
+        </span>
+        <b>{F.druppelsTekst}</b>
+      </span>
+    </div>
       <div className="ds-bf-cap" aria-hidden="true">
         <div>
           <span>
@@ -276,16 +295,7 @@ export function Bouwfilm({ fase, toon, onKies }: { fase: Fase | null; toon: Fase
           </span>
           <b>{F.kort}</b>
         </div>
-        <span className="ds-bf-meter">
-          <small>{t.vocht}</small>
-          <span className="ds-bf-drup">
-            {[1, 2, 3, 4, 5].map((n) => (
-              <span key={n} className={n <= F.druppels ? "vol" : undefined}><Druppel /></span>
-            ))}
-          </span>
-          <b>{F.druppelsTekst}</b>
-        </span>
       </div>
-    </div>
+    </>
   );
 }
