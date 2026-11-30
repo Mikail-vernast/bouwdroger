@@ -482,16 +482,17 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   /** De verdieping die het huis bij waterschade toont: de hoogste natte (kelder = gelijkvloers). */
   const wsVerd = wsPlekken.includes("zolder") ? lagen - 1 : wsPlekken.includes("verdieping") ? 1 : 0;
   /**
-   * A picked cause plays its animation in the house. Until the visitor ticks where it is wet,
-   * the house opens on the storey where that cause happens (a leak: the bathroom); after
-   * that their own answer wins, and the animation only shows if it is on that storey.
+   * A picked cause plays its animation in the house, on the storey where that cause happens (a
+   * leak: the bathroom; a roof: the top storey). The house stays there when the visitor ticks
+   * other storeys: the answers that follow (no water any more, repaired) play in that animation,
+   * and the ticked storeys go into the request. Only without an animation does the house follow them.
    */
   const wsOorzaak = soort === "water" ? ws?.oorzaak ?? null : null;
   const metEffect = wsOorzaak === "lek" || wsOorzaak === "overstroming" || wsOorzaak === "bluswater" || wsOorzaak === "dak";
   // A leak plays in the bathroom's storey; a flood and a fire on the ground floor; a broken roof
   // right under it, on the top storey.
   const effectVerd = wsOorzaak === "lek" ? lekKamer(kamers)?.verdieping ?? 0 : wsOorzaak === "dak" ? lagen - 1 : 0;
-  const wsToonVerd = wsPlekken.length ? wsVerd : effectVerd;
+  const wsToonVerd = metEffect ? effectVerd : wsPlekken.length ? wsVerd : effectVerd;
   // A flood, a fire and a storm start outside with the house closed (the rising water; the fire
   // and the fire brigade; the tiles blowing off), then the house opens on the damage. The effect
   // follows the same clock.
