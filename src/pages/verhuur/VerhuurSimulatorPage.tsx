@@ -5,7 +5,7 @@ import IsoHouse from "@/components/simulator/IsoHouse";
 import IsoHouseAuto from "@/components/simulator/IsoHouseAuto";
 import WaterschadeAanvraag from "@/components/simulator/WaterschadeAanvraag";
 import type { Antwoorden as WsAntwoorden } from "@/components/simulator/WaterschadeAanvraag.copy";
-import { BLUS_OPEN, lekKamer, OVERSTROMING_OPEN } from "@/components/simulator/waterschade/plaatsing";
+import { BLUS_OPEN, DAK_OPEN, lekKamer, OVERSTROMING_OPEN } from "@/components/simulator/waterschade/plaatsing";
 
 // The cause animation lives in the 3D chunk (it pulls in three.js): only loaded once a cause is picked.
 const OorzaakEffect = lazy(() => import("@/components/simulator/waterschade/OorzaakEffect"));
@@ -487,13 +487,15 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
    * that their own answer wins, and the animation only shows if it is on that storey.
    */
   const wsOorzaak = soort === "water" ? ws?.oorzaak ?? null : null;
-  const metEffect = wsOorzaak === "lek" || wsOorzaak === "overstroming" || wsOorzaak === "bluswater";
-  // A leak plays in the bathroom's storey; a flood and a fire on the ground floor.
-  const effectVerd = wsOorzaak === "lek" ? lekKamer(kamers)?.verdieping ?? 0 : 0;
+  const metEffect = wsOorzaak === "lek" || wsOorzaak === "overstroming" || wsOorzaak === "bluswater" || wsOorzaak === "dak";
+  // A leak plays in the bathroom's storey; a flood and a fire on the ground floor; a broken roof
+  // right under it, on the top storey.
+  const effectVerd = wsOorzaak === "lek" ? lekKamer(kamers)?.verdieping ?? 0 : wsOorzaak === "dak" ? lagen - 1 : 0;
   const wsToonVerd = wsPlekken.length ? wsVerd : effectVerd;
-  // A flood and a fire start outside with the house closed (the storm and the rising water; the
-  // fire and the fire brigade), then the house opens on the damage. The effect follows the same clock.
-  const buitenEerst = wsOorzaak === "overstroming" ? OVERSTROMING_OPEN : wsOorzaak === "bluswater" ? BLUS_OPEN : null;
+  // A flood, a fire and a storm start outside with the house closed (the rising water; the fire
+  // and the fire brigade; the tiles blowing off), then the house opens on the damage. The effect
+  // follows the same clock.
+  const buitenEerst = wsOorzaak === "overstroming" ? OVERSTROMING_OPEN : wsOorzaak === "bluswater" ? BLUS_OPEN : wsOorzaak === "dak" ? DAK_OPEN : null;
   const [stormOpen, setStormOpen] = useState(false);
   useEffect(() => {
     setStormOpen(false);
@@ -947,12 +949,12 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
               >
                 {metEffect && (
                   <Suspense fallback={null}>
-                    <OorzaakEffect oorzaak={wsOorzaak} hersteld={ws?.hersteld === "ja"} />
+                    <OorzaakEffect oorzaak={wsOorzaak} hersteld={ws?.hersteld === "ja"} dak={dak} />
                   </Suspense>
                 )}
               </IsoHouseAuto>
-              {/* The storm over the whole picture, street included: OverstromingEffect sets --storm and --flits. */}
-              {wsOorzaak === "overstroming" && <div className="ds-storm" aria-hidden="true" />}
+              {/* The storm over the whole picture, street included: OverstromingEffect and DakEffect set --storm and --flits. */}
+              {(wsOorzaak === "overstroming" || wsOorzaak === "dak") && <div className="ds-storm" aria-hidden="true" />}
               {/* Smoke, firelight and the blue lights over the whole picture: BluswaterEffect sets --rook, --gloed and --zwaai. */}
               {wsOorzaak === "bluswater" && <div className="ds-brand" aria-hidden="true" />}
               {stap === 3 && wat && <Doorsnede wat={wat} pd={antwoorden.pd} cd={antwoorden.cd} />}

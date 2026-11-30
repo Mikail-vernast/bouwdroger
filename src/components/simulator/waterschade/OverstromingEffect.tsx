@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
-import { BufferAttribute, BufferGeometry, Color, DoubleSide, type InstancedMesh, type Light, type Mesh, MeshStandardMaterial, Object3D, PlaneGeometry, ShaderMaterial, Vector2, Vector4 } from "three";
+import { Color, DoubleSide, type InstancedMesh, type Light, type Mesh, MeshStandardMaterial, Object3D, PlaneGeometry, ShaderMaterial, Vector2, Vector4 } from "three";
 import { useHuis } from "@/huis3d/3d/IsoHouse3D";
 import { budget3D } from "@/huis3d/3d/bestanden";
 import { muurVan } from "@/huis3d/3d/interieur/plaatsing";
 import { vrijeGevels, type Wand } from "@/huis3d/woning";
 import { FH } from "@/huis3d/maten";
 import { OVERSTROMING_EIND, OVERSTROMING_OPEN, overstromingTijdlijn } from "./plaatsing";
-import { MUUR_NAT_FRAG, REGEN_FRAG, REGEN_VERT, VLAK_VERT, VLOED_FRAG, WERELD_VERT } from "./shaders";
+import { MUUR_NAT_FRAG, VLAK_VERT, VLOED_FRAG, WERELD_VERT } from "./shaders";
+import { maakRegen } from "./deeltjes";
 
 /*
   "Overstroming": a storm, the water comes, the water goes.
@@ -58,40 +59,7 @@ export default function OverstromingEffect({ reduced }: Props) {
   }, [gl]);
 
   /* ── rain ── */
-  const regen = useMemo(() => {
-    const aantal = start.aantal;
-    // All streaks in one plain geometry: four corners per streak, each corner carrying the
-    // streak's seed. One draw call.
-    const pos = new Float32Array(aantal * 12), uv = new Float32Array(aantal * 8), zaad = new Float32Array(aantal * 16);
-    const idx = new Uint32Array(aantal * 6);
-    const rand = 7;
-    const hoek = [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]];
-    for (let i = 0; i < aantal; i++) {
-      const z = [-rand + Math.random() * (w + rand * 2), -rand + Math.random() * (l + rand * 2 + 3), Math.random(), 0.8 + Math.random() * 0.4];
-      for (let c = 0; c < 4; c++) {
-        const v = i * 4 + c;
-        pos.set([hoek[c][0], hoek[c][1], 0], v * 3);
-        uv.set([hoek[c][0] + 0.5, hoek[c][1] + 0.5], v * 2);
-        zaad.set(z, v * 4);
-      }
-      idx.set([i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3], i * 6);
-    }
-    const geo = new BufferGeometry();
-    geo.setAttribute("position", new BufferAttribute(pos, 3));
-    geo.setAttribute("uv", new BufferAttribute(uv, 2));
-    geo.setAttribute("aZaad", new BufferAttribute(zaad, 4));
-    geo.setIndex(new BufferAttribute(idx, 1));
-    const mat = new ShaderMaterial({
-      // DoubleSide: the quad is stretched along the fall, which points down, so it is mirrored
-      // and shows its back. Front-side only, every streak was culled.
-      vertexShader: REGEN_VERT, fragmentShader: REGEN_FRAG, transparent: true, depthWrite: false, side: DoubleSide,
-      uniforms: {
-        uTijd: { value: 0 }, uHoog: { value: lagen * FH + 5 }, uDicht: { value: 0 }, uMasker: { value: 0 }, uPeil: { value: 0 }, uBreed: { value: 0.0035 },
-        uHuis: { value: new Vector4(-0.3, -0.3, w + 0.3, l + 0.3) }, uWind: { value: new Vector2(0.6, 0.35) }, uZicht: { value: 1 },
-      },
-    });
-    return { geo, mat, aantal };
-  }, [start, w, l, lagen]);
+  const regen = useMemo(() => maakRegen(start.aantal, w, l, lagen * FH + 5), [start, w, l, lagen]);
   useEffect(() => () => { regen.geo.dispose(); regen.mat.dispose(); }, [regen]);
 
   /* ── water: outside around the house, inside over the ground floor ── */
