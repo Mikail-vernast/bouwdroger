@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import ScrollToTop from "@/components/ScrollToTop";
+import { captureClickIds } from "@/hooks/useFunnelMeting";
 import { useVoorkeur } from "@/i18n/useTaal";
 
 /*
@@ -14,8 +15,10 @@ const KeuzePopup = lazy(() => import("@/components/KeuzePopup"));
   Pagina's waar de popup niet mag verschijnen: de QR-betaling bij de
   installatie, de verlenglink uit de mail en de bevestigingen na betaling.
   Wie daar komt, heeft al geboekt — en een technieker staat ernaast te wachten.
+  Ook niet in de droogsimulator: daar schoof hij over het 3D-huis heen voor de
+  eerste vraag; de taal volgt er de URL, de prijzen tonen incl. btw.
 */
-const ZONDER_POPUP = /\/(saldo|solde|balance|verlengen|prolonger|extend|success|confirmation)(\/|$)/;
+const ZONDER_POPUP = /\/(saldo|solde|balance|verlengen|prolonger|extend|success|confirmation|simulator|simulateur)(\/|$)/;
 
 /**
  * Applicatieschil rond elke route. Staat los van de router zelf omdat de
@@ -65,6 +68,8 @@ const Layout = () => {
   const [gemount, setGemount] = useState(false);
   const [popupDicht, setPopupDicht] = useState(false);
   useEffect(() => setGemount(true), []);
+  // Klik-ID van een advertentie vastleggen op de pagina waar het bezoek binnenkomt.
+  useEffect(() => captureClickIds(), []);
   /*
     `?taalkeuze` in de URL toont de popup opnieuw, ook als er al een keuze
     bewaard is — om hem na te kijken, of voor een klant die zijn keuze wil

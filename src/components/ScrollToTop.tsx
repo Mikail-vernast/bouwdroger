@@ -1,11 +1,14 @@
 import { useState, useEffect } from "react";
 import { ArrowUp } from "lucide-react";
 import { useLocation } from "react-router-dom";
+import { naarNl } from "@/i18n/paden";
 
 const ScrollToTop = () => {
   const [visible, setVisible] = useState(false);
   const { pathname, hash } = useLocation();
-  const isWaterschade = pathname === "/waterschade";
+  // Pagina's met een vaste balk onderaan op gsm: de knop schuift erboven.
+  const nlPad = naarNl(pathname) ?? pathname;
+  const isWaterschade = nlPad === "/waterschade" || nlPad === "/verhuur/pakket";
 
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > 400);

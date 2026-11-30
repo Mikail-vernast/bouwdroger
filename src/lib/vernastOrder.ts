@@ -17,6 +17,7 @@ import type Stripe from "stripe";
 import { logAvailabilityFailure, releaseHold } from "./availability.js";
 import { alertSyncFailure, sendPaidBookingMails, sendPickupMails } from "./mail.js";
 import { notifyNewOrder, notifySyncFailure } from "./slack.js";
+import { herkomstFromMetadata } from "./herkomst.js";
 import { parseDeviceLines } from "./verhuur.js";
 import { pushSaldoPaidToVernast } from "./vernastSaldo.js";
 import { logSyncFailure, pushOrderToVernast, type VernastOrderPayload } from "./vernastSync.js";
@@ -215,6 +216,13 @@ export function sessionToVernast(
     // Stripe geeft seconden, Postgres wil ISO.
     paid_at: paid ? new Date((session.created ?? 0) * 1000).toISOString() : null,
     online_payment_method: onlineMethod,
+    /*
+      Via welk bezoek de klant binnenkwam, zodat het portaal kan tonen wat SEO
+      oplevert. Enkel de velden die bekend zijn; een sessie van vóór deze
+      wijziging draagt er geen en levert dan niets extra op. Zie
+      `src/lib/herkomst.ts`.
+    */
+    ...herkomstFromMetadata(session.metadata),
   };
 }
 

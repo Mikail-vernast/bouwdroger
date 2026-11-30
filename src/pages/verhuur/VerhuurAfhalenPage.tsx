@@ -34,6 +34,7 @@ import { bookingFingerprint, DEPOSIT_GROSS, ONLINE_DISCOUNT } from "@/lib/bookin
 import { breadcrumbSchema, offerCatalogSchema } from "@/lib/schema";
 import { isValidEmail, isValidPhone, maskEmail, maskPhone } from "@/lib/inputMask";
 import { STRIPE_APPEARANCE } from "@/lib/stripeAppearance";
+import { herkomstVoorCheckout } from "@/lib/herkomstBrowser";
 import { firstFreeDate, usePickupAvailability } from "@/hooks/usePickupAvailability";
 import "@/styles/verhuur.css";
 import "@/styles/verhuur-fixes.css";
@@ -447,7 +448,14 @@ const VerhuurAfhalenPage = () => {
         // toestellen teruggeeft vóór hij opnieuw kijkt wat vrij is.
         // `taal` naast `data`, net als `payment`: de taal van Stripe en de
         // terugkeer-URL, nooit het bedrag. Niet in de vingerafdruk.
-        body: JSON.stringify({ data: order, payment, previousSessionId: session?.id, taal }),
+        // `herkomst` zoals bij `/api/checkout`: niet in de vingerafdruk.
+        body: JSON.stringify({
+          data: order,
+          payment,
+          previousSessionId: session?.id,
+          taal,
+          herkomst: herkomstVoorCheckout(),
+        }),
       });
 
       const result = (await response.json().catch(() => ({}))) as {
