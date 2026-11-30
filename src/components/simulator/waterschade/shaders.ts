@@ -273,41 +273,34 @@ float naarHuis(vec2 p) {
   vec2 d = max(vec2(uHuis.x, uHuis.y) - p, p - vec2(uHuis.z, uHuis.w));
   return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0);
 }
+// Budget: this covers most of the screen, every frame, so about five noise lookups per pixel
+// (it had fourteen, and the storm stuttered on a retina screen).
 void main() {
   vec2 p = vXZ;
   float dh = naarHuis(p);
-  float rand = (fbm(p * 0.9 + uTijd * 0.1) - 0.5) * 1.4;
-  float voor;
-  if (uBinnen < 0.5) {
-    if (dh < 0.0) discard;
-    // From the street towards the house: the front reaches the facade at uReik ~ 0.75.
-    float straat = uHuis.w + 11.0;
-    voor = (straat - p.y) - uReik * 15.0;
-  } else {
-    if (dh > 0.0) discard;
-    voor = length(p - uDeur) - uReik * 14.0;
-  }
+  if (uBinnen < 0.5 ? dh < 0.0 : dh > 0.0) discard;
+  float rand = (ruis(p * 0.9 + uTijd * 0.1) - 0.5) * 1.4;
+  float voor = uBinnen < 0.5
+    ? (uHuis.w + 11.0 - p.y) - uReik * 15.0   // from the street towards the house
+    : length(p - uDeur) - uReik * 14.0;        // from the front door over the storey
   float nat = 1.0 - smoothstep(-0.25, 0.05, voor + rand);
   if (nat <= 0.001 || uZicht <= 0.0) discard;
-  // Flowing: two noise layers dragged towards the house (or away from the door).
   vec2 stroom = uBinnen < 0.5 ? vec2(0.0, -1.0) : normalize(p - uDeur + 1e-3);
-  float a1 = fbm(p * 1.3 - stroom * uTijd * 0.9);
-  float a2 = fbm(p * 3.7 - stroom * uTijd * 1.6 + 4.0);
-  vec3 diep = vec3(0.30, 0.23, 0.14), modder = vec3(0.52, 0.41, 0.25);
-  vec3 kleur = mix(diep, modder, a1 * 0.8);
-  // Light on the moving surface, in streaks along the flow.
-  kleur += vec3(0.55, 0.55, 0.5) * smoothstep(0.68, 0.92, a2) * 0.5;
-  // Raindrops: tiny rings popping up on a grid of cells.
+  float a1 = ruis(p * 1.3 - stroom * uTijd * 0.9) * 0.65 + ruis(p * 3.1 - stroom * uTijd * 1.4 + 4.0) * 0.35;
+  vec3 kleur = mix(vec3(0.30, 0.23, 0.14), vec3(0.52, 0.41, 0.25), a1 * 0.8);
+  kleur += vec3(0.28) * smoothstep(0.7, 0.95, a1);
+  // Raindrops: tiny rings on a grid of cells.
   vec2 cel = floor(p * 5.0), f = fract(p * 5.0) - 0.5;
-  float fase = fract(uTijd * 1.7 + ruis(cel * 1.7) * 9.0);
-  float ring = ssOm(0.0, 0.03, abs(length(f) - fase * 0.45)) * (1.0 - fase) * step(0.72, ruis(cel * 3.3));
+  float h = hash(cel);
+  float fase = fract(uTijd * 1.7 + h * 9.0);
+  float ring = ssOm(0.0, 0.03, abs(length(f) - fase * 0.45)) * (1.0 - fase) * step(0.72, h);
   kleur += vec3(0.35) * ring * uRegen;
-  // Foam: a broken dirty-white band where the water meets the facade, and at the front.
+  // Foam where the water meets the facade, and along the front.
   float schuimRand = uBinnen < 0.5 ? ssOm(0.0, 0.35, dh) : 0.0;
   float schuimVoor = smoothstep(-0.5, -0.05, voor + rand) * nat;
-  float schuim = max(schuimRand, schuimVoor) * smoothstep(0.35, 0.7, fbm(p * 6.0 + uTijd * 0.7));
+  float schuim = max(schuimRand, schuimVoor);
+  if (schuim > 0.01) schuim *= smoothstep(0.35, 0.7, ruis(p * 6.0 + uTijd * 0.7));
   kleur = mix(kleur, vec3(0.86, 0.83, 0.74), schuim * 0.85);
-  float alpha = nat * (uBinnen < 0.5 ? 0.93 : 0.82) * uZicht;
-  gl_FragColor = vec4(kleur, alpha);
+  gl_FragColor = vec4(kleur, nat * (uBinnen < 0.5 ? 0.93 : 0.82) * uZicht);
 }
 `;

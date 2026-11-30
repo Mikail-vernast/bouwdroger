@@ -28,6 +28,8 @@ interface Props {
 export default function OverstromingEffect({ reduced }: Props) {
   const huis = useHuis();
   const { invalidate, scene, gl } = useThree();
+  const setDpr = useThree((st) => st.setDpr);
+  const dpr = useThree((st) => st.viewport.dpr);
   const { w, l, lagen } = huis;
 
   /** The front door on the ground floor (where the water comes in), else the middle of the front. */
@@ -104,6 +106,19 @@ export default function OverstromingEffect({ reduced }: Props) {
     doek?.style.removeProperty("--flits");
   }, [scene, doek]);
 
+  /*
+    Performance. The house normally draws on demand; the storm makes it draw every frame for
+    ~18 s, with a full-screen water shader on top. So while it runs: at most 1 device
+    pixel per CSS pixel (a retina screen would draw four times the pixels), and the shadow map
+    is only redrawn while the house is opening (the sun and the walls stand still otherwise).
+  */
+  const dprVoor = useRef(dpr);
+  useEffect(() => {
+    const voor = dprVoor.current;
+    if (voor > 1) setDpr(1);
+    return () => { setDpr(voor); gl.shadowMap.autoUpdate = true; gl.shadowMap.needsUpdate = true; };
+  }, [setDpr, gl]);
+
   const t0 = useRef(performance.now());
   const frame = useRef(0);
   const lampen = useRef<Light[]>([]);
@@ -148,10 +163,15 @@ export default function OverstromingEffect({ reduced }: Props) {
       binnenRef.current.visible = huis.act === 0 && open > 0.5;
     }
 
+    // Shadows only while the house moves (opening); otherwise the last shadow map stands.
+    const beweegt = open > 0.02 && open < 0.98;
+    gl.shadowMap.autoUpdate = beweegt;
+    if (beweegt) gl.shadowMap.needsUpdate = true;
+
     if (!reduced && t < 18) invalidate();
   });
 
-  const rand = 12;
+  const rand = 9;
   return (
     <>
       {/* Above the street's foreground plate (renderOrder 8, no depth test), or it paints over the rain. */}
