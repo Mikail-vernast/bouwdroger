@@ -5,6 +5,7 @@ import { CONTACT } from "@/lib/site";
 import { useCopy, useTaal } from "@/i18n/useTaal";
 import { COPY, heeftHerstel, type Antwoorden, type Keuze } from "./WaterschadeAanvraag.copy";
 import { berichtVoorPortaal } from "./waterschadeBericht";
+import { HerstelIcoon, NatIcoon, RuimteIcoon, SchimmelIcoon, VerdiepIcoon, WaterStaatIcoon } from "./waterschadeIconen";
 
 /**
  * De aanvraag bij waterschade, in het paneel van de droogsimulator.
@@ -200,6 +201,32 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig }: Pr
       ))}
     </div>
   );
+  /*
+    Choice tiles with a pictogram, in the card language of the drying simulator: a white tile,
+    and a green ring with a tick once chosen. `vorm` sets the grid (see .ds-wst-- in the CSS).
+  */
+  const tegels = <K extends string>(
+    opties: Record<K, string>,
+    aan: (k: K) => boolean,
+    klik: (k: K) => void,
+    label: string,
+    icoon: (k: K) => ReactNode,
+    vorm: "vier" | "drie" | "twee",
+    meer = false,
+    sub?: Partial<Record<K, string>>,
+  ) => (
+    <div className={`ds-wst ds-wst--${vorm}`} role={meer ? "group" : "radiogroup"} aria-label={label}>
+      {(Object.keys(opties) as K[]).map((k) => (
+        <button key={k} type="button" role={meer ? "checkbox" : "radio"} aria-checked={aan(k)} className={aan(k) ? "on" : undefined} onClick={() => klik(k)}>
+          <span className="ds-wst-ico">{icoon(k)}</span>
+          <span className="ds-wst-t">
+            <b>{opties[k]}</b>
+            {sub?.[k] && <small>{sub[k]}</small>}
+          </span>
+        </button>
+      ))}
+    </div>
+  );
   const veld = (label: string, input: ReactNode, breed = false) => (
     <label className={`ds-ws-veld${breed ? " breed" : ""}`}>
       <span>{label}</span>
@@ -237,32 +264,31 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig }: Pr
             <h2>{t.s1Kop}</h2>
             <div className="ds-kaart">
               <div className="ds-kaart-kop">{t.waarVraag}</div>
-              {vinkjes(t.plekken, a.plekken, (k) => wissel("plekken", k), t.waarVraag)}
+              {tegels(t.plekken, (k) => a.plekken.includes(k), (k) => wissel("plekken", k), t.waarVraag, (k) => <VerdiepIcoon laag={k} />, "vier", true)}
               <div className="ds-kaart-kop ds-ws-sub">{t.ruimtesVraag}</div>
-              {keuzes(t.ruimtes, a.ruimtes, (k) => zet("ruimtes", k), t.ruimtesVraag)}
+              {tegels(t.ruimtes, (k) => a.ruimtes === k, (k) => zet("ruimtes", k), t.ruimtesVraag, (k) => <RuimteIcoon aantal={k} />, "drie")}
             </div>
             <div className="ds-kaart">
               <div className="ds-kaart-kop">{t.natVraag}</div>
-              {vinkjes(t.natOpties, a.nat, (k) => wissel("nat", k), t.natVraag)}
-              <div className="ds-ws-rij ds-ws-rij--in">
-                <b>{t.waterStaatVraag}</b>
-                {keuzes(t.jaNee, a.waterStaat, (k) => zet("waterStaat", k), t.waterStaatVraag)}
-              </div>
+              {tegels(t.natKort, (k) => a.nat.includes(k), (k) => wissel("nat", k), t.natVraag, (k) => <NatIcoon wat={k} />, "vier", true, t.natSub)}
+              <div className="ds-kaart-kop ds-ws-sub">{t.waterStaatVraag}</div>
+              {tegels(t.jaNee, (k) => a.waterStaat === k, (k) => zet("waterStaat", k), t.waterStaatVraag, (k) => <WaterStaatIcoon staat={k} />, "twee", false, t.waterStaatSub)}
               {a.waterStaat === "ja" && <p className="ds-ws-tip ds-ws-tip--in">{t.waterStaatTip}</p>}
             </div>
             {heeftHerstel(a.oorzaak) && (
-              <div className="ds-kaart ds-ws-rij ds-ws-rij--stapel">
-                <b>{t.hersteldVraag[a.oorzaak]}</b>
-                {keuzes(t.jaNeeWeet, a.hersteld, (k) => zet("hersteld", k), t.hersteldVraag[a.oorzaak])}
+              <div className="ds-kaart">
+                <div className="ds-kaart-kop">{t.hersteldVraag[a.oorzaak]}</div>
+                {tegels(t.jaNeeWeet, (k) => a.hersteld === k, (k) => zet("hersteld", k), t.hersteldVraag[a.oorzaak], (k) => <HerstelIcoon staat={k} />, "drie")}
                 {a.hersteld === "nee" && <p className="ds-ws-tip ds-ws-tip--in">{t.hersteldTip}</p>}
               </div>
             )}
             <div className="ds-kaart">
               <div className="ds-kaart-kop">{t.sindsVraag}</div>
               {keuzes(t.sindsOpties, a.sinds, (k) => zet("sinds", k), t.sindsVraag)}
-              <button type="button" role="checkbox" aria-checked={a.schimmel} className={`ds-ws-check${a.schimmel ? " on" : ""}`} onClick={() => zet("schimmel", !a.schimmel)}>
+              <button type="button" role="checkbox" aria-checked={a.schimmel} className={`ds-ws-check ds-ws-check--ico${a.schimmel ? " on" : ""}`} onClick={() => zet("schimmel", !a.schimmel)}>
+                <span className="ds-wst-ico"><SchimmelIcoon /></span>
+                <b>{t.schimmel}</b>
                 <span className="cb" aria-hidden="true">✓</span>
-                {t.schimmel}
               </button>
               {a.sinds === "48u" && <p className="ds-ws-tip ds-ws-tip--in">{t.snelTip}</p>}
             </div>

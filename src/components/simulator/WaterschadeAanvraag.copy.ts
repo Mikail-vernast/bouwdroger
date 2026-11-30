@@ -51,6 +51,8 @@ export interface WaterschadeCopy {
   andersLink: string;
   waterStaatVraag: string;
   waterStaatTip: string;
+  /** One line under Ja/Nee on the standing-water cards. */
+  waterStaatSub: Record<Keuze["jaNee"], string>;
   /** Only for a cause that can be repaired: a flood or a fire has nothing to fix. */
   hersteldVraag: Record<HerstelOorzaak, string>;
   hersteldTip: string;
@@ -63,6 +65,9 @@ export interface WaterschadeCopy {
   ruimtes: Record<Keuze["ruimtes"], string>;
   natVraag: string;
   natOpties: Record<Keuze["nat"], string>;
+  /** Short labels for the tiles; the rest of the long label goes in `natSub`. */
+  natKort: Record<Keuze["nat"], string>;
+  natSub: Partial<Record<Keuze["nat"], string>>;
   sindsVraag: string;
   sindsOpties: Record<Keuze["sinds"], string>;
   schimmel: string;
@@ -113,6 +118,7 @@ export const COPY: Copy<WaterschadeCopy> = {
     oorzaakSub: { lek: "Badkamer, buis, boiler", overstroming: "Kelder of grondwater", dak: "Via dak of gevel", bluswater: "Na een brand", anders: "Vertel het ons straks" },
     andersLink: "Iets anders gebeurd? →",
     waterStaatVraag: "Staat er nog water?",
+    waterStaatSub: { ja: "Een plas of een laag water", nee: "Weggezogen of opgedroogd" },
     waterStaatTip: "Dan brengen we ook een waterzuiger of pomp mee: eerst het water weg, dan drogen.",
     hersteldVraag: { lek: "Is het lek hersteld?", dak: "Is het dak al hersteld?", anders: "Is de oorzaak hersteld?" },
     hersteldTip: "Drogen heeft pas zin als het water niet meer bijkomt. We helpen u graag met wie u daarvoor belt.",
@@ -125,6 +131,8 @@ export const COPY: Copy<WaterschadeCopy> = {
     ruimtes: { "1": "1 ruimte", "2-3": "2 tot 3", "4+": "4 of meer" },
     natVraag: "Wat is er nat?",
     natOpties: { vloer: "Vloer", muren: "Muren", plafond: "Plafond", isolatie: "Onder de vloer of vloerverwarming" },
+    natKort: { vloer: "Vloer", muren: "Muren", plafond: "Plafond", isolatie: "Onder de vloer" },
+    natSub: { isolatie: "of vloerverwarming" },
     sindsVraag: "Sinds wanneer?",
     sindsOpties: { "48u": "< 2 dagen", week: "2–7 dagen", langer: "Langer" },
     schimmel: "Ik zie al schimmel",
@@ -173,6 +181,7 @@ export const COPY: Copy<WaterschadeCopy> = {
     oorzaakSub: { lek: "Salle de bain, tuyau, boiler", overstroming: "Cave ou nappe phréatique", dak: "Par le toit ou la façade", bluswater: "Après un incendie", anders: "Expliquez-le-nous ensuite" },
     andersLink: "Autre chose ? →",
     waterStaatVraag: "Y a-t-il encore de l'eau ?",
+    waterStaatSub: { ja: "Une flaque ou une couche d'eau", nee: "Aspirée ou séchée" },
     waterStaatTip: "Nous apportons alors aussi un aspirateur à eau ou une pompe : d'abord évacuer l'eau, ensuite sécher.",
     hersteldVraag: { lek: "La fuite est-elle réparée ?", dak: "Le toit est-il déjà réparé ?", anders: "La cause est-elle réparée ?" },
     hersteldTip: "Sécher n'a de sens que si l'eau n'arrive plus. Nous vous aidons volontiers à trouver qui appeler.",
@@ -185,6 +194,8 @@ export const COPY: Copy<WaterschadeCopy> = {
     ruimtes: { "1": "1 pièce", "2-3": "2 à 3", "4+": "4 ou plus" },
     natVraag: "Qu'est-ce qui est mouillé ?",
     natOpties: { vloer: "Sol", muren: "Murs", plafond: "Plafond", isolatie: "Sous le sol ou chauffage par le sol" },
+    natKort: { vloer: "Sol", muren: "Murs", plafond: "Plafond", isolatie: "Sous le sol" },
+    natSub: { isolatie: "ou chauffage par le sol" },
     sindsVraag: "Depuis quand ?",
     sindsOpties: { "48u": "< 2 jours", week: "2–7 jours", langer: "Plus longtemps" },
     schimmel: "Je vois déjà de la moisissure",
@@ -233,6 +244,7 @@ export const COPY: Copy<WaterschadeCopy> = {
     oorzaakSub: { lek: "Bathroom, pipe, boiler", overstroming: "Basement or groundwater", dak: "Through roof or wall", bluswater: "After a fire", anders: "Tell us later on" },
     andersLink: "Something else? →",
     waterStaatVraag: "Is there still standing water?",
+    waterStaatSub: { ja: "A puddle or a layer of water", nee: "Vacuumed up or dried" },
     waterStaatTip: "Then we also bring a water vacuum or pump: first the water out, then drying.",
     hersteldVraag: { lek: "Has the leak been fixed?", dak: "Has the roof been repaired?", anders: "Has the cause been fixed?" },
     hersteldTip: "Drying only makes sense once no more water comes in. We're happy to tell you who to call.",
@@ -245,6 +257,8 @@ export const COPY: Copy<WaterschadeCopy> = {
     ruimtes: { "1": "1 room", "2-3": "2 to 3", "4+": "4 or more" },
     natVraag: "What is wet?",
     natOpties: { vloer: "Floor", muren: "Walls", plafond: "Ceiling", isolatie: "Under the floor or underfloor heating" },
+    natKort: { vloer: "Floor", muren: "Walls", plafond: "Ceiling", isolatie: "Under the floor" },
+    natSub: { isolatie: "or underfloor heating" },
     sindsVraag: "Since when?",
     sindsOpties: { "48u": "< 2 days", week: "2–7 days", langer: "Longer" },
     schimmel: "I can already see mould",
