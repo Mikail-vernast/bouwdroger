@@ -1,5 +1,5 @@
 import DienstVoorbeelden from "@/components/verhuur/DienstVoorbeelden";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Head } from "vite-react-ssg";
 import PageMeta from "@/components/PageMeta";
@@ -18,14 +18,12 @@ import { catInTaal, productInTaal, packageGalleryAltsInTaal, packageSpecLineInTa
 import { useCopy, useLokaalPad, useTaal, useToonBedrag, type Copy } from "@/i18n/useTaal";
 import { extraNaarQuery, extraUitQuery } from "@/lib/booking";
 import {
-  GRATIS_LEVERING_VOETNOOT,
   GRATIS_TOT_KM,
   LAAGSTE_TARIEF,
 } from "@/lib/levering";
 import {
   allItems,
   configToQuery,
-  deviceCount,
   dryingDays,
   configPrice,
   configWeeks,
@@ -49,22 +47,15 @@ interface PakketCopy {
   home: string;
   crumbDroging: string;
   crumbPakket: string;
-  cur: string;
-  chip: string;
   h1: string;
-  factToestellen: string;
-  factAfvoer: string;
-  factDagen: string;
-  fact24: string;
-  fact24Label: string;
   afbeelding: (n: number) => string;
-  ptag: string;
-  h2: (size: string) => string;
   usps: Usp[];
+  noot: string;
   avail: string;
   voor: (weeks: number) => string;
   inbegrepen: string;
   doorgaan: string;
+  boek: string;
   uwPakket: string;
   inbegrepenToestellen: string;
   uwPakketSub: string;
@@ -97,33 +88,24 @@ const COPY = {
     home: "Home",
     crumbDroging: "Bouwdroging",
     crumbPakket: "Uw droogpakket",
-    cur: "Volledig droogpakket",
-    chip: "Alles in één Droogservice",
     h1: "Volledig droogpakket",
-    factToestellen: "toestellen in dit pakket",
-    factAfvoer: "vochtafvoer per 24 uur",
-    factDagen: "dagen verwachte droogtijd",
-    fact24: "24 u",
-    fact24Label: "geleverd én geïnstalleerd",
     afbeelding: (n) => `Afbeelding ${n}`,
-    ptag: "Categorie: Levering",
-    h2: (size) => `Volledig droogpakket, woning tot ${size} m²`,
     usps: [
-      ["Gratis levering*", ` binnen ${GRATIS_TOT_KM} km, geplaatst en afgesteld door onze technicus`],
-      ["Transparante prijzen", " zonder verrassingen, u ziet het totaal vooraf"],
-      ["Advies op maat", " door een bouwkundige expert, ook tijdens de droging"],
-      ["Energiezuinige ECO-toestellen", ", lager verbruik per liter onttrokken vocht"],
-      ["Gratis voor- en na-vochtmeting", " bij elk pakket, u ziet het resultaat zwart op wit"],
+      ["Gratis levering en plaatsing*", " door onze technicus"],
+      ["Vochtmeting vóór en na", ", zwart op wit"],
+      ["Verlengen of vroeger stoppen", " met één klik"],
     ],
+    noot: `* Binnen ${GRATIS_TOT_KM} km van Aartselaar. Daarbuiten vanaf € ${LAAGSTE_TARIEF} excl. btw, u ziet het bedrag in de boeking.`,
     /*
       "Levering binnen 24 uur" stond hier voor elk adres, van Boom tot Aarlen.
       Direct beschikbaar gaat over voorraad en klopt overal; wanneer wij rijden
       hangt aan de postcode.
     */
-    avail: "Direct beschikbaar — u kiest zelf uw leverdag",
+    avail: "Direct beschikbaar · u kiest zelf uw leverdag",
     voor: (weeks) => `voor ${weeks} ${weeks === 1 ? "week" : "weken"}`,
     inbegrepen: "alles inbegrepen",
-    doorgaan: "Doorgaan naar samenstellen",
+    doorgaan: "Boek dit pakket",
+    boek: "Boeken",
     uwPakket: "Uw pakket",
     inbegrepenToestellen: "Inbegrepen toestellen",
     uwPakketSub:
@@ -195,28 +177,19 @@ const COPY = {
     home: "Accueil",
     crumbDroging: "Séchage de chantier",
     crumbPakket: "Votre pack de séchage",
-    cur: "Pack de séchage complet",
-    chip: "Service de séchage tout compris",
     h1: "Pack de séchage complet",
-    factToestellen: "appareils dans ce pack",
-    factAfvoer: "d'humidité évacuée par 24 heures",
-    factDagen: "jours de séchage prévus",
-    fact24: "24 h",
-    fact24Label: "livré et installé",
     afbeelding: (n) => `Image ${n}`,
-    ptag: "Catégorie : livraison",
-    h2: (size) => `Pack de séchage complet, habitation jusqu'à ${size} m²`,
     usps: [
-      ["Livraison gratuite*", ` dans un rayon de ${GRATIS_TOT_KM} km, installation et réglage par notre technicien`],
-      ["Prix transparents", " sans surprise, vous voyez le total à l'avance"],
-      ["Conseil sur mesure", " par un expert en construction, également pendant le séchage"],
-      ["Appareils ÉCO économes en énergie", ", consommation réduite par litre d'humidité extrait"],
-      ["Mesure d'humidité gratuite avant et après", " avec chaque pack, vous voyez le résultat noir sur blanc"],
+      ["Livraison et installation gratuites*", " par notre technicien"],
+      ["Mesure d'humidité avant et après", ", noir sur blanc"],
+      ["Prolonger ou arrêter plus tôt", " en un clic"],
     ],
-    avail: "Disponible immédiatement — vous choisissez votre jour de livraison",
+    noot: `* Dans un rayon de ${GRATIS_TOT_KM} km d'Aartselaar. Au-delà, à partir de ${LAAGSTE_TARIEF} € HTVA, montant exact dans la réservation.`,
+    avail: "Disponible immédiatement · vous choisissez le jour",
     voor: (weeks) => `pour ${weeks} ${weeks === 1 ? "semaine" : "semaines"}`,
     inbegrepen: "tout compris",
-    doorgaan: "Passer à la composition",
+    doorgaan: "Réserver ce pack",
+    boek: "Réserver",
     uwPakket: "Votre pack",
     inbegrepenToestellen: "Appareils inclus",
     uwPakketSub:
@@ -288,28 +261,19 @@ const COPY = {
     home: "Home",
     crumbDroging: "Construction drying",
     crumbPakket: "Your drying package",
-    cur: "Complete drying package",
-    chip: "All-in-one drying service",
     h1: "Complete drying package",
-    factToestellen: "units in this package",
-    factAfvoer: "moisture extraction per 24 hours",
-    factDagen: "days expected drying time",
-    fact24: "24 h",
-    fact24Label: "delivered and installed",
     afbeelding: (n) => `Image ${n}`,
-    ptag: "Category: Delivery",
-    h2: (size) => `Complete drying package, home up to ${size} m²`,
     usps: [
-      ["Free delivery*", ` within ${GRATIS_TOT_KM} km, set up and adjusted by our technician`],
-      ["Transparent prices", " with no surprises, you see the total up front"],
-      ["Tailored advice", " from a building expert, during the drying as well"],
-      ["Energy-efficient ECO units", ", lower consumption per litre of moisture extracted"],
-      ["Free moisture reading before and after", " with every package, you see the result in black and white"],
+      ["Free delivery and setup*", " by our technician"],
+      ["Moisture reading before and after", ", in black and white"],
+      ["Extend or stop early", " with one click"],
     ],
-    avail: "Available now — you choose your delivery day",
+    noot: `* Within ${GRATIS_TOT_KM} km of Aartselaar. Beyond that from €${LAAGSTE_TARIEF} excl. VAT, shown in the booking.`,
+    avail: "Available now · you choose the delivery day",
     voor: (weeks) => `for ${weeks} ${weeks === 1 ? "week" : "weeks"}`,
     inbegrepen: "all included",
-    doorgaan: "Continue to build your package",
+    doorgaan: "Book this package",
+    boek: "Book",
     uwPakket: "Your package",
     inbegrepenToestellen: "Included units",
     uwPakketSub:
@@ -416,6 +380,19 @@ const VerhuurPakketPage = () => {
   const lead = gallery[0];
 
   const [shot, setShot] = useState(0);
+  const jumpRef = useRef<HTMLDivElement>(null);
+  const [toonBalk, setToonBalk] = useState(false);
+  useEffect(() => {
+    const knop = jumpRef.current;
+    if (!knop || typeof IntersectionObserver === "undefined") return;
+    // Alleen tonen als de knop bóven het scherm verdwenen is, niet als hij er
+    // nog onder moet komen.
+    const observer = new IntersectionObserver(([entry]) =>
+      setToonBalk(!entry.isIntersecting && entry.boundingClientRect.top < 0),
+    );
+    observer.observe(knop);
+    return () => observer.disconnect();
+  }, []);
   const [tab, setTab] = useState(SPECS[0].k);
 
   const cap = totalCapacity(items);
@@ -448,45 +425,11 @@ const VerhuurPakketPage = () => {
       />
       <V3Header lightAfter={-1} />
 
-      <section className="lead">
-        <div className="shell">
-          <div className="crumb">
-            <Link to={lp("/")}>{t.home}</Link> <span>/</span>
-            <Link to={lp("/verhuur/simulator")}>{t.crumbDroging}</Link> <span>/</span>
-            <span className="cur">{t.cur}</span>
-          </div>
-          <div className="lead-in">
-            <span className="chip">{t.chip}</span>
-            <h1>{t.h1}</h1>
-            <p className="lead-sub">{packageSpecLineInTaal(config, taal)}</p>
-            <div className="lead-facts">
-              <div className="lf">
-                <b>{deviceCount(items)}</b>
-                <span>{t.factToestellen}</span>
-              </div>
-              <div className="lf">
-                <b>{cap} L</b>
-                <span>{t.factAfvoer}</span>
-              </div>
-              <div className="lf">
-                <b>{days}</b>
-                <span>{t.factDagen}</span>
-              </div>
-              <div className="lf">
-                <b>{t.fact24}</b>
-                <span>{t.fact24Label}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section className="phero">
         <div className="shell">
           <div className="pgrid">
             <div className="gal">
               <div className="gmain">
-                <span className="gtag">{t.chip}</span>
                 {/* LCP-beeld: eager en met voorrang. Op lazy stond het achteraan in de rij — 9,2 s op mobiel (Lighthouse, 02-11-2026). */}
                 <Head>
                   {/* De foto's staan op Supabase Storage: de verbinding daarheen vooraf openen. */}
@@ -511,9 +454,44 @@ const VerhuurPakketPage = () => {
               </div>
             </div>
 
+            {/*
+              Titel, prijs en boekknop bovenaan de kaart, de voordelen eronder.
+              Op gsm staat de kaart vóór de foto's (zie verhuur-fixes.css): wie
+              uit de simulator komt, wil eerst zijn prijs zien en kunnen boeken.
+              Het kruimelpad en de vier kerncijfers die hier vroeger boven
+              stonden, duwden die prijs onder de vouw; de cijfers staan ook in
+              "Uw pakket" verderop.
+            */}
             <div className="pinfo">
-              <div className="ptag">{t.ptag}</div>
-              <h2>{t.h2(config.size)}</h2>
+              <h1>{t.h1}</h1>
+              <p className="psub">{packageSpecLineInTaal(config, taal)}</p>
+              {/*
+                Geen transport op deze pagina: de bezoeker ziet hier de prijs
+                van zijn pakket, en geeft pas in de boeking ("Waar wilt u de
+                bouwdrogers geleverd?") zijn werf op. Een transportberekening
+                hier liet hem twee keer zijn adres aanwijzen.
+              */}
+              <div className="pprice">
+                <div className="pv">{toon(total).tekst}</div>
+                <div className="pl">
+                  {t.voor(weeks)} · {t.inbegrepen} · {toon(total).label}
+                </div>
+              </div>
+              <div className="jump" ref={jumpRef}>
+                <Link className="btn btn-r" to={bookingHref}>
+                  {t.doorgaan}
+                  <ArrowRightIcon />
+                </Link>
+              </div>
+              {/*
+                "Levering binnen 24 uur" stond hier voor elk adres, van Boom tot
+                Aarlen. Direct beschikbaar gaat over voorraad en klopt overal;
+                wanneer wij rijden en wat dat kost hangt aan de postcode, en dat
+                rekent de boeking uit. Beloof hier dus de voorraad, niet de rit.
+              */}
+              <div className="avail">
+                <span className="d" /> {t.avail}
+              </div>
               <div className="usp">
                 {t.usps.map(([vet, rest]) => (
                   <div key={vet}>
@@ -527,36 +505,7 @@ const VerhuurPakketPage = () => {
               </div>
               {/* De asterisk uit de eerste regel; zonder noot leest hij als kleine
                   lettertjes die nergens staan. */}
-              <p className="uspnoot">{GRATIS_LEVERING_VOETNOOT}</p>
-              {/*
-                "Levering binnen 24 uur" stond hier voor elk adres, van Boom tot
-                Aarlen. Direct beschikbaar gaat over voorraad en klopt overal;
-                wanneer wij rijden en wat dat kost hangt aan de postcode, en dat
-                rekent de boeking uit. Beloof hier dus de voorraad, niet de rit.
-              */}
-              <div className="avail">
-                <span className="d" /> {t.avail}
-              </div>
-              <div className="pprice">
-                <div>
-                  <div className="pv">{toon(total).tekst}</div>
-                  <div className="pl">
-                    {t.voor(weeks)} · {t.inbegrepen} · {toon(total).label}
-                  </div>
-                </div>
-              </div>
-              {/*
-                Geen transport op deze pagina: de bezoeker ziet hier de prijs
-                van zijn pakket, en geeft pas in de boeking ("Waar wilt u de
-                bouwdrogers geleverd?") zijn werf op. Een transportberekening
-                hier liet hem twee keer zijn adres aanwijzen.
-              */}
-              <div className="jump">
-                <Link className="btn btn-d" to={bookingHref}>
-                  {t.doorgaan}
-                  <ArrowRightIcon />
-                </Link>
-              </div>
+              <p className="uspnoot">{t.noot}</p>
             </div>
           </div>
         </div>
@@ -756,6 +705,25 @@ const VerhuurPakketPage = () => {
           </div>
         </div>
       </section>
+
+      {/*
+        Op gsm is de pagina zo'n 12.000 px lang en stond de enige boekknop
+        helemaal bovenaan. Deze balk komt pas als die knop uit beeld is
+        geschoven, en staat er alleen op smalle schermen (verhuur-fixes.css).
+        Zonder JavaScript blijft hij verborgen: de knop in de kaart volstaat.
+      */}
+      <div className={`pbar${toonBalk ? " on" : ""}`} aria-hidden={!toonBalk}>
+        <div className="pbar-p">
+          <b>{toon(total).tekst}</b>
+          <span>
+            {t.voor(weeks)} · {toon(total).label}
+          </span>
+        </div>
+        <Link className="btn btn-r" to={bookingHref} tabIndex={toonBalk ? undefined : -1}>
+          {t.boek}
+          <ArrowRightIcon />
+        </Link>
+      </div>
 
       <V3Footer />
     </div>
