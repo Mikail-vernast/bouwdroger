@@ -8,7 +8,7 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 import { useHuis } from "@/huis3d/3d/IsoHouse3D";
 import { budget3D } from "@/huis3d/3d/bestanden";
 import { muurVan } from "@/huis3d/3d/interieur/plaatsing";
-import type { Gevel, Wand } from "@/huis3d/woning";
+import type { Gevel, Raam, Wand } from "@/huis3d/woning";
 import { H, HC, T } from "@/huis3d/maten";
 import { BLUS_EIND, blusTijdlijn, brandPlek, raamMidden, rijstrookZ } from "./plaatsing";
 import { VLAK_VERT, WERELD_VERT } from "./shaders";
@@ -135,8 +135,7 @@ export default function BluswaterEffect({ reduced }: Props) {
     The window the fire shows in: its centre on the outer face of the facade, the way out of it
     (normal) and along it (tangent). No window in view: the front door's spot on the front.
   */
-  const raam = useMemo(() => {
-    const r = plek?.raam;
+  const venster = useMemo(() => (r: Raam | null) => {
     const gevel: Gevel = r?.gevel ?? "voor";
     const nrm = gevel === "zij" ? new Vector3(1, 0, 0) : new Vector3(0, 0, 1);
     const langs = gevel === "zij" ? new Vector3(0, 0, 1) : new Vector3(1, 0, 0);
@@ -144,7 +143,10 @@ export default function BluswaterEffect({ reduced }: Props) {
     const breed = r ? r.tot - r.van : 1.2;
     const onder = r ? r.onder : 0.9, boven = r ? r.boven : 2.1;
     return { gevel, nrm, langs, x, z, breed, onder, boven, midden: new Vector3(x, yf + (onder + boven) / 2, z) };
-  }, [plek, w, l, yf]);
+  }, [w, l, yf]);
+  /** The main window (the jet aims there) and every burning window of the room (flames from each). */
+  const raam = useMemo(() => venster(plek?.raam ?? null), [venster, plek]);
+  const vensters = useMemo(() => (plek?.ramen.length ? plek.ramen : [plek?.raam ?? null]).map(venster), [venster, plek]);
 
   /* ── the streams: flames, smoke, the jet, its splash, steam inside ── */
   const wagenZ = useMemo(() => rijstrookZ(huis.woning, l), [huis.woning, l]);
@@ -153,21 +155,28 @@ export default function BluswaterEffect({ reduced }: Props) {
     const x = raam.gevel === "zij" ? w + 3.5 : Math.min(Math.max(raam.x + 1.2, -1), w + 4);
     return { x, spuit: new Vector3(x + 1.0, 3.45, wagenZ - 0.2) };
   }, [raam, w, wagenZ]);
-  const stromen = useMemo(() => {
-    const { nrm, langs, midden, breed, boven } = raam;
+  /** Flames and smoke out of each burning window. */
+  const vuren = useMemo(() => vensters.map(({ nrm, langs, midden, breed, boven }) => {
     const buiten = midden.clone().addScaledVector(nrm, 0.08);
-    const vlam = maakStroom(laag ? 120 : 240, 0, {
+    const n = vensters.length > 1 ? 0.65 : 1;
+    const vlam = maakStroom(Math.round((laag ? 120 : 240) * n), 0, {
       uBron: new Vector3(buiten.x, yf + boven - 0.4, buiten.z).addScaledVector(nrm, 0.05), uDuur: 0.95,
       uSpreid: langs.clone().multiplyScalar(breed * 0.38).add(new Vector3(0, 0.22, 0)).addScaledVector(nrm, 0.05),
       uSnel: nrm.clone().multiplyScalar(0.7).add(new Vector3(0, 1.5, 0)), uRuis: new Vector3(0.35, 0.45, 0.35),
       uVersnel: nrm.clone().multiplyScalar(-0.5).add(new Vector3(0, 1.4, 0)), uMaat: new Vector2(0.95, 0.3), uDraai: 2,
     });
-    const rook = maakStroom(laag ? 70 : 140, 1, {
+    const rook = maakStroom(Math.round((laag ? 70 : 140) * n), 1, {
       uBron: new Vector3(buiten.x, yf + boven + 0.05, buiten.z).addScaledVector(nrm, 0.25), uDuur: 5.5,
       uSpreid: langs.clone().multiplyScalar(breed * 0.32).add(new Vector3(0, 0.15, 0)).addScaledVector(nrm, 0.15),
       uSnel: nrm.clone().multiplyScalar(0.45).add(new Vector3(0, 1.45, 0)), uRuis: new Vector3(0.35, 0.3, 0.35),
       uVersnel: new Vector3(0.22, 0.2, -0.18), uMaat: new Vector2(0.9, 4.6), uDraai: 1.2,
     });
+    return { vlam, rook };
+  }), [vensters, laag, yf]);
+  useEffect(() => () => vuren.forEach((v) => [v.vlam, v.rook].forEach((s) => { s.geo.dispose(); s.mat.dispose(); })), [vuren]);
+
+  const stromen = useMemo(() => {
+    const { nrm, langs, midden, breed } = raam;
     const straal = maakStroom(laag ? 220 : 420, 2, {
       uBron: stop.spuit, uDoel: midden.clone().addScaledVector(nrm, 0.1), uBaan: 1, uBoog: 1.5, uDuur: 0.85,
       uSpreid: new Vector3(0.2, 0.16, 0.2), uMaat: new Vector2(0.16, 0.42),
@@ -182,7 +191,7 @@ export default function BluswaterEffect({ reduced }: Props) {
       uBron: new Vector3(bx, yf + 0.15, bz), uDuur: 4, uSpreid: new Vector3(0.9, 0.05, 0.9), uSnel: new Vector3(0, 0.55, 0),
       uRuis: new Vector3(0.15, 0.2, 0.15), uMaat: new Vector2(0.5, 1.8), uStoom: 1,
     });
-    return { vlam, rook, straal, spat, damp };
+    return { straal, spat, damp };
   }, [raam, laag, yf, stop, plek, w, l]);
   useEffect(() => () => Object.values(stromen).forEach((s) => { s.geo.dispose(); s.mat.dispose(); }), [stromen]);
 
@@ -192,7 +201,7 @@ export default function BluswaterEffect({ reduced }: Props) {
     return huis.ramen.filter((r) => r.verdieping === 0 && (r.gevel === "voor" || r.gevel === "zij")).map((r, i) => {
       const [x, z] = raamMidden(r, w, l, T - 0.115);
       const brand = r.kamer === kamerId;
-      const hoofd = r === plek?.raam;
+      const hoofd = !!plek?.ramen.includes(r);
       const mat = new ShaderMaterial({
         vertexShader: VLAK_VERT, fragmentShader: RAAM_FRAG, transparent: true, depthWrite: false,
         polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
@@ -247,7 +256,7 @@ export default function BluswaterEffect({ reduced }: Props) {
         vertexShader: VLAK_VERT, fragmentShader: ROET_MUUR_FRAG, transparent: true, depthWrite: false,
         polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
         uniforms: {
-          uRoet: { value: brand ? 1 : 0.4 }, uVu: { value: u }, uVsterk: { value: brand ? Math.min(1, Math.max(0.5, 1.3 - afst * 0.3)) : 0 },
+          uRoet: { value: brand ? 0.55 : 0.15 }, uVu: { value: u }, uVsterk: { value: brand ? Math.min(0.45, Math.max(0.2, 0.7 - afst * 0.15)) : 0 },
           uNat: { value: brand ? 0.32 : 0.14 }, uZicht: { value: 0 }, uMaat: { value: new Vector2(m.L, hoog) }, uGaten: { value: gaten.slice(0, 4) },
         },
       });
@@ -265,7 +274,7 @@ export default function BluswaterEffect({ reduced }: Props) {
       vertexShader: WERELD_VERT, fragmentShader: BRAND_VLOER_FRAG, transparent: true, depthWrite: false,
       polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
       uniforms: {
-        uStraal: { value: k ? Math.min(1.9, Math.min(k.w, k.l) * 0.42) : 1 }, uWater: { value: 1 }, uGloed: { value: 1 }, uTijd: { value: 0 }, uZicht: { value: 0 },
+        uStraal: { value: k ? Math.min(1.0, Math.min(k.w, k.l) * 0.22) : 0.8 }, uWater: { value: 1 }, uGloed: { value: 1 }, uTijd: { value: 0 }, uZicht: { value: 0 },
         uBron: { value: new Vector2(bx, bz) }, uKamer: { value: k ? new Vector4(k.x, k.z, k.x + k.w, k.z + k.l) : new Vector4(0, 0, 0, 0) },
       },
     });
@@ -314,10 +323,11 @@ export default function BluswaterEffect({ reduced }: Props) {
   const zwaaiRef = useRef<PointLight>(null);
   const vuurRef = useRef<PointLight>(null);
   const refs = {
-    vlam: useRef<Mesh>(null), rook: useRef<Mesh>(null), straal: useRef<Mesh>(null), spat: useRef<Mesh>(null), damp: useRef<Mesh>(null),
+    straal: useRef<Mesh>(null), spat: useRef<Mesh>(null), damp: useRef<Mesh>(null),
     gevelRoet: useRef<Mesh>(null), vloer: useRef<Mesh>(null),
   };
   const raamRefs = useRef<Mesh[]>([]);
+  const vuurRefs = useRef<(Mesh | null)[]>([]);
   const muurRefs = useRef<Mesh[]>([]);
 
   // The monitor turns towards the window once.
@@ -363,7 +373,7 @@ export default function BluswaterEffect({ reduced }: Props) {
     mt.vorige = nu;
     if (!mt.terug && t > 1.5 && mt.ms > 33) {
       mt.terug = true;
-      for (const s of Object.values(stromen)) s.geo.setDrawRange(0, Math.floor((s.geo.index?.count ?? 0) / 12) * 6);
+      for (const s of [...Object.values(stromen), ...vuren.flatMap((v) => [v.vlam, v.rook])]) s.geo.setDrawRange(0, Math.floor((s.geo.index?.count ?? 0) / 12) * 6);
       setDpr(0.75);
     }
 
@@ -406,9 +416,11 @@ export default function BluswaterEffect({ reduced }: Props) {
       s.mat.uniforms.uSterk.value = reduced ? 0 : sterk;
       if (ref.current) ref.current.visible = !reduced && sterk > 0.005;
     };
-    zet(stromen.vlam, B.uitslaan * (1 - open), refs.vlam);
-    zet(stromen.rook, B.rook * (1 - open * 0.8), refs.rook);
-    stromen.rook.mat.uniforms.uStoom.value = B.stoom;
+    vuren.forEach((v, i) => {
+      zet(v.vlam, B.uitslaan * (1 - open), { current: vuurRefs.current[i * 2] ?? null });
+      zet(v.rook, B.rook * (1 - open * 0.8), { current: vuurRefs.current[i * 2 + 1] ?? null });
+      v.rook.mat.uniforms.uStoom.value = B.stoom;
+    });
     zet(stromen.straal, B.straal, refs.straal);
     zet(stromen.spat, B.straal * (1 - open), refs.spat);
     const binnenZicht = huis.act === 0 && open > 0.5;
@@ -457,8 +469,10 @@ export default function BluswaterEffect({ reduced }: Props) {
     <>
       <pointLight ref={vuurRef} position={vuurPos} color="#ff7a2e" intensity={0} distance={9} decay={1.6} userData={{ eigen: true }} />
       {/* Streams above the street's foreground plate (renderOrder 8, no depth test), like the rain. */}
-      <mesh ref={refs.rook} geometry={stromen.rook.geo} material={stromen.rook.mat} frustumCulled={false} renderOrder={10} visible={false} />
-      <mesh ref={refs.vlam} geometry={stromen.vlam.geo} material={stromen.vlam.mat} frustumCulled={false} renderOrder={11} visible={false} />
+      {vuren.map((v, i) => [
+        <mesh key={`r${i}`} ref={(el) => { vuurRefs.current[i * 2 + 1] = el; }} geometry={v.rook.geo} material={v.rook.mat} frustumCulled={false} renderOrder={10} visible={false} />,
+        <mesh key={`v${i}`} ref={(el) => { vuurRefs.current[i * 2] = el; }} geometry={v.vlam.geo} material={v.vlam.mat} frustumCulled={false} renderOrder={11} visible={false} />,
+      ])}
       <mesh ref={refs.straal} geometry={stromen.straal.geo} material={stromen.straal.mat} frustumCulled={false} renderOrder={12} visible={false} />
       <mesh ref={refs.spat} geometry={stromen.spat.geo} material={stromen.spat.mat} frustumCulled={false} renderOrder={12} visible={false} />
       <mesh ref={refs.damp} geometry={stromen.damp.geo} material={stromen.damp.mat} frustumCulled={false} renderOrder={5} visible={false} />

@@ -153,7 +153,7 @@ void main() {
   // The smoke layer, from the ceiling down: a smooth gradient, a little darker into the corners,
   // where the smoke rolled along the walls. Soot is a film, not blotches.
   float laag = mix(1.9, 0.25, uRoet) + (n - 0.5) * 0.3;
-  float roet = smoothstep(laag - 0.35, laag + 0.8, p.y) * mix(0.3, 0.9, uRoet) * (0.88 + 0.18 * n);
+  float roet = smoothstep(laag - 0.35, laag + 0.8, p.y) * mix(0.18, 0.85, uRoet) * (0.88 + 0.18 * n);
   roet = min(1.0, roet * (1.0 + ssOm(0.0, 0.6, min(p.x, uMaat.x - p.x)) * 0.3));
   // The V above the seat of the fire.
   float dx = abs(p.x - uVu);
@@ -169,9 +169,9 @@ void main() {
   float streep = step(0.7, hash(vec2(kol, 1.0))) * smoothstep(0.6, 1.0, uRoet) * ssOm(0.006, 0.016, dik)
     * ssOm(tot - 0.4, tot, p.y);
   vec3 kleur = vec3(0.05, 0.045, 0.04);
-  float a = max(roet, v * 0.96) * (0.92 + 0.12 * fijn);
+  float a = max(roet, v * 0.7) * (0.92 + 0.12 * fijn);
   kleur = mix(kleur, vec3(0.34, 0.2, 0.09), zengrand * (1.0 - v));
-  a = max(a, zengrand * 0.62);
+  a = max(a, zengrand * 0.35);
   a *= 1.0 - streep * 0.5;
   // Soaked from the floor, with a dirty line where the water stopped rising.
   float top = uNat + (ruis(vec2(p.x * 2.4, 0.5)) - 0.5) * 0.12;
@@ -226,11 +226,11 @@ void main() {
   float rd = abs(length(p - mid) - fase * 0.28);
   float druppel = ssOm(0.002, 0.008, rd) * (1.0 - fase) * (1.0 - fase) * plas * inKamer * step(0.45, hash(cel + 2.2));
   vec3 kleur = vec3(0.08);
-  float a = 0.2 * inKamer;
+  float a = 0.1 * inKamer;
   kleur = mix(kleur, vec3(0.3, 0.18, 0.08), ring);
   a = max(a, ring * 0.58);
   kleur = mix(kleur, vec3(0.035, 0.03, 0.028), zwart);
-  a = max(a, zwart * 0.95);
+  a = max(a, zwart * 0.82);
   kleur = mix(kleur, vec3(0.3, 0.29, 0.28), as);
   kleur = mix(kleur, vec3(0.1, 0.1, 0.11), nat * 0.35 * (1.0 - a));
   a = max(a, nat * 0.34);
@@ -255,7 +255,7 @@ void main() {
 }
 `;
 
-/** Furniture in the room that burned: charred, blackest at the top where the heat was. */
+/** Furniture in the room that burned: a film of soot, darkest at the top where the smoke was. Not charred: the fire was put out early. */
 export const MEUBEL_ROET_FRAG = /* glsl */ `
 uniform float uVloer, uZicht;
 varying vec3 vW;
@@ -263,7 +263,7 @@ ${RUIS}
 void main() {
   float h = clamp((vW.y - uVloer) / 1.1, 0.0, 1.0);
   float n = fbm(vW.xz * 3.0 + vW.y * 2.0);
-  float a = mix(0.55, 0.92, h) * (0.8 + 0.3 * n);
+  float a = mix(0.12, 0.4, h) * (0.8 + 0.3 * n);
   gl_FragColor = vec4(vec3(0.045, 0.04, 0.035) + vec3(0.2, 0.1, 0.03) * ssOm(0.2, 0.5, n) * 0.4, a * uZicht);
 }
 `;

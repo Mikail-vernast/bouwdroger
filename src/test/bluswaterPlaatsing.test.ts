@@ -9,15 +9,16 @@ const raam = (kamerId: string, gevel: Raam["gevel"], van: number, tot: number, v
 describe("brandPlek", () => {
   const kamers = [kamer("k", "Keuken", 0, 0, 4, 3), kamer("l", "Leefruimte", 0, 3, 6, 5), kamer("s", "Slaapkamer", 0, 0, 6, 8, 1)];
 
-  it("picks the kitchen when it has a window the camera sees", () => {
-    const p = brandPlek(kamers, [raam("k", "zij", 0.5, 1.5), raam("l", "voor", 1, 3)], 6, 8);
-    expect(p?.kamer.naam).toBe("Keuken");
-    expect(p?.raam?.gevel).toBe("zij");
+  it("burns in the living room, behind its front windows, all of them", () => {
+    const p = brandPlek(kamers, [raam("k", "zij", 0.5, 1.5), raam("l", "voor", 1, 2.5), raam("l", "voor", 3.5, 5)], 6, 8);
+    expect(p?.kamer.naam).toBe("Leefruimte");
+    expect(p?.raam?.gevel).toBe("voor");
+    expect(p?.ramen).toHaveLength(2);
   });
 
-  it("skips a room whose windows face away (back or left) for one with a window in view", () => {
-    const p = brandPlek(kamers, [raam("k", "achter", 1, 2), raam("l", "voor", 1, 3)], 6, 8);
-    expect(p?.kamer.naam).toBe("Leefruimte");
+  it("prefers a room with a front window over one with only a side window", () => {
+    const p = brandPlek(kamers, [raam("l", "zij", 4, 5), raam("k", "voor", 1, 2)], 6, 8);
+    expect(p?.kamer.naam).toBe("Keuken");
   });
 
   it("never burns upstairs, and its seat lies inside the room", () => {

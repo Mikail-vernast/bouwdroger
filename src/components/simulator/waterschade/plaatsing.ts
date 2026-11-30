@@ -153,12 +153,14 @@ export interface BrandPlek {
   kamer: Kamer;
   /** The window the flames come out of (front or right facade), null if the room has none in view. */
   raam: Raam | null;
+  /** Every window of that room on the same facade (the flames come out of all of them), at most two. */
+  ramen: Raam[];
   /** Where on the floor it burned hardest (x, z), between the middle of the room and its window. */
   bron: [number, number];
 }
 
-/** Rooms a fire believably starts in, most likely first. */
-const BRAND_KAMERS = ["Keuken", "Leefruimte", "Bureau", "Berging", "Wasplaats"];
+/** Rooms a fire believably starts in, in the order we show it: the living room, at the front. */
+const BRAND_KAMERS = ["Leefruimte", "Keuken", "Bureau", "Berging", "Wasplaats"];
 
 /** The window's centre on the ground plan (x, z), on the outer face of its facade. */
 export function raamMidden(r: Raam, w: number, l: number, buiten = 0): [number, number] {
@@ -170,23 +172,27 @@ export function raamMidden(r: Raam, w: number, l: number, buiten = 0): [number, 
 }
 
 /**
- * The fire plays on the ground floor, behind a window on a facade the camera looks at (front or
- * right), so the flames are seen coming out before the house opens. A kitchen first, then the
- * living room; a room without such a window only when no room has one.
+ * The fire plays on the ground floor, behind the front windows, so the flames are seen coming
+ * out before the house opens: the living room first. A front window beats one in the right
+ * facade; a room without a window in view only when no room has one.
  */
 export function brandPlek(kamers: Kamer[], ramen: Raam[], w: number, l: number): BrandPlek | null {
   const beneden = kamers.filter((k) => k.verdieping === 0 && k.soort !== "circulatie");
   if (!beneden.length) return null;
-  const inZicht = (k: Kamer) =>
-    ramen.filter((r) => r.verdieping === 0 && r.kamer === k.id && (r.gevel === "voor" || r.gevel === "zij"))
-      .sort((a, b) => (b.tot - b.van) * (b.boven - b.onder) - (a.tot - a.van) * (a.boven - a.onder))[0] ?? null;
+  const opp = (r: Raam) => (r.tot - r.van) * (r.boven - r.onder);
+  const zichtbaar = (k: Kamer) => ramen
+    .filter((r) => r.verdieping === 0 && r.kamer === k.id && (r.gevel === "voor" || r.gevel === "zij"))
+    .sort((a, b) => (a.gevel === "voor" ? 0 : 1) - (b.gevel === "voor" ? 0 : 1) || opp(b) - opp(a));
+  const inZicht = (k: Kamer) => zichtbaar(k)[0] ?? null;
   const rang = (k: Kamer) => { const i = BRAND_KAMERS.indexOf(k.naam); return i < 0 ? BRAND_KAMERS.length : i; };
-  const metRaam = beneden.filter((k) => inZicht(k)).sort((a, b) => rang(a) - rang(b));
+  const voorop = (k: Kamer) => (inZicht(k)?.gevel === "voor" ? 0 : 1);
+  const metRaam = beneden.filter((k) => inZicht(k)).sort((a, b) => voorop(a) - voorop(b) || rang(a) - rang(b));
   const kamer = metRaam[0] ?? [...beneden].sort((a, b) => rang(a) - rang(b))[0];
   const raam = inZicht(kamer);
   const mx = kamer.x + kamer.w / 2, mz = kamer.z + kamer.l / 2;
   const [rx, rz] = raam ? raamMidden(raam, w, l) : [mx, mz];
-  return { kamer, raam, bron: [mx + (rx - mx) * 0.35, mz + (rz - mz) * 0.35] };
+  const alle = raam ? zichtbaar(kamer).filter((r) => r.gevel === raam.gevel).slice(0, 2) : [];
+  return { kamer, raam, ramen: alle, bron: [mx + (rx - mx) * 0.45, mz + (rz - mz) * 0.45] };
 }
 
 /**
