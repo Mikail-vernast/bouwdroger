@@ -2342,6 +2342,6 @@
 /* Waterschade › overstroming: the storm darkens and lights up the whole picture, the
    pre-rendered street included. OverstromingEffect drives --storm (0..1) and --flits (0..1). */
 .ds-storm{position:absolute;inset:0;pointer-events:none;z-index:1;
-  background:linear-gradient(180deg,rgba(12,17,28,calc(var(--storm,0)*.62)),rgba(18,24,36,calc(var(--storm,0)*.42)) 60%);
+  background:linear-gradient(180deg,rgba(14,20,32,calc(var(--storm,0)*.36)),rgba(22,30,44,calc(var(--storm,0)*.2)) 65%);
   box-shadow:inset 0 0 0 100vmax rgba(220,232,255,calc(var(--flits,0)*.55));
   mix-blend-mode:normal}

@@ -258,14 +258,21 @@ void main() {
 `;
 
 /**
- * Flood water: muddy, opaque-ish, flowing towards the house. Outside (`uBinnen` = 0) it
- * rolls in from the street (large z) and stops at the house with a broken line of foam;
- * inside (`uBinnen` = 1) it spreads from the front door (`uDeur`) over the storey.
- * `uReik` 0..1 is how far it has come, `uRegen` drives the raindrop rings on the surface.
+ * Flood water, from the first wet sheen to the mud it leaves behind. The ground gets a fixed
+ * relief per pixel (`hoogte`): low in the street (outside) or at the front door (inside), with
+ * dips and humps from noise, and high towards the edges of the plane so the water never ends
+ * in a straight line. `uPeil` is the water level on that relief: as it rises, puddles form in
+ * the dips, grow and merge; as it falls, the dips keep their water longest. Where the water
+ * has been (`uMax`) the ground stays dark and wet, with a muddy line where it stood highest.
+ * `uNat` wets the ground outside from the rain alone. Outside (`uBinnen` = 0) stops at the
+ * facade with foam, inside (`uBinnen` = 1) fills the storey up to the walls.
+ *
+ * Budget: this covers most of the screen, every frame, so at most five noise lookups per pixel;
+ * `uLaag` = 1 drops the finer ones on a slow device.
  */
 export const VLOED_FRAG = /* glsl */ `
-uniform float uTijd, uReik, uZicht, uBinnen, uRegen;
-uniform vec4 uHuis;
+uniform float uTijd, uPeil, uMax, uNat, uZicht, uBinnen, uRegen, uLaag;
+uniform vec4 uHuis, uVlak;
 uniform vec2 uDeur;
 varying vec2 vXZ;
 ${RUIS}
@@ -273,34 +280,79 @@ float naarHuis(vec2 p) {
   vec2 d = max(vec2(uHuis.x, uHuis.y) - p, p - vec2(uHuis.z, uHuis.w));
   return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0);
 }
-// Budget: this covers most of the screen, every frame, so about five noise lookups per pixel
-// (it had fourteen, and the storm stuttered on a retina screen).
 void main() {
   vec2 p = vXZ;
   float dh = naarHuis(p);
   if (uBinnen < 0.5 ? dh < 0.0 : dh > 0.0) discard;
-  float rand = (ruis(p * 0.9 + uTijd * 0.1) - 0.5) * 1.4;
-  float voor = uBinnen < 0.5
-    ? (uHuis.w + 11.0 - p.y) - uReik * 15.0   // from the street towards the house
-    : length(p - uDeur) - uReik * 14.0;        // from the front door over the storey
-  float nat = 1.0 - smoothstep(-0.25, 0.05, voor + rand);
-  if (nat <= 0.001 || uZicht <= 0.0) discard;
+  if (uZicht <= 0.0) discard;
+  float bobbel = ruis(p * (uBinnen < 0.5 ? 0.28 : 0.55)) * 0.65 + ruis(p * (uBinnen < 0.5 ? 0.64 : 1.3) + 7.1) * 0.35 - 0.5;
+  float fijn = uLaag > 0.5 ? 0.0 : (ruis(p * 2.2 + 3.3) - 0.5) * 0.07;
+  // Towards the edges of the plane the ground rises steeply: no straight end to the water.
+  vec2 e2 = uVlak.zw - abs(p - uVlak.xy);
+  // Sideways the plot is narrow, so a short fade there; towards the street a long one.
+  float rand = max(ssOm(0.0, 0.5, e2.x), ssOm(0.0, 1.8, e2.y));
+  float hoogte = uBinnen < 0.5
+    ? clamp((uHuis.w + 8.0 - p.y) / 10.0, 0.0, 1.0) * 0.75 + bobbel * 0.55 + fijn + rand * 1.6
+    : length(p - uDeur) / max(uHuis.z, uHuis.w) * 0.85 + bobbel * 0.4 + fijn;
+  float diep = uPeil - hoogte;
+  float water = smoothstep(-0.015, 0.02, diep);
+  float geweest = smoothstep(-0.03, 0.03, uMax - hoogte);
+  float regenNat = uBinnen < 0.5 ? uNat * (1.0 - rand) : 0.0;
+  // Where the flood stood the ground is soaked; rain alone only darkens it a little.
+  float nat = max(geweest, regenNat * 0.55);
+  if (water <= 0.001 && nat <= 0.01) discard;
+
+  // Wet ground: darker, with a faint sky sheen. A brown line of silt where the water stood highest.
+  float slib = smoothstep(-0.07, -0.015, hoogte - uMax) * ssOm(-0.012, 0.012, hoogte - uMax) * step(0.0, uMax + 0.2) * (1.0 - rand);
+  float glans = smoothstep(0.62, 0.9, bobbel + 0.5 + fijn * 2.0) * 0.5;
+  // Soaked ground is a dark, slightly muddy tone with a sheen; a lighter dried rim at the edge.
+  vec3 natKleur = mix(vec3(0.07, 0.065, 0.06), vec3(0.62, 0.68, 0.74), glans * 0.4);
+  natKleur = mix(natKleur, vec3(0.40, 0.30, 0.18), slib);
+  float natA = nat * (0.46 + glans * 0.12) + slib * 0.5 * geweest;
+
+  // The water itself: muddy, flowing, see-through where it is shallow.
   vec2 stroom = uBinnen < 0.5 ? vec2(0.0, -1.0) : normalize(p - uDeur + 1e-3);
-  float a1 = ruis(p * 1.3 - stroom * uTijd * 0.9) * 0.65 + ruis(p * 3.1 - stroom * uTijd * 1.4 + 4.0) * 0.35;
-  vec3 kleur = mix(vec3(0.30, 0.23, 0.14), vec3(0.52, 0.41, 0.25), a1 * 0.8);
-  kleur += vec3(0.28) * smoothstep(0.7, 0.95, a1);
+  float a1 = ruis(p * 1.3 - stroom * uTijd * 0.9) * 0.65 + (uLaag > 0.5 ? 0.17 : ruis(p * 3.1 - stroom * uTijd * 1.4 + 4.0) * 0.35);
+  vec3 kleur = mix(vec3(0.28, 0.22, 0.14), vec3(0.50, 0.40, 0.25), a1 * 0.8);
+  kleur += vec3(0.22) * smoothstep(0.72, 0.95, a1);
   // Raindrops: tiny rings on a grid of cells.
   vec2 cel = floor(p * 5.0), f = fract(p * 5.0) - 0.5;
   float h = hash(cel);
   float fase = fract(uTijd * 1.7 + h * 9.0);
-  float ring = ssOm(0.0, 0.03, abs(length(f) - fase * 0.45)) * (1.0 - fase) * step(0.72, h);
-  kleur += vec3(0.35) * ring * uRegen;
-  // Foam where the water meets the facade, and along the front.
-  float schuimRand = uBinnen < 0.5 ? ssOm(0.0, 0.35, dh) : 0.0;
-  float schuimVoor = smoothstep(-0.5, -0.05, voor + rand) * nat;
-  float schuim = max(schuimRand, schuimVoor);
-  if (schuim > 0.01) schuim *= smoothstep(0.35, 0.7, ruis(p * 6.0 + uTijd * 0.7));
-  kleur = mix(kleur, vec3(0.86, 0.83, 0.74), schuim * 0.85);
-  gl_FragColor = vec4(kleur, nat * (uBinnen < 0.5 ? 0.93 : 0.82) * uZicht);
+  kleur += vec3(0.32) * ssOm(0.0, 0.03, abs(length(f) - fase * 0.45)) * (1.0 - fase) * step(0.72, h) * uRegen;
+  // A bright wet edge where the water meets the ground, foam against the facade.
+  float kant = smoothstep(-0.015, 0.0, diep) * ssOm(0.0, 0.035, diep);
+  float schuim = uBinnen < 0.5 ? ssOm(0.0, 0.3, dh) * smoothstep(0.05, 0.2, diep) : 0.0;
+  schuim = max(schuim, kant * 0.7);
+  if (schuim > 0.01 && uLaag < 0.5) schuim *= smoothstep(0.3, 0.7, ruis(p * 6.0 + uTijd * 0.7));
+  kleur = mix(kleur, vec3(0.84, 0.81, 0.72), schuim * 0.75);
+  float waterA = water * mix(0.4, uBinnen < 0.5 ? 0.92 : 0.9, smoothstep(0.0, uBinnen < 0.5 ? 0.18 : 0.1, diep));
+
+  float a = waterA + natA * (1.0 - waterA);
+  vec3 c = (kleur * waterA + natKleur * natA * (1.0 - waterA)) / max(a, 1e-3);
+  gl_FragColor = vec4(c, a * uZicht);
+}
+`;
+
+/**
+ * A wall after the flood: soaked from the floor up to `uHoog` (m), darker low down, with a
+ * brown tide line at the top. `uGat` cuts out up to two door openings (from..to along the wall).
+ */
+export const MUUR_NAT_FRAG = /* glsl */ `
+uniform float uHoog, uZicht;
+uniform vec2 uMaat;
+uniform vec4 uGat;
+varying vec2 vUv;
+${RUIS}
+void main() {
+  vec2 p = vUv * uMaat;
+  if ((p.x > uGat.x && p.x < uGat.y) || (p.x > uGat.z && p.x < uGat.w)) discard;
+  float top = uHoog + (ruis(vec2(p.x * 2.4, 0.5)) - 0.5) * 0.1 + (ruis(p * 9.0) - 0.5) * 0.025;
+  float nat = ssOm(top - 0.03, top + 0.008, p.y);
+  if (nat <= 0.001 || uZicht <= 0.0) discard;
+  float lijn = smoothstep(top - 0.05, top - 0.008, p.y) * nat;
+  float donker = 0.34 + 0.22 * (1.0 - clamp(p.y / max(uHoog, 0.05), 0.0, 1.0));
+  vec3 kleur = mix(vec3(0.30, 0.28, 0.25), vec3(0.42, 0.30, 0.16), lijn);
+  gl_FragColor = vec4(kleur, (nat * donker + lijn * 0.3) * uZicht);
 }
 `;
