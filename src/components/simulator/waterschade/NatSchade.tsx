@@ -9,7 +9,7 @@ import type { Keuze } from "@/components/simulator/WaterschadeAanvraag.copy";
 import { VLAK_VERT } from "./shaders";
 import { MUUR_VOCHT_FRAG, NAT_VERT, PLAFOND_VLEK_FRAG, PUT_BODEM_FRAG, PUT_RAND_FRAG, PUT_VERT, PUT_WAND_FRAG, VOCHT_VLOER_FRAG } from "./natShaders";
 import {
-  BARST, BLUS_OPEN, DAK_STRAAL, OVERSTROMING_OPEN, brandPlek, dakGat, dakVlak, lekKamer, natteKamers, stapNaar, vrijPunt, zichtbareVloer,
+  BARST, BLUS_OPEN, DAK_STRAAL, OVERSTROMING_OPEN, brandPlekVoor, dakGat, dakVlak, lekKamerVoor, natteKamers, vloedBron, stapNaar, vrijPunt, zichtbareVloer,
 } from "./plaatsing";
 
 /*
@@ -33,7 +33,8 @@ type Nat = Keuze["nat"];
 interface Props {
   oorzaak: Keuze["oorzaak"] | null;
   nat: Nat[];
-  ruimtes: Keuze["ruimtes"] | null;
+  omvang: Keuze["omvang"] | null;
+  grootte: Keuze["grootte"] | null;
   dak: Dak;
   reduced: boolean;
 }
@@ -50,7 +51,7 @@ const DRUP_PERIODE = 1.15;
 /** Drops keep falling this long; after that only the stains stay (and the house can rest). */
 const DRUP_DUUR = 26;
 
-export default function NatSchade({ oorzaak, nat, ruimtes, dak, reduced }: Props) {
+export default function NatSchade({ oorzaak, nat, omvang, grootte, dak, reduced }: Props) {
   const huis = useHuis();
   const invalidate = useThree((s) => s.invalidate);
   const camera = useThree((s) => s.camera);
@@ -58,16 +59,22 @@ export default function NatSchade({ oorzaak, nat, ruimtes, dak, reduced }: Props
   const act = huis.act;
 
   /* ── where: the cause's room, then its neighbours ── */
+  // The same room the cause's own effect plays in (same functions, same answers).
   const bron = useMemo<Kamer | null>(() => {
     const op = huis.kamers.filter((k) => k.verdieping === act);
-    if (oorzaak === "lek") return lekKamer(op);
-    if (oorzaak === "bluswater") return brandPlek(huis.kamers, huis.ramen, w, l, act)?.kamer ?? null;
+    if (oorzaak === "lek") return lekKamerVoor(op, grootte);
+    if (oorzaak === "bluswater") return brandPlekVoor(huis.kamers, huis.ramen, w, l, act, grootte)?.kamer ?? null;
     if (oorzaak === "dak" && act === lagen - 1) return dakGat(dakVlak(dak, w, l, lagen, WONING[huis.woning].buren), huis.kamers, w, l, lagen, huis.hoek).kamer;
+    if (oorzaak === "overstroming") {
+      const o = huis.openingen.find((x) => x.soort === "voordeur" && x.verdieping === 0);
+      return vloedBron(huis.kamers, act, o ? (o.van + o.tot) / 2 : w / 2, l, grootte);
+    }
     return null;
-  }, [oorzaak, huis.kamers, huis.ramen, huis.woning, huis.hoek, act, dak, w, l, lagen]);
+  }, [oorzaak, grootte, huis.kamers, huis.ramen, huis.openingen, huis.woning, huis.hoek, act, dak, w, l, lagen]);
   const kamers = useMemo(
-    () => natteKamers(bron, huis.kamers.filter((k) => k.verdieping === act), oorzaak === "overstroming" ? "alle" : ruimtes),
-    [bron, huis.kamers, act, oorzaak, ruimtes],
+    // A flood with no answer yet covers the storey, like its water does.
+    () => natteKamers(bron, huis.kamers.filter((k) => k.verdieping === act), omvang ?? (oorzaak === "overstroming" ? "verdieping" : "een"), grootte),
+    [bron, huis.kamers, act, oorzaak, omvang, grootte],
   );
   const hoofd = kamers[0] ?? null;
 

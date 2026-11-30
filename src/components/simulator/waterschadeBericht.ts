@@ -1,5 +1,14 @@
 import { COPY, heeftHerstel, type Antwoorden } from "./WaterschadeAanvraag.copy";
 
+/** "hele verdieping", or "twee kamers, middel (10 tot 20 m², zoals een slaapkamer)". */
+function omvang(a: Antwoorden): string {
+  const nl = COPY.nl;
+  if (!a.omvang) return "-";
+  const wat = nl.omvang[a.omvang].toLowerCase();
+  if (a.omvang === "verdieping" || !a.grootte) return wat;
+  return `${wat}, ${nl.grootte[a.grootte].toLowerCase()} (${nl.grootteSub[a.grootte]})`;
+}
+
 /** Het bericht voor het portaal: één regel per antwoord, altijd in het Nederlands. */
 export function berichtVoorPortaal(a: Antwoorden): string {
   const nl = COPY.nl;
@@ -11,7 +20,7 @@ export function berichtVoorPortaal(a: Antwoorden): string {
     `Oorzaak: ${een(a.oorzaak, nl.oorzaken)}`,
     `Staat er nog water: ${een(a.waterStaat, nl.jaNee)}`,
     `Oorzaak hersteld: ${heeftHerstel(a.oorzaak) ? een(a.hersteld, nl.jaNeeWeet) : "n.v.t."}`,
-    `Waar nat: ${lijst(a.plekken, nl.plekken)} · ${een(a.ruimtes, nl.ruimtes)}`,
+    `Waar nat: ${lijst(a.plekken, nl.plekken)} · ${omvang(a)}`,
     `Wat nat: ${lijst(a.nat, nl.natOpties)}`,
     `Sinds: ${een(a.sinds, nl.sindsOpties)} · schimmel zichtbaar: ${a.schimmel ? "ja" : "nee"}`,
     `Levering gewenst: ${een(a.levering, nl.leveringOpties)}`,

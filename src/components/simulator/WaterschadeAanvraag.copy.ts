@@ -6,7 +6,10 @@ export interface Keuze {
   jaNee: "ja" | "nee";
   jaNeeWeet: "ja" | "nee" | "weet_niet";
   plek: "kelder" | "gelijkvloers" | "verdieping" | "zolder";
-  ruimtes: "1" | "2-3" | "4+";
+  /** How much of the storey is wet: all of it, or one, two or more rooms. */
+  omvang: "verdieping" | "een" | "twee" | "meer";
+  /** How big the wet rooms are (not asked when the whole storey is wet). */
+  grootte: "klein" | "middel" | "groot";
   nat: "vloer" | "muren" | "plafond" | "isolatie";
   sinds: "48u" | "week" | "langer";
   levering: "vandaag" | "morgen" | "later";
@@ -23,7 +26,8 @@ export interface Antwoorden {
   waterStaat: Keuze["jaNee"] | null;
   hersteld: Keuze["jaNeeWeet"] | null;
   plekken: Keuze["plek"][];
-  ruimtes: Keuze["ruimtes"] | null;
+  omvang: Keuze["omvang"] | null;
+  grootte: Keuze["grootte"] | null;
   nat: Keuze["nat"][];
   sinds: Keuze["sinds"] | null;
   schimmel: boolean;
@@ -63,8 +67,12 @@ export interface WaterschadeCopy {
   plekken: Record<Keuze["plek"], string>;
   /** Why some storeys are greyed out for this cause. */
   plekNoot: Partial<Record<Keuze["oorzaak"], string>>;
-  ruimtesVraag: string;
-  ruimtes: Record<Keuze["ruimtes"], string>;
+  omvangVraag: string;
+  omvang: Record<Keuze["omvang"], string>;
+  /** "How big is that room" (one room) or "those rooms" (more). */
+  grootteVraag: { een: string; meer: string };
+  grootte: Record<Keuze["grootte"], string>;
+  grootteSub: Record<Keuze["grootte"], string>;
   natVraag: string;
   natOpties: Record<Keuze["nat"], string>;
   /** Short labels for the tiles; the rest of the long label goes in `natSub`. */
@@ -130,8 +138,11 @@ export const COPY: Copy<WaterschadeCopy> = {
     waarVraag: "Op welke verdieping?",
     plekken: { kelder: "Kelder", gelijkvloers: "Gelijkvloers", verdieping: "Verdieping", zolder: "Zolder" },
     plekNoot: { overstroming: "Bij een overstroming komt het water van onderen binnen.", dak: "Bij een daklek komt het water binnen onder het dak.", bluswater: "Bluswater komt via de ramen binnen, niet in de kelder." },
-    ruimtesVraag: "Hoeveel ruimtes?",
-    ruimtes: { "1": "1 ruimte", "2-3": "2 tot 3", "4+": "4 of meer" },
+    omvangVraag: "Hoeveel is er nat?",
+    omvang: { verdieping: "Hele verdieping", een: "Eén kamer", twee: "Twee kamers", meer: "Meer kamers" },
+    grootteVraag: { een: "Hoe groot is die kamer?", meer: "Hoe groot zijn die kamers?" },
+    grootte: { klein: "Klein", middel: "Middel", groot: "Groot" },
+    grootteSub: { klein: "tot 10 m² · badkamer", middel: "10–20 m² · slaapkamer", groot: "20+ m² · woonkamer" },
     natVraag: "Wat is er nat?",
     natOpties: { vloer: "Vloer", muren: "Muren", plafond: "Plafond", isolatie: "Onder de vloer of vloerverwarming" },
     natKort: { vloer: "Vloer", muren: "Muren", plafond: "Plafond", isolatie: "Onder de vloer" },
@@ -194,8 +205,11 @@ export const COPY: Copy<WaterschadeCopy> = {
     waarVraag: "À quel niveau ?",
     plekken: { kelder: "Cave", gelijkvloers: "Rez-de-chaussée", verdieping: "Étage", zolder: "Grenier" },
     plekNoot: { overstroming: "Lors d'une inondation, l'eau entre par le bas.", dak: "Avec une fuite de toiture, l'eau entre sous le toit.", bluswater: "L'eau d'extinction entre par les fenêtres, pas dans la cave." },
-    ruimtesVraag: "Combien de pièces ?",
-    ruimtes: { "1": "1 pièce", "2-3": "2 à 3", "4+": "4 ou plus" },
+    omvangVraag: "Quelle surface est mouillée ?",
+    omvang: { verdieping: "Tout l'étage", een: "Une pièce", twee: "Deux pièces", meer: "Plus de pièces" },
+    grootteVraag: { een: "Quelle taille fait cette pièce ?", meer: "Quelle taille font ces pièces ?" },
+    grootte: { klein: "Petite", middel: "Moyenne", groot: "Grande" },
+    grootteSub: { klein: "jusqu'à 10 m² · salle de bain", middel: "10–20 m² · chambre", groot: "20+ m² · séjour" },
     natVraag: "Qu'est-ce qui est mouillé ?",
     natOpties: { vloer: "Sol", muren: "Murs", plafond: "Plafond", isolatie: "Sous le sol ou chauffage par le sol" },
     natKort: { vloer: "Sol", muren: "Murs", plafond: "Plafond", isolatie: "Sous le sol" },
@@ -258,8 +272,11 @@ export const COPY: Copy<WaterschadeCopy> = {
     waarVraag: "On which floor?",
     plekken: { kelder: "Basement", gelijkvloers: "Ground floor", verdieping: "Upper floor", zolder: "Attic" },
     plekNoot: { overstroming: "In a flood, the water comes in from below.", dak: "With a roof leak, the water comes in under the roof.", bluswater: "Firefighting water comes in through the windows, not in the cellar." },
-    ruimtesVraag: "How many rooms?",
-    ruimtes: { "1": "1 room", "2-3": "2 to 3", "4+": "4 or more" },
+    omvangVraag: "How much is wet?",
+    omvang: { verdieping: "Whole floor", een: "One room", twee: "Two rooms", meer: "More rooms" },
+    grootteVraag: { een: "How big is that room?", meer: "How big are those rooms?" },
+    grootte: { klein: "Small", middel: "Medium", groot: "Large" },
+    grootteSub: { klein: "up to 10 m² · bathroom", middel: "10–20 m² · bedroom", groot: "20+ m² · living room" },
     natVraag: "What is wet?",
     natOpties: { vloer: "Floor", muren: "Walls", plafond: "Ceiling", isolatie: "Under the floor or underfloor heating" },
     natKort: { vloer: "Floor", muren: "Walls", plafond: "Ceiling", isolatie: "Under the floor" },

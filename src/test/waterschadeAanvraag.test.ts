@@ -7,7 +7,8 @@ const basis: Antwoorden = {
   waterStaat: "ja",
   hersteld: "weet_niet",
   plekken: ["kelder", "gelijkvloers"],
-  ruimtes: "2-3",
+  omvang: "twee",
+  grootte: "middel",
   nat: ["vloer", "isolatie"],
   sinds: "48u",
   schimmel: false,
@@ -33,7 +34,7 @@ describe("het bericht van de waterschade-aanvraag voor het portaal", () => {
     const bericht = berichtVoorPortaal(basis);
     expect(bericht).toContain("Oorzaak: Overstroming");
     expect(bericht).toContain("Staat er nog water: Ja");
-    expect(bericht).toContain("Waar nat: Kelder, Gelijkvloers · 2 tot 3");
+    expect(bericht).toContain("Waar nat: Kelder, Gelijkvloers · twee kamers, middel (10–20 m² · slaapkamer)");
     expect(bericht).toContain("Wat nat: Vloer, Onder de vloer of vloerverwarming");
     expect(bericht).toContain("Verzekering: Ja (dossier AB-123)");
     expect(bericht).toContain("Stroom aanwezig: Nee");

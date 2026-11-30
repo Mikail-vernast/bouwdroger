@@ -599,22 +599,79 @@ export function grenzen(a: Kamer, b: Kamer, min = 0.6): boolean {
   return (zRaak && langsX >= min) || (xRaak && langsZ >= min);
 }
 
+export type Omvang = "verdieping" | "een" | "twee" | "meer";
+export type Grootte = "klein" | "middel" | "groot";
+
+/** A room's size class, as the form asks it: up to 10 m², 10 to 20, more than 20. */
+export function grootteVan(k: Kamer): Grootte {
+  const m2 = k.w * k.l;
+  return m2 < 10 ? "klein" : m2 <= 20 ? "middel" : "groot";
+}
+
+/** Rooms ranked for a size: the right class first, then the nearest in m², circulation last. */
+export function opGrootte(kamers: Kamer[], grootte: Grootte | null): Kamer[] {
+  const doel = grootte === "klein" ? 6 : grootte === "middel" ? 15 : 28;
+  const kost = (k: Kamer) =>
+    (k.soort === "circulatie" ? 1000 : 0) + (grootte ? (grootteVan(k) === grootte ? 0 : 100) + Math.abs(k.w * k.l - doel) : -k.w * k.l);
+  return [...kamers].sort((a, b) => kost(a) - kost(b));
+}
+
 /**
- * The rooms the damage reaches, from the room where it started (`bron`): one room, two to three,
- * four or more (every room on the storey). The water spreads to the rooms next door first, rooms
- * before hall and landing; the storey's rooms only, in the order it reaches them.
+ * The room a leak starts in, for a size: a wet room of that size (bathroom, laundry, kitchen,
+ * toilet, in that order), else any room of that size (a pipe runs through every wall), else the
+ * usual wet room.
  */
-export function natteKamers(bron: Kamer | null, kamers: Kamer[], ruimtes: "1" | "2-3" | "4+" | "alle" | null): Kamer[] {
+export function lekKamerVoor(kamers: Kamer[], grootte: Grootte | null): Kamer | null {
+  if (!grootte) return lekKamer(kamers);
+  const passend = kamers.filter((k) => grootteVan(k) === grootte && k.soort !== "circulatie");
+  for (const naam of NATTE_KAMERS) {
+    const k = passend.find((x) => x.naam === naam);
+    if (k) return k;
+  }
+  return opGrootte(passend, grootte)[0] ?? lekKamer(kamers);
+}
+
+/**
+ * The rooms the damage reaches, from the room where it started (`bron`): the whole storey, or
+ * one, two or more rooms (three). The water spreads to the rooms next door, preferring rooms of
+ * the size the visitor gave, rooms before hall and landing; the storey's rooms only.
+ */
+export function natteKamers(bron: Kamer | null, kamers: Kamer[], omvang: Omvang | null, grootte: Grootte | null = null): Kamer[] {
   const op = bron ? kamers.filter((k) => k.verdieping === bron.verdieping) : kamers;
   if (!op.length) return [];
-  const start = bron ?? [...op].filter((k) => k.soort !== "circulatie").sort((a, b) => b.w * b.l - a.w * a.l)[0] ?? op[0];
-  const n = ruimtes === "alle" || ruimtes === "4+" ? op.length : ruimtes === "2-3" ? 3 : 1;
+  const start = bron ?? opGrootte(op, grootte)[0];
+  if (omvang === "verdieping") return [start, ...op.filter((k) => k !== start)];
+  const n = omvang === "meer" ? 3 : omvang === "twee" ? 2 : 1;
   const uit: Kamer[] = [start];
   while (uit.length < n) {
     const buren = op.filter((k) => !uit.includes(k) && uit.some((u) => grenzen(u, k)));
     if (!buren.length) break;
-    buren.sort((a, b) => Number(a.soort === "circulatie") - Number(b.soort === "circulatie") || b.w * b.l - a.w * a.l);
-    uit.push(buren[0]);
+    uit.push(opGrootte(buren, grootte)[0]);
   }
   return uit;
+}
+
+/** Where the fire burns for a size: a room of that size on the storey if there is one. */
+export function brandPlekVoor(kamers: Kamer[], ramen: Raam[], w: number, l: number, verdieping: number, grootte: Grootte | null): BrandPlek | null {
+  if (grootte) {
+    const zelfde = kamers.filter((k) => k.verdieping !== verdieping || (grootteVan(k) === grootte && k.soort !== "circulatie"));
+    if (zelfde.some((k) => k.verdieping === verdieping)) return brandPlek(zelfde, ramen, w, l, verdieping);
+  }
+  return brandPlek(kamers, ramen, w, l, verdieping);
+}
+
+/**
+ * Where a flood comes in on storey `verdieping`: the room with the front door (x = `deurX`) on the
+ * ground floor; for a size, the front room of that size (the water comes in from the street side).
+ * The cellar is one room.
+ */
+export function vloedBron(kamers: Kamer[], verdieping: number, deurX: number, l: number, grootte: Grootte | null): Kamer | null {
+  const op = kamers.filter((k) => k.verdieping === verdieping);
+  if (op.length <= 1) return op[0] ?? null;
+  const voor = op.filter((k) => Math.abs(k.z + k.l - l) < 0.3);
+  if (grootte) {
+    const k = opGrootte(voor.length ? voor : op, grootte).find((x) => grootteVan(x) === grootte);
+    if (k) return k;
+  }
+  return voor.find((k) => deurX >= k.x && deurX <= k.x + k.w) ?? opGrootte(voor.length ? voor : op, null)[0] ?? null;
 }

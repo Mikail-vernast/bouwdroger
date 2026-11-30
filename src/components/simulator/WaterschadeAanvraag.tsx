@@ -6,7 +6,7 @@ import { useCopy, useTaal } from "@/i18n/useTaal";
 import { COPY, heeftHerstel, type Antwoorden, type Keuze } from "./WaterschadeAanvraag.copy";
 import { berichtVoorPortaal } from "./waterschadeBericht";
 import { kanOp, passend } from "./waterschadeScene";
-import { HerstelIcoon, NatIcoon, RuimteIcoon, SchimmelIcoon, VerdiepIcoon, WaterStaatIcoon } from "./waterschadeIconen";
+import { GrootteIcoon, HerstelIcoon, NatIcoon, OmvangIcoon, SchimmelIcoon, VerdiepIcoon, WaterStaatIcoon } from "./waterschadeIconen";
 
 /**
  * De aanvraag bij waterschade, in het paneel van de droogsimulator.
@@ -33,7 +33,8 @@ const LEEG: Antwoorden = {
   waterStaat: null,
   hersteld: null,
   plekken: [],
-  ruimtes: null,
+  omvang: null,
+  grootte: null,
   nat: [],
   sinds: null,
   schimmel: false,
@@ -97,7 +98,7 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig }: Pr
   /* Per scherm wat minstens nodig is om verder te mogen. */
   const klaar: Record<0 | 1 | 2 | 3, boolean> = {
     0: !!a.oorzaak,
-    1: a.plekken.length > 0 && !!a.ruimtes && a.nat.length > 0 && !!a.waterStaat && (!heeftHerstel(a.oorzaak) || !!a.hersteld) && !!a.sinds,
+    1: a.plekken.length > 0 && !!a.omvang && (a.omvang === "verdieping" || !!a.grootte) && a.nat.length > 0 && !!a.waterStaat && (!heeftHerstel(a.oorzaak) || !!a.hersteld) && !!a.sinds,
     2: a.postcode.trim().length > 3 && a.gemeente.trim().length > 1 && !!a.levering && !!a.verzekering && !!a.stroom,
     // Telefoon is hier verplicht: bij waterschade bellen we terug. Mail eist het portaal.
     3: a.voornaam.trim().length > 1 && a.achternaam.trim().length > 1 && a.telefoon.replace(/\D/g, "").length >= 9 && isValidEmail(a.email),
@@ -268,15 +269,24 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig }: Pr
               <div className="ds-kaart-kop">{t.waarVraag}</div>
               {tegels(t.plekken, (k) => a.plekken.includes(k), (k) => wissel("plekken", k), t.waarVraag, (k) => <VerdiepIcoon laag={k} />, "vier", true, undefined, (k) => !kanOp(a.oorzaak, k))}
               {a.oorzaak && t.plekNoot[a.oorzaak] && <p className="ds-ws-noot">{t.plekNoot[a.oorzaak]}</p>}
-              <div className="ds-kaart-kop ds-ws-sub">{t.ruimtesVraag}</div>
-              {tegels(t.ruimtes, (k) => a.ruimtes === k, (k) => zet("ruimtes", k), t.ruimtesVraag, (k) => <RuimteIcoon aantal={k} />, "drie")}
+              <div className="ds-kaart-kop ds-ws-sub">{t.omvangVraag}</div>
+              {tegels(t.omvang, (k) => a.omvang === k, (k) => zet("omvang", k), t.omvangVraag, (k) => <OmvangIcoon omvang={k} />, "vier")}
+              {a.omvang && a.omvang !== "verdieping" && (
+                <>
+                  <div className="ds-kaart-kop ds-ws-sub">{a.omvang === "een" ? t.grootteVraag.een : t.grootteVraag.meer}</div>
+                  {tegels(t.grootte, (k) => a.grootte === k, (k) => zet("grootte", k), t.grootteVraag.een, (k) => <GrootteIcoon grootte={k} />, "drie", false, t.grootteSub)}
+                </>
+              )}
+            </div>
+            {/* First whether water still stands (that decides a pump), then what it soaked. */}
+            <div className="ds-kaart">
+              <div className="ds-kaart-kop">{t.waterStaatVraag}</div>
+              {tegels(t.jaNee, (k) => a.waterStaat === k, (k) => zet("waterStaat", k), t.waterStaatVraag, (k) => <WaterStaatIcoon staat={k} />, "twee", false, t.waterStaatSub)}
+              {a.waterStaat === "ja" && <p className="ds-ws-tip ds-ws-tip--in">{t.waterStaatTip}</p>}
             </div>
             <div className="ds-kaart">
               <div className="ds-kaart-kop">{t.natVraag}</div>
               {tegels(t.natKort, (k) => a.nat.includes(k), (k) => wissel("nat", k), t.natVraag, (k) => <NatIcoon wat={k} />, "vier", true, t.natSub)}
-              <div className="ds-kaart-kop ds-ws-sub">{t.waterStaatVraag}</div>
-              {tegels(t.jaNee, (k) => a.waterStaat === k, (k) => zet("waterStaat", k), t.waterStaatVraag, (k) => <WaterStaatIcoon staat={k} />, "twee", false, t.waterStaatSub)}
-              {a.waterStaat === "ja" && <p className="ds-ws-tip ds-ws-tip--in">{t.waterStaatTip}</p>}
             </div>
             {heeftHerstel(a.oorzaak) && (
               <div className="ds-kaart">

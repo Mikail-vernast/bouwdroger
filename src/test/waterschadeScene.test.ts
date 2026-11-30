@@ -35,7 +35,7 @@ describe("waterschadeScene", () => {
   });
 });
 
-import { grenzen, natteKamers } from "@/components/simulator/waterschade/plaatsing";
+import { grenzen, grootteVan, lekKamerVoor, natteKamers } from "@/components/simulator/waterschade/plaatsing";
 import type { Kamer } from "@/huis3d/woning";
 
 describe("natteKamers", () => {
@@ -50,8 +50,28 @@ describe("natteKamers", () => {
   });
 
   it("spreads to the rooms next door, rooms before the landing, on the same storey only", () => {
-    expect(natteKamers(bad, alle, "1").map((x) => x.id)).toEqual(["bad"]);
-    expect(natteKamers(bad, alle, "2-3").map((x) => x.id)).toEqual(["bad", "s1", "s2"]);
-    expect(natteKamers(bad, alle, "4+").map((x) => x.id).sort()).toEqual(["bad", "gang", "s1", "s2"]);
+    expect(natteKamers(bad, alle, "een").map((x) => x.id)).toEqual(["bad"]);
+    expect(natteKamers(bad, alle, "twee").map((x) => x.id)).toEqual(["bad", "s1"]);
+    expect(natteKamers(bad, alle, "meer").map((x) => x.id)).toEqual(["bad", "s1", "s2"]);
+    expect(natteKamers(bad, alle, "verdieping").map((x) => x.id).sort()).toEqual(["bad", "gang", "s1", "s2"]);
+  });
+
+  it("prefers the size the visitor gave when the water spreads", () => {
+    // From the landing: a small room (the bathroom) before a medium one.
+    expect(natteKamers(gang, alle, "twee", "klein").map((x) => x.id)).toEqual(["gang", "bad"]);
+    expect(natteKamers(gang, alle, "twee", "middel").map((x) => x.id)).toEqual(["gang", "s2"]);
+  });
+
+  it("sorts rooms into the form's size classes", () => {
+    expect(grootteVan(bad)).toBe("klein");
+    expect(grootteVan(s2)).toBe("middel");
+    expect(grootteVan(k("leef", 0, 0, 6, 5))).toBe("groot");
+  });
+
+  it("starts a leak in a wet room of the size asked, else any room of that size", () => {
+    const keuken = { ...k("Keuken", 7, 0, 4, 4), naam: "Keuken" }, badk = { ...bad, naam: "Badkamer" };
+    expect(lekKamerVoor([badk, keuken, s1], "klein")?.naam).toBe("Badkamer");
+    expect(lekKamerVoor([badk, keuken, s1], "middel")?.naam).toBe("Keuken");
+    expect(lekKamerVoor([badk, keuken, s1], "groot")?.naam).toBe("Badkamer");
   });
 });

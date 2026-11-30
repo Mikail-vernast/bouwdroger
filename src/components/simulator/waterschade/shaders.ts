@@ -288,6 +288,9 @@ export const VLOED_FRAG = /* glsl */ `
 uniform float uTijd, uPeil, uMax, uNat, uZicht, uBinnen, uRegen, uLaag, uReik, uLoop, uDroog, uWeg;
 uniform vec4 uHuis, uRond, uStraat, uTuin;
 uniform vec2 uDeur;
+/** Inside only: the wet rooms (x0, z0, x1, z1); uNK = 0 means the whole storey. */
+uniform vec4 uKamers[8];
+uniform int uNK;
 varying vec2 vXZ;
 ${RUIS}
 float naarHuis(vec2 p) {
@@ -298,6 +301,15 @@ float naarHuis(vec2 p) {
 float binnenIn(vec2 p, vec4 r) { return min(min(p.x - r.x, r.z - p.x), min(p.y - r.y, r.w - p.y)); }
 void main() {
   vec2 p = vXZ;
+  if (uBinnen > 0.5 && uNK > 0) {
+    bool nat = false;
+    for (int i = 0; i < 8; i++) {
+      if (i >= uNK) break;
+      vec4 r = uKamers[i];
+      if (p.x >= r.x - 0.12 && p.x <= r.z + 0.12 && p.y >= r.y - 0.12 && p.y <= r.w + 0.12) nat = true;
+    }
+    if (!nat) discard;
+  }
   float dh = naarHuis(p);
   if (uBinnen < 0.5 ? dh < 0.0 : dh > 0.0) discard;
   if (uZicht <= 0.0) discard;

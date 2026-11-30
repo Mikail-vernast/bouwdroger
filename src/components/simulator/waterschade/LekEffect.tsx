@@ -7,7 +7,7 @@ import { useHuis } from "@/huis3d/3d/IsoHouse3D";
 import { budget3D } from "@/huis3d/3d/bestanden";
 import { KELDER } from "@/huis3d/kelder";
 import { kelderBezet } from "@/huis3d/3d/Kelder3D";
-import { BARST, LEK_DROOG, LEK_HERSTEL, LEK_HERSTEL_DUUR, afvoerStap, lekKamer, lekPlek, lekTijdlijn, stapNaar } from "./plaatsing";
+import { BARST, LEK_DROOG, LEK_HERSTEL, LEK_HERSTEL_DUUR, afvoerStap, lekKamerVoor, lekPlek, lekTijdlijn, stapNaar, type Grootte } from "./plaatsing";
 import { GAT_FRAG, PLAS_FRAG, STRAAL_FRAG, STRAAL_VERT, STROOM_FRAG, VLAK_VERT, VLEK_FRAG } from "./shaders";
 
 /*
@@ -80,12 +80,14 @@ interface Props {
   /** No water standing any more: once the puddle has spread, it is taken away; the damage stays. */
   droog: boolean;
   reduced: boolean;
+  /** How big the wet room is: the leak plays in a (wet) room of that size. */
+  grootte: Grootte | null;
 }
 
-export default function LekEffect({ hersteld, droog, reduced }: Props) {
+export default function LekEffect({ hersteld, droog, reduced, grootte }: Props) {
   const huis = useHuis();
   const invalidate = useThree((s) => s.invalidate);
-  const kamer = useMemo(() => lekKamer(huis.kamers.filter((k) => k.verdieping === huis.act)), [huis.kamers, huis.act]);
+  const kamer = useMemo(() => lekKamerVoor(huis.kamers.filter((k) => k.verdieping === huis.act), grootte), [huis.kamers, huis.act, grootte]);
   // The cellar's shelves and boxes aren't house furniture (Kelder3D draws them): keep clear of them too.
   const inDeWeg = useMemo(
     () => (huis.act === KELDER ? [...huis.meubels, ...kelderBezet(huis.w, huis.l, huis.hoek, huis.trappen)] : huis.meubels),

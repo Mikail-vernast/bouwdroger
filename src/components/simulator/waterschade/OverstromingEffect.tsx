@@ -7,7 +7,7 @@ import { muurVan } from "@/huis3d/3d/interieur/plaatsing";
 import { vrijeGevels, type Wand } from "@/huis3d/woning";
 import { FH } from "@/huis3d/maten";
 import { KELDER, kelderRaam } from "@/huis3d/kelder";
-import { OVERSTROMING_EIND, OVERSTROMING_OPEN, afvoerStap, overstromingTijdlijn, raamMidden } from "./plaatsing";
+import { OVERSTROMING_EIND, OVERSTROMING_OPEN, afvoerStap, natteKamers, overstromingTijdlijn, raamMidden, vloedBron, type Grootte, type Omvang } from "./plaatsing";
 import { MUUR_NAT_FRAG, VLAK_VERT, VLOED_FRAG, WERELD_VERT } from "./shaders";
 import { maakRegen } from "./deeltjes";
 
@@ -34,6 +34,9 @@ interface Props {
   droog: boolean;
   /** The walls are wet (or nothing answered yet): the tide line shows. */
   muren: boolean;
+  /** How much of the storey floods (unanswered: all of it) and how big the rooms are. */
+  omvang: Omvang | null;
+  grootte: Grootte | null;
 }
 
 const WANDEN: Wand[] = ["achter", "voor", "links", "rechts"];
@@ -45,7 +48,7 @@ const MUUR_H = 0.8;
  */
 const KELDER_DIEP = 2.2;
 
-export default function OverstromingEffect({ reduced, droog, muren: murenNat }: Props) {
+export default function OverstromingEffect({ reduced, droog, muren: murenNat, omvang, grootte }: Props) {
   const huis = useHuis();
   const { invalidate, scene, gl } = useThree();
   const setDpr = useThree((st) => st.setDpr);
@@ -71,6 +74,12 @@ export default function OverstromingEffect({ reduced, droog, muren: murenNat }: 
     const m = (o.van + o.tot) / 2;
     return o.as === "x" ? new Vector2(m, o.vast) : new Vector2(o.vast, m);
   }, [kelder, huis.trappen, huis.openingen, w, l]);
+
+  /** The rooms the water stands in: from where it comes in, as far as the visitor said. */
+  const natKamers = useMemo(() => {
+    const bron = vloedBron(huis.kamers, verd, deur.x, l, grootte);
+    return natteKamers(bron, huis.kamers.filter((k) => k.verdieping === verd), omvang ?? "verdieping", grootte);
+  }, [huis.kamers, verd, deur, l, omvang, grootte]);
 
   /*
     How much the device can take. A phone or a slow line gets less rain from the start; any
@@ -117,10 +126,15 @@ export default function OverstromingEffect({ reduced, droog, muren: murenNat }: 
         uHuis: { value: binnen ? new Vector4(0, 0, w, l) : new Vector4(-0.26, -0.26, w + 0.26, l + 0.26) },
         uRond: { value: vlak.rond }, uStraat: { value: vlak.straat }, uTuin: { value: vlak.tuin }, uLoop: { value: vlak.loop },
         uDeur: { value: deur },
+        uKamers: { value: Array.from({ length: 8 }, (_, i) => {
+          const k = binnen && natKamers.length < huis.kamers.filter((x) => x.verdieping === verd).length ? natKamers[i] : undefined;
+          return k ? new Vector4(k.x, k.z, k.x + k.w, k.z + k.l) : new Vector4();
+        }) },
+        uNK: { value: binnen && natKamers.length < huis.kamers.filter((x) => x.verdieping === verd).length ? Math.min(8, natKamers.length) : 0 },
       },
     });
     return { buiten: maak(false), binnen: maak(true) };
-  }, [w, l, deur, start, vlak]);
+  }, [w, l, deur, start, vlak, natKamers, huis.kamers, verd]);
   useEffect(() => () => { vloed.buiten.dispose(); vloed.binnen.dispose(); }, [vloed]);
 
   /* ── the walls of the ground floor, soaked up to where the water stood ── */
@@ -131,7 +145,7 @@ export default function OverstromingEffect({ reduced, droog, muren: murenNat }: 
       uniforms: { uHoog: { value: 0 }, uWater: { value: 0 }, uZicht: { value: 1 }, uMaat: { value: new Vector2(1, muurH) }, uGat: { value: new Vector4(-1, -1, -1, -1) } },
     });
     const deuren = huis.openingen.filter((o) => o.verdieping === verd);
-    const lijst = huis.kamers.filter((k) => k.verdieping === verd).flatMap((k) =>
+    const lijst = natKamers.flatMap((k) =>
       WANDEN.map((wand) => {
         const m = muurVan(k, wand, w, l);
         // Door openings in this wall, in the wall's own u (along it), so the stain skips them.
@@ -153,7 +167,7 @@ export default function OverstromingEffect({ reduced, droog, muren: murenNat }: 
     );
     mat.dispose();
     return lijst;
-  }, [huis.kamers, huis.openingen, w, l, verd, muurH]);
+  }, [natKamers, huis.openingen, w, l, verd, muurH]);
   useEffect(() => () => muren.forEach((m) => m.mat.dispose()), [muren]);
 
   /*
@@ -303,9 +317,11 @@ export default function OverstromingEffect({ reduced, droog, muren: murenNat }: 
         puin.stuks.forEach((s, i) => {
           const x = Math.min(Math.max(s.x + s.dir.x * s.drift * verder, 0.15), w - 0.15);
           const z = Math.min(Math.max(s.z + s.dir.y * s.drift * verder, 0.15), l - 0.15);
+          // Only where the water stands: not in the rooms that stayed dry.
+          const daar = natKamers.some((k) => x >= k.x && x <= k.x + k.w && z >= k.z && z <= k.z + k.l);
           dummy.position.set(x, y, z);
           dummy.rotation.set(0, s.rot + (drijft ? Math.sin(t * 0.8 + s.fase) * 0.3 : 0), 0);
-          dummy.scale.set(s.sx, 1, s.sz);
+          dummy.scale.set(daar ? s.sx : 0.0001, 1, daar ? s.sz : 0.0001);
           dummy.updateMatrix();
           im.setMatrixAt(i, dummy.matrix);
         });

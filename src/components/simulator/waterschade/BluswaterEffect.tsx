@@ -9,7 +9,7 @@ import { budget3D } from "@/huis3d/3d/bestanden";
 import { muurVan } from "@/huis3d/3d/interieur/plaatsing";
 import type { Gevel, Raam, Wand } from "@/huis3d/woning";
 import { H, HC, T } from "@/huis3d/maten";
-import { BLUS_DROOG, BLUS_EIND, afvoerStap, blusTijdlijn, brandPlek, raamMidden, rijstrookZ } from "./plaatsing";
+import { BLUS_DROOG, BLUS_EIND, afvoerStap, blusTijdlijn, brandPlekVoor, raamMidden, type Grootte, rijstrookZ } from "./plaatsing";
 import { VLAK_VERT, WERELD_VERT } from "./shaders";
 import { maakStroom } from "./deeltjes";
 import { bouwWagen, KANON } from "./brandweerwagen";
@@ -36,12 +36,14 @@ interface Props {
   reduced: boolean;
   /** No water standing any more: once the fire is out, the extinguishing water is taken away; the damage stays. */
   droog: boolean;
+  /** How big the wet room is: the fire burns in a room of that size. */
+  grootte: Grootte | null;
 }
 
 const WANDEN: Wand[] = ["achter", "voor", "links", "rechts"];
 const GEVEL_VAN: Record<Wand, Gevel> = { achter: "achter", voor: "voor", links: "links", rechts: "zij" };
 
-export default function BluswaterEffect({ reduced, droog }: Props) {
+export default function BluswaterEffect({ reduced, droog, grootte }: Props) {
   const huis = useHuis();
   const { invalidate, scene, gl } = useThree();
   const setDpr = useThree((st) => st.setDpr);
@@ -50,7 +52,7 @@ export default function BluswaterEffect({ reduced, droog }: Props) {
 
   // The fire burns on the storey the house shows: the one the visitor ticked (waterschadeScene.ts).
   const verd = huis.act;
-  const plek = useMemo(() => brandPlek(huis.kamers, huis.ramen, w, l, verd), [huis.kamers, huis.ramen, w, l, verd]);
+  const plek = useMemo(() => brandPlekVoor(huis.kamers, huis.ramen, w, l, verd, grootte), [huis.kamers, huis.ramen, w, l, verd, grootte]);
   const laag = useMemo(() => budget3D() !== "meteen" || gl.domElement.clientWidth < 700, [gl]);
 
   /*

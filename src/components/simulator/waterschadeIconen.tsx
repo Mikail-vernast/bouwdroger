@@ -30,17 +30,34 @@ export function VerdiepIcoon({ laag }: { laag: Keuze["plek"] }) {
   );
 }
 
-/** Floor plans with one, two-three, or four-plus rooms. */
-export function RuimteIcoon({ aantal }: { aantal: Keuze["ruimtes"] }) {
-  const binnen: Record<Keuze["ruimtes"], string> = {
-    "1": "",
-    "2-3": "M20 8 V32 M20 20 H32",
-    "4+": "M20 8 V32 M8 20 H32",
-  };
+/**
+ * A storey in plan, four rooms: the wet ones fill with water. The whole storey also wets the
+ * hall between them, so it reads as "everything", not as "three rooms and one more".
+ */
+export function OmvangIcoon({ omvang }: { omvang: Keuze["omvang"] }) {
+  const kamers = ["M7 7 H19 V19 H7 Z", "M21 7 H33 V19 H21 Z", "M21 21 H33 V33 H21 Z", "M7 21 H19 V33 H7 Z"];
+  const n = omvang === "verdieping" ? 4 : omvang === "meer" ? 3 : omvang === "twee" ? 2 : 1;
   return (
     <svg viewBox="0 0 40 40" aria-hidden="true">
-      <rect {...lijn} x="8" y="8" width="24" height="24" rx="2" />
-      {binnen[aantal] && <path {...lijn} strokeWidth={1.3} d={binnen[aantal]} />}
+      {omvang === "verdieping" && <rect className="w" x="5" y="5" width="30" height="30" rx="2" />}
+      {omvang !== "verdieping" && kamers.slice(0, n).map((d) => <path key={d} className="w" d={d} />)}
+      <rect {...lijn} x="5" y="5" width="30" height="30" rx="2" />
+      <path {...lijn} strokeWidth={1.3} d="M20 5 V15 M20 18 V35 M5 20 H11 M14 20 H35" />
+    </svg>
+  );
+}
+
+/** A room drawn to scale against the same door: small, medium, large. */
+export function GrootteIcoon({ grootte }: { grootte: Keuze["grootte"] }) {
+  const z = grootte === "klein" ? 15 : grootte === "middel" ? 22 : 30;
+  const x = 20 - z / 2, y = 35 - z;
+  return (
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <rect className="w w--zacht" x={x} y={y} width={z} height={z} rx="1.5" />
+      <rect {...lijn} x={x} y={y} width={z} height={z} rx="1.5" />
+      {/* the door: always 5 wide, so the room's size reads against it */}
+      <path fill="none" stroke="var(--ds-ws-wit, #fff)" strokeWidth={2.4} d={`M${x + 2.5} 35 H${x + 7.5}`} />
+      <path {...lijn} strokeWidth={1.1} d={`M${x + 2.5} 35 A5 5 0 0 1 ${x + 7.5} 30`} />
     </svg>
   );
 }
