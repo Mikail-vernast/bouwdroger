@@ -52,7 +52,7 @@ const COPY = {
       { title: "100% droog-garantie*", sub: "Of kosteloos verlengen" },
     ],
     reviews: "Google reviews",
-    h1: "Bouwdroger huren op maat. Drooggarantie inbegrepen.",
+    h1: "100% droog. Of kosteloos verder huren.",
     intro:
       "Geen standaard bouwdroger, maar een compleet droogpakket op maat van uw woning. Digitaal geboekt, energiezuinig gedimensioneerd, professioneel geïnstalleerd en één vaste all-in prijs. Niet droog binnen de berekende periode? Kosteloos verder huren.",
     cta: "Bereken uw bouwdroging",
@@ -66,7 +66,7 @@ const COPY = {
       { title: "Garantie de séchage 100 %*", sub: "Ou prolongation sans frais" },
     ],
     reviews: "avis Google",
-    h1: "Location de déshumidificateur de chantier sur mesure. Garantie de séchage incluse.",
+    h1: "100 % sec. Ou continuer à louer sans frais.",
     intro:
       "Pas un simple déshumidificateur de chantier, mais un pack de séchage complet adapté à votre habitation. Réservé en ligne, dimensionné pour consommer peu, installé par des professionnels et un prix fixe tout compris. Pas sec dans la période calculée ? Vous continuez à louer sans frais.",
     cta: "Calculez votre séchage",
@@ -80,7 +80,7 @@ const COPY = {
       { title: "100% drying guarantee*", sub: "Or extended at no cost" },
     ],
     reviews: "Google reviews",
-    h1: "Construction dehumidifier hire, tailored to you. Drying guarantee included.",
+    h1: "100% dry. Or keep renting at no cost.",
     intro:
       "Not a standard construction dehumidifier, but a complete drying package tailored to your home. Booked online, sized to save energy, professionally installed and one fixed all-in price. Not dry within the calculated period? Keep hiring at no extra cost.",
     cta: "Calculate your building drying",
