@@ -608,27 +608,43 @@ export function grootteVan(k: Kamer): Grootte {
   return m2 < 10 ? "klein" : m2 <= 20 ? "middel" : "groot";
 }
 
-/** Rooms ranked for a size: the right class first, then the nearest in m², circulation last. */
+/**
+ * The rooms worth showing damage in, best first: the ones a visitor recognises and the camera
+ * sees well. A toilet, a cloakroom, a hall or a small store room is too small to read in the
+ * cut-open house: the damage would go unseen.
+ */
+const TOON_KAMERS = ["Leefruimte", "Keuken", "Slaapkamer", "Badkamer", "Zolder", "Kelder", "Bureau", "Wasplaats", "Berging"];
+export const toonbaar = (k: Kamer) => k.soort !== "circulatie" && TOON_KAMERS.includes(k.naam) && k.w * k.l >= 6;
+const rangToon = (k: Kamer) => (toonbaar(k) ? TOON_KAMERS.indexOf(k.naam) : TOON_KAMERS.length + (k.soort === "circulatie" ? 10 : 0));
+
+/**
+ * Rooms ranked for a size: rooms worth showing first, then the right size class, then the
+ * nearest in m²; without a size, the living room, the kitchen, then the other rooms.
+ */
 export function opGrootte(kamers: Kamer[], grootte: Grootte | null): Kamer[] {
   const doel = grootte === "klein" ? 6 : grootte === "middel" ? 15 : 28;
   const kost = (k: Kamer) =>
-    (k.soort === "circulatie" ? 1000 : 0) + (grootte ? (grootteVan(k) === grootte ? 0 : 100) + Math.abs(k.w * k.l - doel) : -k.w * k.l);
+    (k.soort === "circulatie" ? 2000 : toonbaar(k) ? 0 : 1000)
+    + (grootte ? (grootteVan(k) === grootte ? 0 : 100) + Math.abs(k.w * k.l - doel) : rangToon(k) * 10 - k.w * k.l * 0.01);
   return [...kamers].sort((a, b) => kost(a) - kost(b));
 }
 
+/** The room the damage centres on: the living room or kitchen downstairs, a bedroom upstairs (see TOON_KAMERS). */
+export function hoofdKamer(kamers: Kamer[], grootte: Grootte | null): Kamer | null {
+  return opGrootte(kamers, grootte)[0] ?? null;
+}
+
 /**
- * The room a leak starts in, for a size: a wet room of that size (bathroom, laundry, kitchen,
- * toilet, in that order), else any room of that size (a pipe runs through every wall), else the
- * usual wet room.
+ * The room a leak starts in: a wet room worth showing (bathroom, kitchen, laundry), the one
+ * nearest the size asked; a storey without one gets its main room (a pipe runs through every wall).
  */
 export function lekKamerVoor(kamers: Kamer[], grootte: Grootte | null): Kamer | null {
-  if (!grootte) return lekKamer(kamers);
-  const passend = kamers.filter((k) => grootteVan(k) === grootte && k.soort !== "circulatie");
-  for (const naam of NATTE_KAMERS) {
-    const k = passend.find((x) => x.naam === naam);
-    if (k) return k;
+  const nat = kamers.filter((k) => toonbaar(k) && NATTE_KAMERS.includes(k.naam));
+  if (nat.length) {
+    if (!grootte) return [...nat].sort((a, b) => NATTE_KAMERS.indexOf(a.naam) - NATTE_KAMERS.indexOf(b.naam))[0];
+    return opGrootte(nat, grootte)[0];
   }
-  return opGrootte(passend, grootte)[0] ?? lekKamer(kamers);
+  return hoofdKamer(kamers, grootte) ?? lekKamer(kamers);
 }
 
 /**
@@ -643,35 +659,40 @@ export function natteKamers(bron: Kamer | null, kamers: Kamer[], omvang: Omvang 
   if (omvang === "verdieping") return [start, ...op.filter((k) => k !== start)];
   const n = omvang === "meer" ? 3 : omvang === "twee" ? 2 : 1;
   const uit: Kamer[] = [start];
+  const midden = (k: Kamer) => [k.x + k.w / 2, k.z + k.l / 2];
+  const afstand = (k: Kamer) => Math.min(...uit.map((u) => Math.hypot(midden(u)[0] - midden(k)[0], midden(u)[1] - midden(k)[1])));
   while (uit.length < n) {
-    const buren = op.filter((k) => !uit.includes(k) && uit.some((u) => grenzen(u, k)));
-    if (!buren.length) break;
-    uit.push(opGrootte(buren, grootte)[0]);
+    const over = op.filter((k) => !uit.includes(k));
+    if (!over.length) break;
+    // Rooms worth showing first: next door if one is, else the nearest (the water crossed the hall
+    // to get there). Only then the small rooms and the hall, next door.
+    const toon = over.filter(toonbaar);
+    const buren = toon.filter((k) => uit.some((u) => grenzen(u, k)));
+    const volgende = buren.length ? opGrootte(buren, grootte)[0]
+      : toon.length ? [...toon].sort((a, b) => afstand(a) - afstand(b))[0]
+      : opGrootte(over.filter((k) => uit.some((u) => grenzen(u, k))), grootte)[0];
+    if (!volgende) break;
+    uit.push(volgende);
   }
   return uit;
 }
 
 /** Where the fire burns for a size: a room of that size on the storey if there is one. */
 export function brandPlekVoor(kamers: Kamer[], ramen: Raam[], w: number, l: number, verdieping: number, grootte: Grootte | null): BrandPlek | null {
-  if (grootte) {
-    const zelfde = kamers.filter((k) => k.verdieping !== verdieping || (grootteVan(k) === grootte && k.soort !== "circulatie"));
-    if (zelfde.some((k) => k.verdieping === verdieping)) return brandPlek(zelfde, ramen, w, l, verdieping);
-  }
+  // Only in a room worth showing, and with a size, in the one nearest that size.
+  const op = kamers.filter((k) => k.verdieping === verdieping);
+  const doel = grootte ? hoofdKamer(op, grootte) : null;
+  const zelfde = kamers.filter((k) => k.verdieping !== verdieping || (doel ? k === doel : toonbaar(k)));
+  if (zelfde.some((k) => k.verdieping === verdieping)) return brandPlek(zelfde, ramen, w, l, verdieping);
   return brandPlek(kamers, ramen, w, l, verdieping);
 }
 
 /**
- * Where a flood comes in on storey `verdieping`: the room with the front door (x = `deurX`) on the
- * ground floor; for a size, the front room of that size (the water comes in from the street side).
- * The cellar is one room.
+ * Where a flood's water stands on storey `verdieping` when it doesn't fill the whole storey: the
+ * main room (living room, kitchen) of the size asked. The cellar is one room.
  */
-export function vloedBron(kamers: Kamer[], verdieping: number, deurX: number, l: number, grootte: Grootte | null): Kamer | null {
+export function vloedBron(kamers: Kamer[], verdieping: number, grootte: Grootte | null): Kamer | null {
   const op = kamers.filter((k) => k.verdieping === verdieping);
   if (op.length <= 1) return op[0] ?? null;
-  const voor = op.filter((k) => Math.abs(k.z + k.l - l) < 0.3);
-  if (grootte) {
-    const k = opGrootte(voor.length ? voor : op, grootte).find((x) => grootteVan(x) === grootte);
-    if (k) return k;
-  }
-  return voor.find((k) => deurX >= k.x && deurX <= k.x + k.w) ?? opGrootte(voor.length ? voor : op, null)[0] ?? null;
+  return hoofdKamer(op, grootte);
 }

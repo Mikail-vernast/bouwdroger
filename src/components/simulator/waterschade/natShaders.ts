@@ -186,3 +186,26 @@ void main() {
   gl_FragColor = vec4(kleur, a);
 }
 `;
+
+/**
+ * Marks a wet room on its floor, the way the form marks a tile: a blue band just inside the walls
+ * and a faint blue wash, so the rooms the visitor chose read at a glance in the whole-house view.
+ * uPuls (1 → 0) makes the band swell once when the choice changes.
+ */
+export const KAMER_RAND_FRAG = /* glsl */ `
+uniform float uZicht, uPuls;
+uniform vec2 uMaat;
+varying vec2 vUv;
+void main() {
+  if (uZicht <= 0.0) discard;
+  vec2 m = min(vUv, 1.0 - vUv) * uMaat;
+  float r = min(m.x, m.y);
+  float breed = 0.09 + 0.08 * uPuls;
+  float band = smoothstep(0.02, 0.05, r) * (1.0 - smoothstep(breed, breed + 0.05, r));
+  float was = smoothstep(0.05, 0.6, r);
+  vec3 kleur = vec3(0.24, 0.56, 0.84);
+  float a = max(band * 0.78, was * (0.07 + 0.08 * uPuls)) * uZicht;
+  if (a < 0.005) discard;
+  gl_FragColor = vec4(kleur, a);
+}
+`;

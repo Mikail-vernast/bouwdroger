@@ -35,7 +35,7 @@ describe("waterschadeScene", () => {
   });
 });
 
-import { grenzen, grootteVan, lekKamerVoor, natteKamers } from "@/components/simulator/waterschade/plaatsing";
+import { grenzen, grootteVan, hoofdKamer, lekKamerVoor, natteKamers } from "@/components/simulator/waterschade/plaatsing";
 import type { Kamer } from "@/huis3d/woning";
 
 describe("natteKamers", () => {
@@ -72,6 +72,18 @@ describe("natteKamers", () => {
     const keuken = { ...k("Keuken", 7, 0, 4, 4), naam: "Keuken" }, badk = { ...bad, naam: "Badkamer" };
     expect(lekKamerVoor([badk, keuken, s1], "klein")?.naam).toBe("Badkamer");
     expect(lekKamerVoor([badk, keuken, s1], "middel")?.naam).toBe("Keuken");
-    expect(lekKamerVoor([badk, keuken, s1], "groot")?.naam).toBe("Badkamer");
+    expect(lekKamerVoor([badk, keuken, s1], "groot")?.naam).toBe("Keuken");
+  });
+
+  it("puts the damage where it shows: living room or kitchen, never the toilet or the hall", () => {
+    const v = (naam: string, x: number, w: number, l: number, soort?: Kamer["soort"]): Kamer => ({ id: naam, naam, verdieping: 0, x, z: 0, w, l, soort });
+    const toilet = v("Toilet", 0, 1, 1.6), hal = v("Hal", 1, 2, 4, "circulatie"), keuken = v("Keuken", 3, 4, 4), leef = v("Leefruimte", 7, 5, 6);
+    const beneden = [toilet, hal, keuken, leef];
+    expect(hoofdKamer(beneden, null)?.naam).toBe("Leefruimte");
+    expect(hoofdKamer(beneden, "klein")?.naam).toBe("Keuken");
+    expect(hoofdKamer(beneden, "groot")?.naam).toBe("Leefruimte");
+    expect(lekKamerVoor(beneden, "klein")?.naam).toBe("Keuken");
+    // Two rooms: the kitchen joins the living room, even with the hall in between.
+    expect(natteKamers(leef, beneden, "twee").map((x) => x.naam)).toEqual(["Leefruimte", "Keuken"]);
   });
 });

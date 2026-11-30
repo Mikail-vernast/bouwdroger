@@ -77,9 +77,9 @@ export default function OverstromingEffect({ reduced, droog, muren: murenNat, om
 
   /** The rooms the water stands in: from where it comes in, as far as the visitor said. */
   const natKamers = useMemo(() => {
-    const bron = vloedBron(huis.kamers, verd, deur.x, l, grootte);
+    const bron = vloedBron(huis.kamers, verd, grootte);
     return natteKamers(bron, huis.kamers.filter((k) => k.verdieping === verd), omvang ?? "verdieping", grootte);
-  }, [huis.kamers, verd, deur, l, omvang, grootte]);
+  }, [huis.kamers, verd, omvang, grootte]);
 
   /*
     How much the device can take. A phone or a slow line gets less rain from the start; any

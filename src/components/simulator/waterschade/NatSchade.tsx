@@ -7,9 +7,9 @@ import { H } from "@/huis3d/maten";
 import { WONING, type Dak, type Kamer, type Wand } from "@/huis3d/woning";
 import type { Keuze } from "@/components/simulator/WaterschadeAanvraag.copy";
 import { VLAK_VERT } from "./shaders";
-import { MUUR_VOCHT_FRAG, NAT_VERT, PLAFOND_VLEK_FRAG, PUT_BODEM_FRAG, PUT_RAND_FRAG, PUT_VERT, PUT_WAND_FRAG, VOCHT_VLOER_FRAG } from "./natShaders";
+import { KAMER_RAND_FRAG, MUUR_VOCHT_FRAG, NAT_VERT, PLAFOND_VLEK_FRAG, PUT_BODEM_FRAG, PUT_RAND_FRAG, PUT_VERT, PUT_WAND_FRAG, VOCHT_VLOER_FRAG } from "./natShaders";
 import {
-  BARST, BLUS_OPEN, DAK_STRAAL, OVERSTROMING_OPEN, brandPlekVoor, dakGat, dakVlak, lekKamerVoor, natteKamers, vloedBron, stapNaar, vrijPunt, zichtbareVloer,
+  BARST, BLUS_OPEN, DAK_STRAAL, OVERSTROMING_OPEN, brandPlekVoor, dakGat, dakVlak, lekKamerVoor, hoofdKamer, natteKamers, vloedBron, stapNaar, vrijPunt, zichtbareVloer,
 } from "./plaatsing";
 
 /*
@@ -65,12 +65,9 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, dak, reduced 
     if (oorzaak === "lek") return lekKamerVoor(op, grootte);
     if (oorzaak === "bluswater") return brandPlekVoor(huis.kamers, huis.ramen, w, l, act, grootte)?.kamer ?? null;
     if (oorzaak === "dak" && act === lagen - 1) return dakGat(dakVlak(dak, w, l, lagen, WONING[huis.woning].buren), huis.kamers, w, l, lagen, huis.hoek).kamer;
-    if (oorzaak === "overstroming") {
-      const o = huis.openingen.find((x) => x.soort === "voordeur" && x.verdieping === 0);
-      return vloedBron(huis.kamers, act, o ? (o.van + o.tot) / 2 : w / 2, l, grootte);
-    }
-    return null;
-  }, [oorzaak, grootte, huis.kamers, huis.ramen, huis.openingen, huis.woning, huis.hoek, act, dak, w, l, lagen]);
+    if (oorzaak === "overstroming") return vloedBron(huis.kamers, act, grootte);
+    return hoofdKamer(op, grootte);
+  }, [oorzaak, grootte, huis.kamers, huis.ramen, huis.woning, huis.hoek, act, dak, w, l, lagen]);
   const kamers = useMemo(
     // A flood with no answer yet covers the storey, like its water does.
     () => natteKamers(bron, huis.kamers.filter((k) => k.verdieping === act), omvang ?? (oorzaak === "overstroming" ? "verdieping" : "een"), grootte),
@@ -88,6 +85,20 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, dak, reduced 
     return { key: k.id, x: k.x + k.w / 2, z: k.z + k.l / 2, w: k.w, l: k.l, mat };
   }), [kamers]);
   useEffect(() => () => vloeren.forEach((v) => v.mat.dispose()), [vloeren]);
+
+  /* ── which rooms: a blue band on the floor, as soon as the visitor said how much is wet ── */
+  const randen = useMemo(() => kamers.map((k) => {
+    const mat = new ShaderMaterial({
+      vertexShader: VLAK_VERT, fragmentShader: KAMER_RAND_FRAG, transparent: true, depthWrite: false,
+      polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4,
+      uniforms: { uZicht: { value: 0 }, uPuls: { value: 1 }, uMaat: { value: new Vector2(k.w, k.l) } },
+    });
+    return { key: k.id, x: k.x + k.w / 2, z: k.z + k.l / 2, w: k.w, l: k.l, mat };
+  }), [kamers]);
+  useEffect(() => () => randen.forEach((r) => r.mat.dispose()), [randen]);
+  const randRefs = useRef<Mesh[]>([]);
+  const rand = useRef({ zicht: 0, puls: 1 });
+  useEffect(() => { rand.current.puls = 1; }, [randen]);
 
   /* ── walls: damp from the floor up, and the ceiling stain on the far walls ── */
   const muren = useMemo(() => {
@@ -204,6 +215,19 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, dak, reduced 
     const s = stand.current;
     const ease = (x: number) => x * x * (3 - 2 * x);
 
+    // The room band: in once the house stands open and the extent is answered; swells on a change.
+    const r = rand.current;
+    const randDoel = open && omvang ? 1 : 0;
+    r.zicht = stapNaar(r.zicht, randDoel, delta, 0.6, reduced);
+    r.puls = reduced ? 0 : Math.max(0, r.puls - delta / 1.6);
+    if (r.zicht !== randDoel || r.puls > 0) beweegt = true;
+    randen.forEach((x, i) => {
+      x.mat.uniforms.uZicht.value = r.zicht;
+      x.mat.uniforms.uPuls.value = Math.sin(Math.min(1, 1 - r.puls) * Math.PI) * (r.puls > 0 ? 1 : 0);
+      const m = randRefs.current[i];
+      if (m) m.visible = r.zicht > 0.001;
+    });
+
     vloeren.forEach((v, i) => {
       v.mat.uniforms.uZicht.value = ease(s.vloer);
       const m = vloerRefs.current[i];
@@ -254,6 +278,11 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, dak, reduced 
   if (!kamers.length) return null;
   return (
     <>
+      {randen.map((x, i) => (
+        <mesh key={x.key} ref={(el) => { if (el) randRefs.current[i] = el; }} rotation={[-Math.PI / 2, 0, 0]} position={[x.x, yf + 0.012, x.z]} material={x.mat} renderOrder={3} visible={false}>
+          <planeGeometry args={[x.w, x.l]} />
+        </mesh>
+      ))}
       {vloeren.map((v, i) => (
         <mesh key={v.key} ref={(el) => { if (el) vloerRefs.current[i] = el; }} rotation={[-Math.PI / 2, 0, 0]} position={[v.x, yf + 0.007, v.z]} material={v.mat} renderOrder={2} visible={false}>
           <planeGeometry args={[v.w, v.l]} />
