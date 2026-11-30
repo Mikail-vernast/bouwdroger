@@ -28,9 +28,11 @@ describe("dakVlak", () => {
   });
 });
 
+const VOOR_RECHTS = { kant: "voor", zij: "rechts" } as const;
+
 describe("dakGat", () => {
   const v = dakVlak("zadeldak", W, L, 2, 1);
-  const gat = dakGat(v, kamers, W, L, 2);
+  const gat = dakGat(v, kamers, W, L, 2, VOOR_RECHTS);
 
   it("breaks the roof over a front bedroom of the top storey", () => {
     expect(gat.kamer?.verdieping).toBe(1);
@@ -38,9 +40,32 @@ describe("dakGat", () => {
     expect(gat.kamer!.z + gat.kamer!.l).toBeGreaterThan(L - 0.3);
   });
 
-  it("stays below the roof windows (they start at 38 % of the slope)", () => {
-    expect(gat.s + 0.8).toBeLessThan(v.lengte * 0.38);
-    expect(gat.s).toBeGreaterThan(0.5);
+  it("stays clear of the two roof windows", () => {
+    const r0 = v.lengte * 0.38, r1 = r0 + 1.1;
+    for (const xv of [W * 0.25, W * 0.75]) {
+      const raakt = Math.abs(gat.x - xv) < 0.4 + 0.7 && gat.s > r0 - 0.8 && gat.s < r1 + 0.8;
+      expect(raakt).toBe(false);
+    }
+  });
+
+  it("lies straight above floor the camera can see, so hole, ceiling and room are in one picture", () => {
+    const [x, z] = gat.binnen;
+    expect(x).toBeCloseTo(gat.x, 5);
+    expect(z).toBeCloseTo(v.zE - gat.s * Math.cos(v.hoek), 5);
+    const k = gat.kamer!;
+    // Not hidden behind the front wall, which is cut at 1,1 m and hides 2,2 m of floor behind it.
+    expect(z).toBeLessThanOrEqual(k.z + k.l - 2.2);
+    expect(z).toBeGreaterThanOrEqual(k.z);
+    expect(x).toBeGreaterThanOrEqual(k.x);
+    expect(x).toBeLessThanOrEqual(k.x + k.w);
+  });
+
+  it("keeps a patch of roof round the hole for the cutaway", () => {
+    const [x0, x1, s0, s1] = gat.vak;
+    expect(x0).toBeLessThan(gat.x - 0.5);
+    expect(x1).toBeGreaterThan(gat.x + 0.5);
+    expect(s0).toBeLessThan(gat.s - 0.5);
+    expect(s1).toBeGreaterThan(gat.s + 0.5);
   });
 
   it("is a cluster of whole tiles that fits the roof shader, the middle one included, going one after the other", () => {
@@ -49,21 +74,11 @@ describe("dakGat", () => {
     const [b, h] = v.cel;
     expect(gat.weg.some((c) => c.i === Math.floor(gat.x / b) && c.j === Math.floor(gat.s / h))).toBe(true);
     expect(Math.min(...gat.weg.map((c) => c.t))).toBeGreaterThanOrEqual(PAN_LOS);
-    expect(Math.max(...gat.weg.map((c) => c.t))).toBeLessThan(DAK_OPEN - 2);
+    expect(Math.max(...gat.weg.map((c) => c.t))).toBeLessThan(DAK_OPEN - 0.5);
     // The tiles that only lift are not among the ones that blow away.
     for (const l of gat.los) expect(gat.weg.some((c) => c.i === l.i && c.j === l.j)).toBe(false);
   });
 
-  it("lets the water through inside that room, and next door in a room (not the landing)", () => {
-    const [x, z] = gat.binnen;
-    const k = gat.kamer!;
-    expect(x).toBeGreaterThanOrEqual(k.x);
-    expect(x).toBeLessThanOrEqual(k.x + k.w);
-    expect(z).toBeGreaterThanOrEqual(k.z);
-    expect(z).toBeLessThanOrEqual(k.z + k.l);
-    expect(gat.buur?.kamer.soort).not.toBe("circulatie");
-    expect(gat.buur?.kamer.id).not.toBe(k.id);
-  });
 });
 
 describe("vrijPunt and zichtbareVloer", () => {
@@ -97,7 +112,7 @@ describe("dakTijdlijn", () => {
   it("ends with everything still: no rain, no lightning, no drips, no stream; the damage stays", () => {
     // The picture stops redrawing at DAK_EIND: anything not exactly 0 then hangs there for good.
     const T = dakTijdlijn(DAK_EIND);
-    for (const k of ["regen", "donker", "flits", "wind", "inloop", "drup", "straal", "buur"] as const) expect(T[k]).toBe(0);
+    for (const k of ["regen", "donker", "flits", "wind", "inloop", "drup", "straal"] as const) expect(T[k]).toBe(0);
     expect(T.plas).toBe(1);
     expect(T.muur).toBe(1);
   });

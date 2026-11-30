@@ -231,7 +231,7 @@ export default function BluswaterEffect({ reduced }: Props) {
   const wagen = useMemo(() => bouwWagen(document.documentElement.lang.startsWith("fr") ? "POMPIERS" : "BRANDWEER"), []);
   useEffect(() => () => {
     Object.values(wagen.geos).forEach((g) => g.dispose());
-    Object.values(wagen.mats).forEach((m) => { m.map?.dispose(); m.dispose(); });
+    Object.values(wagen.mats).forEach((m) => { m.map?.dispose(); m.bumpMap?.dispose(); m.dispose(); });
   }, [wagen]);
   const schaduwMat = useMemo(() => new ShaderMaterial({
     vertexShader: VLAK_VERT, fragmentShader: SCHADUW_FRAG, transparent: true, depthWrite: false, uniforms: { uZicht: { value: 1 } },
