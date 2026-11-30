@@ -1,10 +1,10 @@
 import { type Material, MeshDepthMaterial, RGBADepthPacking } from "three";
-import { VAL } from "../../film";
 import type { Stuk } from "./plaatsing";
 
 /*
-  Meubels vallen in de kamer, zoals de toestellen in het droogplan (onderdelen.tsx):
-  dezelfde stuit, dezelfde valduur, even platgedrukt bij de eerste botsing.
+  Meubels vallen in de kamer, zoals de toestellen in het droogplan (onderdelen.tsx),
+  maar rustiger: lager, bijna allemaal tegelijk, en zonder stuit: ze landen en blijven
+  liggen. Met de stuit en de spreiding van de toestellen las een volle kamer als druk.
 
   De meubels van een laag zijn per materiaalsoort samengevoegd tot één geometrie
   (Interieur.tsx), dus een meubel is geen eigen object dat je kan verplaatsen. Elk
@@ -18,14 +18,16 @@ import type { Stuk } from "./plaatsing";
 */
 
 /** Hoogte waarvan een meubel neervalt (meter boven zijn plek). */
-export const VAL_HOOGTE = 2.4;
+export const VAL_HOOGTE = 1.1;
+/** Duur van één val, tot het meubel op de vloer staat. */
+const VAL = 0.45;
 /** Eerste meubel: als de wanden al grotendeels staan (die groeien 720 ms, ease-out). */
-const EERSTE = 0.3;
-/** Tussen twee kamers, en tussen twee meubels in één kamer. */
-const PER_KAMER = 0.22;
-const PER_STUK = 0.05;
+const EERSTE = 0.25;
+/** Tussen twee kamers, en tussen twee meubels in één kamer: net genoeg om het als een golf te lezen. */
+const PER_KAMER = 0.07;
+const PER_STUK = 0.015;
 /** Het laatste meubel begint hoogstens zo laat, hoeveel er ook vallen. */
-const LAATSTE = 1.5;
+const LAATSTE = 0.6;
 /** Seconden tot alles stilligt. */
 export const valEinde = (laatste: number) => laatste + VAL + 0.05;
 
@@ -36,47 +38,62 @@ export function valSleutel(s: Stuk): string {
 }
 
 /**
- * Wanneer elk nieuw meubel begint te vallen. Kamer na kamer; binnen een kamer eerst
- * wat op de vloer staat (groot eerst), daarna wat erop staat (een lamp op de kast,
- * de kraan op het aanrecht), zodat niets landt op iets dat er nog niet is.
+ * Het keukenblok is in de kit een rij losse modules (onderkasten, werkblad, spoelbak,
+ * kookplaat, bovenkasten, dampkap, koelkastkolom; zie keuken() in plaatsing.ts). Los
+ * vallend las dat als een keuken in tientallen stukjes: ze vallen als één blok.
+ * Eiland, tafel, stoelen en lampen blijven eigen meubels.
  */
-export function valVolgorde(nieuw: Stuk[]): Map<Stuk, number> {
-  const kamers = [...new Set(nieuw.map((s) => s.kamer))];
+const KEUKENBLOK = /^keuken_(onderkast|ladekast|ovenkast|bovenkast|koelkastkolom|werkblad|spoelbak|kookplaat|dampkap)/;
+const blokVan = (s: Stuk): string | null => (KEUKENBLOK.test(s.naam) ? `keukenblok|${s.kamer}` : null);
+
+/**
+ * Wanneer elk nieuw meubel begint te vallen. Kamer na kamer; binnen een kamer eerst
+ * wat op de vloer staat (groot eerst), daarna wat erop staat, zodat niets landt op
+ * iets dat er nog niet is. Een blok valt in zijn geheel zodra één stuk ervan nieuw is
+ * (anders viel een halve keuken).
+ */
+export function valVolgorde(stukken: Stuk[], vorig: ReadonlySet<string>): Map<Stuk, number> {
+  // Eenheden: een blok, of één los meubel.
+  const eenheden = new Map<string | Stuk, Stuk[]>();
+  for (const s of stukken) {
+    const sleutel = blokVan(s) ?? s;
+    eenheden.set(sleutel, [...(eenheden.get(sleutel) ?? []), s]);
+  }
+  const nieuw = [...eenheden.values()].filter((st) => st.some((s) => !vorig.has(valSleutel(s))));
   const grootte = (s: Stuk) => s.top * (s.vak ? Math.abs((s.vak.x1 - s.vak.x0) * (s.vak.z1 - s.vak.z0)) : 0.1);
-  const rij: Array<{ s: Stuk; t: number }> = [];
+  const laagste = (st: Stuk[]) => Math.min(...st.map((s) => s.y));
+  const som = (st: Stuk[]) => st.reduce((t, s) => t + grootte(s), 0);
+  const kamers = [...new Set(nieuw.map((st) => st[0].kamer))];
+  const rij: Array<{ st: Stuk[]; t: number }> = [];
   kamers.forEach((k, ki) => {
     nieuw
-      .filter((s) => s.kamer === k)
-      .sort((a, b) => a.y - b.y || grootte(b) - grootte(a))
-      .forEach((s, j) => rij.push({ s, t: ki * PER_KAMER + j * PER_STUK }));
+      .filter((st) => st[0].kamer === k)
+      .sort((a, b) => laagste(a) - laagste(b) || som(b) - som(a))
+      .forEach((st, j) => rij.push({ st, t: ki * PER_KAMER + j * PER_STUK }));
   });
   const max = Math.max(0, ...rij.map((r) => r.t));
   const k = max > LAATSTE - EERSTE ? (LAATSTE - EERSTE) / max : 1;
-  return new Map(rij.map(({ s, t }) => [s, EERSTE + t * k]));
+  return new Map(rij.flatMap(({ st, t }) => st.map((s) => [s, EERSTE + t * k] as const)));
 }
 
 const GLSL_KOP = /* glsl */ `
 uniform float uValT;
 attribute vec4 aVal;
-float valStuit(float p) {
-  const float n = 7.5625, d = 2.75;
-  if (p < 1.0 / d) return n * p * p;
-  if (p < 2.0 / d) { p -= 1.5 / d; return n * p * p + 0.75; }
-  if (p < 2.5 / d) { p -= 2.25 / d; return n * p * p + 0.9375; }
-  p -= 2.625 / d; return n * p * p + 0.984375;
+// Hoogte als deel van VAL_HOOGTE: valt versnellend, zoals iets dat losgelaten wordt, en
+// staat stil op de vloer. Geen stuit.
+float valHoogte(float p) {
+  return 1.0 - p * p;
 }
 `;
-// Zelfde vorm als Toestel3D: vóór de val onzichtbaar klein, dan vallen met de stuit,
-// bij de eerste botsing even platgedrukt rond het voetpunt.
+// Vóór de val onzichtbaar klein (zoals Toestel3D), dan vallen.
 const GLSL_VAL = /* glsl */ `
 #include <begin_vertex>
 if (aVal.w >= 0.0) {
   float valP = clamp((uValT - aVal.w) / ${VAL.toFixed(3)}, 0.0, 1.0);
   float valEr = uValT >= aVal.w ? 1.0 : 0.0001;
-  float valPlat = (valP > 0.33 && valP < 0.55) ? sin((valP - 0.33) / 0.22 * 3.14159265) * 0.07 : 0.0;
   vec3 valVoet = aVal.xyz;
-  transformed = valVoet + (transformed - valVoet) * valEr * vec3(1.0 + valPlat * 0.6, 1.0 - valPlat, 1.0 + valPlat * 0.6);
-  transformed.y += (1.0 - valStuit(valP)) * ${VAL_HOOGTE.toFixed(3)};
+  transformed = valVoet + (transformed - valVoet) * valEr;
+  transformed.y += valHoogte(valP) * ${VAL_HOOGTE.toFixed(3)};
 }
 `;
 

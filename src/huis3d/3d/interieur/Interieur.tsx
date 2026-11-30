@@ -442,8 +442,7 @@ export default function Interieur(props: Props) {
     }
     const meubelStukken = ins.stukken.filter((s) => !s.wand);
     const sleutels = new Set(meubelStukken.map(valSleutel));
-    const vorig = vorigeSleutels.current;
-    const val = !reduced ? valVolgorde(meubelStukken.filter((s) => !vorig.has(valSleutel(s)))) : new Map<Stuk, number>();
+    const val = !reduced ? valVolgorde(meubelStukken, vorigeSleutels.current) : new Map<Stuk, number>();
     return {
       sleutels,
       valLaatste: val.size ? Math.max(...val.values()) : -1,
