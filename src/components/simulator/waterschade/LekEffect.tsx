@@ -5,7 +5,7 @@ import {
 } from "three";
 import { useHuis } from "@/huis3d/3d/IsoHouse3D";
 import { budget3D } from "@/huis3d/3d/bestanden";
-import { BARST, lekKamer, lekPlek, lekTijdlijn } from "./plaatsing";
+import { BARST, LEK_DROOG, afvoerStap, lekKamer, lekPlek, lekTijdlijn } from "./plaatsing";
 import { GAT_FRAG, PLAS_FRAG, STRAAL_FRAG, STRAAL_VERT, STROOM_FRAG, VLAK_VERT, VLEK_FRAG } from "./shaders";
 
 /*
@@ -69,10 +69,12 @@ interface Brok { p0: Vector3; v: Vector3; maat: number; tl: number; spin: Vector
 
 interface Props {
   hersteld: boolean;
+  /** No water standing any more: once the puddle has spread, it is taken away; the damage stays. */
+  droog: boolean;
   reduced: boolean;
 }
 
-export default function LekEffect({ hersteld, reduced }: Props) {
+export default function LekEffect({ hersteld, droog, reduced }: Props) {
   const huis = useHuis();
   const invalidate = useThree((s) => s.invalidate);
   const kamer = useMemo(() => lekKamer(huis.kamers.filter((k) => k.verdieping === huis.act)), [huis.kamers, huis.act]);
@@ -120,7 +122,7 @@ export default function LekEffect({ hersteld, reduced }: Props) {
       plas: new ShaderMaterial({
         ...basis, fragmentShader: PLAS_FRAG,
         uniforms: {
-          uGroei: { value: 0 }, uTijd: { value: 0 }, uStraal: { value: 0 }, uZicht: { value: 0 },
+          uGroei: { value: 0 }, uTijd: { value: 0 }, uStraal: { value: 0 }, uZicht: { value: 0 }, uWeg: { value: 0 },
           uMaat: { value: [g.k.w, g.k.l] },
           uBron: { value: [g.landing.x - g.k.x, g.landing.z - g.k.z] },
         },
@@ -201,6 +203,10 @@ export default function LekEffect({ hersteld, reduced }: Props) {
   const kapot = useRef<Group>(null);
   const vlekRef = useRef<Group>(null);
 
+  /** How far the standing water has been taken away (0..1), see afvoerStap. */
+  const weg = useRef(0);
+  useEffect(() => { invalidate(); }, [droog, invalidate]);
+
   useFrame((_, delta) => {
     if (!g || !mats) return;
     // Only once the house stands open: the leak is inside, behind the facade.
@@ -211,7 +217,9 @@ export default function LekEffect({ hersteld, reduced }: Props) {
     const { straal, loop, plas, muur } = lekTijdlijn(t, hersteld);
     const open = zicht > 0 && t >= BARST;
 
+    weg.current = afvoerStap(weg.current, droog && t >= LEK_DROOG ? 1 : 0, delta, reduced);
     mats.plas.uniforms.uGroei.value = plas;
+    mats.plas.uniforms.uWeg.value = weg.current;
     mats.plas.uniforms.uTijd.value = t;
     mats.plas.uniforms.uStraal.value = reduced ? 0 : straal;
     mats.plas.uniforms.uZicht.value = zicht;

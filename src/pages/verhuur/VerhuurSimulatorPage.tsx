@@ -193,7 +193,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   const STAPPEN = t.stappen;
   const [s, setS] = useState<State>(START);
   /** Wat de bezoeker bij waterschade aanvinkte: de natte verdiepingen kleuren in het 3D-huis. */
-  const [ws, setWs] = useState<Pick<WsAntwoorden, "plekken" | "nat" | "oorzaak" | "hersteld"> | null>(null);
+  const [ws, setWs] = useState<Pick<WsAntwoorden, "plekken" | "nat" | "oorzaak" | "hersteld" | "waterStaat"> | null>(null);
   /** Telt op bij "naar het begin" na een verstuurde aanvraag: de aanvraag begint dan opnieuw. */
   const [wsRonde, setWsRonde] = useState(0);
   const [stap, setStap] = useState(0);
@@ -593,7 +593,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                 key={wsRonde}
                 onTerug={() => navigate(lp("/waterschade"))}
                 onOpnieuw={() => { setWs(null); setWsRonde((r) => r + 1); }}
-                onWijzig={(a) => setWs({ plekken: a.plekken, nat: a.nat, oorzaak: a.oorzaak, hersteld: a.hersteld })}
+                onWijzig={(a) => setWs({ plekken: a.plekken, nat: a.nat, oorzaak: a.oorzaak, hersteld: a.hersteld, waterStaat: a.waterStaat })}
               />
             ) : (
             <>
@@ -949,7 +949,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
               >
                 {metEffect && (
                   <Suspense fallback={null}>
-                    <OorzaakEffect oorzaak={wsOorzaak} hersteld={ws?.hersteld === "ja"} dak={dak} />
+                    <OorzaakEffect oorzaak={wsOorzaak} hersteld={ws?.hersteld === "ja"} droog={ws?.waterStaat === "nee"} dak={dak} />
                   </Suspense>
                 )}
               </IsoHouseAuto>

@@ -192,9 +192,11 @@ void main() {
  * seat of the fire (`uBron`, radius `uStraal`) with a brown scorched ring, ash and embers that
  * die out (`uGloed`). Everywhere: the extinguishing water (`uWater`), standing in sooty grey
  * puddles in the burnt room and running out through the doors, with drops still falling in it.
+ * `uWeg` 0..1 takes the puddles away ("no standing water"): they shrink into the lowest spots and
+ * are gone; the floor stays wet and sooty.
  */
 export const BRAND_VLOER_FRAG = /* glsl */ `
-uniform float uStraal, uWater, uGloed, uTijd, uZicht;
+uniform float uStraal, uWater, uGloed, uTijd, uZicht, uWeg;
 uniform vec2 uBron;
 uniform vec4 uKamer;
 varying vec2 vXZ;
@@ -215,9 +217,10 @@ void main() {
   vec2 buiten = max(max(uKamer.xy - p, p - uKamer.zw), 0.0);
   float nat = ssOm(1.0, 5.5, length(buiten) + (n - 0.5) * 1.6) * uWater;
   float f = fbm(p * 0.9 + 3.0) + nat * 0.3 - (1.0 - uWater) * 0.35;
-  float plas = smoothstep(0.36, 0.5, f) * nat;
+  float weg = smoothstep(0.0, 1.0, uWeg);
+  float plas = smoothstep(0.36 + weg * 0.25, 0.5 + weg * 0.25, f) * nat * (1.0 - weg);
   // The edge of a puddle catches the light (meniscus); the surface mirrors the windows in streaks.
-  float rand = smoothstep(0.37, 0.4, f) * ssOm(0.4, 0.44, f) * nat;
+  float rand = smoothstep(0.37 + weg * 0.25, 0.4 + weg * 0.25, f) * ssOm(0.4 + weg * 0.25, 0.44 + weg * 0.25, f) * nat * (1.0 - weg);
   float glans = smoothstep(0.5, 0.85, fbm(vec2(p.x * 0.7 - p.y * 0.35, p.y * 0.25) * 2.0 + vec2(uTijd * 0.04, 0.0)));
   // Drops from the ceiling: a ring now and then in each cell, only in the water.
   vec2 cel = floor(p * 0.9);
@@ -236,6 +239,13 @@ void main() {
   a = max(a, nat * 0.34);
   kleur = mix(kleur, vec3(0.07, 0.075, 0.085), plas);
   a = max(a, plas * 0.7);
+  // Where puddles were taken away: the floor stays dark and damp, with a sooty tide mark at their edge.
+  float oud = smoothstep(0.36, 0.5, f) * nat * weg;
+  float merk = smoothstep(0.35, 0.38, f) * ssOm(0.38, 0.42, f) * nat * weg;
+  kleur = mix(kleur, vec3(0.11, 0.1, 0.095), oud * 0.8);
+  a = max(a, oud * 0.42);
+  kleur = mix(kleur, vec3(0.2, 0.17, 0.13), merk);
+  a = max(a, merk * 0.6);
   kleur += vec3(0.55, 0.6, 0.66) * glans * plas * 0.55 + vec3(0.45) * druppel + vec3(0.5) * rand;
   a = max(a, max(max(glans * plas * 0.8, druppel * 0.5), rand * 0.55));
   kleur = mix(kleur, vec3(1.0, 0.4, 0.07), gloei);

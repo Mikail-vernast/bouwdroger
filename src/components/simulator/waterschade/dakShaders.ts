@@ -105,7 +105,7 @@ void main() {
   if (val > front || uZicht <= 0.0 || uSterk <= 0.0) discard;
   float t = val / uMaat.y;
   float wieg = (ruis(vec2(p.y * 2.2 - uTijd * 1.8, 1.3)) - 0.5) * 0.035 * t;
-  float half_ = (0.022 + 0.055 * t) * (0.55 + 0.5 * min(uSterk, 1.4));
+  float half_ = (0.03 + 0.06 * t) * (0.55 + 0.5 * min(uSterk, 1.4));
   float dx = abs(p.x - uMaat.x * 0.5 - wieg);
   float band = ssOm(half_ * 0.45, half_, dx);
   float draad = smoothstep(0.42, 0.95, ruis(vec2(p.x * 70.0, p.y * 1.1 + uTijd * 8.0)));
@@ -114,7 +114,7 @@ void main() {
   // Out of the ceiling, and breaking up near the floor and at the falling front.
   float uit = smoothstep(0.0, 0.1, val) * ssOm(front - 0.25, front, val) * (0.75 + 0.25 * ssOm(0.85, 1.0, t));
   float glim = clamp(draad + draad2 * 0.7, 0.0, 1.0);
-  float a = band * (0.42 + 0.45 * glim + 0.25 * kern) * uit * min(uSterk, 1.0) * uZicht;
+  float a = band * (0.5 + 0.45 * glim + 0.3 * kern) * uit * min(uSterk, 1.0) * uZicht;
   if (a < 0.01) discard;
   vec3 kleur = mix(vec3(0.45, 0.58, 0.72), vec3(0.95, 0.98, 1.0), glim * 0.75 + kern * 0.15);
   gl_FragColor = vec4(kleur, a);
@@ -168,10 +168,11 @@ void main() {
  * The floor under the leak. Wood soaks up water and darkens, further along the boards than
  * across them; in the middle the water stands: a thin film with the window's light drifting
  * over it, a bright edge, and rings where the stream lands (`uStraal`). `uGroei` 0..1 spreads
- * it from `uBron` (metres from the room's back left corner).
+ * it from `uBron` (metres from the room's back left corner). `uWeg` 0..1 takes the standing water
+ * away (it shrinks back to its middle and is gone): the soaked wood and its tide mark stay.
  */
 export const DAK_VLOER_FRAG = /* glsl */ `
-uniform float uGroei, uTijd, uStraal, uZicht;
+uniform float uGroei, uTijd, uStraal, uZicht, uWeg;
 uniform vec2 uMaat, uBron;
 varying vec2 vUv;
 ${RUIS}
@@ -189,16 +190,64 @@ void main() {
   vec3 hout = vec3(0.22, 0.14, 0.07);
   float a = nat * 0.32 + ring * 0.14;
   // Standing water in the middle.
-  float rp = r * 0.62;
+  float rp = r * 0.62 * (1.0 - smoothstep(0.0, 1.0, uWeg));
   float plas = ssOm(rp - 0.06, rp + 0.02, afst + rand * 0.6);
   float rand_lijn = smoothstep(rp - 0.05, rp - 0.012, afst + rand * 0.6) * ssOm(rp - 0.012, rp + 0.01, afst + rand * 0.6);
   float weerkaats = smoothstep(0.5, 0.88, fbm(vec2(p.x * 0.7 - p.y * 0.35, p.y * 0.25) * 2.0 + vec2(uTijd * 0.04, 0.0)));
   float ringRuw = sin(afst * 34.0 - uTijd * 8.0 + rand * 6.0) * 0.5 + 0.5;
   float ringLijn = smoothstep(0.92, 0.995, ringRuw) * exp(-afst * 3.0) * uStraal;
+  plas *= step(0.02, rp);
+  rand_lijn *= step(0.02, rp);
   float licht = clamp((weerkaats * 0.5 + ringLijn) * plas + rand_lijn * 0.9, 0.0, 1.0);
   vec3 kleur = mix(hout, vec3(0.1, 0.12, 0.14), plas * 0.6);
   kleur = mix(kleur, vec3(0.93, 0.97, 1.0), licht);
   a = max(a, plas * 0.42) + licht * 0.45;
   gl_FragColor = vec4(kleur, min(a, 0.9) * uZicht);
+}
+`;
+
+/**
+ * The duvet where the water from the roof lands on it (a plane over the bed, x across, y from the
+ * pillows to the foot, in metres). Wet fabric goes darker and greyer, in a patch that spreads from
+ * where the stream lands (`uBron`) and runs further towards the edge the water leaves by (`uRand`,
+ * a direction), with a brownish tide mark where it stops and the folds of the fabric in it. On top
+ * of it, while the stream runs, a film of water with glints and rings round the landing spot.
+ * `uWeg` takes that standing film away; the wet fabric stays.
+ */
+export const BED_NAT_FRAG = /* glsl */ `
+uniform float uGroei, uTijd, uStraal, uZicht, uWeg;
+uniform vec2 uMaat, uBron, uRand;
+varying vec2 vUv;
+${RUIS}
+void main() {
+  if (uZicht <= 0.0 || uGroei <= 0.0) discard;
+  vec2 p = vUv * uMaat;
+  vec2 d = p - uBron;
+  // Towards the edge the water runs off by it reaches further: shorten the distance that way.
+  float langs = dot(d, uRand);
+  vec2 dk = d - uRand * max(langs, 0.0) * 0.6;
+  float rand = (fbm(p * 3.2) - 0.5) * 0.28 + (ruis(p * 11.0) - 0.5) * 0.06;
+  float afst = length(dk) + rand;
+  float r = uGroei * 0.72;
+  float nat = ssOm(r - 0.2, r + 0.02, afst);
+  if (nat <= 0.001) discard;
+  // The folds of the duvet: soft ridges that soak less on their crests than in the hollows.
+  float plooi = fbm(vec2(p.x * 2.0 + p.y * 0.6, p.y * 5.0));
+  float zuig = smoothstep(0.0, 0.85, 1.0 - afst / max(r, 0.01));
+  // Wet cotton: the same colour, only darker (a warm grey over it), most where it soaked longest.
+  vec3 kleur = mix(vec3(0.36, 0.34, 0.31), vec3(0.24, 0.23, 0.22), zuig);
+  float a = nat * (0.16 + 0.24 * zuig) * (0.7 + 0.6 * plooi);
+  // The tide mark: a thin brownish line where the water stopped spreading.
+  float lijn = smoothstep(r - 0.05, r - 0.012, afst) * ssOm(r - 0.012, r + 0.012, afst);
+  kleur = mix(kleur, vec3(0.45, 0.37, 0.27), lijn * 0.8);
+  a = max(a, lijn * 0.3);
+  // Standing water near the landing spot while the stream runs: glints and rings.
+  float film = ssOm(0.12, 0.42, length(d)) * (1.0 - uWeg) * smoothstep(0.0, 0.3, uGroei);
+  float glim = smoothstep(0.72, 0.95, ruis(p * 14.0 + vec2(uTijd * 0.6, -uTijd * 0.4)));
+  float ring = smoothstep(0.9, 0.99, sin(length(d) * 38.0 - uTijd * 9.0) * 0.5 + 0.5) * exp(-length(d) * 5.0) * uStraal;
+  float licht = clamp((glim * 0.7 + ring) * film, 0.0, 1.0);
+  kleur = mix(kleur, vec3(0.92, 0.96, 1.0), licht);
+  a = max(a, licht * 0.7) + film * 0.06;
+  gl_FragColor = vec4(kleur, min(a, 0.85) * uZicht);
 }
 `;

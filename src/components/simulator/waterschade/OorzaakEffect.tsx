@@ -17,15 +17,20 @@ import OverstromingEffect from "./OverstromingEffect";
 export interface OorzaakEffectProps {
   oorzaak: Keuze["oorzaak"] | null;
   hersteld: boolean;
+  /**
+   * The visitor answered "no water standing any more": once the animation's water has come, the
+   * standing water is taken away (puddles, the flood inside), the damage it did stays.
+   */
+  droog: boolean;
   /** The roof of the house: "dak" breaks it open. */
   dak: Dak;
 }
 
-export default function OorzaakEffect({ oorzaak, hersteld, dak }: OorzaakEffectProps) {
+export default function OorzaakEffect({ oorzaak, hersteld, droog, dak }: OorzaakEffectProps) {
   const reduced = useReducedMotion();
-  if (oorzaak === "lek") return <LekEffect hersteld={hersteld} reduced={reduced} />;
-  if (oorzaak === "overstroming") return <OverstromingEffect reduced={reduced} />;
-  if (oorzaak === "bluswater") return <BluswaterEffect reduced={reduced} />;
-  if (oorzaak === "dak") return <DakEffect reduced={reduced} dak={dak} />;
+  if (oorzaak === "lek") return <LekEffect hersteld={hersteld} droog={droog} reduced={reduced} />;
+  if (oorzaak === "overstroming") return <OverstromingEffect droog={droog} reduced={reduced} />;
+  if (oorzaak === "bluswater") return <BluswaterEffect droog={droog} reduced={reduced} />;
+  if (oorzaak === "dak") return <DakEffect reduced={reduced} dak={dak} droog={droog} />;
   return null;
 }

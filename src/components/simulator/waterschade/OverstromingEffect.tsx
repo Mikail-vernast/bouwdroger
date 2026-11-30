@@ -6,7 +6,7 @@ import { budget3D } from "@/huis3d/3d/bestanden";
 import { muurVan } from "@/huis3d/3d/interieur/plaatsing";
 import { vrijeGevels, type Wand } from "@/huis3d/woning";
 import { FH } from "@/huis3d/maten";
-import { OVERSTROMING_EIND, OVERSTROMING_OPEN, overstromingTijdlijn } from "./plaatsing";
+import { OVERSTROMING_DROOG, OVERSTROMING_EIND, OVERSTROMING_OPEN, afvoerStap, overstromingTijdlijn } from "./plaatsing";
 import { MUUR_NAT_FRAG, VLAK_VERT, VLOED_FRAG, WERELD_VERT } from "./shaders";
 import { maakRegen } from "./deeltjes";
 
@@ -28,12 +28,14 @@ import { maakRegen } from "./deeltjes";
 
 interface Props {
   reduced: boolean;
+  /** No water standing any more: once the flood has drained, the puddles it leaves inside dry up too. */
+  droog: boolean;
 }
 
 const WANDEN: Wand[] = ["achter", "voor", "links", "rechts"];
 const MUUR_H = 0.8;
 
-export default function OverstromingEffect({ reduced }: Props) {
+export default function OverstromingEffect({ reduced, droog }: Props) {
   const huis = useHuis();
   const { invalidate, scene, gl } = useThree();
   const setDpr = useThree((st) => st.setDpr);
@@ -88,7 +90,7 @@ export default function OverstromingEffect({ reduced }: Props) {
       vertexShader: WERELD_VERT, fragmentShader: VLOED_FRAG, transparent: true, depthWrite: false,
       uniforms: {
         uTijd: { value: 0 }, uPeil: { value: -1 }, uMax: { value: -1 }, uNat: { value: 0 }, uZicht: { value: 1 },
-        uBinnen: { value: binnen ? 1 : 0 }, uRegen: { value: 0 }, uLaag: { value: start.laag ? 1 : 0 }, uReik: { value: 0 }, uDroog: { value: 0 },
+        uBinnen: { value: binnen ? 1 : 0 }, uRegen: { value: 0 }, uLaag: { value: start.laag ? 1 : 0 }, uReik: { value: 0 }, uDroog: { value: 0 }, uWeg: { value: 0 },
         // Outside stops at the outer face of the walls; inside fills up to it.
         uHuis: { value: binnen ? new Vector4(0, 0, w, l) : new Vector4(-0.26, -0.26, w + 0.26, l + 0.26) },
         uRond: { value: vlak.rond }, uStraat: { value: vlak.straat }, uTuin: { value: vlak.tuin }, uLoop: { value: vlak.loop },
@@ -203,10 +205,16 @@ export default function OverstromingEffect({ reduced }: Props) {
   /** Whether the house was moving last frame, and for how many frames it has stood still. */
   const schaduw = useRef({ beweegt: false, stil: 0 });
 
-  useFrame(() => {
+  /** How far the standing water has been taken away (0..1), see afvoerStap. */
+  const weg = useRef(0);
+  useEffect(() => { invalidate(); }, [droog, invalidate]);
+
+  useFrame((_, delta) => {
     const nu = performance.now();
     const t = reduced ? OVERSTROMING_EIND : (nu - t0.current) / 1000;
     const T = overstromingTijdlijn(t);
+    const wegDoel = droog && t >= OVERSTROMING_DROOG ? 1 : 0;
+    weg.current = afvoerStap(weg.current, wegDoel, delta, reduced);
     const open = huis.open.current;
 
     // Too slow (under ~30 fps for a while, not counting the first second while things load):
@@ -252,7 +260,7 @@ export default function OverstromingEffect({ reduced }: Props) {
     }
     const bu = vloed.buiten.uniforms, bi = vloed.binnen.uniforms;
     bu.uPeil.value = T.buitenPeil; bu.uMax.value = T.buitenMax; bu.uNat.value = T.nat; bu.uReik.value = T.buitenReik; bu.uDroog.value = T.buitenDroog;
-    bi.uPeil.value = T.binnenPeil; bi.uMax.value = T.binnenMax;
+    bi.uPeil.value = T.binnenPeil; bi.uMax.value = T.binnenMax; bi.uWeg.value = weg.current;
     if (buitenRef.current) buitenRef.current.position.y = T.buitenHoogte;
     const binnenZicht = huis.act === 0 && open > 0.5;
     if (binnenRef.current) {
@@ -296,7 +304,7 @@ export default function OverstromingEffect({ reduced }: Props) {
     schaduw.current.stil = beweegt ? 0 : schaduw.current.stil + 1;
     schaduw.current.beweegt = beweegt;
 
-    if (!reduced && t < OVERSTROMING_EIND) invalidate();
+    if ((!reduced && t < OVERSTROMING_EIND) || weg.current !== wegDoel) invalidate();
   });
 
   return (

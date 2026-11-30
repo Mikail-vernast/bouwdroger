@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Kamer } from "@/huis3d/woning";
 import {
-  DAK_EIND, DAK_OPEN, DAK_STRAAL, PAN_LOS, SPLIJT_AF, dakGat, dakTijdlijn, dakVlak, landing, opDak, vrijPunt, zichtbareVloer,
+  AFVOER_DUUR, BED_TOP, DAK_EIND, DAK_OPEN, DAK_STRAAL, PAN_LOS, SPLIJT_AF, afvoerStap, bedAs, bedOnderGat, dakGat, dakTijdlijn, dakVlak, landing, opDak, vrijPunt, zichtbareVloer,
 } from "@/components/simulator/waterschade/plaatsing";
 
 const kamer = (id: string, naam: string, x: number, z: number, w: number, l: number, verdieping = 1, soort?: Kamer["soort"]): Kamer =>
@@ -123,5 +123,56 @@ describe("dakTijdlijn", () => {
     expect(dakTijdlijn(DAK_OPEN).straal).toBe(0);
     expect(dakTijdlijn(DAK_STRAAL + 1).straal).toBeGreaterThan(0.9);
     expect(dakTijdlijn(PAN_LOS + 1).inloop).toBeGreaterThan(0.5);
+  });
+});
+
+describe("bedOnderGat", () => {
+  // A 160 bed with its headboard against the back wall of the room (front +Z into the room), 1,72 × 2,08.
+  const bed = { vak: { x0: 4.4, x1: 6.12, z0: 4.5, z1: 6.58 }, onder: 0, top: 1.05, naam: "slaapkamer_bed_160", rot: 0 };
+  const VR = { kant: "voor", zij: "rechts" } as const;
+
+  it("reads the bed's frame from its box: back middle against the wall, length towards the foot", () => {
+    const a = bedAs(bed);
+    expect(a.o[0]).toBeCloseTo(5.26, 5);
+    expect(a.o[1]).toBeCloseTo(4.5, 5);
+    expect(a.d).toBeCloseTo(2.08, 5);
+    expect(a.b).toBeCloseTo(1.72, 5);
+  });
+
+  it("lands the stream on the duvet, not on the pillows or over the edge, and runs off towards the camera", () => {
+    const b = bedOnderGat([4.6, 4.9], [bed], VR)!;
+    expect(b).not.toBeNull();
+    const [u, v] = b.opLokaal;
+    expect(v).toBeGreaterThan(0.8);
+    expect(Math.abs(u)).toBeLessThan(0.86 - 0.2);
+    // The edge facing the camera from the front right: the foot (+z) or the right side (+x), never the back or left.
+    expect(b.uit[0] + b.uit[1]).toBeGreaterThan(0.9);
+    // The puddle lies on the floor beyond that edge.
+    const buiten = b.vloer[0] > bed.vak.x1 || b.vloer[1] > bed.vak.z1;
+    expect(buiten).toBe(true);
+  });
+
+  it("turned a quarter, the bed's length runs along x", () => {
+    const gedraaid = { ...bed, vak: { x0: 4.4, x1: 6.48, z0: 4.5, z1: 6.22 }, rot: Math.PI / 2 };
+    const a = bedAs(gedraaid);
+    expect(a.d).toBeCloseTo(2.08, 5);
+    expect(a.az[0]).toBeCloseTo(1, 5);
+    expect(a.o[0]).toBeCloseTo(4.4, 5);
+  });
+
+  it("ignores beds out of reach and other furniture", () => {
+    expect(bedOnderGat([1, 1], [bed], VR)).toBeNull();
+    expect(bedOnderGat([5, 5.5], [{ ...bed, naam: "slaapkamer_kast" }], VR)).toBeNull();
+    expect(BED_TOP).toBeLessThan(bed.top);
+  });
+});
+
+describe("afvoerStap", () => {
+  it("takes the water away over AFVOER_DUUR and brings it back the same way", () => {
+    let w = 0;
+    for (let i = 0; i < Math.ceil(AFVOER_DUUR / 0.05); i++) w = afvoerStap(w, 1, 0.05, false);
+    expect(w).toBe(1);
+    expect(afvoerStap(1, 0, 0.05, false)).toBeLessThan(1);
+    expect(afvoerStap(0.4, 1, 0.05, true)).toBe(1);
   });
 });

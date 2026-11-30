@@ -5,13 +5,14 @@ import {
   type Mesh, MeshStandardMaterial, Object3D, ShaderMaterial, Vector2, Vector3, Vector4,
 } from "three";
 import { useHuis, type Brandpunt } from "@/huis3d/3d/IsoHouse3D";
+import type { Meubel } from "@/huis3d/types";
 import { budget3D } from "@/huis3d/3d/bestanden";
 import { muurVan } from "@/huis3d/3d/interieur/plaatsing";
 import { type Dak, type Gevel, type Vak, type Wand, WONING } from "@/huis3d/woning";
 import { FH, H, HC, T as MUUR } from "@/huis3d/maten";
-import { DAK_EIND, DAK_OPEN, dakGat, dakTijdlijn, dakVlak, landing, opDak } from "./plaatsing";
+import { BED_TOP, type BedNat, DAK_EIND, DAK_OPEN, DAK_STRAAL, afvoerStap, bedOnderGat, dakGat, dakTijdlijn, dakVlak, landing, opDak } from "./plaatsing";
 import { VLAK_VERT } from "./shaders";
-import { DAK_FRAG, DAK_MUUR_FRAG, DAK_VLOER_FRAG, VAL_FRAG } from "./dakShaders";
+import { BED_NAT_FRAG, DAK_FRAG, DAK_MUUR_FRAG, DAK_VLOER_FRAG, VAL_FRAG } from "./dakShaders";
 import { maakRegen, maakStroom } from "./deeltjes";
 
 /*
@@ -32,17 +33,25 @@ import { maakRegen, maakStroom } from "./deeltjes";
   to the shared house (huis3d), so the hole is drawn over it, not cut into it.
 */
 
-interface Props { reduced: boolean; dak: Dak }
+interface Props {
+  reduced: boolean; dak: Dak;
+  /** No water standing any more (the visitor said so): the puddle is taken away, the damage stays. */
+  droog: boolean;
+}
 
 const WANDEN: Wand[] = ["achter", "voor", "links", "rechts"];
 const GEVEL_VAN: Record<Wand, Gevel> = { achter: "achter", voor: "voor", links: "links", rechts: "zij" };
 const ZWAARTE = 9.8;
 /** The tiles' thickness, and how far they stand off the roof plane (above the overlay). */
 const PAN_DIK = 0.022, PAN_OP = 0.016;
+/** When the puddle may be taken away ("no standing water"): once the stream has thinned out. */
+const DAK_DROOG = 10;
 /** How deep the cut through the roof shows under the tiles (rafters, battens, underlay). */
 const DAK_DIK = 0.2;
+/** Where the water from the roof lands (x, z; `bodem` its height above the floor) and where it pools. */
+interface Doel { val: [number, number]; bodem: number; plas: [number, number]; bed: BedNat | null }
 /** No furniture (yet): one array, so the spots below are not recomputed on every render. */
-const GEEN_MEUBELS: { vak: Vak }[] = [];
+const GEEN_MEUBELS: Meubel[] = [];
 
 /** A deterministic random stream, so every visit shows the same storm. */
 function reeks(zaad: number) {
@@ -56,7 +65,7 @@ const maakVal = (hoog: number) => new ShaderMaterial({
   uniforms: { uTijd: { value: 0 }, uSterk: { value: 0 }, uReik: { value: 0 }, uZicht: { value: 0 }, uMaat: { value: new Vector2(0.32, hoog) } },
 });
 
-export default function DakEffect({ reduced, dak }: Props) {
+export default function DakEffect({ reduced, dak, droog }: Props) {
   const huis = useHuis();
   const { invalidate, scene, gl } = useThree();
   const setDpr = useThree((st) => st.setDpr);
@@ -77,18 +86,27 @@ export default function DakEffect({ reduced, dak }: Props) {
   const onderDak = (z: number) => Math.min(vlak.yE + ((vlak.zE - z) / cos) * sin, yf + H + 3) - DAK_DIK;
 
   /*
-    Where the water comes down: under the hole, or a little beside it when furniture stands
-    there (it runs along the rafters to the nearest spot above free floor). The furniture
-    only arrives once the house opens; the spot is fixed once the drops start, so it never jumps.
+    Where the water comes down. On a bed under the hole when there is one: the stream lands on the
+    duvet, soaks it and runs off over the edge facing the camera, into a puddle on the floor in
+    front of it. Otherwise on the floor under the hole, or a little beside it when furniture
+    stands there (it runs along the rafters to the nearest spot above free floor). The furniture
+    only arrives once the house opens; the choice is fixed before the drops start, so it never jumps.
   */
   const meubels = huis.act === top ? huis.meubels : GEEN_MEUBELS;
-  const vrij = useMemo<[number, number]>(() => {
-    if (!gat.kamer) return inval;
-    const p = landing(inval, gat.kamer, huis.hoek, meubels);
-    return Math.hypot(p[0] - inval[0], p[1] - inval[1]) < 0.85 ? p : inval;
+  const keuze = useMemo<Doel>(() => {
+    const k = gat.kamer;
+    const bed = k ? bedOnderGat(inval, meubels, huis.hoek) : null;
+    if (bed && k) {
+      const p = landing(bed.vloer, k, huis.hoek, meubels);
+      return { val: bed.op, bodem: BED_TOP, plas: Math.hypot(p[0] - bed.vloer[0], p[1] - bed.vloer[1]) < 0.6 ? p : bed.vloer, bed };
+    }
+    const p = k ? landing(inval, k, huis.hoek, meubels) : inval;
+    const vrij: [number, number] = Math.hypot(p[0] - inval[0], p[1] - inval[1]) < 0.85 ? p : inval;
+    return { val: vrij, bodem: 0, plas: vrij, bed: null };
   }, [gat, inval, meubels, huis.hoek]);
-  const [vast, setVast] = useState<[number, number] | null>(null);
-  const plek = vast ?? vrij;
+  const [vast, setVast] = useState<Doel | null>(null);
+  const doel = vast ?? keuze;
+  const plek = doel.plas;
 
   /* ── the rain, the drops into the hole, the splashes where it lands ── */
   const regen = useMemo(() => maakRegen(laag ? 600 : 1400, w, l, lagen * FH + 6), [laag, w, l, lagen]);
@@ -173,23 +191,38 @@ export default function DakEffect({ reduced, dak }: Props) {
   useEffect(() => () => { snede.geo.dispose(); snede.mat.dispose(); }, [snede]);
 
   /* ── the water from under the roof into the room: drops first, then a stream ── */
-  const valTop = onderDak(plek[1]);
-  const valHoog = Math.max(0.5, valTop - yf);
+  const valTop = onderDak(doel.val[1]);
+  const valHoog = Math.max(0.5, valTop - yf - doel.bodem);
   const val = useMemo(() => maakVal(valHoog), [valHoog]);
-  useEffect(() => () => val.dispose(), [val]);
+  const afloop = useMemo(() => maakVal(BED_TOP), []);
+  useEffect(() => () => { val.dispose(); afloop.dispose(); }, [val, afloop]);
   const binnen = useMemo(() => {
-    const [bx, bz] = plek;
+    const [bx, bz] = doel.val;
+    const yb = yf + doel.bodem;
+    const bed = doel.bed;
+    const rand = bed ? new Vector3(bed.rand[0] + bed.uit[0] * 0.03, yf + BED_TOP - 0.02, bed.rand[1] + bed.uit[1] * 0.03) : new Vector3();
     return {
       drup: maakStroom(laag ? 10 : 16, 2, {
-        uBron: new Vector3(bx, yf + valHoog, bz), uSpreid: new Vector3(0.08, 0, 0.08), uVersnel: new Vector3(0, -ZWAARTE, 0),
+        uBron: new Vector3(bx, yb + valHoog, bz), uSpreid: new Vector3(0.08, 0, 0.08), uVersnel: new Vector3(0, -ZWAARTE, 0),
         uDuur: Math.sqrt((2 * valHoog) / ZWAARTE), uMaat: new Vector2(0.055, 0.075),
       }),
+      // On a duvet the water splashes low and soft; on the floor it bounces.
       spat: maakStroom(laag ? 50 : 90, 2, {
-        uBron: new Vector3(bx, yf + 0.03, bz), uSpreid: new Vector3(0.09, 0, 0.09), uSnel: new Vector3(0, 1.25, 0),
-        uRuis: new Vector3(0.9, 0.5, 0.9), uVersnel: new Vector3(0, -ZWAARTE, 0), uDuur: 0.42, uMaat: new Vector2(0.055, 0.03),
+        uBron: new Vector3(bx, yb + 0.03, bz), uSpreid: new Vector3(0.09, 0, 0.09), uSnel: new Vector3(0, bed ? 0.8 : 1.25, 0),
+        uRuis: new Vector3(0.9, 0.4, 0.9), uVersnel: new Vector3(0, -ZWAARTE, 0), uDuur: bed ? 0.32 : 0.42, uMaat: new Vector2(0.05, 0.028),
+      }),
+      // Off the bed's edge: drops along the edge, and their splash on the floor.
+      randDrup: maakStroom(laag ? 10 : 18, 2, {
+        uBron: rand, uSpreid: new Vector3(0.28 * Math.abs(bed?.uit[1] ?? 0), 0, 0.28 * Math.abs(bed?.uit[0] ?? 0)),
+        uSnel: new Vector3((bed?.uit[0] ?? 0) * 0.15, 0, (bed?.uit[1] ?? 0) * 0.15), uVersnel: new Vector3(0, -ZWAARTE, 0),
+        uDuur: Math.sqrt((2 * BED_TOP) / ZWAARTE), uMaat: new Vector2(0.045, 0.065),
+      }),
+      vloerSpat: maakStroom(laag ? 25 : 45, 2, {
+        uBron: new Vector3(rand.x, yf + 0.03, rand.z), uSpreid: new Vector3(0.12, 0, 0.12), uSnel: new Vector3(0, 0.9, 0),
+        uRuis: new Vector3(0.7, 0.4, 0.7), uVersnel: new Vector3(0, -ZWAARTE, 0), uDuur: 0.36, uMaat: new Vector2(0.045, 0.025),
       }),
     };
-  }, [plek, yf, laag, valHoog]);
+  }, [doel, yf, laag, valHoog]);
   useEffect(() => () => Object.values(binnen).forEach((s) => { s.geo.dispose(); s.mat.dispose(); }), [binnen]);
 
   /** The floor: dark wet wood with standing water in the middle. */
@@ -202,13 +235,55 @@ export default function DakEffect({ reduced, dak }: Props) {
         vertexShader: VLAK_VERT, fragmentShader: DAK_VLOER_FRAG, transparent: true, depthWrite: false,
         polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
         uniforms: {
-          uGroei: { value: 0 }, uTijd: { value: 0 }, uStraal: { value: 0 }, uZicht: { value: 0 },
+          uGroei: { value: 0 }, uTijd: { value: 0 }, uStraal: { value: 0 }, uZicht: { value: 0 }, uWeg: { value: 0 },
           uMaat: { value: new Vector2(k.w, k.l) }, uBron: { value: new Vector2(plek[0] - k.x, plek[1] - k.z) },
         },
       }),
     };
   }, [gat, plek]);
   useEffect(() => () => vloer?.mat.dispose(), [vloer]);
+
+  /*
+    The bed: a wet patch on the duvet (a plane over it, from the pillows to the foot) and the
+    water soaking down the edge it runs off by (the wall shader, on a plane against that edge).
+  */
+  const bedNat = useMemo(() => {
+    const bed = doel.bed;
+    if (!bed) return null;
+    const { as: a, opLokaal: [u, v] } = bed;
+    const kussens = 0.62, lang = a.d - kussens - 0.04, breed = a.b - 0.06;
+    const midden: [number, number] = [a.o[0] + a.az[0] * (kussens + lang / 2), a.o[1] + a.az[1] * (kussens + lang / 2)];
+    const draai = Math.atan2(a.az[0], a.az[1]);
+    // In the plane's own frame (laid flat, so its v runs from the foot to the pillows): x across, y from the foot.
+    const uitU = bed.uit[0] * a.ax[0] + bed.uit[1] * a.ax[1], uitV = bed.uit[0] * a.az[0] + bed.uit[1] * a.az[1];
+    const vlakMat = new ShaderMaterial({
+      vertexShader: VLAK_VERT, fragmentShader: BED_NAT_FRAG, transparent: true, depthWrite: false,
+      polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4,
+      uniforms: {
+        uGroei: { value: 0 }, uTijd: { value: 0 }, uStraal: { value: 0 }, uZicht: { value: 0 }, uWeg: { value: 0 },
+        uMaat: { value: new Vector2(breed, lang) }, uBron: { value: new Vector2(u + breed / 2, lang - (v - kussens)) },
+        uRand: { value: new Vector2(uitU, -uitV).normalize() },
+      },
+    });
+    const randBreed = 1.0, randHoog = BED_TOP - 0.12;
+    const randMat = new ShaderMaterial({
+      vertexShader: VLAK_VERT, fragmentShader: DAK_MUUR_FRAG, transparent: true, depthWrite: false, side: DoubleSide,
+      polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4,
+      uniforms: {
+        uNat: { value: 0 }, uTijd: { value: 0 }, uDrup: { value: 0 }, uZicht: { value: 0 }, uMaat: { value: new Vector2(randBreed, randHoog) },
+        uBron: { value: [new Vector4(randBreed / 2, 0, 1.3, 0), new Vector4(0, 9, 0, 0)] }, uGaten: { value: Array.from({ length: 4 }, () => new Vector4(-9, -9, -9, -9)) },
+      },
+    });
+    return {
+      vlak: { mat: vlakMat, pos: [midden[0], yf + BED_TOP + 0.012, midden[1]] as [number, number, number], draai, maat: [breed, lang] as [number, number] },
+      rand: {
+        mat: randMat, maat: [randBreed, randHoog] as [number, number],
+        pos: [bed.rand[0] + bed.uit[0] * 0.012, yf + 0.12 + randHoog / 2, bed.rand[1] + bed.uit[1] * 0.012] as [number, number, number],
+        draai: Math.atan2(bed.uit[0], bed.uit[1]),
+      },
+    };
+  }, [doel, yf]);
+  useEffect(() => () => { bedNat?.vlak.mat.dispose(); bedNat?.rand.mat.dispose(); }, [bedNat]);
 
   /* ── the walls of the room, soaking from the ceiling down ── */
   const muren = useMemo(() => {
@@ -251,7 +326,11 @@ export default function DakEffect({ reduced, dak }: Props) {
     regen: useRef<Mesh>(null), dakSpat: useRef<Mesh>(null), inregen: useRef<Mesh>(null), pannen: useRef<InstancedMesh>(null),
     dakWeg: useRef<Mesh>(null), snede: useRef<Mesh>(null), val: useRef<Mesh>(null),
     drup: useRef<Mesh>(null), spat: useRef<Mesh>(null), vloer: useRef<Mesh>(null),
+    afloop: useRef<Mesh>(null), randDrup: useRef<Mesh>(null), vloerSpat: useRef<Mesh>(null), bedVlak: useRef<Mesh>(null), bedRand: useRef<Mesh>(null),
   };
+  /** How far the standing water has been taken away (0..1), see afvoerStap. */
+  const weg = useRef(0);
+  useEffect(() => { invalidate(); }, [droog, invalidate]);
   const muurRefs = useRef<Mesh[]>([]);
 
   /* The split: from the start, so the roof is already in two halves (seamless) when it opens. */
@@ -315,12 +394,16 @@ export default function DakEffect({ reduced, dak }: Props) {
   const d = useMemo(() => new Object3D(), []);
   const v = useMemo(() => ({ a: new Vector3(), b: new Vector3() }), []);
 
-  useFrame(() => {
+  useFrame((_, delta) => {
     const nu = performance.now();
     const t = reduced ? DAK_EIND : (nu - t0.current) / 1000;
     const T = dakTijdlijn(t);
     const open = huis.open.current;
-    if (!vast && t > DAK_OPEN + 0.3) setVast(vrij);
+    // "No standing water": once the stream has stopped, the puddle is taken away.
+    const wegDoel = droog && t >= DAK_DROOG ? 1 : 0;
+    weg.current = afvoerStap(weg.current, wegDoel, delta, reduced);
+    // Fix where the water lands before it starts coming: with the furniture in, or without it if it is late.
+    if (!vast && t > DAK_OPEN + 0.3 && (meubels.length > 0 || t > DAK_STRAAL - 0.3)) setVast(keuze);
 
     // Too slow: half the rain and the streams, fewer pixels, once.
     const mt = meting.current;
@@ -438,13 +521,44 @@ export default function DakEffect({ reduced, dak }: Props) {
       refs.val.current.rotation.y = Math.atan2(huis.assen.kijk.x, huis.assen.kijk.z);
     }
 
-    zet(binnen.drup, zicht > 0 ? T.drup * (1 - T.straal * 0.6) : 0, refs.drup);
-    zet(binnen.spat, zicht > 0 ? Math.max(T.straal, T.drup * 0.35) : 0, refs.spat);
-    for (const s of Object.values(binnen)) s.mat.uniforms.uZicht.value = zicht;
+    const binnenZicht = vast ? zicht : 0;
+    zet(binnen.drup, binnenZicht > 0 ? T.drup * (1 - T.straal * 0.6) : 0, refs.drup);
+    zet(binnen.spat, binnenZicht > 0 ? Math.max(T.straal, T.drup * 0.35) : 0, refs.spat);
+    for (const s of Object.values(binnen)) s.mat.uniforms.uZicht.value = binnenZicht;
+
+    // The bed: the duvet soaks from where the stream lands; the water runs off the edge to the floor.
+    const opBed = doel.bed !== null && binnenZicht > 0;
+    zet(binnen.randDrup, opBed ? T.afloop : 0, refs.randDrup);
+    zet(binnen.vloerSpat, opBed ? T.afloop * 0.7 : 0, refs.vloerSpat);
+    const au = afloop.uniforms;
+    au.uTijd.value = t;
+    au.uSterk.value = T.straal * 0.4 * T.afloop;
+    au.uReik.value = T.afloop;
+    au.uZicht.value = binnenZicht;
+    if (refs.afloop.current) {
+      refs.afloop.current.visible = opBed && !reduced && T.straal * T.afloop > 0.02;
+      refs.afloop.current.rotation.y = Math.atan2(huis.assen.kijk.x, huis.assen.kijk.z);
+    }
+    if (bedNat) {
+      const bu = bedNat.vlak.mat.uniforms;
+      bu.uGroei.value = T.bed;
+      bu.uTijd.value = t;
+      bu.uStraal.value = reduced ? 0 : T.straal;
+      bu.uZicht.value = binnenZicht;
+      bu.uWeg.value = weg.current;
+      if (refs.bedVlak.current) refs.bedVlak.current.visible = binnenZicht > 0 && T.bed > 0.01;
+      const ru2 = bedNat.rand.mat.uniforms;
+      ru2.uNat.value = T.afloop > 0 ? Math.max(T.bed * 0.4, Math.min(1, (t - DAK_STRAAL - 0.9) / 3)) : 0;
+      ru2.uTijd.value = t;
+      ru2.uDrup.value = reduced ? 0 : T.afloop;
+      ru2.uZicht.value = binnenZicht;
+      if (refs.bedRand.current) refs.bedRand.current.visible = binnenZicht > 0 && t > DAK_STRAAL + 0.9;
+    }
 
     if (vloer) {
       const u = vloer.mat.uniforms;
       u.uGroei.value = T.plas;
+      u.uWeg.value = weg.current;
       u.uTijd.value = t;
       u.uStraal.value = reduced ? 0 : T.straal;
       u.uZicht.value = zicht;
@@ -469,10 +583,11 @@ export default function DakEffect({ reduced, dak }: Props) {
     schaduw.current.stil = beweegt ? 0 : schaduw.current.stil + 1;
     schaduw.current.beweegt = beweegt;
 
-    if (!reduced && t < DAK_EIND) invalidate();
+    if ((!reduced && t < DAK_EIND) || weg.current !== wegDoel) invalidate();
   });
 
-  const [bx, bz] = plek;
+  const [bx, bz] = doel.val;
+  const rand = doel.bed?.rand, uit = doel.bed?.uit;
   const N = pannen.lijst.length;
   const dakVlakArgs: [number, number] = [vlak.x1 - vlak.x0, vlak.lengte];
   return (
@@ -493,9 +608,28 @@ export default function DakEffect({ reduced, dak }: Props) {
       <instancedMesh ref={refs.pannen} args={[pannen.geo, pannen.mat, Math.max(1, N)]} frustumCulled={false} castShadow />
 
       {/* The water into the room. */}
-      <mesh ref={refs.val} position={[bx, yf + valHoog / 2, bz]} material={val} renderOrder={5} visible={false}>
+      <mesh ref={refs.val} position={[bx, yf + doel.bodem + valHoog / 2, bz]} material={val} renderOrder={5} visible={false}>
         <planeGeometry args={[0.32, valHoog]} />
       </mesh>
+      {rand && uit && (
+        <mesh ref={refs.afloop} position={[rand[0] + uit[0] * 0.04, yf + BED_TOP / 2, rand[1] + uit[1] * 0.04]} material={afloop} renderOrder={5} visible={false}>
+          <planeGeometry args={[0.32, BED_TOP]} />
+        </mesh>
+      )}
+      <mesh ref={refs.randDrup} geometry={binnen.randDrup.geo} material={binnen.randDrup.mat} frustumCulled={false} renderOrder={6} visible={false} />
+      <mesh ref={refs.vloerSpat} geometry={binnen.vloerSpat.geo} material={binnen.vloerSpat.mat} frustumCulled={false} renderOrder={6} visible={false} />
+      {bedNat && (
+        <>
+          <group position={bedNat.vlak.pos} rotation={[0, bedNat.vlak.draai, 0]}>
+            <mesh ref={refs.bedVlak} rotation={[-Math.PI / 2, 0, 0]} material={bedNat.vlak.mat} renderOrder={3} visible={false}>
+              <planeGeometry args={bedNat.vlak.maat} />
+            </mesh>
+          </group>
+          <mesh ref={refs.bedRand} position={bedNat.rand.pos} rotation={[0, bedNat.rand.draai, 0]} material={bedNat.rand.mat} renderOrder={3} visible={false}>
+            <planeGeometry args={bedNat.rand.maat} />
+          </mesh>
+        </>
+      )}
       <mesh ref={refs.drup} geometry={binnen.drup.geo} material={binnen.drup.mat} frustumCulled={false} renderOrder={6} visible={false} />
       <mesh ref={refs.spat} geometry={binnen.spat.geo} material={binnen.spat.mat} frustumCulled={false} renderOrder={6} visible={false} />
 

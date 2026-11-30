@@ -15,7 +15,13 @@ export interface Hoek { kant: 'voor' | 'achter'; zij: 'links' | 'rechts' }
  * A piece of furniture as a layer on top needs it: its box in plan (world x/z) and its
  * bottom and top above the floor. Wall cabinets have no floor spot but do hide the wall.
  */
-export interface Meubel { vak: Vak; onder: number; top: number; /** Stands against a wall (kit: muur): a counter, a sink, a wall cabinet. */ muur?: boolean }
+export interface Meubel {
+  vak: Vak; onder: number; top: number;
+  /** Stands against a wall (kit: muur): a counter, a sink, a wall cabinet. */
+  muur?: boolean;
+  /** The kit object (e.g. "slaapkamer_bed_160") and its turn about y: its front (+Z) faces into the room. */
+  naam?: string; rot?: number;
+}
 
 /**
  * Furniture that makes way: `groep` puts a piece in a named group (or none), and the house

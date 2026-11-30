@@ -1,4 +1,5 @@
 import type { Dak, Kamer, Raam, Vak, Wand, Woning } from "@/huis3d/woning";
+import type { Meubel } from "@/huis3d/types";
 import { FH, T, nokHoogte } from "@/huis3d/maten";
 import { muurVan, type Muur } from "@/huis3d/3d/interieur/plaatsing";
 
@@ -93,11 +94,17 @@ export function lekTijdlijn(t: number, hersteld: boolean) {
   return { straal, loop, plas, muur };
 }
 
+/** When the leak's puddle has spread out: from then on "no standing water" takes it away. */
+export const LEK_DROOG = 8;
+
 /** When the page opens the house during the flood (seconds after the cause is picked). */
 export const OVERSTROMING_OPEN = 3.2;
 
 /** Lightning strikes: start time and strength. The overlay in CSS uses the same moments. */
 export const BLIKSEM: [number, number][] = [[0.7, 1], [0.9, 0.6], [2.4, 0.8], [5.5, 0.5]];
+
+/** When the flood has drained to the puddles in the dips: from then on "no standing water" dries those too. */
+export const OVERSTROMING_DROOG = 13;
 
 /** When the flood is over: the water has gone, the stains stay, the picture stops redrawing. */
 export const OVERSTROMING_EIND = 16;
@@ -213,6 +220,8 @@ export function rijstrookZ(woning: Woning, l: number): number {
 export const BLUS_OPEN = 9.2;
 /** When it is all over: the fire out, the engine gone, the damage stays. */
 export const BLUS_EIND = 16;
+/** When the fire is out and the water lies on the floor: from then on "no standing water" takes it away. */
+export const BLUS_DROOG = BLUS_OPEN + 3;
 
 const ease = (k: number) => k * k * (3 - 2 * k);
 
@@ -417,6 +426,10 @@ export function dakTijdlijn(t: number) {
     straal: ss(DAK_STRAAL - 0.05, DAK_STRAAL + 0.25, t) * (1 + 0.35 * (1 - ss(DAK_STRAAL + 0.3, DAK_STRAAL + 1.2, t))) * (1 - ss(9.2, 11.2, t)),
     /** How far the front of that stream has fallen (0..1 of the room's height). */
     val: ss(DAK_STRAAL, DAK_STRAAL + 0.5, t),
+    /** The bed soaking up where the stream lands on it. */
+    bed: ss(DAK_STRAAL, DAK_STRAAL + 3, t),
+    /** Water running off the bed's edge to the floor: once the duvet is soaked, until the drips stop. */
+    afloop: ss(DAK_STRAAL + 0.9, DAK_STRAAL + 1.6, t) * (1 - ss(11, 12.6, t)),
     plas: ss(DAK_STRAAL + 0.1, DAK_STRAAL + 5.5, t),
     /** The wet patch spreading down the walls. */
     muur: ss(DAK_OPEN + 1, DAK_STRAAL + 6, t),
@@ -462,4 +475,83 @@ export function zichtbareVloer(k: Kamer, hoek: Hoekzicht): Vak {
     x0: k.x + (hoek.zij === "links" ? dicht : ver), x1: k.x + k.w - (hoek.zij === "rechts" ? dicht : ver),
     z0: k.z + (hoek.kant === "achter" ? dicht : ver), z1: k.z + k.l - (hoek.kant === "voor" ? dicht : ver),
   };
+}
+
+/** How high the top of the duvet lies on the kit's beds (the headboard is higher). */
+export const BED_TOP = 0.56;
+/** Where the pillows end, from the headboard: the duvet starts there. */
+const BED_KUSSENS = 0.62;
+
+/**
+ * A bed seen as its own frame: the back middle (against the headboard wall) and its two axes in
+ * the world, the width across (`b`) and the length from the headboard to the foot (`d`).
+ */
+export interface BedAs { o: [number, number]; ax: [number, number]; az: [number, number]; b: number; d: number }
+
+/** The frame of a placed bed (the kit's beds stand with their back against a wall, front +Z). */
+export function bedAs(m: Meubel): BedAs {
+  const r = m.rot ?? 0, c = Math.cos(r), s = Math.sin(r);
+  const wx = m.vak.x1 - m.vak.x0, wz = m.vak.z1 - m.vak.z0;
+  // Beds turn in quarter turns: the length runs along the vak's side that the local z points along.
+  const d = Math.abs(s) > 0.5 ? wx : wz, b = Math.abs(s) > 0.5 ? wz : wx;
+  const cx = (m.vak.x0 + m.vak.x1) / 2, cz = (m.vak.z0 + m.vak.z1) / 2;
+  return { o: [cx - (d / 2) * s, cz - (d / 2) * c], ax: [c, -s], az: [s, c], b, d };
+}
+
+export interface BedNat {
+  bed: Meubel; as: BedAs;
+  /** Where the stream lands on the duvet (world x, z), and in the bed's frame (across, from the headboard). */
+  op: [number, number]; opLokaal: [number, number];
+  /** Where the water runs over the edge (world), which way is out (world), and where it pools on the floor. */
+  rand: [number, number]; uit: [number, number]; vloer: [number, number];
+}
+
+/**
+ * The bed the water from the roof falls on: the nearest bed whose duvet lies within `bereik` of
+ * the spot under the hole. The stream lands on the duvet (not the pillows, not the edge), soaks
+ * it, and runs off over the edge that faces the camera most, onto the floor in front of it.
+ * Null without such a bed: then the water lands on the floor.
+ */
+export function bedOnderGat(p: [number, number], meubels: Meubel[], hoek: Hoekzicht, bereik = 1.5): BedNat | null {
+  const kijk: [number, number] = [hoek.zij === "rechts" ? 1 : -1, hoek.kant === "voor" ? 1 : -1];
+  let best: BedNat | null = null, bestAf = bereik;
+  for (const m of meubels) {
+    if (!m.naam?.startsWith("slaapkamer_bed")) continue;
+    const a = bedAs(m);
+    const naarWereld = (u: number, v: number): [number, number] => [a.o[0] + a.ax[0] * u + a.az[0] * v, a.o[1] + a.ax[1] * u + a.az[1] * v];
+    // The spot under the hole in the bed's frame, kept on the duvet with a margin.
+    const dx = p[0] - a.o[0], dz = p[1] - a.o[1];
+    const u = Math.min(Math.max(dx * a.ax[0] + dz * a.ax[1], -a.b / 2 + 0.28), a.b / 2 - 0.28);
+    const v = Math.min(Math.max(dx * a.az[0] + dz * a.az[1], BED_KUSSENS + 0.25), a.d - 0.3);
+    const op = naarWereld(u, v);
+    const af = Math.hypot(op[0] - p[0], op[1] - p[1]);
+    if (af >= bestAf) continue;
+    // The edge facing the camera most: the foot (+v), or the side (±u).
+    const randen = [
+      { uit: a.az, punt: [u, a.d] as [number, number] },
+      { uit: a.ax, punt: [a.b / 2, v] as [number, number] },
+      { uit: [-a.ax[0], -a.ax[1]] as [number, number], punt: [-a.b / 2, v] as [number, number] },
+    ];
+    const r = randen.reduce((x, y) => (y.uit[0] * kijk[0] + y.uit[1] * kijk[1] > x.uit[0] * kijk[0] + x.uit[1] * kijk[1] ? y : x));
+    const rand = naarWereld(r.punt[0], r.punt[1]);
+    best = {
+      bed: m, as: a, op, opLokaal: [u, v], rand, uit: r.uit,
+      vloer: [rand[0] + r.uit[0] * 0.4, rand[1] + r.uit[1] * 0.4],
+    };
+    bestAf = af;
+  }
+  return best;
+}
+
+/** How long it takes to take the standing water away once the visitor says there is none. */
+export const AFVOER_DUUR = 1.8;
+
+/**
+ * The standing water taken away (0..1), one step of `dt` seconds towards `doel`. Linear and
+ * reversible: "Nee" drains it, "Ja" again brings it back; the shaders ease it.
+ */
+export function afvoerStap(nu: number, doel: number, dt: number, direct: boolean): number {
+  if (direct) return doel;
+  const stap = Math.min(dt, 0.1) / AFVOER_DUUR;
+  return doel > nu ? Math.min(doel, nu + stap) : Math.max(doel, nu - stap);
 }

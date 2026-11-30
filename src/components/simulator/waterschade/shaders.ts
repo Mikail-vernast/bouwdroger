@@ -27,9 +27,11 @@ float fbm(vec2 p) { return ruis(p) * 0.6 + ruis(p * 2.3 + 7.1) * 0.28 + ruis(p *
 /**
  * The puddle. `uGroei` 0..1 spreads it from the landing spot `uBron` (metres from the room
  * corner) and along the wall behind it; `uStraal` drives the rings where the jet lands.
+ * `uWeg` 0..1 takes the water away: it shrinks back to where the jet lands and is gone, and
+ * where it stood the floor stays a little darker, with a dried tide mark at its old edge.
  */
 export const PLAS_FRAG = /* glsl */ `
-uniform float uGroei, uTijd, uStraal, uZicht;
+uniform float uGroei, uTijd, uStraal, uZicht, uWeg;
 uniform vec2 uMaat, uBron;
 varying vec2 vUv;
 ${RUIS}
@@ -40,9 +42,16 @@ void main() {
   float afst = length(d * vec2(0.8, 1.15));
   float rand = (fbm(p * 1.6) - 0.5) * 0.7 + (fbm(p * 5.0) - 0.5) * 0.18;
   // A puddle, not a flooded room: at most ~1,7 m from where the jet lands.
-  float r = uGroei * min(1.7, max(uMaat.x, uMaat.y) * 0.6);
-  float nat = 1.0 - smoothstep(r - 0.12, r + 0.04, afst + rand);
-  if (nat <= 0.001 || uZicht <= 0.0) discard;
+  float r0 = uGroei * min(1.7, max(uMaat.x, uMaat.y) * 0.6);
+  float oud = 1.0 - smoothstep(r0 - 0.12, r0 + 0.04, afst + rand);
+  if (oud <= 0.001 || uZicht <= 0.0) discard;
+  float weg = smoothstep(0.0, 1.0, uWeg);
+  float r = r0 * (1.0 - weg);
+  float nat = (1.0 - smoothstep(r - 0.12, r + 0.04, afst + rand)) * step(0.02, r);
+  // Where the water stood: a damp shade and a dried tide mark at the old edge.
+  float merk = smoothstep(r0 - 0.07, r0 - 0.02, afst + rand) * ssOm(r0 - 0.02, r0 + 0.02, afst + rand);
+  vec3 resKleur = mix(vec3(0.2, 0.2, 0.2), vec3(0.45, 0.4, 0.32), merk);
+  float resA = (oud * 0.07 + merk * 0.2) * weg;
   // A darker rim where the water stops (the edge of a real puddle catches dirt and light).
   float rim = smoothstep(r - 0.22, r - 0.02, afst + rand) * nat;
   // Rings travelling out from the landing spot while the jet runs.
@@ -62,8 +71,10 @@ void main() {
   float a_film = 0.22 + rim * 0.12;
   float licht = clamp(weerkaats * 0.55 + rand_lijn * 0.8 + ringLijn * 0.9, 0.0, 1.0);
   vec3 kleur = mix(film, vec3(0.92, 0.97, 1.0), licht);
-  float alpha = nat * (a_film + licht * 0.6) * uZicht;
-  gl_FragColor = vec4(kleur, alpha);
+  float alpha = nat * (a_film + licht * 0.6);
+  float a = alpha + resA * (1.0 - alpha);
+  vec3 c = (kleur * alpha + resKleur * resA * (1.0 - alpha)) / max(a, 1e-3);
+  gl_FragColor = vec4(c, a * uZicht);
 }
 `;
 
@@ -269,10 +280,11 @@ void main() {
  * facade with foam, inside (`uBinnen` = 1) fills the storey up to the walls.
  *
  * Budget: this covers most of the screen, every frame, so at most seven noise lookups per pixel;
- * `uLaag` = 1 drops the finer ones on a slow device.
+ * `uLaag` = 1 drops the finer ones on a slow device. `uWeg` 0..1 takes away the puddles the flood
+ * leaves inside ("no standing water"); the silt film and the wet floor stay.
  */
 export const VLOED_FRAG = /* glsl */ `
-uniform float uTijd, uPeil, uMax, uNat, uZicht, uBinnen, uRegen, uLaag, uReik, uLoop, uDroog;
+uniform float uTijd, uPeil, uMax, uNat, uZicht, uBinnen, uRegen, uLaag, uReik, uLoop, uDroog, uWeg;
 uniform vec4 uHuis, uRond, uStraat, uTuin;
 uniform vec2 uDeur;
 varying vec2 vXZ;
@@ -311,7 +323,7 @@ void main() {
   float water = smoothstep(-0.015, 0.02, diep) * bereikt;
   float geweest = smoothstep(-0.06, 0.06, uMax - hoogte) * bereikt;
   // Inside, once the water has drained, it stays behind in shallow puddles in the dips.
-  if (uBinnen > 0.5) water = max(water, smoothstep(0.17, 0.26, -bobbel - fijn) * geweest * smoothstep(0.1, 0.4, uMax - uPeil) * 0.75);
+  if (uBinnen > 0.5) water = max(water, smoothstep(0.17 + uWeg * 0.3, 0.26 + uWeg * 0.3, -bobbel - fijn) * geweest * smoothstep(0.1, 0.4, uMax - uPeil) * 0.75 * (1.0 - uWeg));
   float regenNat = uBinnen < 0.5 ? uNat * (1.0 - rand) : 0.0;
   // Where the flood stood the ground is soaked; rain alone only darkens it a little.
   float nat = max(geweest, regenNat * 0.55);

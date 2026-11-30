@@ -359,7 +359,7 @@ export type { Meubel };
 function meubelVan(st: Stuk, maat: ReadonlyMap<string, Manifest["objecten"][number]>): Meubel | null {
   if (st.wand) return null;
   const o = maat.get(st.naam);
-  if (st.vak) return { vak: st.vak, onder: 0, top: st.top, muur: o?.muur };
+  if (st.vak) return { vak: st.vak, onder: 0, top: st.top, muur: o?.muur, naam: st.naam, rot: st.rot };
   if (!o) return null;
   // A wall object (a counter, a sink, a hood) has its origin at its back, against the wall, and
   // its front (+Z) into the room; anything else is centred on its origin. Turned by `rot` about y.
@@ -372,7 +372,7 @@ function meubelVan(st: Stuk, maat: ReadonlyMap<string, Manifest["objecten"][numb
     x0 = Math.min(x0, x); x1 = Math.max(x1, x); zz0 = Math.min(zz0, z); zz1 = Math.max(zz1, z);
   }
   const onder = st.y + (o.boven ?? 0);
-  return { vak: { x0, x1, z0: zz0, z1: zz1 }, onder, top: Math.max(st.top, onder + o.h), muur: o.muur };
+  return { vak: { x0, x1, z0: zz0, z1: zz1 }, onder, top: Math.max(st.top, onder + o.h), muur: o.muur, naam: st.naam, rot: st.rot };
 }
 
 function meubelsVan(stukken: Stuk[], kit: Manifest): Meubel[] {

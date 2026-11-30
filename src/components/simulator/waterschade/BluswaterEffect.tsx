@@ -9,7 +9,7 @@ import { budget3D } from "@/huis3d/3d/bestanden";
 import { muurVan } from "@/huis3d/3d/interieur/plaatsing";
 import type { Gevel, Raam, Wand } from "@/huis3d/woning";
 import { H, HC, T } from "@/huis3d/maten";
-import { BLUS_EIND, blusTijdlijn, brandPlek, raamMidden, rijstrookZ } from "./plaatsing";
+import { BLUS_DROOG, BLUS_EIND, afvoerStap, blusTijdlijn, brandPlek, raamMidden, rijstrookZ } from "./plaatsing";
 import { VLAK_VERT, WERELD_VERT } from "./shaders";
 import { maakStroom } from "./deeltjes";
 import { bouwWagen, KANON } from "./brandweerwagen";
@@ -32,12 +32,16 @@ import {
   the engine from boxes and cylinders, merged per material.
 */
 
-interface Props { reduced: boolean }
+interface Props {
+  reduced: boolean;
+  /** No water standing any more: once the fire is out, the extinguishing water is taken away; the damage stays. */
+  droog: boolean;
+}
 
 const WANDEN: Wand[] = ["achter", "voor", "links", "rechts"];
 const GEVEL_VAN: Record<Wand, Gevel> = { achter: "achter", voor: "voor", links: "links", rechts: "zij" };
 
-export default function BluswaterEffect({ reduced }: Props) {
+export default function BluswaterEffect({ reduced, droog }: Props) {
   const huis = useHuis();
   const { invalidate, scene, gl } = useThree();
   const setDpr = useThree((st) => st.setDpr);
@@ -190,7 +194,7 @@ export default function BluswaterEffect({ reduced }: Props) {
       vertexShader: WERELD_VERT, fragmentShader: BRAND_VLOER_FRAG, transparent: true, depthWrite: false,
       polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
       uniforms: {
-        uStraal: { value: k ? Math.min(1.0, Math.min(k.w, k.l) * 0.22) : 0.8 }, uWater: { value: 1 }, uGloed: { value: 1 }, uTijd: { value: 0 }, uZicht: { value: 0 },
+        uStraal: { value: k ? Math.min(1.0, Math.min(k.w, k.l) * 0.22) : 0.8 }, uWater: { value: 1 }, uGloed: { value: 1 }, uTijd: { value: 0 }, uZicht: { value: 0 }, uWeg: { value: 0 },
         uBron: { value: new Vector2(bx, bz) }, uKamer: { value: k ? new Vector4(k.x, k.z, k.x + k.w, k.z + k.l) : new Vector4(0, 0, 0, 0) },
       },
     });
@@ -281,10 +285,16 @@ export default function BluswaterEffect({ reduced }: Props) {
   const meting = useRef({ vorige: 0, ms: 16, terug: false });
   const schaduw = useRef({ beweegt: false, stil: 0 });
 
-  useFrame(() => {
+  /** How far the standing water has been taken away (0..1), see afvoerStap. */
+  const weg = useRef(0);
+  useEffect(() => { invalidate(); }, [droog, invalidate]);
+
+  useFrame((_, delta) => {
     const nu = performance.now();
     const t = reduced ? BLUS_EIND : (nu - t0.current) / 1000;
     const B = blusTijdlijn(t);
+    const wegDoel = droog && t >= BLUS_DROOG ? 1 : 0;
+    weg.current = afvoerStap(weg.current, wegDoel, delta, reduced);
     const open = huis.open.current;
 
     // Too slow: half of every stream and fewer pixels, once.
@@ -363,6 +373,7 @@ export default function BluswaterEffect({ reduced }: Props) {
     vloer.uniforms.uTijd.value = t;
     vloer.uniforms.uZicht.value = zicht;
     vloer.uniforms.uWater.value = B.water;
+    vloer.uniforms.uWeg.value = weg.current;
     vloer.uniforms.uGloed.value = B.gloed;
     if (refs.vloer.current) refs.vloer.current.visible = zicht > 0;
     for (let i = 0; i < muren.length; i++) {
@@ -381,7 +392,7 @@ export default function BluswaterEffect({ reduced }: Props) {
     schaduw.current.stil = beweegt ? 0 : schaduw.current.stil + 1;
     schaduw.current.beweegt = beweegt;
 
-    if (!reduced && t < BLUS_EIND) invalidate();
+    if ((!reduced && t < BLUS_EIND) || weg.current !== wegDoel) invalidate();
   });
 
   const vuurPos = raam.midden.clone().addScaledVector(raam.nrm, 0.9);
