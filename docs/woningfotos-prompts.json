@@ -1,0 +1,12 @@
+{
+  "mode": "built-in image_gen",
+  "reference": "Five user screenshots of housing cards and simulator architecture, 2026-11-30",
+  "subjects": {
+    "rijwoning": "Three adjoining Belgian terraced red-brick houses with continuous dark charcoal pitched tiled roofs, two storeys, white window frames, brown doors. Central home clearly emphasized by composition, attached neighbors visible on both sides.",
+    "halfopen": "A pair of adjoining Belgian semi-detached red-brick houses with dark charcoal pitched tiled roofs, two storeys, white window frames and brown front doors. Focus on the right home with its exposed side wall and garden visible, attached home to its left.",
+    "open": "One detached Belgian red-brick two-storey home with dark charcoal pitched tiled roof, white window frames, brown front door, visible front and right side with open garden space on both sides.",
+    "appartement": "A small contemporary Belgian three-storey red-brick apartment building, flat roof, wide windows and glass-balustrade balconies on the front, dark entry door, visible front and right side."
+  },
+  "sharedPrompt": "Use case: photorealistic-natural. Asset type: desktop housing-type selection card on a Belgian building-drying website. Reference images: the attached screenshots show the architecture in the simulator. Create a new exceptionally realistic architectural PHOTOGRAPH of this type of building, keeping the simulator's red brick, roof colors, white windows, simple volumes, hedges and Belgian residential context, but with photographic materials, believable details, natural daylight and camera optics. Subject: <subject> Composition: landscape 3:2, eye-level front three-quarter architectural view, entire main building including roof and ground visible with generous 12 percent safe margins for thumbnail cropping. Small tidy lawn, low hedge and paved front path, leafy suburban street, overcast bright daylight. Avoid aerial isometric viewpoint, miniature/diorama effect, CGI rendering, illustration, plastic materials, people, cars blocking building, text, logos, watermarks, legend, interface elements. Each image is a single photograph.",
+  "outputs": "public/simulator/woning-{rijwoning,halfopen,open,appartement}-foto-v1{,-640}.webp"
+}
