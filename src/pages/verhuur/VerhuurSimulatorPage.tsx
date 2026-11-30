@@ -1,10 +1,14 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import PageMeta from "@/components/PageMeta";
 import IsoHouse from "@/components/simulator/IsoHouse";
 import IsoHouseAuto from "@/components/simulator/IsoHouseAuto";
 import WaterschadeAanvraag from "@/components/simulator/WaterschadeAanvraag";
 import type { Antwoorden as WsAntwoorden } from "@/components/simulator/WaterschadeAanvraag.copy";
+import { lekKamer } from "@/components/simulator/waterschade/plaatsing";
+
+// The cause animation lives in the 3D chunk (it pulls in three.js): only loaded once a cause is picked.
+const OorzaakEffect = lazy(() => import("@/components/simulator/waterschade/OorzaakEffect"));
 import { materiaalVoor } from "@/huis3d/materiaal";
 import { voorlaadToestellen } from "@/huis3d/3d/modellen";
 import { budget3D, heeftStraat, straatBeelden, voorlaad } from "@/huis3d/3d/bestanden";
@@ -189,7 +193,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   const STAPPEN = t.stappen;
   const [s, setS] = useState<State>(START);
   /** Wat de bezoeker bij waterschade aanvinkte: de natte verdiepingen kleuren in het 3D-huis. */
-  const [ws, setWs] = useState<Pick<WsAntwoorden, "plekken" | "nat"> | null>(null);
+  const [ws, setWs] = useState<Pick<WsAntwoorden, "plekken" | "nat" | "oorzaak" | "hersteld"> | null>(null);
   /** Telt op bij "naar het begin" na een verstuurde aanvraag: de aanvraag begint dan opnieuw. */
   const [wsRonde, setWsRonde] = useState(0);
   const [stap, setStap] = useState(0);
@@ -477,6 +481,15 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   ][stap];
   /** De verdieping die het huis bij waterschade toont: de hoogste natte (kelder = gelijkvloers). */
   const wsVerd = wsPlekken.includes("zolder") ? lagen - 1 : wsPlekken.includes("verdieping") ? 1 : 0;
+  /**
+   * A picked cause plays its animation in the house. Until the visitor ticks where it is wet,
+   * the house opens on the storey where that cause happens (a leak: the bathroom); after
+   * that their own answer wins, and the animation only shows if it is on that storey.
+   */
+  const wsOorzaak = soort === "water" ? ws?.oorzaak ?? null : null;
+  const metEffect = wsOorzaak === "lek";
+  const effectVerd = metEffect ? lekKamer(kamers)?.verdieping ?? 0 : 0;
+  const wsToonVerd = wsPlekken.length ? wsVerd : effectVerd;
   const stageKop = soort === "water"
     ? { eyebrow: t.wsStage.eyebrow, titel: wsPlekken.length ? t.wsStage.nat(wsPlekken.map((p) => t.wsStage.plek[p]).join(" en ")) : t.wsStage.leeg }
     : kop;
@@ -566,7 +579,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                 key={wsRonde}
                 onTerug={() => navigate(lp("/waterschade"))}
                 onOpnieuw={() => { setWs(null); setWsRonde((r) => r + 1); }}
-                onWijzig={(a) => setWs({ plekken: a.plekken, nat: a.nat })}
+                onWijzig={(a) => setWs({ plekken: a.plekken, nat: a.nat, oorzaak: a.oorzaak, hersteld: a.hersteld })}
               />
             ) : (
             <>
@@ -911,15 +924,21 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                 openingen={plan.openingen}
                 trappen={plan.trappen}
                 ramen={plan.ramen}
-                open={soort === "water" ? wsPlekken.length > 0 : (stap >= 2 && !(stap === 4 && filmKlaar)) || (stap === 1 && toonPlan)}
-                actief={soort === "water" ? wsVerd : stap === 4 ? toonVerd : stap === 1 ? verd : 0}
+                open={soort === "water" ? wsPlekken.length > 0 || metEffect : (stap >= 2 && !(stap === 4 && filmKlaar)) || (stap === 1 && toonPlan)}
+                actief={soort === "water" ? wsToonVerd : stap === 4 ? toonVerd : stap === 1 ? verd : 0}
                 plaatsingen={filmKlaar ? GEEN_PLAATSINGEN : plaatsingen}
                 werkend={stap === 4 && !!resultaat && !filmKlaar}
                 materiaal={stap === 4 && filmKlaar ? { ...materiaal, vocht: 0 } : materiaal}
                 cyclus={CYCLUS}
                 filmPlan={filmSeg}
                 filmRonde={ronde}
-              />
+              >
+                {metEffect && (
+                  <Suspense fallback={null}>
+                    <OorzaakEffect oorzaak={wsOorzaak} hersteld={ws?.hersteld === "ja"} />
+                  </Suspense>
+                )}
+              </IsoHouseAuto>
               {stap === 3 && wat && <Doorsnede wat={wat} pd={antwoorden.pd} cd={antwoorden.cd} />}
               {stap === 4 && resultaat && (
                 <DagTeller
