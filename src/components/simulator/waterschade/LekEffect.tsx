@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import {
-  Color, DoubleSide, ExtrudeGeometry, type Group, InstancedMesh, MeshStandardMaterial, Object3D, Path, ShaderMaterial, Shape, Vector2, Vector3,
+  Color, CylinderGeometry, DoubleSide, ExtrudeGeometry, type Group, InstancedMesh, MeshStandardMaterial, Object3D, Path, ShaderMaterial, Shape, Vector2, Vector3,
 } from "three";
 import { useHuis } from "@/huis3d/3d/IsoHouse3D";
 import { budget3D } from "@/huis3d/3d/bestanden";
 import { BARST, lekKamer, lekPlek, lekTijdlijn } from "./plaatsing";
-import { GAT_FRAG, PLAS_FRAG, STROOM_FRAG, VLAK_VERT, VLEK_FRAG } from "./shaders";
+import { GAT_FRAG, PLAS_FRAG, STRAAL_FRAG, STRAAL_VERT, STROOM_FRAG, VLAK_VERT, VLEK_FRAG } from "./shaders";
 
 /*
   "Lek of leiding": a water pipe inside the bathroom wall bursts.
@@ -34,6 +34,18 @@ const KOUD_Y = -0.045, WARM_Y = 0.05, PIJP_Z = 0.02, PIJP_R = 0.016, PIJP_HALF =
 const SCHEUR_X = -0.07;
 const STIJG_X = 0.09;
 const ZWAARTE = 9.8;
+
+/**
+ * The jets out of the split, in the wall's frame (x along, y up, z into the room), at full
+ * pressure: one main jet forward and slightly up, two thinner ones fanning out.
+ */
+const STRALEN = [
+  { v: new Vector3(0, 0.6, 1.7), r: 0.014 },
+  { v: new Vector3(-0.55, 0.25, 1.35), r: 0.009 },
+  { v: new Vector3(0.45, 0.95, 1.25), r: 0.008 },
+];
+/** Seconds of flight from height `y0` with vertical speed `vy` to the floor. */
+const vlucht = (y0: number, vy: number) => (vy + Math.sqrt(vy * vy + 2 * ZWAARTE * Math.max(0, y0))) / ZWAARTE;
 
 /** A deterministic random stream, so the broken edge looks the same on every visit. */
 function rnd(zaad: number) {
@@ -77,8 +89,9 @@ export default function LekEffect({ hersteld, reduced }: Props) {
     const wereld = (uu: number, n: number, h: number) => { const [x, z] = m.p(uu, n); return new Vector3(x, yf + h, z); };
     const gat = wereld(u, m.n0, 0);
     const muurMidden = wereld(m.L / 2, m.n0, 0);
-    // The jet lands some 30 cm out; the puddle grows from there.
-    const landing = wereld(u + SCHEUR_X, m.n0 + 0.3, 0);
+    // The puddle grows from where the main jet lands at full pressure.
+    const v0 = STRALEN[0].v, y0 = GAT_Y + KOUD_Y, tv = vlucht(y0, v0.y);
+    const landing = wereld(u + SCHEUR_X + v0.x * tv, m.n0 + PIJP_Z + v0.z * tv, 0);
     return { k, m, u, yf, wereld, gat, muurMidden, landing };
   }, [plek, huis.yf]);
 
@@ -124,10 +137,21 @@ export default function LekEffect({ hersteld, reduced }: Props) {
     };
   }, [g]);
   useEffect(() => () => { if (mats) Object.values(mats).forEach((m) => m.dispose()); }, [mats]);
+
+  /* ── the jets: a unit tube bent onto each parabola in the vertex shader ── */
+  const buis = useMemo(() => new CylinderGeometry(1, 1, 1, 12, 48, true).translate(0, 0.5, 0), []);
+  const straalMats = useMemo(() => STRALEN.map((st) => new ShaderMaterial({
+    vertexShader: STRAAL_VERT, fragmentShader: STRAAL_FRAG, transparent: true, depthWrite: false, side: DoubleSide,
+    uniforms: {
+      uBron: { value: new Vector3(SCHEUR_X, GAT_Y + KOUD_Y, PIJP_Z + PIJP_R * 0.6) }, uV: { value: st.v.clone() },
+      uT: { value: 0.3 }, uR: { value: st.r }, uTijd: { value: 0 }, uSterk: { value: 0 }, uZicht: { value: 0 },
+    },
+  })), []);
+  useEffect(() => () => { buis.dispose(); straalMats.forEach((m) => m.dispose()); }, [buis, straalMats]);
   useEffect(() => () => { lip.dispose(); [...lipMats, koper, messing, scheur].forEach((m) => m.dispose()); }, [lip, lipMats, koper, messing, scheur]);
 
   /* ── spray: one instanced mesh, simple ballistics, in the wall's frame ── */
-  const aantal = budget3D() === "meteen" ? 140 : 50;
+  const aantal = budget3D() === "meteen" ? 80 : 30;
   const druppels = useRef<InstancedMesh>(null);
   const deeltjes = useMemo(
     () => Array.from({ length: aantal }, () => ({ p: new Vector3(), v: new Vector3(), uit: true, wacht: Math.random() * 0.4 })),
@@ -156,6 +180,9 @@ export default function LekEffect({ hersteld, reduced }: Props) {
   }, [brokken]);
 
   const dummy = useMemo(() => new Object3D(), []);
+  /** Each jet's velocity and flight time this frame (the drops break off them). */
+  const straalV = useMemo(() => STRALEN.map((st) => st.v.clone()), []);
+  const straalT = useMemo(() => STRALEN.map(() => 0.3), []);
   const kijk = useMemo(() => new Vector3(), []);
 
   /* ── camera: move in on the hole and the floor in front of it ── */
@@ -198,6 +225,19 @@ export default function LekEffect({ hersteld, reduced }: Props) {
     if (kapot.current) kapot.current.visible = open;
     if (vlekRef.current) vlekRef.current.visible = open;
 
+    // The jets: pressure follows the timeline, with a slight pulse, so they are never static.
+    for (let j = 0; j < STRALEN.length; j++) {
+      const druk = (0.3 + 0.7 * straal) * (1 + 0.05 * Math.sin(t * 17 + j * 2.1) + 0.03 * Math.sin(t * 41 + j));
+      straalV[j].copy(STRALEN[j].v).multiplyScalar(druk);
+      straalT[j] = vlucht(bron.y, straalV[j].y);
+      const u = straalMats[j].uniforms;
+      u.uV.value.copy(straalV[j]);
+      u.uT.value = straalT[j];
+      u.uTijd.value = t;
+      u.uSterk.value = open && !reduced ? Math.min(1, straal * 1.5) * (j === 0 ? 1 : straal) : 0;
+      u.uZicht.value = zicht;
+    }
+
     // Debris: thrown out at the burst, lands, stays.
     const pm = puin.current;
     if (pm) {
@@ -224,12 +264,20 @@ export default function LekEffect({ hersteld, reduced }: Props) {
         const d = deeltjes[i];
         if (d.uit) {
           d.wacht -= dt;
-          if (actief && d.wacht <= 0 && Math.random() < 0.1 + straal * 0.9) {
-            // A fan out of the split: forward into the room and a little up and sideways.
-            // A weak flow only spills over the pipe and falls.
-            const kracht = 0.12 + straal * (0.9 + Math.random() * 1.5);
-            d.p.copy(bron).add(new Vector3((Math.random() - 0.5) * 0.02, 0, 0));
-            d.v.set((Math.random() - 0.5) * 1.0 * straal, (0.1 + Math.random() * 0.9) * straal, kracht);
+          if (actief && d.wacht <= 0 && Math.random() < straal) {
+            if (Math.random() < 0.6) {
+              // Breaking off the end of a jet: where it falls apart into drops.
+              const j = Math.floor(Math.random() * STRALEN.length), s = 0.6 + Math.random() * 0.4;
+              const v = straalV[j], tt = s * straalT[j];
+              d.p.copy(bron).addScaledVector(v, tt).setY(bron.y + v.y * tt - 0.5 * ZWAARTE * tt * tt);
+              d.v.copy(v).setY(v.y - ZWAARTE * tt).add(new Vector3((Math.random() - 0.5) * 0.5, (Math.random() - 0.5) * 0.3, (Math.random() - 0.5) * 0.5));
+            } else {
+              // Splashing up where the main jet hits the floor.
+              const v = straalV[0], tt = straalT[0];
+              d.p.copy(bron).addScaledVector(v, tt).setY(0.015);
+              const a = Math.random() * Math.PI * 2, k = (0.3 + Math.random() * 0.6) * straal;
+              d.v.set(Math.cos(a) * k, (0.5 + Math.random() * 0.9) * straal, Math.sin(a) * k);
+            }
             d.uit = false;
           }
         } else {
@@ -246,7 +294,7 @@ export default function LekEffect({ hersteld, reduced }: Props) {
           kijk.copy(d.p).add(d.v);
           dummy.lookAt(kijk);
           const snel = d.v.length();
-          dummy.scale.set(1, 1, Math.min(6, 1 + snel * 1.4));
+          dummy.scale.set(1, 1, Math.min(2.4, 1 + snel * 0.45));
         }
         dummy.updateMatrix();
         dm.setMatrixAt(i, dummy.matrix);
@@ -319,8 +367,11 @@ export default function LekEffect({ hersteld, reduced }: Props) {
           <dodecahedronGeometry args={[1, 0]} />
           <meshStandardMaterial roughness={0.95} />
         </instancedMesh>
+        {straalMats.map((m, j) => (
+          <mesh key={j} geometry={buis} material={m} frustumCulled={false} renderOrder={4} />
+        ))}
         <instancedMesh ref={druppels} args={[undefined, undefined, aantal]} frustumCulled={false}>
-          <sphereGeometry args={[0.011, 6, 5]} />
+          <sphereGeometry args={[0.008, 6, 5]} />
           <meshStandardMaterial color="#e2f2ff" transparent opacity={0.88} roughness={0.04} metalness={0.1} emissive="#4f9ad6" emissiveIntensity={0.5} />
         </instancedMesh>
       </group>

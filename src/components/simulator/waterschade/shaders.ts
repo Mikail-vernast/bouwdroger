@@ -48,10 +48,19 @@ void main() {
   ring *= exp(-afst * 1.6) * uStraal;
   // A soft sheen that drifts, so standing water does not look painted on.
   float glans = smoothstep(0.55, 0.95, fbm(p * 0.9 + vec2(uTijd * 0.05, 0.0)));
-  // Clear water reads by its reflection: a pale sky tint with bright streaks, a dark wet rim.
-  vec3 kleur = mix(vec3(0.62, 0.76, 0.88), vec3(0.18, 0.25, 0.32), rim * 0.85);
-  kleur += vec3(1.0) * (ring * 0.55 + glans * 0.45);
-  float alpha = nat * (0.42 + rim * 0.38 + ring * 0.25 + glans * 0.2) * uZicht;
+  // Water on tiles is clear: it darkens the floor a little and shows the light. So a thin
+  // dark film, reflections of the window drifting over it, a bright meniscus line at the
+  // edge, and thin bright rings where the jet lands.
+  float rand_lijn = smoothstep(r - 0.06, r - 0.015, afst + rand) * (1.0 - smoothstep(r - 0.015, r + 0.01, afst + rand));
+  float weerkaats = smoothstep(0.5, 0.9, fbm(vec2(p.x * 0.7 - p.y * 0.35, p.y * 0.25) * 2.0 + vec2(uTijd * 0.04, 0.0)));
+  // Thin rings that die out within half a metre: ripples, not a target.
+  float ringRuw = sin(afst * 34.0 - uTijd * 8.0 + rand * 6.0) * 0.5 + 0.5;
+  float ringLijn = smoothstep(0.93, 0.995, ringRuw) * exp(-afst * 4.0) * uStraal * 0.7;
+  vec3 film = vec3(0.16, 0.22, 0.28);
+  float a_film = 0.22 + rim * 0.12;
+  float licht = clamp(weerkaats * 0.55 + rand_lijn * 0.8 + ringLijn * 0.9, 0.0, 1.0);
+  vec3 kleur = mix(film, vec3(0.92, 0.97, 1.0), licht);
+  float alpha = nat * (a_film + licht * 0.6) * uZicht;
   gl_FragColor = vec4(kleur, alpha);
 }
 `;
@@ -106,9 +115,9 @@ void main() {
   float straal = smoothstep(0.5, 0.92, ruis(vec2(p.x * 42.0, p.y * 1.6 + uTijd * 4.2)));
   float straal2 = smoothstep(0.62, 0.95, ruis(vec2(p.x * 23.0 + 5.0, p.y * 2.4 + uTijd * 2.7)));
   float glim = max(straal, straal2 * 0.7);
-  float alpha = band * (0.3 + glim * 0.65) * uSterk * uZicht;
+  float alpha = band * (0.22 + glim * 0.75) * uSterk * uZicht;
   if (alpha < 0.01) discard;
-  vec3 kleur = mix(vec3(0.50, 0.63, 0.74), vec3(0.97, 0.99, 1.0), glim);
+  vec3 kleur = mix(vec3(0.24, 0.30, 0.36), vec3(0.97, 0.99, 1.0), glim);
   gl_FragColor = vec4(kleur, alpha);
 }
 `;
@@ -132,5 +141,60 @@ void main() {
   kleur *= 0.55 + 0.45 * smoothstep(1.0, 0.25, vUv.y);
   kleur *= 1.0 - uNat * 0.35;
   gl_FragColor = vec4(kleur, 1.0);
+}
+`;
+
+/**
+ * A jet of water as one continuous, see-through tube along its parabola. The geometry is a
+ * unit cylinder (y = 0..1 along the jet, radius 1); the vertex shader bends it onto the path
+ * p(s) = uBron + uV·s·uT + ½·g·(s·uT)² and widens it as it falls. Cheap: no geometry rebuilt
+ * per frame, only four uniforms.
+ */
+export const STRAAL_VERT = /* glsl */ `
+uniform vec3 uBron, uV;
+uniform float uT, uR, uTijd;
+varying float vS;
+varying vec3 vN, vZicht;
+varying float vHoek;
+void main() {
+  float s = position.y;
+  float t = s * uT;
+  vec3 g = vec3(0.0, -9.8, 0.0);
+  vec3 c = uBron + uV * t + 0.5 * g * t * t;
+  vec3 raak = normalize(uV + g * t);
+  // The jets run mostly in the y-z plane, so the wall's x axis is never parallel to them.
+  vec3 zij = normalize(cross(raak, vec3(1.0, 0.0, 0.0)));
+  vec3 op = normalize(cross(zij, raak));
+  // Thin at the crack, spreading and wobbling as it falls.
+  float r = uR * (0.55 + s * 1.6) * (1.0 + 0.18 * sin(s * 31.0 - uTijd * 23.0));
+  vec3 rad = zij * position.x + op * position.z;
+  vec3 p = c + rad * r;
+  vec4 w = modelMatrix * vec4(p, 1.0);
+  vN = normalize(mat3(modelMatrix) * rad);
+  vZicht = normalize(cameraPosition - w.xyz);
+  vS = s;
+  vHoek = atan(position.z, position.x);
+  gl_Position = projectionMatrix * viewMatrix * w;
+}
+`;
+
+export const STRAAL_FRAG = /* glsl */ `
+uniform float uTijd, uSterk, uZicht;
+varying float vS;
+varying vec3 vN, vZicht;
+varying float vHoek;
+${RUIS}
+void main() {
+  // Glancing edges catch the light (fresnel), the core is clear.
+  float fres = pow(1.0 - abs(dot(normalize(vN), normalize(vZicht))), 2.0);
+  // Bright streaks racing along the jet.
+  float streep = smoothstep(0.45, 0.95, ruis(vec2(vHoek * 2.2, vS * 26.0 - uTijd * 14.0)));
+  // The jet breaks up towards its end: holes in it, then nothing.
+  float breek = ruis(vec2(vHoek * 1.5 + 3.0, vS * 18.0 - uTijd * 10.0));
+  float eind = 1.0 - smoothstep(0.62, 0.98, vS + (breek - 0.5) * 0.35);
+  float alpha = (0.16 + fres * 0.6 + streep * 0.45) * eind * uSterk * uZicht;
+  if (alpha < 0.01) discard;
+  vec3 kleur = mix(vec3(0.70, 0.84, 0.95), vec3(1.0), clamp(fres * 0.6 + streep, 0.0, 1.0));
+  gl_FragColor = vec4(kleur, alpha);
 }
 `;
