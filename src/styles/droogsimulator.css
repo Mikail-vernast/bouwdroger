@@ -3055,3 +3055,27 @@
 .ds-drogen-vak h2{font-size:15px;font-weight:800;letter-spacing:-.01em;margin-bottom:10px}
 .ds-kaart.ds-drogen-dikte{gap:9px;margin-top:10px}
 .ds-drogen-dikte .ds-laagk{background:#fff;border-color:#ece3e1}
+/* "Geen idee" is een keuze naast de maten, geen zin: even klein als het bijschrift
+   van de knoppen, en het getal in de kop mag groter zijn dan dat op de knoppen —
+   het is het antwoord van de kaart. */
+.ds-dk-niet{font-size:12px;font-weight:700;color:var(--ink);padding:6px 11px}
+.ds-laagk-veld input{font-size:30px}
+.ds-laagk-veld > span{font-size:13px}
+
+/* ───── de drie keuzes als échte knoppen (30-11-2026) ─────
+   Gebroken wit op een gebroken wit vak las als één grijs blok: je zag niet dat
+   er drie knoppen stonden. Ze zijn wit met een haarlijn, en groen zodra er één
+   gekozen is. */
+.ds-sim .ds-drogen-k{background:#fff;box-shadow:0 0 0 1.5px var(--wl)}
+.ds-sim .ds-drogen-k:hover{background:#fff;box-shadow:0 0 0 1.5px #ded2cf}
+.ds-sim .ds-drogen-k.on{background:#fff;box-shadow:0 0 0 2px var(--ok)}
+.ds-drogen-ic{background:var(--p-vlak);box-shadow:none}
+.ds-drogen-k.on .ds-drogen-ic{background:var(--ok);color:#fff}
+/* ruimte: vraag los van de knoppen, vak los van de foto */
+.ds-drogen-vak{margin-top:clamp(8px,1.6dvh,16px)}
+.ds-drogen-vak h2{margin-bottom:clamp(8px,1.2dvh,12px)}
+.ds-drogen{gap:8px}
+/* "Geen idee" blijft een kleine uitweg naast de maten, niet een knop die roept. */
+.ds-dk-niet{font-size:11px;font-weight:700;padding:4px 9px 4px 5px;gap:5px;border-radius:9px}
+.ds-dk-niet .vink{width:14px;height:14px}
+.ds-dk-niet .vink svg{width:9px;height:9px}
