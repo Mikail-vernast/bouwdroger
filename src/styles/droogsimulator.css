@@ -3161,3 +3161,7 @@
 .ds-stroom-beeld--warm{background:var(--p-vlak)}
 .ds-stroom-beeld--warm svg,.ds-stroom-beeld--warm > *{width:34px;height:34px}
 .ds-kaart.ds-stroom + .ds-kaart.ds-stroom{margin-top:10px}
+/* Aangevinkt kleurt alleen het bolletje groen: het hele vlak groen maakte van een
+   uitweg het zwaarste element van de kaart. */
+.ds-dk-niet.on{background:#fff;box-shadow:inset 0 0 0 1.5px var(--wl);color:var(--ink)}
+.ds-dk-niet.on .vink{background:var(--ok);color:#fff;box-shadow:none}
