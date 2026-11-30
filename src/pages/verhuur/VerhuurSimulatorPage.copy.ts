@@ -111,6 +111,10 @@ export interface SimCopy {
     dus blind. Nu staat het gevolg in het antwoord zelf.
   */
   warmKop: string;
+  /** Stroom op de werf: de laatste vraag voor het droogplan. */
+  stroomKop: string;
+  stroom: { stopcontact: [string, string]; werfkast: [string, string]; verdeelkast: [string, string]; geen: [string, string] };
+  stroomWaarschuwing: string;
   warmJa: [titel: string, gevolg: string];
   warmNee: [titel: string, gevolg: string];
   ja: string;
@@ -183,6 +187,9 @@ export interface SimCopy {
   weetNietKlein: string;
   /** Onder de diktes: de uitweg voor wie het niet weet. */
   weetNietLang: string;
+  /** Vierde maat bij de chape: dikker dan de catalogus, dus op maat. */
+  dikkerKnop: string;
+  dikkerSub: string;
   droog: string;
   nietNatBadge: string;
   dikteSleep: string;
@@ -301,12 +308,20 @@ export const COPY: Copy<SimCopy> = {
     tot: (m2) => `tot ${m2} m²`,
     oppPerLaag: (m2) => `± ${m2} m² per bouwlaag`,
     s3Kop: "Wat wilt u drogen?",
-    drogen: { chape: ["Chape", "de dekvloer"], pleister: ["Pleister", "de muren"], beide: ["Allebei", "vloer én muren"] },
+    drogen: { chape: ["Chape", "vloer"], pleister: ["Pleister", "muren"], beide: ["Allebei", "vloer én muren"] },
     kiesFase: "Kies uw fase",
     verwarming: "Is er verwarming?",
-    warmKop: "Kan de woning warm gestookt worden?",
-    warmJa: ["De verwarming draait al", "Dan hebben we alleen drogers en ventilatoren nodig."],
-    warmNee: ["Nog geen verwarming", "Dan zetten we er kachels bij: drogen lukt niet in de kou."],
+    warmKop: "Heeft u verwarming in het gebouw?",
+    stroomKop: "Welke elektrische voorziening is er?",
+    stroom: {
+      stopcontact: ["Stopcontact", "gewoon 230 V"],
+      werfkast: ["Werfkast", "tijdelijke aansluiting"],
+      verdeelkast: ["Verdeelkast", "de paddenstoel"],
+      geen: ["Geen stroom", "nog niets aanwezig"],
+    },
+    stroomWaarschuwing: "Zonder stroom kunnen de toestellen niet draaien. We bekijken samen met u wat er mogelijk is.",
+    warmJa: ["Ja, er is verwarming", "Dan volstaan drogers en ventilatoren."],
+    warmNee: ["Nee, nog geen verwarming", "Dan zetten we kachels bij: drogen lukt niet in de kou."],
     ja: "Ja",
     nee: "Nee",
     kachelsErbij: ["Kachels", " erbij in uw pakket."],
@@ -381,6 +396,8 @@ export const COPY: Copy<SimCopy> = {
     meest: "meest",
     weetNietKlein: "weet niet",
     weetNietLang: "Geen idee",
+    dikkerKnop: "8 cm+",
+    dikkerSub: "op maat",
     droog: "Droog",
     nietNatBadge: "Niet nat",
     dikteSleep: "Dikte in cm · sleep of kies",
@@ -498,12 +515,20 @@ export const COPY: Copy<SimCopy> = {
     tot: (m2) => `jusqu'à ${m2} m²`,
     oppPerLaag: (m2) => `± ${m2} m² par niveau`,
     s3Kop: "Que faut-il sécher ?",
-    drogen: { chape: ["Chape", "la chape"], pleister: ["Enduit", "les murs"], beide: ["Les deux", "sol et murs"] },
+    drogen: { chape: ["Chape", "sol"], pleister: ["Enduit", "murs"], beide: ["Les deux", "sol et murs"] },
     kiesFase: "Choisissez votre phase",
     verwarming: "Y a-t-il du chauffage ?",
-    warmKop: "Le logement peut-il être chauffé ?",
-    warmJa: ["Le chauffage fonctionne déjà", "Nous n'avons alors besoin que de déshumidificateurs et de ventilateurs."],
-    warmNee: ["Pas encore de chauffage", "Nous ajoutons alors des chauffages : rien ne sèche dans le froid."],
+    warmKop: "Y a-t-il du chauffage dans le bâtiment ?",
+    stroomKop: "Quelle alimentation électrique y a-t-il ?",
+    stroom: {
+      stopcontact: ["Prise", "230 V ordinaire"],
+      werfkast: ["Coffret de chantier", "raccordement temporaire"],
+      verdeelkast: ["Coffret de distribution", "le champignon"],
+      geen: ["Pas de courant", "rien sur place"],
+    },
+    stroomWaarschuwing: "Sans courant, les appareils ne tournent pas. Nous examinons avec vous ce qui est possible.",
+    warmJa: ["Oui, il y a du chauffage", "Des déshumidificateurs et des ventilateurs suffisent."],
+    warmNee: ["Non, pas encore de chauffage", "Nous ajoutons des chauffages : rien ne sèche dans le froid."],
     ja: "Oui",
     nee: "Non",
     kachelsErbij: ["Chauffages", " ajoutés à votre pack."],
@@ -578,6 +603,8 @@ export const COPY: Copy<SimCopy> = {
     meest: "courant",
     weetNietKlein: "je ne sais pas",
     weetNietLang: "Aucune idée",
+    dikkerKnop: "8 cm+",
+    dikkerSub: "sur mesure",
     droog: "Sèche",
     nietNatBadge: "Pas humide",
     dikteSleep: "Épaisseur en cm · faites glisser ou choisissez",
@@ -694,12 +721,20 @@ export const COPY: Copy<SimCopy> = {
     tot: (m2) => `up to ${m2} m²`,
     oppPerLaag: (m2) => `± ${m2} m² per floor`,
     s3Kop: "What needs drying?",
-    drogen: { chape: ["Screed", "the floor screed"], pleister: ["Plaster", "the walls"], beide: ["Both", "floor and walls"] },
+    drogen: { chape: ["Screed", "floor"], pleister: ["Plaster", "walls"], beide: ["Both", "floor and walls"] },
     kiesFase: "Choose your stage",
     verwarming: "Is there heating?",
-    warmKop: "Can the property be heated?",
-    warmJa: ["The heating is already on", "Then we only need dryers and fans."],
-    warmNee: ["No heating yet", "Then we add heaters: nothing dries in the cold."],
+    warmKop: "Is there heating in the building?",
+    stroomKop: "What power supply is available?",
+    stroom: {
+      stopcontact: ["Wall socket", "ordinary 230 V"],
+      werfkast: ["Site box", "temporary connection"],
+      verdeelkast: ["Distribution box", "the mushroom"],
+      geen: ["No power", "nothing on site yet"],
+    },
+    stroomWaarschuwing: "Without power the units cannot run. We will look at the options with you.",
+    warmJa: ["Yes, there is heating", "Then dehumidifiers and fans are enough."],
+    warmNee: ["No, no heating yet", "Then we add heaters: nothing dries in the cold."],
     ja: "Yes",
     nee: "No",
     kachelsErbij: ["Heaters", " added to your package."],
@@ -774,6 +809,8 @@ export const COPY: Copy<SimCopy> = {
     meest: "most common",
     weetNietKlein: "don't know",
     weetNietLang: "No idea",
+    dikkerKnop: "8 cm+",
+    dikkerSub: "tailored",
     droog: "Dry",
     nietNatBadge: "Not wet",
     dikteSleep: "Thickness in cm · drag or choose",

@@ -3095,3 +3095,69 @@
 /* `.ds-sim button{font:inherit}` (regel 45) is specifieker dan `.ds-dk-niet` en
    zette de tekst terug op 16 px — vandaar het grote "Geen idee". */
 .ds-sim .ds-dk-niet{font-size:10.5px;font-weight:700;line-height:1.2}
+
+/* "Wat wilt u drogen?" was een pagina-kop op een plek waar nu een vakkop hoort:
+   even groot als "Selecteer de dikte van het materiaal", met dezelfde lucht. */
+.ds-sim .ds-drogen-vak h2{font-size:15px;font-weight:800;letter-spacing:-.01em;line-height:1.2;margin:0 0 12px}
+.ds-drogen-vak{padding:13px 14px 14px}
+/* De vierde chape-maat ("8 cm+ · op maat") staat naast de andere, met een eigen
+   bijschrift zodat niemand denkt dat er een pakket van 8 cm bestaat. */
+.ds-dk button i{display:block;font-style:normal;font-size:10px;font-weight:700;color:var(--mid);line-height:1.1;margin-top:1px}
+.ds-dk button.on i{color:inherit}
+.ds-dk button b{white-space:nowrap}
+.ds-dk button:last-child b{font-size:14px}
+
+/* ───── het getal in de kop (30-11-2026) ─────
+   Dat is het antwoord van de kaart: zwart en groot, groter dan de maten op de
+   knoppen eronder. De groene ring eromheen verdween in het groen van de lat;
+   de lat zelf zegt al dat het gezet is. */
+.ds-laagk-veld input{font-size:34px}
+.ds-laagk-veld > span{font-size:14px}
+.ds-laagk.gezet .ds-laagk-veld{box-shadow:inset 0 0 0 1.5px var(--lijn)}
+.ds-laagk.gezet .ds-laagk-veld input,.ds-laagk.gezet .ds-laagk-veld > span{color:var(--ink)}
+.ds-laagk.gezet .ds-laagk-veld > span{color:var(--mid)}
+.ds-dk button b{font-size:14px}
+.ds-dk button b small{font-size:10px}
+/* De lat stroomt zoals de duimstok van de oppervlakte: zelfde taal, zelfde ritme. */
+.ds-laagk.gezet .ds-ware-lat i{background:linear-gradient(110deg,#5FD08C 0,#2F9E5B 25%,#166E3E 50%,#2F9E5B 75%,#5FD08C 100%);
+  background-size:200% 100%;animation:ds-stroom 4s linear infinite}
+@media (prefers-reduced-motion:reduce){.ds-laagk.gezet .ds-ware-lat i{animation:none}}
+/* Op gsm hoort het totaal rechts naast de titel, niet eronder: daar is breedte zat. */
+@media (max-width:899px){
+  .ds-ruimtes .ds-kaart-kop{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .ds-kaart-kop--rij span:last-child{display:inline;margin-top:0}
+}
+
+/* ───── stroom op de werf (30-11-2026) ─────
+   Vier keuzes onder de verwarmingsvraag: zelfde vorm als de drogen-knoppen, maar
+   in twee kolommen — de namen zijn langer dan "chape". */
+.ds-kaart.ds-stroom{display:flex;flex-direction:column;gap:9px;margin-top:10px;padding:13px 14px 14px;border-radius:16px}
+/* Vier rijen onder elkaar met een beeld links: het verschil tussen een werfkast
+   en een paddenstoel zie je, je leest het niet. */
+.ds-stroomset{display:flex;flex-direction:column;gap:8px}
+.ds-sim .ds-stroomk{display:flex;align-items:center;gap:11px;padding:8px 12px 8px 8px;border:0;border-radius:14px;background:#fff;
+  box-shadow:0 0 0 1.5px var(--wl);color:var(--ink);text-align:left;cursor:pointer;transition:box-shadow .15s}
+.ds-sim .ds-stroomk:hover{box-shadow:0 0 0 1.5px #ded2cf}
+.ds-stroom-beeld{position:relative;display:grid;place-items:center;flex:none;width:74px;height:58px;border-radius:11px;background:var(--p-vlak);overflow:hidden}
+.ds-stroom-beeld img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ds-stroom-ic{display:grid;place-items:center;color:var(--mid)}
+.ds-stroom-t{flex:1;min-width:0}
+.ds-stroomk b{display:block;font-size:14px;font-weight:800;line-height:1.2}
+.ds-stroomk small{display:block;font-size:12px;color:var(--mid);line-height:1.3}
+.ds-stroom-v{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:var(--p-vlak);color:transparent}
+.ds-sim .ds-stroomk.on{box-shadow:0 0 0 2px var(--ok)}
+.ds-stroomk.on .ds-stroom-v{background:var(--ok);color:#fff}
+.ds-stroom-let{margin:0;padding:8px 11px;border-radius:11px;background:#fff4e5;color:#6b3a00;font-size:12px;line-height:1.35}
+@media (max-width:899px){
+  .ds-stroomset{gap:6px}
+  .ds-sim .ds-stroomk{padding:6px 10px 6px 6px;gap:9px;border-radius:12px}
+  .ds-stroom-beeld{width:56px;height:44px;border-radius:9px}
+  .ds-stroom-ic svg{width:19px;height:19px}
+  .ds-stroomk b{font-size:12.5px}
+  .ds-stroomk small{font-size:11px}
+}
+/* De vlam en het ijsblokje houden hun animatie, maar in hetzelfde kader als de
+   stroomrijen — zo zijn het twee keer dezelfde vraag in plaats van twee stijlen. */
+.ds-stroom-beeld--warm{background:var(--p-vlak)}
+.ds-stroom-beeld--warm svg,.ds-stroom-beeld--warm > *{width:34px;height:34px}
+.ds-kaart.ds-stroom + .ds-kaart.ds-stroom{margin-top:10px}
