@@ -61,6 +61,13 @@ import Straat3D, { StraatVangnet } from "./straat";
   getekend.
 */
 
+/**
+ * `?startbeeld=<f>`: frame f times as wide, and report the frame on window.__startKader.
+ * Only for scripts/simulator-3d/startbeeld.mjs, which photographs the opening scene with a
+ * margin round it so the page can scale that photo by the camera's own rule (droogsimulator.css).
+ */
+const STARTBEELD_RUIM = typeof window === "undefined" ? 1 : Number(new URLSearchParams(window.location.search).get("startbeeld")) || 1;
+
 const REV = 0.09; // hoe diep het schrijnwerk in de muur staat
 const OV = 0.35; // dakoversteek
 const DUUR = 900; // ms, zoals de SVG
@@ -1366,8 +1373,9 @@ function Scene(props: SceneProps) {
     cam.position.copy(doel).addScaledVector(assen.kijk, 60);
     cam.up.set(0, 1, 0);
     cam.lookAt(doel);
-    cam.zoom = Math.min(size.width / (2 * k.ex), size.height / (2 * k.ey));
+    cam.zoom = Math.min(size.width / (2 * k.ex), size.height / (2 * k.ey)) / STARTBEELD_RUIM;
     cam.updateProjectionMatrix();
+    if (STARTBEELD_RUIM !== 1) (window as unknown as { __startKader?: unknown }).__startKader = { ex: k.ex, ey: k.ey, zoom: cam.zoom, w: size.width, h: size.height };
 
     // Deksel eraf: de lagen erboven en het dak tillen en vervagen.
     const lift = (H + 3) * o;

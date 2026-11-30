@@ -903,6 +903,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
 
             <div className="ds-canvas">
               <IsoHouseAuto
+                startBeeld={s === START && stap === 0 && wsPlekken.length === 0}
                 woning={woning}
                 breedte={breedte}
                 verdiepingen={lagen}

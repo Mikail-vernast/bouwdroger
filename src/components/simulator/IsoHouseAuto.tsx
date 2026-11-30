@@ -15,7 +15,38 @@ import { useTaal } from "@/i18n/useTaal";
   iets in de 3D, dan blijft de SVG gewoon staan.
 
   `?weergave=svg` in de URL forceert de SVG, om beide te vergelijken.
+
+  Bij de opening (halfopen, standaardmaat, dicht) staat er in plaats van de SVG een
+  foto van precies die 3D-scène, met tuin en straat (public/simulator/start,
+  scripts/simulator-3d/startbeeld.mjs). De SVG is een kaal huis op papier: wie de
+  simulator opende zag eerst dat, en dan pas de straat eromheen.
+
+  De onderlaag blijft staan tot de 3D helemaal ingevloeid is (.ds-iso3d, 0,4 s).
+  Eerst verdween ze op de eerste 3D-frame, terwijl die nog op opacity 0 stond:
+  een bleek leeg vlak tussen de twee.
 */
+
+/** How long the 3D takes to fade in (.ds-iso3d transition), plus a margin. */
+const INVLOEI = 450;
+
+/**
+ * The photo of the opening scene; see the comment above. It is sized like the 3D camera
+ * frames the scene (droogsimulator.css, .ds-startbeeld), so the 3D fades in over it without
+ * a jump. Under it a blurred 40 px copy that is in the CSS itself, for while it loads.
+ */
+function StartBeeld() {
+  return (
+    <div className="ds-iso ds-startbeeld">
+      <div className="ds-startbeeld-waas" />
+      <picture>
+        <source media="(max-width: 899px)" srcSet="/simulator/start/start-smal.avif" type="image/avif" />
+        <source media="(max-width: 899px)" srcSet="/simulator/start/start-smal.webp" type="image/webp" />
+        <source srcSet="/simulator/start/start-breed.avif" type="image/avif" />
+        <img src="/simulator/start/start-breed.webp" alt="" fetchPriority="high" decoding="async" />
+      </picture>
+    </div>
+  );
+}
 
 const laad3D = () => import("@/huis3d/3d/IsoHouse3D");
 const IsoHouse3D = lazy(laad3D);
@@ -86,7 +117,12 @@ function DiagLabel() {
   );
 }
 
-export default function IsoHouseAuto(props: IsoHouseProps) {
+type Props = IsoHouseProps & {
+  /** The page is still at its opening state: show the photo of that scene instead of the SVG. */
+  startBeeld?: boolean;
+};
+
+export default function IsoHouseAuto({ startBeeld, ...props }: Props) {
   const taal = useTaal();
   const [kan3d, setKan3d] = useState(false);
   const [klaar, setKlaar] = useState(false);
@@ -147,6 +183,13 @@ export default function IsoHouseAuto(props: IsoHouseProps) {
   // during hydration would be a mismatch.
   const [diag, setDiag] = useState(false);
   useEffect(() => setDiag(DIAG), []);
+  // The layer under the 3D stays until the 3D has faded in over it.
+  const [onder, setOnder] = useState(true);
+  useEffect(() => {
+    if (!klaar || fout) return setOnder(true);
+    const t = window.setTimeout(() => setOnder(false), INVLOEI);
+    return () => window.clearTimeout(t);
+  }, [klaar, fout]);
   useEffect(() => {
     if (klaar) meld("3d", fout ? "UIT (fout)" : "getekend");
     else if (fout) meld("3d", "UIT (fout)");
@@ -154,7 +197,7 @@ export default function IsoHouseAuto(props: IsoHouseProps) {
   return (
     <>
       {diag && !props.mini && <DiagLabel />}
-      {(!toon3d || !klaar) && <IsoHouse {...props} />}
+      {(!toon3d || !klaar || onder) && (startBeeld && !props.mini ? <StartBeeld /> : <IsoHouse {...props} />)}
       {toon3d && (
         <Vangnet onFout={() => setFout(true)}>
           <Suspense fallback={null}>

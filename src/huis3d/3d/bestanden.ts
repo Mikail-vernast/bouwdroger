@@ -58,8 +58,8 @@ export const INTERIEUR = {
   in een achter- en een voorlaag, in drie maten:
     mini   875 × 625, ~25–90 kB per paar: komt altijd eerst, zodat de straat er op
            elke lijn binnen een paar seconden staat.
-    klein  1750 × 1250: daarna op een gsm, en op een groot scherm met 3G.
-    groot  2800 × 2000: daarna op een groot scherm met een snelle lijn.
+    klein  1750 × 1250 (AVIF): daarna op een gsm, en op een groot scherm met 3G.
+    groot  2800 × 2000 (AVIF): daarna op een groot scherm met een snelle lijn.
   Op een zuinige verbinding (databesparing, 2G) blijft het bij mini.
 */
 export type StraatWoning = "rijwoning" | "halfopen" | "open" | "appartement";
@@ -80,7 +80,11 @@ export function straatBeelden(woning: StraatWoning, breedte: number, maat: Straa
   const l = woning === "appartement" ? `-l${Math.min(2, Math.max(1, Math.round(lagen)))}` : "";
   const p = periode === "1950-1990" || woning === "appartement" ? "" : `-${periode}`;
   const b = `${woning}-b${Math.round(breedte * 10)}${l}${p}`;
-  return [`/simulator/straat/${b}-achter${s}.webp`, `/simulator/straat/${b}-voor${s}.webp`];
+  // The sharp sizes are AVIF: half the bytes of WebP for this grass and hedge. The mini
+  // stays WebP, which every browser decodes, so a browser without AVIF (Safari < 16.4)
+  // keeps the mini street: Straat3D falls back to it when the sharp pair fails.
+  const ext = maat === "mini" ? "webp" : "avif";
+  return [`/simulator/straat/${b}-achter${s}.${ext}`, `/simulator/straat/${b}-voor${s}.${ext}`];
 }
 
 type Verbinding = { saveData?: boolean; effectiveType?: string };
@@ -107,7 +111,7 @@ export function budget3D(): Budget3D {
 
 /**
  * Which street picture replaces the mini one. A large screen gets the 2800 px pair
- * (~750 kB) only on a fast line; on 3G it gets the 1750 px pair (~250 kB), the same
+ * (~370 kB AVIF) only on a fast line; on 3G it gets the 1750 px pair (~165 kB), the same
  * one a phone gets, which is still sharp at the size the street is drawn.
  */
 export function straatMaat(budget: Budget3D, gsm: boolean): StraatMaat {

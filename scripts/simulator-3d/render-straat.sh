@@ -26,8 +26,9 @@ render() { # woning breedte [periode]
     $BLENDER -b -P $REPO/scripts/simulator-3d/straat.py > $PNG/logs/$naam.log 2>&1
   if ! grep -q "KLAAR" $PNG/logs/$naam.log; then echo "FOUT $naam (zie $PNG/logs/$naam.log)"; return 1; fi
   for laag in achter voor; do
-    magick $PNG/$naam-$laag.png -quality 80 -define webp:alpha-quality=82 $WEBP/$naam-$laag.webp
-    magick $PNG/$naam-$laag.png -resize 1750x1250 -quality 78 -define webp:alpha-quality=80 $WEBP/$naam-$laag-klein.webp
+    # groot and klein as AVIF (half the bytes of WebP here); the mini stays WebP, the fallback every browser decodes.
+    magick $PNG/$naam-$laag.png -quality 50 $WEBP/$naam-$laag.avif
+    magick $PNG/$naam-$laag.png -resize 1750x1250 -quality 55 $WEBP/$naam-$laag-klein.avif
     magick $PNG/$naam-$laag.png -resize 875x625 -quality 72 -define webp:alpha-quality=75 $WEBP/$naam-$laag-mini.webp
   done
   echo "KLAAR $naam in $(( $(date +%s) - t0 ))s"
