@@ -3092,3 +3092,6 @@
 .ds-dk-niet{font-size:10.5px;padding:3px 8px 3px 4px;gap:4px;border-radius:8px}
 .ds-dk-niet .vink{width:12px;height:12px}
 .ds-dk-niet .vink svg{width:8px;height:8px}
+/* `.ds-sim button{font:inherit}` (regel 45) is specifieker dan `.ds-dk-niet` en
+   zette de tekst terug op 16 px — vandaar het grote "Geen idee". */
+.ds-sim .ds-dk-niet{font-size:10.5px;font-weight:700;line-height:1.2}
