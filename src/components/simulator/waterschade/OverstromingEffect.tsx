@@ -4,7 +4,7 @@ import { BufferAttribute, BufferGeometry, DoubleSide, type Light, type Mesh, Sha
 import { useHuis } from "@/huis3d/3d/IsoHouse3D";
 import { budget3D } from "@/huis3d/3d/bestanden";
 import { muurVan } from "@/huis3d/3d/interieur/plaatsing";
-import type { Wand } from "@/huis3d/woning";
+import { vrijeGevels, type Wand } from "@/huis3d/woning";
 import { FH } from "@/huis3d/maten";
 import { OVERSTROMING_EIND, overstromingTijdlijn } from "./plaatsing";
 import { MUUR_NAT_FRAG, REGEN_FRAG, REGEN_VERT, VLAK_VERT, VLOED_FRAG, WERELD_VERT } from "./shaders";
@@ -97,16 +97,24 @@ export default function OverstromingEffect({ reduced }: Props) {
   /* ── water: outside around the house, inside over the ground floor ── */
   /*
     Where the outer water may stand. The neighbours are part of the flat street picture, so
-    water anywhere they stand in front of would be painted over their roofs. Two areas are
-    safe: round the house (close on the left, a little more room on the right, a bit behind),
-    and everything in front of the row of houses, the front gardens and the whole street.
+    water anywhere they stand in front of would be painted over their roofs. Safe are: round
+    the house (beside it only on a free side: no strip where a neighbour is built against it),
+    everything in front of the row of houses (front gardens and the whole street), and, when a
+    side is free (semi-detached: the right, detached: both), the back garden, which the water
+    reaches by running down beside the house.
   */
   const vlak = useMemo(() => {
-    const rond = new Vector4(-1.5, -0.8, w + 1.3, l + 3);
+    const vrij = vrijeGevels(huis.woning);
+    const naarTuin = vrij.links || vrij.zij;
+    const rond = new Vector4(vrij.links ? -2.5 : -0.05, -0.8, vrij.zij ? w + 1.3 : w + 0.05, l + 3);
     const straat = new Vector4(-30, l + 0.8, w + 30, l + 16);
-    const x0 = straat.x, x1 = straat.z, z0 = rond.y, z1 = straat.w;
-    return { rond, straat, cx: (x0 + x1) / 2, cz: (z0 + z1) / 2, bx: x1 - x0, bz: z1 - z0 };
-  }, [w, l]);
+    // The garden behind the house; a terraced house's water stops at its own facades.
+    const tuin = naarTuin ? new Vector4(vrij.links ? -2.5 : 0.05, -9, vrij.zij ? w + 1.3 : w - 0.05, 0.5) : new Vector4(0, 0, 0, 0);
+    /** How far the front travels: from the street to the back of the garden, or to just behind the house. */
+    const loop = l + 14 + (naarTuin ? 9 : 3);
+    const x0 = straat.x, x1 = straat.z, z0 = naarTuin ? tuin.y : rond.y, z1 = straat.w;
+    return { rond, straat, tuin, loop, cx: (x0 + x1) / 2, cz: (z0 + z1) / 2, bx: x1 - x0, bz: z1 - z0 };
+  }, [huis.woning, w, l]);
   const vloed = useMemo(() => {
     const maak = (binnen: boolean) => new ShaderMaterial({
       vertexShader: WERELD_VERT, fragmentShader: VLOED_FRAG, transparent: true, depthWrite: false,
@@ -115,7 +123,7 @@ export default function OverstromingEffect({ reduced }: Props) {
         uBinnen: { value: binnen ? 1 : 0 }, uRegen: { value: 0 }, uLaag: { value: start.laag ? 1 : 0 }, uReik: { value: 0 },
         // Outside stops at the outer face of the walls; inside fills up to it.
         uHuis: { value: binnen ? new Vector4(0, 0, w, l) : new Vector4(-0.26, -0.26, w + 0.26, l + 0.26) },
-        uRond: { value: vlak.rond }, uStraat: { value: vlak.straat },
+        uRond: { value: vlak.rond }, uStraat: { value: vlak.straat }, uTuin: { value: vlak.tuin }, uLoop: { value: vlak.loop },
         uDeur: { value: deur },
       },
     });

@@ -133,7 +133,7 @@ export function overstromingTijdlijn(t: number) {
     /** How wet the ground outside is from the rain alone (0..1); it dries a little afterwards. */
     nat: ss(0.2, 1.6, t) * (1 - ss(12, 20, t) * 0.45),
     /** How far the water front has come from the street towards the house (0..1). */
-    buitenReik: ss(0.6, 4.2, t),
+    buitenReik: ss(0.6, 6, t),
     buitenPeil: buitenPeilOp(t), buitenMax: buitenPeilOp(tm), buitenHoogte: buitenHoogteOp(t),
     binnenPeil: binnenPeilOp(t), binnenMax: binnenPeilOp(tm), binnenHoogte: binnenHoogteOp(t),
     /** How high the walls inside are soaked (m): the highest water plus a bit that creeps up. */

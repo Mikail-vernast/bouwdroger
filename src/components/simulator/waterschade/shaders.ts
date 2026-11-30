@@ -272,8 +272,8 @@ void main() {
  * `uLaag` = 1 drops the finer ones on a slow device.
  */
 export const VLOED_FRAG = /* glsl */ `
-uniform float uTijd, uPeil, uMax, uNat, uZicht, uBinnen, uRegen, uLaag, uReik;
-uniform vec4 uHuis, uRond, uStraat;
+uniform float uTijd, uPeil, uMax, uNat, uZicht, uBinnen, uRegen, uLaag, uReik, uLoop;
+uniform vec4 uHuis, uRond, uStraat, uTuin;
 uniform vec2 uDeur;
 varying vec2 vXZ;
 ${RUIS}
@@ -292,7 +292,7 @@ void main() {
   float fijn = uLaag > 0.5 ? 0.0 : (ruis(p * 2.2 + 3.3) - 0.5) * 0.07;
   // Outside, water may stand round the house (uRond) and over the whole street in front
   // (uStraat); towards the edge of that area the ground rises, so it never ends in a straight line.
-  float rondOfStraat = max(binnenIn(p, uRond), binnenIn(p, uStraat));
+  float rondOfStraat = max(max(binnenIn(p, uRond), binnenIn(p, uStraat)), binnenIn(p, uTuin));
   // The drive on the right, between the house and the neighbour: the neighbour stands nearer
   // the camera and hides the ground behind it along the view, so the edge runs diagonally.
   float zij = min(binnenIn(p, vec4(uHuis.z, uHuis.w - 7.0, uHuis.z + 8.0, uHuis.w + 3.0)), ((p.y - uHuis.w) - (p.x - uHuis.z) + 4.5 + bobbel * 2.5) * 0.7);
@@ -306,7 +306,7 @@ void main() {
   float diep = uPeil - hoogte;
   // Outside the water arrives as a front rolling over the street towards the house, with a
   // ragged, foaming edge; behind it the level decides (so it drains from the high ground first).
-  float voor = uBinnen < 0.5 ? (uHuis.w + 14.0 - p.y) - uReik * 17.0 + bobbel * 2.2 + fijn * 6.0 : -1.0;
+  float voor = uBinnen < 0.5 ? (uHuis.w + 14.0 - p.y) - uReik * uLoop + bobbel * 2.2 + fijn * 6.0 : -1.0;
   float bereikt = ssOm(-0.35, 0.05, voor);
   float water = smoothstep(-0.015, 0.02, diep) * bereikt;
   float geweest = smoothstep(-0.06, 0.06, uMax - hoogte) * bereikt;
@@ -338,7 +338,9 @@ void main() {
     stroom = normalize(stroom - n * min(dot(stroom, n), 0.0) * bij + 1e-4);
     vaart += bij * 0.9;
   } else {
+    // Inside the water pours in at the front door: fast there, slowing as it spreads.
     stroom = normalize(p - uDeur + 1e-3);
+    vaart += 2.2 * exp(-length(p - uDeur) * 0.7);
   }
   // The surface is carried by the flow (a flow map): two copies of the same noise slide along
   // the flow, each restarting in turn and faded in while the other fades out, so the pattern
@@ -368,12 +370,21 @@ void main() {
   // Foam: clumps that drift with the water, thick where it piles up against the house and at
   // the front of the water, a thin scatter elsewhere. A bright wet line where it meets the ground.
   float kant = smoothstep(-0.015, 0.0, diep) * ssOm(0.0, 0.035, diep);
-  float tegenMuur = uBinnen < 0.5 ? ssOm(0.0, 1.2, dh) : 0.0;
+  // Outside it piles up against the facades; inside it laps against the walls all round.
+  float tegenMuur = uBinnen < 0.5 ? ssOm(0.0, 1.2, dh) : ssOm(0.0, 0.25, -dh) * 0.7;
   float plukken = smoothstep(0.4 - tegenMuur * 0.15, 0.75, klein * 0.6 + golf * 0.4);
   float schuimVoor = smoothstep(-1.2, -0.15, voor) * (0.6 + plukken * 0.6);
   float schuim = plukken * (tegenMuur * 0.85 + ssOm(0.0, 0.12, diep) * 0.6) * smoothstep(0.0, 0.05, diep) + schuimVoor;
   schuim = clamp(max(schuim, kant * 0.6), 0.0, 1.0);
   kleur = mix(kleur, vec3(0.82, 0.79, 0.70), schuim * 0.8);
+  if (uBinnen > 0.5) {
+    // Rings running out from the door while the water pours in, dying out as it spreads;
+    // and a foaming tongue at the door itself.
+    float r = length(p - uDeur);
+    float golven = smoothstep(0.75, 0.98, sin(r * 7.0 - uTijd * 6.0 + golf * 3.0) * 0.5 + 0.5) * exp(-r * 0.35) * uRegen;
+    kleur = mix(kleur, vec3(0.62, 0.6, 0.55), golven * 0.35);
+    kleur = mix(kleur, vec3(0.82, 0.79, 0.70), ssOm(0.4, 1.6, r) * plukken * 0.8 * water);
+  }
   float waterA = water * mix(0.4, uBinnen < 0.5 ? 0.92 : 0.9, smoothstep(0.0, uBinnen < 0.5 ? 0.18 : 0.1, diep));
   // In the drive the parked car is part of the flat picture: thinner water there, so it
   // stands in the flood instead of vanishing under it.
