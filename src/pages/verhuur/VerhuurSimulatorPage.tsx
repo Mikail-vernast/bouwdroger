@@ -373,7 +373,9 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
     setStap(n);
     setDeel(0);
     setToonPlan(false);
-    setActief(0);
+    // De verdieping die de bezoeker bij de ruimtes koos, blijft in beeld tot het droogplan;
+    // daar kiest de film. Terug naar het gelijkvloers liet zijn kamers boven verdwenen lijken.
+    if (n === 0 || n === 4) setActief(0);
     setSeg(0);
     setHandmatig(false);
     setFilmKlaar(false);
@@ -1085,7 +1087,9 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                 trappen={plan.trappen}
                 ramen={plan.ramen}
                 open={soort === "water" ? wsPlekken.length > 0 : (stap >= 2 && !(stap === 4 && filmKlaar)) || (stap === 1 && toonPlan)}
-                actief={soort === "water" ? wsVerd : stap === 4 ? toonVerd : stap === 1 ? verd : 0}
+                /* Vanaf de ruimtes blijft de verdieping in beeld die de bezoeker het laatst aanpaste of
+                   bekeek; terug naar het gelijkvloers liet zijn kamers boven verdwenen lijken. */
+                actief={soort === "water" ? wsVerd : stap === 4 ? toonVerd : stap >= 1 ? verd : 0}
                 plaatsingen={filmKlaar ? GEEN_PLAATSINGEN : plaatsingen}
                 werkend={stap === 4 && !!resultaat && !filmKlaar}
                 materiaal={stap === 4 && filmKlaar ? { ...materiaal, vocht: 0 } : materiaal}
