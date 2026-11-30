@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Kamer } from "@/huis3d/woning";
 import {
-  AFVOER_DUUR, BED_TOP, DAK_EIND, DAK_OPEN, DAK_STRAAL, PAN_LOS, SPLIJT_AF, afvoerStap, bedAs, bedOnderGat, dakGat, dakTijdlijn, dakVlak, landing, opDak, vrijPunt, zichtbareVloer,
+  AFVOER_DUUR, BED_TOP, dakHerstel, DAK_EIND, DAK_OPEN, DAK_STRAAL, PAN_LOS, SPLIJT_AF, afvoerStap, bedAs, bedOnderGat, dakGat, dakTijdlijn, dakVlak, landing, opDak, vrijPunt, zichtbareVloer,
 } from "@/components/simulator/waterschade/plaatsing";
 
 const kamer = (id: string, naam: string, x: number, z: number, w: number, l: number, verdieping = 1, soort?: Kamer["soort"]): Kamer =>
@@ -174,5 +174,17 @@ describe("afvoerStap", () => {
     expect(w).toBe(1);
     expect(afvoerStap(1, 0, 0.05, false)).toBeLessThan(1);
     expect(afvoerStap(0.4, 1, 0.05, true)).toBe(1);
+  });
+});
+
+describe("dakHerstel", () => {
+  it("closes the underlay first, lays every tile, lowest first, and only then stops the water", () => {
+    const n = 14;
+    expect(dakHerstel(0.2).onderdak).toBe(1);
+    expect(dakHerstel(0.2, 0, n).pan).toBe(0);
+    for (let nr = 0; nr < n; nr++) expect(dakHerstel(1, nr, n).pan).toBe(1);
+    expect(dakHerstel(0.5, 0, n).pan).toBeGreaterThan(dakHerstel(0.5, n - 1, n).pan);
+    expect(dakHerstel(0.84).dicht).toBe(0);
+    expect(dakHerstel(1).dicht).toBe(1);
   });
 });

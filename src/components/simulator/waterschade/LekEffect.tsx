@@ -5,7 +5,7 @@ import {
 } from "three";
 import { useHuis } from "@/huis3d/3d/IsoHouse3D";
 import { budget3D } from "@/huis3d/3d/bestanden";
-import { BARST, LEK_DROOG, afvoerStap, lekKamer, lekPlek, lekTijdlijn } from "./plaatsing";
+import { BARST, LEK_DROOG, LEK_HERSTEL, LEK_HERSTEL_DUUR, afvoerStap, lekKamer, lekPlek, lekTijdlijn, stapNaar } from "./plaatsing";
 import { GAT_FRAG, PLAS_FRAG, STRAAL_FRAG, STRAAL_VERT, STROOM_FRAG, VLAK_VERT, VLEK_FRAG } from "./shaders";
 
 /*
@@ -15,8 +15,9 @@ import { GAT_FRAG, PLAS_FRAG, STRAAL_FRAG, STRAAL_VERT, STROOM_FRAG, VLAK_VERT, 
   and behind it you see the brick, two copper pipes (hot and cold) with a brass tee and the
   riser to the shower. The lower pipe is split. Water sprays out of the crack, runs down the
   wall in rivulets, and a puddle spreads over the floor while the wall soaks up around the
-  hole and from the floor. After a few seconds the jet settles into a steady flow (or stops,
-  once the leak is repaired); the damage stays.
+  hole and from the floor. After a few seconds the jet settles into a steady flow. Once the
+  visitor says the leak is repaired, a stainless repair clamp slides over the split and closes:
+  the jet loses its pressure and dies, the last water runs off; the damage stays.
 
   Everything is drawn in the wall's own frame (muurVan: x along the wall, y up from the
   floor, z into the room, z = 0 the painted face), so the hole sits in the wall instead of
@@ -67,7 +68,12 @@ function rafel(rx: number, ry: number, n: number, zaad: number, jag: number): Ve
 
 interface Brok { p0: Vector3; v: Vector3; maat: number; tl: number; spin: Vector3; kleur: Color }
 
+/** The repair clamp: radius over the pipe, length along it, and how far in front it starts. */
+const KLEM_R = PIJP_R * 1.75, KLEM_L = 0.085, KLEM_VAN = 0.14;
+const ss = (a: number, b: number, x: number) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+
 interface Props {
+  /** The leak is repaired: once the burst has been shown, a clamp closes the split and the water stops. */
   hersteld: boolean;
   /** No water standing any more: once the puddle has spread, it is taken away; the damage stays. */
   droog: boolean;
@@ -113,6 +119,8 @@ export default function LekEffect({ hersteld, droog, reduced }: Props) {
   const koper = useMemo(() => new MeshStandardMaterial({ color: "#c98552", metalness: 0.7, roughness: 0.28 }), []);
   const messing = useMemo(() => new MeshStandardMaterial({ color: "#c9a659", metalness: 0.75, roughness: 0.3 }), []);
   const scheur = useMemo(() => new MeshStandardMaterial({ color: "#3a2416", metalness: 0.3, roughness: 0.7 }), []);
+  const inox = useMemo(() => new MeshStandardMaterial({ color: "#d4d8dc", metalness: 0.9, roughness: 0.22 }), []);
+  const rubber = useMemo(() => new MeshStandardMaterial({ color: "#1c1c1e", roughness: 0.8 }), []);
 
   /* ── shaders ── */
   const mats = useMemo(() => {
@@ -150,7 +158,7 @@ export default function LekEffect({ hersteld, droog, reduced }: Props) {
     },
   })), []);
   useEffect(() => () => { buis.dispose(); straalMats.forEach((m) => m.dispose()); }, [buis, straalMats]);
-  useEffect(() => () => { lip.dispose(); [...lipMats, koper, messing, scheur].forEach((m) => m.dispose()); }, [lip, lipMats, koper, messing, scheur]);
+  useEffect(() => () => { lip.dispose(); [...lipMats, koper, messing, scheur, inox, rubber].forEach((m) => m.dispose()); }, [lip, lipMats, koper, messing, scheur, inox, rubber]);
 
   /* ── spray: one instanced mesh, simple ballistics, in the wall's frame ── */
   const aantal = budget3D() === "meteen" ? 80 : 30;
@@ -202,6 +210,11 @@ export default function LekEffect({ hersteld, droog, reduced }: Props) {
   const t0 = useRef<number | null>(null);
   const kapot = useRef<Group>(null);
   const vlekRef = useRef<Group>(null);
+  const klemVoor = useRef<Group>(null);
+  const klemAchter = useRef<Group>(null);
+  /** How far the repair has come (0..1): the clamp in place and closed, the water stopped. */
+  const fix = useRef(0);
+  useEffect(() => { invalidate(); }, [hersteld, invalidate]);
 
   /** How far the standing water has been taken away (0..1), see afvoerStap. */
   const weg = useRef(0);
@@ -214,8 +227,23 @@ export default function LekEffect({ hersteld, droog, reduced }: Props) {
     if (zicht <= 0) t0.current = null;
     else if (t0.current === null) t0.current = performance.now();
     const t = reduced ? 20 : t0.current === null ? 0 : (performance.now() - t0.current) / 1000;
-    const { straal, loop, plas, muur } = lekTijdlijn(t, hersteld);
+    // The damage follows the unrepaired leak; the repair only takes the pressure away.
+    const { straal: straalLos, loop, plas, muur } = lekTijdlijn(t, false);
     const open = zicht > 0 && t >= BARST;
+    fix.current = stapNaar(fix.current, hersteld && open && t >= LEK_HERSTEL ? 1 : 0, delta, LEK_HERSTEL_DUUR, reduced);
+    // Beats: the clamp comes in (0 → 0.45), closes and is tightened (0.45 → 0.7); the pressure
+    // drops as it closes, the last water runs off the wall after (to 1).
+    const aan = ss(0, 0.45, fix.current), dicht = ss(0.4, 0.7, fix.current);
+    const straal = straalLos * (1 - dicht);
+    const nastroom = 1 - ss(0.55, 1, fix.current);
+    if (klemVoor.current) {
+      klemVoor.current.visible = fix.current > 0.001;
+      klemVoor.current.position.z = PIJP_Z + KLEM_VAN * (1 - aan);
+      klemVoor.current.rotation.x = (1 - aan) * 0.6;
+      // A little pop as it snaps shut.
+      klemVoor.current.scale.setScalar(1 + 0.12 * Math.sin(Math.PI * ss(0.42, 0.62, fix.current)));
+    }
+    if (klemAchter.current) klemAchter.current.visible = aan > 0.6;
 
     weg.current = afvoerStap(weg.current, droog && t >= LEK_DROOG ? 1 : 0, delta, reduced);
     mats.plas.uniforms.uGroei.value = plas;
@@ -226,7 +254,7 @@ export default function LekEffect({ hersteld, droog, reduced }: Props) {
     mats.vlek.uniforms.uGroei.value = muur;
     mats.vlek.uniforms.uZicht.value = open ? zicht : 0;
     mats.stroom.uniforms.uTijd.value = reduced ? 3 : t;
-    mats.stroom.uniforms.uSterk.value = Math.max(straal, hersteld ? 0 : 0.35) * loop;
+    mats.stroom.uniforms.uSterk.value = Math.max(straal, 0.35 * nastroom) * loop;
     mats.stroom.uniforms.uReik.value = loop;
     mats.stroom.uniforms.uZicht.value = zicht;
     mats.gat.uniforms.uNat.value = muur;
@@ -365,6 +393,37 @@ export default function LekEffect({ hersteld, droog, reduced }: Props) {
             <mesh position={[SCHEUR_X, KOUD_Y, PIJP_Z]} rotation={langs} material={scheur}>
               <cylinderGeometry args={[PIJP_R * 1.12, PIJP_R * 1.12, 0.028, 14]} />
             </mesh>
+            {/*
+              the repair clamp: the back half behind the pipe, the front half slides in from the
+              room and closes over the split, with a rubber lining and two bolted lugs
+            */}
+            <group ref={klemAchter} position={[SCHEUR_X, KOUD_Y, PIJP_Z]} rotation={langs} visible={false}>
+              <mesh material={inox}>
+                <cylinderGeometry args={[KLEM_R, KLEM_R, KLEM_L, 18, 1, true, Math.PI / 2, Math.PI]} />
+              </mesh>
+            </group>
+            <group ref={klemVoor} position={[SCHEUR_X, KOUD_Y, PIJP_Z]} visible={false}>
+              <group rotation={langs}>
+                <mesh material={inox} castShadow>
+                  <cylinderGeometry args={[KLEM_R, KLEM_R, KLEM_L, 18, 1, false, -Math.PI / 2, Math.PI]} />
+                </mesh>
+                <mesh material={rubber}>
+                  <cylinderGeometry args={[KLEM_R * 0.92, KLEM_R * 0.92, KLEM_L * 1.04, 18, 1, true, -Math.PI / 2, Math.PI]} />
+                </mesh>
+              </group>
+              {[1, -1].map((kant) => (
+                <group key={kant} position={[0, kant * (KLEM_R + 0.007), 0.002]}>
+                  <mesh material={inox}>
+                    <boxGeometry args={[KLEM_L * 0.9, 0.012, 0.02]} />
+                  </mesh>
+                  {[-0.02, 0.02].map((x) => (
+                    <mesh key={x} position={[x, kant * 0.007, 0]} material={inox}>
+                      <cylinderGeometry args={[0.0055, 0.0055, 0.01, 6]} />
+                    </mesh>
+                  ))}
+                </group>
+              ))}
+            </group>
             {/* water running down the wall from the bottom of the hole */}
             <mesh position={[SCHEUR_X, -GAT_Y + (GAT_Y - 0.16) / 2, LIP + 0.004]} material={mats.stroom} renderOrder={3}>
               <planeGeometry args={[0.55, GAT_Y - 0.16]} />

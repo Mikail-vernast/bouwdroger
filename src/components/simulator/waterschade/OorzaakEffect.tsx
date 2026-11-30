@@ -16,6 +16,7 @@ import OverstromingEffect from "./OverstromingEffect";
 
 export interface OorzaakEffectProps {
   oorzaak: Keuze["oorzaak"] | null;
+  /** The leak or the cause is repaired: the effect shows the defect put right (lek, dak). */
   hersteld: boolean;
   /**
    * The visitor answered "no water standing any more": once the animation's water has come, the
@@ -31,6 +32,6 @@ export default function OorzaakEffect({ oorzaak, hersteld, droog, dak }: Oorzaak
   if (oorzaak === "lek") return <LekEffect hersteld={hersteld} droog={droog} reduced={reduced} />;
   if (oorzaak === "overstroming") return <OverstromingEffect droog={droog} reduced={reduced} />;
   if (oorzaak === "bluswater") return <BluswaterEffect droog={droog} reduced={reduced} />;
-  if (oorzaak === "dak") return <DakEffect reduced={reduced} dak={dak} droog={droog} />;
+  if (oorzaak === "dak") return <DakEffect reduced={reduced} dak={dak} droog={droog} hersteld={hersteld} />;
   return null;
 }

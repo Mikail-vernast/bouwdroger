@@ -552,7 +552,38 @@ export const AFVOER_DUUR = 1.8;
  * reversible: "Nee" drains it, "Ja" again brings it back; the shaders ease it.
  */
 export function afvoerStap(nu: number, doel: number, dt: number, direct: boolean): number {
+  return stapNaar(nu, doel, dt, AFVOER_DUUR, direct);
+}
+
+/** One step of `dt` seconds of a value 0..1 that moves linearly to `doel` in `duur` seconds. */
+export function stapNaar(nu: number, doel: number, dt: number, duur: number, direct: boolean): number {
   if (direct) return doel;
-  const stap = Math.min(dt, 0.1) / AFVOER_DUUR;
+  const stap = Math.min(dt, 0.1) / duur;
   return doel > nu ? Math.min(doel, nu + stap) : Math.max(doel, nu - stap);
+}
+
+/*
+  "Is the leak or the cause repaired? Yes": once the damage has been shown, the defect itself is
+  put right in the picture (a repair clamp round the split pipe, new tiles in the roof) and the
+  water stops coming. A value 0..1 per effect, stepped with stapNaar, so switching the answer back
+  undoes it; the damage the water did stays either way.
+*/
+/** The leak: when the clamp may come (seconds after the house opened), and how long it takes. */
+export const LEK_HERSTEL = 5.5, LEK_HERSTEL_DUUR = 1.6;
+/** The roof: when the repair may start (the bed is soaked by then), and how long it takes. */
+export const DAK_HERSTEL = DAK_STRAAL + 3.2, DAK_HERSTEL_DUUR = 2.6;
+
+/**
+ * The roof repair at `k` (0..1): first the underlay is closed (0 → 0.2), then the new tiles drop
+ * into place one by one, lowest row first as a roofer lays them (0.2 → 0.9), then the water stops.
+ * `nr` of `n` tiles: how far that tile has dropped (0 = not there yet, 1 = in place).
+ */
+export function dakHerstel(k: number, nr = 0, n = 1) {
+  const begin = 0.2 + (0.7 * nr) / Math.max(1, n), duur = Math.min(Math.max(0.08, 1.54 / Math.max(1, n)), 1 - begin);
+  return {
+    onderdak: ss(0, 0.2, k),
+    pan: ss(begin, begin + duur, k),
+    /** The water through the hole stops once the last tile is on. */
+    dicht: ss(0.85, 1, k),
+  };
 }

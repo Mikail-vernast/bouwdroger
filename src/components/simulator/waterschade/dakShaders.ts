@@ -13,12 +13,14 @@ import { RUIS } from "./shaders";
  * the counter battens along the rafters and the tile battens across, a tear in the underlay
  * (wet insulation behind it), and rain water running into it. The tile above a missing one
  * throws a shadow into the hole; the tile below shows its broken edge.
+ * `uWeg[k].w` 1: that tile has been put back (the repair): the hole is gone there. `uHerstel`
+ * 0..1 closes the tear in the underlay first, as the roofer does before laying new tiles.
  * When the house splits open, `uKnip` (x, side) keeps only one side of the split: side 1 the part
  * at x < knip (it stays standing), -1 the part beyond it (it lifts away with the roof), 0 all of it.
  * `uSoort` 1 (zinc, a flat roof) shows a plywood deck instead of battens.
  */
 export const DAK_FRAG = /* glsl */ `
-uniform float uTijd, uNat, uInloop, uZicht, uSoort, uX0;
+uniform float uTijd, uNat, uInloop, uZicht, uSoort, uX0, uHerstel;
 uniform vec2 uMaat, uCel, uMidden, uKnip;
 uniform vec4 uWeg[24];
 varying vec2 vUv;
@@ -26,7 +28,7 @@ ${RUIS}
 float weg(vec2 c) {
   for (int k = 0; k < 24; k++) {
     vec4 e = uWeg[k];
-    if (e.z > 0.0 && e.z <= uTijd && abs(e.x - c.x) < 0.5 && abs(e.y - c.y) < 0.5) return 1.0;
+    if (e.z > 0.0 && e.z <= uTijd && e.w < 0.5 && abs(e.x - c.x) < 0.5 && abs(e.y - c.y) < 0.5) return 1.0;
   }
   return 0.0;
 }
@@ -45,7 +47,7 @@ void main() {
     vec3 k = vec3(0.07, 0.078, 0.088) * (0.7 + 0.6 * plooi);
     // A tear in it near the middle of the hole: the roof space below, wet yellow insulation.
     float rafel = (fbm(p * 7.0) - 0.5) * 0.16;
-    float scheur = ssOm(0.2, 0.25, length((p - uMidden - vec2(0.04, 0.05)) * vec2(0.9, 1.3)) + rafel);
+    float scheur = ssOm(0.2, 0.25, length((p - uMidden - vec2(0.04, 0.05)) * vec2(0.9, 1.3)) + rafel) * (1.0 - uHerstel);
     vec3 wol = mix(vec3(0.035, 0.03, 0.025), vec3(0.62, 0.5, 0.24), smoothstep(0.35, 0.7, fbm(p * 12.0)));
     k = mix(k, wol, scheur);
     if (uSoort > 0.5) k = mix(vec3(0.34, 0.26, 0.17) * (0.75 + 0.4 * fbm(p * vec2(1.5, 12.0))), wol, scheur);
