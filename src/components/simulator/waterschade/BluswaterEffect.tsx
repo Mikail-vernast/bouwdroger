@@ -48,7 +48,9 @@ export default function BluswaterEffect({ reduced, droog }: Props) {
   const dpr = useThree((st) => st.viewport.dpr);
   const { w, l, yf } = huis;
 
-  const plek = useMemo(() => brandPlek(huis.kamers, huis.ramen, w, l), [huis.kamers, huis.ramen, w, l]);
+  // The fire burns on the storey the house shows: the one the visitor ticked (waterschadeScene.ts).
+  const verd = huis.act;
+  const plek = useMemo(() => brandPlek(huis.kamers, huis.ramen, w, l, verd), [huis.kamers, huis.ramen, w, l, verd]);
   const laag = useMemo(() => budget3D() !== "meteen" || gl.domElement.clientWidth < 700, [gl]);
 
   /*
@@ -118,7 +120,7 @@ export default function BluswaterEffect({ reduced, droog }: Props) {
   /* ── the facade: the windows of the burning room glow, the soot plume above the broken one ── */
   const ramen = useMemo(() => {
     const kamerId = plek?.kamer.id;
-    return huis.ramen.filter((r) => r.verdieping === 0 && (r.gevel === "voor" || r.gevel === "zij")).map((r, i) => {
+    return huis.ramen.filter((r) => r.verdieping === verd && (r.gevel === "voor" || r.gevel === "zij")).map((r, i) => {
       const [x, z] = raamMidden(r, w, l, T - 0.115);
       const brand = r.kamer === kamerId;
       const hoofd = !!plek?.ramen.includes(r);
@@ -136,7 +138,7 @@ export default function BluswaterEffect({ reduced, droog }: Props) {
   useEffect(() => () => ramen.forEach((r) => r.mat.dispose()), [ramen]);
 
   const gevelRoet = useMemo(() => {
-    const h = huis.lagen * 2.9 - raam.boven + 0.2;
+    const h = (huis.lagen - verd) * 2.9 - raam.boven + 0.2;
     const b = Math.max(raam.breed * 2.4, 2.4);
     const mat = new ShaderMaterial({
       vertexShader: VLAK_VERT, fragmentShader: GEVEL_ROET_FRAG, transparent: true, depthWrite: false,
@@ -152,8 +154,8 @@ export default function BluswaterEffect({ reduced, droog }: Props) {
   const muren = useMemo(() => {
     if (!plek) return [];
     const [bx, bz] = plek.bron;
-    const deuren = huis.openingen.filter((o) => o.verdieping === 0);
-    return huis.kamers.filter((k) => k.verdieping === 0).flatMap((k) => WANDEN.map((wand) => {
+    const deuren = huis.openingen.filter((o) => o.verdieping === verd);
+    return huis.kamers.filter((k) => k.verdieping === verd).flatMap((k) => WANDEN.map((wand) => {
       const m = muurVan(k, wand, w, l);
       const brand = k.id === plek.kamer.id;
       const langsX = wand === "achter" || wand === "voor";
@@ -163,7 +165,7 @@ export default function BluswaterEffect({ reduced, droog }: Props) {
         .filter((o) => (o.as === "x") === langsX && Math.abs(o.vast - lijn) < 0.2)
         .map((o) => { const [a, b] = [naarU(o.van), naarU(o.tot)]; return new Vector4(Math.min(a, b), Math.max(a, b), -1, 2.3); });
       for (const r of huis.ramen) {
-        if (r.verdieping !== 0 || r.kamer !== k.id || GEVEL_VAN[wand] !== r.gevel) continue;
+        if (r.verdieping !== verd || r.kamer !== k.id || GEVEL_VAN[wand] !== r.gevel) continue;
         const [a, b] = [naarU(r.van), naarU(r.tot)];
         gaten.push(new Vector4(Math.min(a, b), Math.max(a, b), r.onder, r.boven));
       }
@@ -353,7 +355,7 @@ export default function BluswaterEffect({ reduced, droog }: Props) {
     });
     zet(stromen.straal, B.straal, refs.straal);
     zet(stromen.spat, B.straal * (1 - open), refs.spat);
-    const binnenZicht = huis.act === 0 && open > 0.5;
+    const binnenZicht = huis.act === verd && open > 0.5;
     zet(stromen.damp, binnenZicht ? B.damp * 0.7 : 0, refs.damp);
 
     // The windows: fire behind them, then soot.

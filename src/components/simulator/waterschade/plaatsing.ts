@@ -169,7 +169,7 @@ export interface BrandPlek {
 }
 
 /** Rooms a fire believably starts in, in the order we show it: the living room, at the front. */
-const BRAND_KAMERS = ["Leefruimte", "Keuken", "Bureau", "Berging", "Wasplaats"];
+const BRAND_KAMERS = ["Leefruimte", "Keuken", "Slaapkamer", "Bureau", "Zolder", "Berging", "Wasplaats"];
 
 /** The window's centre on the ground plan (x, z), on the outer face of its facade. */
 export function raamMidden(r: Raam, w: number, l: number, buiten = 0): [number, number] {
@@ -181,16 +181,17 @@ export function raamMidden(r: Raam, w: number, l: number, buiten = 0): [number, 
 }
 
 /**
- * The fire plays on the ground floor, behind the front windows, so the flames are seen coming
- * out before the house opens: the living room first. A front window beats one in the right
- * facade; a room without a window in view only when no room has one.
+ * The fire plays on storey `verdieping` (the ground floor unless the visitor ticked another),
+ * behind the front windows, so the flames are seen coming out before the house opens: the living
+ * room first. A front window beats one in the right facade; a room without a window in view only
+ * when no room has one.
  */
-export function brandPlek(kamers: Kamer[], ramen: Raam[], w: number, l: number): BrandPlek | null {
-  const beneden = kamers.filter((k) => k.verdieping === 0 && k.soort !== "circulatie");
+export function brandPlek(kamers: Kamer[], ramen: Raam[], w: number, l: number, verdieping = 0): BrandPlek | null {
+  const beneden = kamers.filter((k) => k.verdieping === verdieping && k.soort !== "circulatie");
   if (!beneden.length) return null;
   const opp = (r: Raam) => (r.tot - r.van) * (r.boven - r.onder);
   const zichtbaar = (k: Kamer) => ramen
-    .filter((r) => r.verdieping === 0 && r.kamer === k.id && (r.gevel === "voor" || r.gevel === "zij"))
+    .filter((r) => r.verdieping === verdieping && r.kamer === k.id && (r.gevel === "voor" || r.gevel === "zij"))
     .sort((a, b) => (a.gevel === "voor" ? 0 : 1) - (b.gevel === "voor" ? 0 : 1) || opp(b) - opp(a));
   const inZicht = (k: Kamer) => zichtbaar(k)[0] ?? null;
   const rang = (k: Kamer) => { const i = BRAND_KAMERS.indexOf(k.naam); return i < 0 ? BRAND_KAMERS.length : i; };
