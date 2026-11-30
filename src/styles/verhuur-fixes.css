@@ -600,8 +600,9 @@
   .vh-pkg .pgrid {
     gap: 14px;
   }
+  /* Op gsm geen label boven de foto's: de pakketfoto draagt dezelfde kop al. */
   .vh-pkg .pchip {
-    margin-bottom: 14px;
+    display: none;
   }
   .vh-pkg .pinfo {
     padding: 22px 20px 20px;
