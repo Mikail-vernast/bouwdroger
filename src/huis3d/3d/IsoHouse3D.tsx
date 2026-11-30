@@ -779,6 +779,13 @@ export interface HuisInfo {
   open: { readonly current: number };
   /** Where the camera moves in on, set by a layer (the damp, the works); null = the whole storey. */
   brandpunt: { current: Brandpunt | null };
+  /**
+   * Where the lid splits, set by a layer (world x); null = the whole lid lifts. With a split only
+   * the part on the camera's side of it (towards the near side facade) opens: there the roof
+   * lifts and fades and the facades are cut, while beyond it the roof and the facades stay
+   * standing, whole. The storeys above the active one go with the opening part only.
+   */
+  splijt: { current: number | null };
   assen: Assen;
   kamers: Kamer[]; openingen: Opening[]; ramen: Raam[]; trappen: Trap[];
   /** The furniture on the active storey (empty until the interior has loaded). */
@@ -845,21 +852,28 @@ function Scene(props: SceneProps) {
     snij.boven.constant = -(yfAct + HC);
   }, [snij, yfAct]);
 
+  // The split (HuisInfo.splijt): `weg` keeps the opening part, `blijf` the part that stays standing.
+  // Without a split `weg` lies far away and keeps everything.
+  const splijtVlak = useMemo(() => ({ weg: new Plane(new Vector3(1, 0, 0), 1e5), blijf: new Plane(new Vector3(-1, 0, 0), 0) }), []);
+
   // Vier materiaalsets: vast, vervagend, onder de snede, boven de snede.
   const nat = useMemo(maakNat, []);
   const sets = useMemo(() => {
     const vast = maakMaterialen(texturen, STANDAARD_MATERIAAL);
     const uit = {
       vast,
-      vaag: afgeleid(vast, (m) => { m.transparent = true; }),
+      vaag: afgeleid(vast, (m) => { m.clippingPlanes = [splijtVlak.weg]; m.clipShadows = true; m.transparent = true; }),
       onder: afgeleid(vast, (m) => { m.clippingPlanes = [snij.onder]; m.clipShadows = true; }),
-      boven: afgeleid(vast, (m) => { m.clippingPlanes = [snij.boven]; m.clipShadows = true; m.transparent = true; }),
+      boven: afgeleid(vast, (m) => { m.clippingPlanes = [snij.boven, splijtVlak.weg]; m.clipShadows = true; m.transparent = true; }),
+      // Beyond a split: the roof, and the facades above the cut, standing as they are.
+      dakBlijf: afgeleid(vast, (m) => { m.clippingPlanes = [splijtVlak.blijf]; m.clipShadows = true; }),
+      gevelBlijf: afgeleid(vast, (m) => { m.clippingPlanes = [snij.boven, splijtVlak.blijf]; m.clipShadows = true; }),
       // The live street: faded in only while the street picture is away (a turn, or not loaded yet).
       omgeving: afgeleid(vast, (m) => { m.transparent = true; m.opacity = 0; }),
     };
     for (const set of Object.values(uit)) natPatchSet(set, nat);
     return uit;
-  }, [texturen, snij, nat]);
+  }, [texturen, snij, splijtVlak, nat]);
   useEffect(() => () => {
     for (const s of Object.values(sets)) for (const m of s.values()) m.dispose();
   }, [sets]);
@@ -1088,6 +1102,8 @@ function Scene(props: SceneProps) {
     });
   }, [plaatsingen, meubelsIn, meubelVakken, laagKamersAct]);
   const dakRef = useRef<Group>(null);
+  const dakBlijfRef = useRef<Group>(null);
+  const gevelBlijfRef = useRef<Group>(null);
   const binnenRef = useRef<Group>(null);
   const bladenRef = useRef<Group>(null);
   const actKamers = laagKamersAct;
@@ -1223,8 +1239,9 @@ function Scene(props: SceneProps) {
   // Hoe ver de woning opengewerkt is (0..1), voor de voorgrond van de straat.
   const openStand = useMemo(() => ({ get current() { return anim.current.o.nu; } }), [anim]);
   const brandpunt = useRef<Brandpunt | null>(null);
+  const splijt = useRef<number | null>(null);
   const focus = useRef<Focus>({ t: 0, c: new Vector3(), ex: 1, ey: 1 });
-  const huisInfo = useMemo<HuisInfo>(() => ({ woning, w, l, lagen, act, yf: yfAct, hoek, open: openStand, brandpunt, assen, kamers, openingen, ramen, trappen, meubels }),
+  const huisInfo = useMemo<HuisInfo>(() => ({ woning, w, l, lagen, act, yf: yfAct, hoek, open: openStand, brandpunt, splijt, assen, kamers, openingen, ramen, trappen, meubels }),
     [woning, w, l, lagen, act, yfAct, hoek, openStand, assen, kamers, openingen, ramen, trappen, meubels]);
   const v = useMemo(() => new Vector3(), []);
 
@@ -1339,7 +1356,9 @@ function Scene(props: SceneProps) {
     G.kaderNu = dk;
     // In the cellar the frame reaches down to the soil under its floor.
     const opn = kader(wNu, l, Math.min(0, camA * (FH + 0.6)), camA * FH + SLAB + H + 0.4, 1.3, 0, 0, assen);
-    const k0 = { cx: dk.cx + (opn.cx - dk.cx) * camT, cy: dk.cy + (opn.cy - dk.cy) * camT, ex: dk.ex + (opn.ex - dk.ex) * camT, ey: dk.ey + (opn.ey - dk.ey) * camT };
+    // A split house keeps its roof standing: the frame stays on the whole house.
+    const camO = splijt.current === null ? camT : 0;
+    const k0 = { cx: dk.cx + (opn.cx - dk.cx) * camO, cy: dk.cy + (opn.cy - dk.cy) * camO, ex: dk.ex + (opn.ex - dk.ex) * camO, ey: dk.ey + (opn.ey - dk.ey) * camO };
     const focusBeweegt = volgFocus(focus.current, brandpunt.current, k0, assen, delta);
     const k = mengFocus(k0, focus.current, assen);
 
@@ -1386,6 +1405,16 @@ function Scene(props: SceneProps) {
     const rit = (G.vanLagen - lagen) * FH * (1 - b);
     const sprong = G.nieuwDak ? 6 * Math.pow(1 - b, 2) : Math.sin(Math.PI * b) * 1.4 * (G.vanLagen !== lagen && !G.typeWissel ? 1 : 0);
     if (dakRef.current) { dakRef.current.position.y = lift * 1.3 + rit + sprong; dakRef.current.visible = zicht > 0.01; }
+    // A split: the opening side is the one towards the near side facade.
+    const xs = splijt.current;
+    const naarRechts = hoek.zij === "rechts" ? 1 : -1;
+    if (xs === null) { splijtVlak.weg.normal.set(1, 0, 0); splijtVlak.weg.constant = 1e5; }
+    else {
+      splijtVlak.weg.normal.set(naarRechts, 0, 0); splijtVlak.weg.constant = -naarRechts * xs;
+      splijtVlak.blijf.normal.set(-naarRechts, 0, 0); splijtVlak.blijf.constant = naarRechts * xs;
+    }
+    if (dakBlijfRef.current) { dakBlijfRef.current.position.y = rit + sprong; dakBlijfRef.current.visible = xs !== null; }
+    if (gevelBlijfRef.current) gevelBlijfRef.current.visible = xs !== null;
     const nuTransparant = zicht < 0.999;
     for (const m of vaagMats) {
       m.opacity = zicht;
@@ -1422,7 +1451,9 @@ function Scene(props: SceneProps) {
       v.copy(p).project(cam);
       const x = ((v.x + 1) / 2) * size.width, y = ((1 - v.y) / 2) * size.height;
       el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%)`;
-      el.style.opacity = String(o * wg);
+      // A room under the roof that stays standing at a split is out of sight: so is its name.
+      const onder = xs !== null && naarRechts * (p.x - xs) < 0;
+      el.style.opacity = onder ? "0" : String(o * wg);
     });
 
     const beweegt = focusBeweegt || vervaagStraten() || draait || (straatHoek.current !== 0 && straatHoek.current !== 1) || G.wNu !== w || [A.o, A.cam, A.act, G.bouw, G.wand].some((tw) => tw.start < 0 || tw.nu !== tw.naar);
@@ -1504,6 +1535,9 @@ function Scene(props: SceneProps) {
       {/* voor- en zijgevel staan aan de zonkant: hun schaduw valt alleen naar binnen, als een band over de vloer */}
       <Meshes geos={geo.gevel} mats={sets.onder} schaduw={false} />
       <Meshes geos={geo.gevel} mats={sets.boven} schaduw={false} />
+      <group ref={gevelBlijfRef} visible={false}>
+        <Meshes geos={geo.gevel} mats={sets.gevelBlijf} schaduw={false} />
+      </group>
       <group ref={binnenRef} position={[0, yfAct, 0]}>
         {/* binnenwanden en deuren werpen geen schaduw: in een opengewerkte laag lazen die als vlekken op de vloer */}
         <Meshes geos={geo.binnen} mats={sets.vast} schaduw={false} />
@@ -1516,6 +1550,9 @@ function Scene(props: SceneProps) {
       </group>
       <group ref={dakRef}>
         <Meshes geos={geo.dak} mats={sets.vaag} />
+      </group>
+      <group ref={dakBlijfRef} visible={false}>
+        <Meshes geos={geo.dak} mats={sets.dakBlijf} />
       </group>
 
       {actKamers.length > 0 && (

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Kamer } from "@/huis3d/woning";
 import {
-  DAK_EIND, DAK_INSTORT, DAK_OPEN, PAN_LOS, dakGat, dakTijdlijn, dakVlak, landing, opDak, vrijPunt, zichtbareVloer,
+  DAK_EIND, DAK_OPEN, DAK_STRAAL, PAN_LOS, SPLIJT_AF, dakGat, dakTijdlijn, dakVlak, landing, opDak, vrijPunt, zichtbareVloer,
 } from "@/components/simulator/waterschade/plaatsing";
 
 const kamer = (id: string, naam: string, x: number, z: number, w: number, l: number, verdieping = 1, soort?: Kamer["soort"]): Kamer =>
@@ -60,12 +60,14 @@ describe("dakGat", () => {
     expect(x).toBeLessThanOrEqual(k.x + k.w);
   });
 
-  it("keeps a patch of roof round the hole for the cutaway", () => {
-    const [x0, x1, s0, s1] = gat.vak;
-    expect(x0).toBeLessThan(gat.x - 0.5);
-    expect(x1).toBeGreaterThan(gat.x + 0.5);
-    expect(s0).toBeLessThan(gat.s - 0.5);
-    expect(s1).toBeGreaterThan(gat.s + 0.5);
+  it("splits the house just past the hole on the camera's side, through the room, so the hole stays on the standing roof", () => {
+    expect(gat.splijt).toBeCloseTo(gat.x + SPLIJT_AF, 5);
+    const k = gat.kamer!;
+    expect(gat.splijt).toBeLessThan(k.x + k.w - 0.5);
+    // Most of the roof stays standing: the hole is in the front room on the open side.
+    expect(gat.splijt).toBeGreaterThan(W / 2);
+    // Seen from the front left, it splits on the left of the hole.
+    expect(dakGat(v, kamers, W, L, 2, { kant: "voor", zij: "links" }).splijt).toBeLessThan(dakGat(v, kamers, W, L, 2, { kant: "voor", zij: "links" }).x);
   });
 
   it("is a cluster of whole tiles that fits the roof shader, the middle one included, going one after the other", () => {
@@ -117,9 +119,9 @@ describe("dakTijdlijn", () => {
     expect(T.muur).toBe(1);
   });
 
-  it("pours in through the ceiling only after the house has opened", () => {
+  it("pours into the room only after the house has split open", () => {
     expect(dakTijdlijn(DAK_OPEN).straal).toBe(0);
-    expect(dakTijdlijn(DAK_INSTORT + 1).straal).toBeGreaterThan(0.9);
+    expect(dakTijdlijn(DAK_STRAAL + 1).straal).toBeGreaterThan(0.9);
     expect(dakTijdlijn(PAN_LOS + 1).inloop).toBeGreaterThan(0.5);
   });
 });

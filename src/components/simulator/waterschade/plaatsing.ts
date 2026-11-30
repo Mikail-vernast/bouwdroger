@@ -302,10 +302,13 @@ export interface DakGat {
   weg: { i: number; j: number; t: number }[];
   /** Elements beside the hole that only lift (and stay lifted at `hoek` radians). */
   los: { i: number; j: number; hoek: number }[];
-  /** Right under the hole: where the rain lands on the ceiling (x, z). */
+  /** Right under the hole (x, z): where the water comes down into the room. */
   binnen: [number, number];
-  /** The patch of roof that stays standing when the house opens (x0, x1, s0, s1). */
-  vak: [number, number, number, number];
+  /**
+   * Where the house splits open (x): just past the hole on the camera's side. The roof with the
+   * hole stays standing beyond it; on this side the roof lifts away and the room shows.
+   */
+  splijt: number;
 }
 
 /** A deterministic random stream: the hole is the same on every visit. */
@@ -319,20 +322,24 @@ export const PAN_LOS = 1.1;
 
 /**
  * Where the storm breaks the roof. The hole lies straight above a spot of the top storey's
- * floor the camera can see (the house opens as a cutaway, with the hole, the ceiling and the
- * room under each other in one picture), in a front room, a bedroom by preference, clear of
- * the roof windows. The hole is a ragged cluster of whole tiles, lower rows first (the wind
+ * floor the camera can see, in a front room, a bedroom by preference, the one nearest the side
+ * the house splits open on, clear of the roof windows. Within that room it sits at the far edge
+ * of the floor you can see: the house splits just past it, so most of the roof stays standing
+ * and most of the room lies open. The hole is a ragged cluster of whole tiles, lower rows first (the wind
  * gets under a tile at its lower edge).
  */
 export function dakGat(v: DakVlak, kamers: Kamer[], w: number, l: number, lagen: number, hoek: Hoekzicht): DakGat {
   const boven = kamers.filter((k) => k.verdieping === lagen - 1);
   const rang = (k: Kamer) => (k.soort === "circulatie" ? 4 : 0) + (k.z + k.l > l - 0.3 ? 0 : 2) + (/Slaapkamer|Zolder/.test(k.naam) ? 0 : 1);
-  const kamer = [...boven].sort((a, b) => rang(a) - rang(b) || b.w * b.l - a.w * a.l)[0] ?? null;
+  const open = (k: Kamer) => (hoek.zij === "rechts" ? k.x + k.w : -k.x);
+  const kamer = [...boven].sort((a, b) => rang(a) - rang(b) || open(b) - open(a))[0] ?? null;
   const cos = Math.max(Math.cos(v.hoek), 0.3);
   const klem = (x: number, a: number, b: number) => Math.min(Math.max(x, a), Math.max(a, b));
-  // The middle of the floor the camera sees in that room.
+  // The far edge (from the open side) of the floor the camera sees in that room, in its depth's middle.
   const zicht = kamer ? zichtbareVloer(kamer, hoek) : { x0: w / 2, x1: w / 2, z0: l / 2, z1: l / 2 };
-  let x = (Math.min(zicht.x0, zicht.x1) + Math.max(zicht.x0, zicht.x1)) / 2;
+  const zx0 = Math.min(zicht.x0, zicht.x1), zx1 = Math.max(zicht.x0, zicht.x1);
+  const rand = Math.min(0.35, (zx1 - zx0) / 2);
+  let x = hoek.zij === "rechts" ? zx0 + rand : zx1 - rand;
   const z0 = (Math.min(zicht.z0, zicht.z1) + Math.max(zicht.z0, zicht.z1)) / 2;
   let s = klem((v.zE - z0) / cos, 0.8, v.lengte - 1.0);
   // Clear of the two roof windows (a gable roof longer than 3,2 m has them, at a quarter and
@@ -369,29 +376,25 @@ export function dakGat(v: DakVlak, kamers: Kamer[], w: number, l: number, lagen:
     .sort((a, c) => a.d - c.d)
     .slice(0, 3)
     .map((c) => ({ i: c.i, j: c.j, hoek: 0.14 + r() * 0.16 }));
-  // The patch that stays: the hole with a border of tiles round it.
-  const xs = weg.map((c) => c.i * b), ss_ = weg.map((c) => c.j * h);
-  const vak: [number, number, number, number] = [
-    Math.max(v.x0, Math.min(...xs) - 0.55), Math.min(v.x1, Math.max(...xs) + b + 0.55),
-    Math.max(0, Math.min(...ss_) - 0.4), Math.min(v.lengte, Math.max(...ss_) + h + 0.6),
-  ];
-  return { kamer, x, s, weg, los, binnen: [x, v.zE - s * cos], vak };
+  const splijt = x + (hoek.zij === "rechts" ? SPLIJT_AF : -SPLIJT_AF);
+  return { kamer, x, s, weg, los, binnen: [x, v.zE - s * cos], splijt };
 }
 
 /** When the page opens the top storey (seconds after the cause is picked). */
 export const DAK_OPEN = 2.6;
-/** When the soaked ceiling gives way and the water pours into the room. */
-export const DAK_INSTORT = DAK_OPEN + 1.8;
+/** When the water pours from under the roof into the room. */
+export const DAK_STRAAL = DAK_OPEN + 0.9;
+/** How far past the middle of the hole the house splits: through its edge, the tear stays whole. */
+export const SPLIJT_AF = 0.35;
 /** When it is all over: the rain stopped, the drips too; the damage stays. */
 export const DAK_EIND = 13;
 const DAK_BLIKSEM: [number, number][] = [[0.55, 0.7], [0.95, 1]];
 
 /**
  * "Dak of regen", in seconds after the cause is picked. It pours, lightning, a gust: tiles
- * tear off and tumble into the garden. The house opens as a cutaway: the patch of roof with the
- * hole stays, with the ceiling under it and the room under that. The rain runs through the hole
- * onto the ceiling, soaks the insulation, drips through, then the ceiling gives way and the
- * water pours into the room. The rain stops; the damage stays.
+ * tear off and tumble into the garden. The house splits open just beside the hole: the roof with
+ * the hole stays standing, the rest lifts away, and the room under it shows. Drops come through,
+ * then the water pours into the room. The rain stops; the damage stays.
  */
 export function dakTijdlijn(t: number) {
   let flits = 0;
@@ -404,25 +407,19 @@ export function dakTijdlijn(t: number) {
     /** The gust: it slants the rain and rattles the tiles. */
     wind: ss(0.8, 1.1, t) * (1 - ss(2.2, 3.5, t)),
     rammel: ss(0.7, 0.95, t),
-    /** Rain pouring into the hole, and from there onto the ceiling. */
+    /** Rain pouring into the hole. */
     inloop: ss(PAN_LOS + 0.1, PAN_LOS + 0.6, t) * regen,
-    /** How far that stream has fallen from the roof to the ceiling once you can see it. */
-    dakVal: ss(DAK_OPEN + 0.1, DAK_OPEN + 0.5, t),
     /** The roof gets wet: darker, with water running down it. */
     dakNat: ss(0.2, 1.5, t) * (1 - ss(10, 12, t) * 0.5),
-    /** The insulation on the ceiling soaking up, from where the water lands to where it breaks. */
-    plafond: ss(DAK_OPEN + 0.2, DAK_INSTORT + 0.6, t),
-    /** Drops through the ceiling before it breaks, and after the rain. */
-    drup: ss(DAK_OPEN + 0.6, DAK_OPEN + 1.0, t) * (1 - ss(11, 12.6, t)),
-    /** The ceiling's hole: opens when it gives way. */
-    breuk: ss(DAK_INSTORT - 0.05, DAK_INSTORT + 0.2, t),
+    /** Drops from under the roof before the stream, and after the rain. */
+    drup: ss(DAK_OPEN + 0.3, DAK_OPEN + 0.6, t) * (1 - ss(11, 12.6, t)),
     /** The stream into the room: a gush, then steady, thinning to nothing as the rain stops. */
-    straal: ss(DAK_INSTORT - 0.05, DAK_INSTORT + 0.25, t) * (1 + 0.35 * (1 - ss(DAK_INSTORT + 0.3, DAK_INSTORT + 1.2, t))) * (1 - ss(9.2, 11.2, t)),
+    straal: ss(DAK_STRAAL - 0.05, DAK_STRAAL + 0.25, t) * (1 + 0.35 * (1 - ss(DAK_STRAAL + 0.3, DAK_STRAAL + 1.2, t))) * (1 - ss(9.2, 11.2, t)),
     /** How far the front of that stream has fallen (0..1 of the room's height). */
-    val: ss(DAK_INSTORT, DAK_INSTORT + 0.5, t),
-    plas: ss(DAK_INSTORT + 0.1, DAK_INSTORT + 5.5, t),
+    val: ss(DAK_STRAAL, DAK_STRAAL + 0.5, t),
+    plas: ss(DAK_STRAAL + 0.1, DAK_STRAAL + 5.5, t),
     /** The wet patch spreading down the walls. */
-    muur: ss(DAK_OPEN + 1, DAK_INSTORT + 6, t),
+    muur: ss(DAK_OPEN + 1, DAK_STRAAL + 6, t),
   };
 }
 
