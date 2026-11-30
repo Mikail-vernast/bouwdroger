@@ -103,9 +103,6 @@ export const OVERSTROMING_OPEN = 3.2;
 /** Lightning strikes: start time and strength. The overlay in CSS uses the same moments. */
 export const BLIKSEM: [number, number][] = [[0.7, 1], [0.9, 0.6], [2.4, 0.8], [5.5, 0.5]];
 
-/** When the flood has drained to the puddles in the dips: from then on "no standing water" dries those too. */
-export const OVERSTROMING_DROOG = 13;
-
 /** When the flood is over: the water has gone, the stains stay, the picture stops redrawing. */
 export const OVERSTROMING_EIND = 16;
 
@@ -118,19 +115,23 @@ export const OVERSTROMING_EIND = 16;
 // Outside the water rolls in from the street (`buitenReik`, its front) and stands high behind
 // that front at once; it drains by level, so the dips hold it longest.
 const buitenPeilOp = (t: number) => -0.4 + ss(0.3, 1.6, t) * 1.6 - ss(9, 13.5, t) * 1.65;
-const binnenPeilOp = (t: number) => -0.25 + ss(OVERSTROMING_OPEN + 0.2, 7, t) * 1.3 - ss(9.5, 14, t) * 1.4;
+// Inside the water only partly drains by itself: it stays standing about 10 cm deep, unless the
+// visitor says there is no water any more (`weg` 1), then it drains away completely.
+const afvoerBinnen = (weg: number) => 0.3 + 0.7 * weg;
+const binnenPeilOp = (t: number, weg: number) => -0.25 + ss(OVERSTROMING_OPEN + 0.2, 7, t) * 1.3 - ss(9.5, 14, t) * 1.4 * afvoerBinnen(weg);
 const buitenHoogteOp = (t: number) => 0.06 + ss(1.8, 5.5, t) * 0.5 * (1 - ss(9, 13, t));
-const binnenHoogteOp = (t: number) => 0.01 + ss(OVERSTROMING_OPEN + 0.6, 7.5, t) * 0.35 * (1 - ss(9.5, 13.5, t));
+const binnenHoogteOp = (t: number, weg: number) => 0.01 + ss(OVERSTROMING_OPEN + 0.6, 7.5, t) * 0.35 * (1 - ss(9.5, 13.5, t) * afvoerBinnen(weg));
 /** The level is highest here; the highest level so far is the level at min(t, this). */
 const TOP = 9;
 
 /**
  * The flood, in seconds after the cause is picked. Rain comes down hard at once and wets the
  * ground; the water rolls in over the street towards the house and rises against the facade. Once the house is open the water comes in at the front door and rises over the
- * ground floor. The rain stops, the sky clears, the water drains away and leaves wet floors,
- * a muddy edge where it stood and a tide line on the walls.
+ * ground floor. The rain stops, the sky clears, the water outside drains away; inside it sinks
+ * to about 10 cm and stays, unless it has been taken away (`weg` 0..1, "no standing water"):
+ * then it drains completely and leaves wet floors, a muddy edge and a tide line on the walls.
  */
-export function overstromingTijdlijn(t: number) {
+export function overstromingTijdlijn(t: number, weg = 0) {
   // The rain stops completely: no streaks left hanging in the air once the picture stands still.
   const regen = ss(0, 0.5, t) * (1 - ss(7, 11.5, t));
   const donker = ss(0, 0.5, t) * (1 - ss(7, 11, t));
@@ -146,11 +147,11 @@ export function overstromingTijdlijn(t: number) {
     /** How far the water front has come from the street towards the house (0..1). */
     buitenReik: ss(0.6, 6, t),
     buitenPeil: buitenPeilOp(t), buitenMax: buitenPeilOp(tm), buitenHoogte: buitenHoogteOp(t),
-    binnenPeil: binnenPeilOp(t), binnenMax: binnenPeilOp(tm), binnenHoogte: binnenHoogteOp(t),
+    binnenPeil: binnenPeilOp(t, weg), binnenMax: binnenPeilOp(tm, 0), binnenHoogte: binnenHoogteOp(t, weg),
     /** How high the walls inside are soaked (m): the highest water plus a bit that creeps up. */
-    muurNat: binnenHoogteOp(tm) + ss(OVERSTROMING_OPEN + 1.2, 13, t) * 0.24,
+    muurNat: binnenHoogteOp(tm, 0) + ss(OVERSTROMING_OPEN + 1.2, 13, t) * 0.24,
     /** The highest the water stood inside (m): where the tide line on the walls is. */
-    binnenWater: binnenHoogteOp(tm),
+    binnenWater: binnenHoogteOp(tm, 0),
   };
 }
 

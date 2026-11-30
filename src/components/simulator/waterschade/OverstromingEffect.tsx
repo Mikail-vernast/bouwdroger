@@ -6,7 +6,7 @@ import { budget3D } from "@/huis3d/3d/bestanden";
 import { muurVan } from "@/huis3d/3d/interieur/plaatsing";
 import { vrijeGevels, type Wand } from "@/huis3d/woning";
 import { FH } from "@/huis3d/maten";
-import { OVERSTROMING_DROOG, OVERSTROMING_EIND, OVERSTROMING_OPEN, afvoerStap, overstromingTijdlijn } from "./plaatsing";
+import { OVERSTROMING_EIND, OVERSTROMING_OPEN, afvoerStap, overstromingTijdlijn } from "./plaatsing";
 import { MUUR_NAT_FRAG, VLAK_VERT, VLOED_FRAG, WERELD_VERT } from "./shaders";
 import { maakRegen } from "./deeltjes";
 
@@ -18,8 +18,9 @@ import { maakRegen } from "./deeltjes";
   flat image the 3D lights cannot reach). The ground turns wet, then muddy water rolls in over the
   street towards the house and rises against the facade. The page opens the house after
   OVERSTROMING_OPEN seconds; the water comes in at the front door and rises over the ground
-  floor. Then the rain stops, the sky clears and the water drains away, the dips last. What
-  stays: wet floors, a muddy edge where the water stood and a tide line on the walls.
+  floor. Then the rain stops, the sky clears and the water outside drains away. Inside it sinks
+  to about 10 cm and stays, unless the visitor says there is no water standing any more: then
+  it drains away too. What stays: wet floors, a muddy edge and a tide line on the walls.
 
   Rain is one quad per streak in a single geometry, moved entirely in the vertex shader. The
   water is two flat planes with one shader (outside around the house, inside over the storey);
@@ -28,7 +29,7 @@ import { maakRegen } from "./deeltjes";
 
 interface Props {
   reduced: boolean;
-  /** No water standing any more: once the flood has drained, the puddles it leaves inside dry up too. */
+  /** No water standing any more: the water inside drains away completely instead of staying ~10 cm deep. */
   droog: boolean;
 }
 
@@ -212,9 +213,11 @@ export default function OverstromingEffect({ reduced, droog }: Props) {
   useFrame((_, delta) => {
     const nu = performance.now();
     const t = reduced ? OVERSTROMING_EIND : (nu - t0.current) / 1000;
-    const T = overstromingTijdlijn(t);
-    const wegDoel = droog && t >= OVERSTROMING_DROOG ? 1 : 0;
+    // "No standing water": the water inside drains completely instead of staying ~10 cm deep.
+    // The drain itself only starts once the rain has stopped (see the timeline), so no time gate here.
+    const wegDoel = droog ? 1 : 0;
     weg.current = afvoerStap(weg.current, wegDoel, delta, reduced);
+    const T = overstromingTijdlijn(t, weg.current);
     const open = huis.open.current;
 
     // Too slow (under ~30 fps for a while, not counting the first second while things load):
