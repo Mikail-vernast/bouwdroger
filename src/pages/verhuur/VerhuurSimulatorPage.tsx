@@ -113,6 +113,16 @@ const MATEN = SIZE_VALUES.map(Number);
  */
 /** De kamers blijven ingericht zichtbaar, ook in een werffase die zelf nog geen inrichting heeft. */
 const metIndeling = (m: Materiaal, aan: boolean): Materiaal => (aan ? { ...m, meubels: true, inrichting: true } : m);
+/**
+ * Materiaalstap en de vragen erna: het huis als de werf van wat de bezoeker droogt. Chape is een
+ * donkere dekvloer tussen kale bakstenen muren, pleister natte muren op de ruwe vloerplaat, allebei
+ * beide. Zonder meubels: hun afwerking per kamer (tegels, parket, behang) dekte net die vloer en muren af.
+ */
+const WERF_BEELD: Record<"chape" | "pleister" | "beide", Pick<Materiaal, "muurTegel" | "muur" | "vloerTegel" | "vloer">> = {
+  chape: { muurTegel: "baksteen", muur: "#f3e2d8", vloerTegel: "chape", vloer: "#8d877e" },
+  pleister: { muurTegel: "pleisternat", muur: "#d9cdc1", vloerTegel: "vloerplaat", vloer: "#c9c4bc" },
+  beide: { muurTegel: "pleisternat", muur: "#d9cdc1", vloerTegel: "chape", vloer: "#8d877e" },
+};
 /** Vaste Nederlandse stapnamen voor de meting in Vernast, los van de taal van de pagina. */
 const FUNNEL_STAPPEN = ["Woning", "Verdiepingen", "Bouwfase", "Materiaal", "Droogplan"];
 const GROOTSTE = MATEN[MATEN.length - 1] ?? 300;
@@ -320,7 +330,9 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
     // inrichting blijft staan: zonder meubels lazen de kamers die hij net koos als verdwenen. Niet al
     // bij de woningvraag: daar is het huis dicht, en de meubels laten de 3D het meubelmodel (± 650 kB)
     // binnenhalen terwijl de vragen nog moeten laden.
-    : metIndeling(materiaalVoor(stap >= 3 ? wat : null, stap >= 2 ? s.fase : stap === 1 ? "afgewerkt" : null, FASE[antwoorden.fase].vocht), stap >= 1);
+    : (stap === 2 || stap === 3) && wat && wat !== "waterschade"
+      ? { ...materiaalVoor(stap >= 3 ? wat : null, s.fase, FASE[antwoorden.fase].vocht), ...WERF_BEELD[wat], glas: true, parket: false, meubels: false, inrichting: false }
+      : metIndeling(materiaalVoor(stap >= 3 ? wat : null, stap >= 2 ? s.fase : stap === 1 ? "afgewerkt" : null, FASE[antwoorden.fase].vocht), stap >= 1);
 
   // Het droogplan speelt als film (zie droogfilm): eerst plaatsen van onder naar
   // boven, dan drogen van boven naar beneden, en daarna staat de woning droog en
@@ -1468,7 +1480,6 @@ function LaagKaart({ laag, gekozen, onKies, solo = false, gezet = false }: { laa
         <div className="ds-ware" style={{ "--max": max } as CSSProperties}>
           <em>{t.dikteSleep}</em>
           <div className="ds-ware-lat">
-            <i style={{ width: `${(cm / max) * 100}%` }} />
             <WareSchuif laag={laag} cm={cm} max={max} onKies={onKies} />
           </div>
           <div className="ds-ware-schaal">{Array.from({ length: max + 1 }, (_, i) => <span key={i}>{i}</span>)}</div>
@@ -1506,24 +1517,54 @@ function LaagKaart({ laag, gekozen, onKies, solo = false, gezet = false }: { laa
 function WareSchuif({ laag, cm, max, onKies }: { laag: "pd" | "cd"; cm: number; max: number; onKies: (v: string) => void }) {
   const t = useCopy(COPY);
   const L = { ...LAAG[laag], ...t.laag[laag] };
-  const stops: { cm: number; v: string }[] = [{ cm: 0, v: "geen" }, ...L.waarden.map((v) => ({ cm: Number(v), v }))];
+  // 8 cm chape is geen catalogusmaat, maar wel een knop (die rekent met het zwaarste pakket):
+  // zonder stop op de schuif snapte slepen altijd terug naar 7.
+  const extra = laag === "cd" && !L.waarden.includes(ACHT) ? [{ cm: Number(ACHT), v: ACHT }] : [];
+  const stops: { cm: number; v: string }[] = [{ cm: 0, v: "geen" }, ...L.waarden.map((v) => ({ cm: Number(v), v })), ...extra];
   const dichtst = (x: number) => stops.reduce((b, s) => (Math.abs(s.cm - x) < Math.abs(b.cm - x) ? s : b), stops[0]);
   const huidig = stops.findIndex((s) => s.cm === cm);
   const naar = (i: number) => onKies(stops[Math.max(0, Math.min(stops.length - 1, i))].v);
+  /*
+    Tijdens het slepen beweegt alleen de lat zelf mee; de maat wordt pas gekozen bij
+    loslaten. Koos elke tussenstand al een maat, dan renderden foto, kaart en 3D
+    midden in de sleep opnieuw, verloor Chrome de pointer (lostpointercapture) en
+    bleef de schuif één maat verder hangen: 8 cm was niet te bereiken.
+  */
+  const [sleep, setSleep] = useState<number | null>(null);
+  const drukt = useRef(false);
+  const kies = (x: number) => {
+    const s = dichtst(x);
+    if (s.cm !== cm) onKies(s.v);
+  };
+  const los = () => {
+    if (!drukt.current) return;
+    drukt.current = false;
+    if (sleep !== null) kies(sleep);
+    setSleep(null);
+  };
+  const toon = sleep ?? cm;
   return (
+    <>
+    <i style={{ width: `${(toon / max) * 100}%`, transition: sleep !== null ? "none" : undefined }} />
     <input
       type="range"
       className="ds-ware-schuif"
       min={0}
       max={max}
       step={0.05}
-      value={cm}
+      value={toon}
       aria-label={t.dikteCm(L.titel)}
       aria-valuetext={cm === 0 ? t.nietNat : `${cm} cm`}
+      onPointerDown={() => { drukt.current = true; }}
       onChange={(e) => {
-        const s = dichtst(Number(e.target.value));
-        if (s.cm !== cm) onKies(s.v);
+        const x = Number(e.target.value);
+        // Schermlezer of andere invoer zonder muis: meteen kiezen.
+        if (drukt.current) setSleep(x);
+        else kies(x);
       }}
+      onPointerUp={los}
+      onPointerCancel={los}
+      onLostPointerCapture={los}
       onKeyDown={(e) => {
         // Pijltjes: naar de vorige of volgende maat, niet per 0,05 cm.
         const d = e.key === "ArrowRight" || e.key === "ArrowUp" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowDown" ? -1 : 0;
@@ -1532,6 +1573,7 @@ function WareSchuif({ laag, cm, max, onKies }: { laag: "pd" | "cd"; cm: number; 
         naar((huidig < 0 ? stops.indexOf(dichtst(cm)) : huidig) + d);
       }}
     />
+    </>
   );
 }
 
