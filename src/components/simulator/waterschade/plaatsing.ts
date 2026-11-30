@@ -99,7 +99,7 @@ export const OVERSTROMING_OPEN = 3.2;
 export const BLIKSEM: [number, number][] = [[0.7, 1], [0.9, 0.6], [2.4, 0.8], [5.5, 0.5]];
 
 /** When the flood is over: the water has gone, the stains stay, the picture stops redrawing. */
-export const OVERSTROMING_EIND = 15;
+export const OVERSTROMING_EIND = 16;
 
 /*
   Water levels are given in two units. `…Peil` is a level on the shader's ground relief
@@ -123,7 +123,8 @@ const TOP = 9;
  * a muddy edge where it stood and a tide line on the walls.
  */
 export function overstromingTijdlijn(t: number) {
-  const regen = ss(0, 0.5, t) * (1 - ss(7, 10.5, t) * 0.97);
+  // The rain stops completely: no streaks left hanging in the air once the picture stands still.
+  const regen = ss(0, 0.5, t) * (1 - ss(7, 11.5, t));
   const donker = ss(0, 0.5, t) * (1 - ss(7, 11, t));
   let flits = 0;
   for (const [t0, k] of BLIKSEM) flits = Math.max(flits, k * Math.max(0, 1 - Math.abs(t - t0 - 0.05) / 0.12));
@@ -131,7 +132,9 @@ export function overstromingTijdlijn(t: number) {
   return {
     regen, donker, flits,
     /** How wet the ground outside is from the rain alone (0..1); it dries a little afterwards. */
-    nat: ss(0.2, 1.6, t) * (1 - ss(12, 20, t) * 0.45),
+    nat: ss(0.2, 1.6, t),
+    /** Outside dries up at the end (the street, the gardens); the damage inside stays. */
+    buitenDroog: ss(12, 15.5, t),
     /** How far the water front has come from the street towards the house (0..1). */
     buitenReik: ss(0.6, 6, t),
     buitenPeil: buitenPeilOp(t), buitenMax: buitenPeilOp(tm), buitenHoogte: buitenHoogteOp(t),

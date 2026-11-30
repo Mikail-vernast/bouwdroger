@@ -272,7 +272,7 @@ void main() {
  * `uLaag` = 1 drops the finer ones on a slow device.
  */
 export const VLOED_FRAG = /* glsl */ `
-uniform float uTijd, uPeil, uMax, uNat, uZicht, uBinnen, uRegen, uLaag, uReik, uLoop;
+uniform float uTijd, uPeil, uMax, uNat, uZicht, uBinnen, uRegen, uLaag, uReik, uLoop, uDroog;
 uniform vec4 uHuis, uRond, uStraat, uTuin;
 uniform vec2 uDeur;
 varying vec2 vXZ;
@@ -315,7 +315,7 @@ void main() {
   float regenNat = uBinnen < 0.5 ? uNat * (1.0 - rand) : 0.0;
   // Where the flood stood the ground is soaked; rain alone only darkens it a little.
   float nat = max(geweest, regenNat * 0.55);
-  if (uBinnen < 0.5) nat *= smoothstep(0.0, 1.0, gebied);
+  if (uBinnen < 0.5) nat *= smoothstep(0.0, 1.0, gebied) * (1.0 - uDroog);
   if (water <= 0.001 && nat <= 0.01) discard;
 
   // Wet ground: darker, with a faint sky sheen. A brown line of silt where the water stood highest.
@@ -324,7 +324,7 @@ void main() {
   // Soaked ground is a dark, slightly muddy tone with a sheen; a lighter dried rim at the edge.
   vec3 natKleur = mix(vec3(0.07, 0.065, 0.06), vec3(0.62, 0.68, 0.74), glans * 0.4);
   natKleur = mix(natKleur, vec3(0.40, 0.30, 0.18), slib);
-  float natA = nat * (0.46 + glans * 0.12) + slib * 0.5 * geweest;
+  float natA = nat * (0.46 + glans * 0.12) + slib * 0.5 * geweest * (1.0 - uDroog);
   if (uBinnen > 0.5) {
     // Indoors the flood leaves a film of silt on the floor: brown, patchy, thickest along the
     // walls and in the corners where the water stood still, and in a fan inside the door.

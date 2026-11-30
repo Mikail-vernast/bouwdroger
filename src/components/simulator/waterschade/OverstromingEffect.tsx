@@ -120,7 +120,7 @@ export default function OverstromingEffect({ reduced }: Props) {
       vertexShader: WERELD_VERT, fragmentShader: VLOED_FRAG, transparent: true, depthWrite: false,
       uniforms: {
         uTijd: { value: 0 }, uPeil: { value: -1 }, uMax: { value: -1 }, uNat: { value: 0 }, uZicht: { value: 1 },
-        uBinnen: { value: binnen ? 1 : 0 }, uRegen: { value: 0 }, uLaag: { value: start.laag ? 1 : 0 }, uReik: { value: 0 },
+        uBinnen: { value: binnen ? 1 : 0 }, uRegen: { value: 0 }, uLaag: { value: start.laag ? 1 : 0 }, uReik: { value: 0 }, uDroog: { value: 0 },
         // Outside stops at the outer face of the walls; inside fills up to it.
         uHuis: { value: binnen ? new Vector4(0, 0, w, l) : new Vector4(-0.26, -0.26, w + 0.26, l + 0.26) },
         uRond: { value: vlak.rond }, uStraat: { value: vlak.straat }, uTuin: { value: vlak.tuin }, uLoop: { value: vlak.loop },
@@ -283,7 +283,7 @@ export default function OverstromingEffect({ reduced }: Props) {
       m.uniforms.uRegen.value = reduced ? 0 : T.regen;
     }
     const bu = vloed.buiten.uniforms, bi = vloed.binnen.uniforms;
-    bu.uPeil.value = T.buitenPeil; bu.uMax.value = T.buitenMax; bu.uNat.value = T.nat; bu.uReik.value = T.buitenReik;
+    bu.uPeil.value = T.buitenPeil; bu.uMax.value = T.buitenMax; bu.uNat.value = T.nat; bu.uReik.value = T.buitenReik; bu.uDroog.value = T.buitenDroog;
     bi.uPeil.value = T.binnenPeil; bi.uMax.value = T.binnenMax;
     if (buitenRef.current) buitenRef.current.position.y = T.buitenHoogte;
     const binnenZicht = huis.act === 0 && open > 0.5;
