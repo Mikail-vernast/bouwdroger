@@ -933,20 +933,20 @@
 .ds-shead,.ds-sfoot{position:relative;z-index:1}
 .ds-shead>div:first-child{padding:9px 14px 10px;border-radius:14px;background:#fbf8f2e6;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 2px #0000001a}
 .ds-iso3d--laden{opacity:0}
-/* The photo of the opening scene (IsoHouseAuto: StartBeeld), under the 3D until that has
-   faded in. Sized like the camera frames the scene, min(a × width, b × height), so the 3D
-   lands on it without a jump; object-fit: cover was up to 30 % off on a wide screen.
-   Under it a blurred 40 px copy inlined here: on 3G the photo shares the line with the
-   question photos and the 3D chunk, and comes in seconds later. */
-/* startbeeld:begin — written by scripts/simulator-3d/startbeeld.mjs, do not edit by hand */
+/* De foto van de openingsscène (IsoHouseAuto: StartBeeld), onder de 3D tot die ingevloeid is.
+   Geschaald zoals de camera de scène kadert, min(a × breedte, b × hoogte), zodat de 3D er
+   zonder sprong op valt; object-fit: cover zat op een breed scherm tot 30 % ernaast.
+   Eronder een wazige kopie van 40 px, hier inline: op 3G deelt de foto de lijn met de
+   vraagfoto's en de 3D-chunk, en komt ze seconden later binnen. */
+/* startbeeld:begin — geschreven door scripts/simulator-3d/startbeeld.mjs, niet met de hand aanpassen */
 .ds-startbeeld{--sb-a:1.7803;--sb-b:1.7785;--sb-r:1.1116}
 .ds-startbeeld-waas{background-image:url(data:image/webp;base64,UklGRngBAABXRUJQVlA4IGwBAABQCACdASooACQAPt1qqFCopiOipzgLaRAbiUAYxKBEsV2Nqhp0wmS6IwFPJd7wMpXQRtxl/hMN5tsvkuzhkb36N7nAKX/FAm4WsKAA/vctP6LHzG74odKnKPzgMPgx++/ayVIF9a9Yzxhco2XxGAGGIwN1MpoTUgKT5dAneFIQvy+VD+xLGGbPB0EB1Mc1XqSfFko2JLqYD7EDjzlbKEt0Qt/f2X8WZ9nP1n+Ca5H0FcD68LAAZCgUCPxOjx5ZYz9YPI7OutfO+rdfCjjn70rjnbZsZ9x0TNakNdsgU9M6yhUbZlHl+nTCBLCtfLbywl4CKV4kcCOKFKzng1XkDmyUArL7Nr4ptAeFR4XAaesSVnKuCEKknZoD9nJVV+zK7Z5k804O4yeLKmFYTKBQFq1UOtywO9OTp/zvcVpmipL/uVCapx1XvjqvwH3I4dHsxt3EiXG464PFCOO2fnc1QrQ5Xw0F1TFUYB/6N+AA)}
 @media (max-width:899px){.ds-startbeeld{--sb-a:1.6000;--sb-b:1.5984;--sb-r:0.9150}.ds-startbeeld-waas{background-image:url(data:image/webp;base64,UklGRpoBAABXRUJQVlA4II4BAAAQCgCdASooACwAPt1qqFEopiOipzgKSRAbiUAX46+JP8vDj6VVGJoBr9ktpkSK79Rl7mgDY5S8PL3rsyXXAYTHqFF4ScuSz6PlyltTxnRR3+VE3YDjkqRdgAD++qcI8X97mBxWEMf9bVRqGv2RA8GadaEZpR/QpJqqUbTeK5qk8ctrra67BUoMorDqCiXZCVtlTg8EDyBChFuuxPOutrILmFK5XYSQyQtKF45Oud/gYJrOr4YxajEjvakLPFgz65ShVwfqnJa2/cgs/62q3bw9SVDW5V/fqvxuWDI3e2qiRs2UAPD7Ipxft0OmN44IugrYw0ajJMhN0ilaYYmVxXGzg5OEC59fdRyM0hkB2vxZjoaURCwCoikGCLN1LO4e4x8N2ygec3M+66EbYtipfntyYATp2H+2Dz4QUpPR3tyaY1W4/Je6H2cz2b+NkiPUtY+npvfJ6Ue+cZ/1iUaG0UKICCpy675zxAmwnVIQe4BNuC5noUWU5titsCVGIwtS2QA5na9aGmE8YWoEQUBAAA==)}}
 /* startbeeld:end */
 .ds-startbeeld{container-type:size}
-/* .ds-iso.ds-startbeeld: page styles like `.vh-page img{max-width:100%}` load later and would cap the photo at the stage width. */
+/* .ds-iso.ds-startbeeld: paginastijlen als `.vh-page img{max-width:100%}` laden later en kapten de foto af op de toneelbreedte. */
 .ds-startbeeld-waas,.ds-iso.ds-startbeeld img{position:absolute;left:50%;top:50%;width:min(calc(var(--sb-a) * 100cqw),calc(var(--sb-b) * 100cqh));max-width:none;aspect-ratio:var(--sb-r);transform:translate(-50%,-50%)}
-/* Longhands: the shorthand would reset the image set in the startbeeld block above. */
+/* Losse eigenschappen: de shorthand zette de afbeelding uit het startbeeld-blok hierboven terug op none. */
 .ds-startbeeld-waas{background-position:center;background-size:100% 100%;background-repeat:no-repeat;filter:blur(10px)}
 .ds-iso.ds-startbeeld img{display:block;height:auto}
 .ds-labels3d{position:absolute;inset:0;pointer-events:none;overflow:hidden}

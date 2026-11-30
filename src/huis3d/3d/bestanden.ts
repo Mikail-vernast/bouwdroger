@@ -80,9 +80,9 @@ export function straatBeelden(woning: StraatWoning, breedte: number, maat: Straa
   const l = woning === "appartement" ? `-l${Math.min(2, Math.max(1, Math.round(lagen)))}` : "";
   const p = periode === "1950-1990" || woning === "appartement" ? "" : `-${periode}`;
   const b = `${woning}-b${Math.round(breedte * 10)}${l}${p}`;
-  // The sharp sizes are AVIF: half the bytes of WebP for this grass and hedge. The mini
-  // stays WebP, which every browser decodes, so a browser without AVIF (Safari < 16.4)
-  // keeps the mini street: Straat3D falls back to it when the sharp pair fails.
+  // De scherpe maten zijn AVIF: de helft van de bytes van WebP voor dit gras en deze hagen.
+  // De mini blijft WebP, die elke browser leest: een browser zonder AVIF (Safari < 16.4)
+  // houdt zo de mini-straat, want Straat3D valt erop terug als het scherpe paar mislukt.
   const ext = maat === "mini" ? "webp" : "avif";
   return [`/simulator/straat/${b}-achter${s}.${ext}`, `/simulator/straat/${b}-voor${s}.${ext}`];
 }

@@ -1,9 +1,10 @@
 import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import IsoHouse, { type IsoHouseProps } from "./IsoHouse";
 import { DIAG, TEXTUUR, budget3D, diagNu, heeftStraat, meld, straatBeelden, voorlaad } from "@/huis3d/3d/bestanden";
-import { WONING } from "@/lib/droogSimulator";
+import { WONING, woningTekst } from "@/lib/droogSimulator";
 import { HuisTaal } from "@/huis3d/taal";
 import { useTaal } from "@/i18n/useTaal";
+import { START_BEELD } from "./startbeeld.gen";
 
 /*
   Kiest tussen de SVG-tekening en de 3D-woning.
@@ -19,33 +20,44 @@ import { useTaal } from "@/i18n/useTaal";
   Bij de opening (halfopen, standaardmaat, dicht) staat er in plaats van de SVG een
   foto van precies die 3D-scène, met tuin en straat (public/simulator/start,
   scripts/simulator-3d/startbeeld.mjs). De SVG is een kaal huis op papier: wie de
-  simulator opende zag eerst dat, en dan pas de straat eromheen.
+  simulator opende zag eerst dat, en dan pas de straat eromheen. Komt er geen 3D
+  (geen WebGL, te weinig geheugen, ?weergave=svg, een fout), dan blijft het de SVG:
+  anders sprong een foto van de straat bij de eerste klik naar het kale huis.
 
   De onderlaag blijft staan tot de 3D helemaal ingevloeid is (.ds-iso3d, 0,4 s).
   Eerst verdween ze op de eerste 3D-frame, terwijl die nog op opacity 0 stond:
   een bleek leeg vlak tussen de twee.
 */
 
-/** How long the 3D takes to fade in (.ds-iso3d transition), plus a margin. */
+/** Zo lang vloeit de 3D in (.ds-iso3d, transition), plus wat marge. */
 const INVLOEI = 450;
 
 /**
- * The photo of the opening scene; see the comment above. It is sized like the 3D camera
- * frames the scene (droogsimulator.css, .ds-startbeeld), so the 3D fades in over it without
- * a jump. Under it a blurred 40 px copy that is in the CSS itself, for while it loads.
+ * De foto van de openingsscène (zie boven). Ze schaalt zoals de 3D-camera de scène kadert
+ * (droogsimulator.css, .ds-startbeeld), zodat de 3D er zonder sprong overheen vloeit. Eronder
+ * een wazige kopie van 40 px die in de CSS zelf zit, voor zolang de foto laadt.
+ * De bestandsnamen dragen een hash (startbeeld.gen.ts): de foto's vallen onder de cache van
+ * een jaar, en ze moeten altijd samen met hun schaalgetallen in de CSS wisselen.
  */
-function StartBeeld() {
+function StartBeeld({ label }: { label: string }) {
   return (
-    <div className="ds-iso ds-startbeeld">
+    <div className="ds-iso ds-startbeeld" role="img" aria-label={label}>
       <div className="ds-startbeeld-waas" />
       <picture>
-        <source media="(max-width: 899px)" srcSet="/simulator/start/start-smal.avif" type="image/avif" />
-        <source media="(max-width: 899px)" srcSet="/simulator/start/start-smal.webp" type="image/webp" />
-        <source srcSet="/simulator/start/start-breed.avif" type="image/avif" />
-        <img src="/simulator/start/start-breed.webp" alt="" fetchPriority="high" decoding="async" />
+        <source media="(max-width: 899px)" srcSet={START_BEELD.smal.avif} type="image/avif" />
+        <source media="(max-width: 899px)" srcSet={START_BEELD.smal.webp} type="image/webp" />
+        <source srcSet={START_BEELD.breed.avif} type="image/avif" />
+        <img src={START_BEELD.breed.webp} alt="" fetchPriority="high" decoding="async" />
       </picture>
     </div>
   );
+}
+
+/** Zelfde tekst als de SVG-tekening (IsoHouse) en de 3D: wie geen beeld ziet, mist zo niets. */
+function startLabel(taal: string, woning: IsoHouseProps["woning"], lagen: number): string {
+  if (taal === "fr") return `Dessin 3D : ${woningTekst(woning, taal).label.toLowerCase()}, ${lagen} niveau${lagen === 1 ? "" : "x"}`;
+  if (taal === "en") return `3D drawing: ${woningTekst(woning, taal).label.toLowerCase()}, ${lagen} storey${lagen === 1 ? "" : "s"}`;
+  return `3D-tekening van een ${WONING[woning].label.toLowerCase()} met ${lagen} bouwla${lagen === 1 ? "ag" : "gen"}`;
 }
 
 const laad3D = () => import("@/huis3d/3d/IsoHouse3D");
@@ -118,7 +130,7 @@ function DiagLabel() {
 }
 
 type Props = IsoHouseProps & {
-  /** The page is still at its opening state: show the photo of that scene instead of the SVG. */
+  /** De pagina staat nog in haar begintoestand: toon de foto van die scène in plaats van de SVG. */
   startBeeld?: boolean;
 };
 
@@ -127,15 +139,17 @@ export default function IsoHouseAuto({ startBeeld, ...props }: Props) {
   const [kan3d, setKan3d] = useState(false);
   const [klaar, setKlaar] = useState(false);
   const [fout, setFout] = useState(false);
+  /** Vaststaand dat er geen 3D komt: dan de SVG, ook bij de opening. */
+  const [zonder3d, setZonder3d] = useState(false);
 
   useEffect(() => {
     if (props.mini) return;
     const webgl = webglMogelijk();
     meld("webgl", webgl ? "ja" : "NEE");
-    if (!webgl) return;
+    if (!webgl) return setZonder3d(true);
     const budget = budget3D();
     meld("budget", budget);
-    if (budget === "geen") return; // ≤ 1 GB memory: the SVG house stays
+    if (budget === "geen") return setZonder3d(true); // ≤ 1 GB memory: the SVG house stays
     // Fetch the 3D chunk, the house textures and the first (mini) street picture
     // together, not one after the other: the street used to be requested only
     // once the 3D had been built. On a fast line that starts right away; on 3G
@@ -183,7 +197,7 @@ export default function IsoHouseAuto({ startBeeld, ...props }: Props) {
   // during hydration would be a mismatch.
   const [diag, setDiag] = useState(false);
   useEffect(() => setDiag(DIAG), []);
-  // The layer under the 3D stays until the 3D has faded in over it.
+  // De onderlaag blijft tot de 3D er helemaal overheen gevloeid is.
   const [onder, setOnder] = useState(true);
   useEffect(() => {
     if (!klaar || fout) return setOnder(true);
@@ -197,7 +211,12 @@ export default function IsoHouseAuto({ startBeeld, ...props }: Props) {
   return (
     <>
       {diag && !props.mini && <DiagLabel />}
-      {(!toon3d || !klaar || onder) && (startBeeld && !props.mini ? <StartBeeld /> : <IsoHouse {...props} />)}
+      {(!toon3d || !klaar || onder) &&
+        (startBeeld && !props.mini && !zonder3d && !fout ? (
+          <StartBeeld label={startLabel(taal, props.woning, props.verdiepingen)} />
+        ) : (
+          <IsoHouse {...props} />
+        ))}
       {toon3d && (
         <Vangnet onFout={() => setFout(true)}>
           <Suspense fallback={null}>

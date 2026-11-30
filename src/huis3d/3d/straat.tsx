@@ -52,6 +52,8 @@ interface Props {
   orde?: number;
   /** The mini pictures are on screen: an older street may start to fade. */
   onKlaar?: () => void;
+  /** De straat staat er in haar eindmaat (of de scherpe lukte niet en de mini blijft). */
+  onScherp?: () => void;
   /**
    * The corner the camera looks from. Only front right was rendered; until the other
    * corners are, the same picture stands in mirrored: front left mirrors x about the
@@ -137,11 +139,13 @@ function spiegel(p: Vector3, hoek: Hoek | undefined, w: number, l: number): { po
   return { pos, stand, gespiegeld };
 }
 
-export default function Straat3D({ woning, w, l, lagen, periode, doel, open, zicht = HEEL, orde = 0, onKlaar, hoek, gaten }: Props) {
+export default function Straat3D({ woning, w, l, lagen, periode, doel, open, zicht = HEEL, orde = 0, onKlaar, onScherp, hoek, gaten }: Props) {
   const mini = useLoader(TextureLoader, straatBeelden(woning, w, "mini", lagen, periode));
   const [scherp, setScherp] = useState<[Texture, Texture] | null>(null);
   const klaar = useRef(onKlaar);
   klaar.current = onKlaar;
+  const scherpKlaar = useRef(onScherp);
+  scherpKlaar.current = onScherp;
   const invalidate = useThree((s) => s.invalidate);
 
   // Colour space before the first frame: in a passive effect the street could be
@@ -152,18 +156,24 @@ export default function Straat3D({ woning, w, l, lagen, periode, doel, open, zic
     meld("straat", doel === "mini" ? "mini (eind)" : "mini, scherp laden");
     invalidate();
     klaar.current?.();
-    if (doel === "mini") return;
+    if (doel === "mini") return void scherpKlaar.current?.();
     let weg = false;
     const loader = new TextureLoader();
-    Promise.all(straatBeelden(woning, w, doel, lagen, periode).map((u) => loader.loadAsync(u))).then(
-      (t) => {
-        if (weg) return t.forEach((x) => x.dispose());
-        t.forEach(zetKleur);
-        setScherp([t[0], t[1]]);
-        meld("straat", doel);
-      },
-      (e: unknown) => meld("straat", `mini (scherp FOUT: ${String(e).slice(0, 60)})`),
-    );
+    // allSettled, geen all: lukt er maar één van de twee, dan moet die ene toch vrijgegeven
+    // worden (achter op 2800 px is ~22 MB GPU-geheugen); met Promise.all bleef ze hangen.
+    Promise.allSettled(straatBeelden(woning, w, doel, lagen, periode).map((u) => loader.loadAsync(u))).then((r) => {
+      const t = r.flatMap((x) => (x.status === "fulfilled" ? [x.value] : []));
+      if (weg || t.length < 2) {
+        t.forEach((x) => x.dispose());
+        if (weg) return;
+        const fout = r.find((x): x is PromiseRejectedResult => x.status === "rejected");
+        meld("straat", `mini (scherp FOUT: ${String(fout?.reason).slice(0, 60)})`);
+        return void scherpKlaar.current?.();
+      }
+      t.forEach(zetKleur);
+      setScherp([t[0], t[1]]);
+      meld("straat", doel);
+    });
     return () => {
       weg = true;
     };
@@ -172,7 +182,9 @@ export default function Straat3D({ woning, w, l, lagen, periode, doel, open, zic
   // Free the sharp pair when the width changes or the street unmounts.
   useEffect(() => () => scherp?.forEach((t) => t.dispose()), [scherp]);
   useEffect(() => {
-    if (scherp) invalidate();
+    if (!scherp) return;
+    invalidate();
+    scherpKlaar.current?.();
   }, [scherp, invalidate]);
 
   const [achterTex, voorTex] = scherp ?? mini;
