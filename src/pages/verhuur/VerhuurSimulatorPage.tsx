@@ -208,6 +208,15 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   const [getypt, setGetypt] = useState<string | null>(null);
   /** De lagen waarvan de bezoeker de dikte zelf zette: hun keuze wordt groen. */
   const [laagGezet, setLaagGezet] = useState<string[]>([]);
+  /** 8 cm chape staat wel op het scherm maar niet in de catalogus — zie LaagKaart. */
+  const [achtCm, setAchtCm] = useState(false);
+  /*
+    De stroom op de werf. Ze verandert het pakket niet — drogers draaien op 230 V —
+    maar zonder aansluiting draait er niets, en dat weten we liever vóór de levering
+    dan erna. Het antwoord staat voorlopig alleen in de simulator; zodra het portaal
+    er een veld voor heeft, reist het mee met de order.
+  */
+  const [stroom, setStroom] = useState<Stroom | null>(null);
   /*
     Stap 2 vraagt drie dingen (oppervlakte, verdiepingen, ruimtes). Op een gsm past
     dat niet onder elkaar: de ruimtelijst stond er als een naamloze strook onderaan.
@@ -538,8 +547,13 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                       laag={laag}
                       solo={!samen && faseLagen.length === 1}
                       gezet={laagGezet.includes(laag)}
-                      gekozen={s[laag]}
-                      onKies={(v) => { setLaagGezet((g) => (g.includes(laag) ? g : [...g, laag])); setS((p) => ({ ...p, [laag]: v })); }}
+                      gekozen={laag === "cd" && achtCm ? "8" : s[laag]}
+                      onKies={(v) => {
+                        setLaagGezet((g) => (g.includes(laag) ? g : [...g, laag]));
+                        // 8 cm bestaat niet in de catalogus: in beeld 8, in de berekening het zwaarste pakket.
+                        if (laag === "cd") setAchtCm(v === "8");
+                        setS((p) => ({ ...p, [laag]: v === "8" ? ZWAARSTE_CD : v }));
+                      }}
                     />
                   ))}
     </>
@@ -859,19 +873,58 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                     dat; deze twee kaarten zetten het gevolg in het antwoord zelf,
                     met een vlam en een ijsblokje die het al zeggen voor je leest.
                   */}
-                  {samen && <h2>{t.warmKop}</h2>}
-                  <div className="ds-warm">
-                    {!samen && <div className="ds-lbl">{t.warmKop}</div>}
-                    <div className="ds-warmset" role="radiogroup" aria-label={t.warmKop}>
-                      <button type="button" role="radio" aria-checked={verwarmd === true} className={`ds-warmk${verwarmd === true ? " on" : ""}`} onClick={() => setS((p) => ({ ...p, verwarmt: true }))}>
-                        <Vlam />
-                        <span><b>{t.warmJa[0]}</b><small>{t.warmJa[1]}</small></span>
+                  {/*
+                    Verwarming en stroom zijn dezelfde soort vraag: twee vakken in
+                    gebroken wit, met rijen eronder. Niets staat voorgeselecteerd —
+                    een groene kaart die de bezoeker niet zelf aanduidde las als een
+                    antwoord dat hij al gegeven had. Antwoordt hij niet, dan rekent
+                    `verwarmd` met wat bij die fase hoort.
+                  */}
+                  <div className="ds-kaart ds-stroom">
+                    <div className="ds-dikte-kop">{t.warmKop}</div>
+                    <div className="ds-stroomset" role="radiogroup" aria-label={t.warmKop}>
+                      <button type="button" role="radio" aria-checked={s.verwarmt === true}
+                        className={`ds-stroomk${s.verwarmt === true ? " on" : ""}`} onClick={() => setS((p) => ({ ...p, verwarmt: true }))}>
+                        <span className="ds-stroom-beeld ds-stroom-beeld--warm" aria-hidden="true"><Vlam /></span>
+                        <span className="ds-stroom-t"><b>{t.warmJa[0]}</b><small>{t.warmJa[1]}</small></span>
+                        <i className="ds-stroom-v" aria-hidden="true"><Vink grootte={13} /></i>
                       </button>
-                      <button type="button" role="radio" aria-checked={verwarmd === false} className={`ds-warmk${verwarmd === false ? " on" : ""}`} onClick={() => setS((p) => ({ ...p, verwarmt: false }))}>
-                        <IJsblok />
-                        <span><b>{t.warmNee[0]}</b><small>{t.warmNee[1]}</small></span>
+                      <button type="button" role="radio" aria-checked={s.verwarmt === false}
+                        className={`ds-stroomk${s.verwarmt === false ? " on" : ""}`} onClick={() => setS((p) => ({ ...p, verwarmt: false }))}>
+                        <span className="ds-stroom-beeld ds-stroom-beeld--warm" aria-hidden="true"><IJsblok /></span>
+                        <span className="ds-stroom-t"><b>{t.warmNee[0]}</b><small>{t.warmNee[1]}</small></span>
+                        <i className="ds-stroom-v" aria-hidden="true"><Vink grootte={13} /></i>
                       </button>
                     </div>
+                  </div>
+                  <div className="ds-kaart ds-stroom">
+                    <div className="ds-dikte-kop">{t.stroomKop}</div>
+                    {/*
+                      Vier rijen met een foto: een werfkast en een paddenstoel herkent
+                      een aannemer aan het beeld, niet aan het woord. De foto's horen in
+                      public/simulator/ als stroom-<sleutel>.webp; zolang er geen staat,
+                      valt de rij terug op een tekening (zie onError).
+                    */}
+                    <div className="ds-stroomset" role="radiogroup" aria-label={t.stroomKop}>
+                      {STROOM.map((k) => (
+                        <button key={k} type="button" role="radio" aria-checked={stroom === k}
+                          className={`ds-stroomk${stroom === k ? " on" : ""}`} onClick={() => setStroom(k)}>
+                          <span className="ds-stroom-beeld" aria-hidden="true">
+                            <img
+                              src={`/simulator/stroom-${k}.webp`}
+                              alt=""
+                              loading="lazy"
+                              decoding="async"
+                              onError={(e) => { e.currentTarget.style.display = "none"; }}
+                            />
+                            <i className="ds-stroom-ic"><StroomIcoon wat={k} /></i>
+                          </span>
+                          <span className="ds-stroom-t"><b>{t.stroom[k][0]}</b><small>{t.stroom[k][1]}</small></span>
+                          <i className="ds-stroom-v" aria-hidden="true"><Vink grootte={13} /></i>
+                        </button>
+                      ))}
+                    </div>
+                    {stroom === "geen" && <p className="ds-stroom-let">{t.stroomWaarschuwing}</p>}
                   </div>
                 </>
               )}
@@ -1128,6 +1181,36 @@ function DroogIcoon({ wat }: { wat: "chape" | "pleister" | "beide" }) {
   );
 }
 
+/*
+  Vier tekens voor wat er op de werf hangt. Foto's zouden hier beter zijn — die
+  van een werfkast en een paddenstoel herkent een aannemer meteen — maar zolang
+  ze er niet zijn tekenen we ze: een stopcontact, een kast op pootjes, een
+  verdeelkast op een statief, en een stekker met een streep erdoor.
+*/
+function StroomIcoon({ wat }: { wat: Stroom }) {
+  const g = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  if (wat === "stopcontact") return (
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" {...g}>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="3" /><circle cx="9" cy="12" r="1.3" /><circle cx="15" cy="12" r="1.3" />
+    </svg>
+  );
+  if (wat === "werfkast") return (
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" {...g}>
+      <rect x="4.5" y="3.5" width="15" height="13" rx="2" /><path d="M7 17v3M17 17v3M8 7h3M8 11h3M15 7h1.5M15 11h1.5" />
+    </svg>
+  );
+  if (wat === "verdeelkast") return (
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" {...g}>
+      <rect x="6" y="3.5" width="12" height="8" rx="2" /><path d="M12 11.5V20M8 20h8M9 7h2M14 7h1" />
+    </svg>
+  );
+  return (
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" {...g}>
+      <path d="M9 7V4M15 7V4M7.5 7h9v4a4.5 4.5 0 0 1-9 0zM12 15.5V20M4 4l16 16" />
+    </svg>
+  );
+}
+
 const VerhuurSimulatorPage = () => <DroogSimulator soort="werf" />;
 
 function Foto({ sleutel, children }: { sleutel: FotoSleutel; children: ReactNode }) {
@@ -1205,6 +1288,14 @@ function HuisIcoon({ dak, lagen }: { dak: Dak; lagen: number }) {
 }
 
 /** Wat de bezoeker per laag te zien krijgt: een echte foto, wat het is, waar hij het ziet. De teksten staan in de COPY (`laag`). */
+/** 8 cm chape: wel te kiezen, maar rekent met het pakket van 7 cm. */
+type Stroom = "stopcontact" | "werfkast" | "verdeelkast" | "geen";
+const STROOM: Stroom[] = ["stopcontact", "werfkast", "verdeelkast", "geen"];
+
+const ACHT = "8";
+/** Het zwaarste chapepakket dat de catalogus wél kent. */
+const ZWAARSTE_CD = CD_VALUES[CD_VALUES.length - 1];
+
 const LAAG = {
   pd: {
     waarden: PD_VALUES,
@@ -1271,17 +1362,27 @@ function LaagKaart({ laag, gekozen, onKies, solo = false, gezet = false }: { laa
   const L = { ...LAAG[laag], ...t.laag[laag] };
   const droog = gekozen === "geen";
   const onbekend = gekozen === "onbekend";
-  const cm = droog ? 0 : Number(onbekend ? L.standaard : gekozen);
+  // De lat loopt bij de chape tot 8, want die maat staat wel op het scherm.
+  const max = Math.max(...L.waarden.map(Number), laag === "cd" ? Number(ACHT) : 0);
+  // 8 cm staat op de lat op haar eigen plek, maar rekent met de zwaarste maat.
+  const cm = droog ? 0 : gekozen === ACHT ? Number(ACHT) : Number(onbekend ? L.standaard : gekozen);
   const foto = L.fotos[cm] ?? L.fotoStandaard;
   const fotoKlein = foto.replace(/\.webp$/, "-360.webp");
-  const max = Math.max(...L.waarden.map(Number));
   /*
     Geen "niet nat"-knop meer: wát er nat is, zegt de bezoeker een stap eerder.
     Stond die hier toch, dan kon hij een laag kiezen en ze hier weer uitzetten —
     twee plaatsen voor dezelfde vraag.
   */
-  const keuzes: { v: string; groot: ReactNode; klein: string }[] =
-    L.waarden.map((v) => ({ v, groot: <>{v}<small> cm</small></>, klein: "" }));
+  /*
+    De catalogus kent chape tot 7 cm, maar 8 cm wordt gegoten en de bezoeker moet
+    dat kunnen zeggen (keuze Brent, 30-11-2026). Die knop rekent met het pakket
+    van 7 cm: er bestaat geen zwaarder chapepakket. Publiceert het portaal er ooit
+    een met dikte 8, dan staat hij hier vanzelf en vervalt deze uitzondering.
+  */
+  const keuzes: { v: string; groot: ReactNode; klein: string }[] = [
+    ...L.waarden.map((v) => ({ v, groot: <>{v}<small> cm</small></>, klein: "" })),
+    ...(laag === "cd" ? [{ v: ACHT, groot: <>8<small> cm</small></>, klein: "" }] : []),
+  ];
   /*
     De dikte is ook een veld: wie weet dat zijn chape 7 cm is, typt dat liever dan
     hem van de lat te plukken. Wat getypt wordt springt bij blur naar de
@@ -1345,7 +1446,7 @@ function LaagKaart({ laag, gekozen, onKies, solo = false, gezet = false }: { laa
             <button key={k.v} type="button" role="radio" aria-checked={gekozen === k.v} className={`${k.v === "geen" ? "geen" : ""}${gekozen === k.v ? " on" : ""}`} onClick={() => onKies(k.v)}>
               {k.v === "geen" && <span className="vink"><Vink /></span>}
               <b>{k.groot}</b>
-              <i>{k.klein || "\u00a0"}</i>
+              {k.klein ? <i>{k.klein}</i> : null}
             </button>
           ))}
         </div>
