@@ -3,9 +3,9 @@ import { routeEn, dagEn, LADDER_EN, POMP_EN, provinceEn, type RegioEn } from "./
 /** Engelse tekst van de provinciepagina Luik, vertaald uit regios.ts. Zegt "the province of Liège" omdat de stad een eigen pagina heeft. */
 export const REGIO: RegioEn = {
   ...routeEn("luik"),
-  title: "Dehumidifier hire in the province of Liège | Vernast",
+  title: "Dehumidifier hire province of Liège, 100% dry guaranteed",
   description:
-    "Dehumidifier hire in the province of Liège: Huy, Verviers, Seraing, Spa and the East Cantons. Delivered, installed and collected from Aartselaar, no deposit.",
+    "Dehumidifier hire in the province of Liège? All-in drying package, fixed price and end date up front. 100% dry or you keep renting at no cost.",
   h1: "Construction dehumidifier hire in the province of Liège",
   kicker: "Province de Liège · 84 municipalities · from Hannut to the East Cantons",
   intro: [

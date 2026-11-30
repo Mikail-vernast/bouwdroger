@@ -7,9 +7,9 @@ import { routeEn, dagEn, LADDER_EN, POMP_EN, provinceEn, type RegioEn } from "./
  */
 export const REGIO: RegioEn = {
   ...routeEn("luxemburg"),
-  title: "Dehumidifier hire in the province of Luxembourg | Vernast",
+  title: "Dehumidifier hire province of Luxembourg, 100% dry",
   description:
-    "Dehumidifier hire in the Belgian province of Luxembourg: Arlon, Bastogne, Marche and Libramont. Delivered, installed and collected, with no deposit.",
+    "Dehumidifier hire in the province of Luxembourg? All-in drying package, fixed price and end date up front. 100% dry or you keep renting at no cost.",
   h1: "Construction dehumidifier hire in the province of Luxembourg",
   kicker: "Province de Luxembourg (Belgium) · 43 municipalities · our longest trips",
   intro: [

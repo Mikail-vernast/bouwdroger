@@ -3,9 +3,9 @@ import { routeEn, dagEn, LADDER_EN, POMP_EN, provinceEn, type RegioEn } from "./
 /** Engelse tekst van de provinciepagina Brussel, vertaald uit regios.ts. */
 export const REGIO: RegioEn = {
   ...routeEn("brussel"),
-  title: "Dehumidifier hire, Brussels-Capital Region | Vernast",
+  title: "Dehumidifier hire Brussels-Capital Region, 100% dry",
   description:
-    "Construction dehumidifier hire in Brussels? Calculate your Vernast drying package. Delivery, installation and collection included, with advice for your site.",
+    "Dehumidifier hire in the Brussels-Capital Region? All-in drying package, fixed price and end date up front. 100% dry or you keep renting at no cost.",
   h1: "Construction dehumidifier hire in the Brussels-Capital Region",
   kicker: "Brussels · delivery in all nineteen municipalities",
   intro: [

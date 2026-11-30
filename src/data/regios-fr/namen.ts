@@ -4,9 +4,9 @@ import { routeFr, dagFr, LADDER_FR, POMP_FR, provinceFr, type RegioFr } from "./
 export const REGIO: RegioFr = {
   ...routeFr("namen"),
   dans: "en province de Namur",
-  title: "Location déshumidificateur en province de Namur | Vernast",
+  title: "Location déshumidificateur province de Namur, 100 % sec",
   description:
-    "Location de déshumidificateur en province de Namur : Gembloux, Andenne, Dinant et Ciney. Livré, installé et repris depuis Aartselaar, sans caution.",
+    "Location de déshumidificateur de chantier en province de Namur ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
   h1: "Location de déshumidificateur en province de Namur",
   kicker: "Province de Namur · 38 communes · de la Hesbaye à la Semois",
   intro: [

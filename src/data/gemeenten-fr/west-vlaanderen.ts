@@ -8,8 +8,9 @@ import type { Gemeente } from "../gemeenten.js";
 export const GEMEENTEN: Record<string, Gemeente> = {
   brugge: {
     slug: "brugge",
-    title: "Location de déshumidificateur de chantier à Bruges | Vernast",
-    description: "Louer un déshumidificateur de chantier à Bruges ? Calculez votre pack de séchage chez Vernast, livraison, installation et reprise comprises.",
+    title: "Location déshumidificateur Bruges, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Bruges ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Bruges",
     kicker: "Bruges · livraison sur votre chantier",
     rit: {
@@ -85,8 +86,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   kortrijk: {
     slug: "kortrijk",
-    title: "Déshumidificateur de chantier à louer à Courtrai | Vernast",
-    description: "Déshumidificateur de chantier à Courtrai : votre pack de séchage Vernast avec livraison, installation et reprise. Conseils pour rénovation et dégâts des eaux.",
+    title: "Location déshumidificateur Courtrai, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Courtrai ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Courtrai",
     kicker: "Courtrai · livraison sur votre chantier",
     rit: {
@@ -162,8 +164,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   tielt: {
     slug: "tielt",
-    title: "Location de déshumidificateur de chantier à Tielt | Vernast",
-    description: "Louer un déshumidificateur de chantier à Tielt ? Calculez votre pack de séchage chez Vernast, livraison, installation et reprise comprises.",
+    title: "Location déshumidificateur Tielt, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Tielt ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Tielt",
     kicker: "Tielt · livraison sur votre chantier",
     rit: {
@@ -239,8 +242,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   wingene: {
     slug: "wingene",
-    title: "Déshumidificateur de chantier à louer à Wingene | Vernast",
-    description: "Déshumidificateur de chantier à Wingene : votre pack de séchage Vernast avec livraison, installation et reprise. Conseils pour rénovation et dégâts des eaux.",
+    title: "Location déshumidificateur Wingene, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Wingene ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Wingene",
     kicker: "Wingene · livraison sur votre chantier",
     rit: {
@@ -316,8 +320,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   pittem: {
     slug: "pittem",
-    title: "Louer un déshumidificateur de chantier à Pittem | Vernast",
-    description: "Besoin d'un déshumidificateur de chantier à Pittem ? Vernast livre, installe et reprend votre pack de séchage. Conseils pour construction neuve et rénovation.",
+    title: "Location déshumidificateur Pittem, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Pittem ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Pittem",
     kicker: "Pittem · livraison sur votre chantier",
     rit: {
@@ -393,8 +398,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   ardooie: {
     slug: "ardooie",
-    title: "Déshumidificateur de chantier à Ardooie : location | Vernast",
-    description: "Séchage de chantier à Ardooie : louez un déshumidificateur chez Vernast, livraison, installation et reprise comprises. Conseils en cas de dégâts des eaux.",
+    title: "Location déshumidificateur Ardooie, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Ardooie ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Ardooie",
     kicker: "Ardooie · livraison sur votre chantier",
     rit: {
@@ -470,8 +476,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   dentergem: {
     slug: "dentergem",
-    title: "Location de déshumidificateur à Dentergem | Vernast",
-    description: "Déshumidificateur de chantier à Dentergem : calculez votre pack de séchage Vernast en ligne. Livraison, installation et reprise comprises dans le prix.",
+    title: "Location déshumidificateur Dentergem, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Dentergem ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Dentergem",
     kicker: "Dentergem · livraison sur votre chantier",
     rit: {
@@ -547,8 +554,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   oostrozebeke: {
     slug: "oostrozebeke",
-    title: "Déshumidificateur à louer à Oostrozebeke | Vernast",
-    description: "Louer un déshumidificateur de chantier à Oostrozebeke ? Calculez votre pack de séchage chez Vernast, livraison, installation et reprise comprises.",
+    title: "Location déshumidificateur Oostrozebeke, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Oostrozebeke ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Oostrozebeke",
     kicker: "Oostrozebeke · livraison sur votre chantier",
     rit: {
@@ -624,8 +632,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   wielsbeke: {
     slug: "wielsbeke",
-    title: "Déshumidificateur de chantier à louer à Wielsbeke | Vernast",
-    description: "Déshumidificateur de chantier à Wielsbeke : votre pack de séchage Vernast avec livraison, installation et reprise. Conseils pour rénovation et dégâts des eaux.",
+    title: "Location déshumidificateur Wielsbeke, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Wielsbeke ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Wielsbeke",
     kicker: "Wielsbeke · livraison sur votre chantier",
     rit: {
@@ -701,8 +710,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   roeselare: {
     slug: "roeselare",
-    title: "Déshumidificateur de chantier à louer à Roulers | Vernast",
-    description: "Besoin d'un déshumidificateur de chantier à Roulers ? Vernast livre, installe et reprend votre pack de séchage. Conseils pour construction neuve et rénovation.",
+    title: "Location déshumidificateur Roulers, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Roulers ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Roulers",
     kicker: "Roulers · livraison sur votre chantier",
     rit: {
@@ -778,8 +788,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   izegem: {
     slug: "izegem",
-    title: "Louer un déshumidificateur de chantier à Izegem | Vernast",
-    description: "Séchage de chantier à Izegem : louez un déshumidificateur chez Vernast, livraison, installation et reprise comprises. Conseils en cas de dégâts des eaux.",
+    title: "Location déshumidificateur Izegem, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Izegem ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Izegem",
     kicker: "Izegem · livraison sur votre chantier",
     rit: {
@@ -855,8 +866,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   ingelmunster: {
     slug: "ingelmunster",
-    title: "Location de déshumidificateur à Ingelmunster | Vernast",
-    description: "Déshumidificateur de chantier à Ingelmunster : calculez votre pack de séchage Vernast en ligne. Livraison, installation et reprise comprises dans le prix.",
+    title: "Location déshumidificateur Ingelmunster, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Ingelmunster ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Ingelmunster",
     kicker: "Ingelmunster · livraison sur votre chantier",
     rit: {
@@ -933,8 +945,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   lichtervelde: {
     slug: "lichtervelde",
-    title: "Location de déshumidificateur à Lichtervelde | Vernast",
-    description: "Louer un déshumidificateur de chantier à Lichtervelde ? Calculez votre pack de séchage chez Vernast, livraison, installation et reprise comprises.",
+    title: "Location déshumidificateur Lichtervelde, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Lichtervelde ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Lichtervelde",
     kicker: "Lichtervelde · livraison sur votre chantier",
     rit: {
@@ -1010,8 +1023,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   hooglede: {
     slug: "hooglede",
-    title: "Déshumidificateur de chantier à louer à Hooglede | Vernast",
-    description: "Déshumidificateur de chantier à Hooglede : votre pack de séchage Vernast avec livraison, installation et reprise. Conseils pour rénovation et dégâts des eaux.",
+    title: "Location déshumidificateur Hooglede, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Hooglede ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Hooglede",
     kicker: "Hooglede · livraison sur votre chantier",
     rit: {
@@ -1087,8 +1101,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   staden: {
     slug: "staden",
-    title: "Location de déshumidificateur de chantier à Staden | Vernast",
-    description: "Besoin d'un déshumidificateur de chantier à Staden ? Vernast livre, installe et reprend votre pack de séchage. Conseils pour construction neuve et rénovation.",
+    title: "Location déshumidificateur Staden, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Staden ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Staden",
     kicker: "Staden · livraison sur votre chantier",
     rit: {
@@ -1164,8 +1179,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   moorslede: {
     slug: "moorslede",
-    title: "Déshumidificateur de chantier à louer à Moorslede | Vernast",
-    description: "Séchage de chantier à Moorslede : louez un déshumidificateur chez Vernast, livraison, installation et reprise comprises. Conseils en cas de dégâts des eaux.",
+    title: "Location déshumidificateur Moorslede, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Moorslede ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Moorslede",
     kicker: "Moorslede · livraison sur votre chantier",
     rit: {
@@ -1241,8 +1257,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   ledegem: {
     slug: "ledegem",
-    title: "Louer un déshumidificateur de chantier à Ledegem | Vernast",
-    description: "Déshumidificateur de chantier à Ledegem : calculez votre pack de séchage Vernast en ligne. Livraison, installation et reprise comprises dans le prix.",
+    title: "Location déshumidificateur Ledegem, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Ledegem ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Ledegem",
     kicker: "Ledegem · livraison sur votre chantier",
     rit: {
@@ -1318,8 +1335,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   menen: {
     slug: "menen",
-    title: "Déshumidificateur de chantier à Menin : location | Vernast",
-    description: "Louer un déshumidificateur de chantier à Menin ? Calculez votre pack de séchage chez Vernast, livraison, installation et reprise comprises.",
+    title: "Location déshumidificateur Menin, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Menin ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Menin",
     kicker: "Menin · livraison sur votre chantier",
     rit: {
@@ -1395,8 +1413,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   wervik: {
     slug: "wervik",
-    title: "Déshumidificateur de chantier à louer à Wervicq | Vernast",
-    description: "Déshumidificateur de chantier à Wervicq : votre pack de séchage Vernast avec livraison, installation et reprise. Conseils pour rénovation et dégâts des eaux.",
+    title: "Location déshumidificateur Wervicq, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Wervicq ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Wervicq",
     kicker: "Wervicq · livraison sur votre chantier",
     rit: {
@@ -1472,8 +1491,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   zwevegem: {
     slug: "zwevegem",
-    title: "Déshumidificateur de chantier à louer à Zwevegem | Vernast",
-    description: "Besoin d'un déshumidificateur de chantier à Zwevegem ? Vernast livre, installe et reprend votre pack de séchage. Conseils pour construction neuve et rénovation.",
+    title: "Location déshumidificateur Zwevegem, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Zwevegem ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Zwevegem",
     kicker: "Zwevegem · livraison sur votre chantier",
     rit: {
@@ -1549,8 +1569,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   anzegem: {
     slug: "anzegem",
-    title: "Déshumidificateur de chantier à louer à Anzegem | Vernast",
-    description: "Séchage de chantier à Anzegem : louez un déshumidificateur chez Vernast, livraison, installation et reprise comprises. Conseils en cas de dégâts des eaux.",
+    title: "Location déshumidificateur Anzegem, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Anzegem ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Anzegem",
     kicker: "Anzegem · livraison sur votre chantier",
     rit: {
@@ -1626,8 +1647,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   avelgem: {
     slug: "avelgem",
-    title: "Déshumidificateur de chantier à louer à Avelgem | Vernast",
-    description: "Déshumidificateur de chantier à Avelgem : calculez votre pack de séchage Vernast en ligne. Livraison, installation et reprise comprises dans le prix.",
+    title: "Location déshumidificateur Avelgem, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Avelgem ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Avelgem",
     kicker: "Avelgem · livraison sur votre chantier",
     rit: {
@@ -1704,8 +1726,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   "spiere-helkijn": {
     slug: "spiere-helkijn",
-    title: "Location de déshumidificateur à Espierres-Helchin | Vernast",
-    description: "Louer un déshumidificateur de chantier à Espierres-Helchin ? Calculez votre pack de séchage chez Vernast, livraison, installation et reprise comprises.",
+    title: "Location déshumidificateur Espierres-Helchin, 100 % sec",
+    description:
+      "Location de déshumidificateur de chantier à Espierres-Helchin ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Espierres-Helchin",
     kicker: "Espierres-Helchin · livraison sur votre chantier",
     rit: {
@@ -1781,8 +1804,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   harelbeke: {
     slug: "harelbeke",
-    title: "Location de déshumidificateur à Harelbeke | Vernast",
-    description: "Séchage de chantier à Harelbeke : louez un déshumidificateur chez Vernast, livraison, installation et reprise comprises. Conseils en cas de dégâts des eaux.",
+    title: "Location déshumidificateur Harelbeke, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Harelbeke ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Harelbeke",
     kicker: "Harelbeke · livraison sur votre chantier",
     rit: {
@@ -1858,8 +1882,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   kuurne: {
     slug: "kuurne",
-    title: "Location de déshumidificateur de chantier à Kuurne | Vernast",
-    description: "Séchage de chantier à Kuurne : louez un déshumidificateur chez Vernast, livraison, installation et reprise comprises. Conseils en cas de dégâts des eaux.",
+    title: "Location déshumidificateur Kuurne, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Kuurne ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Kuurne",
     kicker: "Kuurne · livraison sur votre chantier",
     rit: {
@@ -1935,8 +1960,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   deerlijk: {
     slug: "deerlijk",
-    title: "Déshumidificateur de chantier à louer à Deerlijk | Vernast",
-    description: "Déshumidificateur de chantier à Deerlijk : calculez votre pack de séchage Vernast en ligne. Livraison, installation et reprise comprises dans le prix.",
+    title: "Location déshumidificateur Deerlijk, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Deerlijk ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Deerlijk",
     kicker: "Deerlijk · livraison sur votre chantier",
     rit: {
@@ -2012,8 +2038,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   lendelede: {
     slug: "lendelede",
-    title: "Déshumidificateur de chantier à louer à Lendelede | Vernast",
-    description: "Louer un déshumidificateur de chantier à Lendelede ? Calculez votre pack de séchage chez Vernast, livraison, installation et reprise comprises.",
+    title: "Location déshumidificateur Lendelede, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Lendelede ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Lendelede",
     kicker: "Lendelede · livraison sur votre chantier",
     rit: {
@@ -2089,8 +2116,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   waregem: {
     slug: "waregem",
-    title: "Louer un déshumidificateur de chantier à Waregem | Vernast",
-    description: "Déshumidificateur de chantier à Waregem : votre pack de séchage Vernast avec livraison, installation et reprise. Conseils pour rénovation et dégâts des eaux.",
+    title: "Location déshumidificateur Waregem, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Waregem ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Waregem",
     kicker: "Waregem · livraison sur votre chantier",
     rit: {
@@ -2166,8 +2194,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   wevelgem: {
     slug: "wevelgem",
-    title: "Location de déshumidificateur à Wevelgem | Vernast",
-    description: "Besoin d'un déshumidificateur de chantier à Wevelgem ? Vernast livre, installe et reprend votre pack de séchage. Conseils pour construction neuve et rénovation.",
+    title: "Location déshumidificateur Wevelgem, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Wevelgem ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Wevelgem",
     kicker: "Wevelgem · livraison sur votre chantier",
     rit: {
@@ -2243,8 +2272,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   diksmuide: {
     slug: "diksmuide",
-    title: "Déshumidificateur de chantier à louer à Dixmude | Vernast",
-    description: "Séchage de chantier à Dixmude : louez un déshumidificateur chez Vernast, livraison, installation et reprise comprises. Conseils en cas de dégâts des eaux.",
+    title: "Location déshumidificateur Dixmude, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Dixmude ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Dixmude",
     kicker: "Dixmude · livraison sur votre chantier",
     rit: {
@@ -2320,8 +2350,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   veurne: {
     slug: "veurne",
-    title: "Location de déshumidificateur de chantier à Furnes | Vernast",
-    description: "Déshumidificateur de chantier à Furnes : calculez votre pack de séchage Vernast en ligne. Livraison, installation et reprise comprises dans le prix.",
+    title: "Location déshumidificateur Furnes, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Furnes ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Furnes",
     kicker: "Furnes · livraison sur votre chantier",
     rit: {
@@ -2397,8 +2428,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   alveringem: {
     slug: "alveringem",
-    title: "Déshumidificateur de chantier à louer à Alveringem | Vernast",
-    description: "Louer un déshumidificateur de chantier à Alveringem ? Calculez votre pack de séchage chez Vernast, livraison, installation et reprise comprises.",
+    title: "Location déshumidificateur Alveringem, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Alveringem ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Alveringem",
     kicker: "Alveringem · livraison sur votre chantier",
     rit: {
@@ -2475,8 +2507,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   "lo-reninge": {
     slug: "lo-reninge",
-    title: "Déshumidificateur de chantier à louer à Lo-Reninge | Vernast",
-    description: "Déshumidificateur de chantier à Lo-Reninge : votre pack de séchage Vernast avec livraison, installation et reprise. Conseils pour rénovation et dégâts des eaux.",
+    title: "Location déshumidificateur Lo-Reninge, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Lo-Reninge ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Lo-Reninge",
     kicker: "Lo-Reninge · livraison sur votre chantier",
     rit: {
@@ -2552,8 +2585,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   houthulst: {
     slug: "houthulst",
-    title: "Louer un déshumidificateur de chantier à Houthulst | Vernast",
-    description: "Séchage de chantier à Houthulst : louez un déshumidificateur chez Vernast, livraison, installation et reprise comprises. Conseils en cas de dégâts des eaux.",
+    title: "Location déshumidificateur Houthulst, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Houthulst ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Houthulst",
     kicker: "Houthulst · livraison sur votre chantier",
     rit: {
@@ -2629,8 +2663,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   kortemark: {
     slug: "kortemark",
-    title: "Location de déshumidificateur à Kortemark | Vernast",
-    description: "Séchage de chantier à Kortemark : louez un déshumidificateur chez Vernast, livraison, installation et reprise comprises. Conseils en cas de dégâts des eaux.",
+    title: "Location déshumidificateur Kortemark, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Kortemark ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Kortemark",
     kicker: "Kortemark · livraison sur votre chantier",
     rit: {
@@ -2706,8 +2741,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   koekelare: {
     slug: "koekelare",
-    title: "Location de déshumidificateur à Koekelare | Vernast",
-    description: "Déshumidificateur de chantier à Koekelare : calculez votre pack de séchage Vernast en ligne. Livraison, installation et reprise comprises dans le prix.",
+    title: "Location déshumidificateur Koekelare, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Koekelare ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Koekelare",
     kicker: "Koekelare · livraison sur votre chantier",
     rit: {
@@ -2783,8 +2819,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   ieper: {
     slug: "ieper",
-    title: "Location de déshumidificateur de chantier à Ypres | Vernast",
-    description: "Louer un déshumidificateur de chantier à Ypres ? Calculez votre pack de séchage chez Vernast, livraison, installation et reprise comprises.",
+    title: "Location déshumidificateur Ypres, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Ypres ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Ypres",
     kicker: "Ypres · livraison sur votre chantier",
     rit: {
@@ -2860,8 +2897,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   zonnebeke: {
     slug: "zonnebeke",
-    title: "Déshumidificateur de chantier à louer à Zonnebeke | Vernast",
-    description: "Déshumidificateur de chantier à Zonnebeke : votre pack de séchage Vernast avec livraison, installation et reprise. Conseils pour rénovation et dégâts des eaux.",
+    title: "Location déshumidificateur Zonnebeke, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Zonnebeke ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Zonnebeke",
     kicker: "Zonnebeke · livraison sur votre chantier",
     rit: {
@@ -2937,8 +2975,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   "langemark-poelkapelle": {
     slug: "langemark-poelkapelle",
-    title: "Déshumidificateur à louer à Langemark-Poelkapelle | Vernast",
-    description: "Louer un déshumidificateur de chantier à Langemark-Poelkapelle ? Calculez votre pack de séchage chez Vernast, livraison, installation et reprise comprises.",
+    title: "Location déshumidificateur Langemark-Poelkapelle, 100 % sec",
+    description:
+      "Location de déshumidificateur de chantier à Langemark-Poelkapelle ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Langemark-Poelkapelle",
     kicker: "Langemark-Poelkapelle · livraison sur votre chantier",
     rit: {
@@ -3014,8 +3053,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   mesen: {
     slug: "mesen",
-    title: "Louer un déshumidificateur de chantier à Messines | Vernast",
-    description: "Séchage de chantier à Messines : louez un déshumidificateur chez Vernast, livraison, installation et reprise comprises. Conseils en cas de dégâts des eaux.",
+    title: "Location déshumidificateur Messines, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Messines ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Messines",
     kicker: "Messines · livraison sur votre chantier",
     rit: {
@@ -3091,8 +3131,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   heuvelland: {
     slug: "heuvelland",
-    title: "Location de déshumidificateur à Heuvelland | Vernast",
-    description: "Déshumidificateur de chantier à Heuvelland : calculez votre pack de séchage Vernast en ligne. Livraison, installation et reprise comprises dans le prix.",
+    title: "Location déshumidificateur Heuvelland, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Heuvelland ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Heuvelland",
     kicker: "Heuvelland · livraison sur votre chantier",
     rit: {
@@ -3168,8 +3209,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   poperinge: {
     slug: "poperinge",
-    title: "Location de déshumidificateur à Poperinghe | Vernast",
-    description: "Louer un déshumidificateur de chantier à Poperinghe ? Calculez votre pack de séchage chez Vernast, livraison, installation et reprise comprises.",
+    title: "Location déshumidificateur Poperinghe, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Poperinghe ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Poperinghe",
     kicker: "Poperinghe · livraison sur votre chantier",
     rit: {
@@ -3246,8 +3288,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   vleteren: {
     slug: "vleteren",
-    title: "Déshumidificateur de chantier à louer à Vleteren | Vernast",
-    description: "Déshumidificateur de chantier à Vleteren : votre pack de séchage Vernast avec livraison, installation et reprise. Conseils pour rénovation et dégâts des eaux.",
+    title: "Location déshumidificateur Vleteren, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Vleteren ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Vleteren",
     kicker: "Vleteren · livraison sur votre chantier",
     rit: {
@@ -3323,8 +3366,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   jabbeke: {
     slug: "jabbeke",
-    title: "Déshumidificateur de chantier à louer à Jabbeke | Vernast",
-    description: "Besoin d'un déshumidificateur de chantier à Jabbeke ? Vernast livre, installe et reprend votre pack de séchage. Conseils pour construction neuve et rénovation.",
+    title: "Location déshumidificateur Jabbeke, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Jabbeke ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Jabbeke",
     kicker: "Jabbeke · livraison sur votre chantier",
     rit: {
@@ -3400,8 +3444,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   zedelgem: {
     slug: "zedelgem",
-    title: "Déshumidificateur de chantier à louer à Zedelgem | Vernast",
-    description: "Séchage de chantier à Zedelgem : louez un déshumidificateur chez Vernast, livraison, installation et reprise comprises. Conseils en cas de dégâts des eaux.",
+    title: "Location déshumidificateur Zedelgem, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Zedelgem ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Zedelgem",
     kicker: "Zedelgem · livraison sur votre chantier",
     rit: {
@@ -3477,8 +3522,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   oostkamp: {
     slug: "oostkamp",
-    title: "Louer un déshumidificateur de chantier à Oostkamp | Vernast",
-    description: "Déshumidificateur de chantier à Oostkamp : calculez votre pack de séchage Vernast en ligne. Livraison, installation et reprise comprises dans le prix.",
+    title: "Location déshumidificateur Oostkamp, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Oostkamp ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Oostkamp",
     kicker: "Oostkamp · livraison sur votre chantier",
     rit: {
@@ -3554,8 +3600,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   beernem: {
     slug: "beernem",
-    title: "Déshumidificateur de chantier à Beernem : location | Vernast",
-    description: "Louer un déshumidificateur de chantier à Beernem ? Calculez votre pack de séchage chez Vernast, livraison, installation et reprise comprises.",
+    title: "Location déshumidificateur Beernem, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Beernem ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Beernem",
     kicker: "Beernem · livraison sur votre chantier",
     rit: {
@@ -3631,8 +3678,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   torhout: {
     slug: "torhout",
-    title: "Location de déshumidificateur à Thourout | Vernast",
-    description: "Déshumidificateur de chantier à Thourout : votre pack de séchage Vernast avec livraison, installation et reprise. Conseils pour rénovation et dégâts des eaux.",
+    title: "Location déshumidificateur Thourout, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Thourout ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Thourout",
     kicker: "Thourout · livraison sur votre chantier",
     rit: {
@@ -3708,8 +3756,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   damme: {
     slug: "damme",
-    title: "Location de déshumidificateur de chantier à Damme | Vernast",
-    description: "Séchage de chantier à Damme : louez un déshumidificateur chez Vernast, livraison, installation et reprise comprises. Conseils en cas de dégâts des eaux.",
+    title: "Location déshumidificateur Damme, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Damme ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Damme",
     kicker: "Damme · livraison sur votre chantier",
     rit: {
@@ -3785,8 +3834,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   zuienkerke: {
     slug: "zuienkerke",
-    title: "Déshumidificateur de chantier à louer à Zuienkerke | Vernast",
-    description: "Déshumidificateur de chantier à Zuienkerke : calculez votre pack de séchage Vernast en ligne. Livraison, installation et reprise comprises dans le prix.",
+    title: "Location déshumidificateur Zuienkerke, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Zuienkerke ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Zuienkerke",
     kicker: "Zuienkerke · livraison sur votre chantier",
     rit: {
@@ -3862,8 +3912,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   oudenburg: {
     slug: "oudenburg",
-    title: "Louer un déshumidificateur de chantier à Oudenburg | Vernast",
-    description: "Louer un déshumidificateur de chantier à Oudenburg ? Calculez votre pack de séchage chez Vernast, livraison, installation et reprise comprises.",
+    title: "Location déshumidificateur Oudenburg, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Oudenburg ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Oudenburg",
     kicker: "Oudenburg · livraison sur votre chantier",
     rit: {
@@ -3939,8 +3990,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   gistel: {
     slug: "gistel",
-    title: "Déshumidificateur de chantier à Gistel : location | Vernast",
-    description: "Déshumidificateur de chantier à Gistel : votre pack de séchage Vernast avec livraison, installation et reprise. Conseils pour rénovation et dégâts des eaux.",
+    title: "Location déshumidificateur Gistel, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Gistel ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Gistel",
     kicker: "Gistel · livraison sur votre chantier",
     rit: {
@@ -4017,8 +4069,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   ichtegem: {
     slug: "ichtegem",
-    title: "Location de déshumidificateur à Ichtegem | Vernast",
-    description: "Besoin d'un déshumidificateur de chantier à Ichtegem ? Vernast livre, installe et reprend votre pack de séchage. Conseils pour construction neuve et rénovation.",
+    title: "Location déshumidificateur Ichtegem, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Ichtegem ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Ichtegem",
     kicker: "Ichtegem · livraison sur votre chantier",
     rit: {
@@ -4094,8 +4147,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   "knokke-heist": {
     slug: "knokke-heist",
-    title: "Déshumidificateur à louer à Knokke-Heist | Vernast",
-    description: "Séchage de chantier à Knokke-Heist : louez un déshumidificateur chez Vernast, livraison, installation et reprise comprises. Conseils en cas de dégâts des eaux.",
+    title: "Location déshumidificateur Knokke-Heist, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Knokke-Heist ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Knokke-Heist",
     kicker: "Knokke-Heist · livraison sur votre chantier",
     rit: {
@@ -4171,8 +4225,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   blankenberge: {
     slug: "blankenberge",
-    title: "Location de déshumidificateur à Blankenberge | Vernast",
-    description: "Déshumidificateur de chantier à Blankenberge : calculez votre pack de séchage Vernast en ligne. Livraison, installation et reprise comprises dans le prix.",
+    title: "Location déshumidificateur Blankenberge, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Blankenberge ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Blankenberge",
     kicker: "Blankenberge · livraison sur votre chantier",
     rit: {
@@ -4248,8 +4303,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   "de-haan": {
     slug: "de-haan",
-    title: "Déshumidificateur de chantier à louer à De Haan | Vernast",
-    description: "Louer un déshumidificateur de chantier à De Haan ? Calculez votre pack de séchage chez Vernast, livraison, installation et reprise comprises.",
+    title: "Location déshumidificateur De Haan, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à De Haan ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à De Haan",
     kicker: "De Haan · livraison sur votre chantier",
     rit: {
@@ -4325,8 +4381,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   bredene: {
     slug: "bredene",
-    title: "Louer un déshumidificateur de chantier à Bredene | Vernast",
-    description: "Déshumidificateur de chantier à Bredene : votre pack de séchage Vernast avec livraison, installation et reprise. Conseils pour rénovation et dégâts des eaux.",
+    title: "Location déshumidificateur Bredene, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Bredene ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Bredene",
     kicker: "Bredene · livraison sur votre chantier",
     rit: {
@@ -4402,8 +4459,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   oostende: {
     slug: "oostende",
-    title: "Déshumidificateur de chantier à Ostende : location | Vernast",
-    description: "Besoin d'un déshumidificateur de chantier à Ostende ? Vernast livre, installe et reprend votre pack de séchage. Conseils pour construction neuve et rénovation.",
+    title: "Location déshumidificateur Ostende, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Ostende ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Ostende",
     kicker: "Ostende · livraison sur votre chantier",
     rit: {
@@ -4479,8 +4537,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   middelkerke: {
     slug: "middelkerke",
-    title: "Location de déshumidificateur à Middelkerke | Vernast",
-    description: "Séchage de chantier à Middelkerke : louez un déshumidificateur chez Vernast, livraison, installation et reprise comprises. Conseils en cas de dégâts des eaux.",
+    title: "Location déshumidificateur Middelkerke, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Middelkerke ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Middelkerke",
     kicker: "Middelkerke · livraison sur votre chantier",
     rit: {
@@ -4556,8 +4615,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   nieuwpoort: {
     slug: "nieuwpoort",
-    title: "Déshumidificateur de chantier à louer à Nieuport | Vernast",
-    description: "Déshumidificateur de chantier à Nieuport : calculez votre pack de séchage Vernast en ligne. Livraison, installation et reprise comprises dans le prix.",
+    title: "Location déshumidificateur Nieuport, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Nieuport ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Nieuport",
     kicker: "Nieuport · livraison sur votre chantier",
     rit: {
@@ -4633,8 +4693,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   koksijde: {
     slug: "koksijde",
-    title: "Location de déshumidificateur de chantier à Coxyde | Vernast",
-    description: "Louer un déshumidificateur de chantier à Coxyde ? Calculez votre pack de séchage chez Vernast, livraison, installation et reprise comprises.",
+    title: "Location déshumidificateur Coxyde, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à Coxyde ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Coxyde",
     kicker: "Coxyde · livraison sur votre chantier",
     rit: {
@@ -4710,8 +4771,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   "de-panne": {
     slug: "de-panne",
-    title: "Déshumidificateur de chantier à louer à La Panne | Vernast",
-    description: "Déshumidificateur de chantier à La Panne : votre pack de séchage Vernast avec livraison, installation et reprise. Conseils pour rénovation et dégâts des eaux.",
+    title: "Location déshumidificateur La Panne, 100 % sec garanti",
+    description:
+      "Location de déshumidificateur de chantier à La Panne ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à La Panne",
     kicker: "La Panne · livraison sur votre chantier",
     rit: {

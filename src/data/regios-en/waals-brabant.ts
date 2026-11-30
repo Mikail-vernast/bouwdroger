@@ -3,9 +3,9 @@ import { routeEn, dagEn, LADDER_EN, POMP_EN, provinceEn, type RegioEn } from "./
 /** Engelse tekst van de provinciepagina Waals-Brabant, vertaald uit regios.ts. */
 export const REGIO: RegioEn = {
   ...routeEn("waals-brabant"),
-  title: "Dehumidifier hire in Walloon Brabant | Vernast",
+  title: "Dehumidifier hire Walloon Brabant, 100% dry guaranteed",
   description:
-    "Construction dehumidifier hire in Walloon Brabant? Calculate your Vernast drying package. Delivery, installation and collection included, with site advice.",
+    "Construction dehumidifier hire in Walloon Brabant? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
   h1: "Construction dehumidifier hire in Walloon Brabant",
   kicker: "Walloon Brabant · delivery in all 27 municipalities",
   intro: [

@@ -106,9 +106,9 @@ export const REGIOS: Regio[] = [
   /* ------------------------------------------------------------------ */
   {
     ...route("antwerpen"),
-    title: "Eco bouwdroger huren in provincie Antwerpen | Vernast",
+    title: "Bouwdroger huren in provincie Antwerpen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in de provincie Antwerpen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in provincie Antwerpen? All-in droogpakket in Antwerpen, Mechelen, Turnhout en elke andere gemeente. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in de provincie Antwerpen",
     kicker: "Hele provincie · magazijn in Aartselaar",
     intro: [
@@ -240,9 +240,9 @@ export const REGIOS: Regio[] = [
   /* ------------------------------------------------------------------ */
   {
     ...route("oost-vlaanderen"),
-    title: "Eco bouwdroger huren in Oost-Vlaanderen | Vernast",
+    title: "Bouwdroger huren in Oost-Vlaanderen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Oost-Vlaanderen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Oost-Vlaanderen? All-in droogpakket in Gent, Aalst, Sint-Niklaas en elke andere gemeente. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Oost-Vlaanderen",
     kicker: "Gent · Aalst · Sint-Niklaas · Dendermonde",
     intro: [
@@ -357,9 +357,9 @@ export const REGIOS: Regio[] = [
   /* ------------------------------------------------------------------ */
   {
     ...route("vlaams-brabant"),
-    title: "Eco bouwdroger huren in Vlaams-Brabant | Vernast",
+    title: "Bouwdroger huren in Vlaams-Brabant, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Vlaams-Brabant met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Vlaams-Brabant? All-in droogpakket in Leuven, Vilvoorde, Halle en elke andere gemeente. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Vlaams-Brabant",
     kicker: "Leuven · Vilvoorde · Halle · Aarschot · de Brusselse rand",
     intro: [
@@ -474,9 +474,9 @@ export const REGIOS: Regio[] = [
   /* ------------------------------------------------------------------ */
   {
     ...route("brussel"),
-    title: "Eco bouwdroger huren in Brussel | Vernast",
+    title: "Bouwdroger huren in Brussel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Brussel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Brussel? All-in droogpakket in Brussel, Schaarbeek, Elsene en elke andere gemeente. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Brussel",
     kicker: "Brussel · levering in alle negentien gemeenten",
     intro: [
@@ -599,9 +599,9 @@ export const REGIOS: Regio[] = [
   /* ------------------------------------------------------------------ */
   {
     ...route("west-vlaanderen"),
-    title: "Eco bouwdroger huren in West-Vlaanderen | Vernast",
+    title: "Bouwdroger huren in West-Vlaanderen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in West-Vlaanderen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in West-Vlaanderen? All-in droogpakket in Brugge, Kortrijk, Oostende en elke andere gemeente. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in West-Vlaanderen",
     kicker: "Brugge · Kortrijk · Oostende · Roeselare · de kust",
     intro: [
@@ -721,9 +721,9 @@ export const REGIOS: Regio[] = [
   /* ------------------------------------------------------------------ */
   {
     ...route("limburg"),
-    title: "Eco bouwdroger huren in Limburg | Vernast",
+    title: "Bouwdroger huren in Limburg, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Limburg met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Limburg? All-in droogpakket in Hasselt, Genk, Sint-Truiden en elke andere gemeente. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Limburg",
     kicker: "Hasselt · Genk · Sint-Truiden · Tongeren · Maasland",
     intro: [
@@ -837,9 +837,9 @@ export const REGIOS: Regio[] = [
   /* ------------------------------------------------------------------ */
   {
     ...route("waals-brabant"),
-    title: "Eco bouwdroger huren in Waals-Brabant | Vernast",
+    title: "Bouwdroger huren in Waals-Brabant, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Waals-Brabant met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Waals-Brabant? All-in droogpakket in Waver, Nijvel, Eigenbrakel en elke andere gemeente. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Waals-Brabant",
     kicker: "Waals-Brabant · levering in alle 27 gemeenten",
     intro: [
@@ -970,9 +970,9 @@ export const REGIOS: Regio[] = [
       Werven heeft de provincie nog niet; de sectie leent de drie Brusselse,
       die op de route naar Henegouwen liggen. Zie `LEENT_VAN`.
     */
-    title: "Eco bouwdroger huren in Henegouwen | Vernast",
+    title: "Bouwdroger huren in Henegouwen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Henegouwen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Henegouwen? All-in droogpakket in Charleroi, Bergen, Doornik en elke andere gemeente. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Henegouwen",
     kicker: "Hainaut · 69 gemeenten · van Edingen tot Chimay",
     intro: [
@@ -1096,9 +1096,9 @@ export const REGIOS: Regio[] = [
       Werven heeft de provincie nog niet; de sectie leent de drie Brusselse.
       Zie `LEENT_VAN`.
     */
-    title: "Eco bouwdroger huren in de provincie Namen | Vernast",
+    title: "Bouwdroger huren in provincie Namen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in de provincie Namen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in provincie Namen? All-in droogpakket in Namen, Gembloers, Dinant en elke andere gemeente. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in de provincie Namen",
     kicker: "Province de Namur · 38 gemeenten · van de Hesbaye tot de Semois",
     intro: [
@@ -1220,9 +1220,9 @@ export const REGIOS: Regio[] = [
       Werven heeft de provincie nog niet; de sectie leent de drie Brusselse,
       die op de rit naar het zuiden liggen. Zie `LEENT_VAN`.
     */
-    title: "Eco bouwdroger huren in de provincie Luxemburg | Vernast",
+    title: "Bouwdroger huren in provincie Luxemburg, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in de provincie Luxemburg met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in provincie Luxemburg? All-in droogpakket in Aarlen, Bastenaken en elke andere gemeente. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in de provincie Luxemburg",
     kicker: "Province de Luxembourg (België) · 43 gemeenten · onze verste ritten",
     intro: [
@@ -1350,9 +1350,9 @@ export const REGIOS: Regio[] = [
       omdat Limburg aan Luik grenst en Hasselt op de E313 naar Luik ligt.
       Zie `LEENT_VAN`.
     */
-    title: "Eco bouwdroger huren in de provincie Luik | Vernast",
+    title: "Bouwdroger huren in provincie Luik, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in de provincie Luik met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in provincie Luik? All-in droogpakket in Luik, Verviers, Seraing en elke andere gemeente. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in de provincie Luik",
     kicker: "Province de Liège · 84 gemeenten · van Hannuit tot de Oostkantons",
     intro: [
@@ -1477,9 +1477,9 @@ export const REGIOS: Regio[] = [
       Antwerpen, die aan West-Brabant grenst en op de route over de A12 en E19
       naar Breda ligt. Zie `LEENT_VAN`.
     */
-    title: "Eco bouwdroger huren in Noord-Brabant | Vernast",
+    title: "Bouwdroger huren in Noord-Brabant, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Noord-Brabant met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Noord-Brabant? All-in droogpakket in Breda, Eindhoven, Tilburg en elke andere gemeente. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Noord-Brabant",
     kicker: "Nederland · 56 gemeenten · van de Brabantse Wal tot het Land van Cuijk",
     intro: [
@@ -1606,9 +1606,9 @@ export const REGIOS: Regio[] = [
       West-Vlaamse, omdat Sluis tegen Knokke-Heist en het Brugse Ommeland ligt
       en de kust er dezelfde zeelucht en hetzelfde zout kent. Zie `LEENT_VAN`.
     */
-    title: "Eco bouwdroger huren in Zeeland | Vernast",
+    title: "Bouwdroger huren in Zeeland, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zeeland met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Zeeland? All-in droogpakket in Middelburg, Vlissingen, Goes en elke andere gemeente. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Zeeland",
     kicker: "Nederland · 13 gemeenten · Zeeuws-Vlaanderen en de eilanden",
     intro: [
@@ -1732,9 +1732,9 @@ export const REGIOS: Regio[] = [
       Belgisch Limburg: Bocholt ligt tegen de grens bij Weert, Hasselt ligt
       op de E313, de weg die we naar Maastricht nemen.
     */
-    title: "Eco bouwdroger huren in Nederlands Limburg | Vernast",
+    title: "Bouwdroger huren in Nederlands Limburg, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Nederlands Limburg met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Nederlands Limburg? All-in droogpakket in Maastricht, Venlo, Roermond en elke andere gemeente. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Nederlands Limburg",
     kicker: "Nederland · 31 gemeenten · van Mook tot Vaals",
     intro: [

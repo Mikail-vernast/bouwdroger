@@ -4,9 +4,9 @@ import { routeFr, dagFr, LADDER_FR, POMP_FR, provinceFr, type RegioFr } from "./
 export const REGIO: RegioFr = {
   ...routeFr("west-vlaanderen"),
   dans: "en Flandre occidentale",
-  title: "Location déshumidificateur en Flandre occidentale | Vernast",
+  title: "Location déshumidificateur Flandre occidentale, 100 % sec",
   description:
-    "Louer un déshumidificateur de chantier en Flandre occidentale ? Calculez votre pack de séchage chez Vernast. Livraison, installation et reprise incluses.",
+    "Location de déshumidificateur de chantier en Flandre occidentale ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
   h1: "Location de déshumidificateur de chantier en Flandre occidentale",
   kicker: "Bruges · Courtrai · Ostende · Roulers · la côte",
   intro: [
