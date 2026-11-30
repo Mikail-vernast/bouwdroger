@@ -3,9 +3,9 @@ import { routeEn, dagEn, LADDER_EN, POMP_EN, provinceEn, type RegioEn } from "./
 /** Engelse tekst van de provinciepagina Namen, vertaald uit regios.ts. Zegt "the province of Namur" omdat de stad een eigen pagina heeft. */
 export const REGIO: RegioEn = {
   ...routeEn("namen"),
-  title: "Dehumidifier hire in the province of Namur | Vernast",
+  title: "Dehumidifier hire province of Namur, 100% dry guaranteed",
   description:
-    "Dehumidifier hire in the province of Namur: Gembloux, Andenne, Dinant and Ciney. Delivered, installed and collected from Aartselaar, with no deposit.",
+    "Dehumidifier hire in the province of Namur? All-in drying package, fixed price and end date up front. 100% dry or you keep renting at no cost.",
   h1: "Construction dehumidifier hire in the province of Namur",
   kicker: "Province de Namur · 38 municipalities · from the Hesbaye to the Semois",
   intro: [

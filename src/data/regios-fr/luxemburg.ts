@@ -4,9 +4,9 @@ import { routeFr, dagFr, LADDER_FR, POMP_FR, provinceFr, type RegioFr } from "./
 export const REGIO: RegioFr = {
   ...routeFr("luxemburg"),
   dans: "en province de Luxembourg",
-  title: "Location déshumidificateur, province de Luxembourg | Vernast",
+  title: "Location déshumidificateur province de Luxembourg, 100 % sec",
   description:
-    "Location de déshumidificateur en province de Luxembourg (Belgique) : Arlon, Bastogne, Marche et Libramont. Livré, installé et repris, sans caution.",
+    "Déshumidificateur de chantier en province de Luxembourg ? Pack tout compris, prix et date de fin d'avance. 100 % sec ou vous louez sans frais.",
   h1: "Location de déshumidificateur en province de Luxembourg",
   kicker: "Province de Luxembourg (Belgique) · 43 communes · nos trajets les plus longs",
   intro: [

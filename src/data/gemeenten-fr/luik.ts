@@ -8,9 +8,9 @@ import type { Gemeente } from "../gemeenten.js";
 export const GEMEENTEN: Record<string, Gemeente> = {
   "luik-stad": {
     slug: "luik-stad",
-    title: "Déshumidificateur de chantier à louer à Liège | Vernast",
+    title: "Location déshumidificateur Liège, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Liège pour le souterrain d'une maison de maître, une cave près de la Meuse ou de l'Ourthe, une maison des Coteaux. Livré, installé.",
+      "Location de déshumidificateur de chantier à Liège ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Liège",
     kicker: "Liège ville · au confluent de la Meuse et de l'Ourthe",
     rit: { afstand: "environ 125 km", tijd: "un peu plus d'une heure" },
@@ -69,9 +69,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   verviers: {
     slug: "verviers",
-    title: "Location de déshumidificateur à Verviers | Vernast",
+    title: "Location déshumidificateur Verviers, 100 % sec garanti",
     description:
-      "Louez un déshumidificateur à Verviers pour un loft dans une ancienne usine lainière, une maison en pente ou une cave de la vallée de la Vesdre. Livré, installé.",
+      "Location de déshumidificateur de chantier à Verviers ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Verviers",
     kicker: "Liège · la cité lainière au bord de la Vesdre",
     rit: { afstand: "environ 150 km", tijd: "un peu plus d'une heure et demie" },
@@ -126,9 +126,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   berloz: {
     slug: "berloz",
-    title: "Déshumidificateur de chantier à louer à Berloz | Vernast",
+    title: "Location déshumidificateur Berloz, 100 % sec garanti",
     description:
-      "Un déshumidificateur à Berloz, Corswarem ou Rosoux-Crenwick ? Livré et installé pour vos rénovations, chapes neuves et fermes, près de Gingelom et Waremme.",
+      "Location de déshumidificateur de chantier à Berloz ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Berloz",
     kicker: "Province de Liège · à la frontière du Limbourg",
     rit: { afstand: "environ 100 km", tijd: "environ une heure" },
@@ -183,9 +183,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   borgworm: {
     slug: "borgworm",
-    title: "Louer un déshumidificateur de chantier à Waremme | Vernast",
+    title: "Location déshumidificateur Waremme, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Waremme : maison neuve en lotissement, vieille maison près de la gare ou ferme rénovée. Livré sur rendez-vous, installé.",
+      "Location de déshumidificateur de chantier à Waremme ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Waremme",
     kicker: "Liège · le cœur de la Hesbaye",
     rit: { afstand: "environ 105 km", tijd: "un peu plus d'une heure" },
@@ -240,9 +240,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   braives: {
     slug: "braives",
-    title: "Déshumidificateur en location à Braives, Mehaigne | Vernast",
+    title: "Location déshumidificateur Braives, 100 % sec garanti",
     description:
-      "Louez un déshumidificateur à Braives, Fallais, Latinne ou Avennes : livré et installé pour fermes, maisons en pierre et neuf dans la vallée de la Mehaigne.",
+      "Location de déshumidificateur de chantier à Braives ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Braives",
     kicker: "Province de Liège · la Mehaigne et l'ancienne chaussée romaine",
     rit: { afstand: "environ 105 km", tijd: "un peu plus d'une heure" },
@@ -297,9 +297,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   crisnee: {
     slug: "crisnee",
-    title: "Votre déshumidificateur de chantier à Crisnée | Vernast",
+    title: "Location déshumidificateur Crisnée, 100 % sec garanti",
     description:
-      "Déshumidificateur à Crisnée, Kemexhe, Odeur, Thys ou Fize-le-Marsal : maison neuve en lotissement ou rénovation au village. Livré et installé sur rendez-vous.",
+      "Location de déshumidificateur de chantier à Crisnée ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Crisnée",
     kicker: "Liège · entre le plateau et la périphérie liégeoise",
     rit: { afstand: "environ 110 km", tijd: "un peu plus d'une heure" },
@@ -354,9 +354,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   donceel: {
     slug: "donceel",
-    title: "Location d'un déshumidificateur à Donceel | Vernast",
+    title: "Location déshumidificateur Donceel, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Donceel, Haneffe, Jeneffe ou Limont : vieilles fermes aux murs épais et maisons neuves sur le plateau hesbignon. Mesure au départ.",
+      "Location de déshumidificateur de chantier à Donceel ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Donceel",
     kicker: "Liège · une commune rurale près de Waremme",
     rit: { afstand: "environ 110 km", tijd: "un peu plus d'une heure" },
@@ -411,9 +411,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   faimes: {
     slug: "faimes",
-    title: "Déshumidificateur de chantier en location à Faimes | Vernast",
+    title: "Location déshumidificateur Faimes, 100 % sec garanti",
     description:
-      "Déshumidificateur à Faimes, Celles, Viemme, Les Waleffes, Borlez ou Aineffe : pour fermes et maisons de village en Hesbaye. Livré et réglé sur rendez-vous.",
+      "Location de déshumidificateur de chantier à Faimes ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Faimes",
     kicker: "Liège · cinq villages sur le plateau limoneux",
     rit: { afstand: "environ 105 km", tijd: "un peu plus d'une heure" },
@@ -468,9 +468,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   "fexhe-le-haut-clocher": {
     slug: "fexhe-le-haut-clocher",
-    title: "Déshumidificateur à Fexhe-le-Haut-Clocher | Vernast",
+    title: "Location déshumidificateur Fexhe-le-Haut-Clocher, 100 % sec",
     description:
-      "Déshumidificateur à Fexhe, Freloux, Noville, Roloux ou Voroux-Goreux : maisons neuves et fermes entre Waremme et Liège. Livré et installé sur rendez-vous.",
+      "Location de déshumidificateur de chantier à Fexhe-le-Haut-Clocher ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Fexhe-le-Haut-Clocher",
     kicker: "Liège · le village de la Paix de Fexhe",
     rit: { afstand: "environ 115 km", tijd: "un peu plus d'une heure" },
@@ -525,9 +525,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   geer: {
     slug: "geer",
-    title: "Louer un déshumidificateur de chantier à Geer | Vernast",
+    title: "Location déshumidificateur Geer, 100 % sec garanti",
     description:
-      "Un déshumidificateur à Geer, Hollogne-sur-Geer, Omal, Darion ou Boëlhe ? Livré et installé pour fermes et maisons de village le long du cours supérieur du Geer.",
+      "Location de déshumidificateur de chantier à Geer ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Geer",
     kicker: "Province de Liège · le long du jeune Geer",
     rit: { afstand: "environ 105 km", tijd: "un peu plus d'une heure" },
@@ -582,9 +582,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   hannuit: {
     slug: "hannuit",
-    title: "Location de déshumidificateur de chantier à Hannut | Vernast",
+    title: "Location déshumidificateur Hannut, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Hannut ? Livré et installé pour fermes et constructions neuves à Thisnes, Crehen, Merdorp et dans les autres villages de la commune.",
+      "Location de déshumidificateur de chantier à Hannut ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Hannut",
     kicker: "Province de Liège · la petite ville de marché de la Hesbaye",
     rit: { afstand: "environ 95 km", tijd: "environ une heure" },
@@ -639,9 +639,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   lijsem: {
     slug: "lijsem",
-    title: "Déshumidificateur de chantier à louer à Lincent | Vernast",
+    title: "Location déshumidificateur Lincent, 100 % sec garanti",
     description:
-      "Déshumidificateur à Lincent, Pellaines ou Racour, juste de l'autre côté de la frontière linguistique près de Landen ? Livré, installé pour rénovation et chape.",
+      "Location de déshumidificateur de chantier à Lincent ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Lincent",
     kicker: "Province de Liège · une commune sur la frontière linguistique",
     rit: { afstand: "environ 85 km", tijd: "un peu plus de cinquante minutes" },
@@ -696,9 +696,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   chaudfontaine: {
     slug: "chaudfontaine",
-    title: "Déshumidificateur à louer à Chaudfontaine | Vernast",
+    title: "Location déshumidificateur Chaudfontaine, 100 % sec garanti",
     description:
-      "Louez un déshumidificateur à Chaudfontaine, Embourg, Beaufays ou Vaux-sous-Chèvremont : séchage après une inondation dans la vallée ou une rénovation.",
+      "Location de déshumidificateur de chantier à Chaudfontaine ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Chaudfontaine",
     kicker: "Liège · la station thermale de la vallée de la Vesdre",
     rit: { afstand: "environ 135 km", tijd: "près d'une heure et demie" },
@@ -753,9 +753,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   "comblain-au-pont": {
     slug: "comblain-au-pont",
-    title: "Louer un déshumidificateur à Comblain-au-Pont | Vernast",
+    title: "Location déshumidificateur Comblain-au-Pont, 100 % sec",
     description:
-      "Déshumidificateur à louer à Comblain-au-Pont et Poulseur, au confluent de l'Amblève et de l'Ourthe. Installé et mesuré par un technicien.",
+      "Location de déshumidificateur de chantier à Comblain-au-Pont ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Comblain-au-Pont",
     kicker: "Liège · là où l'Amblève se jette dans l'Ourthe",
     rit: { afstand: "environ 150 km", tijd: "un peu plus d'une heure et demie" },
@@ -810,9 +810,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   dalhem: {
     slug: "dalhem",
-    title: "Déshumidificateur de chantier à louer à Dalhem | Vernast",
+    title: "Location déshumidificateur Dalhem, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Dalhem : fermes et maisons de village dans les collines le long de la Berwinne, de Berneau à Warsage et Bombaye. Livré et installé.",
+      "Location de déshumidificateur de chantier à Dalhem ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Dalhem",
     kicker: "Liège · la campagne verte le long de la Berwinne",
     rit: { afstand: "environ 130 km", tijd: "près d'une heure et demie" },
@@ -867,9 +867,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   esneux: {
     slug: "esneux",
-    title: "Location de déshumidificateur à Esneux et Tilff | Vernast",
+    title: "Location déshumidificateur Esneux, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Esneux et Tilff : maisons au bord de l'Ourthe et villas dans les bois des coteaux. Livré sur rendez-vous, installé et mesuré.",
+      "Location de déshumidificateur de chantier à Esneux ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Esneux",
     kicker: "Liège · les méandres de l'Ourthe",
     rit: { afstand: "environ 140 km", tijd: "environ une heure et demie" },
@@ -928,9 +928,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   flemalle: {
     slug: "flemalle",
-    title: "Louer un déshumidificateur de chantier à Flémalle | Vernast",
+    title: "Location déshumidificateur Flémalle, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Flémalle, Ivoz-Ramet, Mons-lez-Liège ou Les Awirs : pour les caves au bord de la Meuse et les maisons à flanc de coteau.",
+      "Location de déshumidificateur de chantier à Flémalle ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Flémalle",
     kicker: "Province de Liège · sur la Meuse en amont",
     rit: { afstand: "environ 130 km", tijd: "un peu plus d'une heure" },
@@ -985,9 +985,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   fleron: {
     slug: "fleron",
-    title: "Location de déshumidificateur à Fléron (Liège) | Vernast",
+    title: "Location déshumidificateur Fléron, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Fléron : maisons sur le plateau à l'est de Liège, à Retinne, Romsée et Magnée, avec caves et chapes. Livré, installé, réglé.",
+      "Location de déshumidificateur de chantier à Fléron ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Fléron",
     kicker: "Liège · sur le plateau, le long de l'E40",
     rit: { afstand: "environ 130 km", tijd: "près d'une heure et demie" },
@@ -1042,9 +1042,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   "grace-hollogne": {
     slug: "grace-hollogne",
-    title: "Déshumidificateur à louer à Grâce-Hollogne | Vernast",
+    title: "Location déshumidificateur Grâce-Hollogne, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Grâce-Hollogne, Bierset, Velroux ou Horion-Hozémont : maisons, fermes et bâtiments d'entreprise près de Liège Airport.",
+      "Location de déshumidificateur de chantier à Grâce-Hollogne ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Grâce-Hollogne",
     kicker: "Province de Liège · la commune de l'aéroport",
     rit: { afstand: "environ 120 km", tijd: "un peu plus d'une heure" },
@@ -1099,9 +1099,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   herstal: {
     slug: "herstal",
-    title: "Louer un déshumidificateur de chantier à Herstal | Vernast",
+    title: "Location déshumidificateur Herstal, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Herstal : maisons ouvrières, caves entre la Meuse et le canal Albert, constructions neuves à Vottem, Milmort et Liers.",
+      "Location de déshumidificateur de chantier à Herstal ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Herstal",
     kicker: "Liège · entre la Meuse et le canal Albert",
     rit: { afstand: "environ 115 km", tijd: "un peu plus d'une heure" },
@@ -1156,9 +1156,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   juprelle: {
     slug: "juprelle",
-    title: "Déshumidificateur de chantier à louer à Juprelle | Vernast",
+    title: "Location déshumidificateur Juprelle, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Juprelle, Slins, Lantin, Paifve ou Wihogne : fermes rénovées et constructions neuves en Hesbaye liégeoise. Livré et installé.",
+      "Location de déshumidificateur de chantier à Juprelle ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Juprelle",
     kicker: "Province de Liège · la Hesbaye rurale au-dessus de Liège",
     rit: { afstand: "environ 110 km", tijd: "un peu plus d'une heure" },
@@ -1213,9 +1213,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   neupre: {
     slug: "neupre",
-    title: "Location de déshumidificateur à Neupré | Vernast Liège",
+    title: "Location déshumidificateur Neupré, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Neupré : quartiers de villas dans les bois à Plainevaux, Rotheux-Rimière et Neuville-en-Condroz. Livré et mesuré.",
+      "Location de déshumidificateur de chantier à Neupré ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Neupré",
     kicker: "Liège · des quartiers de villas aux portes du Condroz",
     rit: { afstand: "environ 140 km", tijd: "environ une heure et demie" },
@@ -1270,9 +1270,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   oerle: {
     slug: "oerle",
-    title: "Louer un déshumidificateur à Oreye, en Hesbaye | Vernast",
+    title: "Location déshumidificateur Oreye, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Oreye, Lens-sur-Geer, Bergilers ou Otrange : maisons de la vallée du Geer et fermes du plateau. Livré et installé sur rendez-vous.",
+      "Location de déshumidificateur de chantier à Oreye ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Oreye",
     kicker: "Liège · sur le Geer, à la frontière linguistique",
     rit: { afstand: "environ 105 km", tijd: "un peu plus d'une heure" },
@@ -1327,9 +1327,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   remicourt: {
     slug: "remicourt",
-    title: "Louer un déshumidificateur à Remicourt, le long de l'E40",
+    title: "Location déshumidificateur Remicourt, 100 % sec garanti",
     description:
-      "Louer un déshumidificateur à Remicourt, Momalle, Hodeige, Lamine ou Pousset : maisons près de la gare et constructions neuves avec chauffage par le sol.",
+      "Location de déshumidificateur de chantier à Remicourt ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Remicourt",
     kicker: "Liège · sur la ligne de chemin de fer entre Waremme et Liège",
     rit: { afstand: "environ 110 km", tijd: "un peu plus d'une heure" },
@@ -1384,9 +1384,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   "saint-georges-sur-meuse": {
     slug: "saint-georges-sur-meuse",
-    title: "Déshumidificateur à louer à Saint-Georges-sur-Meuse",
+    title: "Location déshumidificateur Saint-Georges-sur-Meuse",
     description:
-      "Déshumidificateur à louer à Saint-Georges-sur-Meuse ? Vernast livre et installe pour rénover une maison d'après-guerre, une chape neuve ou une cave humide.",
+      "Déshumidificateur de chantier à Saint-Georges-sur-Meuse ? Pack tout compris, prix et date de fin d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Saint-Georges-sur-Meuse",
     kicker: "Province de Liège · au bord du plateau, au-dessus de la Meuse",
     rit: { afstand: "environ 120 km", tijd: "un peu plus d'une heure" },
@@ -1441,9 +1441,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   wasseiges: {
     slug: "wasseiges",
-    title: "Déshumidificateur de chantier à Wasseiges | Vernast",
+    title: "Location déshumidificateur Wasseiges, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Wasseiges, Ambresin, Meeffe ou Acosse ? Livraison et installation pour fermes, granges et maisons de village au bord de la Mehaigne.",
+      "Location de déshumidificateur de chantier à Wasseiges ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Wasseiges",
     kicker: "Province de Liège · sur la Mehaigne, à la limite de Namur",
     rit: { afstand: "environ 100 km", tijd: "un peu plus d'une heure" },
@@ -1498,9 +1498,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   ans: {
     slug: "ans",
-    title: "Louer un déshumidificateur à Ans, Alleur et Loncin | Vernast",
+    title: "Location déshumidificateur Ans, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Ans, Alleur et Loncin : rénovation d'une maison ouvrière du passé minier ou construction neuve sur le plateau. Livré et installé.",
+      "Location de déshumidificateur de chantier à Ans ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Ans",
     kicker: "Province de Liège · sur le plateau au-dessus de la ville",
     rit: { afstand: "environ 115 km", tijd: "un peu plus d'une heure" },
@@ -1555,9 +1555,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   awans: {
     slug: "awans",
-    title: "Déshumidificateur à louer à Awans, aux portes de la Hesbaye",
+    title: "Location déshumidificateur Awans, 100 % sec garanti",
     description:
-      "Louez un déshumidificateur à Awans, Othée, Hognoul, Fooz ou Villers-l'Évêque : ferme transformée ou maison neuve près de l'E40. Livraison et installation.",
+      "Location de déshumidificateur de chantier à Awans ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Awans",
     kicker: "Province de Liège · aux portes de la Hesbaye",
     rit: { afstand: "environ 110 km", tijd: "un peu plus d'une heure" },
@@ -1612,9 +1612,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   aywaille: {
     slug: "aywaille",
-    title: "Déshumidificateur à Aywaille et Remouchamps | Vernast",
+    title: "Location déshumidificateur Aywaille, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Aywaille, Remouchamps ou Harzé : maisons au bord de l'Amblève, vieilles maisons en pierre, neuf sur le plateau. Livré et mesuré.",
+      "Location de déshumidificateur de chantier à Aywaille ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Aywaille",
     kicker: "Liège · sur l'Amblève, porte des Ardennes",
     rit: { afstand: "environ 155 km", tijd: "un peu plus d'une heure et demie" },
@@ -1669,9 +1669,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   "beyne-heusay": {
     slug: "beyne-heusay",
-    title: "Louer un déshumidificateur à Beyne-Heusay | Vernast",
+    title: "Location déshumidificateur Beyne-Heusay, 100 % sec garanti",
     description:
-      "Déshumidificateur à Beyne-Heusay : maisons de l'époque minière, Queue-du-Bois et Bellaire aux portes de Liège. Livré, installé, humidité mesurée au démarrage.",
+      "Location de déshumidificateur de chantier à Beyne-Heusay ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Beyne-Heusay",
     kicker: "Liège · à la limite est de la ville",
     rit: { afstand: "environ 125 km", tijd: "un peu plus d'une heure" },
@@ -1726,9 +1726,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   bitsingen: {
     slug: "bitsingen",
-    title: "Location de déshumidificateur à Bassenge, vallée du Geer",
+    title: "Location déshumidificateur Bassenge, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Bassenge : maisons en marne et fermes de la vallée du Geer, d'Eben-Emael à Glons et Wonck. Livré, installé, avec mesure d'humidité.",
+      "Location de déshumidificateur de chantier à Bassenge ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Bassenge",
     kicker: "Liège · la vallée du Geer à la frontière linguistique",
     rit: { afstand: "environ 115 km", tijd: "un peu plus d'une heure" },
@@ -1783,9 +1783,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   blegny: {
     slug: "blegny",
-    title: "Déshumidificateur de chantier à Blegny, près de Blegny-Mine",
+    title: "Location déshumidificateur Blegny, 100 % sec garanti",
     description:
-      "Louez un déshumidificateur à Blegny : maisons de mineurs près de Blegny-Mine, fermes à Saint-Remy et Housse, neuf à Barchon et Saive. Livré, installé, mesuré.",
+      "Location de déshumidificateur de chantier à Blegny ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Blegny",
     kicker: "Liège · la commune de Blegny-Mine",
     rit: { afstand: "environ 130 km", tijd: "près d'une heure et demie" },
@@ -1840,9 +1840,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   tinlot: {
     slug: "tinlot",
-    title: "Déshumidificateur à louer à Tinlot, dans le Condroz",
+    title: "Location déshumidificateur Tinlot, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Tinlot, Seny, Abée, Fraiture ou Ramelot : fermes et villas neuves sur le plateau du Condroz. Livré sur rendez-vous, avec mesure.",
+      "Location de déshumidificateur de chantier à Tinlot ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Tinlot",
     kicker: "Province de Liège · le plateau ouvert du Condroz",
     rit: { afstand: "environ 145 km", tijd: "environ une heure et demie" },
@@ -1897,9 +1897,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   verlaine: {
     slug: "verlaine",
-    title: "Déshumidificateur de chantier à louer à Verlaine | Vernast",
+    title: "Location déshumidificateur Verlaine, 100 % sec garanti",
     description:
-      "Louer un déshumidificateur à Verlaine, Bodegnée, Chapon-Seraing ou Seraing-le-Château ? Vernast livre et installe pour maisons de village et fermes rénovées.",
+      "Location de déshumidificateur de chantier à Verlaine ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Verlaine",
     kicker: "Province de Liège · une commune rurale de Hesbaye",
     rit: { afstand: "environ 115 km", tijd: "un peu plus d'une heure" },
@@ -1954,9 +1954,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   "villers-le-bouillet": {
     slug: "villers-le-bouillet",
-    title: "Location de déshumidificateur à Villers-le-Bouillet",
+    title: "Location déshumidificateur Villers-le-Bouillet, 100 % sec",
     description:
-      "Déshumidificateur à Villers-le-Bouillet, Warnant-Dreye ou Vaux-et-Borset ? Vernast livre pour les maisons neuves le long de la E42 et les fermes rénovées.",
+      "Location de déshumidificateur de chantier à Villers-le-Bouillet ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Villers-le-Bouillet",
     kicker: "Province de Liège · sur le plateau au-dessus de Huy",
     rit: { afstand: "environ 115 km", tijd: "un peu plus d'une heure" },
@@ -2011,9 +2011,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   wanze: {
     slug: "wanze",
-    title: "Louer un déshumidificateur à Wanze, vallée de la Mehaigne",
+    title: "Location déshumidificateur Wanze, 100 % sec garanti",
     description:
-      "Louer un déshumidificateur à Wanze, Antheit, Bas-Oha, Moha ou Huccorgne ? Vernast livre et installe pour maisons en pierre de la Mehaigne et nouveaux logements.",
+      "Location de déshumidificateur de chantier à Wanze ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Wanze",
     kicker: "Province de Liège · la sucrerie et la vallée de la Mehaigne",
     rit: { afstand: "environ 120 km", tijd: "un peu plus d'une heure" },
@@ -2068,9 +2068,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   amel: {
     slug: "amel",
-    title: "Déshumidificateur de chantier à Amblève (Amel) | Vernast",
+    title: "Location déshumidificateur Amblève, 100 % sec garanti",
     description:
-      "Louer un déshumidificateur à Amblève (Amel) : fermes de l'Eifel en moellons et maisons neuves sur le haut plateau froid. Installé par un technicien, mesuré.",
+      "Location de déshumidificateur de chantier à Amblève ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Amblève",
     kicker: "Province de Liège · villages de l'Eifel dans la vallée de l'Amblève",
     rit: { afstand: "environ 205 km", tijd: "un peu plus de deux heures" },
@@ -2125,9 +2125,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   aubel: {
     slug: "aubel",
-    title: "Location de déshumidificateur à Aubel, Pays de Herve",
+    title: "Location déshumidificateur Aubel, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Aubel, sur le plateau près des Fourons : fermes, vergers et abbaye de Val-Dieu. Livré sur rendez-vous, installé par un technicien.",
+      "Location de déshumidificateur de chantier à Aubel ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Aubel",
     kicker: "Province de Liège · village du plateau à la limite des Fourons",
     rit: { afstand: "environ 145 km", tijd: "environ une heure et demie" },
@@ -2182,9 +2182,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   baelen: {
     slug: "baelen",
-    title: "Louer un déshumidificateur à Baelen et Membach | Vernast",
+    title: "Location déshumidificateur Baelen, 100 % sec garanti",
     description:
-      "Déshumidificateur à Baelen et Membach : maisons et fermes entre l'Hertogenwald et la Vesdre, près d'Eupen. Livré sur rendez-vous et installé par un technicien.",
+      "Location de déshumidificateur de chantier à Baelen ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Baelen",
     kicker: "Province de Liège · à l'orée de l'Hertogenwald",
     rit: { afstand: "environ 155 km", tijd: "un peu plus d'une heure et demie" },
@@ -2239,9 +2239,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   "burg-reuland": {
     slug: "burg-reuland",
-    title: "Déshumidificateur de chantier à Burg-Reuland | Vernast",
+    title: "Location déshumidificateur Burg-Reuland, 100 % sec garanti",
     description:
-      "Louer un déshumidificateur à Burg-Reuland : fermes en moellons et maisons neuves dans la vallée de l'Our, près du Luxembourg et de l'Allemagne. Livré et mesuré.",
+      "Location de déshumidificateur de chantier à Burg-Reuland ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Burg-Reuland",
     kicker: "Province de Liège · la vallée de l'Our aux trois frontières",
     rit: { afstand: "environ 230 km", tijd: "environ deux heures et demie" },
@@ -2296,9 +2296,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   buellingen: {
     slug: "buellingen",
-    title: "Location de déshumidificateur à Bullange (Büllingen)",
+    title: "Location déshumidificateur Bullange, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Bullange (Büllingen) : maisons de la reconstruction et constructions neuves détrempées des villages frontaliers. Livré et mesuré.",
+      "Location de déshumidificateur de chantier à Bullange ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Bullange",
     kicker: "Province de Liège · Cantons de l'Est à la frontière allemande",
     rit: { afstand: "environ 210 km", tijd: "un peu plus de deux heures" },
@@ -2353,9 +2353,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   buetgenbach: {
     slug: "buetgenbach",
-    title: "Louer un déshumidificateur à Butgenbach, près du lac",
+    title: "Location déshumidificateur Butgenbach, 100 % sec garanti",
     description:
-      "Louer un déshumidificateur à Butgenbach : maisons près du lac et à Elsenborn ou Weywertz, en bordure des Hautes Fagnes. Installé et mesuré par un technicien.",
+      "Location de déshumidificateur de chantier à Butgenbach ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Butgenbach",
     kicker: "Province de Liège · le lac de barrage en bordure des Hautes Fagnes",
     rit: { afstand: "environ 200 km", tijd: "environ deux heures" },
@@ -2410,9 +2410,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   oupeye: {
     slug: "oupeye",
-    title: "Location de déshumidificateur de chantier à Oupeye | Vernast",
+    title: "Location déshumidificateur Oupeye, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Oupeye : maisons villageoises à Haccourt et Hermalle au bord de la Meuse, lotissements à Hermée et Houtain. Livré, installé, réglé.",
+      "Location de déshumidificateur de chantier à Oupeye ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Oupeye",
     kicker: "Liège · Basse-Meuse, de la Meuse au plateau",
     rit: { afstand: "environ 115 km", tijd: "un peu plus d'une heure" },
@@ -2467,9 +2467,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   "saint-nicolas": {
     slug: "saint-nicolas",
-    title: "Louer un déshumidificateur à Saint-Nicolas (Liège) | Vernast",
+    title: "Location déshumidificateur Saint-Nicolas (Liège), 100 % sec",
     description:
-      "Déshumidificateur à Saint-Nicolas, Montegnée ou Tilleur : appareils compacts pour maisons ouvrières et caves sur le versant de la Meuse. Livrés et installés.",
+      "Déshumidificateur de chantier à Saint-Nicolas, près de Liège ? Pack tout compris, prix et date de fin d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Saint-Nicolas",
     kicker: "Province de Liège · densément bâtie contre la ville",
     rit: { afstand: "environ 120 km", tijd: "un peu plus d'une heure" },
@@ -2524,9 +2524,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   seraing: {
     slug: "seraing",
-    title: "Déshumidificateur de chantier à louer à Seraing | Vernast",
+    title: "Location déshumidificateur Seraing, 100 % sec garanti",
     description:
-      "Louer un déshumidificateur à Seraing, Ougrée, Jemeppe ou Boncelles : maisons ouvrières de la vallée de la Meuse et constructions neuves sur le plateau.",
+      "Location de déshumidificateur de chantier à Seraing ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Seraing",
     kicker: "Province de Liège · la cité de l'acier au bord de la Meuse",
     rit: { afstand: "environ 130 km", tijd: "un peu plus d'une heure" },
@@ -2581,9 +2581,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   soumagne: {
     slug: "soumagne",
-    title: "Louer un déshumidificateur de chantier à Soumagne | Vernast",
+    title: "Location déshumidificateur Soumagne, 100 % sec garanti",
     description:
-      "Déshumidificateur de chantier à Soumagne : fermes et maisons à Melen, Micheroux, Ayeneux et Evegnée-Tignée, aux portes du pays de Herve. Livré et installé.",
+      "Location de déshumidificateur de chantier à Soumagne ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Soumagne",
     kicker: "Liège · la porte du pays de Herve",
     rit: { afstand: "environ 135 km", tijd: "environ une heure et demie" },
@@ -2638,9 +2638,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   sprimont: {
     slug: "sprimont",
-    title: "Déshumidificateur à louer à Sprimont et Louveigné | Vernast",
+    title: "Location déshumidificateur Sprimont, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Sprimont, Louveigné, Dolembreux ou Gomzé-Andoumont : épais murs calcaires des vieux centres et lotissements neufs. Livré et mesuré.",
+      "Location de déshumidificateur de chantier à Sprimont ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Sprimont",
     kicker: "Liège · la commune des carrières",
     rit: { afstand: "environ 145 km", tijd: "environ une heure et demie" },
@@ -2695,9 +2695,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   trooz: {
     slug: "trooz",
-    title: "Louer un déshumidificateur à Trooz et Fraipont | Vernast",
+    title: "Location déshumidificateur Trooz, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Trooz, Forêt, Fraipont ou Nessonvaux : maisons mitoyennes de l'étroite vallée de la Vesdre, après inondation ou transformation.",
+      "Location de déshumidificateur de chantier à Trooz ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Trooz",
     kicker: "Liège · villages au bord de la Vesdre",
     rit: { afstand: "environ 140 km", tijd: "environ une heure et demie" },
@@ -2752,9 +2752,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   wezet: {
     slug: "wezet",
-    title: "Location de déshumidificateur à Visé (Wezet) | Vernast",
+    title: "Location déshumidificateur Visé, 100 % sec garanti",
     description:
-      "Déshumidificateur de chantier à Visé : vieilles maisons de ville au bord de la Meuse, Cheratte, Argenteau et Lanaye à la frontière. Installé par un technicien.",
+      "Location de déshumidificateur de chantier à Visé ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Visé",
     kicker: "Liège · cité mosane à la frontière néerlandaise",
     rit: { afstand: "environ 125 km", tijd: "près d'une heure et demie" },
@@ -2809,9 +2809,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   amay: {
     slug: "amay",
-    title: "Déshumidificateur de chantier à louer à Amay | Vernast",
+    title: "Location déshumidificateur Amay, 100 % sec garanti",
     description:
-      "Louer un déshumidificateur à Amay, Ampsin, Jehay-Bodegnée ou Ombret ? Vernast livre et installe pour maisons mitoyennes près de la Meuse et fermes transformées.",
+      "Location de déshumidificateur de chantier à Amay ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Amay",
     kicker: "Province de Liège · rives de la Meuse et bord de la Hesbaye",
     rit: { afstand: "environ 125 km", tijd: "un peu plus d'une heure" },
@@ -2866,9 +2866,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   anthisnes: {
     slug: "anthisnes",
-    title: "Déshumidificateur à louer à Anthisnes (Condroz) | Vernast",
+    title: "Location déshumidificateur Anthisnes, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Anthisnes, Hody, Tavier ou Villers-aux-Tours : fermes et maisons en pierre du Condroz au-dessus de l'Ourthe. Installé chez vous.",
+      "Location de déshumidificateur de chantier à Anthisnes ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Anthisnes",
     kicker: "Province de Liège · le Condroz au-dessus de l'Ourthe",
     rit: { afstand: "environ 145 km", tijd: "un peu plus d'une heure et demie" },
@@ -2923,9 +2923,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   burdinne: {
     slug: "burdinne",
-    title: "Louer un déshumidificateur à Burdinne et Oteppe | Vernast",
+    title: "Location déshumidificateur Burdinne, 100 % sec garanti",
     description:
-      "Déshumidificateur à Burdinne, Oteppe, Marneffe ou Lamontzée ? Livré et installé pour les vieilles fermes et maisons villageoises de la vallée de la Burdinale.",
+      "Location de déshumidificateur de chantier à Burdinne ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Burdinne",
     kicker: "Province de Liège · dans la vallée de la Burdinale",
     rit: { afstand: "environ 110 km", tijd: "un peu plus d'une heure" },
@@ -2980,9 +2980,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   clavier: {
     slug: "clavier",
-    title: "Déshumidificateur de chantier à Clavier, Condroz | Vernast",
+    title: "Location déshumidificateur Clavier, 100 % sec garanti",
     description:
-      "Louer un déshumidificateur à Clavier, Ocquier, Pailhe ou Bois-et-Borsu : maisons de village en pierre, fermes et neuf en Condroz. Installation et mesure.",
+      "Location de déshumidificateur de chantier à Clavier ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Clavier",
     kicker: "Province de Liège · six villages du Condroz",
     rit: { afstand: "environ 150 km", tijd: "un peu plus d'une heure et demie" },
@@ -3037,9 +3037,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   engis: {
     slug: "engis",
-    title: "Louer un déshumidificateur à Engis, vallée de la Meuse",
+    title: "Location déshumidificateur Engis, 100 % sec garanti",
     description:
-      "Déshumidificateur à Engis, Hermalle-sous-Huy ou Clermont-sous-Huy ? Vernast livre et installe dans la vallée de la Meuse, même après des dégâts des eaux.",
+      "Location de déshumidificateur de chantier à Engis ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Engis",
     kicker: "Province de Liège · une étroite bande le long de la Meuse",
     rit: { afstand: "environ 130 km", tijd: "un peu plus d'une heure" },
@@ -3094,9 +3094,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   ferrieres: {
     slug: "ferrieres",
-    title: "Location de déshumidificateur à Ferrières et Werbomont",
+    title: "Location déshumidificateur Ferrières, 100 % sec garanti",
     description:
-      "Déshumidificateur à Ferrières, Werbomont, Xhoris, My ou Vieuxville : résidences secondaires et maisons en pierre entre Ourthe et Ardennes. Installé et repris.",
+      "Location de déshumidificateur de chantier à Ferrières ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Ferrières",
     kicker: "Province de Liège · entre Ourthe et Ardennes",
     rit: { afstand: "environ 165 km", tijd: "environ une heure trois quarts" },
@@ -3151,9 +3151,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   hamoir: {
     slug: "hamoir",
-    title: "Déshumidificateur à louer à Hamoir, au bord de l'Ourthe",
+    title: "Location déshumidificateur Hamoir, 100 % sec garanti",
     description:
-      "Déshumidificateur à Hamoir, Comblain-la-Tour ou Filot : maisons au bord de l'Ourthe et maisons en pierre à flanc de coteau. Mesure à la pose et au retrait.",
+      "Location de déshumidificateur de chantier à Hamoir ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Hamoir",
     kicker: "Province de Liège · un village au bord de l'Ourthe",
     rit: { afstand: "environ 160 km", tijd: "environ une heure trois quarts" },
@@ -3208,9 +3208,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   hoei: {
     slug: "hoei",
-    title: "Location de déshumidificateur à Huy et Tihange | Vernast",
+    title: "Location déshumidificateur Huy, 100 % sec garanti",
     description:
-      "Déshumidificateur de chantier à Huy, Tihange ou Ben-Ahin ? Vernast livre, installe et reprend, pour rénover maisons de ville et caves au bord de la Meuse.",
+      "Location de déshumidificateur de chantier à Huy ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Huy",
     kicker: "Province de Liège · la ville du fort sur la Meuse",
     rit: { afstand: "environ 120 km", tijd: "un peu plus d'une heure" },
@@ -3269,9 +3269,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   heron: {
     slug: "heron",
-    title: "Louer un déshumidificateur à Héron et Couthuin | Vernast",
+    title: "Location déshumidificateur Héron, 100 % sec garanti",
     description:
-      "Déshumidificateur à Héron, Couthuin, Lavoir ou Waret-l'Évêque ? Vernast livre et installe pour fermes transformées, maisons de village et caves fraîches.",
+      "Location de déshumidificateur de chantier à Héron ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Héron",
     kicker: "Province de Liège · des champs au-dessus de la Meuse, entre Hannut et Andenne",
     rit: { afstand: "environ 110 km", tijd: "un peu plus d'une heure" },
@@ -3326,9 +3326,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   marchin: {
     slug: "marchin",
-    title: "Déshumidificateur de chantier à Marchin, vallée du Hoyoux",
+    title: "Location déshumidificateur Marchin, 100 % sec garanti",
     description:
-      "Un déshumidificateur à Marchin ? Vernast livre et installe pour les maisons en pierre de la vallée du Hoyoux et sur les versants au sud de Huy.",
+      "Location de déshumidificateur de chantier à Marchin ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Marchin",
     kicker: "Province de Liège · la vallée du Hoyoux et la lisière du Condroz",
     rit: { afstand: "environ 130 km", tijd: "environ une heure et demie" },
@@ -3383,9 +3383,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   modave: {
     slug: "modave",
-    title: "Louer un déshumidificateur à Modave, en Condroz | Vernast",
+    title: "Location déshumidificateur Modave, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Modave, Strée, Vierset-Barse ou Outrelouxhe : fermes en pierre et maisons de village de la vallée du Hoyoux. Livré, posé et mesuré.",
+      "Location de déshumidificateur de chantier à Modave ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Modave",
     kicker: "Province de Liège · la vallée du Hoyoux en Condroz",
     rit: { afstand: "environ 145 km", tijd: "un peu plus d'une heure et demie" },
@@ -3440,9 +3440,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   nandrin: {
     slug: "nandrin",
-    title: "Location de déshumidificateur à Nandrin, Condroz | Vernast",
+    title: "Location déshumidificateur Nandrin, 100 % sec garanti",
     description:
-      "Déshumidificateur à Nandrin, Saint-Séverin, Villers-le-Temple ou Yernée-Fraineux : rénovation de villas et de maisons en pierre en Condroz. Humidité mesurée.",
+      "Location de déshumidificateur de chantier à Nandrin ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Nandrin",
     kicker: "Province de Liège · le Condroz aux portes de Liège",
     rit: { afstand: "environ 140 km", tijd: "environ une heure et demie" },
@@ -3497,9 +3497,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   ouffet: {
     slug: "ouffet",
-    title: "Déshumidificateur à Ouffet, entre Ourthe et Hoyoux | Vernast",
+    title: "Location déshumidificateur Ouffet, 100 % sec garanti",
     description:
-      "Louer un déshumidificateur à Ouffet, Warzée ou Ellemelle : fermes en pierre, maisons de village et résidences secondaires du Condroz. Posé et repris.",
+      "Location de déshumidificateur de chantier à Ouffet ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Ouffet",
     kicker: "Province de Liège · le Condroz entre Ourthe et Hoyoux",
     rit: { afstand: "environ 150 km", tijd: "un peu plus d'une heure et demie" },
@@ -3554,9 +3554,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   pepinster: {
     slug: "pepinster",
-    title: "Déshumidificateur de chantier à Pepinster | Vernast",
+    title: "Location déshumidificateur Pepinster, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Pepinster, Soiron, Wegnez ou Cornesse : maisons au confluent de la Vesdre et de la Hoëgne, villages en hauteur. Mesure sur place.",
+      "Location de déshumidificateur de chantier à Pepinster ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Pepinster",
     kicker: "Liège · là où la Hoëgne se jette dans la Vesdre",
     rit: { afstand: "environ 145 km", tijd: "plus d'une heure et demie" },
@@ -3611,9 +3611,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   plombieres: {
     slug: "plombieres",
-    title: "Location de déshumidificateur à Plombières | Vernast",
+    title: "Location déshumidificateur Plombières, 100 % sec garanti",
     description:
-      "Déshumidificateur à Plombières : Gemmenich, Moresnet, Montzen, Hombourg et Sippenaeken. Rénovation, granges transformées, caves humides. Livré et mesuré.",
+      "Location de déshumidificateur de chantier à Plombières ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Plombières",
     kicker: "Liège · près des Trois Frontières de Vaals",
     rit: { afstand: "environ 145 km", tijd: "environ une heure et demie" },
@@ -3668,9 +3668,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   raeren: {
     slug: "raeren",
-    title: "Louer un déshumidificateur à Raeren et Eynatten | Vernast",
+    title: "Location déshumidificateur Raeren, 100 % sec garanti",
     description:
-      "Louer un déshumidificateur à Raeren, Eynatten ou Hauset : après la rénovation d'une vieille maison en pierre ou pour une construction neuve. Livré et mesuré.",
+      "Location de déshumidificateur de chantier à Raeren ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Raeren",
     kicker: "Liège · le village des potiers à la frontière",
     rit: { afstand: "environ 160 km", tijd: "plus d'une heure et demie" },
@@ -3725,9 +3725,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   "sankt-vith": {
     slug: "sankt-vith",
-    title: "Déshumidificateur de chantier à Saint-Vith | Vernast",
+    title: "Location déshumidificateur Saint-Vith, 100 % sec garanti",
     description:
-      "Déshumidificateur à Saint-Vith (Sankt Vith) : maisons de la reconstruction, fermes et constructions neuves dans le froid. Installation et mesure comprises.",
+      "Location de déshumidificateur de chantier à Saint-Vith ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Saint-Vith",
     kicker: "Province de Liège · le centre de l'Eifel belge",
     rit: { afstand: "environ 215 km", tijd: "plus de deux heures" },
@@ -3782,9 +3782,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   spa: {
     slug: "spa",
-    title: "Louer un déshumidificateur à Spa, ville thermale | Vernast",
+    title: "Location déshumidificateur Spa, 100 % sec garanti",
     description:
-      "Louer un déshumidificateur à Spa : après la rénovation d'une villa ou d'une maison de maître, ou une inondation dans la vallée du Wayai. Livré et mesuré.",
+      "Location de déshumidificateur de chantier à Spa ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Spa",
     kicker: "Liège · la ville thermale",
     rit: { afstand: "environ 150 km", tijd: "environ une heure et demie" },
@@ -3839,9 +3839,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   stavelot: {
     slug: "stavelot",
-    title: "Location de déshumidificateur à Stavelot et Coo | Vernast",
+    title: "Location déshumidificateur Stavelot, 100 % sec garanti",
     description:
-      "Déshumidificateur à Stavelot, Francorchamps ou Coo : maisons en pierre autour de l'abbaye et gîtes dans la vallée de l'Amblève. Installé par notre technicien.",
+      "Location de déshumidificateur de chantier à Stavelot ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Stavelot",
     kicker: "Province de Liège · la ville abbatiale sur l'Amblève",
     rit: { afstand: "environ 170 km", tijd: "près de deux heures" },
@@ -3896,9 +3896,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   stoumont: {
     slug: "stoumont",
-    title: "Louer un déshumidificateur à Stoumont et La Gleize | Vernast",
+    title: "Location déshumidificateur Stoumont, 100 % sec garanti",
     description:
-      "Déshumidificateur à Stoumont, La Gleize, Chevron ou Lorcé : maisons en pierre au-dessus de l'Amblève et chalets en forêt. Appareils et chauffages installés.",
+      "Location de déshumidificateur de chantier à Stoumont ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Stoumont",
     kicker: "Province de Liège · des villages au-dessus de l'Amblève",
     rit: { afstand: "environ 160 km", tijd: "plus d'une heure et demie" },
@@ -3953,9 +3953,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   theux: {
     slug: "theux",
-    title: "Déshumidificateur de chantier à Theux et Polleur | Vernast",
+    title: "Location déshumidificateur Theux, 100 % sec garanti",
     description:
-      "Louer un déshumidificateur à Theux, Polleur ou La Reid : après une inondation le long de la Hoëgne ou une transformation sur le plateau. Installé et mesuré.",
+      "Location de déshumidificateur de chantier à Theux ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Theux",
     kicker: "Liège · sur la Hoëgne, sous Franchimont",
     rit: { afstand: "environ 145 km", tijd: "près d'une heure et demie" },
@@ -4010,9 +4010,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   "thimister-clermont": {
     slug: "thimister-clermont",
-    title: "Location de déshumidificateur à Thimister-Clermont | Vernast",
+    title: "Location déshumidificateur Thimister-Clermont, 100 % sec",
     description:
-      "Déshumidificateur à Thimister-Clermont : fermes et maisons de village sur le plateau de Herve, le long de la Berwinne. Mesure au début et à la fin.",
+      "Location de déshumidificateur de chantier à Thimister-Clermont ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Thimister-Clermont",
     kicker: "Liège · deux villages sur le plateau de Herve",
     rit: { afstand: "environ 145 km", tijd: "un peu plus d'une heure" },
@@ -4067,9 +4067,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   "trois-ponts": {
     slug: "trois-ponts",
-    title: "Louer un déshumidificateur à Trois-Ponts et Wanne | Vernast",
+    title: "Location déshumidificateur Trois-Ponts, 100 % sec garanti",
     description:
-      "Déshumidificateur à Trois-Ponts, au confluent de la Salm et de l'Amblève : maisons dans la vallée et fermes à Wanne ou Basse-Bodeux. Livré sur rendez-vous.",
+      "Location de déshumidificateur de chantier à Trois-Ponts ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Trois-Ponts",
     kicker: "Province de Liège · là où la Salm se jette dans l'Amblève",
     rit: { afstand: "environ 175 km", tijd: "près de deux heures" },
@@ -4124,9 +4124,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   weismes: {
     slug: "weismes",
-    title: "Déshumidificateur à Waimes, dans les Hautes Fagnes | Vernast",
+    title: "Location déshumidificateur Waimes, 100 % sec garanti",
     description:
-      "Louer un déshumidificateur à Waimes (Weismes), sur le plateau des Hautes Fagnes autour de Robertville et Botrange. Pour chantiers froids, livré sur rendez-vous.",
+      "Location de déshumidificateur de chantier à Waimes ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Waimes",
     kicker: "Province de Liège · le toit de la Belgique",
     rit: { afstand: "environ 185 km", tijd: "environ deux heures" },
@@ -4181,9 +4181,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   welkenraedt: {
     slug: "welkenraedt",
-    title: "Location de déshumidificateur à Welkenraedt | Vernast",
+    title: "Location déshumidificateur Welkenraedt, 100 % sec garanti",
     description:
-      "Déshumidificateur à Welkenraedt et Henri-Chapelle : le village du rail sur la ligne d'Aix-la-Chapelle et les fermes du plateau. Réglé par un technicien.",
+      "Location de déshumidificateur de chantier à Welkenraedt ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Welkenraedt",
     kicker: "Liège · à la frontière linguistique, sur la ligne d'Aix-la-Chapelle",
     rit: { afstand: "environ 155 km", tijd: "plus d'une heure et demie" },
@@ -4238,9 +4238,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   dison: {
     slug: "dison",
-    title: "Déshumidificateur à louer à Dison et Andrimont | Vernast",
+    title: "Location déshumidificateur Dison, 100 % sec garanti",
     description:
-      "Louer un déshumidificateur à Dison ou Andrimont : maisons ouvrières de l'époque textile et nouveaux lotissements près de Verviers. Mesure à l'installation.",
+      "Location de déshumidificateur de chantier à Dison ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Dison",
     kicker: "Liège · commune textile voisine de Verviers",
     rit: { afstand: "environ 148 km", tijd: "environ une heure et demie" },
@@ -4295,9 +4295,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   eupen: {
     slug: "eupen",
-    title: "Déshumidificateur à Eupen, ville haute et basse | Vernast",
+    title: "Location déshumidificateur Eupen, 100 % sec garanti",
     description:
-      "Louer un déshumidificateur à Eupen : séchage après rénovation en ville haute ou après inondation en ville basse. Livraison, installation et mesure d'humidité.",
+      "Location de déshumidificateur de chantier à Eupen ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Eupen",
     kicker: "Liège · capitale de la Communauté germanophone",
     rit: { afstand: "environ 155 km", tijd: "environ une heure et demie" },
@@ -4352,9 +4352,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   herve: {
     slug: "herve",
-    title: "Louer un déshumidificateur à Herve et Battice | Vernast",
+    title: "Location déshumidificateur Herve, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Herve, Battice ou Charneux : fermes en brique entre vergers et prairies du plateau. Installé chez vous, murs et sol mesurés.",
+      "Location de déshumidificateur de chantier à Herve ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Herve",
     kicker: "Liège · au cœur du Pays de Herve",
     rit: { afstand: "environ 140 km", tijd: "un peu plus d'une heure" },
@@ -4409,9 +4409,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   jalhay: {
     slug: "jalhay",
-    title: "Déshumidificateur de chantier à Jalhay et Sart | Vernast",
+    title: "Location déshumidificateur Jalhay, 100 % sec garanti",
     description:
-      "Louer un déshumidificateur à Jalhay ou Sart : séchage après rénovation ou dans une seconde résidence froide au bord des Hautes Fagnes. Livré, installé, mesuré.",
+      "Location de déshumidificateur de chantier à Jalhay ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Jalhay",
     kicker: "Liège · entre la Gileppe et les Hautes Fagnes",
     rit: { afstand: "environ 155 km", tijd: "environ une heure et demie" },
@@ -4466,9 +4466,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   kelmis: {
     slug: "kelmis",
-    title: "Location de déshumidificateur à La Calamine | Vernast",
+    title: "Location déshumidificateur La Calamine, 100 % sec garanti",
     description:
-      "Louer un déshumidificateur à La Calamine, Hergenrath ou Neu-Moresnet : séchage après rénovation d'une maison ouvrière ou d'une cave humide. Livré et mesuré.",
+      "Location de déshumidificateur de chantier à La Calamine ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à La Calamine",
     kicker: "Liège · le village du zinc de Moresnet neutre",
     rit: { afstand: "environ 150 km", tijd: "environ une heure et demie" },
@@ -4523,9 +4523,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   lierneux: {
     slug: "lierneux",
-    title: "Déshumidificateur à Lierneux, plateau de la Lienne | Vernast",
+    title: "Location déshumidificateur Lierneux, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Lierneux, Bra ou Arbrefontaine : appareils et chauffages pour fermes et constructions neuves sur le plateau froid de la Lienne.",
+      "Location de déshumidificateur de chantier à Lierneux ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Lierneux",
     kicker: "Province de Liège · le plateau de la Lienne",
     rit: { afstand: "environ 185 km", tijd: "environ deux heures" },
@@ -4580,9 +4580,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   limbourg: {
     slug: "limbourg",
-    title: "Louer un déshumidificateur à Limbourg (Vesdre) | Vernast",
+    title: "Location déshumidificateur Limbourg (Liège), 100 % sec",
     description:
-      "Déshumidificateur à louer à Limbourg, sur la Vesdre : la ville haute sur son rocher, Dolhain dans la vallée et Goé. Installé par un technicien qui mesure.",
+      "Déshumidificateur de chantier à Limbourg, en province de Liège ? Pack tout compris, prix et date de fin d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Limbourg",
     kicker: "Liège · ancienne capitale du duché de Limbourg",
     rit: { afstand: "environ 150 km", tijd: "un peu plus d'une heure et demie" },
@@ -4637,9 +4637,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   lontzen: {
     slug: "lontzen",
-    title: "Location de déshumidificateur à Lontzen et Walhorn | Vernast",
+    title: "Location déshumidificateur Lontzen, 100 % sec garanti",
     description:
-      "Louer un déshumidificateur à Lontzen, Herbesthal ou Walhorn : séchage après la transformation d'une ferme ou d'une étable, et en neuf. Livré, installé, mesuré.",
+      "Location de déshumidificateur de chantier à Lontzen ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Lontzen",
     kicker: "Liège · villages entre Eupen et la frontière",
     rit: { afstand: "environ 150 km", tijd: "environ une heure et demie" },
@@ -4694,9 +4694,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   malmedy: {
     slug: "malmedy",
-    title: "Louer un déshumidificateur de chantier à Malmedy | Vernast",
+    title: "Location déshumidificateur Malmedy, 100 % sec garanti",
     description:
-      "Location de déshumidificateur à Malmedy, au pied des Hautes Fagnes : appareils et chauffages pour maisons d'après-guerre et maisons en pierre. Sur rendez-vous.",
+      "Location de déshumidificateur de chantier à Malmedy ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Malmedy",
     kicker: "Province de Liège · ville sur la Warche, au pied des Hautes Fagnes",
     rit: { afstand: "environ 175 km", tijd: "près de deux heures" },
@@ -4751,9 +4751,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   olne: {
     slug: "olne",
-    title: "Déshumidificateur de chantier à louer à Olne | Vernast",
+    title: "Location déshumidificateur Olne, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Olne et Saint-Hadelin : vieilles maisons en pierre entre la vallée de la Vesdre et le plateau de Herve. Livré, installé et réglé.",
+      "Location de déshumidificateur de chantier à Olne ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur à Olne",
     kicker: "Liège · entre la Vesdre et le plateau",
     rit: { afstand: "environ 140 km", tijd: "un peu plus d'une heure" },

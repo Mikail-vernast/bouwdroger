@@ -4,9 +4,9 @@ import { routeFr, dagFr, LADDER_FR, POMP_FR, provinceFr, type RegioFr } from "./
 export const REGIO: RegioFr = {
   ...routeFr("antwerpen"),
   dans: "dans la province d'Anvers",
-  title: "Location déshumidificateur province d'Anvers | Vernast",
+  title: "Location déshumidificateur province d'Anvers, 100 % sec",
   description:
-    "Louer un déshumidificateur de chantier à Anvers ? Calculez votre pack de séchage chez Vernast. Livraison, installation et reprise incluses, avec conseils.",
+    "Déshumidificateur de chantier dans la province d'Anvers ? Pack tout compris, prix et date de fin d'avance. 100 % sec ou vous louez sans frais.",
   h1: "Location de déshumidificateur de chantier dans la province d'Anvers",
   kicker: "Toute la province · entrepôt à Aartselaar",
   intro: [

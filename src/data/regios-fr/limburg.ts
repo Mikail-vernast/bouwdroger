@@ -4,9 +4,9 @@ import { routeFr, dagFr, LADDER_FR, POMP_FR, provinceFr, type RegioFr } from "./
 export const REGIO: RegioFr = {
   ...routeFr("limburg"),
   dans: "dans le Limbourg",
-  title: "Location déshumidificateur Limbourg | Votre prix | Vernast",
+  title: "Location déshumidificateur Limbourg, 100 % sec garanti",
   description:
-    "Louer un déshumidificateur de chantier dans le Limbourg ? Calculez votre pack de séchage chez Vernast. Livraison, installation et reprise comprises.",
+    "Location de déshumidificateur de chantier dans le Limbourg ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
   h1: "Location de déshumidificateur de chantier dans le Limbourg",
   kicker: "Hasselt · Genk · Saint-Trond · Tongres · Maasland",
   intro: [

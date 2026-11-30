@@ -3,9 +3,9 @@ import { routeEn, dagEn, LADDER_EN, POMP_EN, provinceEn, type RegioEn } from "./
 /** Engelse tekst van de provinciepagina Henegouwen, vertaald uit regios.ts. */
 export const REGIO: RegioEn = {
   ...routeEn("henegouwen"),
-  title: "Construction dehumidifier hire in Hainaut | Vernast",
+  title: "Dehumidifier hire Hainaut, 100% dry guaranteed | Vernast",
   description:
-    "Dehumidifier hire in Hainaut: Charleroi, Mons, Tournai and Mouscron. Delivered, installed and collected from Aartselaar, with no deposit.",
+    "Construction dehumidifier hire in Hainaut? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
   h1: "Construction dehumidifier hire in Hainaut",
   kicker: "Hainaut · 69 municipalities · from Enghien to Chimay",
   intro: [

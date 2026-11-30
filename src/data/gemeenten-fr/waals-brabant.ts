@@ -8,9 +8,9 @@ import type { Gemeente } from "../gemeenten.js";
 export const GEMEENTEN: Record<string, Gemeente> = {
   waver: {
     slug: "waver",
-    title: "Déshumidificateur de chantier à louer à Wavre | Vernast",
+    title: "Location déshumidificateur Wavre, 100 % sec garanti",
     description:
-      "Louer un déshumidificateur à Wavre ? Vernast livre sur rendez-vous un pack de séchage avec installation et reprise, pour maison, appartement ou commerce.",
+      "Location de déshumidificateur de chantier à Wavre ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Wavre",
     kicker: "Wavre · livraison sur rendez-vous",
     rit: { afstand: "environ 62 km", tijd: "environ cinquante minutes" },
@@ -80,9 +80,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   nijvel: {
     slug: "nijvel",
-    title: "Location de déshumidificateur à Nivelles | Vernast",
+    title: "Location déshumidificateur Nivelles, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Nivelles : livré sur rendez-vous, installé et repris par Vernast. Pour une maison de ville, une chape ou des dégâts des eaux.",
+      "Location de déshumidificateur de chantier à Nivelles ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Nivelles",
     kicker: "Nivelles · livraison sur rendez-vous",
     rit: { afstand: "environ 70 km", tijd: "environ une heure" },
@@ -153,9 +153,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   bevekom: {
     slug: "bevekom",
-    title: "Louer un déshumidificateur à Beauvechain | Vernast",
+    title: "Location déshumidificateur Beauvechain, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Beauvechain : séchage après la rénovation d'une ferme, une construction neuve ou dans une maison habitée. Livraison sur rendez-vous.",
+      "Location de déshumidificateur de chantier à Beauvechain ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Beauvechain",
     kicker: "Brabant wallon · à la frontière linguistique",
     rit: { afstand: "environ 60 km", tijd: "environ une heure" },
@@ -222,9 +222,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   chastre: {
     slug: "chastre",
-    title: "Déshumidificateur de chantier à louer à Chastre | Vernast",
+    title: "Location déshumidificateur Chastre, 100 % sec garanti",
     description:
-      "Louer un déshumidificateur à Chastre ? Vernast livre sur rendez-vous, installe les appareils et les reprend. Conseils pour neuf, rénovation ou chantier froid.",
+      "Location de déshumidificateur de chantier à Chastre ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Chastre",
     kicker: "Chastre · livraison sur rendez-vous",
     rit: { afstand: "environ 80 km", tijd: "un peu plus d'une heure" },
@@ -295,9 +295,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   "chaumont-gistoux": {
     slug: "chaumont-gistoux",
-    title: "Location de déshumidificateur à Chaumont-Gistoux | Vernast",
+    title: "Location déshumidificateur Chaumont-Gistoux, 100 % sec",
     description:
-      "Déshumidificateur à louer à Chaumont-Gistoux : séchage après la rénovation d'une maison, une nouvelle chape ou des dégâts des eaux. Livraison sur rendez-vous.",
+      "Location de déshumidificateur de chantier à Chaumont-Gistoux ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Chaumont-Gistoux",
     kicker: "Brabant wallon · à l'est de Wavre",
     rit: { afstand: "environ 65 km", tijd: "environ une heure" },
@@ -364,9 +364,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   "court-saint-etienne": {
     slug: "court-saint-etienne",
-    title: "Louer un déshumidificateur à Court-Saint-Étienne | Vernast",
+    title: "Location déshumidificateur Court-Saint-Étienne, 100 % sec",
     description:
-      "Déshumidificateur à louer à Court-Saint-Étienne ? Vernast livre votre pack de séchage sur rendez-vous, l'installe et le reprend. Pour cave, chape, plafonnage.",
+      "Location de déshumidificateur de chantier à Court-Saint-Étienne ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Court-Saint-Étienne",
     kicker: "Court-Saint-Étienne · livraison sur rendez-vous",
     rit: { afstand: "environ 72 km", tijd: "environ une heure" },
@@ -437,9 +437,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   eigenbrakel: {
     slug: "eigenbrakel",
-    title: "Déshumidificateur à louer à Braine-l'Alleud | Vernast",
+    title: "Location déshumidificateur Braine-l'Alleud, 100 % sec",
     description:
-      "Louer un déshumidificateur à Braine-l'Alleud ? Vernast livre votre pack de séchage sur rendez-vous, même en appartement, l'installe et le reprend ensuite.",
+      "Location de déshumidificateur de chantier à Braine-l'Alleud ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Braine-l'Alleud",
     kicker: "Braine-l'Alleud · livraison sur rendez-vous",
     rit: { afstand: "environ 60 km", tijd: "environ cinquante minutes" },
@@ -510,9 +510,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   geldenaken: {
     slug: "geldenaken",
-    title: "Déshumidificateur de chantier à louer à Jodoigne | Vernast",
+    title: "Location déshumidificateur Jodoigne, 100 % sec garanti",
     description:
-      "Louer un déshumidificateur à Jodoigne : séchage après rénovation d'une maison ou d'un commerce, une nouvelle chape ou une cave inondée. Sur rendez-vous.",
+      "Location de déshumidificateur de chantier à Jodoigne ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Jodoigne",
     kicker: "Brabant wallon · petite ville sur la Grande Gette",
     rit: { afstand: "environ 72 km", tijd: "environ une heure" },
@@ -579,9 +579,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   genepien: {
     slug: "genepien",
-    title: "Louer un déshumidificateur de chantier à Genappe | Vernast",
+    title: "Location déshumidificateur Genappe, 100 % sec garanti",
     description:
-      "Location de déshumidificateur à Genappe : Vernast livre et installe sur rendez-vous votre pack de séchage, avec chauffage pour chantier froid, puis le reprend.",
+      "Location de déshumidificateur de chantier à Genappe ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Genappe",
     kicker: "Genappe · livraison sur rendez-vous",
     rit: { afstand: "environ 70 km", tijd: "environ une heure" },
@@ -652,9 +652,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   graven: {
     slug: "graven",
-    title: "Location de déshumidificateur à Grez-Doiceau | Vernast",
+    title: "Location déshumidificateur Grez-Doiceau, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Grez-Doiceau : séchage après une rénovation, une nouvelle chape ou l'humidité d'une maison le long du Train. Sur rendez-vous.",
+      "Location de déshumidificateur de chantier à Grez-Doiceau ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Grez-Doiceau",
     kicker: "Brabant wallon · vallées de la Dyle et du Train",
     rit: { afstand: "environ 60 km", tijd: "environ une heure" },
@@ -721,9 +721,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   helecine: {
     slug: "helecine",
-    title: "Déshumidificateur de chantier à Hélécine | Vernast",
+    title: "Location déshumidificateur Hélécine, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Hélécine, près de Tirlemont et Linter : séchage après une rénovation, une nouvelle chape ou des dégâts des eaux. Sur rendez-vous.",
+      "Location de déshumidificateur de chantier à Hélécine ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Hélécine",
     kicker: "Brabant wallon · à la frontière linguistique, près de Tirlemont",
     rit: { afstand: "environ 75 km", tijd: "un peu plus d'une heure" },
@@ -790,9 +790,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   ramillies: {
     slug: "ramillies",
-    title: "Location de déshumidificateur à Ramillies | Vernast",
+    title: "Location déshumidificateur Ramillies, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Ramillies : appareils et chauffages électriques pour un chantier froid, une ferme rénovée ou des dégâts des eaux. Sur rendez-vous.",
+      "Location de déshumidificateur de chantier à Ramillies ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Ramillies",
     kicker: "Brabant wallon · région agricole ouverte",
     rit: { afstand: "environ 85 km", tijd: "environ une heure et quart" },
@@ -859,9 +859,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   rebecq: {
     slug: "rebecq",
-    title: "Déshumidificateur de chantier à louer à Rebecq | Vernast",
+    title: "Location déshumidificateur Rebecq, 100 % sec garanti",
     description:
-      "Louer un déshumidificateur à Rebecq ? Vernast livre et installe votre pack de séchage sur rendez-vous, puis le reprend. Chape, plafonnage ou cave humide.",
+      "Location de déshumidificateur de chantier à Rebecq ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Rebecq",
     kicker: "Rebecq · livraison sur rendez-vous",
     rit: { afstand: "environ 65 km", tijd: "près d'une heure" },
@@ -932,9 +932,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   rixensart: {
     slug: "rixensart",
-    title: "Louer un déshumidificateur de chantier à Rixensart | Vernast",
+    title: "Location déshumidificateur Rixensart, 100 % sec garanti",
     description:
-      "Louer un déshumidificateur à Rixensart, Genval ou Rosières ? Vernast installe votre pack de séchage sur rendez-vous, puis le reprend. Conseils chape et fuites.",
+      "Location de déshumidificateur de chantier à Rixensart ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Rixensart",
     kicker: "Rixensart · livraison sur rendez-vous",
     rit: { afstand: "environ 58 km", tijd: "environ cinquante minutes" },
@@ -1005,9 +1005,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   terhulpen: {
     slug: "terhulpen",
-    title: "Location de déshumidificateur à La Hulpe | Vernast",
+    title: "Location déshumidificateur La Hulpe, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à La Hulpe : livraison sur rendez-vous, installation et reprise par Vernast. Pour une chape, un plafonnage ou des dégâts des eaux.",
+      "Location de déshumidificateur de chantier à La Hulpe ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à La Hulpe",
     kicker: "La Hulpe · livraison sur rendez-vous",
     rit: { afstand: "environ 55 km", tijd: "environ cinquante minutes" },
@@ -1078,9 +1078,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   tubeke: {
     slug: "tubeke",
-    title: "Déshumidificateur de chantier à louer à Tubize | Vernast",
+    title: "Location déshumidificateur Tubize, 100 % sec garanti",
     description:
-      "Louer un déshumidificateur à Tubize ? Vernast livre, installe et reprend votre pack de séchage sur rendez-vous. Pour chape, plafonnage et dégâts des eaux.",
+      "Location de déshumidificateur de chantier à Tubize ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Tubize",
     kicker: "Tubize · livraison sur rendez-vous",
     rit: { afstand: "environ 55 km", tijd: "environ cinquante minutes" },
@@ -1151,9 +1151,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   "villers-la-ville": {
     slug: "villers-la-ville",
-    title: "Louer un déshumidificateur à Villers-la-Ville | Vernast",
+    title: "Location déshumidificateur Villers-la-Ville, 100 % sec",
     description:
-      "Déshumidificateur à Villers-la-Ville : appareils et chauffages de chantier livrés sur rendez-vous, installés et repris par Vernast. Aussi pour maison froide.",
+      "Location de déshumidificateur de chantier à Villers-la-Ville ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Villers-la-Ville",
     kicker: "Villers-la-Ville · livraison sur rendez-vous",
     rit: { afstand: "environ 78 km", tijd: "un peu plus d'une heure" },
@@ -1224,9 +1224,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   walhain: {
     slug: "walhain",
-    title: "Louer un déshumidificateur de chantier à Walhain | Vernast",
+    title: "Location déshumidificateur Walhain, 100 % sec garanti",
     description:
-      "Louer un déshumidificateur à Walhain ? Vernast apporte votre pack de séchage sur rendez-vous, l'installe et le reprend. Pour chape, plafonnage et rénovation.",
+      "Location de déshumidificateur de chantier à Walhain ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Walhain",
     kicker: "Walhain · livraison sur rendez-vous",
     rit: { afstand: "environ 78 km", tijd: "environ une heure" },
@@ -1297,9 +1297,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   waterloo: {
     slug: "waterloo",
-    title: "Location de déshumidificateur à Waterloo | Vernast",
+    title: "Location déshumidificateur Waterloo, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Waterloo ? Vernast livre et installe votre pack de séchage sur rendez-vous, aussi pour grandes maisons et caves, puis le reprend.",
+      "Location de déshumidificateur de chantier à Waterloo ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Waterloo",
     kicker: "Waterloo · livraison sur rendez-vous",
     rit: { afstand: "environ 55 km", tijd: "environ cinquante minutes" },
@@ -1370,9 +1370,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   incourt: {
     slug: "incourt",
-    title: "Louer un déshumidificateur de chantier à Incourt | Vernast",
+    title: "Location déshumidificateur Incourt, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Incourt, Glimes, Opprebais ou Piétrebais : neuf, ferme rénovée, dégâts des eaux. Livraison et installation sur rendez-vous.",
+      "Location de déshumidificateur de chantier à Incourt ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Incourt",
     kicker: "Brabant wallon · villages ruraux",
     rit: { afstand: "environ 70 km", tijd: "un peu plus d'une heure" },
@@ -1439,9 +1439,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   itter: {
     slug: "itter",
-    title: "Location de déshumidificateur de chantier à Ittre | Vernast",
+    title: "Location déshumidificateur Ittre, 100 % sec garanti",
     description:
-      "Un déshumidificateur à Ittre ? Vernast livre et installe votre pack de séchage sur rendez-vous, puis le reprend. Conseil : chape, plafonnage, dégâts des eaux.",
+      "Location de déshumidificateur de chantier à Ittre ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Ittre",
     kicker: "Ittre · livraison sur rendez-vous",
     rit: { afstand: "environ 65 km", tijd: "près d'une heure" },
@@ -1512,9 +1512,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   kasteelbrakel: {
     slug: "kasteelbrakel",
-    title: "Déshumidificateur à louer à Braine-le-Château | Vernast",
+    title: "Location déshumidificateur Braine-le-Château, 100 % sec",
     description:
-      "Déshumidificateur à Braine-le-Château ? Vernast livre votre pack de séchage sur rendez-vous, l'installe et le reprend. Rénovation, neuf ou cave humide.",
+      "Location de déshumidificateur de chantier à Braine-le-Château ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Braine-le-Château",
     kicker: "Braine-le-Château · livraison sur rendez-vous",
     rit: { afstand: "environ 55 km", tijd: "environ cinquante minutes" },
@@ -1585,9 +1585,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   lasne: {
     slug: "lasne",
-    title: "Déshumidificateur de chantier en location à Lasne | Vernast",
+    title: "Location déshumidificateur Lasne, 100 % sec garanti",
     description:
-      "Un déshumidificateur à Lasne ? Vernast livre votre pack de séchage sur rendez-vous, l'installe et le reprend. Chape sous parquet, plafonnage, dégâts des eaux.",
+      "Location de déshumidificateur de chantier à Lasne ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Lasne",
     kicker: "Lasne · livraison sur rendez-vous",
     rit: { afstand: "environ 60 km", tijd: "près d'une heure" },
@@ -1658,9 +1658,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   "mont-saint-guibert": {
     slug: "mont-saint-guibert",
-    title: "Location de déshumidificateur à Mont-Saint-Guibert | Vernast",
+    title: "Location déshumidificateur Mont-Saint-Guibert, 100 % sec",
     description:
-      "Un déshumidificateur à Mont-Saint-Guibert pour votre maison ou vos locaux ? Vernast livre, installe et reprend votre pack de séchage, sur rendez-vous.",
+      "Location de déshumidificateur de chantier à Mont-Saint-Guibert ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Mont-Saint-Guibert",
     kicker: "Mont-Saint-Guibert · livraison sur rendez-vous",
     rit: { afstand: "environ 72 km", tijd: "environ une heure" },
@@ -1731,9 +1731,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   "orp-jauche": {
     slug: "orp-jauche",
-    title: "Déshumidificateur de chantier à louer à Orp-Jauche | Vernast",
+    title: "Location déshumidificateur Orp-Jauche, 100 % sec garanti",
     description:
-      "Location de déshumidificateur à Orp-Jauche : séchage d'une cave inondée, d'une nouvelle chape ou d'une ferme rénovée. Livraison et installation sur rendez-vous.",
+      "Location de déshumidificateur de chantier à Orp-Jauche ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Orp-Jauche",
     kicker: "Brabant wallon · vallée de la Petite Gette",
     rit: { afstand: "environ 85 km", tijd: "environ une heure et quart" },
@@ -1800,9 +1800,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   "ottignies-louvain-la-neuve": {
     slug: "ottignies-louvain-la-neuve",
-    title: "Déshumidificateur à Ottignies-Louvain-la-Neuve | Vernast",
+    title: "Location déshumidificateur Ottignies-Louvain-la-Neuve",
     description:
-      "Déshumidificateur à louer à Ottignies-Louvain-la-Neuve ? Vernast livre sur rendez-vous, installe et reprend les appareils. Aussi pour studios et appartements.",
+      "Déshumidificateur de chantier à Ottignies-Louvain-la-Neuve ? Pack tout compris, prix et date de fin d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Ottignies-Louvain-la-Neuve",
     kicker: "Ottignies-Louvain-la-Neuve · livraison sur rendez-vous",
     rit: { afstand: "environ 68 km", tijd: "environ une heure" },
@@ -1873,9 +1873,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
 
   perwijs: {
     slug: "perwijs",
-    title: "Perwez : location de déshumidificateur de chantier | Vernast",
+    title: "Location déshumidificateur Perwez, 100 % sec garanti",
     description:
-      "Déshumidificateur à louer à Perwez : dégâts des eaux, neuf ou rénovation, au centre comme dans les villages. Livraison et installation sur rendez-vous.",
+      "Location de déshumidificateur de chantier à Perwez ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
     h1: "Location de déshumidificateur de chantier à Perwez",
     kicker: "Brabant wallon · centre et villages",
     rit: { afstand: "environ 75 km", tijd: "un peu plus d'une heure" },

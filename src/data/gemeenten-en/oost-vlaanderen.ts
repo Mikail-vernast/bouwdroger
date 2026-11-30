@@ -8,9 +8,9 @@ import type { Gemeente } from "../gemeenten.js";
 export const GEMEENTEN: Record<string, Gemeente> = {
   gent: {
     slug: "gent",
-    title: "Construction dehumidifier hire in Ghent | Vernast",
+    title: "Dehumidifier hire Ghent, 100% dry guaranteed | Vernast",
     description:
-      "Dehumidifier hire in Ghent? Calculate your Vernast drying package, with delivery and collection included. Advice for new builds, renovation and water damage.",
+      "Construction dehumidifier hire in Ghent? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Ghent",
     kicker: "Ghent · delivery to your site",
     rit: { afstand: "about 60 km", tijd: "about fifty minutes" },
@@ -83,9 +83,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   aalst: {
     slug: "aalst",
-    title: "Hire a construction dehumidifier in Aalst | Vernast",
+    title: "Dehumidifier hire Aalst, 100% dry guaranteed | Vernast",
     description:
-      "Construction dehumidifier hire in Aalst, delivery, installation and collection included. Your Vernast drying package for new builds, renovation or water damage.",
+      "Construction dehumidifier hire in Aalst? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Aalst",
     kicker: "Aalst · delivery to your site",
     rit: { afstand: "about 45 km", tijd: "about forty minutes" },
@@ -158,9 +158,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   oudenaarde: {
     slug: "oudenaarde",
-    title: "Dehumidifier hire in Oudenaarde, East Flanders | Vernast",
+    title: "Dehumidifier hire Oudenaarde, 100% dry guaranteed",
     description:
-      "Construction dehumidifier hire in Oudenaarde and nearby Maarkedal. Calculate your Vernast drying package online, with delivery and collection included.",
+      "Construction dehumidifier hire in Oudenaarde? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Oudenaarde",
     kicker: "Oudenaarde · delivery to your site",
     rit: { afstand: "about 80 km", tijd: "about an hour and ten minutes" },
@@ -233,9 +233,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   ronse: {
     slug: "ronse",
-    title: "Hire a construction dehumidifier in Ronse | Vernast",
+    title: "Dehumidifier hire Ronse, 100% dry guaranteed | Vernast",
     description:
-      "Dehumidifier hire in Ronse: delivery, installation and collection are included in your Vernast drying package. For screed, plasterwork and water damage.",
+      "Construction dehumidifier hire in Ronse? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Ronse",
     kicker: "Ronse · delivery to your site",
     rit: { afstand: "about 90 km", tijd: "about an hour and a quarter" },
@@ -308,9 +308,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   zottegem: {
     slug: "zottegem",
-    title: "Dehumidifier hire in Zottegem with delivery | Vernast",
+    title: "Dehumidifier hire Zottegem, 100% dry guaranteed | Vernast",
     description:
-      "Need a dehumidifier in Zottegem? Calculate your Vernast drying package online: delivery, installation and collection included, with advice on your set-up.",
+      "Construction dehumidifier hire in Zottegem? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Zottegem",
     kicker: "Zottegem · delivery to your site",
     rit: { afstand: "about 63 km", tijd: "about fifty-five minutes" },
@@ -383,9 +383,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   brakel: {
     slug: "brakel",
-    title: "Construction dehumidifier hire in Brakel | Vernast",
+    title: "Dehumidifier hire Brakel, 100% dry guaranteed | Vernast",
     description:
-      "Dehumidifier hire in Brakel for new builds and renovations. Vernast delivers and installs construction dehumidifiers and collects them afterwards.",
+      "Construction dehumidifier hire in Brakel? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Brakel",
     kicker: "Brakel · delivery to your site",
     rit: { afstand: "about 75 km", tijd: "about an hour" },
@@ -458,9 +458,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   kluisbergen: {
     slug: "kluisbergen",
-    title: "Construction dehumidifier hire in Kluisbergen | Vernast",
+    title: "Dehumidifier hire Kluisbergen, 100% dry guaranteed",
     description:
-      "Dehumidifier hire in Kluisbergen for new builds and renovations. Vernast delivers and installs construction dehumidifiers and collects them afterwards.",
+      "Construction dehumidifier hire in Kluisbergen? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Kluisbergen",
     kicker: "Kluisbergen · delivery to your site",
     rit: { afstand: "about 88 km", tijd: "about an hour and a quarter" },
@@ -533,9 +533,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   kruisem: {
     slug: "kruisem",
-    title: "Dehumidifier hire in Kruisem with delivery | Vernast",
+    title: "Dehumidifier hire Kruisem, 100% dry guaranteed | Vernast",
     description:
-      "Need a dehumidifier in Kruisem? Calculate your Vernast drying package online: delivery, installation and collection included, with advice on your set-up.",
+      "Construction dehumidifier hire in Kruisem? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Kruisem",
     kicker: "Kruisem · delivery to your site",
     rit: { afstand: "about 78 km", tijd: "about an hour" },
@@ -608,9 +608,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   horebeke: {
     slug: "horebeke",
-    title: "Horebeke dehumidifier hire for screed and plaster | Vernast",
+    title: "Dehumidifier hire Horebeke, 100% dry guaranteed | Vernast",
     description:
-      "Construction dehumidifier hire in Horebeke and nearby Brakel. Calculate your Vernast drying package online, with delivery and collection included.",
+      "Construction dehumidifier hire in Horebeke? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Horebeke",
     kicker: "Horebeke · delivery to your site",
     rit: { afstand: "about 72 km", tijd: "about an hour" },
@@ -683,9 +683,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   lierde: {
     slug: "lierde",
-    title: "Lierde dehumidifier hire for screed and plaster | Vernast",
+    title: "Dehumidifier hire Lierde, 100% dry guaranteed | Vernast",
     description:
-      "Hire a construction dehumidifier in Lierde for a new build, renovation or water damage. Delivered and installed by Vernast, about an hour from Aartselaar.",
+      "Construction dehumidifier hire in Lierde? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Lierde",
     kicker: "Lierde · delivery to your site",
     rit: { afstand: "about 70 km", tijd: "about an hour" },
@@ -758,9 +758,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   maarkedal: {
     slug: "maarkedal",
-    title: "Hire a construction dehumidifier in Maarkedal | Vernast",
+    title: "Dehumidifier hire Maarkedal, 100% dry guaranteed",
     description:
-      "Drying screed or plaster in Maarkedal? Hire a construction dehumidifier from Vernast, with delivery, installation and collection in your drying package.",
+      "Construction dehumidifier hire in Maarkedal? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Maarkedal",
     kicker: "Maarkedal · delivery to your site",
     rit: { afstand: "about 80 km", tijd: "about an hour and ten minutes" },
@@ -833,9 +833,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   "wortegem-petegem": {
     slug: "wortegem-petegem",
-    title: "Construction dehumidifier hire, Wortegem-Petegem | Vernast",
+    title: "Dehumidifier hire Wortegem-Petegem, 100% dry guaranteed",
     description:
-      "Water damage or new screed in Wortegem-Petegem? Vernast delivers, installs and collects your construction dehumidifiers. Calculate your drying package online.",
+      "Construction dehumidifier hire in Wortegem-Petegem? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Wortegem-Petegem",
     kicker: "Wortegem-Petegem · delivery to your site",
     rit: { afstand: "about 82 km", tijd: "about an hour and ten minutes" },
@@ -908,9 +908,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   zwalm: {
     slug: "zwalm",
-    title: "Zwalm dehumidifier hire for screed and plaster | Vernast",
+    title: "Dehumidifier hire Zwalm, 100% dry guaranteed | Vernast",
     description:
-      "Hire a construction dehumidifier in Zwalm for a new build, renovation or water damage. Delivered and installed by Vernast, about an hour from Aartselaar.",
+      "Construction dehumidifier hire in Zwalm? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Zwalm",
     kicker: "Zwalm · delivery to your site",
     rit: { afstand: "about 70 km", tijd: "about an hour" },
@@ -983,9 +983,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   eeklo: {
     slug: "eeklo",
-    title: "Dehumidifier hire in Eeklo with delivery | Vernast",
+    title: "Dehumidifier hire Eeklo, 100% dry guaranteed | Vernast",
     description:
-      "Dehumidifier hire for your site in Eeklo. A Vernast drying package includes delivery, installation and collection, or collect a unit in Aartselaar.",
+      "Construction dehumidifier hire in Eeklo? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Eeklo",
     kicker: "Eeklo · delivery to your site",
     rit: { afstand: "about 65 km", tijd: "about fifty-five minutes" },
@@ -1058,9 +1058,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   maldegem: {
     slug: "maldegem",
-    title: "Maldegem dehumidifier hire for screed and plaster | Vernast",
+    title: "Dehumidifier hire Maldegem, 100% dry guaranteed | Vernast",
     description:
-      "Hire a construction dehumidifier in Maldegem for a new build, renovation or water damage. Delivered and installed by Vernast, about an hour from Aartselaar.",
+      "Construction dehumidifier hire in Maldegem? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Maldegem",
     kicker: "Maldegem · delivery to your site",
     rit: { afstand: "about 72 km", tijd: "about an hour" },
@@ -1133,9 +1133,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   aalter: {
     slug: "aalter",
-    title: "Dehumidifier hire in Aalter, East Flanders | Vernast",
+    title: "Dehumidifier hire Aalter, 100% dry guaranteed | Vernast",
     description:
-      "Water damage or new screed in Aalter? Vernast delivers, installs and collects your construction dehumidifiers. Calculate your drying package online.",
+      "Construction dehumidifier hire in Aalter? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Aalter",
     kicker: "Aalter · delivery to your site",
     rit: { afstand: "about 72 km", tijd: "about an hour" },
@@ -1208,9 +1208,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   assenede: {
     slug: "assenede",
-    title: "Hire a construction dehumidifier in Assenede | Vernast",
+    title: "Dehumidifier hire Assenede, 100% dry guaranteed | Vernast",
     description:
-      "Drying screed or plaster in Assenede? Hire a construction dehumidifier from Vernast, with delivery, installation and collection in your drying package.",
+      "Construction dehumidifier hire in Assenede? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Assenede",
     kicker: "Assenede · delivery to your site",
     rit: { afstand: "about 55 km", tijd: "about fifty minutes" },
@@ -1283,9 +1283,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   evergem: {
     slug: "evergem",
-    title: "Evergem dehumidifier hire for screed and plaster | Vernast",
+    title: "Dehumidifier hire Evergem, 100% dry guaranteed | Vernast",
     description:
-      "Water damage or new screed in Evergem? Vernast delivers, installs and collects your construction dehumidifiers. Calculate your drying package online.",
+      "Construction dehumidifier hire in Evergem? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Evergem",
     kicker: "Evergem · delivery to your site",
     rit: { afstand: "about 55 km", tijd: "about fifty minutes" },
@@ -1358,9 +1358,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   kaprijke: {
     slug: "kaprijke",
-    title: "Construction dehumidifier hire in Kaprijke | Vernast",
+    title: "Dehumidifier hire Kaprijke, 100% dry guaranteed | Vernast",
     description:
-      "Dehumidifier hire in Kaprijke for new builds and renovations. Vernast delivers and installs construction dehumidifiers and collects them afterwards.",
+      "Construction dehumidifier hire in Kaprijke? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Kaprijke",
     kicker: "Kaprijke · delivery to your site",
     rit: { afstand: "about 62 km", tijd: "about fifty-five minutes" },
@@ -1433,9 +1433,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   "sint-laureins": {
     slug: "sint-laureins",
-    title: "Construction dehumidifier hire in Sint-Laureins | Vernast",
+    title: "Dehumidifier hire Sint-Laureins, 100% dry guaranteed",
     description:
-      "Dehumidifier hire in Sint-Laureins for new builds and renovations. Vernast delivers and installs construction dehumidifiers and collects them afterwards.",
+      "Construction dehumidifier hire in Sint-Laureins? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Sint-Laureins",
     kicker: "Sint-Laureins · delivery to your site",
     rit: { afstand: "about 65 km", tijd: "about fifty-five minutes" },
@@ -1508,9 +1508,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   lievegem: {
     slug: "lievegem",
-    title: "Construction dehumidifier hire, Lievegem | Vernast",
+    title: "Dehumidifier hire Lievegem, 100% dry guaranteed | Vernast",
     description:
-      "Dehumidifier hire for your site in Lievegem. A Vernast drying package includes delivery, installation and collection, or collect a unit in Aartselaar.",
+      "Construction dehumidifier hire in Lievegem? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Lievegem",
     kicker: "Lievegem · delivery to your site",
     rit: { afstand: "about 63 km", tijd: "about fifty-five minutes" },
@@ -1583,9 +1583,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   zelzate: {
     slug: "zelzate",
-    title: "Construction dehumidifier hire in Zelzate | Vernast",
+    title: "Dehumidifier hire Zelzate, 100% dry guaranteed | Vernast",
     description:
-      "Dehumidifier hire in Zelzate for new builds and renovations. Vernast delivers and installs construction dehumidifiers and collects them afterwards.",
+      "Construction dehumidifier hire in Zelzate? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Zelzate",
     kicker: "Zelzate · delivery to your site",
     rit: { afstand: "about 50 km", tijd: "about forty-five minutes" },
@@ -1658,9 +1658,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   denderleeuw: {
     slug: "denderleeuw",
-    title: "Dehumidifier hire in Denderleeuw, East Flanders | Vernast",
+    title: "Dehumidifier hire Denderleeuw, 100% dry guaranteed",
     description:
-      "Water damage or new screed in Denderleeuw? Vernast delivers, installs and collects your construction dehumidifiers. Calculate your drying package online.",
+      "Construction dehumidifier hire in Denderleeuw? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Denderleeuw",
     kicker: "Denderleeuw · delivery to your site",
     rit: { afstand: "about 50 km", tijd: "about forty-five minutes" },
@@ -1733,9 +1733,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   haaltert: {
     slug: "haaltert",
-    title: "Haaltert dehumidifier hire for screed and plaster | Vernast",
+    title: "Dehumidifier hire Haaltert, 100% dry guaranteed | Vernast",
     description:
-      "Water damage or new screed in Haaltert? Vernast delivers, installs and collects your construction dehumidifiers. Calculate your drying package online.",
+      "Construction dehumidifier hire in Haaltert? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Haaltert",
     kicker: "Haaltert · delivery to your site",
     rit: { afstand: "about 52 km", tijd: "about forty-five minutes" },
@@ -1808,9 +1808,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   "erpe-mere": {
     slug: "erpe-mere",
-    title: "Construction dehumidifier hire in Erpe-Mere | Vernast",
+    title: "Dehumidifier hire Erpe-Mere, 100% dry guaranteed",
     description:
-      "Dehumidifier hire in Erpe-Mere for new builds and renovations. Vernast delivers and installs construction dehumidifiers and collects them afterwards.",
+      "Construction dehumidifier hire in Erpe-Mere? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Erpe-Mere",
     kicker: "Erpe-Mere · delivery to your site",
     rit: { afstand: "about 50 km", tijd: "about forty-five minutes" },
@@ -1883,9 +1883,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   lede: {
     slug: "lede",
-    title: "Hire a construction dehumidifier in Lede | Vernast",
+    title: "Dehumidifier hire Lede, 100% dry guaranteed | Vernast",
     description:
-      "Dehumidifier hire for your site in Lede. A Vernast drying package includes delivery, installation and collection, or collect a unit in Aartselaar.",
+      "Construction dehumidifier hire in Lede? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Lede",
     kicker: "Lede · delivery to your site",
     rit: { afstand: "about 48 km", tijd: "about forty-five minutes" },
@@ -1958,9 +1958,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   ninove: {
     slug: "ninove",
-    title: "Ninove dehumidifier hire for screed and plaster | Vernast",
+    title: "Dehumidifier hire Ninove, 100% dry guaranteed | Vernast",
     description:
-      "Construction dehumidifier hire in Ninove and nearby Denderleeuw. Calculate your Vernast drying package online, with delivery and collection included.",
+      "Construction dehumidifier hire in Ninove? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Ninove",
     kicker: "Ninove · delivery to your site",
     rit: { afstand: "about 55 km", tijd: "about fifty minutes" },
@@ -2033,9 +2033,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   geraardsbergen: {
     slug: "geraardsbergen",
-    title: "Construction dehumidifier hire, Geraardsbergen | Vernast",
+    title: "Dehumidifier hire Geraardsbergen, 100% dry guaranteed",
     description:
-      "Dehumidifier hire for your site in Geraardsbergen. A Vernast drying package includes delivery, installation and collection, or collect a unit in Aartselaar.",
+      "Construction dehumidifier hire in Geraardsbergen? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Geraardsbergen",
     kicker: "Geraardsbergen · delivery to your site",
     rit: { afstand: "about 65 km", tijd: "about an hour" },
@@ -2108,9 +2108,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   herzele: {
     slug: "herzele",
-    title: "Hire a construction dehumidifier in Herzele | Vernast",
+    title: "Dehumidifier hire Herzele, 100% dry guaranteed | Vernast",
     description:
-      "Drying screed or plaster in Herzele? Hire a construction dehumidifier from Vernast, with delivery, installation and collection in your drying package.",
+      "Construction dehumidifier hire in Herzele? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Herzele",
     kicker: "Herzele · delivery to your site",
     rit: { afstand: "about 58 km", tijd: "about fifty minutes" },
@@ -2183,9 +2183,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   "sint-lievens-houtem": {
     slug: "sint-lievens-houtem",
-    title: "Dehumidifier hire in Sint-Lievens-Houtem | Vernast",
+    title: "Dehumidifier hire Sint-Lievens-Houtem, 100% dry guaranteed",
     description:
-      "Construction dehumidifier hire in Sint-Lievens-Houtem and nearby Herzele. Calculate your Vernast drying package online, with delivery and collection included.",
+      "Construction dehumidifier hire in Sint-Lievens-Houtem? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Sint-Lievens-Houtem",
     kicker: "Sint-Lievens-Houtem · delivery to your site",
     rit: { afstand: "about 57 km", tijd: "about fifty minutes" },
@@ -2258,9 +2258,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   dendermonde: {
     slug: "dendermonde",
-    title: "Dehumidifier hire in Dendermonde, East Flanders | Vernast",
+    title: "Dehumidifier hire Dendermonde, 100% dry guaranteed",
     description:
-      "Water damage or new screed in Dendermonde? Vernast delivers, installs and collects your construction dehumidifiers. Calculate your drying package online.",
+      "Construction dehumidifier hire in Dendermonde? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Dendermonde",
     kicker: "Dendermonde · delivery to your site",
     rit: { afstand: "about 40 km", tijd: "about forty minutes" },
@@ -2333,9 +2333,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   hamme: {
     slug: "hamme",
-    title: "Hire a construction dehumidifier in Hamme | Vernast",
+    title: "Dehumidifier hire Hamme, 100% dry guaranteed | Vernast",
     description:
-      "Dehumidifier hire in Hamme: delivery, installation and collection are included in your Vernast drying package. For screed, plasterwork and water damage.",
+      "Construction dehumidifier hire in Hamme? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Hamme",
     kicker: "Hamme · delivery to your site",
     rit: { afstand: "about 37 km", tijd: "about forty minutes" },
@@ -2408,9 +2408,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   zele: {
     slug: "zele",
-    title: "Dehumidifier hire in Zele, delivered and installed | Vernast",
+    title: "Dehumidifier hire Zele, 100% dry guaranteed | Vernast",
     description:
-      "Construction dehumidifier hire in Zele and nearby Dendermonde. Calculate your Vernast drying package online, with delivery and collection included.",
+      "Construction dehumidifier hire in Zele? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Zele",
     kicker: "Zele · delivery to your site",
     rit: { afstand: "about 43 km", tijd: "about forty minutes" },
@@ -2483,9 +2483,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   berlare: {
     slug: "berlare",
-    title: "Construction dehumidifier hire in Berlare | Vernast",
+    title: "Dehumidifier hire Berlare, 100% dry guaranteed | Vernast",
     description:
-      "Dehumidifier hire in Berlare: delivery, installation and collection are included in your Vernast drying package. For screed, plasterwork and water damage.",
+      "Construction dehumidifier hire in Berlare? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Berlare",
     kicker: "Berlare · delivery to your site",
     rit: { afstand: "about 47 km", tijd: "about forty-five minutes" },
@@ -2558,9 +2558,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   buggenhout: {
     slug: "buggenhout",
-    title: "Dehumidifier hire in Buggenhout with delivery | Vernast",
+    title: "Dehumidifier hire Buggenhout, 100% dry guaranteed",
     description:
-      "Need a dehumidifier in Buggenhout? Calculate your Vernast drying package online: delivery, installation and collection included, with advice on your set-up.",
+      "Construction dehumidifier hire in Buggenhout? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Buggenhout",
     kicker: "Buggenhout · delivery to your site",
     rit: { afstand: "about 37 km", tijd: "about thirty-five minutes" },
@@ -2633,9 +2633,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   lebbeke: {
     slug: "lebbeke",
-    title: "Dehumidifier hire in Lebbeke with delivery | Vernast",
+    title: "Dehumidifier hire Lebbeke, 100% dry guaranteed | Vernast",
     description:
-      "Need a dehumidifier in Lebbeke? Calculate your Vernast drying package online: delivery, installation and collection included, with advice on your set-up.",
+      "Construction dehumidifier hire in Lebbeke? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Lebbeke",
     kicker: "Lebbeke · delivery to your site",
     rit: { afstand: "about 40 km", tijd: "about forty minutes" },
@@ -2708,9 +2708,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   wichelen: {
     slug: "wichelen",
-    title: "Wichelen dehumidifier hire for screed and plaster | Vernast",
+    title: "Dehumidifier hire Wichelen, 100% dry guaranteed | Vernast",
     description:
-      "Construction dehumidifier hire in Wichelen and nearby Wetteren. Calculate your Vernast drying package online, with delivery and collection included.",
+      "Construction dehumidifier hire in Wichelen? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Wichelen",
     kicker: "Wichelen · delivery to your site",
     rit: { afstand: "about 50 km", tijd: "about forty-five minutes" },
@@ -2783,9 +2783,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   laarne: {
     slug: "laarne",
-    title: "Laarne dehumidifier hire for screed and plaster | Vernast",
+    title: "Dehumidifier hire Laarne, 100% dry guaranteed | Vernast",
     description:
-      "Water damage or new screed in Laarne? Vernast delivers, installs and collects your construction dehumidifiers. Calculate your drying package online.",
+      "Construction dehumidifier hire in Laarne? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Laarne",
     kicker: "Laarne · delivery to your site",
     rit: { afstand: "about 52 km", tijd: "about forty-five minutes" },
@@ -2858,9 +2858,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   wetteren: {
     slug: "wetteren",
-    title: "Construction dehumidifier hire in Wetteren | Vernast",
+    title: "Dehumidifier hire Wetteren, 100% dry guaranteed | Vernast",
     description:
-      "Dehumidifier hire in Wetteren: delivery, installation and collection are included in your Vernast drying package. For screed, plasterwork and water damage.",
+      "Construction dehumidifier hire in Wetteren? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Wetteren",
     kicker: "Wetteren · delivery to your site",
     rit: { afstand: "about 52 km", tijd: "about forty-five minutes" },
@@ -2933,9 +2933,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   destelbergen: {
     slug: "destelbergen",
-    title: "Dehumidifier hire in Destelbergen, East Flanders | Vernast",
+    title: "Dehumidifier hire Destelbergen, 100% dry guaranteed",
     description:
-      "Water damage or new screed in Destelbergen? Vernast delivers, installs and collects your construction dehumidifiers. Calculate your drying package online.",
+      "Construction dehumidifier hire in Destelbergen? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Destelbergen",
     kicker: "Destelbergen · delivery to your site",
     rit: { afstand: "about 57 km", tijd: "about fifty minutes" },
@@ -3008,9 +3008,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   lochristi: {
     slug: "lochristi",
-    title: "Dehumidifier hire in Lochristi, East Flanders | Vernast",
+    title: "Dehumidifier hire Lochristi, 100% dry guaranteed",
     description:
-      "Water damage or new screed in Lochristi? Vernast delivers, installs and collects your construction dehumidifiers. Calculate your drying package online.",
+      "Construction dehumidifier hire in Lochristi? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Lochristi",
     kicker: "Lochristi · delivery to your site",
     rit: { afstand: "about 50 km", tijd: "about forty-five minutes" },
@@ -3083,9 +3083,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   "merelbeke-melle": {
     slug: "merelbeke-melle",
-    title: "Construction dehumidifier hire, Merelbeke-Melle | Vernast",
+    title: "Dehumidifier hire Merelbeke-Melle, 100% dry guaranteed",
     description:
-      "Dehumidifier hire for your site in Merelbeke-Melle. A Vernast drying package includes delivery, installation and collection, or collect a unit in Aartselaar.",
+      "Construction dehumidifier hire in Merelbeke-Melle? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Merelbeke-Melle",
     kicker: "Merelbeke-Melle · delivery to your site",
     rit: { afstand: "about 62 km", tijd: "about fifty-five minutes" },
@@ -3158,9 +3158,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   oosterzele: {
     slug: "oosterzele",
-    title: "Dehumidifier hire in Oosterzele, East Flanders | Vernast",
+    title: "Dehumidifier hire Oosterzele, 100% dry guaranteed",
     description:
-      "Water damage or new screed in Oosterzele? Vernast delivers, installs and collects your construction dehumidifiers. Calculate your drying package online.",
+      "Construction dehumidifier hire in Oosterzele? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Oosterzele",
     kicker: "Oosterzele · delivery to your site",
     rit: { afstand: "about 66 km", tijd: "about fifty-five minutes" },
@@ -3233,9 +3233,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   "sint-martens-latem": {
     slug: "sint-martens-latem",
-    title: "Construction dehumidifier hire, Sint-Martens-Latem | Vernast",
+    title: "Dehumidifier hire Sint-Martens-Latem, 100% dry guaranteed",
     description:
-      "Dehumidifier hire in Sint-Martens-Latem for new builds and renovations. Vernast delivers and installs construction dehumidifiers and collects them afterwards.",
+      "Construction dehumidifier hire in Sint-Martens-Latem? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Sint-Martens-Latem",
     kicker: "Sint-Martens-Latem · delivery to your site",
     rit: { afstand: "about 70 km", tijd: "about an hour" },
@@ -3308,9 +3308,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   "nazareth-de-pinte": {
     slug: "nazareth-de-pinte",
-    title: "Construction dehumidifier hire, Nazareth-De Pinte | Vernast",
+    title: "Dehumidifier hire Nazareth-De Pinte, 100% dry guaranteed",
     description:
-      "Drying screed or plaster in Nazareth-De Pinte? Hire a construction dehumidifier from Vernast, with delivery, installation and collection in your drying package.",
+      "Construction dehumidifier hire in Nazareth-De Pinte? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Nazareth-De Pinte",
     kicker: "Nazareth-De Pinte · delivery to your site",
     rit: { afstand: "about 70 km", tijd: "about an hour" },
@@ -3383,9 +3383,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   gavere: {
     slug: "gavere",
-    title: "Construction dehumidifier hire in Gavere | Vernast",
+    title: "Dehumidifier hire Gavere, 100% dry guaranteed | Vernast",
     description:
-      "Dehumidifier hire in Gavere: delivery, installation and collection are included in your Vernast drying package. For screed, plasterwork and water damage.",
+      "Construction dehumidifier hire in Gavere? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Gavere",
     kicker: "Gavere · delivery to your site",
     rit: { afstand: "about 75 km", tijd: "about an hour" },
@@ -3458,9 +3458,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   deinze: {
     slug: "deinze",
-    title: "Deinze dehumidifier hire for screed and plaster | Vernast",
+    title: "Dehumidifier hire Deinze, 100% dry guaranteed | Vernast",
     description:
-      "Hire a construction dehumidifier in Deinze for a new build, renovation or water damage. Delivered and installed by Vernast, about an hour from Aartselaar.",
+      "Construction dehumidifier hire in Deinze? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Deinze",
     kicker: "Deinze · delivery to your site",
     rit: { afstand: "about 77 km", tijd: "about an hour" },
@@ -3533,9 +3533,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   zulte: {
     slug: "zulte",
-    title: "Dehumidifier hire in Zulte with delivery | Vernast",
+    title: "Dehumidifier hire Zulte, 100% dry guaranteed | Vernast",
     description:
-      "Dehumidifier hire for your site in Zulte. A Vernast drying package includes delivery, installation and collection, or collect a unit in Aartselaar.",
+      "Construction dehumidifier hire in Zulte? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Zulte",
     kicker: "Zulte · delivery to your site",
     rit: { afstand: "about 80 km", tijd: "about an hour" },
@@ -3608,9 +3608,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   temse: {
     slug: "temse",
-    title: "Dehumidifier hire in Temse with delivery | Vernast",
+    title: "Dehumidifier hire Temse, 100% dry guaranteed | Vernast",
     description:
-      "Dehumidifier hire for your site in Temse. A Vernast drying package includes delivery, installation and collection, or collect a unit in Aartselaar.",
+      "Construction dehumidifier hire in Temse? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Temse",
     kicker: "Temse · delivery to your site",
     rit: { afstand: "about 22 km", tijd: "about twenty-five minutes" },
@@ -3683,9 +3683,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   "beveren-kruibeke-zwijndrecht": {
     slug: "beveren-kruibeke-zwijndrecht",
-    title: "Dehumidifier hire in Beveren-Kruibeke-Zwijndrecht | Vernast",
+    title: "Dehumidifier hire Beveren-Kruibeke-Zwijndrecht, 100% dry",
     description:
-      "Dehumidifier hire in Beveren-Kruibeke-Zwijndrecht: Vernast delivers, installs and collects. For screed, plasterwork and water damage.",
+      "Dehumidifier hire in Beveren-Kruibeke-Zwijndrecht? All-in drying package, fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Beveren-Kruibeke-Zwijndrecht",
     kicker: "Beveren-Kruibeke-Zwijndrecht · delivery to your site",
     rit: { afstand: "about 25 km", tijd: "about twenty-five minutes" },
@@ -3758,9 +3758,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   "sint-niklaas": {
     slug: "sint-niklaas",
-    title: "Dehumidifier hire in Sint-Niklaas, East Flanders | Vernast",
+    title: "Dehumidifier hire Sint-Niklaas, 100% dry guaranteed",
     description:
-      "Dehumidifier hire in Sint-Niklaas: delivery, installation and collection are included in your Vernast drying package. For screed, plasterwork and water damage.",
+      "Construction dehumidifier hire in Sint-Niklaas? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Sint-Niklaas",
     kicker: "Sint-Niklaas · delivery to your site",
     rit: { afstand: "about 28 km", tijd: "about half an hour" },
@@ -3833,9 +3833,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   waasmunster: {
     slug: "waasmunster",
-    title: "Dehumidifier hire in Waasmunster, East Flanders | Vernast",
+    title: "Dehumidifier hire Waasmunster, 100% dry guaranteed",
     description:
-      "Construction dehumidifier hire in Waasmunster and nearby Lokeren. Calculate your Vernast drying package online, with delivery and collection included.",
+      "Construction dehumidifier hire in Waasmunster? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Waasmunster",
     kicker: "Waasmunster · delivery to your site",
     rit: { afstand: "about 32 km", tijd: "about half an hour" },
@@ -3908,9 +3908,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   lokeren: {
     slug: "lokeren",
-    title: "Lokeren dehumidifier hire for screed and plaster | Vernast",
+    title: "Dehumidifier hire Lokeren, 100% dry guaranteed | Vernast",
     description:
-      "Drying screed or plaster in Lokeren? Hire a construction dehumidifier from Vernast, with delivery, installation and collection in your drying package.",
+      "Construction dehumidifier hire in Lokeren? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Lokeren",
     kicker: "Lokeren · delivery to your site",
     rit: { afstand: "about 38 km", tijd: "about thirty-five minutes" },
@@ -3983,9 +3983,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   "sint-gillis-waas": {
     slug: "sint-gillis-waas",
-    title: "Construction dehumidifier hire in Sint-Gillis-Waas | Vernast",
+    title: "Dehumidifier hire Sint-Gillis-Waas, 100% dry guaranteed",
     description:
-      "Water damage or new screed in Sint-Gillis-Waas? Vernast delivers, installs and collects your construction dehumidifiers. Calculate your drying package online.",
+      "Construction dehumidifier hire in Sint-Gillis-Waas? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Sint-Gillis-Waas",
     kicker: "Sint-Gillis-Waas · delivery to your site",
     rit: { afstand: "about 33 km", tijd: "about thirty-five minutes" },
@@ -4058,9 +4058,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   stekene: {
     slug: "stekene",
-    title: "Hire a construction dehumidifier in Stekene | Vernast",
+    title: "Dehumidifier hire Stekene, 100% dry guaranteed | Vernast",
     description:
-      "Dehumidifier hire in Stekene for new builds and renovations. Vernast delivers and installs construction dehumidifiers and collects them afterwards.",
+      "Construction dehumidifier hire in Stekene? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Stekene",
     kicker: "Stekene · delivery to your site",
     rit: { afstand: "about 36 km", tijd: "about thirty-five minutes" },

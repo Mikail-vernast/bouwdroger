@@ -58,9 +58,9 @@ const G: Gemeente[] = [
       districten (Berchem, Borgerhout, Deurne, Merksem, Hoboken, Ekeren)
       waar Wilrijk bewust buiten valt, want dat heeft een eigen pagina.
     */
-    title: "Eco bouwdroger huren in Antwerpen stad | Vernast",
+    title: "Bouwdroger huren Antwerpen stad en districten, Drooggarantie",
     description:
-      "Bouwdroger huren in Antwerpen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Antwerpen stad en districten? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Antwerpen stad en districten",
     kicker: "Antwerpen · levering op uw werf",
     rit: { afstand: "circa 12 km", tijd: "ongeveer twintig minuten" },
@@ -135,9 +135,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "berchem",
-    title: "Eco bouwdroger huren in Berchem en Zurenborg | Vernast",
+    title: "Bouwdroger huren Berchem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Berchem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Berchem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Berchem",
     kicker: "Berchem · levering op uw werf",
     rit: { afstand: "circa 9 km", tijd: "ongeveer een kwartier" },
@@ -212,9 +212,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "borgerhout",
-    title: "Eco bouwdroger huren in Borgerhout | Vernast",
+    title: "Bouwdroger huren Borgerhout, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Borgerhout met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Borgerhout? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Borgerhout",
     kicker: "Borgerhout · levering op uw werf",
     rit: { afstand: "circa 11 km", tijd: "ongeveer twintig minuten" },
@@ -289,9 +289,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "deurne",
-    title: "Eco bouwdroger huren in Deurne - op 20 minuten | Vernast",
+    title: "Bouwdroger huren Deurne, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Deurne met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Deurne? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Deurne",
     kicker: "Deurne · levering op uw werf",
     rit: { afstand: "circa 13 km", tijd: "ongeveer twintig minuten" },
@@ -366,9 +366,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "merksem",
-    title: "Eco bouwdroger huren in Merksem | Vernast",
+    title: "Bouwdroger huren Merksem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Merksem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Merksem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Merksem",
     kicker: "Merksem · levering op uw werf",
     rit: { afstand: "circa 16 km", tijd: "ongeveer vijfentwintig minuten" },
@@ -443,9 +443,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "hoboken",
-    title: "Eco bouwdroger huren in Hoboken - op 10 minuten | Vernast",
+    title: "Bouwdroger huren Hoboken, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hoboken met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Hoboken? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Hoboken",
     kicker: "Hoboken · levering op uw werf",
     rit: { afstand: "circa 6 km", tijd: "ongeveer tien minuten" },
@@ -520,9 +520,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "ekeren",
-    title: "Eco bouwdroger huren in Ekeren | Vernast",
+    title: "Bouwdroger huren Ekeren, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ekeren met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Ekeren? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Ekeren",
     kicker: "Ekeren · levering op uw werf",
     rit: { afstand: "circa 19 km", tijd: "ongeveer vijfentwintig minuten" },
@@ -597,9 +597,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "berendrecht-zandvliet",
-    title: "Eco bouwdroger huren in Berendrecht en Zandvliet | Vernast",
+    title: "Bouwdroger huren Berendrecht en Zandvliet, Drooggarantie",
     description:
-      "Bouwdroger huren in Berendrecht en Zandvliet met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Berendrecht en Zandvliet? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Berendrecht en Zandvliet",
     kicker: "Berendrecht en Zandvliet · levering op uw werf",
     rit: { afstand: "circa 35 km", tijd: "ongeveer veertig minuten" },
@@ -674,9 +674,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "borsbeek",
-    title: "Eco bouwdroger huren in Borsbeek - op 20 minuten | Vernast",
+    title: "Bouwdroger huren Borsbeek, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Borsbeek met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Borsbeek? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Borsbeek",
     kicker: "Borsbeek · levering op uw werf",
     rit: { afstand: "circa 14 km", tijd: "ongeveer twintig minuten" },
@@ -751,9 +751,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "boechout",
-    title: "Eco bouwdroger huren in Boechout - op 15 minuten | Vernast",
+    title: "Bouwdroger huren Boechout, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Boechout met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Boechout? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Boechout",
     kicker: "Boechout · levering op uw werf",
     rit: { afstand: "circa 11 km", tijd: "ongeveer een kwartier" },
@@ -828,9 +828,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "hove",
-    title: "Eco bouwdroger huren in Hove - op 15 minuten | Vernast",
+    title: "Bouwdroger huren Hove, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hove met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Hove? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Hove",
     kicker: "Hove · levering op uw werf",
     rit: { afstand: "circa 12 km", tijd: "ongeveer een kwartier" },
@@ -905,9 +905,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "lint",
-    title: "Eco bouwdroger huren in Lint - op 20 minuten | Vernast",
+    title: "Bouwdroger huren Lint, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lint met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Lint? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Lint",
     kicker: "Lint · levering op uw werf",
     rit: { afstand: "circa 13 km", tijd: "ongeveer twintig minuten" },
@@ -982,9 +982,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "hemiksem",
-    title: "Eco bouwdroger huren in Hemiksem - op 10 minuten | Vernast",
+    title: "Bouwdroger huren Hemiksem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hemiksem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Hemiksem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Hemiksem",
     kicker: "Hemiksem · levering op uw werf",
     rit: { afstand: "circa 5 km", tijd: "ongeveer tien minuten" },
@@ -1059,9 +1059,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "niel",
-    title: "Eco bouwdroger huren in Niel - op 10 minuten | Vernast",
+    title: "Bouwdroger huren Niel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Niel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Niel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Niel",
     kicker: "Niel · levering op uw werf",
     rit: { afstand: "circa 7 km", tijd: "ongeveer tien minuten" },
@@ -1136,9 +1136,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "rumst",
-    title: "Eco bouwdroger huren in Rumst - op 15 minuten | Vernast",
+    title: "Bouwdroger huren Rumst, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Rumst met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Rumst? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Rumst",
     kicker: "Rumst · levering op uw werf",
     rit: { afstand: "circa 10 km", tijd: "ongeveer een kwartier" },
@@ -1213,9 +1213,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "schelle",
-    title: "Eco bouwdroger huren in Schelle - op 10 minuten | Vernast",
+    title: "Bouwdroger huren Schelle, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Schelle met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Schelle? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Schelle",
     kicker: "Schelle · levering op uw werf",
     rit: { afstand: "circa 5 km", tijd: "ongeveer tien minuten" },
@@ -1290,9 +1290,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "bornem",
-    title: "Eco bouwdroger huren in Bornem - Klein-Brabant | Vernast",
+    title: "Bouwdroger huren Bornem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bornem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Bornem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Bornem",
     kicker: "Bornem · levering op uw werf",
     rit: { afstand: "circa 22 km", tijd: "ongeveer vijfentwintig minuten" },
@@ -1367,9 +1367,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "puurs-sint-amands",
-    title: "Eco bouwdroger huren in Puurs-Sint-Amands | Vernast",
+    title: "Bouwdroger huren Puurs-Sint-Amands, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Puurs-Sint-Amands met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Puurs-Sint-Amands? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Puurs-Sint-Amands",
     kicker: "Puurs-Sint-Amands · levering op uw werf",
     rit: { afstand: "circa 20 km", tijd: "ongeveer vijfentwintig minuten" },
@@ -1444,9 +1444,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "willebroek",
-    title: "Eco bouwdroger huren in Willebroek - op 20 minuten | Vernast",
+    title: "Bouwdroger huren Willebroek, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Willebroek met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Willebroek? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Willebroek",
     kicker: "Willebroek · levering op uw werf",
     rit: { afstand: "circa 15 km", tijd: "ongeveer twintig minuten" },
@@ -1521,9 +1521,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "berlaar",
-    title: "Eco bouwdroger huren in Berlaar - Netevallei | Vernast",
+    title: "Bouwdroger huren Berlaar, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Berlaar met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Berlaar? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Berlaar",
     kicker: "Berlaar · levering op uw werf",
     rit: { afstand: "circa 22 km", tijd: "ongeveer vijfentwintig minuten" },
@@ -1598,9 +1598,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "bonheiden",
-    title: "Eco bouwdroger huren in Bonheiden - op 30 minuten | Vernast",
+    title: "Bouwdroger huren Bonheiden, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bonheiden met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Bonheiden? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Bonheiden",
     kicker: "Bonheiden · levering op uw werf",
     rit: { afstand: "circa 24 km", tijd: "ongeveer een halfuur" },
@@ -1675,9 +1675,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "nijlen",
-    title: "Eco bouwdroger huren in Nijlen - op 30 minuten | Vernast",
+    title: "Bouwdroger huren Nijlen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Nijlen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Nijlen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Nijlen",
     kicker: "Nijlen · levering op uw werf",
     rit: { afstand: "circa 24 km", tijd: "ongeveer een halfuur" },
@@ -1752,9 +1752,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "putte",
-    title: "Eco bouwdroger huren in Putte - op 30 minuten | Vernast",
+    title: "Bouwdroger huren Putte, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Putte met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Putte? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Putte",
     kicker: "Putte · levering op uw werf",
     rit: { afstand: "circa 27 km", tijd: "ongeveer een halfuur" },
@@ -1829,9 +1829,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "sint-katelijne-waver",
-    title: "Eco bouwdroger huren in Sint-Katelijne-Waver | Vernast",
+    title: "Bouwdroger huren Sint-Katelijne-Waver, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sint-Katelijne-Waver met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Sint-Katelijne-Waver? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Sint-Katelijne-Waver",
     kicker: "Sint-Katelijne-Waver · levering op uw werf",
     rit: { afstand: "circa 19 km", tijd: "ongeveer vijfentwintig minuten" },
@@ -1906,9 +1906,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "wommelgem",
-    title: "Eco bouwdroger huren in Wommelgem - op 20 minuten | Vernast",
+    title: "Bouwdroger huren Wommelgem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Wommelgem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Wommelgem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Wommelgem",
     kicker: "Wommelgem · levering op uw werf",
     rit: { afstand: "circa 16 km", tijd: "ongeveer twintig minuten" },
@@ -1983,9 +1983,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "wijnegem",
-    title: "Eco bouwdroger huren in Wijnegem - op 20 minuten | Vernast",
+    title: "Bouwdroger huren Wijnegem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Wijnegem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Wijnegem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Wijnegem",
     kicker: "Wijnegem · levering op uw werf",
     rit: { afstand: "circa 17 km", tijd: "ongeveer twintig minuten" },
@@ -2060,9 +2060,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "ranst",
-    title: "Eco bouwdroger huren in Ranst - op 25 minuten | Vernast",
+    title: "Bouwdroger huren Ranst, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ranst met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Ranst? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Ranst",
     kicker: "Ranst · levering op uw werf",
     rit: { afstand: "circa 20 km", tijd: "ongeveer vijfentwintig minuten" },
@@ -2137,9 +2137,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "schilde",
-    title: "Eco bouwdroger huren in Schilde - op 25 minuten | Vernast",
+    title: "Bouwdroger huren Schilde, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Schilde met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Schilde? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Schilde",
     kicker: "Schilde · levering op uw werf",
     rit: { afstand: "circa 19 km", tijd: "ongeveer vijfentwintig minuten" },
@@ -2214,9 +2214,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "zoersel",
-    title: "Eco bouwdroger huren in Zoersel - op 30 minuten | Vernast",
+    title: "Bouwdroger huren Zoersel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zoersel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Zoersel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Zoersel",
     kicker: "Zoersel · levering op uw werf",
     rit: { afstand: "circa 25 km", tijd: "ongeveer een halfuur" },
@@ -2291,9 +2291,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "zandhoven",
-    title: "Eco bouwdroger huren in Zandhoven - op 30 minuten | Vernast",
+    title: "Bouwdroger huren Zandhoven, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zandhoven met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Zandhoven? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Zandhoven",
     kicker: "Zandhoven · levering op uw werf",
     rit: { afstand: "circa 26 km", tijd: "ongeveer een halfuur" },
@@ -2368,9 +2368,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "malle",
-    title: "Eco bouwdroger huren in Malle - Oost- en Westmalle | Vernast",
+    title: "Bouwdroger huren Malle, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Malle met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Malle? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Malle",
     kicker: "Malle · levering op uw werf",
     rit: { afstand: "circa 28 km", tijd: "ongeveer een halfuur" },
@@ -2445,9 +2445,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "brecht",
-    title: "Eco bouwdroger huren in Brecht - op 30 minuten | Vernast",
+    title: "Bouwdroger huren Brecht, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Brecht met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Brecht? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Brecht",
     kicker: "Brecht · levering op uw werf",
     rit: { afstand: "circa 29 km", tijd: "ongeveer een halfuur" },
@@ -2522,9 +2522,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "kapellen",
-    title: "Eco bouwdroger huren in Kapellen - op 25 minuten | Vernast",
+    title: "Bouwdroger huren Kapellen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kapellen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Kapellen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Kapellen",
     kicker: "Kapellen · levering op uw werf",
     rit: { afstand: "circa 23 km", tijd: "ongeveer vijfentwintig minuten" },
@@ -2599,9 +2599,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "stabroek",
-    title: "Eco bouwdroger huren in Stabroek - polder | Vernast",
+    title: "Bouwdroger huren Stabroek, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Stabroek met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Stabroek? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Stabroek",
     kicker: "Stabroek · levering op uw werf",
     rit: { afstand: "circa 27 km", tijd: "ongeveer een halfuur" },
@@ -2676,9 +2676,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "kalmthout",
-    title: "Eco bouwdroger huren in Kalmthout - op 35 minuten | Vernast",
+    title: "Bouwdroger huren Kalmthout, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kalmthout met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Kalmthout? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Kalmthout",
     kicker: "Kalmthout · levering op uw werf",
     rit: { afstand: "circa 32 km", tijd: "ongeveer vijfendertig minuten" },
@@ -2753,9 +2753,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "wuustwezel",
-    title: "Eco bouwdroger huren in Wuustwezel - op 35 minuten | Vernast",
+    title: "Bouwdroger huren Wuustwezel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Wuustwezel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Wuustwezel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Wuustwezel",
     kicker: "Wuustwezel · levering op uw werf",
     rit: { afstand: "circa 34 km", tijd: "ongeveer vijfendertig minuten" },
@@ -2830,9 +2830,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "essen",
-    title: "Eco bouwdroger huren in Essen - Noorderkempen | Vernast",
+    title: "Bouwdroger huren Essen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Essen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Essen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Essen",
     kicker: "Essen · levering op uw werf",
     rit: { afstand: "circa 40 km", tijd: "ongeveer veertig minuten" },
@@ -2907,9 +2907,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "grobbendonk",
-    title: "Eco bouwdroger huren in Grobbendonk | Vernast",
+    title: "Bouwdroger huren Grobbendonk, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Grobbendonk met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Grobbendonk? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Grobbendonk",
     kicker: "Grobbendonk · levering op uw werf",
     rit: { afstand: "circa 27 km", tijd: "ongeveer een halfuur" },
@@ -2984,9 +2984,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "herenthout",
-    title: "Eco bouwdroger huren in Herenthout | Vernast",
+    title: "Bouwdroger huren Herenthout, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Herenthout met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Herenthout? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Herenthout",
     kicker: "Herenthout · levering op uw werf",
     rit: { afstand: "circa 28 km", tijd: "ongeveer een halfuur" },
@@ -3061,9 +3061,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "vorselaar",
-    title: "Eco bouwdroger huren in Vorselaar | Vernast",
+    title: "Bouwdroger huren Vorselaar, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Vorselaar met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Vorselaar? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Vorselaar",
     kicker: "Vorselaar · levering op uw werf",
     rit: { afstand: "circa 30 km", tijd: "ongeveer een halfuur" },
@@ -3138,9 +3138,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "lille",
-    title: "Eco bouwdroger huren in Lille - Kempen | Vernast",
+    title: "Bouwdroger huren Lille, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lille met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Lille? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Lille",
     kicker: "Lille · levering op uw werf",
     rit: { afstand: "circa 33 km", tijd: "ongeveer vijfendertig minuten" },
@@ -3215,9 +3215,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "vosselaar",
-    title: "Eco bouwdroger huren in Vosselaar | Vernast",
+    title: "Bouwdroger huren Vosselaar, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Vosselaar met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Vosselaar? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Vosselaar",
     kicker: "Vosselaar · levering op uw werf",
     rit: { afstand: "circa 37 km", tijd: "ongeveer vijfendertig minuten" },
@@ -3292,9 +3292,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "beerse",
-    title: "Eco bouwdroger huren in Beerse - kleigrond | Vernast",
+    title: "Bouwdroger huren Beerse, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Beerse met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Beerse? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Beerse",
     kicker: "Beerse · levering op uw werf",
     rit: { afstand: "circa 36 km", tijd: "ongeveer vijfendertig minuten" },
@@ -3369,9 +3369,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "rijkevorsel",
-    title: "Eco bouwdroger huren in Rijkevorsel | Vernast",
+    title: "Bouwdroger huren Rijkevorsel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Rijkevorsel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Rijkevorsel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Rijkevorsel",
     kicker: "Rijkevorsel · levering op uw werf",
     rit: { afstand: "circa 34 km", tijd: "ongeveer vijfendertig minuten" },
@@ -3446,9 +3446,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "merksplas",
-    title: "Eco bouwdroger huren in Merksplas | Vernast",
+    title: "Bouwdroger huren Merksplas, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Merksplas met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Merksplas? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Merksplas",
     kicker: "Merksplas · levering op uw werf",
     rit: { afstand: "circa 40 km", tijd: "ongeveer veertig minuten" },
@@ -3523,9 +3523,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "hoogstraten",
-    title: "Eco bouwdroger huren in Hoogstraten | Vernast",
+    title: "Bouwdroger huren Hoogstraten, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hoogstraten met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Hoogstraten? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Hoogstraten",
     kicker: "Hoogstraten · levering op uw werf",
     rit: { afstand: "circa 42 km", tijd: "ongeveer veertig minuten" },
@@ -3600,9 +3600,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "oud-turnhout",
-    title: "Eco bouwdroger huren in Oud-Turnhout | Vernast",
+    title: "Bouwdroger huren Oud-Turnhout, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Oud-Turnhout met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Oud-Turnhout? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Oud-Turnhout",
     kicker: "Oud-Turnhout · levering op uw werf",
     rit: { afstand: "circa 43 km", tijd: "ongeveer veertig minuten" },
@@ -3677,9 +3677,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "arendonk",
-    title: "Eco bouwdroger huren in Arendonk | Vernast",
+    title: "Bouwdroger huren Arendonk, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Arendonk met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Arendonk? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Arendonk",
     kicker: "Arendonk · levering op uw werf",
     rit: { afstand: "circa 48 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -3754,9 +3754,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "ravels",
-    title: "Eco bouwdroger huren in Ravels - Weelde en Poppel | Vernast",
+    title: "Bouwdroger huren Ravels, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ravels met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Ravels? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Ravels",
     kicker: "Ravels · levering op uw werf",
     rit: { afstand: "circa 47 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -3831,9 +3831,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "baarle-hertog",
-    title: "Eco bouwdroger huren in Baarle-Hertog | Vernast",
+    title: "Bouwdroger huren Baarle-Hertog, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Baarle-Hertog met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Baarle-Hertog? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Baarle-Hertog",
     kicker: "Baarle-Hertog · levering op uw werf",
     rit: { afstand: "circa 46 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -3908,9 +3908,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "retie",
-    title: "Eco bouwdroger huren in Retie | Vernast",
+    title: "Bouwdroger huren Retie, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Retie met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Retie? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Retie",
     kicker: "Retie · levering op uw werf",
     rit: { afstand: "circa 45 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -3985,9 +3985,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "dessel",
-    title: "Eco bouwdroger huren in Dessel | Vernast",
+    title: "Bouwdroger huren Dessel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Dessel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Dessel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Dessel",
     kicker: "Dessel · levering op uw werf",
     rit: { afstand: "circa 48 km", tijd: "ongeveer vijftig minuten" },
@@ -4062,9 +4062,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "kasterlee",
-    title: "Eco bouwdroger huren in Kasterlee | Vernast",
+    title: "Bouwdroger huren Kasterlee, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kasterlee met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Kasterlee? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Kasterlee",
     kicker: "Kasterlee · levering op uw werf",
     rit: { afstand: "circa 40 km", tijd: "ongeveer veertig minuten" },
@@ -4139,9 +4139,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "olen",
-    title: "Eco bouwdroger huren in Olen | Vernast",
+    title: "Bouwdroger huren Olen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Olen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Olen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Olen",
     kicker: "Olen · levering op uw werf",
     rit: { afstand: "circa 33 km", tijd: "ongeveer vijfendertig minuten" },
@@ -4216,9 +4216,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "westerlo",
-    title: "Eco bouwdroger huren in Westerlo | Vernast",
+    title: "Bouwdroger huren Westerlo, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Westerlo met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Westerlo? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Westerlo",
     kicker: "Westerlo · levering op uw werf",
     rit: { afstand: "circa 36 km", tijd: "ongeveer veertig minuten" },
@@ -4293,9 +4293,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "herselt",
-    title: "Eco bouwdroger huren in Herselt | Vernast",
+    title: "Bouwdroger huren Herselt, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Herselt met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Herselt? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Herselt",
     kicker: "Herselt · levering op uw werf",
     rit: { afstand: "circa 40 km", tijd: "ongeveer veertig minuten" },
@@ -4370,9 +4370,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "hulshout",
-    title: "Eco bouwdroger huren in Hulshout | Vernast",
+    title: "Bouwdroger huren Hulshout, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hulshout met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Hulshout? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Hulshout",
     kicker: "Hulshout · levering op uw werf",
     rit: { afstand: "circa 33 km", tijd: "ongeveer vijfendertig minuten" },
@@ -4447,9 +4447,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "laakdal",
-    title: "Eco bouwdroger huren in Laakdal | Vernast",
+    title: "Bouwdroger huren Laakdal, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Laakdal met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Laakdal? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Laakdal",
     kicker: "Laakdal · levering op uw werf",
     rit: { afstand: "circa 45 km", tijd: "ongeveer vijftig minuten" },
@@ -4524,9 +4524,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "meerhout",
-    title: "Eco bouwdroger huren in Meerhout | Vernast",
+    title: "Bouwdroger huren Meerhout, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Meerhout met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Meerhout? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Meerhout",
     kicker: "Meerhout · levering op uw werf",
     rit: { afstand: "circa 46 km", tijd: "ongeveer vijftig minuten" },
@@ -4601,9 +4601,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "balen",
-    title: "Eco bouwdroger huren in Balen | Vernast",
+    title: "Bouwdroger huren Balen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Balen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Balen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Balen",
     kicker: "Balen · levering op uw werf",
     rit: { afstand: "circa 52 km", tijd: "ongeveer vijfenvijftig minuten" },
@@ -4678,9 +4678,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "temse",
-    title: "Eco bouwdroger huren in Temse - op 25 minuten | Vernast",
+    title: "Bouwdroger huren Temse, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Temse met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Temse? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Temse",
     kicker: "Temse · levering op uw werf",
     rit: { afstand: "circa 22 km", tijd: "ongeveer vijfentwintig minuten" },
@@ -4755,9 +4755,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "beveren-kruibeke-zwijndrecht",
-    title: "Eco bouwdroger huren in Beveren-Kruibeke-Zwijndrecht | Vernast",
+    title: "Bouwdroger huren Beveren-Kruibeke-Zwijndrecht, Drooggarantie",
     description:
-      "Bouwdroger huren in Beveren-Kruibeke-Zwijndrecht met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Beveren-Kruibeke-Zwijndrecht? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Beveren-Kruibeke-Zwijndrecht",
     kicker: "Beveren-Kruibeke-Zwijndrecht · levering op uw werf",
     rit: { afstand: "circa 25 km", tijd: "ongeveer vijfentwintig minuten" },
@@ -4832,9 +4832,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "sint-niklaas",
-    title: "Eco bouwdroger huren in Sint-Niklaas | Vernast",
+    title: "Bouwdroger huren Sint-Niklaas, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sint-Niklaas met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Sint-Niklaas? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Sint-Niklaas",
     kicker: "Sint-Niklaas · levering op uw werf",
     rit: { afstand: "circa 28 km", tijd: "ongeveer een halfuur" },
@@ -4909,9 +4909,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "waasmunster",
-    title: "Eco bouwdroger huren in Waasmunster | Vernast",
+    title: "Bouwdroger huren Waasmunster, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Waasmunster met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Waasmunster? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Waasmunster",
     kicker: "Waasmunster · levering op uw werf",
     rit: { afstand: "circa 32 km", tijd: "ongeveer een halfuur" },
@@ -4986,9 +4986,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "lokeren",
-    title: "Eco bouwdroger huren in Lokeren - Durmestad | Vernast",
+    title: "Bouwdroger huren Lokeren, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lokeren met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Lokeren? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Lokeren",
     kicker: "Lokeren · levering op uw werf",
     rit: { afstand: "circa 38 km", tijd: "ongeveer vijfendertig minuten" },
@@ -5063,9 +5063,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "sint-gillis-waas",
-    title: "Eco bouwdroger huren in Sint-Gillis-Waas | Vernast",
+    title: "Bouwdroger huren Sint-Gillis-Waas, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sint-Gillis-Waas met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Sint-Gillis-Waas? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Sint-Gillis-Waas",
     kicker: "Sint-Gillis-Waas · levering op uw werf",
     rit: { afstand: "circa 33 km", tijd: "ongeveer vijfendertig minuten" },
@@ -5140,9 +5140,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "stekene",
-    title: "Eco bouwdroger huren in Stekene | Vernast",
+    title: "Bouwdroger huren Stekene, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Stekene met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Stekene? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Stekene",
     kicker: "Stekene · levering op uw werf",
     rit: { afstand: "circa 36 km", tijd: "ongeveer vijfendertig minuten" },
@@ -5217,9 +5217,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "gent",
-    title: "Eco bouwdroger huren in Gent | Vernast",
+    title: "Bouwdroger huren Gent, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Gent met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Gent? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Gent",
     kicker: "Gent · levering op uw werf",
     rit: { afstand: "circa 60 km", tijd: "ongeveer vijftig minuten" },
@@ -5294,9 +5294,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "destelbergen",
-    title: "Eco bouwdroger huren in Destelbergen | Vernast",
+    title: "Bouwdroger huren Destelbergen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Destelbergen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Destelbergen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Destelbergen",
     kicker: "Destelbergen · levering op uw werf",
     rit: { afstand: "circa 57 km", tijd: "ongeveer vijftig minuten" },
@@ -5371,9 +5371,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "lochristi",
-    title: "Eco bouwdroger huren in Lochristi | Vernast",
+    title: "Bouwdroger huren Lochristi, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lochristi met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Lochristi? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Lochristi",
     kicker: "Lochristi · levering op uw werf",
     rit: { afstand: "circa 50 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -5448,9 +5448,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "merelbeke-melle",
-    title: "Eco bouwdroger huren in Merelbeke-Melle | Vernast",
+    title: "Bouwdroger huren Merelbeke-Melle, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Merelbeke-Melle met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Merelbeke-Melle? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Merelbeke-Melle",
     kicker: "Merelbeke-Melle · levering op uw werf",
     rit: { afstand: "circa 62 km", tijd: "ongeveer vijfenvijftig minuten" },
@@ -5525,9 +5525,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "oosterzele",
-    title: "Eco bouwdroger huren in Oosterzele | Vernast",
+    title: "Bouwdroger huren Oosterzele, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Oosterzele met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Oosterzele? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Oosterzele",
     kicker: "Oosterzele · levering op uw werf",
     rit: { afstand: "circa 66 km", tijd: "ongeveer vijfenvijftig minuten" },
@@ -5602,9 +5602,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "sint-martens-latem",
-    title: "Eco bouwdroger huren in Sint-Martens-Latem | Vernast",
+    title: "Bouwdroger huren Sint-Martens-Latem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sint-Martens-Latem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Sint-Martens-Latem? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Sint-Martens-Latem",
     kicker: "Sint-Martens-Latem · levering op uw werf",
     rit: { afstand: "circa 70 km", tijd: "ongeveer een uur" },
@@ -5679,9 +5679,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "nazareth-de-pinte",
-    title: "Eco bouwdroger huren in Nazareth-De Pinte | Vernast",
+    title: "Bouwdroger huren Nazareth-De Pinte, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Nazareth-De Pinte met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Nazareth-De Pinte? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Nazareth-De Pinte",
     kicker: "Nazareth-De Pinte · levering op uw werf",
     rit: { afstand: "circa 70 km", tijd: "ongeveer een uur" },
@@ -5756,9 +5756,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "gavere",
-    title: "Eco bouwdroger huren in Gavere | Vernast",
+    title: "Bouwdroger huren Gavere, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Gavere met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Gavere? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Gavere",
     kicker: "Gavere · levering op uw werf",
     rit: { afstand: "circa 75 km", tijd: "ongeveer een uur" },
@@ -5833,9 +5833,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "deinze",
-    title: "Eco bouwdroger huren in Deinze | Vernast",
+    title: "Bouwdroger huren Deinze, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Deinze met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Deinze? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Deinze",
     kicker: "Deinze · levering op uw werf",
     rit: { afstand: "circa 77 km", tijd: "ongeveer een uur" },
@@ -5910,9 +5910,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "zulte",
-    title: "Eco bouwdroger huren in Zulte | Vernast",
+    title: "Bouwdroger huren Zulte, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zulte met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Zulte? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Zulte",
     kicker: "Zulte · levering op uw werf",
     rit: { afstand: "circa 80 km", tijd: "ongeveer een uur" },
@@ -5987,9 +5987,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "dendermonde",
-    title: "Eco bouwdroger huren in Dendermonde | Vernast",
+    title: "Bouwdroger huren Dendermonde, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Dendermonde met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Dendermonde? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Dendermonde",
     kicker: "Dendermonde · levering op uw werf",
     rit: { afstand: "circa 40 km", tijd: "ongeveer veertig minuten" },
@@ -6064,9 +6064,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "hamme",
-    title: "Eco bouwdroger huren in Hamme | Vernast",
+    title: "Bouwdroger huren Hamme, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hamme met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Hamme? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Hamme",
     kicker: "Hamme · levering op uw werf",
     rit: { afstand: "circa 37 km", tijd: "ongeveer veertig minuten" },
@@ -6141,9 +6141,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "zele",
-    title: "Eco bouwdroger huren in Zele | Vernast",
+    title: "Bouwdroger huren Zele, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zele met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Zele? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Zele",
     kicker: "Zele · levering op uw werf",
     rit: { afstand: "circa 43 km", tijd: "ongeveer veertig minuten" },
@@ -6218,9 +6218,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "berlare",
-    title: "Eco bouwdroger huren in Berlare | Vernast",
+    title: "Bouwdroger huren Berlare, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Berlare met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Berlare? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Berlare",
     kicker: "Berlare · levering op uw werf",
     rit: { afstand: "circa 47 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -6295,9 +6295,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "buggenhout",
-    title: "Eco bouwdroger huren in Buggenhout | Vernast",
+    title: "Bouwdroger huren Buggenhout, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Buggenhout met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Buggenhout? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Buggenhout",
     kicker: "Buggenhout · levering op uw werf",
     rit: { afstand: "circa 37 km", tijd: "ongeveer vijfendertig minuten" },
@@ -6372,9 +6372,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "lebbeke",
-    title: "Eco bouwdroger huren in Lebbeke | Vernast",
+    title: "Bouwdroger huren Lebbeke, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lebbeke met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Lebbeke? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Lebbeke",
     kicker: "Lebbeke · levering op uw werf",
     rit: { afstand: "circa 40 km", tijd: "ongeveer veertig minuten" },
@@ -6449,9 +6449,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "wichelen",
-    title: "Eco bouwdroger huren in Wichelen | Vernast",
+    title: "Bouwdroger huren Wichelen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Wichelen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Wichelen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Wichelen",
     kicker: "Wichelen · levering op uw werf",
     rit: { afstand: "circa 50 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -6526,9 +6526,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "laarne",
-    title: "Eco bouwdroger huren in Laarne | Vernast",
+    title: "Bouwdroger huren Laarne, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Laarne met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Laarne? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Laarne",
     kicker: "Laarne · levering op uw werf",
     rit: { afstand: "circa 52 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -6603,9 +6603,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "wetteren",
-    title: "Eco bouwdroger huren in Wetteren | Vernast",
+    title: "Bouwdroger huren Wetteren, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Wetteren met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Wetteren? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Wetteren",
     kicker: "Wetteren · levering op uw werf",
     rit: { afstand: "circa 52 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -6680,9 +6680,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "aalst",
-    title: "Eco bouwdroger huren in Aalst | Vernast",
+    title: "Bouwdroger huren Aalst, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Aalst met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Aalst? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Aalst",
     kicker: "Aalst · levering op uw werf",
     rit: { afstand: "circa 45 km", tijd: "ongeveer veertig minuten" },
@@ -6757,9 +6757,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "denderleeuw",
-    title: "Eco bouwdroger huren in Denderleeuw | Vernast",
+    title: "Bouwdroger huren Denderleeuw, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Denderleeuw met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Denderleeuw? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Denderleeuw",
     kicker: "Denderleeuw · levering op uw werf",
     rit: { afstand: "circa 50 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -6834,9 +6834,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "haaltert",
-    title: "Eco bouwdroger huren in Haaltert | Vernast",
+    title: "Bouwdroger huren Haaltert, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Haaltert met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Haaltert? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Haaltert",
     kicker: "Haaltert · levering op uw werf",
     rit: { afstand: "circa 52 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -6911,9 +6911,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "erpe-mere",
-    title: "Eco bouwdroger huren in Erpe-Mere | Vernast",
+    title: "Bouwdroger huren Erpe-Mere, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Erpe-Mere met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Erpe-Mere? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Erpe-Mere",
     kicker: "Erpe-Mere · levering op uw werf",
     rit: { afstand: "circa 50 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -6988,9 +6988,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "lede",
-    title: "Eco bouwdroger huren in Lede | Vernast",
+    title: "Bouwdroger huren Lede, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lede met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Lede? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Lede",
     kicker: "Lede · levering op uw werf",
     rit: { afstand: "circa 48 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -7065,9 +7065,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "ninove",
-    title: "Eco bouwdroger huren in Ninove | Vernast",
+    title: "Bouwdroger huren Ninove, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ninove met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Ninove? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Ninove",
     kicker: "Ninove · levering op uw werf",
     rit: { afstand: "circa 55 km", tijd: "ongeveer vijftig minuten" },
@@ -7142,9 +7142,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "geraardsbergen",
-    title: "Eco bouwdroger huren in Geraardsbergen | Vernast",
+    title: "Bouwdroger huren Geraardsbergen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Geraardsbergen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Geraardsbergen? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Geraardsbergen",
     kicker: "Geraardsbergen · levering op uw werf",
     rit: { afstand: "circa 65 km", tijd: "ongeveer een uur" },
@@ -7219,9 +7219,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "herzele",
-    title: "Eco bouwdroger huren in Herzele | Vernast",
+    title: "Bouwdroger huren Herzele, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Herzele met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Herzele? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Herzele",
     kicker: "Herzele · levering op uw werf",
     rit: { afstand: "circa 58 km", tijd: "ongeveer vijftig minuten" },
@@ -7296,9 +7296,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "sint-lievens-houtem",
-    title: "Eco bouwdroger huren in Sint-Lievens-Houtem | Vernast",
+    title: "Bouwdroger huren Sint-Lievens-Houtem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sint-Lievens-Houtem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Sint-Lievens-Houtem? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Sint-Lievens-Houtem",
     kicker: "Sint-Lievens-Houtem · levering op uw werf",
     rit: { afstand: "circa 57 km", tijd: "ongeveer vijftig minuten" },
@@ -7373,9 +7373,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "eeklo",
-    title: "Eco bouwdroger huren in Eeklo | Vernast",
+    title: "Bouwdroger huren Eeklo, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Eeklo met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Eeklo? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Eeklo",
     kicker: "Eeklo · levering op uw werf",
     rit: { afstand: "circa 65 km", tijd: "ongeveer vijfenvijftig minuten" },
@@ -7450,9 +7450,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "maldegem",
-    title: "Eco bouwdroger huren in Maldegem | Vernast",
+    title: "Bouwdroger huren Maldegem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Maldegem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Maldegem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Maldegem",
     kicker: "Maldegem · levering op uw werf",
     rit: { afstand: "circa 72 km", tijd: "ongeveer een uur" },
@@ -7527,9 +7527,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "aalter",
-    title: "Eco bouwdroger huren in Aalter | Vernast",
+    title: "Bouwdroger huren Aalter, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Aalter met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Aalter? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Aalter",
     kicker: "Aalter · levering op uw werf",
     rit: { afstand: "circa 72 km", tijd: "ongeveer een uur" },
@@ -7604,9 +7604,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "assenede",
-    title: "Eco bouwdroger huren in Assenede | Vernast",
+    title: "Bouwdroger huren Assenede, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Assenede met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Assenede? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Assenede",
     kicker: "Assenede · levering op uw werf",
     rit: { afstand: "circa 55 km", tijd: "ongeveer vijftig minuten" },
@@ -7681,9 +7681,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "evergem",
-    title: "Eco bouwdroger huren in Evergem | Vernast",
+    title: "Bouwdroger huren Evergem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Evergem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Evergem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Evergem",
     kicker: "Evergem · levering op uw werf",
     rit: { afstand: "circa 55 km", tijd: "ongeveer vijftig minuten" },
@@ -7758,9 +7758,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "kaprijke",
-    title: "Eco bouwdroger huren in Kaprijke | Vernast",
+    title: "Bouwdroger huren Kaprijke, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kaprijke met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Kaprijke? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Kaprijke",
     kicker: "Kaprijke · levering op uw werf",
     rit: { afstand: "circa 62 km", tijd: "ongeveer vijfenvijftig minuten" },
@@ -7835,9 +7835,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "sint-laureins",
-    title: "Eco bouwdroger huren in Sint-Laureins | Vernast",
+    title: "Bouwdroger huren Sint-Laureins, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sint-Laureins met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Sint-Laureins? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Sint-Laureins",
     kicker: "Sint-Laureins · levering op uw werf",
     rit: { afstand: "circa 65 km", tijd: "ongeveer vijfenvijftig minuten" },
@@ -7912,9 +7912,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "lievegem",
-    title: "Eco bouwdroger huren in Lievegem | Vernast",
+    title: "Bouwdroger huren Lievegem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lievegem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Lievegem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Lievegem",
     kicker: "Lievegem · levering op uw werf",
     rit: { afstand: "circa 63 km", tijd: "ongeveer vijfenvijftig minuten" },
@@ -7989,9 +7989,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "zelzate",
-    title: "Eco bouwdroger huren in Zelzate | Vernast",
+    title: "Bouwdroger huren Zelzate, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zelzate met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Zelzate? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Zelzate",
     kicker: "Zelzate · levering op uw werf",
     rit: { afstand: "circa 50 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -8066,9 +8066,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "oudenaarde",
-    title: "Eco bouwdroger huren in Oudenaarde | Vernast",
+    title: "Bouwdroger huren Oudenaarde, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Oudenaarde met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Oudenaarde? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Oudenaarde",
     kicker: "Oudenaarde · levering op uw werf",
     rit: { afstand: "circa 80 km", tijd: "ongeveer een uur en tien minuten" },
@@ -8143,9 +8143,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "ronse",
-    title: "Eco bouwdroger huren in Ronse | Vernast",
+    title: "Bouwdroger huren Ronse, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ronse met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Ronse? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Ronse",
     kicker: "Ronse · levering op uw werf",
     rit: { afstand: "circa 90 km", tijd: "ongeveer een uur en een kwartier" },
@@ -8220,9 +8220,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "zottegem",
-    title: "Eco bouwdroger huren in Zottegem | Vernast",
+    title: "Bouwdroger huren Zottegem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zottegem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Zottegem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Zottegem",
     kicker: "Zottegem · levering op uw werf",
     rit: { afstand: "circa 63 km", tijd: "ongeveer vijfenvijftig minuten" },
@@ -8297,9 +8297,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "brakel",
-    title: "Eco bouwdroger huren in Brakel | Vernast",
+    title: "Bouwdroger huren Brakel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Brakel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Brakel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Brakel",
     kicker: "Brakel · levering op uw werf",
     rit: { afstand: "circa 75 km", tijd: "ongeveer een uur" },
@@ -8374,9 +8374,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "kluisbergen",
-    title: "Eco bouwdroger huren in Kluisbergen | Vernast",
+    title: "Bouwdroger huren Kluisbergen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kluisbergen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Kluisbergen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Kluisbergen",
     kicker: "Kluisbergen · levering op uw werf",
     rit: { afstand: "circa 88 km", tijd: "ongeveer een uur en een kwartier" },
@@ -8451,9 +8451,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "kruisem",
-    title: "Eco bouwdroger huren in Kruisem | Vernast",
+    title: "Bouwdroger huren Kruisem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kruisem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Kruisem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Kruisem",
     kicker: "Kruisem · levering op uw werf",
     rit: { afstand: "circa 78 km", tijd: "ongeveer een uur" },
@@ -8528,9 +8528,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "horebeke",
-    title: "Eco bouwdroger huren in Horebeke | Vernast",
+    title: "Bouwdroger huren Horebeke, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Horebeke met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Horebeke? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Horebeke",
     kicker: "Horebeke · levering op uw werf",
     rit: { afstand: "circa 72 km", tijd: "ongeveer een uur" },
@@ -8605,9 +8605,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "lierde",
-    title: "Eco bouwdroger huren in Lierde | Vernast",
+    title: "Bouwdroger huren Lierde, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lierde met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Lierde? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Lierde",
     kicker: "Lierde · levering op uw werf",
     rit: { afstand: "circa 70 km", tijd: "ongeveer een uur" },
@@ -8682,9 +8682,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "maarkedal",
-    title: "Eco bouwdroger huren in Maarkedal | Vernast",
+    title: "Bouwdroger huren Maarkedal, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Maarkedal met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Maarkedal? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Maarkedal",
     kicker: "Maarkedal · levering op uw werf",
     rit: { afstand: "circa 80 km", tijd: "ongeveer een uur en tien minuten" },
@@ -8759,9 +8759,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "wortegem-petegem",
-    title: "Eco bouwdroger huren in Wortegem-Petegem | Vernast",
+    title: "Bouwdroger huren Wortegem-Petegem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Wortegem-Petegem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Wortegem-Petegem? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Wortegem-Petegem",
     kicker: "Wortegem-Petegem · levering op uw werf",
     rit: { afstand: "circa 82 km", tijd: "ongeveer een uur en tien minuten" },
@@ -8836,9 +8836,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "zwalm",
-    title: "Eco bouwdroger huren in Zwalm | Vernast",
+    title: "Bouwdroger huren Zwalm, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zwalm met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Zwalm? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Zwalm",
     kicker: "Zwalm · levering op uw werf",
     rit: { afstand: "circa 70 km", tijd: "ongeveer een uur" },
@@ -8913,9 +8913,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "zemst",
-    title: "Eco bouwdroger huren in Zemst | Vernast",
+    title: "Bouwdroger huren Zemst, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zemst met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Zemst? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Zemst",
     kicker: "Zemst · levering op uw werf",
     rit: { afstand: "circa 28 km", tijd: "ongeveer een halfuur" },
@@ -8990,9 +8990,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "meise",
-    title: "Eco bouwdroger huren in Meise | Vernast",
+    title: "Bouwdroger huren Meise, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Meise met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Meise? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Meise",
     kicker: "Meise · levering op uw werf",
     rit: { afstand: "circa 30 km", tijd: "ongeveer een halfuur" },
@@ -9067,9 +9067,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "grimbergen",
-    title: "Eco bouwdroger huren in Grimbergen | Vernast",
+    title: "Bouwdroger huren Grimbergen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Grimbergen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Grimbergen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Grimbergen",
     kicker: "Grimbergen · levering op uw werf",
     rit: { afstand: "circa 33 km", tijd: "ongeveer vijfendertig minuten" },
@@ -9144,9 +9144,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "wemmel",
-    title: "Eco bouwdroger huren in Wemmel | Vernast",
+    title: "Bouwdroger huren Wemmel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Wemmel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Wemmel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Wemmel",
     kicker: "Wemmel · levering op uw werf",
     rit: { afstand: "circa 33 km", tijd: "ongeveer vijfendertig minuten" },
@@ -9221,9 +9221,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "vilvoorde",
-    title: "Eco bouwdroger huren in Vilvoorde | Vernast",
+    title: "Bouwdroger huren Vilvoorde, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Vilvoorde met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Vilvoorde? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Vilvoorde",
     kicker: "Vilvoorde · levering op uw werf",
     rit: { afstand: "circa 35 km", tijd: "ongeveer vijfendertig minuten" },
@@ -9298,9 +9298,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "machelen",
-    title: "Eco bouwdroger huren in Machelen | Vernast",
+    title: "Bouwdroger huren Machelen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Machelen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Machelen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Machelen",
     kicker: "Machelen · levering op uw werf",
     rit: { afstand: "circa 37 km", tijd: "ongeveer vijfendertig minuten" },
@@ -9375,9 +9375,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "kampenhout",
-    title: "Eco bouwdroger huren in Kampenhout | Vernast",
+    title: "Bouwdroger huren Kampenhout, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kampenhout met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Kampenhout? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Kampenhout",
     kicker: "Kampenhout · levering op uw werf",
     rit: { afstand: "circa 38 km", tijd: "ongeveer vijfendertig minuten" },
@@ -9452,9 +9452,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "zaventem",
-    title: "Eco bouwdroger huren in Zaventem | Vernast",
+    title: "Bouwdroger huren Zaventem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zaventem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Zaventem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Zaventem",
     kicker: "Zaventem · levering op uw werf",
     rit: { afstand: "circa 40 km", tijd: "ongeveer veertig minuten" },
@@ -9529,9 +9529,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "steenokkerzeel",
-    title: "Eco bouwdroger huren in Steenokkerzeel | Vernast",
+    title: "Bouwdroger huren Steenokkerzeel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Steenokkerzeel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Steenokkerzeel? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Steenokkerzeel",
     kicker: "Steenokkerzeel · levering op uw werf",
     rit: { afstand: "circa 42 km", tijd: "ongeveer veertig minuten" },
@@ -9606,9 +9606,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "kortenberg",
-    title: "Eco bouwdroger huren in Kortenberg | Vernast",
+    title: "Bouwdroger huren Kortenberg, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kortenberg met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Kortenberg? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Kortenberg",
     kicker: "Kortenberg · levering op uw werf",
     rit: { afstand: "circa 45 km", tijd: "ongeveer veertig minuten" },
@@ -9683,9 +9683,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "kraainem",
-    title: "Eco bouwdroger huren in Kraainem | Vernast",
+    title: "Bouwdroger huren Kraainem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kraainem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Kraainem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Kraainem",
     kicker: "Kraainem · levering op uw werf",
     rit: { afstand: "circa 42 km", tijd: "ongeveer veertig minuten" },
@@ -9760,9 +9760,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "wezembeek-oppem",
-    title: "Eco bouwdroger huren in Wezembeek-Oppem | Vernast",
+    title: "Bouwdroger huren Wezembeek-Oppem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Wezembeek-Oppem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Wezembeek-Oppem? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Wezembeek-Oppem",
     kicker: "Wezembeek-Oppem · levering op uw werf",
     rit: { afstand: "circa 43 km", tijd: "ongeveer veertig minuten" },
@@ -9837,9 +9837,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "tervuren",
-    title: "Eco bouwdroger huren in Tervuren | Vernast",
+    title: "Bouwdroger huren Tervuren, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Tervuren met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Tervuren? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Tervuren",
     kicker: "Tervuren · levering op uw werf",
     rit: { afstand: "circa 48 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -9914,9 +9914,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "hoeilaart",
-    title: "Eco bouwdroger huren in Hoeilaart | Vernast",
+    title: "Bouwdroger huren Hoeilaart, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hoeilaart met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Hoeilaart? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Hoeilaart",
     kicker: "Hoeilaart · levering op uw werf",
     rit: { afstand: "circa 50 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -9991,9 +9991,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "overijse",
-    title: "Eco bouwdroger huren in Overijse | Vernast",
+    title: "Bouwdroger huren Overijse, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Overijse met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Overijse? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Overijse",
     kicker: "Overijse · levering op uw werf",
     rit: { afstand: "circa 52 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -10068,9 +10068,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "sint-genesius-rode",
-    title: "Eco bouwdroger huren in Sint-Genesius-Rode | Vernast",
+    title: "Bouwdroger huren Sint-Genesius-Rode, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sint-Genesius-Rode met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Sint-Genesius-Rode? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Sint-Genesius-Rode",
     kicker: "Sint-Genesius-Rode · levering op uw werf",
     rit: { afstand: "circa 48 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -10145,9 +10145,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "drogenbos",
-    title: "Eco bouwdroger huren in Drogenbos | Vernast",
+    title: "Bouwdroger huren Drogenbos, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Drogenbos met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Drogenbos? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Drogenbos",
     kicker: "Drogenbos · levering op uw werf",
     rit: { afstand: "circa 42 km", tijd: "ongeveer veertig minuten" },
@@ -10222,9 +10222,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "linkebeek",
-    title: "Eco bouwdroger huren in Linkebeek | Vernast",
+    title: "Bouwdroger huren Linkebeek, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Linkebeek met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Linkebeek? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Linkebeek",
     kicker: "Linkebeek · levering op uw werf",
     rit: { afstand: "circa 45 km", tijd: "ongeveer veertig minuten" },
@@ -10299,9 +10299,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "asse",
-    title: "Eco bouwdroger huren in Asse | Vernast",
+    title: "Bouwdroger huren Asse, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Asse met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Asse? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Asse",
     kicker: "Asse · levering op uw werf",
     rit: { afstand: "circa 35 km", tijd: "ongeveer vijfendertig minuten" },
@@ -10376,9 +10376,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "ternat",
-    title: "Eco bouwdroger huren in Ternat | Vernast",
+    title: "Bouwdroger huren Ternat, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ternat met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Ternat? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Ternat",
     kicker: "Ternat · levering op uw werf",
     rit: { afstand: "circa 40 km", tijd: "ongeveer veertig minuten" },
@@ -10453,9 +10453,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "dilbeek",
-    title: "Eco bouwdroger huren in Dilbeek | Vernast",
+    title: "Bouwdroger huren Dilbeek, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Dilbeek met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Dilbeek? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Dilbeek",
     kicker: "Dilbeek · levering op uw werf",
     rit: { afstand: "circa 42 km", tijd: "ongeveer veertig minuten" },
@@ -10530,9 +10530,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "sint-pieters-leeuw",
-    title: "Eco bouwdroger huren in Sint-Pieters-Leeuw | Vernast",
+    title: "Bouwdroger huren Sint-Pieters-Leeuw, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sint-Pieters-Leeuw met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Sint-Pieters-Leeuw? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Sint-Pieters-Leeuw",
     kicker: "Sint-Pieters-Leeuw · levering op uw werf",
     rit: { afstand: "circa 43 km", tijd: "ongeveer veertig minuten" },
@@ -10607,9 +10607,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "beersel",
-    title: "Eco bouwdroger huren in Beersel | Vernast",
+    title: "Bouwdroger huren Beersel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Beersel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Beersel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Beersel",
     kicker: "Beersel · levering op uw werf",
     rit: { afstand: "circa 43 km", tijd: "ongeveer veertig minuten" },
@@ -10684,9 +10684,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "liedekerke",
-    title: "Eco bouwdroger huren in Liedekerke | Vernast",
+    title: "Bouwdroger huren Liedekerke, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Liedekerke met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Liedekerke? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Liedekerke",
     kicker: "Liedekerke · levering op uw werf",
     rit: { afstand: "circa 43 km", tijd: "ongeveer veertig minuten" },
@@ -10761,9 +10761,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "lennik",
-    title: "Eco bouwdroger huren in Lennik | Vernast",
+    title: "Bouwdroger huren Lennik, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lennik met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Lennik? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Lennik",
     kicker: "Lennik · levering op uw werf",
     rit: { afstand: "circa 47 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -10838,9 +10838,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "roosdaal",
-    title: "Eco bouwdroger huren in Roosdaal | Vernast",
+    title: "Bouwdroger huren Roosdaal, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Roosdaal met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Roosdaal? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Roosdaal",
     kicker: "Roosdaal · levering op uw werf",
     rit: { afstand: "circa 47 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -10915,9 +10915,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "halle",
-    title: "Eco bouwdroger huren in Halle | Vernast",
+    title: "Bouwdroger huren Halle, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Halle met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Halle? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Halle",
     kicker: "Halle · levering op uw werf",
     rit: { afstand: "circa 48 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -10992,9 +10992,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "londerzeel",
-    title: "Eco bouwdroger huren in Londerzeel | Vernast",
+    title: "Bouwdroger huren Londerzeel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Londerzeel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Londerzeel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Londerzeel",
     kicker: "Londerzeel · levering op uw werf",
     rit: { afstand: "circa 25 km", tijd: "ongeveer vijfentwintig minuten" },
@@ -11069,9 +11069,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "kapelle-op-den-bos",
-    title: "Eco bouwdroger huren in Kapelle-op-den-Bos | Vernast",
+    title: "Bouwdroger huren Kapelle-op-den-Bos, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kapelle-op-den-Bos met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Kapelle-op-den-Bos? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Kapelle-op-den-Bos",
     kicker: "Kapelle-op-den-Bos · levering op uw werf",
     rit: { afstand: "circa 25 km", tijd: "ongeveer vijfentwintig minuten" },
@@ -11146,9 +11146,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "merchtem",
-    title: "Eco bouwdroger huren in Merchtem | Vernast",
+    title: "Bouwdroger huren Merchtem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Merchtem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Merchtem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Merchtem",
     kicker: "Merchtem · levering op uw werf",
     rit: { afstand: "circa 32 km", tijd: "ongeveer vijfendertig minuten" },
@@ -11223,9 +11223,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "opwijk",
-    title: "Eco bouwdroger huren in Opwijk | Vernast",
+    title: "Bouwdroger huren Opwijk, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Opwijk met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Opwijk? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Opwijk",
     kicker: "Opwijk · levering op uw werf",
     rit: { afstand: "circa 35 km", tijd: "ongeveer vijfendertig minuten" },
@@ -11300,9 +11300,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "affligem",
-    title: "Eco bouwdroger huren in Affligem | Vernast",
+    title: "Bouwdroger huren Affligem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Affligem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Affligem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Affligem",
     kicker: "Affligem · levering op uw werf",
     rit: { afstand: "circa 42 km", tijd: "ongeveer veertig minuten" },
@@ -11377,9 +11377,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "pepingen",
-    title: "Eco bouwdroger huren in Pepingen | Vernast",
+    title: "Bouwdroger huren Pepingen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Pepingen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Pepingen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Pepingen",
     kicker: "Pepingen · levering op uw werf",
     rit: { afstand: "circa 50 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -11454,9 +11454,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "pajottegem",
-    title: "Eco bouwdroger huren in Pajottegem | Vernast",
+    title: "Bouwdroger huren Pajottegem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Pajottegem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Pajottegem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Pajottegem",
     kicker: "Pajottegem · levering op uw werf",
     rit: { afstand: "circa 57 km", tijd: "ongeveer vijftig minuten" },
@@ -11531,9 +11531,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "bever",
-    title: "Eco bouwdroger huren in Bever | Vernast",
+    title: "Bouwdroger huren Bever, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bever met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Bever? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Bever",
     kicker: "Bever · levering op uw werf",
     rit: { afstand: "circa 60 km", tijd: "ongeveer vijfenvijftig minuten" },
@@ -11608,9 +11608,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "leuven",
-    title: "Eco bouwdroger huren in Leuven | Vernast",
+    title: "Bouwdroger huren Leuven, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Leuven met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Leuven? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Leuven",
     kicker: "Leuven · levering op uw werf",
     rit: { afstand: "circa 50 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -11685,9 +11685,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "herent",
-    title: "Eco bouwdroger huren in Herent | Vernast",
+    title: "Bouwdroger huren Herent, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Herent met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Herent? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Herent",
     kicker: "Herent · levering op uw werf",
     rit: { afstand: "circa 48 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -11762,9 +11762,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "bertem",
-    title: "Eco bouwdroger huren in Bertem | Vernast",
+    title: "Bouwdroger huren Bertem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bertem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Bertem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Bertem",
     kicker: "Bertem · levering op uw werf",
     rit: { afstand: "circa 52 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -11839,9 +11839,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "oud-heverlee",
-    title: "Eco bouwdroger huren in Oud-Heverlee | Vernast",
+    title: "Bouwdroger huren Oud-Heverlee, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Oud-Heverlee met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Oud-Heverlee? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Oud-Heverlee",
     kicker: "Oud-Heverlee · levering op uw werf",
     rit: { afstand: "circa 55 km", tijd: "ongeveer vijftig minuten" },
@@ -11916,9 +11916,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "huldenberg",
-    title: "Eco bouwdroger huren in Huldenberg | Vernast",
+    title: "Bouwdroger huren Huldenberg, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Huldenberg met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Huldenberg? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Huldenberg",
     kicker: "Huldenberg · levering op uw werf",
     rit: { afstand: "circa 57 km", tijd: "ongeveer vijftig minuten" },
@@ -11993,9 +11993,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "bierbeek",
-    title: "Eco bouwdroger huren in Bierbeek | Vernast",
+    title: "Bouwdroger huren Bierbeek, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bierbeek met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Bierbeek? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Bierbeek",
     kicker: "Bierbeek · levering op uw werf",
     rit: { afstand: "circa 57 km", tijd: "ongeveer vijftig minuten" },
@@ -12070,9 +12070,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "boutersem",
-    title: "Eco bouwdroger huren in Boutersem | Vernast",
+    title: "Bouwdroger huren Boutersem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Boutersem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Boutersem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Boutersem",
     kicker: "Boutersem · levering op uw werf",
     rit: { afstand: "circa 60 km", tijd: "ongeveer vijftig minuten" },
@@ -12147,9 +12147,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "lubbeek",
-    title: "Eco bouwdroger huren in Lubbeek | Vernast",
+    title: "Bouwdroger huren Lubbeek, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lubbeek met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Lubbeek? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Lubbeek",
     kicker: "Lubbeek · levering op uw werf",
     rit: { afstand: "circa 55 km", tijd: "ongeveer vijftig minuten" },
@@ -12224,9 +12224,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "boortmeerbeek",
-    title: "Eco bouwdroger huren in Boortmeerbeek | Vernast",
+    title: "Bouwdroger huren Boortmeerbeek, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Boortmeerbeek met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Boortmeerbeek? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Boortmeerbeek",
     kicker: "Boortmeerbeek · levering op uw werf",
     rit: { afstand: "circa 37 km", tijd: "ongeveer vijfendertig minuten" },
@@ -12301,9 +12301,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "keerbergen",
-    title: "Eco bouwdroger huren in Keerbergen | Vernast",
+    title: "Bouwdroger huren Keerbergen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Keerbergen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Keerbergen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Keerbergen",
     kicker: "Keerbergen · levering op uw werf",
     rit: { afstand: "circa 35 km", tijd: "ongeveer vijfendertig minuten" },
@@ -12378,9 +12378,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "begijnendijk",
-    title: "Eco bouwdroger huren in Begijnendijk | Vernast",
+    title: "Bouwdroger huren Begijnendijk, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Begijnendijk met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Begijnendijk? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Begijnendijk",
     kicker: "Begijnendijk · levering op uw werf",
     rit: { afstand: "circa 35 km", tijd: "ongeveer vijfendertig minuten" },
@@ -12455,9 +12455,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "tremelo",
-    title: "Eco bouwdroger huren in Tremelo | Vernast",
+    title: "Bouwdroger huren Tremelo, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Tremelo met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Tremelo? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Tremelo",
     kicker: "Tremelo · levering op uw werf",
     rit: { afstand: "circa 38 km", tijd: "ongeveer vijfendertig minuten" },
@@ -12532,9 +12532,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "haacht",
-    title: "Eco bouwdroger huren in Haacht | Vernast",
+    title: "Bouwdroger huren Haacht, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Haacht met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Haacht? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Haacht",
     kicker: "Haacht · levering op uw werf",
     rit: { afstand: "circa 40 km", tijd: "ongeveer veertig minuten" },
@@ -12609,9 +12609,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "rotselaar",
-    title: "Eco bouwdroger huren in Rotselaar | Vernast",
+    title: "Bouwdroger huren Rotselaar, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Rotselaar met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Rotselaar? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Rotselaar",
     kicker: "Rotselaar · levering op uw werf",
     rit: { afstand: "circa 45 km", tijd: "ongeveer veertig minuten" },
@@ -12686,9 +12686,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "holsbeek",
-    title: "Eco bouwdroger huren in Holsbeek | Vernast",
+    title: "Bouwdroger huren Holsbeek, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Holsbeek met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Holsbeek? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Holsbeek",
     kicker: "Holsbeek · levering op uw werf",
     rit: { afstand: "circa 50 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -12763,9 +12763,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "aarschot",
-    title: "Eco bouwdroger huren in Aarschot | Vernast",
+    title: "Bouwdroger huren Aarschot, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Aarschot met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Aarschot? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Aarschot",
     kicker: "Aarschot · levering op uw werf",
     rit: { afstand: "circa 45 km", tijd: "ongeveer veertig minuten" },
@@ -12840,9 +12840,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "tielt-winge",
-    title: "Eco bouwdroger huren in Tielt-Winge | Vernast",
+    title: "Bouwdroger huren Tielt-Winge, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Tielt-Winge met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Tielt-Winge? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Tielt-Winge",
     kicker: "Tielt-Winge · levering op uw werf",
     rit: { afstand: "circa 52 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -12917,9 +12917,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "scherpenheuvel-zichem",
-    title: "Eco bouwdroger huren in Scherpenheuvel-Zichem | Vernast",
+    title: "Bouwdroger huren Scherpenheuvel-Zichem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Scherpenheuvel-Zichem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Scherpenheuvel-Zichem? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Scherpenheuvel-Zichem",
     kicker: "Scherpenheuvel-Zichem · levering op uw werf",
     rit: { afstand: "circa 52 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -12994,9 +12994,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "bekkevoort",
-    title: "Eco bouwdroger huren in Bekkevoort | Vernast",
+    title: "Bouwdroger huren Bekkevoort, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bekkevoort met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Bekkevoort? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Bekkevoort",
     kicker: "Bekkevoort · levering op uw werf",
     rit: { afstand: "circa 55 km", tijd: "ongeveer vijftig minuten" },
@@ -13071,9 +13071,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "diest",
-    title: "Eco bouwdroger huren in Diest | Vernast",
+    title: "Bouwdroger huren Diest, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Diest met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Diest? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Diest",
     kicker: "Diest · levering op uw werf",
     rit: { afstand: "circa 58 km", tijd: "ongeveer vijftig minuten" },
@@ -13148,9 +13148,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "glabbeek",
-    title: "Eco bouwdroger huren in Glabbeek | Vernast",
+    title: "Bouwdroger huren Glabbeek, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Glabbeek met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Glabbeek? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Glabbeek",
     kicker: "Glabbeek · levering op uw werf",
     rit: { afstand: "circa 58 km", tijd: "ongeveer vijftig minuten" },
@@ -13225,9 +13225,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "kortenaken",
-    title: "Eco bouwdroger huren in Kortenaken | Vernast",
+    title: "Bouwdroger huren Kortenaken, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kortenaken met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Kortenaken? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Kortenaken",
     kicker: "Kortenaken · levering op uw werf",
     rit: { afstand: "circa 62 km", tijd: "ongeveer vijfenvijftig minuten" },
@@ -13302,9 +13302,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "geetbets",
-    title: "Eco bouwdroger huren in Geetbets | Vernast",
+    title: "Bouwdroger huren Geetbets, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Geetbets met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Geetbets? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Geetbets",
     kicker: "Geetbets · levering op uw werf",
     rit: { afstand: "circa 65 km", tijd: "ongeveer vijfenvijftig minuten" },
@@ -13379,9 +13379,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "tienen",
-    title: "Eco bouwdroger huren in Tienen | Vernast",
+    title: "Bouwdroger huren Tienen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Tienen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Tienen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Tienen",
     kicker: "Tienen · levering op uw werf",
     rit: { afstand: "circa 65 km", tijd: "ongeveer vijfenvijftig minuten" },
@@ -13456,9 +13456,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "linter",
-    title: "Eco bouwdroger huren in Linter | Vernast",
+    title: "Bouwdroger huren Linter, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Linter met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Linter? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Linter",
     kicker: "Linter · levering op uw werf",
     rit: { afstand: "circa 65 km", tijd: "ongeveer vijfenvijftig minuten" },
@@ -13533,9 +13533,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "zoutleeuw",
-    title: "Eco bouwdroger huren in Zoutleeuw | Vernast",
+    title: "Bouwdroger huren Zoutleeuw, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zoutleeuw met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Zoutleeuw? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Zoutleeuw",
     kicker: "Zoutleeuw · levering op uw werf",
     rit: { afstand: "circa 68 km", tijd: "ongeveer een uur" },
@@ -13610,9 +13610,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "hoegaarden",
-    title: "Eco bouwdroger huren in Hoegaarden | Vernast",
+    title: "Bouwdroger huren Hoegaarden, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hoegaarden met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Hoegaarden? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Hoegaarden",
     kicker: "Hoegaarden · levering op uw werf",
     rit: { afstand: "circa 70 km", tijd: "ongeveer een uur" },
@@ -13687,9 +13687,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "landen",
-    title: "Eco bouwdroger huren in Landen | Vernast",
+    title: "Bouwdroger huren Landen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Landen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Landen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Landen",
     kicker: "Landen · levering op uw werf",
     rit: { afstand: "circa 78 km", tijd: "ongeveer een uur en vijf minuten" },
@@ -13764,9 +13764,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "knokke-heist",
-    title: "Eco bouwdroger huren in Knokke-Heist | Vernast",
+    title: "Bouwdroger huren Knokke-Heist, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Knokke-Heist met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Knokke-Heist? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Knokke-Heist",
     kicker: "Knokke-Heist · levering op uw werf",
     rit: { afstand: "circa 120 km", tijd: "ongeveer een uur en een kwartier" },
@@ -13841,9 +13841,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "blankenberge",
-    title: "Eco bouwdroger huren in Blankenberge | Vernast",
+    title: "Bouwdroger huren Blankenberge, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Blankenberge met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Blankenberge? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Blankenberge",
     kicker: "Blankenberge · levering op uw werf",
     rit: { afstand: "circa 110 km", tijd: "ongeveer een uur en tien minuten" },
@@ -13918,9 +13918,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "de-haan",
-    title: "Eco bouwdroger huren in De Haan | Vernast",
+    title: "Bouwdroger huren De Haan, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in De Haan met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in De Haan? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in De Haan",
     kicker: "De Haan · levering op uw werf",
     rit: { afstand: "circa 110 km", tijd: "ongeveer een uur en tien minuten" },
@@ -13995,9 +13995,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "bredene",
-    title: "Eco bouwdroger huren in Bredene | Vernast",
+    title: "Bouwdroger huren Bredene, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bredene met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Bredene? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Bredene",
     kicker: "Bredene · levering op uw werf",
     rit: { afstand: "circa 115 km", tijd: "ongeveer een uur en een kwartier" },
@@ -14072,9 +14072,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "oostende",
-    title: "Eco bouwdroger huren in Oostende | Vernast",
+    title: "Bouwdroger huren Oostende, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Oostende met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Oostende? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Oostende",
     kicker: "Oostende · levering op uw werf",
     rit: { afstand: "circa 115 km", tijd: "ongeveer een uur en een kwartier" },
@@ -14149,9 +14149,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "middelkerke",
-    title: "Eco bouwdroger huren in Middelkerke | Vernast",
+    title: "Bouwdroger huren Middelkerke, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Middelkerke met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Middelkerke? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Middelkerke",
     kicker: "Middelkerke · levering op uw werf",
     rit: { afstand: "circa 120 km", tijd: "ongeveer een uur en twintig minuten" },
@@ -14226,9 +14226,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "nieuwpoort",
-    title: "Eco bouwdroger huren in Nieuwpoort | Vernast",
+    title: "Bouwdroger huren Nieuwpoort, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Nieuwpoort met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Nieuwpoort? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Nieuwpoort",
     kicker: "Nieuwpoort · levering op uw werf",
     rit: { afstand: "circa 125 km", tijd: "ongeveer een uur en twintig minuten" },
@@ -14303,9 +14303,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "koksijde",
-    title: "Eco bouwdroger huren in Koksijde | Vernast",
+    title: "Bouwdroger huren Koksijde, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Koksijde met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Koksijde? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Koksijde",
     kicker: "Koksijde · levering op uw werf",
     rit: { afstand: "circa 130 km", tijd: "ongeveer een uur en dertig minuten" },
@@ -14380,9 +14380,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "de-panne",
-    title: "Eco bouwdroger huren in De Panne | Vernast",
+    title: "Bouwdroger huren De Panne, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in De Panne met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in De Panne? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in De Panne",
     kicker: "De Panne · levering op uw werf",
     rit: { afstand: "circa 135 km", tijd: "ongeveer een uur en dertig minuten" },
@@ -14457,9 +14457,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "brugge",
-    title: "Eco bouwdroger huren in Brugge | Vernast",
+    title: "Bouwdroger huren Brugge, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Brugge met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Brugge? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Brugge",
     kicker: "Brugge · levering op uw werf",
     rit: { afstand: "circa 95 km", tijd: "ongeveer een uur" },
@@ -14534,9 +14534,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "damme",
-    title: "Eco bouwdroger huren in Damme | Vernast",
+    title: "Bouwdroger huren Damme, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Damme met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Damme? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Damme",
     kicker: "Damme · levering op uw werf",
     rit: { afstand: "circa 95 km", tijd: "ongeveer een uur" },
@@ -14611,9 +14611,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "zuienkerke",
-    title: "Eco bouwdroger huren in Zuienkerke | Vernast",
+    title: "Bouwdroger huren Zuienkerke, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zuienkerke met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Zuienkerke? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Zuienkerke",
     kicker: "Zuienkerke · levering op uw werf",
     rit: { afstand: "circa 100 km", tijd: "ongeveer een uur en vijf minuten" },
@@ -14688,9 +14688,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "oudenburg",
-    title: "Eco bouwdroger huren in Oudenburg | Vernast",
+    title: "Bouwdroger huren Oudenburg, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Oudenburg met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Oudenburg? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Oudenburg",
     kicker: "Oudenburg · levering op uw werf",
     rit: { afstand: "circa 108 km", tijd: "ongeveer een uur en tien minuten" },
@@ -14765,9 +14765,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "gistel",
-    title: "Eco bouwdroger huren in Gistel | Vernast",
+    title: "Bouwdroger huren Gistel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Gistel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Gistel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Gistel",
     kicker: "Gistel · levering op uw werf",
     rit: { afstand: "circa 110 km", tijd: "ongeveer een uur en tien minuten" },
@@ -14842,9 +14842,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "ichtegem",
-    title: "Eco bouwdroger huren in Ichtegem | Vernast",
+    title: "Bouwdroger huren Ichtegem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ichtegem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Ichtegem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Ichtegem",
     kicker: "Ichtegem · levering op uw werf",
     rit: { afstand: "circa 105 km", tijd: "ongeveer een uur en tien minuten" },
@@ -14919,9 +14919,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "jabbeke",
-    title: "Eco bouwdroger huren in Jabbeke | Vernast",
+    title: "Bouwdroger huren Jabbeke, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Jabbeke met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Jabbeke? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Jabbeke",
     kicker: "Jabbeke · levering op uw werf",
     rit: { afstand: "circa 100 km", tijd: "ongeveer een uur en vijf minuten" },
@@ -14996,9 +14996,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "zedelgem",
-    title: "Eco bouwdroger huren in Zedelgem | Vernast",
+    title: "Bouwdroger huren Zedelgem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zedelgem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Zedelgem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Zedelgem",
     kicker: "Zedelgem · levering op uw werf",
     rit: { afstand: "circa 100 km", tijd: "ongeveer een uur en vijf minuten" },
@@ -15073,9 +15073,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "oostkamp",
-    title: "Eco bouwdroger huren in Oostkamp | Vernast",
+    title: "Bouwdroger huren Oostkamp, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Oostkamp met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Oostkamp? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Oostkamp",
     kicker: "Oostkamp · levering op uw werf",
     rit: { afstand: "circa 95 km", tijd: "ongeveer een uur" },
@@ -15150,9 +15150,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "beernem",
-    title: "Eco bouwdroger huren in Beernem | Vernast",
+    title: "Bouwdroger huren Beernem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Beernem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Beernem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Beernem",
     kicker: "Beernem · levering op uw werf",
     rit: { afstand: "circa 90 km", tijd: "ongeveer een uur" },
@@ -15227,9 +15227,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "torhout",
-    title: "Eco bouwdroger huren in Torhout | Vernast",
+    title: "Bouwdroger huren Torhout, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Torhout met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Torhout? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Torhout",
     kicker: "Torhout · levering op uw werf",
     rit: { afstand: "circa 100 km", tijd: "ongeveer een uur en vijf minuten" },
@@ -15304,9 +15304,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "ieper",
-    title: "Eco bouwdroger huren in Ieper | Vernast",
+    title: "Bouwdroger huren Ieper, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ieper met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Ieper? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Ieper",
     kicker: "Ieper · levering op uw werf",
     rit: { afstand: "circa 135 km", tijd: "ongeveer een uur en een half" },
@@ -15381,9 +15381,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "zonnebeke",
-    title: "Eco bouwdroger huren in Zonnebeke | Vernast",
+    title: "Bouwdroger huren Zonnebeke, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zonnebeke met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Zonnebeke? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Zonnebeke",
     kicker: "Zonnebeke · levering op uw werf",
     rit: { afstand: "circa 130 km", tijd: "ongeveer een uur en een half" },
@@ -15458,9 +15458,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "langemark-poelkapelle",
-    title: "Eco bouwdroger huren in Langemark-Poelkapelle | Vernast",
+    title: "Bouwdroger huren Langemark-Poelkapelle, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Langemark-Poelkapelle met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Langemark-Poelkapelle? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Langemark-Poelkapelle",
     kicker: "Langemark-Poelkapelle · levering op uw werf",
     rit: { afstand: "circa 130 km", tijd: "ongeveer een uur en een half" },
@@ -15535,9 +15535,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "mesen",
-    title: "Eco bouwdroger huren in Mesen | Vernast",
+    title: "Bouwdroger huren Mesen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Mesen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Mesen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Mesen",
     kicker: "Mesen · levering op uw werf",
     rit: { afstand: "circa 145 km", tijd: "ongeveer een uur en veertig minuten" },
@@ -15612,9 +15612,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "heuvelland",
-    title: "Eco bouwdroger huren in Heuvelland | Vernast",
+    title: "Bouwdroger huren Heuvelland, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Heuvelland met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Heuvelland? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Heuvelland",
     kicker: "Heuvelland · levering op uw werf",
     rit: { afstand: "circa 145 km", tijd: "ongeveer een uur en veertig minuten" },
@@ -15689,9 +15689,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "poperinge",
-    title: "Eco bouwdroger huren in Poperinge | Vernast",
+    title: "Bouwdroger huren Poperinge, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Poperinge met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Poperinge? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Poperinge",
     kicker: "Poperinge · levering op uw werf",
     rit: { afstand: "circa 145 km", tijd: "ongeveer een uur en veertig minuten" },
@@ -15766,9 +15766,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "vleteren",
-    title: "Eco bouwdroger huren in Vleteren | Vernast",
+    title: "Bouwdroger huren Vleteren, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Vleteren met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Vleteren? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Vleteren",
     kicker: "Vleteren · levering op uw werf",
     rit: { afstand: "circa 135 km", tijd: "ongeveer een uur en dertig minuten" },
@@ -15843,9 +15843,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "diksmuide",
-    title: "Eco bouwdroger huren in Diksmuide | Vernast",
+    title: "Bouwdroger huren Diksmuide, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Diksmuide met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Diksmuide? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Diksmuide",
     kicker: "Diksmuide · levering op uw werf",
     rit: { afstand: "circa 125 km", tijd: "ongeveer een uur en twintig minuten" },
@@ -15920,9 +15920,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "veurne",
-    title: "Eco bouwdroger huren in Veurne | Vernast",
+    title: "Bouwdroger huren Veurne, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Veurne met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Veurne? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Veurne",
     kicker: "Veurne · levering op uw werf",
     rit: { afstand: "circa 130 km", tijd: "ongeveer een uur en dertig minuten" },
@@ -15997,9 +15997,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "alveringem",
-    title: "Eco bouwdroger huren in Alveringem | Vernast",
+    title: "Bouwdroger huren Alveringem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Alveringem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Alveringem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Alveringem",
     kicker: "Alveringem · levering op uw werf",
     rit: { afstand: "circa 135 km", tijd: "ongeveer een uur en dertig minuten" },
@@ -16074,9 +16074,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "lo-reninge",
-    title: "Eco bouwdroger huren in Lo-Reninge | Vernast",
+    title: "Bouwdroger huren Lo-Reninge, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lo-Reninge met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Lo-Reninge? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Lo-Reninge",
     kicker: "Lo-Reninge · levering op uw werf",
     rit: { afstand: "circa 130 km", tijd: "ongeveer een uur en dertig minuten" },
@@ -16151,9 +16151,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "houthulst",
-    title: "Eco bouwdroger huren in Houthulst | Vernast",
+    title: "Bouwdroger huren Houthulst, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Houthulst met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Houthulst? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Houthulst",
     kicker: "Houthulst · levering op uw werf",
     rit: { afstand: "circa 125 km", tijd: "ongeveer een uur en twintig minuten" },
@@ -16228,9 +16228,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "kortemark",
-    title: "Eco bouwdroger huren in Kortemark | Vernast",
+    title: "Bouwdroger huren Kortemark, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kortemark met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Kortemark? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Kortemark",
     kicker: "Kortemark · levering op uw werf",
     rit: { afstand: "circa 115 km", tijd: "ongeveer een uur en een kwartier" },
@@ -16305,9 +16305,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "koekelare",
-    title: "Eco bouwdroger huren in Koekelare | Vernast",
+    title: "Bouwdroger huren Koekelare, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Koekelare met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Koekelare? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Koekelare",
     kicker: "Koekelare · levering op uw werf",
     rit: { afstand: "circa 115 km", tijd: "ongeveer een uur en een kwartier" },
@@ -16382,9 +16382,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "kortrijk",
-    title: "Eco bouwdroger huren in Kortrijk | Vernast",
+    title: "Bouwdroger huren Kortrijk, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kortrijk met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Kortrijk? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Kortrijk",
     kicker: "Kortrijk · levering op uw werf",
     rit: { afstand: "circa 105 km", tijd: "ongeveer een uur en tien minuten" },
@@ -16459,9 +16459,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "harelbeke",
-    title: "Eco bouwdroger huren in Harelbeke | Vernast",
+    title: "Bouwdroger huren Harelbeke, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Harelbeke met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Harelbeke? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Harelbeke",
     kicker: "Harelbeke · levering op uw werf",
     rit: { afstand: "circa 100 km", tijd: "ongeveer een uur en vijf minuten" },
@@ -16536,9 +16536,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "kuurne",
-    title: "Eco bouwdroger huren in Kuurne | Vernast",
+    title: "Bouwdroger huren Kuurne, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kuurne met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Kuurne? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Kuurne",
     kicker: "Kuurne · levering op uw werf",
     rit: { afstand: "circa 100 km", tijd: "ongeveer een uur en vijf minuten" },
@@ -16613,9 +16613,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "deerlijk",
-    title: "Eco bouwdroger huren in Deerlijk | Vernast",
+    title: "Bouwdroger huren Deerlijk, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Deerlijk met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Deerlijk? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Deerlijk",
     kicker: "Deerlijk · levering op uw werf",
     rit: { afstand: "circa 98 km", tijd: "ongeveer een uur en vijf minuten" },
@@ -16690,9 +16690,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "lendelede",
-    title: "Eco bouwdroger huren in Lendelede | Vernast",
+    title: "Bouwdroger huren Lendelede, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lendelede met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Lendelede? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Lendelede",
     kicker: "Lendelede · levering op uw werf",
     rit: { afstand: "circa 100 km", tijd: "ongeveer een uur en vijf minuten" },
@@ -16767,9 +16767,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "waregem",
-    title: "Eco bouwdroger huren in Waregem | Vernast",
+    title: "Bouwdroger huren Waregem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Waregem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Waregem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Waregem",
     kicker: "Waregem · levering op uw werf",
     rit: { afstand: "circa 90 km", tijd: "ongeveer een uur" },
@@ -16844,9 +16844,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "wevelgem",
-    title: "Eco bouwdroger huren in Wevelgem | Vernast",
+    title: "Bouwdroger huren Wevelgem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Wevelgem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Wevelgem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Wevelgem",
     kicker: "Wevelgem · levering op uw werf",
     rit: { afstand: "circa 110 km", tijd: "ongeveer een uur en een kwartier" },
@@ -16921,9 +16921,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "menen",
-    title: "Eco bouwdroger huren in Menen | Vernast",
+    title: "Bouwdroger huren Menen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Menen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Menen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Menen",
     kicker: "Menen · levering op uw werf",
     rit: { afstand: "circa 115 km", tijd: "ongeveer een uur en een kwartier" },
@@ -16998,9 +16998,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "wervik",
-    title: "Eco bouwdroger huren in Wervik | Vernast",
+    title: "Bouwdroger huren Wervik, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Wervik met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Wervik? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Wervik",
     kicker: "Wervik · levering op uw werf",
     rit: { afstand: "circa 120 km", tijd: "ongeveer een uur en twintig minuten" },
@@ -17075,9 +17075,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "zwevegem",
-    title: "Eco bouwdroger huren in Zwevegem | Vernast",
+    title: "Bouwdroger huren Zwevegem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zwevegem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Zwevegem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Zwevegem",
     kicker: "Zwevegem · levering op uw werf",
     rit: { afstand: "circa 100 km", tijd: "ongeveer een uur en vijf minuten" },
@@ -17152,9 +17152,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "anzegem",
-    title: "Eco bouwdroger huren in Anzegem | Vernast",
+    title: "Bouwdroger huren Anzegem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Anzegem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Anzegem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Anzegem",
     kicker: "Anzegem · levering op uw werf",
     rit: { afstand: "circa 95 km", tijd: "ongeveer een uur" },
@@ -17229,9 +17229,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "avelgem",
-    title: "Eco bouwdroger huren in Avelgem | Vernast",
+    title: "Bouwdroger huren Avelgem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Avelgem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Avelgem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Avelgem",
     kicker: "Avelgem · levering op uw werf",
     rit: { afstand: "circa 95 km", tijd: "ongeveer een uur" },
@@ -17306,9 +17306,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "spiere-helkijn",
-    title: "Eco bouwdroger huren in Spiere-Helkijn | Vernast",
+    title: "Bouwdroger huren Spiere-Helkijn, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Spiere-Helkijn met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Spiere-Helkijn? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Spiere-Helkijn",
     kicker: "Spiere-Helkijn · levering op uw werf",
     rit: { afstand: "circa 100 km", tijd: "ongeveer een uur en vijf minuten" },
@@ -17383,9 +17383,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "roeselare",
-    title: "Eco bouwdroger huren in Roeselare | Vernast",
+    title: "Bouwdroger huren Roeselare, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Roeselare met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Roeselare? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Roeselare",
     kicker: "Roeselare · levering op uw werf",
     rit: { afstand: "circa 105 km", tijd: "ongeveer een uur en tien minuten" },
@@ -17460,9 +17460,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "izegem",
-    title: "Eco bouwdroger huren in Izegem | Vernast",
+    title: "Bouwdroger huren Izegem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Izegem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Izegem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Izegem",
     kicker: "Izegem · levering op uw werf",
     rit: { afstand: "circa 100 km", tijd: "ongeveer een uur en vijf minuten" },
@@ -17537,9 +17537,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "ingelmunster",
-    title: "Eco bouwdroger huren in Ingelmunster | Vernast",
+    title: "Bouwdroger huren Ingelmunster, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ingelmunster met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Ingelmunster? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Ingelmunster",
     kicker: "Ingelmunster · levering op uw werf",
     rit: { afstand: "circa 98 km", tijd: "ongeveer een uur en vijf minuten" },
@@ -17614,9 +17614,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "lichtervelde",
-    title: "Eco bouwdroger huren in Lichtervelde | Vernast",
+    title: "Bouwdroger huren Lichtervelde, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lichtervelde met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Lichtervelde? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Lichtervelde",
     kicker: "Lichtervelde · levering op uw werf",
     rit: { afstand: "circa 105 km", tijd: "ongeveer een uur en tien minuten" },
@@ -17691,9 +17691,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "hooglede",
-    title: "Eco bouwdroger huren in Hooglede | Vernast",
+    title: "Bouwdroger huren Hooglede, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hooglede met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Hooglede? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Hooglede",
     kicker: "Hooglede · levering op uw werf",
     rit: { afstand: "circa 105 km", tijd: "ongeveer een uur en tien minuten" },
@@ -17768,9 +17768,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "staden",
-    title: "Eco bouwdroger huren in Staden | Vernast",
+    title: "Bouwdroger huren Staden, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Staden met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Staden? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Staden",
     kicker: "Staden · levering op uw werf",
     rit: { afstand: "circa 115 km", tijd: "ongeveer een uur en een kwartier" },
@@ -17845,9 +17845,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "moorslede",
-    title: "Eco bouwdroger huren in Moorslede | Vernast",
+    title: "Bouwdroger huren Moorslede, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Moorslede met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Moorslede? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Moorslede",
     kicker: "Moorslede · levering op uw werf",
     rit: { afstand: "circa 115 km", tijd: "ongeveer een uur en een kwartier" },
@@ -17922,9 +17922,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "ledegem",
-    title: "Eco bouwdroger huren in Ledegem | Vernast",
+    title: "Bouwdroger huren Ledegem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ledegem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Ledegem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Ledegem",
     kicker: "Ledegem · levering op uw werf",
     rit: { afstand: "circa 110 km", tijd: "ongeveer een uur en een kwartier" },
@@ -17999,9 +17999,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "tielt",
-    title: "Eco bouwdroger huren in Tielt | Vernast",
+    title: "Bouwdroger huren Tielt, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Tielt met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Tielt? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Tielt",
     kicker: "Tielt · levering op uw werf",
     rit: { afstand: "circa 90 km", tijd: "ongeveer een uur" },
@@ -18076,9 +18076,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "wingene",
-    title: "Eco bouwdroger huren in Wingene | Vernast",
+    title: "Bouwdroger huren Wingene, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Wingene met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Wingene? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Wingene",
     kicker: "Wingene · levering op uw werf",
     rit: { afstand: "circa 90 km", tijd: "ongeveer een uur" },
@@ -18153,9 +18153,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "pittem",
-    title: "Eco bouwdroger huren in Pittem | Vernast",
+    title: "Bouwdroger huren Pittem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Pittem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Pittem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Pittem",
     kicker: "Pittem · levering op uw werf",
     rit: { afstand: "circa 95 km", tijd: "ongeveer een uur" },
@@ -18230,9 +18230,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "ardooie",
-    title: "Eco bouwdroger huren in Ardooie | Vernast",
+    title: "Bouwdroger huren Ardooie, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ardooie met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Ardooie? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Ardooie",
     kicker: "Ardooie · levering op uw werf",
     rit: { afstand: "circa 100 km", tijd: "ongeveer een uur en vijf minuten" },
@@ -18307,9 +18307,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "dentergem",
-    title: "Eco bouwdroger huren in Dentergem | Vernast",
+    title: "Bouwdroger huren Dentergem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Dentergem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Dentergem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Dentergem",
     kicker: "Dentergem · levering op uw werf",
     rit: { afstand: "circa 90 km", tijd: "ongeveer een uur" },
@@ -18384,9 +18384,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "oostrozebeke",
-    title: "Eco bouwdroger huren in Oostrozebeke | Vernast",
+    title: "Bouwdroger huren Oostrozebeke, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Oostrozebeke met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Oostrozebeke? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Oostrozebeke",
     kicker: "Oostrozebeke · levering op uw werf",
     rit: { afstand: "circa 92 km", tijd: "ongeveer een uur" },
@@ -18461,9 +18461,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "wielsbeke",
-    title: "Eco bouwdroger huren in Wielsbeke | Vernast",
+    title: "Bouwdroger huren Wielsbeke, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Wielsbeke met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Wielsbeke? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Wielsbeke",
     kicker: "Wielsbeke · levering op uw werf",
     rit: { afstand: "circa 90 km", tijd: "ongeveer een uur" },
@@ -18538,9 +18538,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "hasselt",
-    title: "Eco bouwdroger huren in Hasselt | Vernast",
+    title: "Bouwdroger huren Hasselt, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hasselt met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Hasselt? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Hasselt",
     kicker: "Hasselt · levering op uw werf",
     rit: { afstand: "circa 85 km", tijd: "ongeveer een uur" },
@@ -18615,9 +18615,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "genk",
-    title: "Eco bouwdroger huren in Genk | Vernast",
+    title: "Bouwdroger huren Genk, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Genk met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Genk? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Genk",
     kicker: "Genk · levering op uw werf",
     rit: { afstand: "circa 95 km", tijd: "ongeveer een uur en vijf minuten" },
@@ -18692,9 +18692,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "zonhoven",
-    title: "Eco bouwdroger huren in Zonhoven | Vernast",
+    title: "Bouwdroger huren Zonhoven, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zonhoven met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Zonhoven? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Zonhoven",
     kicker: "Zonhoven · levering op uw werf",
     rit: { afstand: "circa 85 km", tijd: "ongeveer een uur" },
@@ -18769,9 +18769,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "diepenbeek",
-    title: "Eco bouwdroger huren in Diepenbeek | Vernast",
+    title: "Bouwdroger huren Diepenbeek, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Diepenbeek met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Diepenbeek? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Diepenbeek",
     kicker: "Diepenbeek · levering op uw werf",
     rit: { afstand: "circa 90 km", tijd: "ongeveer een uur" },
@@ -18846,9 +18846,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "alken",
-    title: "Eco bouwdroger huren in Alken | Vernast",
+    title: "Bouwdroger huren Alken, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Alken met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Alken? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Alken",
     kicker: "Alken · levering op uw werf",
     rit: { afstand: "circa 95 km", tijd: "ongeveer een uur en vijf minuten" },
@@ -18923,9 +18923,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "zutendaal",
-    title: "Eco bouwdroger huren in Zutendaal | Vernast",
+    title: "Bouwdroger huren Zutendaal, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zutendaal met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Zutendaal? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Zutendaal",
     kicker: "Zutendaal · levering op uw werf",
     rit: { afstand: "circa 100 km", tijd: "ongeveer een uur en tien minuten" },
@@ -19000,9 +19000,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "lummen",
-    title: "Eco bouwdroger huren in Lummen | Vernast",
+    title: "Bouwdroger huren Lummen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lummen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Lummen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Lummen",
     kicker: "Lummen · levering op uw werf",
     rit: { afstand: "circa 75 km", tijd: "ongeveer vijfenvijftig minuten" },
@@ -19077,9 +19077,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "herk-de-stad",
-    title: "Eco bouwdroger huren in Herk-de-Stad | Vernast",
+    title: "Bouwdroger huren Herk-de-Stad, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Herk-de-Stad met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Herk-de-Stad? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Herk-de-Stad",
     kicker: "Herk-de-Stad · levering op uw werf",
     rit: { afstand: "circa 70 km", tijd: "ongeveer vijfenvijftig minuten" },
@@ -19154,9 +19154,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "halen",
-    title: "Eco bouwdroger huren in Halen | Vernast",
+    title: "Bouwdroger huren Halen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Halen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Halen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Halen",
     kicker: "Halen · levering op uw werf",
     rit: { afstand: "circa 70 km", tijd: "ongeveer vijfenvijftig minuten" },
@@ -19231,9 +19231,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "nieuwerkerken",
-    title: "Eco bouwdroger huren in Nieuwerkerken | Vernast",
+    title: "Bouwdroger huren Nieuwerkerken, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Nieuwerkerken met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Nieuwerkerken? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Nieuwerkerken",
     kicker: "Nieuwerkerken · levering op uw werf",
     rit: { afstand: "circa 80 km", tijd: "ongeveer een uur" },
@@ -19308,9 +19308,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "tessenderlo-ham",
-    title: "Eco bouwdroger huren in Tessenderlo-Ham | Vernast",
+    title: "Bouwdroger huren Tessenderlo-Ham, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Tessenderlo-Ham met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Tessenderlo-Ham? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Tessenderlo-Ham",
     kicker: "Tessenderlo-Ham · levering op uw werf",
     rit: { afstand: "circa 55 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -19385,9 +19385,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "beringen",
-    title: "Eco bouwdroger huren in Beringen | Vernast",
+    title: "Bouwdroger huren Beringen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Beringen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Beringen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Beringen",
     kicker: "Beringen · levering op uw werf",
     rit: { afstand: "circa 65 km", tijd: "ongeveer vijftig minuten" },
@@ -19462,9 +19462,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "heusden-zolder",
-    title: "Eco bouwdroger huren in Heusden-Zolder | Vernast",
+    title: "Bouwdroger huren Heusden-Zolder, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Heusden-Zolder met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Heusden-Zolder? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Heusden-Zolder",
     kicker: "Heusden-Zolder · levering op uw werf",
     rit: { afstand: "circa 70 km", tijd: "ongeveer vijfenvijftig minuten" },
@@ -19539,9 +19539,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "houthalen-helchteren",
-    title: "Eco bouwdroger huren in Houthalen-Helchteren | Vernast",
+    title: "Bouwdroger huren Houthalen-Helchteren, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Houthalen-Helchteren met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Houthalen-Helchteren? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Houthalen-Helchteren",
     kicker: "Houthalen-Helchteren · levering op uw werf",
     rit: { afstand: "circa 80 km", tijd: "ongeveer een uur" },
@@ -19616,9 +19616,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "leopoldsburg",
-    title: "Eco bouwdroger huren in Leopoldsburg | Vernast",
+    title: "Bouwdroger huren Leopoldsburg, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Leopoldsburg met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Leopoldsburg? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Leopoldsburg",
     kicker: "Leopoldsburg · levering op uw werf",
     rit: { afstand: "circa 65 km", tijd: "ongeveer vijftig minuten" },
@@ -19693,9 +19693,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "hechtel-eksel",
-    title: "Eco bouwdroger huren in Hechtel-Eksel | Vernast",
+    title: "Bouwdroger huren Hechtel-Eksel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hechtel-Eksel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Hechtel-Eksel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Hechtel-Eksel",
     kicker: "Hechtel-Eksel · levering op uw werf",
     rit: { afstand: "circa 80 km", tijd: "ongeveer een uur" },
@@ -19770,9 +19770,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "lommel",
-    title: "Eco bouwdroger huren in Lommel | Vernast",
+    title: "Bouwdroger huren Lommel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lommel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Lommel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Lommel",
     kicker: "Lommel · levering op uw werf",
     rit: { afstand: "circa 75 km", tijd: "ongeveer een uur" },
@@ -19847,9 +19847,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "peer",
-    title: "Eco bouwdroger huren in Peer | Vernast",
+    title: "Bouwdroger huren Peer, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Peer met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Peer? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Peer",
     kicker: "Peer · levering op uw werf",
     rit: { afstand: "circa 85 km", tijd: "ongeveer een uur" },
@@ -19924,9 +19924,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "pelt",
-    title: "Eco bouwdroger huren in Pelt | Vernast",
+    title: "Bouwdroger huren Pelt, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Pelt met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Pelt? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Pelt",
     kicker: "Pelt · levering op uw werf",
     rit: { afstand: "circa 85 km", tijd: "ongeveer een uur" },
@@ -20001,9 +20001,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "hamont-achel",
-    title: "Eco bouwdroger huren in Hamont-Achel | Vernast",
+    title: "Bouwdroger huren Hamont-Achel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hamont-Achel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Hamont-Achel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Hamont-Achel",
     kicker: "Hamont-Achel · levering op uw werf",
     rit: { afstand: "circa 90 km", tijd: "ongeveer een uur en vijf minuten" },
@@ -20078,9 +20078,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "bocholt",
-    title: "Eco bouwdroger huren in Bocholt | Vernast",
+    title: "Bouwdroger huren Bocholt, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bocholt met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Bocholt? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Bocholt",
     kicker: "Bocholt · levering op uw werf",
     rit: { afstand: "circa 95 km", tijd: "ongeveer een uur en tien minuten" },
@@ -20155,9 +20155,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "bree",
-    title: "Eco bouwdroger huren in Bree | Vernast",
+    title: "Bouwdroger huren Bree, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bree met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Bree? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Bree",
     kicker: "Bree · levering op uw werf",
     rit: { afstand: "circa 95 km", tijd: "ongeveer een uur en tien minuten" },
@@ -20232,9 +20232,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "oudsbergen",
-    title: "Eco bouwdroger huren in Oudsbergen | Vernast",
+    title: "Bouwdroger huren Oudsbergen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Oudsbergen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Oudsbergen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Oudsbergen",
     kicker: "Oudsbergen · levering op uw werf",
     rit: { afstand: "circa 95 km", tijd: "ongeveer een uur en tien minuten" },
@@ -20309,9 +20309,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "as",
-    title: "Eco bouwdroger huren in As | Vernast",
+    title: "Bouwdroger huren As, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in As met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in As? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in As",
     kicker: "As · levering op uw werf",
     rit: { afstand: "circa 95 km", tijd: "ongeveer een uur en tien minuten" },
@@ -20386,9 +20386,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "maaseik",
-    title: "Eco bouwdroger huren in Maaseik | Vernast",
+    title: "Bouwdroger huren Maaseik, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Maaseik met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Maaseik? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Maaseik",
     kicker: "Maaseik · levering op uw werf",
     rit: { afstand: "circa 105 km", tijd: "ongeveer een uur en een kwartier" },
@@ -20463,9 +20463,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "kinrooi",
-    title: "Eco bouwdroger huren in Kinrooi | Vernast",
+    title: "Bouwdroger huren Kinrooi, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kinrooi met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Kinrooi? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Kinrooi",
     kicker: "Kinrooi · levering op uw werf",
     rit: { afstand: "circa 105 km", tijd: "ongeveer een uur en een kwartier" },
@@ -20540,9 +20540,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "dilsen-stokkem",
-    title: "Eco bouwdroger huren in Dilsen-Stokkem | Vernast",
+    title: "Bouwdroger huren Dilsen-Stokkem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Dilsen-Stokkem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Dilsen-Stokkem? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Dilsen-Stokkem",
     kicker: "Dilsen-Stokkem · levering op uw werf",
     rit: { afstand: "circa 105 km", tijd: "ongeveer een uur en een kwartier" },
@@ -20617,9 +20617,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "maasmechelen",
-    title: "Eco bouwdroger huren in Maasmechelen | Vernast",
+    title: "Bouwdroger huren Maasmechelen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Maasmechelen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Maasmechelen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Maasmechelen",
     kicker: "Maasmechelen · levering op uw werf",
     rit: { afstand: "circa 110 km", tijd: "ongeveer een uur en een kwartier" },
@@ -20694,9 +20694,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "lanaken",
-    title: "Eco bouwdroger huren in Lanaken | Vernast",
+    title: "Bouwdroger huren Lanaken, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lanaken met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Lanaken? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Lanaken",
     kicker: "Lanaken · levering op uw werf",
     rit: { afstand: "circa 110 km", tijd: "ongeveer een uur en twintig minuten" },
@@ -20771,9 +20771,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "sint-truiden",
-    title: "Eco bouwdroger huren in Sint-Truiden | Vernast",
+    title: "Bouwdroger huren Sint-Truiden, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sint-Truiden met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Sint-Truiden? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Sint-Truiden",
     kicker: "Sint-Truiden · levering op uw werf",
     rit: { afstand: "circa 85 km", tijd: "ongeveer een uur en vijf minuten" },
@@ -20848,9 +20848,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "tongeren-borgloon",
-    title: "Eco bouwdroger huren in Tongeren-Borgloon | Vernast",
+    title: "Bouwdroger huren Tongeren-Borgloon, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Tongeren-Borgloon met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Tongeren-Borgloon? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Tongeren-Borgloon",
     kicker: "Tongeren-Borgloon · levering op uw werf",
     rit: { afstand: "circa 105 km", tijd: "ongeveer een uur en een kwartier" },
@@ -20925,9 +20925,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "bilzen-hoeselt",
-    title: "Eco bouwdroger huren in Bilzen-Hoeselt | Vernast",
+    title: "Bouwdroger huren Bilzen-Hoeselt, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bilzen-Hoeselt met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Bilzen-Hoeselt? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Bilzen-Hoeselt",
     kicker: "Bilzen-Hoeselt · levering op uw werf",
     rit: { afstand: "circa 100 km", tijd: "ongeveer een uur en tien minuten" },
@@ -21002,9 +21002,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "riemst",
-    title: "Eco bouwdroger huren in Riemst | Vernast",
+    title: "Bouwdroger huren Riemst, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Riemst met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Riemst? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Riemst",
     kicker: "Riemst · levering op uw werf",
     rit: { afstand: "circa 115 km", tijd: "ongeveer een uur en twintig minuten" },
@@ -21079,9 +21079,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "wellen",
-    title: "Eco bouwdroger huren in Wellen | Vernast",
+    title: "Bouwdroger huren Wellen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Wellen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Wellen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Wellen",
     kicker: "Wellen · levering op uw werf",
     rit: { afstand: "circa 95 km", tijd: "ongeveer een uur en tien minuten" },
@@ -21156,9 +21156,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "heers",
-    title: "Eco bouwdroger huren in Heers | Vernast",
+    title: "Bouwdroger huren Heers, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Heers met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Heers? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Heers",
     kicker: "Heers · levering op uw werf",
     rit: { afstand: "circa 95 km", tijd: "ongeveer een uur en tien minuten" },
@@ -21233,9 +21233,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "gingelom",
-    title: "Eco bouwdroger huren in Gingelom | Vernast",
+    title: "Bouwdroger huren Gingelom, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Gingelom met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Gingelom? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Gingelom",
     kicker: "Gingelom · levering op uw werf",
     rit: { afstand: "circa 90 km", tijd: "ongeveer een uur en vijf minuten" },
@@ -21310,9 +21310,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "herstappe",
-    title: "Eco bouwdroger huren in Herstappe | Vernast",
+    title: "Bouwdroger huren Herstappe, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Herstappe met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Herstappe? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Herstappe",
     kicker: "Herstappe · levering op uw werf",
     rit: { afstand: "circa 110 km", tijd: "ongeveer een uur en een kwartier" },
@@ -21387,9 +21387,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "voeren",
-    title: "Eco bouwdroger huren in Voeren | Vernast",
+    title: "Bouwdroger huren Voeren, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Voeren met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Voeren? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Voeren",
     kicker: "Voeren · levering op uw werf",
     rit: { afstand: "circa 140 km", tijd: "ongeveer twee uur" },
@@ -21464,9 +21464,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "brussel-stad",
-    title: "Eco bouwdroger huren in Brussel-stad | Vernast",
+    title: "Bouwdroger huren Brussel stad en de Vijfhoek, Drooggarantie",
     description:
-      "Bouwdroger huren in Brussel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Brussel stad en de Vijfhoek? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Brussel stad en de Vijfhoek",
     kicker: "Brussel · levering op uw werf",
     rit: { afstand: "circa 45 km", tijd: "ongeveer veertig minuten" },
@@ -21541,9 +21541,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "schaarbeek",
-    title: "Eco bouwdroger huren in Schaarbeek | Vernast",
+    title: "Bouwdroger huren Schaarbeek, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Schaarbeek met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Schaarbeek? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Schaarbeek",
     kicker: "Schaarbeek · levering op uw werf",
     rit: { afstand: "circa 45 km", tijd: "ongeveer veertig minuten" },
@@ -21618,9 +21618,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "sint-joost-ten-node",
-    title: "Eco bouwdroger huren in Sint-Joost-ten-Node | Vernast",
+    title: "Bouwdroger huren Sint-Joost-ten-Node, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sint-Joost-ten-Node met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Sint-Joost-ten-Node? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Sint-Joost-ten-Node",
     kicker: "Sint-Joost-ten-Node · levering op uw werf",
     rit: { afstand: "circa 45 km", tijd: "ongeveer veertig minuten" },
@@ -21695,9 +21695,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "sint-gillis",
-    title: "Eco bouwdroger huren in Sint-Gillis | Vernast",
+    title: "Bouwdroger huren Sint-Gillis, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sint-Gillis met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Sint-Gillis? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Sint-Gillis",
     kicker: "Sint-Gillis · levering op uw werf",
     rit: { afstand: "circa 47 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -21772,9 +21772,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "elsene",
-    title: "Eco bouwdroger huren in Elsene | Vernast",
+    title: "Bouwdroger huren Elsene, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Elsene met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Elsene? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Elsene",
     kicker: "Elsene · levering op uw werf",
     rit: { afstand: "circa 48 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -21849,9 +21849,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "etterbeek",
-    title: "Eco bouwdroger huren in Etterbeek | Vernast",
+    title: "Bouwdroger huren Etterbeek, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Etterbeek met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Etterbeek? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Etterbeek",
     kicker: "Etterbeek · levering op uw werf",
     rit: { afstand: "circa 48 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -21926,9 +21926,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "anderlecht",
-    title: "Eco bouwdroger huren in Anderlecht | Vernast",
+    title: "Bouwdroger huren Anderlecht, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Anderlecht met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Anderlecht? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Anderlecht",
     kicker: "Anderlecht · levering op uw werf",
     rit: { afstand: "circa 45 km", tijd: "ongeveer veertig minuten" },
@@ -22003,9 +22003,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "sint-jans-molenbeek",
-    title: "Eco bouwdroger huren in Molenbeek | Vernast",
+    title: "Bouwdroger huren Sint-Jans-Molenbeek, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sint-Jans-Molenbeek met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Sint-Jans-Molenbeek? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Sint-Jans-Molenbeek",
     kicker: "Sint-Jans-Molenbeek · levering op uw werf",
     rit: { afstand: "circa 44 km", tijd: "ongeveer veertig minuten" },
@@ -22080,9 +22080,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "koekelberg",
-    title: "Eco bouwdroger huren in Koekelberg | Vernast",
+    title: "Bouwdroger huren Koekelberg, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Koekelberg met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Koekelberg? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Koekelberg",
     kicker: "Koekelberg · levering op uw werf",
     rit: { afstand: "circa 43 km", tijd: "ongeveer veertig minuten" },
@@ -22157,9 +22157,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "ganshoren",
-    title: "Eco bouwdroger huren in Ganshoren | Vernast",
+    title: "Bouwdroger huren Ganshoren, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ganshoren met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Ganshoren? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Ganshoren",
     kicker: "Ganshoren · levering op uw werf",
     rit: { afstand: "circa 42 km", tijd: "ongeveer veertig minuten" },
@@ -22234,9 +22234,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "jette",
-    title: "Eco bouwdroger huren in Jette | Vernast",
+    title: "Bouwdroger huren Jette, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Jette met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Jette? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Jette",
     kicker: "Jette · levering op uw werf",
     rit: { afstand: "circa 41 km", tijd: "ongeveer vijfendertig minuten" },
@@ -22311,9 +22311,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "sint-agatha-berchem",
-    title: "Eco bouwdroger huren in Sint-Agatha-Berchem | Vernast",
+    title: "Bouwdroger huren Sint-Agatha-Berchem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sint-Agatha-Berchem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Sint-Agatha-Berchem? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Sint-Agatha-Berchem",
     kicker: "Sint-Agatha-Berchem · levering op uw werf",
     rit: { afstand: "circa 43 km", tijd: "ongeveer veertig minuten" },
@@ -22388,9 +22388,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "vorst",
-    title: "Eco bouwdroger huren in Vorst | Vernast",
+    title: "Bouwdroger huren Vorst, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Vorst met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Vorst? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Vorst",
     kicker: "Vorst · levering op uw werf",
     rit: { afstand: "circa 48 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -22465,9 +22465,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "ukkel",
-    title: "Eco bouwdroger huren in Ukkel | Vernast",
+    title: "Bouwdroger huren Ukkel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ukkel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Ukkel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Ukkel",
     kicker: "Ukkel · levering op uw werf",
     rit: { afstand: "circa 50 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -22542,9 +22542,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "watermaal-bosvoorde",
-    title: "Eco bouwdroger huren in Watermaal-Bosvoorde | Vernast",
+    title: "Bouwdroger huren Watermaal-Bosvoorde, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Watermaal-Bosvoorde met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Watermaal-Bosvoorde? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Watermaal-Bosvoorde",
     kicker: "Watermaal-Bosvoorde · levering op uw werf",
     rit: { afstand: "circa 52 km", tijd: "ongeveer vijftig minuten" },
@@ -22619,9 +22619,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "oudergem",
-    title: "Eco bouwdroger huren in Oudergem | Vernast",
+    title: "Bouwdroger huren Oudergem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Oudergem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Oudergem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Oudergem",
     kicker: "Oudergem · levering op uw werf",
     rit: { afstand: "circa 52 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -22696,9 +22696,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "sint-pieters-woluwe",
-    title: "Eco bouwdroger huren in Sint-Pieters-Woluwe | Vernast",
+    title: "Bouwdroger huren Sint-Pieters-Woluwe, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sint-Pieters-Woluwe met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Sint-Pieters-Woluwe? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Sint-Pieters-Woluwe",
     kicker: "Sint-Pieters-Woluwe · levering op uw werf",
     rit: { afstand: "circa 50 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -22773,9 +22773,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "sint-lambrechts-woluwe",
-    title: "Eco bouwdroger huren in Sint-Lambrechts-Woluwe | Vernast",
+    title: "Bouwdroger huren Sint-Lambrechts-Woluwe, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sint-Lambrechts-Woluwe met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Sint-Lambrechts-Woluwe? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Sint-Lambrechts-Woluwe",
     kicker: "Sint-Lambrechts-Woluwe · levering op uw werf",
     rit: { afstand: "circa 48 km", tijd: "ongeveer vijfenveertig minuten" },
@@ -22850,9 +22850,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "evere",
-    title: "Eco bouwdroger huren in Evere | Vernast",
+    title: "Bouwdroger huren Evere, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Evere met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Evere? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Evere",
     kicker: "Evere · levering op uw werf",
     rit: { afstand: "circa 43 km", tijd: "ongeveer veertig minuten" },
@@ -22925,9 +22925,9 @@ const G: Gemeente[] = [
   },
   {
     slug: "aartselaar",
-    title: "Eco bouwdroger huren in Aartselaar - ons magazijn | Vernast",
+    title: "Bouwdroger huren Aartselaar, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Aartselaar met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Aartselaar? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Aartselaar",
     kicker: "Aartselaar · levering op uw werf",
     rit: { afstand: "0 km", tijd: "we staan hier zelf" },
@@ -23000,9 +23000,9 @@ const G: Gemeente[] = [
   },
   {
     slug: "mechelen",
-    title: "Eco bouwdroger huren in Mechelen - binnen 24 uur | Vernast",
+    title: "Bouwdroger huren Mechelen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Mechelen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Mechelen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Mechelen",
     kicker: "Mechelen · levering op uw werf",
     rit: { afstand: "circa 20 km", tijd: "ongeveer een halfuur" },
@@ -23075,9 +23075,9 @@ const G: Gemeente[] = [
   },
   {
     slug: "turnhout",
-    title: "Eco bouwdroger huren in Turnhout en de Kempen | Vernast",
+    title: "Bouwdroger huren Turnhout, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Turnhout met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Turnhout? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Turnhout",
     kicker: "Turnhout · levering op uw werf",
     rit: { afstand: "circa 55 km", tijd: "ongeveer vijftig minuten" },
@@ -23150,9 +23150,9 @@ const G: Gemeente[] = [
   },
   {
     slug: "lier",
-    title: "Eco bouwdroger huren in Lier - geleverd in 24 u | Vernast",
+    title: "Bouwdroger huren Lier, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lier met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Lier? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Lier",
     kicker: "Lier · levering op uw werf",
     rit: { afstand: "circa 20 km", tijd: "ongeveer een halfuur" },
@@ -23225,9 +23225,9 @@ const G: Gemeente[] = [
   },
   {
     slug: "boom",
-    title: "Eco bouwdroger huren in Boom en de Rupelstreek | Vernast",
+    title: "Bouwdroger huren Boom, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Boom met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Boom? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Boom",
     kicker: "Boom · levering op uw werf",
     rit: { afstand: "circa 7 km", tijd: "ongeveer een kwartier" },
@@ -23300,9 +23300,9 @@ const G: Gemeente[] = [
   },
   {
     slug: "kontich",
-    title: "Eco bouwdroger huren in Kontich - op 10 minuten | Vernast",
+    title: "Bouwdroger huren Kontich, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kontich met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Kontich? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Kontich",
     kicker: "Kontich · levering op uw werf",
     rit: { afstand: "circa 5 km", tijd: "ongeveer tien minuten" },
@@ -23375,9 +23375,9 @@ const G: Gemeente[] = [
   },
   {
     slug: "geel",
-    title: "Eco bouwdroger huren in Geel - Kempense werven | Vernast",
+    title: "Bouwdroger huren Geel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Geel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Geel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Geel",
     kicker: "Geel · levering op uw werf",
     rit: { afstand: "circa 50 km", tijd: "ongeveer drie kwartier" },
@@ -23450,9 +23450,9 @@ const G: Gemeente[] = [
   },
   {
     slug: "mol",
-    title: "Eco bouwdroger huren in Mol - levering in 24 u | Vernast",
+    title: "Bouwdroger huren Mol, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Mol met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Mol? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Mol",
     kicker: "Mol · levering op uw werf",
     rit: { afstand: "circa 60 km", tijd: "ongeveer een uur" },
@@ -23525,9 +23525,9 @@ const G: Gemeente[] = [
   },
   {
     slug: "herentals",
-    title: "Eco bouwdroger huren in Herentals en omgeving | Vernast",
+    title: "Bouwdroger huren Herentals, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Herentals met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Herentals? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Herentals",
     kicker: "Herentals · levering op uw werf",
     rit: { afstand: "circa 40 km", tijd: "ongeveer veertig minuten" },
@@ -23600,9 +23600,9 @@ const G: Gemeente[] = [
   },
   {
     slug: "heist-op-den-berg",
-    title: "Eco bouwdroger huren in Heist-op-den-Berg | Vernast",
+    title: "Bouwdroger huren Heist-op-den-Berg, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Heist-op-den-Berg met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Heist-op-den-Berg? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Heist-op-den-Berg",
     kicker: "Heist-op-den-Berg · levering op uw werf",
     rit: { afstand: "circa 35 km", tijd: "ongeveer veertig minuten" },
@@ -23675,9 +23675,9 @@ const G: Gemeente[] = [
   },
   {
     slug: "brasschaat",
-    title: "Eco bouwdroger huren in Brasschaat en de noordrand | Vernast",
+    title: "Bouwdroger huren Brasschaat, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Brasschaat met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Brasschaat? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Brasschaat",
     kicker: "Brasschaat · levering op uw werf",
     rit: { afstand: "circa 22 km", tijd: "ongeveer een halfuur" },
@@ -23750,9 +23750,9 @@ const G: Gemeente[] = [
   },
   {
     slug: "schoten",
-    title: "Eco bouwdroger huren in Schoten - binnen 24 uur | Vernast",
+    title: "Bouwdroger huren Schoten, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Schoten met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Schoten? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Schoten",
     kicker: "Schoten · levering op uw werf",
     rit: { afstand: "circa 20 km", tijd: "ongeveer een halfuur" },
@@ -23825,9 +23825,9 @@ const G: Gemeente[] = [
   },
   {
     slug: "wilrijk",
-    title: "Eco bouwdroger huren in Wilrijk - op 15 minuten | Vernast",
+    title: "Bouwdroger huren Wilrijk, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Wilrijk met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Wilrijk? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Wilrijk",
     kicker: "Wilrijk · levering op uw werf",
     rit: { afstand: "circa 7 km", tijd: "ongeveer een kwartier" },
@@ -23900,9 +23900,9 @@ const G: Gemeente[] = [
   },
   {
     slug: "edegem",
-    title: "Eco bouwdroger huren in Edegem - op 10 minuten | Vernast",
+    title: "Bouwdroger huren Edegem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Edegem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Edegem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Edegem",
     kicker: "Edegem · levering op uw werf",
     rit: { afstand: "circa 5 km", tijd: "ongeveer tien minuten" },
@@ -23975,9 +23975,9 @@ const G: Gemeente[] = [
   },
   {
     slug: "duffel",
-    title: "Eco bouwdroger huren in Duffel aan de Nete | Vernast",
+    title: "Bouwdroger huren Duffel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Duffel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Duffel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Duffel",
     kicker: "Duffel · levering op uw werf",
     rit: { afstand: "circa 15 km", tijd: "ongeveer twintig minuten" },
@@ -24050,9 +24050,9 @@ const G: Gemeente[] = [
   },
   {
     slug: "mortsel",
-    title: "Eco bouwdroger huren in Mortsel - binnen 24 uur | Vernast",
+    title: "Bouwdroger huren Mortsel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Mortsel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Mortsel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Mortsel",
     kicker: "Mortsel · levering op uw werf",
     rit: { afstand: "circa 9 km", tijd: "ongeveer een kwartier" },
@@ -24126,9 +24126,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "tubeke",
-    title: "Eco bouwdroger huren in Tubeke | Vernast",
+    title: "Bouwdroger huren Tubeke, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Tubeke met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Tubeke? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Tubeke",
     kicker: "Tubeke · levering op afspraak",
     rit: { afstand: "circa 55 km", tijd: "ongeveer vijftig minuten" },
@@ -24198,9 +24198,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "rebecq",
-    title: "Eco bouwdroger huren in Rebecq | Vernast",
+    title: "Bouwdroger huren Rebecq, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Rebecq met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Rebecq? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Rebecq",
     kicker: "Rebecq · levering op afspraak",
     rit: { afstand: "circa 65 km", tijd: "bijna een uur" },
@@ -24270,9 +24270,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "kasteelbrakel",
-    title: "Eco bouwdroger huren in Kasteelbrakel | Vernast",
+    title: "Bouwdroger huren Kasteelbrakel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kasteelbrakel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Kasteelbrakel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Kasteelbrakel",
     kicker: "Kasteelbrakel · levering op afspraak",
     rit: { afstand: "circa 55 km", tijd: "ongeveer vijftig minuten" },
@@ -24342,9 +24342,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "itter",
-    title: "Eco bouwdroger huren in Itter | Vernast",
+    title: "Bouwdroger huren Itter, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Itter met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Itter? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Itter",
     kicker: "Itter · levering op afspraak",
     rit: { afstand: "circa 65 km", tijd: "bijna een uur" },
@@ -24414,9 +24414,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "eigenbrakel",
-    title: "Eco bouwdroger huren in Eigenbrakel | Vernast",
+    title: "Bouwdroger huren Eigenbrakel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Eigenbrakel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Eigenbrakel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Eigenbrakel",
     kicker: "Eigenbrakel · levering op afspraak",
     rit: { afstand: "circa 60 km", tijd: "ongeveer vijftig minuten" },
@@ -24486,9 +24486,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "waterloo",
-    title: "Eco bouwdroger huren in Waterloo | Vernast",
+    title: "Bouwdroger huren Waterloo, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Waterloo met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Waterloo? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Waterloo",
     kicker: "Waterloo · levering op afspraak",
     rit: { afstand: "circa 55 km", tijd: "ongeveer vijftig minuten" },
@@ -24558,9 +24558,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "nijvel",
-    title: "Eco bouwdroger huren in Nijvel | Vernast",
+    title: "Bouwdroger huren Nijvel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Nijvel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Nijvel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Nijvel",
     kicker: "Nijvel · levering op afspraak",
     rit: { afstand: "circa 70 km", tijd: "ongeveer een uur" },
@@ -24630,9 +24630,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "genepien",
-    title: "Eco bouwdroger huren in Genepiën | Vernast",
+    title: "Bouwdroger huren Genepiën, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Genepiën met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Genepiën? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Genepiën",
     kicker: "Genepiën · levering op afspraak",
     rit: { afstand: "circa 70 km", tijd: "ongeveer een uur" },
@@ -24702,9 +24702,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "lasne",
-    title: "Eco bouwdroger huren in Lasne | Vernast",
+    title: "Bouwdroger huren Lasne, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lasne met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Lasne? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Lasne",
     kicker: "Lasne · levering op afspraak",
     rit: { afstand: "circa 60 km", tijd: "bijna een uur" },
@@ -24773,9 +24773,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "terhulpen",
-    title: "Eco bouwdroger huren in Terhulpen | Vernast",
+    title: "Bouwdroger huren Terhulpen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Terhulpen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Terhulpen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Terhulpen",
     kicker: "Terhulpen · levering op afspraak",
     rit: { afstand: "circa 55 km", tijd: "ongeveer vijftig minuten" },
@@ -24845,9 +24845,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "rixensart",
-    title: "Eco bouwdroger huren in Rixensart | Vernast",
+    title: "Bouwdroger huren Rixensart, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Rixensart, Genval of Rosières met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket, levering inbegrepen.",
+      "Bouwdroger huren in Rixensart? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Rixensart",
     kicker: "Rixensart · levering op afspraak",
     rit: { afstand: "circa 58 km", tijd: "ongeveer vijftig minuten" },
@@ -24917,9 +24917,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "waver",
-    title: "Eco bouwdroger huren in Waver | Vernast",
+    title: "Bouwdroger huren Waver, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Waver met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Waver? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Waver",
     kicker: "Waver · levering op afspraak",
     rit: { afstand: "circa 62 km", tijd: "ongeveer vijftig minuten" },
@@ -24989,9 +24989,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "ottignies-louvain-la-neuve",
-    title: "Eco bouwdroger huren in Ottignies-Louvain-la-Neuve | Vernast",
+    title: "Bouwdroger huren Ottignies-Louvain-la-Neuve, Drooggarantie",
     description:
-      "Bouwdroger huren in Ottignies-Louvain-la-Neuve met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Ottignies-Louvain-la-Neuve? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Ottignies-Louvain-la-Neuve",
     kicker: "Ottignies-Louvain-la-Neuve · levering op afspraak",
     rit: { afstand: "circa 68 km", tijd: "ongeveer een uur" },
@@ -25061,9 +25061,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "court-saint-etienne",
-    title: "Eco bouwdroger huren in Court-Saint-Étienne | Vernast",
+    title: "Bouwdroger huren Court-Saint-Étienne, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Court-Saint-Étienne met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Court-Saint-Étienne? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Court-Saint-Étienne",
     kicker: "Court-Saint-Étienne · levering op afspraak",
     rit: { afstand: "circa 72 km", tijd: "ongeveer een uur" },
@@ -25133,9 +25133,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "mont-saint-guibert",
-    title: "Eco bouwdroger huren in Mont-Saint-Guibert | Vernast",
+    title: "Bouwdroger huren Mont-Saint-Guibert, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Mont-Saint-Guibert voor uw woning of bedrijfsruimte met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket, levering inbegrepen.",
+      "Bouwdroger huren in Mont-Saint-Guibert? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Mont-Saint-Guibert",
     kicker: "Mont-Saint-Guibert · levering op afspraak",
     rit: { afstand: "circa 72 km", tijd: "ongeveer een uur" },
@@ -25205,9 +25205,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "villers-la-ville",
-    title: "Eco bouwdroger huren in Villers-la-Ville | Vernast",
+    title: "Bouwdroger huren Villers-la-Ville, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Villers-la-Ville met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Villers-la-Ville? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Villers-la-Ville",
     kicker: "Villers-la-Ville · levering op afspraak",
     rit: { afstand: "circa 78 km", tijd: "iets meer dan een uur" },
@@ -25277,9 +25277,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "chastre",
-    title: "Eco bouwdroger huren in Chastre | Vernast",
+    title: "Bouwdroger huren Chastre, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Chastre met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Chastre? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Chastre",
     kicker: "Chastre · levering op afspraak",
     rit: { afstand: "circa 80 km", tijd: "iets meer dan een uur" },
@@ -25349,9 +25349,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "walhain",
-    title: "Eco bouwdroger huren in Walhain | Vernast",
+    title: "Bouwdroger huren Walhain, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Walhain met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Walhain? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Walhain",
     kicker: "Walhain · levering op afspraak",
     rit: { afstand: "circa 78 km", tijd: "ongeveer een uur" },
@@ -25420,9 +25420,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "graven",
-    title: "Eco bouwdroger huren in Graven | Vernast",
+    title: "Bouwdroger huren Graven, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Graven met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Graven? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Graven",
     kicker: "Waals-Brabant · valleien van Dijle en Train",
     rit: { afstand: "circa 60 km", tijd: "ongeveer een uur" },
@@ -25488,9 +25488,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "chaumont-gistoux",
-    title: "Eco bouwdroger huren in Chaumont-Gistoux | Vernast",
+    title: "Bouwdroger huren Chaumont-Gistoux, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Chaumont-Gistoux met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Chaumont-Gistoux? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Chaumont-Gistoux",
     kicker: "Waals-Brabant · ten oosten van Waver",
     rit: { afstand: "circa 65 km", tijd: "ongeveer een uur" },
@@ -25556,9 +25556,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "bevekom",
-    title: "Eco bouwdroger huren in Bevekom | Vernast",
+    title: "Bouwdroger huren Bevekom, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bevekom met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Bevekom? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Bevekom",
     kicker: "Waals-Brabant · aan de taalgrens",
     rit: { afstand: "circa 60 km", tijd: "ongeveer een uur" },
@@ -25624,9 +25624,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "incourt",
-    title: "Eco bouwdroger huren in Incourt | Vernast",
+    title: "Bouwdroger huren Incourt, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Incourt met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Incourt? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Incourt",
     kicker: "Waals-Brabant · landelijke dorpen",
     rit: { afstand: "circa 70 km", tijd: "ruim een uur" },
@@ -25692,9 +25692,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "perwijs",
-    title: "Eco bouwdroger huren in Perwijs | Vernast",
+    title: "Bouwdroger huren Perwijs, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Perwijs met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Perwijs? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Perwijs",
     kicker: "Waals-Brabant · centrum en dorpen",
     rit: { afstand: "circa 75 km", tijd: "ruim een uur" },
@@ -25760,9 +25760,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "ramillies",
-    title: "Eco bouwdroger huren in Ramillies | Vernast",
+    title: "Bouwdroger huren Ramillies, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ramillies met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Ramillies? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Ramillies",
     kicker: "Waals-Brabant · open landbouwstreek",
     rit: { afstand: "circa 85 km", tijd: "ongeveer vijf kwartier" },
@@ -25828,9 +25828,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "geldenaken",
-    title: "Eco bouwdroger huren in Geldenaken | Vernast",
+    title: "Bouwdroger huren Geldenaken, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Geldenaken met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Geldenaken? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Geldenaken",
     kicker: "Waals-Brabant · stadje aan de Grote Gete",
     rit: { afstand: "circa 72 km", tijd: "ongeveer een uur" },
@@ -25896,9 +25896,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "orp-jauche",
-    title: "Eco bouwdroger huren in Orp-Jauche | Vernast",
+    title: "Bouwdroger huren Orp-Jauche, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Orp-Jauche met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Orp-Jauche? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Orp-Jauche",
     kicker: "Waals-Brabant · vallei van de Kleine Gete",
     rit: { afstand: "circa 85 km", tijd: "ongeveer vijf kwartier" },
@@ -25964,9 +25964,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "helecine",
-    title: "Eco bouwdroger huren in Hélécine | Vernast",
+    title: "Bouwdroger huren Hélécine, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hélécine met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Hélécine? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Hélécine",
     kicker: "Waals-Brabant · aan de taalgrens bij Tienen",
     rit: { afstand: "circa 75 km", tijd: "ruim een uur" },
@@ -26031,9 +26031,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "s-gravenbrakel",
-    title: "Eco bouwdroger huren in 's-Gravenbrakel | Vernast",
+    title: "Bouwdroger huren 's-Gravenbrakel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in 's-Gravenbrakel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in 's-Gravenbrakel? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in 's-Gravenbrakel",
     kicker: "Henegouwen · het hellend vlak van Ronquières",
     rit: { afstand: "circa 75 km", tijd: "ongeveer een uur" },
@@ -26088,9 +26088,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "le-roeulx",
-    title: "Eco bouwdroger huren in Le Rœulx | Vernast",
+    title: "Bouwdroger huren Le Rœulx, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Le Rœulx, Thieu of Mignault met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Le Rœulx? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Le Rœulx",
     kicker: "Henegouwen · het stadje van de Croÿ en de lift van Thieu",
     rit: { afstand: "circa 90 km", tijd: "ruim een uur" },
@@ -26145,9 +26145,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "manage",
-    title: "Eco bouwdroger huren in Manage | Vernast",
+    title: "Bouwdroger huren Manage, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Manage, Fayt-lez-Manage, La Hestre of Bois-d'Haine met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket, levering inbegrepen.",
+      "Bouwdroger huren in Manage? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Manage",
     kicker: "Henegouwen · spoorknoop in de Centrumstreek",
     rit: { afstand: "circa 85 km", tijd: "ruim een uur" },
@@ -26202,9 +26202,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "seneffe",
-    title: "Eco bouwdroger huren in Seneffe | Vernast",
+    title: "Bouwdroger huren Seneffe, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Seneffe, Feluy, Arquennes of Familleureux met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket, levering inbegrepen.",
+      "Bouwdroger huren in Seneffe? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Seneffe",
     kicker: "Henegouwen · kasteel, kanalen en hardsteen van Feluy",
     rit: { afstand: "circa 80 km", tijd: "ongeveer een uur" },
@@ -26259,9 +26259,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "zinnik",
-    title: "Eco bouwdroger huren in Zinnik | Vernast",
+    title: "Bouwdroger huren Zinnik, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zinnik (Soignies) of Casteau met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Zinnik? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Zinnik",
     kicker: "Henegouwen · de stad van de blauwe hardsteen",
     rit: { afstand: "circa 80 km", tijd: "ongeveer een uur" },
@@ -26316,9 +26316,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "ecaussinnes",
-    title: "Eco bouwdroger huren in Écaussinnes | Vernast",
+    title: "Bouwdroger huren Écaussinnes, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Écaussinnes of Marche-lez-Écaussinnes met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket, levering inbegrepen.",
+      "Bouwdroger huren in Écaussinnes? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Écaussinnes",
     kicker: "Henegouwen · groeven en de burcht van Lalaing",
     rit: { afstand: "circa 80 km", tijd: "ongeveer een uur" },
@@ -26373,9 +26373,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "binche",
-    title: "Eco bouwdroger huren in Binche | Vernast",
+    title: "Bouwdroger huren Binche, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Binche met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Binche? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Binche",
     kicker: "Henegouwen · de stad van de Gilles",
     rit: { afstand: "circa 100 km", tijd: "ruim een uur" },
@@ -26430,9 +26430,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "estinnes",
-    title: "Eco bouwdroger huren in Estinnes | Vernast",
+    title: "Bouwdroger huren Estinnes, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Estinnes, Haulchin, Rouveroy of Vellereille met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket, levering inbegrepen.",
+      "Bouwdroger huren in Estinnes? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Estinnes",
     kicker: "Henegouwen · hoeves op het open plateau",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -26487,9 +26487,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "la-louviere",
-    title: "Eco bouwdroger huren in La Louvière | Vernast",
+    title: "Bouwdroger huren La Louvière, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in La Louvière, Houdeng of Strépy-Bracquegnies met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket, levering inbegrepen.",
+      "Bouwdroger huren in La Louvière? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in La Louvière",
     kicker: "Henegouwen · scheepsliften en mijnwijken",
     rit: { afstand: "circa 90 km", tijd: "ruim een uur" },
@@ -26544,9 +26544,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "morlanwelz",
-    title: "Eco bouwdroger huren in Morlanwelz | Vernast",
+    title: "Bouwdroger huren Morlanwelz, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Morlanwelz, Carnières of Mont-Sainte-Aldegonde met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket, levering inbegrepen.",
+      "Bouwdroger huren in Morlanwelz? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Morlanwelz",
     kicker: "Henegouwen · het domein van Mariemont",
     rit: { afstand: "circa 95 km", tijd: "ruim een uur" },
@@ -26601,9 +26601,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "charleroi",
-    title: "Eco bouwdroger huren in Charleroi | Vernast",
+    title: "Bouwdroger huren Charleroi, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Charleroi met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Charleroi? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Charleroi",
     kicker: "Henegouwen · de stad aan de Samber",
     rit: { afstand: "circa 95 km", tijd: "ruim een uur" },
@@ -26658,9 +26658,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "chatelet",
-    title: "Eco bouwdroger huren in Châtelet | Vernast",
+    title: "Bouwdroger huren Châtelet, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Châtelet met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Châtelet? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Châtelet",
     kicker: "Henegouwen · twee oevers van de Samber",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -26715,9 +26715,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "courcelles",
-    title: "Eco bouwdroger huren in Courcelles | Vernast",
+    title: "Bouwdroger huren Courcelles, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Courcelles met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Courcelles? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Courcelles",
     kicker: "Henegouwen · het westen van het bekken",
     rit: { afstand: "circa 95 km", tijd: "ruim een uur" },
@@ -26772,9 +26772,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "fleurus",
-    title: "Eco bouwdroger huren in Fleurus | Vernast",
+    title: "Bouwdroger huren Fleurus, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Fleurus met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Fleurus? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Fleurus",
     kicker: "Henegouwen · tussen bekken en leemplateau",
     rit: { afstand: "circa 100 km", tijd: "ruim een uur" },
@@ -26829,9 +26829,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "farciennes",
-    title: "Eco bouwdroger huren in Farciennes | Vernast",
+    title: "Bouwdroger huren Farciennes, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Farciennes met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Farciennes? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Farciennes",
     kicker: "Henegouwen · een mijngemeente aan de Samber",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -26886,9 +26886,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "aiseau-presles",
-    title: "Eco bouwdroger huren in Aiseau-Presles | Vernast",
+    title: "Bouwdroger huren Aiseau-Presles, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Aiseau-Presles met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Aiseau-Presles? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Aiseau-Presles",
     kicker: "Henegouwen · waar het bekken overgaat in het groen",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -26943,9 +26943,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "chapelle-lez-herlaimont",
-    title: "Eco bouwdroger huren in Chapelle-lez-Herlaimont | Vernast",
+    title: "Bouwdroger huren Chapelle-lez-Herlaimont, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Chapelle-lez-Herlaimont met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Chapelle-lez-Herlaimont? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Chapelle-lez-Herlaimont",
     kicker: "Henegouwen · tussen Centre en Charleroi",
     rit: { afstand: "circa 90 km", tijd: "ruim een uur" },
@@ -27000,9 +27000,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "fontaine-l-eveque",
-    title: "Eco bouwdroger huren in Fontaine-l'Évêque | Vernast",
+    title: "Bouwdroger huren Fontaine-l'Évêque, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Fontaine-l'Évêque met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Fontaine-l'Évêque? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Fontaine-l'Évêque",
     kicker: "Henegouwen · westrand van Charleroi",
     rit: { afstand: "circa 100 km", tijd: "ruim een uur" },
@@ -27057,9 +27057,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "gerpinnes",
-    title: "Eco bouwdroger huren in Gerpinnes | Vernast",
+    title: "Bouwdroger huren Gerpinnes, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Gerpinnes met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Gerpinnes? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Gerpinnes",
     kicker: "Henegouwen · Entre-Sambre-et-Meuse",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -27114,9 +27114,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "les-bons-villers",
-    title: "Eco bouwdroger huren in Les Bons Villers | Vernast",
+    title: "Bouwdroger huren Les Bons Villers, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Les Bons Villers met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Les Bons Villers? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Les Bons Villers",
     kicker: "Henegouwen · landbouwdorpen boven Charleroi",
     rit: { afstand: "circa 85 km", tijd: "ongeveer een uur" },
@@ -27171,9 +27171,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "montigny-le-tilleul",
-    title: "Eco bouwdroger huren in Montigny-le-Tilleul | Vernast",
+    title: "Bouwdroger huren Montigny-le-Tilleul, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Montigny-le-Tilleul met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Montigny-le-Tilleul? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Montigny-le-Tilleul",
     kicker: "Henegouwen · tussen Samber en Heure",
     rit: { afstand: "circa 100 km", tijd: "ruim een uur" },
@@ -27228,9 +27228,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "pont-a-celles",
-    title: "Eco bouwdroger huren in Pont-à-Celles | Vernast",
+    title: "Bouwdroger huren Pont-à-Celles, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Pont-à-Celles met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Pont-à-Celles? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Pont-à-Celles",
     kicker: "Henegouwen · langs het kanaal Charleroi-Brussel",
     rit: { afstand: "circa 80 km", tijd: "ongeveer een uur" },
@@ -27285,9 +27285,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "anderlues",
-    title: "Eco bouwdroger huren in Anderlues | Vernast",
+    title: "Bouwdroger huren Anderlues, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Anderlues met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Anderlues? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Anderlues",
     kicker: "Henegouwen · tussen Binche en Charleroi",
     rit: { afstand: "circa 100 km", tijd: "ruim een uur" },
@@ -27342,9 +27342,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "bergen",
-    title: "Eco bouwdroger huren in Bergen | Vernast",
+    title: "Bouwdroger huren Bergen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bergen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Bergen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Bergen",
     kicker: "Henegouwen · de provinciehoofdstad",
     rit: { afstand: "circa 100 km", tijd: "ruim een uur" },
@@ -27399,9 +27399,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "jurbeke",
-    title: "Eco bouwdroger huren in Jurbeke | Vernast",
+    title: "Bouwdroger huren Jurbeke, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Jurbeke met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Jurbeke? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Jurbeke",
     kicker: "Henegouwen · net ten noorden van Bergen",
     rit: { afstand: "circa 90 km", tijd: "ongeveer een uur" },
@@ -27456,9 +27456,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "quevy",
-    title: "Eco bouwdroger huren in Quévy | Vernast",
+    title: "Bouwdroger huren Quévy, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Quévy met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Quévy? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Quévy",
     kicker: "Henegouwen · landelijk, tegen de Franse grens",
     rit: { afstand: "circa 115 km", tijd: "ruim een uur" },
@@ -27513,9 +27513,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "frameries",
-    title: "Eco bouwdroger huren in Frameries | Vernast",
+    title: "Bouwdroger huren Frameries, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Frameries met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Frameries? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Frameries",
     kicker: "Henegouwen · de Borinage, ten zuidwesten van Bergen",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -27570,9 +27570,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "quaregnon",
-    title: "Eco bouwdroger huren in Quaregnon | Vernast",
+    title: "Bouwdroger huren Quaregnon, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Quaregnon met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Quaregnon? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Quaregnon",
     kicker: "Henegouwen · de Borinage, aan de Haine",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -27627,9 +27627,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "saint-ghislain",
-    title: "Eco bouwdroger huren in Saint-Ghislain | Vernast",
+    title: "Bouwdroger huren Saint-Ghislain, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Saint-Ghislain met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Saint-Ghislain? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Saint-Ghislain",
     kicker: "Henegouwen · de Haine-vallei en het kanaal",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -27684,9 +27684,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "lens",
-    title: "Eco bouwdroger huren in Lens | Vernast",
+    title: "Bouwdroger huren Lens, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lens met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Lens? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Lens",
     kicker: "Henegouwen · landelijk, tussen Aat en Bergen",
     rit: { afstand: "circa 95 km", tijd: "ongeveer een uur" },
@@ -27741,9 +27741,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "boussu",
-    title: "Eco bouwdroger huren in Boussu | Vernast",
+    title: "Bouwdroger huren Boussu, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Boussu of Hornu met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Boussu? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Boussu",
     kicker: "Henegouwen · Borinage, Grand-Hornu en de Haine",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -27798,9 +27798,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "colfontaine",
-    title: "Eco bouwdroger huren in Colfontaine | Vernast",
+    title: "Bouwdroger huren Colfontaine, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Colfontaine met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Colfontaine? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Colfontaine",
     kicker: "Henegouwen · Pâturages, Wasmes en Warquignies",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -27855,9 +27855,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "dour",
-    title: "Eco bouwdroger huren in Dour | Vernast",
+    title: "Bouwdroger huren Dour, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Dour met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Dour? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Dour",
     kicker: "Henegouwen · mijnstreek tegen de Franse grens",
     rit: { afstand: "circa 115 km", tijd: "ruim een uur" },
@@ -27912,9 +27912,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "hensies",
-    title: "Eco bouwdroger huren in Hensies | Vernast",
+    title: "Bouwdroger huren Hensies, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hensies met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Hensies? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Hensies",
     kicker: "Henegouwen · de Haine-vallei aan de Franse grens",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -27969,9 +27969,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "honnelles",
-    title: "Eco bouwdroger huren in Honnelles | Vernast",
+    title: "Bouwdroger huren Honnelles, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Honnelles met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Honnelles? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Honnelles",
     kicker: "Henegouwen · dorpen in de valleien van de Honnelle",
     rit: { afstand: "circa 120 km", tijd: "ruim een uur" },
@@ -28026,9 +28026,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "quievrain",
-    title: "Eco bouwdroger huren in Quiévrain | Vernast",
+    title: "Bouwdroger huren Quiévrain, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Quiévrain met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Quiévrain? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Quiévrain",
     kicker: "Henegouwen · grensstadje op de weg naar Valenciennes",
     rit: { afstand: "circa 115 km", tijd: "ruim een uur" },
@@ -28083,9 +28083,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "bernissart",
-    title: "Eco bouwdroger huren in Bernissart | Vernast",
+    title: "Bouwdroger huren Bernissart, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bernissart met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Bernissart? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Bernissart",
     kicker: "Henegouwen · iguanodons, kanaal en moerassen",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -28140,9 +28140,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "aat",
-    title: "Eco bouwdroger huren in Aat | Vernast",
+    title: "Bouwdroger huren Aat, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Aat met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Aat? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Aat",
     kicker: "Henegouwen · de reuzenstad aan de Dender",
     rit: { afstand: "circa 90 km", tijd: "ruim een uur" },
@@ -28197,9 +28197,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "beloeil",
-    title: "Eco bouwdroger huren in Belœil | Vernast",
+    title: "Bouwdroger huren Belœil, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Belœil met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Belœil? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Belœil",
     kicker: "Henegouwen · rond het kasteel van de prinsen de Ligne",
     rit: { afstand: "circa 110 km", tijd: "bijna anderhalf uur" },
@@ -28254,9 +28254,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "brugelette",
-    title: "Eco bouwdroger huren in Brugelette | Vernast",
+    title: "Bouwdroger huren Brugelette, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Brugelette met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Brugelette? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Brugelette",
     kicker: "Henegouwen · de vallei van de Westelijke Dender",
     rit: { afstand: "circa 95 km", tijd: "ruim een uur" },
@@ -28311,9 +28311,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "chievres",
-    title: "Eco bouwdroger huren in Chièvres | Vernast",
+    title: "Bouwdroger huren Chièvres, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Chièvres met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Chièvres? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Chièvres",
     kicker: "Henegouwen · het stadje bij de vliegbasis",
     rit: { afstand: "circa 100 km", tijd: "ruim een uur" },
@@ -28368,9 +28368,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "edingen",
-    title: "Eco bouwdroger huren in Edingen | Vernast",
+    title: "Bouwdroger huren Edingen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Edingen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Edingen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Edingen",
     kicker: "Henegouwen · aan de taalgrens met het Pajottenland",
     rit: { afstand: "circa 65 km", tijd: "bijna een uur" },
@@ -28425,9 +28425,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "elzele",
-    title: "Eco bouwdroger huren in Elzele | Vernast",
+    title: "Bouwdroger huren Elzele, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Elzele met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Elzele? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Elzele",
     kicker: "Henegouwen · het heuvelland tegen de Vlaamse Ardennen",
     rit: { afstand: "circa 95 km", tijd: "ruim een uur" },
@@ -28482,9 +28482,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "frasnes-lez-anvaing",
-    title: "Eco bouwdroger huren in Frasnes-lez-Anvaing | Vernast",
+    title: "Bouwdroger huren Frasnes-lez-Anvaing, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Frasnes-lez-Anvaing met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Frasnes-lez-Anvaing? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Frasnes-lez-Anvaing",
     kicker: "Henegouwen · dorpen in het heuvelland",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -28539,9 +28539,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "lessen",
-    title: "Eco bouwdroger huren in Lessen | Vernast",
+    title: "Bouwdroger huren Lessen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lessen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Lessen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Lessen",
     kicker: "Henegouwen · de porfierstad aan de Dender",
     rit: { afstand: "circa 85 km", tijd: "ruim een uur" },
@@ -28596,9 +28596,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "opzullik",
-    title: "Eco bouwdroger huren in Opzullik | Vernast",
+    title: "Bouwdroger huren Opzullik, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Opzullik met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Opzullik? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Opzullik",
     kicker: "Henegouwen · de dorpen langs de Sille",
     rit: { afstand: "circa 75 km", tijd: "ongeveer een uur" },
@@ -28653,9 +28653,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "vloesberg",
-    title: "Eco bouwdroger huren in Vloesberg | Vernast",
+    title: "Bouwdroger huren Vloesberg, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Vloesberg met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Vloesberg? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Vloesberg",
     kicker: "Henegouwen · faciliteitengemeente in het heuvelland",
     rit: { afstand: "circa 90 km", tijd: "ruim een uur" },
@@ -28710,9 +28710,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "doornik",
-    title: "Eco bouwdroger huren in Doornik | Vernast",
+    title: "Bouwdroger huren Doornik, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Doornik met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Doornik? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Doornik",
     kicker: "Henegouwen · de Scheldestad met de vijf torens",
     rit: { afstand: "circa 125 km", tijd: "ruim een uur" },
@@ -28767,9 +28767,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "antoing",
-    title: "Eco bouwdroger huren in Antoing | Vernast",
+    title: "Bouwdroger huren Antoing, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Antoing met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Antoing? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Antoing",
     kicker: "Henegouwen · kalkgroeven aan de Schelde",
     rit: { afstand: "circa 135 km", tijd: "ongeveer anderhalf uur" },
@@ -28824,9 +28824,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "brunehaut",
-    title: "Eco bouwdroger huren in Brunehaut | Vernast",
+    title: "Bouwdroger huren Brunehaut, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Brunehaut met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Brunehaut? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Brunehaut",
     kicker: "Henegouwen · dorpen in de Scheldevlakte",
     rit: { afstand: "circa 140 km", tijd: "ruim anderhalf uur" },
@@ -28881,9 +28881,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "rumes",
-    title: "Eco bouwdroger huren in Rumes | Vernast",
+    title: "Bouwdroger huren Rumes, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Rumes met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Rumes? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Rumes",
     kicker: "Henegouwen · grensdorpen tussen Doornik en Rijsel",
     rit: { afstand: "circa 135 km", tijd: "ongeveer anderhalf uur" },
@@ -28938,9 +28938,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "pecq",
-    title: "Eco bouwdroger huren in Pecq | Vernast",
+    title: "Bouwdroger huren Pecq, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Pecq met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Pecq? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Pecq",
     kicker: "Henegouwen · de Scheldevallei richting Kortrijk",
     rit: { afstand: "circa 120 km", tijd: "ruim een uur" },
@@ -28995,9 +28995,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "celles",
-    title: "Eco bouwdroger huren in Celles | Vernast",
+    title: "Bouwdroger huren Celles, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Celles met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Celles? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Celles",
     kicker: "Henegouwen · tussen de Schelde en de Kluisberg",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -29052,9 +29052,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "peruwelz",
-    title: "Eco bouwdroger huren in Péruwelz | Vernast",
+    title: "Bouwdroger huren Péruwelz, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Péruwelz met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Péruwelz? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Péruwelz",
     kicker: "Henegouwen · Bon-Secours en de Scheldevlakte",
     rit: { afstand: "circa 130 km", tijd: "ongeveer anderhalf uur" },
@@ -29109,9 +29109,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "moeskroen",
-    title: "Eco bouwdroger huren in Moeskroen | Vernast",
+    title: "Bouwdroger huren Moeskroen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Moeskroen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Moeskroen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Moeskroen",
     kicker: "Henegouwen · textielstad tussen Kortrijk en Rijsel",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -29166,9 +29166,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "komen-waasten",
-    title: "Eco bouwdroger huren in Komen-Waasten | Vernast",
+    title: "Bouwdroger huren Komen-Waasten, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Komen-Waasten (Comines-Warneton) met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket, levering inbegrepen.",
+      "Bouwdroger huren in Komen-Waasten? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Komen-Waasten",
     kicker: "Henegouwen · de Leievallei tussen Wervik en Mesen",
     rit: { afstand: "circa 120 km", tijd: "bijna anderhalf uur" },
@@ -29223,9 +29223,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "estaimpuis",
-    title: "Eco bouwdroger huren in Estaimpuis | Vernast",
+    title: "Bouwdroger huren Estaimpuis, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Estaimpuis met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Estaimpuis? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Estaimpuis",
     kicker: "Henegouwen · grensdorpen tegen Roubaix",
     rit: { afstand: "circa 115 km", tijd: "bijna anderhalf uur" },
@@ -29280,9 +29280,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "mont-de-l-enclus",
-    title: "Eco bouwdroger huren in Mont-de-l'Enclus | Vernast",
+    title: "Bouwdroger huren Mont-de-l'Enclus, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Mont-de-l'Enclus met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Mont-de-l'Enclus? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Mont-de-l'Enclus",
     kicker: "Henegouwen · de Waalse kant van de Kluisberg",
     rit: { afstand: "circa 90 km", tijd: "ruim een uur" },
@@ -29337,9 +29337,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "leuze-en-hainaut",
-    title: "Eco bouwdroger huren in Leuze-en-Hainaut | Vernast",
+    title: "Bouwdroger huren Leuze-en-Hainaut, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Leuze-en-Hainaut met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Leuze-en-Hainaut? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Leuze-en-Hainaut",
     kicker: "Henegouwen · aan de Dender tussen Aat en Doornik",
     rit: { afstand: "circa 100 km", tijd: "ruim een uur" },
@@ -29394,9 +29394,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "thuin",
-    title: "Eco bouwdroger huren in Thuin | Vernast",
+    title: "Bouwdroger huren Thuin, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Thuin met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Thuin? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Thuin",
     kicker: "Henegouwen · bovenstad en Samberkade",
     rit: { afstand: "circa 100 km", tijd: "ruim een uur" },
@@ -29451,9 +29451,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "lobbes",
-    title: "Eco bouwdroger huren in Lobbes | Vernast",
+    title: "Bouwdroger huren Lobbes, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lobbes met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Lobbes? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Lobbes",
     kicker: "Henegouwen · de abdijkerk aan de Samber",
     rit: { afstand: "circa 100 km", tijd: "ruim een uur" },
@@ -29508,9 +29508,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "merbes-le-chateau",
-    title: "Eco bouwdroger huren in Merbes-le-Château | Vernast",
+    title: "Bouwdroger huren Merbes-le-Château, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Merbes-le-Château met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Merbes-le-Château? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Merbes-le-Château",
     kicker: "Henegouwen · Samberdorpen voor de grens",
     rit: { afstand: "circa 105 km", tijd: "bijna anderhalf uur" },
@@ -29565,9 +29565,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "erquelinnes",
-    title: "Eco bouwdroger huren in Erquelinnes | Vernast",
+    title: "Bouwdroger huren Erquelinnes, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Erquelinnes met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Erquelinnes? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Erquelinnes",
     kicker: "Henegouwen · grensstad aan de Samber",
     rit: { afstand: "circa 110 km", tijd: "ongeveer anderhalf uur" },
@@ -29622,9 +29622,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "beaumont",
-    title: "Eco bouwdroger huren in Beaumont | Vernast",
+    title: "Bouwdroger huren Beaumont, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Beaumont met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Beaumont? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Beaumont",
     kicker: "Henegouwen · de poort van de Botte du Hainaut",
     rit: { afstand: "circa 115 km", tijd: "ongeveer anderhalf uur" },
@@ -29679,9 +29679,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "sivry-rance",
-    title: "Eco bouwdroger huren in Sivry-Rance | Vernast",
+    title: "Bouwdroger huren Sivry-Rance, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sivry-Rance met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Sivry-Rance? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Sivry-Rance",
     kicker: "Henegouwen · het land van het rode marmer",
     rit: { afstand: "circa 130 km", tijd: "bijna twee uur" },
@@ -29736,9 +29736,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "froidchapelle",
-    title: "Eco bouwdroger huren in Froidchapelle | Vernast",
+    title: "Bouwdroger huren Froidchapelle, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Froidchapelle met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Froidchapelle? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Froidchapelle",
     kicker: "Henegouwen · aan de meren van de Eau d'Heure",
     rit: { afstand: "circa 125 km", tijd: "bijna twee uur" },
@@ -29793,9 +29793,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "chimay",
-    title: "Eco bouwdroger huren in Chimay | Vernast",
+    title: "Bouwdroger huren Chimay, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Chimay met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Chimay? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Chimay",
     kicker: "Henegouwen · kasteelstad in de Botte du Hainaut",
     rit: { afstand: "circa 140 km", tijd: "ongeveer twee uur" },
@@ -29850,9 +29850,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "momignies",
-    title: "Eco bouwdroger huren in Momignies | Vernast",
+    title: "Bouwdroger huren Momignies, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Momignies met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Momignies? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Momignies",
     kicker: "Henegouwen · de zuidpunt aan de Franse grens",
     rit: { afstand: "circa 150 km", tijd: "ongeveer twee uur" },
@@ -29907,9 +29907,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "ham-sur-heure-nalinnes",
-    title: "Eco bouwdroger huren in Ham-sur-Heure-Nalinnes | Vernast",
+    title: "Bouwdroger huren Ham-sur-Heure-Nalinnes, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ham-sur-Heure-Nalinnes met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Ham-sur-Heure-Nalinnes? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Ham-sur-Heure-Nalinnes",
     kicker: "Henegouwen · de vallei van de Heure",
     rit: { afstand: "circa 95 km", tijd: "ruim een uur" },
@@ -29964,9 +29964,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "namen-stad",
-    title: "Eco bouwdroger huren in Namen | Vernast",
+    title: "Bouwdroger huren Namen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Namen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Namen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Namen",
     kicker: "Provincie Namen · de stad aan Samber en Maas",
     rit: { afstand: "circa 95 km", tijd: "ongeveer een uur" },
@@ -30026,9 +30026,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "gembloers",
-    title: "Eco bouwdroger huren in Gembloers | Vernast",
+    title: "Bouwdroger huren Gembloers, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Gembloers met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Gembloers? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Gembloers",
     kicker: "Provincie Namen · het leemplateau van Haspengouw",
     rit: { afstand: "circa 80 km", tijd: "ongeveer een uur" },
@@ -30084,9 +30084,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "eghezee",
-    title: "Eco bouwdroger huren in Éghezée | Vernast",
+    title: "Bouwdroger huren Éghezée, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Éghezée met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Éghezée? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Éghezée",
     kicker: "Provincie Namen · graanland langs de E411",
     rit: { afstand: "circa 85 km", tijd: "ongeveer een uur" },
@@ -30142,9 +30142,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "fernelmont",
-    title: "Eco bouwdroger huren in Fernelmont | Vernast",
+    title: "Bouwdroger huren Fernelmont, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Fernelmont met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Fernelmont? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Fernelmont",
     kicker: "Provincie Namen · landbouwdorpen ten oosten van Namen",
     rit: { afstand: "circa 95 km", tijd: "ruim een uur" },
@@ -30200,9 +30200,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "la-bruyere",
-    title: "Eco bouwdroger huren in La Bruyère | Vernast",
+    title: "Bouwdroger huren La Bruyère, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in La Bruyère met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in La Bruyère? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in La Bruyère",
     kicker: "Provincie Namen · het plateau boven Namen",
     rit: { afstand: "circa 88 km", tijd: "ongeveer een uur" },
@@ -30258,9 +30258,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "sombreffe",
-    title: "Eco bouwdroger huren in Sombreffe | Vernast",
+    title: "Bouwdroger huren Sombreffe, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sombreffe met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Sombreffe? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Sombreffe",
     kicker: "Provincie Namen · Ligny en het plateau bij Fleurus",
     rit: { afstand: "circa 85 km", tijd: "ongeveer een uur" },
@@ -30316,9 +30316,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "jemeppe-sur-sambre",
-    title: "Eco bouwdroger huren in Jemeppe-sur-Sambre | Vernast",
+    title: "Bouwdroger huren Jemeppe-sur-Sambre, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Jemeppe-sur-Sambre met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Jemeppe-sur-Sambre? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Jemeppe-sur-Sambre",
     kicker: "Provincie Namen · de vallei van de Samber",
     rit: { afstand: "circa 95 km", tijd: "ruim een uur" },
@@ -30374,9 +30374,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "sambreville",
-    title: "Eco bouwdroger huren in Sambreville | Vernast",
+    title: "Bouwdroger huren Sambreville, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sambreville met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Sambreville? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Sambreville",
     kicker: "Provincie Namen · Auvelais, Tamines en de Basse-Sambre",
     rit: { afstand: "circa 100 km", tijd: "ruim een uur" },
@@ -30431,9 +30431,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "andenne",
-    title: "Eco bouwdroger huren in Andenne | Vernast",
+    title: "Bouwdroger huren Andenne, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Andenne met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Andenne? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Andenne",
     kicker: "Namen · de Maasstad tussen Namen en Hoei",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -30489,9 +30489,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "ohey",
-    title: "Eco bouwdroger huren in Ohey | Vernast",
+    title: "Bouwdroger huren Ohey, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ohey met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Ohey? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Ohey",
     kicker: "Namen · landelijk Condroz boven de Maas",
     rit: { afstand: "circa 115 km", tijd: "bijna anderhalf uur" },
@@ -30547,9 +30547,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "gesves",
-    title: "Eco bouwdroger huren in Gesves | Vernast",
+    title: "Bouwdroger huren Gesves, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Gesves met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Gesves? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Gesves",
     kicker: "Namen · dorpen in de dalen van de Condroz",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -30605,9 +30605,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "assesse",
-    title: "Eco bouwdroger huren in Assesse | Vernast",
+    title: "Bouwdroger huren Assesse, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Assesse met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Assesse? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Assesse",
     kicker: "Namen · aan de E411 in de Condroz",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -30663,9 +30663,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "profondeville",
-    title: "Eco bouwdroger huren in Profondeville | Vernast",
+    title: "Bouwdroger huren Profondeville, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Profondeville met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Profondeville? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Profondeville",
     kicker: "Namen · de Maasbocht onder de rotsen",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -30721,9 +30721,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "floreffe",
-    title: "Eco bouwdroger huren in Floreffe | Vernast",
+    title: "Bouwdroger huren Floreffe, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Floreffe met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Floreffe? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Floreffe",
     kicker: "Namen · de abdij boven de Samber",
     rit: { afstand: "circa 100 km", tijd: "iets meer dan een uur" },
@@ -30779,9 +30779,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "fosses-la-ville",
-    title: "Eco bouwdroger huren in Fosses-la-Ville | Vernast",
+    title: "Bouwdroger huren Fosses-la-Ville, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Fosses-la-Ville met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Fosses-la-Ville? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Fosses-la-Ville",
     kicker: "Namen · de Chinels-stad tussen Samber en Maas",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -30837,9 +30837,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "mettet",
-    title: "Eco bouwdroger huren in Mettet | Vernast",
+    title: "Bouwdroger huren Mettet, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Mettet met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Mettet? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Mettet",
     kicker: "Namen · het circuit op het plateau",
     rit: { afstand: "circa 120 km", tijd: "bijna anderhalf uur" },
@@ -30894,9 +30894,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "dinant",
-    title: "Eco bouwdroger huren in Dinant | Vernast",
+    title: "Bouwdroger huren Dinant, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Dinant met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Dinant? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Dinant",
     kicker: "Namen · de stad tussen Maas en rots",
     rit: { afstand: "circa 115 km", tijd: "bijna anderhalf uur" },
@@ -30952,9 +30952,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "yvoir",
-    title: "Eco bouwdroger huren in Yvoir | Vernast",
+    title: "Bouwdroger huren Yvoir, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Yvoir met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Yvoir? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Yvoir",
     kicker: "Namen · waar de Bocq in de Maas loopt",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -31010,9 +31010,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "anhee",
-    title: "Eco bouwdroger huren in Anhée | Vernast",
+    title: "Bouwdroger huren Anhée, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Anhée met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Anhée? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Anhée",
     kicker: "Namen · de vallei van de Molignée",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -31068,9 +31068,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "hastiere",
-    title: "Eco bouwdroger huren in Hastière | Vernast",
+    title: "Bouwdroger huren Hastière, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hastière met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Hastière? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Hastière",
     kicker: "Namen · aan de Maas, tegen de Franse grens",
     rit: { afstand: "circa 125 km", tijd: "ongeveer anderhalf uur" },
@@ -31126,9 +31126,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "onhaye",
-    title: "Eco bouwdroger huren in Onhaye | Vernast",
+    title: "Bouwdroger huren Onhaye, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Onhaye met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Onhaye? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Onhaye",
     kicker: "Namen · dorpen op het plateau boven de Maas",
     rit: { afstand: "circa 120 km", tijd: "bijna anderhalf uur" },
@@ -31184,9 +31184,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "houyet",
-    title: "Eco bouwdroger huren in Houyet | Vernast",
+    title: "Bouwdroger huren Houyet, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Houyet met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Houyet? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Houyet",
     kicker: "Namen · aan de Lesse, tussen Famenne en Condroz",
     rit: { afstand: "circa 130 km", tijd: "ongeveer anderhalf uur" },
@@ -31242,9 +31242,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "beauraing",
-    title: "Eco bouwdroger huren in Beauraing | Vernast",
+    title: "Bouwdroger huren Beauraing, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Beauraing met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Beauraing? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Beauraing",
     kicker: "Namen · bedevaartsoord in de Famenne",
     rit: { afstand: "circa 135 km", tijd: "ruim anderhalf uur" },
@@ -31299,9 +31299,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "ciney",
-    title: "Eco bouwdroger huren in Ciney | Vernast",
+    title: "Bouwdroger huren Ciney, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ciney met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Ciney? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Ciney",
     kicker: "Provincie Namen · de hoofdplaats van de Condroz",
     rit: { afstand: "circa 130 km", tijd: "ongeveer anderhalf uur" },
@@ -31357,9 +31357,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "hamois",
-    title: "Eco bouwdroger huren in Hamois | Vernast",
+    title: "Bouwdroger huren Hamois, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hamois met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Hamois? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Hamois",
     kicker: "Provincie Namen · dorpen op het Condrozisch plateau",
     rit: { afstand: "circa 125 km", tijd: "bijna anderhalf uur" },
@@ -31415,9 +31415,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "havelange",
-    title: "Eco bouwdroger huren in Havelange | Vernast",
+    title: "Bouwdroger huren Havelange, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Havelange met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Havelange? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Havelange",
     kicker: "Provincie Namen · de oostelijke Condroz",
     rit: { afstand: "circa 135 km", tijd: "ongeveer anderhalf uur" },
@@ -31473,9 +31473,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "somme-leuze",
-    title: "Eco bouwdroger huren in Somme-Leuze | Vernast",
+    title: "Bouwdroger huren Somme-Leuze, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Somme-Leuze met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Somme-Leuze? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Somme-Leuze",
     kicker: "Provincie Namen · tussen Condroz en Famenne",
     rit: { afstand: "circa 145 km", tijd: "ruim anderhalf uur" },
@@ -31531,9 +31531,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "rochefort",
-    title: "Eco bouwdroger huren in Rochefort | Vernast",
+    title: "Bouwdroger huren Rochefort, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Rochefort met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Rochefort? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Rochefort",
     kicker: "Provincie Namen · Famenne, Lesse en Lomme",
     rit: { afstand: "circa 155 km", tijd: "ruim anderhalf uur" },
@@ -31589,9 +31589,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "gedinne",
-    title: "Eco bouwdroger huren in Gedinne | Vernast",
+    title: "Bouwdroger huren Gedinne, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Gedinne met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Gedinne? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Gedinne",
     kicker: "Provincie Namen · de hoge Ardennen tegen Frankrijk",
     rit: { afstand: "circa 185 km", tijd: "ongeveer twee uur" },
@@ -31647,9 +31647,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "bievre",
-    title: "Eco bouwdroger huren in Bièvre | Vernast",
+    title: "Bouwdroger huren Bièvre, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bièvre met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Bièvre? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Bièvre",
     kicker: "Provincie Namen · bosdorpen op het Ardens plateau",
     rit: { afstand: "circa 185 km", tijd: "ongeveer twee uur" },
@@ -31705,9 +31705,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "vresse-sur-semois",
-    title: "Eco bouwdroger huren in Vresse-sur-Semois | Vernast",
+    title: "Bouwdroger huren Vresse-sur-Semois, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Vresse-sur-Semois met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Vresse-sur-Semois? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Vresse-sur-Semois",
     kicker: "Provincie Namen · de vallei van de Semois",
     rit: { afstand: "circa 205 km", tijd: "ruim twee uur" },
@@ -31762,9 +31762,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "philippeville",
-    title: "Eco bouwdroger huren in Philippeville | Vernast",
+    title: "Bouwdroger huren Philippeville, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Philippeville met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Philippeville? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Philippeville",
     kicker: "Provincie Namen · de vestingstad in de Fagne",
     rit: { afstand: "circa 125 km", tijd: "ongeveer anderhalf uur" },
@@ -31819,9 +31819,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "walcourt",
-    title: "Eco bouwdroger huren in Walcourt | Vernast",
+    title: "Bouwdroger huren Walcourt, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Walcourt met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Walcourt? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Walcourt",
     kicker: "Provincie Namen · de basiliek boven de Eau d'Heure",
     rit: { afstand: "circa 115 km", tijd: "bijna anderhalf uur" },
@@ -31876,9 +31876,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "florennes",
-    title: "Eco bouwdroger huren in Florennes | Vernast",
+    title: "Bouwdroger huren Florennes, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Florennes met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Florennes? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Florennes",
     kicker: "Provincie Namen · het plateau tussen Samber en Maas",
     rit: { afstand: "circa 125 km", tijd: "bijna anderhalf uur" },
@@ -31933,9 +31933,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "cerfontaine",
-    title: "Eco bouwdroger huren in Cerfontaine | Vernast",
+    title: "Bouwdroger huren Cerfontaine, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Cerfontaine met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Cerfontaine? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Cerfontaine",
     kicker: "Provincie Namen · aan de meren van de Eau d'Heure",
     rit: { afstand: "circa 130 km", tijd: "ongeveer anderhalf uur" },
@@ -31990,9 +31990,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "couvin",
-    title: "Eco bouwdroger huren in Couvin | Vernast",
+    title: "Bouwdroger huren Couvin, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Couvin met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Couvin? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Couvin",
     kicker: "Provincie Namen · aan de Eau Noire",
     rit: { afstand: "circa 145 km", tijd: "ruim anderhalf uur" },
@@ -32047,9 +32047,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "viroinval",
-    title: "Eco bouwdroger huren in Viroinval | Vernast",
+    title: "Bouwdroger huren Viroinval, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Viroinval met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Viroinval? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Viroinval",
     kicker: "Provincie Namen · de vallei van de Viroin",
     rit: { afstand: "circa 150 km", tijd: "bijna twee uur" },
@@ -32104,9 +32104,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "doische",
-    title: "Eco bouwdroger huren in Doische | Vernast",
+    title: "Bouwdroger huren Doische, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Doische met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Doische? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Doische",
     kicker: "Provincie Namen · tegen de Franse grens",
     rit: { afstand: "circa 150 km", tijd: "bijna twee uur" },
@@ -32161,9 +32161,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "marche-en-famenne",
-    title: "Eco bouwdroger huren in Marche-en-Famenne | Vernast",
+    title: "Bouwdroger huren Marche-en-Famenne, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Marche-en-Famenne, Marloie, Waha of Aye met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket, levering inbegrepen.",
+      "Bouwdroger huren in Marche-en-Famenne? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Marche-en-Famenne",
     kicker: "Provincie Luxemburg · de hoofdplaats van de Famenne",
     rit: { afstand: "circa 150 km", tijd: "bijna twee uur" },
@@ -32219,9 +32219,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "durbuy",
-    title: "Eco bouwdroger huren in Durbuy | Vernast",
+    title: "Bouwdroger huren Durbuy, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Durbuy met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Durbuy? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Durbuy",
     kicker: "Provincie Luxemburg · het stadje aan de Ourthe",
     rit: { afstand: "circa 155 km", tijd: "bijna twee uur" },
@@ -32277,9 +32277,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "hotton",
-    title: "Eco bouwdroger huren in Hotton | Vernast",
+    title: "Bouwdroger huren Hotton, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hotton met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Hotton? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Hotton",
     kicker: "Provincie Luxemburg · Ourthedal en grotten",
     rit: { afstand: "circa 160 km", tijd: "bijna twee uur" },
@@ -32335,9 +32335,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "la-roche-en-ardenne",
-    title: "Eco bouwdroger huren in La Roche-en-Ardenne | Vernast",
+    title: "Bouwdroger huren La Roche-en-Ardenne, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in La Roche-en-Ardenne met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in La Roche-en-Ardenne? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in La Roche-en-Ardenne",
     kicker: "Provincie Luxemburg · het stadje in de Ourthebocht",
     rit: { afstand: "circa 175 km", tijd: "ongeveer twee uur" },
@@ -32393,9 +32393,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "manhay",
-    title: "Eco bouwdroger huren in Manhay | Vernast",
+    title: "Bouwdroger huren Manhay, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Manhay met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Manhay? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Manhay",
     kicker: "Provincie Luxemburg · het hoogland aan de E25",
     rit: { afstand: "circa 170 km", tijd: "bijna twee uur" },
@@ -32451,9 +32451,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "nassogne",
-    title: "Eco bouwdroger huren in Nassogne | Vernast",
+    title: "Bouwdroger huren Nassogne, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Nassogne met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Nassogne? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Nassogne",
     kicker: "Provincie Luxemburg · waar de Famenne de Ardennen raakt",
     rit: { afstand: "circa 160 km", tijd: "bijna twee uur" },
@@ -32509,9 +32509,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "rendeux",
-    title: "Eco bouwdroger huren in Rendeux | Vernast",
+    title: "Bouwdroger huren Rendeux, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Rendeux met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Rendeux? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Rendeux",
     kicker: "Provincie Luxemburg · het smalle Ourthedal",
     rit: { afstand: "circa 165 km", tijd: "bijna twee uur" },
@@ -32567,9 +32567,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "tenneville",
-    title: "Eco bouwdroger huren in Tenneville | Vernast",
+    title: "Bouwdroger huren Tenneville, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Tenneville met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Tenneville? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Tenneville",
     kicker: "Provincie Luxemburg · het plateau aan de N4",
     rit: { afstand: "circa 175 km", tijd: "ongeveer twee uur" },
@@ -32625,9 +32625,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "erezee",
-    title: "Eco bouwdroger huren in Érezée | Vernast",
+    title: "Bouwdroger huren Érezée, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Érezée met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Érezée? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Érezée",
     kicker: "Provincie Luxemburg · het dal van de Aisne",
     rit: { afstand: "circa 165 km", tijd: "bijna twee uur" },
@@ -32682,9 +32682,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "bastenaken",
-    title: "Eco bouwdroger huren in Bastenaken | Vernast",
+    title: "Bouwdroger huren Bastenaken, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bastenaken met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Bastenaken? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Bastenaken",
     kicker: "Provincie Luxemburg · stad op het Ardense plateau",
     rit: { afstand: "circa 210 km", tijd: "ruim twee uur" },
@@ -32744,9 +32744,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "fauvillers",
-    title: "Eco bouwdroger huren in Fauvillers | Vernast",
+    title: "Bouwdroger huren Fauvillers, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Fauvillers met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Fauvillers? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Fauvillers",
     kicker: "Provincie Luxemburg · de Sûre bij de grens",
     rit: { afstand: "circa 240 km", tijd: "ongeveer tweeënhalf uur" },
@@ -32802,9 +32802,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "gouvy",
-    title: "Eco bouwdroger huren in Gouvy | Vernast",
+    title: "Bouwdroger huren Gouvy, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Gouvy met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Gouvy? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Gouvy",
     kicker: "Provincie Luxemburg · de oostrand van de Ardennen",
     rit: { afstand: "circa 210 km", tijd: "ruim twee uur" },
@@ -32860,9 +32860,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "houffalize",
-    title: "Eco bouwdroger huren in Houffalize | Vernast",
+    title: "Bouwdroger huren Houffalize, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Houffalize met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Houffalize? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Houffalize",
     kicker: "Provincie Luxemburg · het stadje in het Ourthedal",
     rit: { afstand: "circa 195 km", tijd: "ongeveer twee uur" },
@@ -32918,9 +32918,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "sainte-ode",
-    title: "Eco bouwdroger huren in Sainte-Ode | Vernast",
+    title: "Bouwdroger huren Sainte-Ode, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sainte-Ode met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Sainte-Ode? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Sainte-Ode",
     kicker: "Provincie Luxemburg · dorpen langs de Westelijke Ourthe",
     rit: { afstand: "circa 200 km", tijd: "ongeveer twee uur" },
@@ -32976,9 +32976,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "vaux-sur-sure",
-    title: "Eco bouwdroger huren in Vaux-sur-Sûre | Vernast",
+    title: "Bouwdroger huren Vaux-sur-Sûre, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Vaux-sur-Sûre met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Vaux-sur-Sûre? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Vaux-sur-Sûre",
     kicker: "Provincie Luxemburg · bij de bron van de Sûre",
     rit: { afstand: "circa 225 km", tijd: "ruim twee uur" },
@@ -33034,9 +33034,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "vielsalm",
-    title: "Eco bouwdroger huren in Vielsalm | Vernast",
+    title: "Bouwdroger huren Vielsalm, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Vielsalm met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Vielsalm? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Vielsalm",
     kicker: "Provincie Luxemburg · het Salmdal en de coticule",
     rit: { afstand: "circa 190 km", tijd: "ongeveer twee uur" },
@@ -33091,9 +33091,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "libramont-chevigny",
-    title: "Eco bouwdroger huren in Libramont-Chevigny | Vernast",
+    title: "Bouwdroger huren Libramont-Chevigny, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Libramont-Chevigny, Recogne of Bras met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket, levering inbegrepen.",
+      "Bouwdroger huren in Libramont-Chevigny? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Libramont-Chevigny",
     kicker: "Provincie Luxemburg · het plateau aan de E411",
     rit: { afstand: "circa 195 km", tijd: "ongeveer twee uur" },
@@ -33148,9 +33148,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "neufchateau",
-    title: "Eco bouwdroger huren in Neufchâteau | Vernast",
+    title: "Bouwdroger huren Neufchâteau, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Neufchâteau, Longlier of Hamipré met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket, levering inbegrepen.",
+      "Bouwdroger huren in Neufchâteau? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Neufchâteau",
     kicker: "Provincie Luxemburg · arrondissementshoofdplaats op de hoogte",
     rit: { afstand: "circa 205 km", tijd: "ruim twee uur" },
@@ -33205,9 +33205,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "saint-hubert",
-    title: "Eco bouwdroger huren in Saint-Hubert | Vernast",
+    title: "Bouwdroger huren Saint-Hubert, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Saint-Hubert, Arville of Mirwart met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket, levering inbegrepen.",
+      "Bouwdroger huren in Saint-Hubert? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Saint-Hubert",
     kicker: "Provincie Luxemburg · de basiliek in het woud",
     rit: { afstand: "circa 185 km", tijd: "ongeveer twee uur" },
@@ -33262,9 +33262,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "libin",
-    title: "Eco bouwdroger huren in Libin | Vernast",
+    title: "Bouwdroger huren Libin, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Libin, Redu, Transinne of Anloy met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket, levering inbegrepen.",
+      "Bouwdroger huren in Libin? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Libin",
     kicker: "Provincie Luxemburg · Redu en Transinne",
     rit: { afstand: "circa 180 km", tijd: "ongeveer twee uur" },
@@ -33319,9 +33319,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "tellin",
-    title: "Eco bouwdroger huren in Tellin | Vernast",
+    title: "Bouwdroger huren Tellin, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Tellin, Bure, Grupont of Resteigne met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket, levering inbegrepen.",
+      "Bouwdroger huren in Tellin? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Tellin",
     kicker: "Provincie Luxemburg · op de rand van Famenne en Ardennen",
     rit: { afstand: "circa 170 km", tijd: "bijna twee uur" },
@@ -33376,9 +33376,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "wellin",
-    title: "Eco bouwdroger huren in Wellin | Vernast",
+    title: "Bouwdroger huren Wellin, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Wellin, Halma, Chanly of Sohier met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket, levering inbegrepen.",
+      "Bouwdroger huren in Wellin? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Wellin",
     kicker: "Provincie Luxemburg · dorpen van natuursteen op de Calestienne",
     rit: { afstand: "circa 165 km", tijd: "ruim anderhalf uur" },
@@ -33433,9 +33433,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "bouillon",
-    title: "Eco bouwdroger huren in Bouillon | Vernast",
+    title: "Bouwdroger huren Bouillon, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bouillon met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Bouillon? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Bouillon",
     kicker: "Provincie Luxemburg · de Semoislus onder de burcht",
     rit: { afstand: "circa 205 km", tijd: "ruim twee uur" },
@@ -33491,9 +33491,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "bertrix",
-    title: "Eco bouwdroger huren in Bertrix | Vernast",
+    title: "Bouwdroger huren Bertrix, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bertrix met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Bertrix? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Bertrix",
     kicker: "Provincie Luxemburg · de leisteengemeente op het plateau",
     rit: { afstand: "circa 195 km", tijd: "ongeveer twee uur" },
@@ -33549,9 +33549,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "paliseul",
-    title: "Eco bouwdroger huren in Paliseul | Vernast",
+    title: "Bouwdroger huren Paliseul, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Paliseul met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Paliseul? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Paliseul",
     kicker: "Provincie Luxemburg · dorpen op het plateau tussen bos en weide",
     rit: { afstand: "circa 190 km", tijd: "ongeveer twee uur" },
@@ -33607,9 +33607,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "herbeumont",
-    title: "Eco bouwdroger huren in Herbeumont | Vernast",
+    title: "Bouwdroger huren Herbeumont, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Herbeumont met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Herbeumont? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Herbeumont",
     kicker: "Provincie Luxemburg · de kasteelruïne boven de Semois",
     rit: { afstand: "circa 205 km", tijd: "ruim twee uur" },
@@ -33665,9 +33665,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "daverdisse",
-    title: "Eco bouwdroger huren in Daverdisse | Vernast",
+    title: "Bouwdroger huren Daverdisse, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Daverdisse met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Daverdisse? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Daverdisse",
     kicker: "Provincie Luxemburg · het dorp aan de Lesse",
     rit: { afstand: "circa 175 km", tijd: "bijna twee uur" },
@@ -33723,9 +33723,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "leglise",
-    title: "Eco bouwdroger huren in Léglise | Vernast",
+    title: "Bouwdroger huren Léglise, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Léglise met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Léglise? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Léglise",
     kicker: "Provincie Luxemburg · aan de rand van het Anlierwoud",
     rit: { afstand: "circa 215 km", tijd: "ruim twee uur" },
@@ -33780,9 +33780,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "aarlen",
-    title: "Eco bouwdroger huren in Aarlen | Vernast",
+    title: "Bouwdroger huren Aarlen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Aarlen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Aarlen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Aarlen",
     kicker: "Provincie Luxemburg · de hoofdstad op de heuvel",
     rit: { afstand: "circa 225 km", tijd: "ruim twee uur" },
@@ -33838,9 +33838,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "attert",
-    title: "Eco bouwdroger huren in Attert | Vernast",
+    title: "Bouwdroger huren Attert, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Attert met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Attert? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Attert",
     kicker: "Provincie Luxemburg · de vallei van de Attert",
     rit: { afstand: "circa 230 km", tijd: "ruim twee uur" },
@@ -33896,9 +33896,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "aubange",
-    title: "Eco bouwdroger huren in Aubange | Vernast",
+    title: "Bouwdroger huren Aubange, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Aubange met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Aubange? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Aubange",
     kicker: "Provincie Luxemburg · aan het drielandenpunt",
     rit: { afstand: "circa 245 km", tijd: "ongeveer tweeënhalf uur" },
@@ -33954,9 +33954,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "martelange",
-    title: "Eco bouwdroger huren in Martelange | Vernast",
+    title: "Bouwdroger huren Martelange, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Martelange met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Martelange? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Martelange",
     kicker: "Provincie Luxemburg · aan de Sûre en de N4",
     rit: { afstand: "circa 210 km", tijd: "ruim twee uur" },
@@ -34012,9 +34012,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "messancy",
-    title: "Eco bouwdroger huren in Messancy | Vernast",
+    title: "Bouwdroger huren Messancy, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Messancy met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Messancy? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Messancy",
     kicker: "Provincie Luxemburg · ten zuiden van Aarlen",
     rit: { afstand: "circa 235 km", tijd: "ruim twee uur" },
@@ -34070,9 +34070,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "habay",
-    title: "Eco bouwdroger huren in Habay | Vernast",
+    title: "Bouwdroger huren Habay, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Habay met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Habay? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Habay",
     kicker: "Provincie Luxemburg · aan het woud van Anlier",
     rit: { afstand: "circa 215 km", tijd: "ruim twee uur" },
@@ -34128,9 +34128,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "etalle",
-    title: "Eco bouwdroger huren in Étalle | Vernast",
+    title: "Bouwdroger huren Étalle, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Étalle met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Étalle? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Étalle",
     kicker: "Provincie Luxemburg · aan de bovenloop van de Semois",
     rit: { afstand: "circa 225 km", tijd: "ruim twee uur" },
@@ -34185,9 +34185,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "virton",
-    title: "Eco bouwdroger huren in Virton | Vernast",
+    title: "Bouwdroger huren Virton, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Virton met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Virton? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Virton",
     kicker: "Provincie Luxemburg · hoofdplaats van de Gaume",
     rit: { afstand: "circa 245 km", tijd: "ongeveer tweeënhalf uur" },
@@ -34242,9 +34242,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "chiny",
-    title: "Eco bouwdroger huren in Chiny | Vernast",
+    title: "Bouwdroger huren Chiny, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Chiny met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Chiny? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Chiny",
     kicker: "Provincie Luxemburg · in een lus van de Semois",
     rit: { afstand: "circa 215 km", tijd: "ruim twee uur" },
@@ -34299,9 +34299,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "florenville",
-    title: "Eco bouwdroger huren in Florenville | Vernast",
+    title: "Bouwdroger huren Florenville, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Florenville met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Florenville? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Florenville",
     kicker: "Provincie Luxemburg · boven de Semois, bij Orval",
     rit: { afstand: "circa 220 km", tijd: "ruim twee uur" },
@@ -34356,9 +34356,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "meix-devant-virton",
-    title: "Eco bouwdroger huren in Meix-devant-Virton | Vernast",
+    title: "Bouwdroger huren Meix-devant-Virton, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Meix-devant-Virton met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Meix-devant-Virton? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Meix-devant-Virton",
     kicker: "Provincie Luxemburg · landelijke Gaume tegen Frankrijk",
     rit: { afstand: "circa 250 km", tijd: "bijna drie uur" },
@@ -34413,9 +34413,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "musson",
-    title: "Eco bouwdroger huren in Musson | Vernast",
+    title: "Bouwdroger huren Musson, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Musson met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Musson? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Musson",
     kicker: "Provincie Luxemburg · zuidelijke Gaume aan de grens",
     rit: { afstand: "circa 250 km", tijd: "bijna drie uur" },
@@ -34470,9 +34470,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "rouvroy",
-    title: "Eco bouwdroger huren in Rouvroy en Torgny | Vernast",
+    title: "Bouwdroger huren Rouvroy, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Rouvroy en Torgny met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Rouvroy? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Rouvroy",
     kicker: "Provincie Luxemburg · het zuidelijkste dorp van België",
     rit: { afstand: "circa 255 km", tijd: "bijna drie uur" },
@@ -34527,9 +34527,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "saint-leger",
-    title: "Eco bouwdroger huren in Saint-Léger | Vernast",
+    title: "Bouwdroger huren Saint-Léger, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Saint-Léger met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Saint-Léger? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Saint-Léger",
     kicker: "Provincie Luxemburg · tussen Virton en Aarlen",
     rit: { afstand: "circa 240 km", tijd: "ongeveer tweeënhalf uur" },
@@ -34584,9 +34584,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "tintigny",
-    title: "Eco bouwdroger huren in Tintigny | Vernast",
+    title: "Bouwdroger huren Tintigny, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Tintigny met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Tintigny? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Tintigny",
     kicker: "Provincie Luxemburg · in de bovenloop van de Semois",
     rit: { afstand: "circa 225 km", tijd: "ruim twee uur" },
@@ -34641,9 +34641,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "hannuit",
-    title: "Eco bouwdroger huren in Hannuit | Vernast",
+    title: "Bouwdroger huren Hannuit, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hannuit (Hannut) met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Hannuit? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Hannuit",
     kicker: "Provincie Luik · het marktstadje van Waals Haspengouw",
     rit: { afstand: "circa 95 km", tijd: "ongeveer een uur" },
@@ -34699,9 +34699,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "lijsem",
-    title: "Eco bouwdroger huren in Lijsem | Vernast",
+    title: "Bouwdroger huren Lijsem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lijsem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Lijsem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Lijsem",
     kicker: "Provincie Luik · een dorp op de taalgrens",
     rit: { afstand: "circa 85 km", tijd: "ruim vijftig minuten" },
@@ -34757,9 +34757,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "wasseiges",
-    title: "Eco bouwdroger huren in Wasseiges | Vernast",
+    title: "Bouwdroger huren Wasseiges, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Wasseiges, Ambresin, Meeffe of Acosse met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket, levering inbegrepen.",
+      "Bouwdroger huren in Wasseiges? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Wasseiges",
     kicker: "Provincie Luik · aan de Mehaigne, op de grens met Namen",
     rit: { afstand: "circa 100 km", tijd: "iets meer dan een uur" },
@@ -34815,9 +34815,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "braives",
-    title: "Eco bouwdroger huren in Braives | Vernast",
+    title: "Bouwdroger huren Braives, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Braives, Fallais, Latinne of Avennes met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket, levering inbegrepen.",
+      "Bouwdroger huren in Braives? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Braives",
     kicker: "Provincie Luik · de Mehaigne en de oude heerweg",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -34873,9 +34873,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "burdinne",
-    title: "Eco bouwdroger huren in Burdinne | Vernast",
+    title: "Bouwdroger huren Burdinne, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Burdinne, Oteppe, Marneffe of Lamontzée met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket, levering inbegrepen.",
+      "Bouwdroger huren in Burdinne? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Burdinne",
     kicker: "Provincie Luik · in de vallei van de Burdinale",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -34931,9 +34931,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "geer",
-    title: "Eco bouwdroger huren in Geer | Vernast",
+    title: "Bouwdroger huren Geer, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Geer, Hollogne-sur-Geer, Omal, Darion of Boëlhe met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket, levering inbegrepen.",
+      "Bouwdroger huren in Geer? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Geer",
     kicker: "Provincie Luik · langs de jonge Jeker",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -34989,9 +34989,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "berloz",
-    title: "Eco bouwdroger huren in Berloz | Vernast",
+    title: "Bouwdroger huren Berloz, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Berloz, Corswarem of Rosoux-Crenwick met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket, levering inbegrepen.",
+      "Bouwdroger huren in Berloz? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Berloz",
     kicker: "Provincie Luik · tegen de Limburgse grens",
     rit: { afstand: "circa 100 km", tijd: "ongeveer een uur" },
@@ -35046,9 +35046,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "borgworm",
-    title: "Eco bouwdroger huren in Borgworm | Vernast",
+    title: "Bouwdroger huren Borgworm, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Borgworm met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Borgworm? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Borgworm",
     kicker: "Luik · het centrum van Waals Haspengouw",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -35104,9 +35104,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "oerle",
-    title: "Eco bouwdroger huren in Oerle | Vernast",
+    title: "Bouwdroger huren Oerle, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Oerle met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Oerle? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Oerle",
     kicker: "Luik · aan de Jeker, tegen de taalgrens",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -35162,9 +35162,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "crisnee",
-    title: "Eco bouwdroger huren in Crisnée | Vernast",
+    title: "Bouwdroger huren Crisnée, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Crisnée met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Crisnée? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Crisnée",
     kicker: "Luik · tussen het plateau en de Luikse rand",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -35220,9 +35220,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "donceel",
-    title: "Eco bouwdroger huren in Donceel | Vernast",
+    title: "Bouwdroger huren Donceel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Donceel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Donceel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Donceel",
     kicker: "Luik · een landelijke gemeente bij Borgworm",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -35278,9 +35278,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "faimes",
-    title: "Eco bouwdroger huren in Faimes | Vernast",
+    title: "Bouwdroger huren Faimes, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Faimes met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Faimes? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Faimes",
     kicker: "Luik · vijf dorpen op het leemplateau",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -35336,9 +35336,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "fexhe-le-haut-clocher",
-    title: "Eco bouwdroger huren in Fexhe-le-Haut-Clocher | Vernast",
+    title: "Bouwdroger huren Fexhe-le-Haut-Clocher, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Fexhe-le-Haut-Clocher met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Fexhe-le-Haut-Clocher? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Fexhe-le-Haut-Clocher",
     kicker: "Luik · het dorp van de Vrede van Fexhe",
     rit: { afstand: "circa 115 km", tijd: "ruim een uur" },
@@ -35394,9 +35394,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "remicourt",
-    title: "Eco bouwdroger huren in Remicourt | Vernast",
+    title: "Bouwdroger huren Remicourt, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Remicourt met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Remicourt? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Remicourt",
     kicker: "Luik · aan het spoor tussen Borgworm en Luik",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -35451,9 +35451,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "luik-stad",
-    title: "Eco bouwdroger huren in Luik | Vernast",
+    title: "Bouwdroger huren Luik, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Luik met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Luik? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Luik",
     kicker: "Luik stad · waar Maas en Ourthe samenkomen",
     rit: { afstand: "circa 125 km", tijd: "ruim een uur" },
@@ -35513,9 +35513,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "ans",
-    title: "Eco bouwdroger huren in Ans | Vernast",
+    title: "Bouwdroger huren Ans, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ans met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Ans? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Ans",
     kicker: "Provincie Luik · op het plateau boven de stad",
     rit: { afstand: "circa 115 km", tijd: "ruim een uur" },
@@ -35571,9 +35571,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "awans",
-    title: "Eco bouwdroger huren in Awans | Vernast",
+    title: "Bouwdroger huren Awans, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Awans met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Awans? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Awans",
     kicker: "Provincie Luik · aan de rand van Haspengouw",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -35629,9 +35629,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "grace-hollogne",
-    title: "Eco bouwdroger huren in Grâce-Hollogne | Vernast",
+    title: "Bouwdroger huren Grâce-Hollogne, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Grâce-Hollogne met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Grâce-Hollogne? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Grâce-Hollogne",
     kicker: "Provincie Luik · de gemeente van de luchthaven",
     rit: { afstand: "circa 120 km", tijd: "ruim een uur" },
@@ -35687,9 +35687,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "saint-nicolas",
-    title: "Eco bouwdroger huren in Saint-Nicolas | Vernast",
+    title: "Bouwdroger huren Saint-Nicolas, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Saint-Nicolas met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Saint-Nicolas? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Saint-Nicolas",
     kicker: "Provincie Luik · dicht bebouwd tegen de stad",
     rit: { afstand: "circa 120 km", tijd: "ruim een uur" },
@@ -35745,9 +35745,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "flemalle",
-    title: "Eco bouwdroger huren in Flémalle | Vernast",
+    title: "Bouwdroger huren Flémalle, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Flémalle met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Flémalle? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Flémalle",
     kicker: "Provincie Luik · aan de Maas stroomopwaarts",
     rit: { afstand: "circa 130 km", tijd: "ruim een uur" },
@@ -35803,9 +35803,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "seraing",
-    title: "Eco bouwdroger huren in Seraing | Vernast",
+    title: "Bouwdroger huren Seraing, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Seraing met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Seraing? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Seraing",
     kicker: "Provincie Luik · de staalstad aan de Maas",
     rit: { afstand: "circa 130 km", tijd: "ruim een uur" },
@@ -35861,9 +35861,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "juprelle",
-    title: "Eco bouwdroger huren in Juprelle | Vernast",
+    title: "Bouwdroger huren Juprelle, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Juprelle met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Juprelle? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Juprelle",
     kicker: "Provincie Luik · landelijk Haspengouw boven Luik",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -35918,9 +35918,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "herstal",
-    title: "Eco bouwdroger huren in Herstal | Vernast",
+    title: "Bouwdroger huren Herstal, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Herstal met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Herstal? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Herstal",
     kicker: "Luik · tussen de Maas en het Albertkanaal",
     rit: { afstand: "circa 115 km", tijd: "ruim een uur" },
@@ -35976,9 +35976,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "oupeye",
-    title: "Eco bouwdroger huren in Oupeye | Vernast",
+    title: "Bouwdroger huren Oupeye, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Oupeye met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Oupeye? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Oupeye",
     kicker: "Luik · Basse-Meuse, van de Maas tot het plateau",
     rit: { afstand: "circa 115 km", tijd: "ruim een uur" },
@@ -36034,9 +36034,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "wezet",
-    title: "Eco bouwdroger huren in Wezet | Vernast",
+    title: "Bouwdroger huren Wezet, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Wezet met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Wezet? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Wezet",
     kicker: "Luik · Maasstad aan de Nederlandse grens",
     rit: { afstand: "circa 125 km", tijd: "bijna anderhalf uur" },
@@ -36092,9 +36092,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "bitsingen",
-    title: "Eco bouwdroger huren in Bitsingen | Vernast",
+    title: "Bouwdroger huren Bitsingen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bitsingen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Bitsingen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Bitsingen",
     kicker: "Luik · de Jekervallei aan de taalgrens",
     rit: { afstand: "circa 115 km", tijd: "ruim een uur" },
@@ -36150,9 +36150,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "dalhem",
-    title: "Eco bouwdroger huren in Dalhem | Vernast",
+    title: "Bouwdroger huren Dalhem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Dalhem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Dalhem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Dalhem",
     kicker: "Luik · het groene land langs de Berwijn",
     rit: { afstand: "circa 130 km", tijd: "bijna anderhalf uur" },
@@ -36208,9 +36208,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "blegny",
-    title: "Eco bouwdroger huren in Blegny | Vernast",
+    title: "Bouwdroger huren Blegny, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Blegny met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Blegny? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Blegny",
     kicker: "Luik · de gemeente van Blegny-Mine",
     rit: { afstand: "circa 130 km", tijd: "bijna anderhalf uur" },
@@ -36266,9 +36266,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "beyne-heusay",
-    title: "Eco bouwdroger huren in Beyne-Heusay | Vernast",
+    title: "Bouwdroger huren Beyne-Heusay, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Beyne-Heusay met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Beyne-Heusay? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Beyne-Heusay",
     kicker: "Luik · aan de oostrand van de stad",
     rit: { afstand: "circa 125 km", tijd: "ruim een uur" },
@@ -36324,9 +36324,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "fleron",
-    title: "Eco bouwdroger huren in Fléron | Vernast",
+    title: "Bouwdroger huren Fléron, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Fléron met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Fléron? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Fléron",
     kicker: "Luik · op het plateau aan de E40",
     rit: { afstand: "circa 130 km", tijd: "bijna anderhalf uur" },
@@ -36382,9 +36382,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "soumagne",
-    title: "Eco bouwdroger huren in Soumagne | Vernast",
+    title: "Bouwdroger huren Soumagne, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Soumagne met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Soumagne? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Soumagne",
     kicker: "Luik · de poort naar het Land van Herve",
     rit: { afstand: "circa 135 km", tijd: "ongeveer anderhalf uur" },
@@ -36439,9 +36439,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "chaudfontaine",
-    title: "Eco bouwdroger huren in Chaudfontaine | Vernast",
+    title: "Bouwdroger huren Chaudfontaine, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Chaudfontaine met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Chaudfontaine? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Chaudfontaine",
     kicker: "Luik · het kuuroord in het Vesdredal",
     rit: { afstand: "circa 135 km", tijd: "bijna anderhalf uur" },
@@ -36497,9 +36497,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "trooz",
-    title: "Eco bouwdroger huren in Trooz | Vernast",
+    title: "Bouwdroger huren Trooz, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Trooz met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Trooz? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Trooz",
     kicker: "Luik · dorpen aan de Vesdre",
     rit: { afstand: "circa 140 km", tijd: "ongeveer anderhalf uur" },
@@ -36555,9 +36555,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "esneux",
-    title: "Eco bouwdroger huren in Esneux | Vernast",
+    title: "Bouwdroger huren Esneux, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Esneux met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Esneux? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Esneux",
     kicker: "Luik · de meanders van de Ourthe",
     rit: { afstand: "circa 140 km", tijd: "ongeveer anderhalf uur" },
@@ -36617,9 +36617,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "neupre",
-    title: "Eco bouwdroger huren in Neupré | Vernast",
+    title: "Bouwdroger huren Neupré, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Neupré met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Neupré? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Neupré",
     kicker: "Luik · villawijken op de rand van de Condroz",
     rit: { afstand: "circa 140 km", tijd: "ongeveer anderhalf uur" },
@@ -36675,9 +36675,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "sprimont",
-    title: "Eco bouwdroger huren in Sprimont | Vernast",
+    title: "Bouwdroger huren Sprimont, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sprimont met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Sprimont? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Sprimont",
     kicker: "Luik · de gemeente van de steengroeven",
     rit: { afstand: "circa 145 km", tijd: "ongeveer anderhalf uur" },
@@ -36733,9 +36733,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "aywaille",
-    title: "Eco bouwdroger huren in Aywaille | Vernast",
+    title: "Bouwdroger huren Aywaille, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Aywaille met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Aywaille? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Aywaille",
     kicker: "Luik · aan de Amblève, poort van de Ardennen",
     rit: { afstand: "circa 155 km", tijd: "ruim anderhalf uur" },
@@ -36791,9 +36791,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "comblain-au-pont",
-    title: "Eco bouwdroger huren in Comblain-au-Pont | Vernast",
+    title: "Bouwdroger huren Comblain-au-Pont, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Comblain-au-Pont met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Comblain-au-Pont? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Comblain-au-Pont",
     kicker: "Luik · waar de Amblève in de Ourthe vloeit",
     rit: { afstand: "circa 150 km", tijd: "ruim anderhalf uur" },
@@ -36848,9 +36848,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "hoei",
-    title: "Eco bouwdroger huren in Hoei | Vernast",
+    title: "Bouwdroger huren Hoei, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hoei (Huy), Tihange of Ben-Ahin met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket, levering inbegrepen.",
+      "Bouwdroger huren in Hoei? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Hoei",
     kicker: "Provincie Luik · de stad van het fort aan de Maas",
     rit: { afstand: "circa 120 km", tijd: "ruim een uur" },
@@ -36910,9 +36910,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "amay",
-    title: "Eco bouwdroger huren in Amay | Vernast",
+    title: "Bouwdroger huren Amay, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Amay, Ampsin, Jehay-Bodegnée of Ombret met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket, levering inbegrepen.",
+      "Bouwdroger huren in Amay? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Amay",
     kicker: "Provincie Luik · Maasoevers en Haspengouwse rand",
     rit: { afstand: "circa 125 km", tijd: "ruim een uur" },
@@ -36968,9 +36968,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "engis",
-    title: "Eco bouwdroger huren in Engis | Vernast",
+    title: "Bouwdroger huren Engis, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Engis, Hermalle-sous-Huy of Clermont-sous-Huy met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket, levering inbegrepen.",
+      "Bouwdroger huren in Engis? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Engis",
     kicker: "Provincie Luik · een smalle strook langs de Maas",
     rit: { afstand: "circa 130 km", tijd: "ruim een uur" },
@@ -37026,9 +37026,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "wanze",
-    title: "Eco bouwdroger huren in Wanze | Vernast",
+    title: "Bouwdroger huren Wanze, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Wanze, Antheit, Bas-Oha, Moha of Huccorgne met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket, levering inbegrepen.",
+      "Bouwdroger huren in Wanze? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Wanze",
     kicker: "Provincie Luik · suikerfabriek en Mehaignevallei",
     rit: { afstand: "circa 120 km", tijd: "ruim een uur" },
@@ -37084,9 +37084,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "villers-le-bouillet",
-    title: "Eco bouwdroger huren in Villers-le-Bouillet | Vernast",
+    title: "Bouwdroger huren Villers-le-Bouillet, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Villers-le-Bouillet met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Villers-le-Bouillet? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Villers-le-Bouillet",
     kicker: "Provincie Luik · op het plateau boven Hoei",
     rit: { afstand: "circa 115 km", tijd: "ruim een uur" },
@@ -37142,9 +37142,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "verlaine",
-    title: "Eco bouwdroger huren in Verlaine | Vernast",
+    title: "Bouwdroger huren Verlaine, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Verlaine met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Verlaine? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Verlaine",
     kicker: "Provincie Luik · een landelijke gemeente in Haspengouw",
     rit: { afstand: "circa 115 km", tijd: "ruim een uur" },
@@ -37200,9 +37200,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "heron",
-    title: "Eco bouwdroger huren in Héron | Vernast",
+    title: "Bouwdroger huren Héron, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Héron, Couthuin, Lavoir of Waret-l'Évêque met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket, levering inbegrepen.",
+      "Bouwdroger huren in Héron? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Héron",
     kicker: "Provincie Luik · akkers boven de Maas, tussen Hannuit en Andenne",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -37258,9 +37258,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "marchin",
-    title: "Eco bouwdroger huren in Marchin | Vernast",
+    title: "Bouwdroger huren Marchin, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Marchin met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Marchin? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Marchin",
     kicker: "Provincie Luik · de Hoyouxvallei en de rand van de Condroz",
     rit: { afstand: "circa 130 km", tijd: "ongeveer anderhalf uur" },
@@ -37316,9 +37316,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "saint-georges-sur-meuse",
-    title: "Eco bouwdroger huren in Saint-Georges-sur-Meuse | Vernast",
+    title: "Bouwdroger huren Saint-Georges-sur-Meuse, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Saint-Georges-sur-Meuse met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Saint-Georges-sur-Meuse? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Saint-Georges-sur-Meuse",
     kicker: "Provincie Luik · op de rand van het plateau boven de Maas",
     rit: { afstand: "circa 120 km", tijd: "ruim een uur" },
@@ -37373,9 +37373,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "modave",
-    title: "Eco bouwdroger huren in Modave | Vernast",
+    title: "Bouwdroger huren Modave, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Modave met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Modave? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Modave",
     kicker: "Provincie Luik · de Hoyouxvallei in de Condroz",
     rit: { afstand: "circa 145 km", tijd: "ruim anderhalf uur" },
@@ -37431,9 +37431,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "clavier",
-    title: "Eco bouwdroger huren in Clavier | Vernast",
+    title: "Bouwdroger huren Clavier, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Clavier met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Clavier? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Clavier",
     kicker: "Provincie Luik · zes dorpen in de Condroz",
     rit: { afstand: "circa 150 km", tijd: "ruim anderhalf uur" },
@@ -37489,9 +37489,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "ouffet",
-    title: "Eco bouwdroger huren in Ouffet | Vernast",
+    title: "Bouwdroger huren Ouffet, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ouffet met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Ouffet? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Ouffet",
     kicker: "Provincie Luik · Condroz tussen Ourthe en Hoyoux",
     rit: { afstand: "circa 150 km", tijd: "ruim anderhalf uur" },
@@ -37547,9 +37547,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "tinlot",
-    title: "Eco bouwdroger huren in Tinlot | Vernast",
+    title: "Bouwdroger huren Tinlot, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Tinlot met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Tinlot? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Tinlot",
     kicker: "Provincie Luik · open plateau in de Condroz",
     rit: { afstand: "circa 145 km", tijd: "ongeveer anderhalf uur" },
@@ -37605,9 +37605,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "nandrin",
-    title: "Eco bouwdroger huren in Nandrin | Vernast",
+    title: "Bouwdroger huren Nandrin, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Nandrin met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Nandrin? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Nandrin",
     kicker: "Provincie Luik · de Condroz aan de rand van Luik",
     rit: { afstand: "circa 140 km", tijd: "ongeveer anderhalf uur" },
@@ -37663,9 +37663,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "anthisnes",
-    title: "Eco bouwdroger huren in Anthisnes | Vernast",
+    title: "Bouwdroger huren Anthisnes, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Anthisnes met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Anthisnes? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Anthisnes",
     kicker: "Provincie Luik · Condroz boven de Ourthe",
     rit: { afstand: "circa 145 km", tijd: "ruim anderhalf uur" },
@@ -37721,9 +37721,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "ferrieres",
-    title: "Eco bouwdroger huren in Ferrières | Vernast",
+    title: "Bouwdroger huren Ferrières, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ferrières met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Ferrières? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Ferrières",
     kicker: "Provincie Luik · tussen Ourthe en Ardennen",
     rit: { afstand: "circa 165 km", tijd: "ongeveer een uur en drie kwartier" },
@@ -37779,9 +37779,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "hamoir",
-    title: "Eco bouwdroger huren in Hamoir | Vernast",
+    title: "Bouwdroger huren Hamoir, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hamoir met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Hamoir? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Hamoir",
     kicker: "Provincie Luik · een dorp aan de Ourthe",
     rit: { afstand: "circa 160 km", tijd: "ongeveer een uur en drie kwartier" },
@@ -37836,9 +37836,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "verviers",
-    title: "Eco bouwdroger huren in Verviers | Vernast",
+    title: "Bouwdroger huren Verviers, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Verviers met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Verviers? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Verviers",
     kicker: "Luik · de wolstad aan de Vesdre",
     rit: { afstand: "circa 150 km", tijd: "ruim anderhalf uur" },
@@ -37894,9 +37894,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "dison",
-    title: "Eco bouwdroger huren in Dison | Vernast",
+    title: "Bouwdroger huren Dison, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Dison met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Dison? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Dison",
     kicker: "Luik · textielgemeente naast Verviers",
     rit: { afstand: "circa 148 km", tijd: "ongeveer anderhalf uur" },
@@ -37952,9 +37952,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "herve",
-    title: "Eco bouwdroger huren in Herve | Vernast",
+    title: "Bouwdroger huren Herve, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Herve met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Herve? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Herve",
     kicker: "Luik · het hart van het Land van Herve",
     rit: { afstand: "circa 140 km", tijd: "ruim een uur" },
@@ -38010,9 +38010,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "aubel",
-    title: "Eco bouwdroger huren in Aubel | Vernast",
+    title: "Bouwdroger huren Aubel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Aubel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Aubel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Aubel",
     kicker: "Luik · plateaudorp aan de grens met Voeren",
     rit: { afstand: "circa 145 km", tijd: "ongeveer anderhalf uur" },
@@ -38068,9 +38068,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "thimister-clermont",
-    title: "Eco bouwdroger huren in Thimister-Clermont | Vernast",
+    title: "Bouwdroger huren Thimister-Clermont, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Thimister-Clermont met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Thimister-Clermont? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Thimister-Clermont",
     kicker: "Luik · twee dorpen op het plateau van Herve",
     rit: { afstand: "circa 145 km", tijd: "ruim een uur" },
@@ -38126,9 +38126,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "olne",
-    title: "Eco bouwdroger huren in Olne | Vernast",
+    title: "Bouwdroger huren Olne, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Olne met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Olne? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Olne",
     kicker: "Luik · tussen de Vesdre en het plateau",
     rit: { afstand: "circa 140 km", tijd: "ruim een uur" },
@@ -38184,9 +38184,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "pepinster",
-    title: "Eco bouwdroger huren in Pepinster | Vernast",
+    title: "Bouwdroger huren Pepinster, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Pepinster met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Pepinster? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Pepinster",
     kicker: "Luik · waar de Hoëgne in de Vesdre vloeit",
     rit: { afstand: "circa 145 km", tijd: "ruim anderhalf uur" },
@@ -38242,9 +38242,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "limbourg",
-    title: "Eco bouwdroger huren in Limbourg | Vernast",
+    title: "Bouwdroger huren Limbourg, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Limbourg met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Limbourg? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Limbourg",
     kicker: "Luik · oude hoofdstad van het hertogdom Limburg",
     rit: { afstand: "circa 150 km", tijd: "ruim anderhalf uur" },
@@ -38300,9 +38300,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "baelen",
-    title: "Eco bouwdroger huren in Baelen | Vernast",
+    title: "Bouwdroger huren Baelen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Baelen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Baelen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Baelen",
     kicker: "Luik · aan de rand van het Hertogenwald",
     rit: { afstand: "circa 155 km", tijd: "ruim anderhalf uur" },
@@ -38358,9 +38358,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "welkenraedt",
-    title: "Eco bouwdroger huren in Welkenraedt | Vernast",
+    title: "Bouwdroger huren Welkenraedt, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Welkenraedt met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Welkenraedt? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Welkenraedt",
     kicker: "Luik · aan de taalgrens en de spoorlijn naar Aken",
     rit: { afstand: "circa 155 km", tijd: "ruim anderhalf uur" },
@@ -38415,9 +38415,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "eupen",
-    title: "Eco bouwdroger huren in Eupen | Vernast",
+    title: "Bouwdroger huren Eupen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Eupen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Eupen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Eupen",
     kicker: "Luik · hoofdstad van de Duitstalige Gemeenschap",
     rit: { afstand: "circa 155 km", tijd: "ongeveer anderhalf uur" },
@@ -38473,9 +38473,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "kelmis",
-    title: "Eco bouwdroger huren in Kelmis | Vernast",
+    title: "Bouwdroger huren Kelmis, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kelmis met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Kelmis? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Kelmis",
     kicker: "Luik · het zinkdorp van Neutraal Moresnet",
     rit: { afstand: "circa 150 km", tijd: "ongeveer anderhalf uur" },
@@ -38531,9 +38531,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "lontzen",
-    title: "Eco bouwdroger huren in Lontzen | Vernast",
+    title: "Bouwdroger huren Lontzen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lontzen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Lontzen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Lontzen",
     kicker: "Luik · dorpen tussen Eupen en de grens",
     rit: { afstand: "circa 150 km", tijd: "ongeveer anderhalf uur" },
@@ -38589,9 +38589,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "raeren",
-    title: "Eco bouwdroger huren in Raeren | Vernast",
+    title: "Bouwdroger huren Raeren, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Raeren met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Raeren? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Raeren",
     kicker: "Luik · het pottenbakkersdorp aan de grens",
     rit: { afstand: "circa 160 km", tijd: "ruim anderhalf uur" },
@@ -38647,9 +38647,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "plombieres",
-    title: "Eco bouwdroger huren in Plombières | Vernast",
+    title: "Bouwdroger huren Plombières, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Plombières met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Plombières? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Plombières",
     kicker: "Luik · bij het drielandenpunt van Vaals",
     rit: { afstand: "circa 145 km", tijd: "ongeveer anderhalf uur" },
@@ -38705,9 +38705,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "jalhay",
-    title: "Eco bouwdroger huren in Jalhay | Vernast",
+    title: "Bouwdroger huren Jalhay, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Jalhay met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Jalhay? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Jalhay",
     kicker: "Luik · aan de Gileppe en de Hoge Venen",
     rit: { afstand: "circa 155 km", tijd: "ongeveer anderhalf uur" },
@@ -38763,9 +38763,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "spa",
-    title: "Eco bouwdroger huren in Spa | Vernast",
+    title: "Bouwdroger huren Spa, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Spa met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Spa? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Spa",
     kicker: "Luik · de stad van het kuuroord",
     rit: { afstand: "circa 150 km", tijd: "ongeveer anderhalf uur" },
@@ -38821,9 +38821,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "theux",
-    title: "Eco bouwdroger huren in Theux | Vernast",
+    title: "Bouwdroger huren Theux, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Theux met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Theux? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Theux",
     kicker: "Luik · aan de Hoëgne onder Franchimont",
     rit: { afstand: "circa 145 km", tijd: "bijna anderhalf uur" },
@@ -38878,9 +38878,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "malmedy",
-    title: "Eco bouwdroger huren in Malmedy | Vernast",
+    title: "Bouwdroger huren Malmedy, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Malmedy met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Malmedy? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Malmedy",
     kicker: "Provincie Luik · stad aan de Warche onder de Hoge Venen",
     rit: { afstand: "circa 175 km", tijd: "bijna twee uur" },
@@ -38936,9 +38936,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "weismes",
-    title: "Eco bouwdroger huren in Weismes | Vernast",
+    title: "Bouwdroger huren Weismes, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Weismes met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Weismes? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Weismes",
     kicker: "Provincie Luik · het dak van België",
     rit: { afstand: "circa 185 km", tijd: "ongeveer twee uur" },
@@ -38994,9 +38994,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "stavelot",
-    title: "Eco bouwdroger huren in Stavelot | Vernast",
+    title: "Bouwdroger huren Stavelot, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Stavelot met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Stavelot? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Stavelot",
     kicker: "Provincie Luik · abdijstad aan de Amblève",
     rit: { afstand: "circa 170 km", tijd: "bijna twee uur" },
@@ -39052,9 +39052,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "trois-ponts",
-    title: "Eco bouwdroger huren in Trois-Ponts | Vernast",
+    title: "Bouwdroger huren Trois-Ponts, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Trois-Ponts met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Trois-Ponts? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Trois-Ponts",
     kicker: "Provincie Luik · waar de Salm in de Amblève stroomt",
     rit: { afstand: "circa 175 km", tijd: "bijna twee uur" },
@@ -39110,9 +39110,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "stoumont",
-    title: "Eco bouwdroger huren in Stoumont | Vernast",
+    title: "Bouwdroger huren Stoumont, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Stoumont met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Stoumont? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Stoumont",
     kicker: "Provincie Luik · dorpen boven de Amblève",
     rit: { afstand: "circa 160 km", tijd: "ruim anderhalf uur" },
@@ -39168,9 +39168,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "lierneux",
-    title: "Eco bouwdroger huren in Lierneux | Vernast",
+    title: "Bouwdroger huren Lierneux, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lierneux met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Lierneux? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Lierneux",
     kicker: "Provincie Luik · het plateau langs de Lienne",
     rit: { afstand: "circa 185 km", tijd: "ongeveer twee uur" },
@@ -39225,9 +39225,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "amel",
-    title: "Eco bouwdroger huren in Amel | Vernast",
+    title: "Bouwdroger huren Amel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Amel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Amel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Amel",
     kicker: "Provincie Luik · Eifeldorpen in het dal van de Amel",
     rit: { afstand: "circa 205 km", tijd: "ruim twee uur" },
@@ -39283,9 +39283,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "buellingen",
-    title: "Eco bouwdroger huren in Büllingen | Vernast",
+    title: "Bouwdroger huren Büllingen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Büllingen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Büllingen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Büllingen",
     kicker: "Provincie Luik · Oostkantons tegen de Duitse grens",
     rit: { afstand: "circa 210 km", tijd: "ruim twee uur" },
@@ -39341,9 +39341,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "buetgenbach",
-    title: "Eco bouwdroger huren in Bütgenbach | Vernast",
+    title: "Bouwdroger huren Bütgenbach, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bütgenbach met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Bütgenbach? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Bütgenbach",
     kicker: "Provincie Luik · het stuwmeer aan de rand van de Hoge Venen",
     rit: { afstand: "circa 200 km", tijd: "ongeveer twee uur" },
@@ -39399,9 +39399,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "sankt-vith",
-    title: "Eco bouwdroger huren in Sankt Vith | Vernast",
+    title: "Bouwdroger huren Sankt Vith, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sankt Vith met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Sankt Vith? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Sankt Vith",
     kicker: "Provincie Luik · het centrum van de Belgische Eifel",
     rit: { afstand: "circa 215 km", tijd: "ruim twee uur" },
@@ -39457,9 +39457,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "burg-reuland",
-    title: "Eco bouwdroger huren in Burg-Reuland | Vernast",
+    title: "Bouwdroger huren Burg-Reuland, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Burg-Reuland met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Burg-Reuland? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Burg-Reuland",
     kicker: "Provincie Luik · de Our-vallei op de drielandengrens",
     rit: { afstand: "circa 230 km", tijd: "ongeveer tweeënhalf uur" },
@@ -39514,9 +39514,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "bergen-op-zoom",
-    title: "Eco bouwdroger huren in Bergen op Zoom | Vernast",
+    title: "Bouwdroger huren Bergen op Zoom, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bergen op Zoom met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Bergen op Zoom? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Bergen op Zoom",
     kicker: "Noord-Brabant · stad aan de Brabantse Wal",
     rit: { afstand: "circa 50 km", tijd: "ongeveer veertig minuten" },
@@ -39572,9 +39572,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "woensdrecht",
-    title: "Eco bouwdroger huren in Woensdrecht | Vernast",
+    title: "Bouwdroger huren Woensdrecht, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Woensdrecht met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Woensdrecht? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Woensdrecht",
     kicker: "Noord-Brabant · dorpen op de Wal, tegen de grens",
     rit: { afstand: "circa 40 km", tijd: "ongeveer een halfuur" },
@@ -39630,9 +39630,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "roosendaal",
-    title: "Eco bouwdroger huren in Roosendaal | Vernast",
+    title: "Bouwdroger huren Roosendaal, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Roosendaal met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Roosendaal? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Roosendaal",
     kicker: "Noord-Brabant · spoorstad aan de grens",
     rit: { afstand: "circa 60 km", tijd: "ongeveer drie kwartier" },
@@ -39688,9 +39688,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "steenbergen",
-    title: "Eco bouwdroger huren in Steenbergen | Vernast",
+    title: "Bouwdroger huren Steenbergen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Steenbergen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Steenbergen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Steenbergen",
     kicker: "Noord-Brabant · polders op de zeeklei",
     rit: { afstand: "circa 65 km", tijd: "ongeveer vijftig minuten" },
@@ -39746,9 +39746,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "halderberge",
-    title: "Eco bouwdroger huren in Halderberge | Vernast",
+    title: "Bouwdroger huren Halderberge, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Halderberge met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Halderberge? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Halderberge",
     kicker: "Noord-Brabant · van de basiliek naar de polder",
     rit: { afstand: "circa 75 km", tijd: "ongeveer een uur" },
@@ -39804,9 +39804,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "rucphen",
-    title: "Eco bouwdroger huren in Rucphen | Vernast",
+    title: "Bouwdroger huren Rucphen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Rucphen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Rucphen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Rucphen",
     kicker: "Noord-Brabant · vijf dorpen op het zand",
     rit: { afstand: "circa 65 km", tijd: "ongeveer vijftig minuten" },
@@ -39862,9 +39862,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "zundert",
-    title: "Eco bouwdroger huren in Zundert | Vernast",
+    title: "Bouwdroger huren Zundert, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zundert met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Zundert? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Zundert",
     kicker: "Noord-Brabant · het corsodorp aan de grens",
     rit: { afstand: "circa 50 km", tijd: "ongeveer veertig minuten" },
@@ -39920,9 +39920,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "moerdijk",
-    title: "Eco bouwdroger huren in Moerdijk | Vernast",
+    title: "Bouwdroger huren Moerdijk, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Moerdijk met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Moerdijk? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Moerdijk",
     kicker: "Noord-Brabant · aan het Hollandsch Diep",
     rit: { afstand: "circa 85 km", tijd: "ongeveer een uur" },
@@ -39977,9 +39977,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "breda",
-    title: "Eco bouwdroger huren in Breda | Vernast",
+    title: "Bouwdroger huren Breda, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Breda met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Breda? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Breda",
     kicker: "Noord-Brabant · vestingstad aan de Mark",
     rit: { afstand: "circa 70 km", tijd: "ongeveer vijftig minuten" },
@@ -40035,9 +40035,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "etten-leur",
-    title: "Eco bouwdroger huren in Etten-Leur | Vernast",
+    title: "Bouwdroger huren Etten-Leur, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Etten-Leur met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Etten-Leur? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Etten-Leur",
     kicker: "West-Brabant · tussen Breda en Roosendaal",
     rit: { afstand: "circa 70 km", tijd: "ongeveer vijftig minuten" },
@@ -40093,9 +40093,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "oosterhout",
-    title: "Eco bouwdroger huren in Oosterhout | Vernast",
+    title: "Bouwdroger huren Oosterhout, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Oosterhout met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Oosterhout? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Oosterhout",
     kicker: "Noord-Brabant · stad van slotjes en kloosters",
     rit: { afstand: "circa 80 km", tijd: "ongeveer een uur" },
@@ -40151,9 +40151,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "drimmelen",
-    title: "Eco bouwdroger huren in Drimmelen | Vernast",
+    title: "Bouwdroger huren Drimmelen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Drimmelen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Drimmelen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Drimmelen",
     kicker: "Biesbosch · polderdorpen langs de Amer",
     rit: { afstand: "circa 85 km", tijd: "ongeveer een uur" },
@@ -40209,9 +40209,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "geertruidenberg",
-    title: "Eco bouwdroger huren in Geertruidenberg | Vernast",
+    title: "Bouwdroger huren Geertruidenberg, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Geertruidenberg met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Geertruidenberg? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Geertruidenberg",
     kicker: "Noord-Brabant · vestingstadje aan de Donge",
     rit: { afstand: "circa 85 km", tijd: "ongeveer een uur" },
@@ -40267,9 +40267,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "altena",
-    title: "Eco bouwdroger huren in Altena | Vernast",
+    title: "Bouwdroger huren Altena, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Altena met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Altena? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Altena",
     kicker: "Land van Altena · tussen Merwede en Maas",
     rit: { afstand: "circa 95 km", tijd: "ruim een uur" },
@@ -40325,9 +40325,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "alphen-chaam",
-    title: "Eco bouwdroger huren in Alphen-Chaam | Vernast",
+    title: "Bouwdroger huren Alphen-Chaam, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Alphen-Chaam met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Alphen-Chaam? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Alphen-Chaam",
     kicker: "Noord-Brabant · landelijk tussen Breda en Baarle",
     rit: { afstand: "circa 70 km", tijd: "ongeveer een uur" },
@@ -40383,9 +40383,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "baarle-nassau",
-    title: "Eco bouwdroger huren in Baarle-Nassau | Vernast",
+    title: "Bouwdroger huren Baarle-Nassau, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Baarle-Nassau met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Baarle-Nassau? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Baarle-Nassau",
     kicker: "Grensdorp · het Nederlandse deel van Baarle",
     rit: { afstand: "circa 50 km", tijd: "ongeveer drie kwartier" },
@@ -40440,9 +40440,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "tilburg",
-    title: "Eco bouwdroger huren in Tilburg | Vernast",
+    title: "Bouwdroger huren Tilburg, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Tilburg met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Tilburg? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Tilburg",
     kicker: "Noord-Brabant · de oude wolstad",
     rit: { afstand: "circa 95 km", tijd: "ruim een uur" },
@@ -40498,9 +40498,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "goirle",
-    title: "Eco bouwdroger huren in Goirle | Vernast",
+    title: "Bouwdroger huren Goirle, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Goirle met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Goirle? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Goirle",
     kicker: "Noord-Brabant · tegen de grens bij Poppel",
     rit: { afstand: "circa 90 km", tijd: "ruim een uur" },
@@ -40556,9 +40556,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "hilvarenbeek",
-    title: "Eco bouwdroger huren in Hilvarenbeek | Vernast",
+    title: "Bouwdroger huren Hilvarenbeek, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hilvarenbeek met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Hilvarenbeek? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Hilvarenbeek",
     kicker: "Noord-Brabant · kerkdorpen tussen Tilburg en de grens",
     rit: { afstand: "circa 95 km", tijd: "ruim een uur" },
@@ -40614,9 +40614,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "oisterwijk",
-    title: "Eco bouwdroger huren in Oisterwijk | Vernast",
+    title: "Bouwdroger huren Oisterwijk, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Oisterwijk met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Oisterwijk? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Oisterwijk",
     kicker: "Noord-Brabant · tussen de bossen en vennen",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -40672,9 +40672,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "dongen",
-    title: "Eco bouwdroger huren in Dongen | Vernast",
+    title: "Bouwdroger huren Dongen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Dongen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Dongen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Dongen",
     kicker: "Noord-Brabant · aan de Dongense Vaart",
     rit: { afstand: "circa 85 km", tijd: "ongeveer een uur" },
@@ -40730,9 +40730,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "gilze-en-rijen",
-    title: "Eco bouwdroger huren in Gilze en Rijen | Vernast",
+    title: "Bouwdroger huren Gilze en Rijen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Gilze en Rijen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Gilze en Rijen? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Gilze en Rijen",
     kicker: "Noord-Brabant · vier kernen aan de A58",
     rit: { afstand: "circa 80 km", tijd: "ongeveer een uur" },
@@ -40788,9 +40788,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "loon-op-zand",
-    title: "Eco bouwdroger huren in Loon op Zand | Vernast",
+    title: "Bouwdroger huren Loon op Zand, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Loon op Zand met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Loon op Zand? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Loon op Zand",
     kicker: "Noord-Brabant · Kaatsheuvel, Loon op Zand en De Moer",
     rit: { afstand: "circa 100 km", tijd: "ruim een uur" },
@@ -40846,9 +40846,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "waalwijk",
-    title: "Eco bouwdroger huren in Waalwijk | Vernast",
+    title: "Bouwdroger huren Waalwijk, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Waalwijk met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Waalwijk? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Waalwijk",
     kicker: "Noord-Brabant · het hart van de Langstraat",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -40904,9 +40904,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "heusden",
-    title: "Eco bouwdroger huren in Heusden | Vernast",
+    title: "Bouwdroger huren Heusden, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Heusden met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Heusden? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Heusden",
     kicker: "Noord-Brabant · vestingstad aan de Maas",
     rit: { afstand: "circa 115 km", tijd: "ruim een uur" },
@@ -40961,9 +40961,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "s-hertogenbosch",
-    title: "Eco bouwdroger huren in 's-Hertogenbosch | Vernast",
+    title: "Bouwdroger huren 's-Hertogenbosch, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in 's-Hertogenbosch met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in 's-Hertogenbosch? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in 's-Hertogenbosch",
     kicker: "Noord-Brabant · vestingstad waar Dommel en Aa samenkomen",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -41023,9 +41023,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "vught",
-    title: "Eco bouwdroger huren in Vught | Vernast",
+    title: "Bouwdroger huren Vught, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Vught met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Vught? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Vught",
     kicker: "Noord-Brabant · villadorp tussen bos, heide en Dommel",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -41081,9 +41081,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "sint-michielsgestel",
-    title: "Eco bouwdroger huren in Sint-Michielsgestel | Vernast",
+    title: "Bouwdroger huren Sint-Michielsgestel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sint-Michielsgestel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Sint-Michielsgestel? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Sint-Michielsgestel",
     kicker: "Noord-Brabant · dorpen langs de Dommel in de Meierij",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -41139,9 +41139,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "boxtel",
-    title: "Eco bouwdroger huren in Boxtel | Vernast",
+    title: "Bouwdroger huren Boxtel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Boxtel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Boxtel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Boxtel",
     kicker: "Noord-Brabant · aan de Dommel, tussen Den Bosch en Eindhoven",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -41197,9 +41197,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "meierijstad",
-    title: "Eco bouwdroger huren in Meierijstad | Vernast",
+    title: "Bouwdroger huren Meierijstad, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Meierijstad met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Meierijstad? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Meierijstad",
     kicker: "Noord-Brabant · Veghel, Schijndel en Sint-Oedenrode",
     rit: { afstand: "circa 125 km", tijd: "bijna anderhalf uur" },
@@ -41255,9 +41255,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "bernheze",
-    title: "Eco bouwdroger huren in Bernheze | Vernast",
+    title: "Bouwdroger huren Bernheze, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bernheze met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Bernheze? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Bernheze",
     kicker: "Noord-Brabant · vijf dorpen tussen Den Bosch en Uden",
     rit: { afstand: "circa 120 km", tijd: "bijna anderhalf uur" },
@@ -41312,9 +41312,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "oss",
-    title: "Eco bouwdroger huren in Oss | Vernast",
+    title: "Bouwdroger huren Oss, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Oss met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Oss? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Oss",
     kicker: "Noord-Brabant · industriestad aan de Maas",
     rit: { afstand: "circa 135 km", tijd: "ruim een uur" },
@@ -41374,9 +41374,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "maashorst",
-    title: "Eco bouwdroger huren in Maashorst | Vernast",
+    title: "Bouwdroger huren Maashorst, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Maashorst met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Maashorst? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Maashorst",
     kicker: "Noord-Brabant · Uden en Landerd op de Peelrand",
     rit: { afstand: "circa 140 km", tijd: "ongeveer anderhalf uur" },
@@ -41432,9 +41432,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "boekel",
-    title: "Eco bouwdroger huren in Boekel | Vernast",
+    title: "Bouwdroger huren Boekel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Boekel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Boekel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Boekel",
     kicker: "Noord-Brabant · dorp aan de rand van de Peel",
     rit: { afstand: "circa 130 km", tijd: "ruim een uur" },
@@ -41490,9 +41490,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "gemert-bakel",
-    title: "Eco bouwdroger huren in Gemert-Bakel | Vernast",
+    title: "Bouwdroger huren Gemert-Bakel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Gemert-Bakel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Gemert-Bakel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Gemert-Bakel",
     kicker: "Noord-Brabant · Gemert, Bakel en de Peeldorpen",
     rit: { afstand: "circa 125 km", tijd: "ruim een uur" },
@@ -41548,9 +41548,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "land-van-cuijk",
-    title: "Eco bouwdroger huren in Land van Cuijk | Vernast",
+    title: "Bouwdroger huren Land van Cuijk, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Land van Cuijk met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Land van Cuijk? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Land van Cuijk",
     kicker: "Noord-Brabant · van de Maas tot de Peel",
     rit: { afstand: "circa 150 km", tijd: "ruim anderhalf uur" },
@@ -41609,9 +41609,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "eindhoven",
-    title: "Eco bouwdroger huren in Eindhoven | Vernast",
+    title: "Bouwdroger huren Eindhoven, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Eindhoven met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Eindhoven? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Eindhoven",
     kicker: "Noord-Brabant · de lichtstad van Brainport",
     rit: { afstand: "circa 100 km", tijd: "ruim een uur" },
@@ -41667,9 +41667,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "veldhoven",
-    title: "Eco bouwdroger huren in Veldhoven | Vernast",
+    title: "Bouwdroger huren Veldhoven, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Veldhoven met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Veldhoven? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Veldhoven",
     kicker: "Noord-Brabant · gegroeid naast Eindhoven",
     rit: { afstand: "circa 95 km", tijd: "ongeveer een uur" },
@@ -41725,9 +41725,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "best",
-    title: "Eco bouwdroger huren in Best | Vernast",
+    title: "Bouwdroger huren Best, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Best met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Best? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Best",
     kicker: "Noord-Brabant · Batadorp aan de A2",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -41783,9 +41783,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "son-en-breugel",
-    title: "Eco bouwdroger huren in Son en Breugel | Vernast",
+    title: "Bouwdroger huren Son en Breugel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Son en Breugel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Son en Breugel? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Son en Breugel",
     kicker: "Noord-Brabant · tussen Dommel en Wilhelminakanaal",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -41841,9 +41841,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "nuenen",
-    title: "Eco bouwdroger huren in Nuenen | Vernast",
+    title: "Bouwdroger huren Nuenen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Nuenen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Nuenen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Nuenen",
     kicker: "Noord-Brabant · het dorp van Van Gogh",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -41899,9 +41899,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "geldrop-mierlo",
-    title: "Eco bouwdroger huren in Geldrop-Mierlo | Vernast",
+    title: "Bouwdroger huren Geldrop-Mierlo, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Geldrop-Mierlo met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Geldrop-Mierlo? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Geldrop-Mierlo",
     kicker: "Noord-Brabant · textielverleden aan de Kleine Dommel",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -41957,9 +41957,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "waalre",
-    title: "Eco bouwdroger huren in Waalre | Vernast",
+    title: "Bouwdroger huren Waalre, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Waalre met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Waalre? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Waalre",
     kicker: "Noord-Brabant · villa's tussen bos en Dommel",
     rit: { afstand: "circa 100 km", tijd: "ruim een uur" },
@@ -42015,9 +42015,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "oirschot",
-    title: "Eco bouwdroger huren in Oirschot | Vernast",
+    title: "Bouwdroger huren Oirschot, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Oirschot met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Oirschot? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Oirschot",
     kicker: "Noord-Brabant · monumentaal dorp in de Kempen",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -42073,9 +42073,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "valkenswaard",
-    title: "Eco bouwdroger huren in Valkenswaard | Vernast",
+    title: "Bouwdroger huren Valkenswaard, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Valkenswaard met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Valkenswaard? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Valkenswaard",
     kicker: "Noord-Brabant · aan de Dommel, vlak bij de grens",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -42131,9 +42131,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "heeze-leende",
-    title: "Eco bouwdroger huren in Heeze-Leende | Vernast",
+    title: "Bouwdroger huren Heeze-Leende, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Heeze-Leende met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Heeze-Leende? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Heeze-Leende",
     kicker: "Noord-Brabant · dorpen tussen heide en bos",
     rit: { afstand: "circa 115 km", tijd: "ruim een uur" },
@@ -42188,9 +42188,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "bladel",
-    title: "Eco bouwdroger huren in Bladel | Vernast",
+    title: "Bouwdroger huren Bladel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bladel, Hapert, Hoogeloon, Casteren of Netersel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket, levering inbegrepen.",
+      "Bouwdroger huren in Bladel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Bladel",
     kicker: "Noord-Brabant · Kempen aan de Belgische grens",
     rit: { afstand: "circa 80 km", tijd: "ongeveer een uur" },
@@ -42246,9 +42246,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "eersel",
-    title: "Eco bouwdroger huren in Eersel | Vernast",
+    title: "Bouwdroger huren Eersel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Eersel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Eersel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Eersel",
     kicker: "Noord-Brabant · Kempendorpen langs de A67",
     rit: { afstand: "circa 90 km", tijd: "ongeveer een uur" },
@@ -42304,9 +42304,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "bergeijk",
-    title: "Eco bouwdroger huren in Bergeijk | Vernast",
+    title: "Bouwdroger huren Bergeijk, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bergeijk, Westerhoven, Riethoven of Luyksgestel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket, levering inbegrepen.",
+      "Bouwdroger huren in Bergeijk? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Bergeijk",
     kicker: "Noord-Brabant · lintdorp naast Lommel",
     rit: { afstand: "circa 95 km", tijd: "ruim een uur" },
@@ -42362,9 +42362,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "reusel-de-mierden",
-    title: "Eco bouwdroger huren in Reusel-De Mierden | Vernast",
+    title: "Bouwdroger huren Reusel-De Mierden, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Reusel, Hooge Mierde, Lage Mierde of Hulsel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket, levering inbegrepen.",
+      "Bouwdroger huren in Reusel-De Mierden? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Reusel-De Mierden",
     kicker: "Noord-Brabant · net over de grens bij Arendonk",
     rit: { afstand: "circa 75 km", tijd: "ongeveer vijftig minuten" },
@@ -42420,9 +42420,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "cranendonck",
-    title: "Eco bouwdroger huren in Cranendonck | Vernast",
+    title: "Bouwdroger huren Cranendonck, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Budel, Maarheeze, Soerendonk of Budel-Dorplein met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket, levering inbegrepen.",
+      "Bouwdroger huren in Cranendonck? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Cranendonck",
     kicker: "Noord-Brabant · Budel en Maarheeze aan de A2",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -42478,9 +42478,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "helmond",
-    title: "Eco bouwdroger huren in Helmond | Vernast",
+    title: "Bouwdroger huren Helmond, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Helmond met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Helmond? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Helmond",
     kicker: "Noord-Brabant · stad aan de Zuid-Willemsvaart",
     rit: { afstand: "circa 115 km", tijd: "ruim een uur" },
@@ -42536,9 +42536,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "laarbeek",
-    title: "Eco bouwdroger huren in Laarbeek | Vernast",
+    title: "Bouwdroger huren Laarbeek, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Beek en Donk, Aarle-Rixtel, Lieshout of Mariahout met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket, levering inbegrepen.",
+      "Bouwdroger huren in Laarbeek? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Laarbeek",
     kicker: "Noord-Brabant · vier dorpen tussen Aa en kanaal",
     rit: { afstand: "circa 125 km", tijd: "bijna anderhalf uur" },
@@ -42594,10 +42594,10 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "deurne-nb",
-    title: "Eco bouwdroger huren in Deurne (Noord-Brabant) | Vernast",
+    title: "Bouwdroger huren Deurne (NB), 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Deurne (Noord-Brabant) met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
-    h1: "Bouwdroger huren in Deurne",
+      "Bouwdroger huren in Deurne (Noord-Brabant)? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+    h1: "Bouwdroger huren in Deurne (Noord-Brabant)",
     kicker: "Noord-Brabant · aan de rand van de Peel",
     rit: { afstand: "circa 125 km", tijd: "bijna anderhalf uur" },
     intro: [
@@ -42652,9 +42652,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "asten",
-    title: "Eco bouwdroger huren in Asten | Vernast",
+    title: "Bouwdroger huren Asten, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Asten, Heusden of Ommel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Asten? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Asten",
     kicker: "Noord-Brabant · aan de Groote Peel",
     rit: { afstand: "circa 120 km", tijd: "ruim een uur" },
@@ -42710,9 +42710,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "someren",
-    title: "Eco bouwdroger huren in Someren | Vernast",
+    title: "Bouwdroger huren Someren, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Someren, Lierop, Someren-Eind of Someren-Heide met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket, levering inbegrepen.",
+      "Bouwdroger huren in Someren? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Someren",
     kicker: "Noord-Brabant · tussen heide en Peel",
     rit: { afstand: "circa 115 km", tijd: "ruim een uur" },
@@ -42767,9 +42767,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "hulst",
-    title: "Eco bouwdroger huren in Hulst | Vernast",
+    title: "Bouwdroger huren Hulst, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hulst met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Hulst? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Hulst",
     kicker: "Zeeland · vestingstad aan de grens met het Waasland",
     rit: { afstand: "circa 45 km", tijd: "ongeveer drie kwartier" },
@@ -42829,9 +42829,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "sluis",
-    title: "Eco bouwdroger huren in Sluis | Vernast",
+    title: "Bouwdroger huren Sluis, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sluis met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Sluis? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Sluis",
     kicker: "Zeeland · West-Zeeuws-Vlaanderen aan de kust",
     rit: { afstand: "circa 90 km", tijd: "ruim een uur" },
@@ -42887,9 +42887,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "terneuzen",
-    title: "Eco bouwdroger huren in Terneuzen | Vernast",
+    title: "Bouwdroger huren Terneuzen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Terneuzen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Terneuzen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Terneuzen",
     kicker: "Zeeland · havenstad aan het kanaal Gent-Terneuzen",
     rit: { afstand: "circa 65 km", tijd: "een klein uur" },
@@ -42945,9 +42945,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "borsele",
-    title: "Eco bouwdroger huren in Borsele | Vernast",
+    title: "Bouwdroger huren Borsele, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Borsele met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Borsele? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Borsele",
     kicker: "Zeeland · Zuid-Beveland aan de Westerschelde",
     rit: { afstand: "circa 85 km", tijd: "ongeveer een uur" },
@@ -43003,9 +43003,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "goes",
-    title: "Eco bouwdroger huren in Goes | Vernast",
+    title: "Bouwdroger huren Goes, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Goes met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Goes? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Goes",
     kicker: "Zeeland · de stad van Zuid-Beveland",
     rit: { afstand: "circa 80 km", tijd: "ongeveer een uur" },
@@ -43061,9 +43061,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "kapelle",
-    title: "Eco bouwdroger huren in Kapelle | Vernast",
+    title: "Bouwdroger huren Kapelle, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kapelle met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Kapelle? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Kapelle",
     kicker: "Zeeland · fruitdorpen op Zuid-Beveland",
     rit: { afstand: "circa 75 km", tijd: "een klein uur" },
@@ -43119,9 +43119,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "reimerswaal",
-    title: "Eco bouwdroger huren in Reimerswaal | Vernast",
+    title: "Bouwdroger huren Reimerswaal, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Reimerswaal met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Reimerswaal? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Reimerswaal",
     kicker: "Zeeland · Oost-Zuid-Beveland en Yerseke",
     rit: { afstand: "circa 60 km", tijd: "ongeveer drie kwartier" },
@@ -43176,9 +43176,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "middelburg",
-    title: "Eco bouwdroger huren in Middelburg | Vernast",
+    title: "Bouwdroger huren Middelburg, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Middelburg met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Middelburg? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Middelburg",
     kicker: "Zeeland · de hoofdstad van Walcheren",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -43234,9 +43234,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "vlissingen",
-    title: "Eco bouwdroger huren in Vlissingen | Vernast",
+    title: "Bouwdroger huren Vlissingen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Vlissingen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Vlissingen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Vlissingen",
     kicker: "Zeeland · havenstad aan de monding van de Westerschelde",
     rit: { afstand: "circa 100 km", tijd: "ruim een uur" },
@@ -43292,9 +43292,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "veere",
-    title: "Eco bouwdroger huren in Veere | Vernast",
+    title: "Bouwdroger huren Veere, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Veere met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Veere? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Veere",
     kicker: "Zeeland · de kust van Walcheren",
     rit: { afstand: "circa 115 km", tijd: "bijna anderhalf uur" },
@@ -43350,9 +43350,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "noord-beveland",
-    title: "Eco bouwdroger huren in Noord-Beveland | Vernast",
+    title: "Bouwdroger huren Noord-Beveland, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Noord-Beveland met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Noord-Beveland? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Noord-Beveland",
     kicker: "Zeeland · eiland tussen Oosterschelde en Veerse Meer",
     rit: { afstand: "circa 100 km", tijd: "ruim een uur" },
@@ -43408,9 +43408,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "schouwen-duiveland",
-    title: "Eco bouwdroger huren in Schouwen-Duiveland | Vernast",
+    title: "Bouwdroger huren Schouwen-Duiveland, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Schouwen-Duiveland met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Schouwen-Duiveland? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Schouwen-Duiveland",
     kicker: "Zeeland · Zierikzee en de dorpen tussen duin en dijk",
     rit: { afstand: "circa 115 km", tijd: "ongeveer anderhalf uur" },
@@ -43466,9 +43466,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "tholen",
-    title: "Eco bouwdroger huren in Tholen | Vernast",
+    title: "Bouwdroger huren Tholen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Tholen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Tholen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Tholen",
     kicker: "Zeeland · het eiland tegen de Brabantse Wal",
     rit: { afstand: "circa 60 km", tijd: "ongeveer vijftig minuten" },
@@ -43523,9 +43523,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "venlo",
-    title: "Eco bouwdroger huren in Venlo | Vernast",
+    title: "Bouwdroger huren Venlo, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Venlo met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Venlo? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Venlo",
     kicker: "Nederlands Limburg · stad aan beide oevers van de Maas",
     rit: { afstand: "circa 160 km", tijd: "ruim anderhalf uur" },
@@ -43581,9 +43581,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "venray",
-    title: "Eco bouwdroger huren in Venray | Vernast",
+    title: "Bouwdroger huren Venray, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Venray met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Venray? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Venray",
     kicker: "Nederlands Limburg · stad met kerkdorpen tussen Peel en Maas",
     rit: { afstand: "circa 170 km", tijd: "bijna twee uur" },
@@ -43639,9 +43639,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "horst-aan-de-maas",
-    title: "Eco bouwdroger huren in Horst aan de Maas | Vernast",
+    title: "Bouwdroger huren Horst aan de Maas, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Horst aan de Maas met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Horst aan de Maas? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Horst aan de Maas",
     kicker: "Nederlands Limburg · tuinbouw tussen Peel en Maas",
     rit: { afstand: "circa 165 km", tijd: "ruim anderhalf uur" },
@@ -43697,9 +43697,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "peel-en-maas",
-    title: "Eco bouwdroger huren in Peel en Maas | Vernast",
+    title: "Bouwdroger huren Peel en Maas, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Peel en Maas met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Peel en Maas? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Peel en Maas",
     kicker: "Nederlands Limburg · van de Maasoever tot de Peel",
     rit: { afstand: "circa 155 km", tijd: "ruim anderhalf uur" },
@@ -43755,9 +43755,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "beesel",
-    title: "Eco bouwdroger huren in Beesel | Vernast",
+    title: "Bouwdroger huren Beesel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Beesel met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Beesel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Beesel",
     kicker: "Nederlands Limburg · de drakendorpen aan de Maas",
     rit: { afstand: "circa 165 km", tijd: "ruim anderhalf uur" },
@@ -43813,9 +43813,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "bergen-limburg",
-    title: "Eco bouwdroger huren in Bergen (L.) | Vernast",
+    title: "Bouwdroger huren Bergen (L.), 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bergen (L.) met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Bergen (L.)? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Bergen (L.)",
     kicker: "Nederlands Limburg · tussen Maas en Maasduinen",
     rit: { afstand: "circa 180 km", tijd: "bijna twee uur" },
@@ -43871,9 +43871,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "gennep",
-    title: "Eco bouwdroger huren in Gennep | Vernast",
+    title: "Bouwdroger huren Gennep, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Gennep met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Gennep? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Gennep",
     kicker: "Nederlands Limburg · waar de Niers de Maas bereikt",
     rit: { afstand: "circa 195 km", tijd: "ongeveer twee uur" },
@@ -43929,9 +43929,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "mook-en-middelaar",
-    title: "Eco bouwdroger huren in Mook en Middelaar | Vernast",
+    title: "Bouwdroger huren Mook en Middelaar, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Mook en Middelaar met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Mook en Middelaar? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Mook en Middelaar",
     kicker: "Nederlands Limburg · de noordelijkste gemeente aan de Maas",
     rit: { afstand: "circa 205 km", tijd: "ruim twee uur" },
@@ -43986,9 +43986,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "echt-susteren",
-    title: "Eco bouwdroger huren in Echt-Susteren | Vernast",
+    title: "Bouwdroger huren Echt-Susteren, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Echt-Susteren met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Echt-Susteren? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Echt-Susteren",
     kicker: "Nederlands Limburg · de smalste strook van Nederland",
     rit: { afstand: "circa 130 km", tijd: "ongeveer anderhalf uur" },
@@ -44044,9 +44044,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "leudal",
-    title: "Eco bouwdroger huren in Leudal | Vernast",
+    title: "Bouwdroger huren Leudal, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Leudal met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Leudal? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Leudal",
     kicker: "Nederlands Limburg · dorpen tussen de Peel en de Maas",
     rit: { afstand: "circa 120 km", tijd: "ruim een uur" },
@@ -44102,9 +44102,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "maasgouw",
-    title: "Eco bouwdroger huren in Maasgouw | Vernast",
+    title: "Bouwdroger huren Maasgouw, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Maasgouw met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Maasgouw? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Maasgouw",
     kicker: "Nederlands Limburg · Thorn en de Maasplassen",
     rit: { afstand: "circa 125 km", tijd: "bijna anderhalf uur" },
@@ -44160,9 +44160,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "nederweert",
-    title: "Eco bouwdroger huren in Nederweert | Vernast",
+    title: "Bouwdroger huren Nederweert, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Nederweert met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Nederweert? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Nederweert",
     kicker: "Nederlands Limburg · aan de rand van de Peel",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -44218,9 +44218,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "roerdalen",
-    title: "Eco bouwdroger huren in Roerdalen | Vernast",
+    title: "Bouwdroger huren Roerdalen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Roerdalen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Roerdalen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Roerdalen",
     kicker: "Nederlands Limburg · het dal van de Roer",
     rit: { afstand: "circa 140 km", tijd: "ruim anderhalf uur" },
@@ -44276,9 +44276,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "roermond",
-    title: "Eco bouwdroger huren in Roermond | Vernast",
+    title: "Bouwdroger huren Roermond, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Roermond met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Roermond? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Roermond",
     kicker: "Nederlands Limburg · waar de Roer in de Maas stroomt",
     rit: { afstand: "circa 130 km", tijd: "ongeveer anderhalf uur" },
@@ -44334,9 +44334,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "weert",
-    title: "Eco bouwdroger huren in Weert | Vernast",
+    title: "Bouwdroger huren Weert, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Weert met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Weert? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Weert",
     kicker: "Nederlands Limburg · over de grens bij Bocholt",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -44391,9 +44391,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "maastricht",
-    title: "Eco bouwdroger huren in Maastricht | Vernast",
+    title: "Bouwdroger huren Maastricht, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Maastricht met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Maastricht? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Maastricht",
     kicker: "Nederlands Limburg · stad aan de Maas",
     rit: { afstand: "circa 115 km", tijd: "ruim een uur" },
@@ -44449,9 +44449,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "eijsden-margraten",
-    title: "Eco bouwdroger huren in Eijsden-Margraten | Vernast",
+    title: "Bouwdroger huren Eijsden-Margraten, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Eijsden-Margraten met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Eijsden-Margraten? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Eijsden-Margraten",
     kicker: "Nederlands Limburg · tussen de Maas en het plateau",
     rit: { afstand: "circa 125 km", tijd: "ruim een uur" },
@@ -44507,9 +44507,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "meerssen",
-    title: "Eco bouwdroger huren in Meerssen | Vernast",
+    title: "Bouwdroger huren Meerssen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Meerssen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Meerssen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Meerssen",
     kicker: "Nederlands Limburg · waar de Geul de Maas nadert",
     rit: { afstand: "circa 115 km", tijd: "ruim een uur" },
@@ -44565,9 +44565,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "valkenburg-aan-de-geul",
-    title: "Eco bouwdroger huren in Valkenburg aan de Geul | Vernast",
+    title: "Bouwdroger huren Valkenburg aan de Geul, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Valkenburg aan de Geul met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Valkenburg aan de Geul? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Valkenburg aan de Geul",
     kicker: "Nederlands Limburg · het Geuldal en de mergelgrotten",
     rit: { afstand: "circa 125 km", tijd: "ruim een uur" },
@@ -44623,9 +44623,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "gulpen-wittem",
-    title: "Eco bouwdroger huren in Gulpen-Wittem | Vernast",
+    title: "Bouwdroger huren Gulpen-Wittem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Gulpen-Wittem met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Gulpen-Wittem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Gulpen-Wittem",
     kicker: "Nederlands Limburg · vakwerk in het Heuvelland",
     rit: { afstand: "circa 135 km", tijd: "ongeveer anderhalf uur" },
@@ -44681,9 +44681,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "vaals",
-    title: "Eco bouwdroger huren in Vaals | Vernast",
+    title: "Bouwdroger huren Vaals, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Vaals met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Vaals? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Vaals",
     kicker: "Nederlands Limburg · bij het Drielandenpunt",
     rit: { afstand: "circa 145 km", tijd: "ongeveer anderhalf uur" },
@@ -44739,9 +44739,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "beek",
-    title: "Eco bouwdroger huren in Beek | Vernast",
+    title: "Bouwdroger huren Beek, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Beek met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Beek? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Beek",
     kicker: "Nederlands Limburg · bij het vliegveld",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -44797,9 +44797,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "stein",
-    title: "Eco bouwdroger huren in Stein | Vernast",
+    title: "Bouwdroger huren Stein, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Stein met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Stein? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Stein",
     kicker: "Nederlands Limburg · aan de Maas en de haven",
     rit: { afstand: "circa 105 km", tijd: "ongeveer een uur" },
@@ -44854,9 +44854,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "heerlen",
-    title: "Eco bouwdroger huren in Heerlen | Vernast",
+    title: "Bouwdroger huren Heerlen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Heerlen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Heerlen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Heerlen",
     kicker: "Nederlands Limburg · het hart van Parkstad",
     rit: { afstand: "circa 140 km", tijd: "ongeveer anderhalf uur" },
@@ -44912,9 +44912,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "kerkrade",
-    title: "Eco bouwdroger huren in Kerkrade | Vernast",
+    title: "Bouwdroger huren Kerkrade, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kerkrade met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Kerkrade? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Kerkrade",
     kicker: "Nederlands Limburg · Parkstad aan de Duitse grens",
     rit: { afstand: "circa 150 km", tijd: "ruim anderhalf uur" },
@@ -44970,9 +44970,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "landgraaf",
-    title: "Eco bouwdroger huren in Landgraaf | Vernast",
+    title: "Bouwdroger huren Landgraaf, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Landgraaf met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Landgraaf? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Landgraaf",
     kicker: "Nederlands Limburg · Schaesberg, Nieuwenhagen en Ubach over Worms",
     rit: { afstand: "circa 145 km", tijd: "ruim anderhalf uur" },
@@ -45028,9 +45028,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "brunssum",
-    title: "Eco bouwdroger huren in Brunssum | Vernast",
+    title: "Bouwdroger huren Brunssum, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Brunssum met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Brunssum? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Brunssum",
     kicker: "Nederlands Limburg · mijnstad aan de Brunssummerheide",
     rit: { afstand: "circa 140 km", tijd: "ongeveer anderhalf uur" },
@@ -45086,9 +45086,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "simpelveld",
-    title: "Eco bouwdroger huren in Simpelveld | Vernast",
+    title: "Bouwdroger huren Simpelveld, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Simpelveld met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Simpelveld? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Simpelveld",
     kicker: "Nederlands Limburg · heuvelland bij Bocholtz",
     rit: { afstand: "circa 150 km", tijd: "ruim anderhalf uur" },
@@ -45144,9 +45144,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "voerendaal",
-    title: "Eco bouwdroger huren in Voerendaal | Vernast",
+    title: "Bouwdroger huren Voerendaal, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Voerendaal met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Voerendaal? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Voerendaal",
     kicker: "Nederlands Limburg · Kunrade, Klimmen en Ubachsberg",
     rit: { afstand: "circa 140 km", tijd: "ongeveer anderhalf uur" },
@@ -45202,9 +45202,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "beekdaelen",
-    title: "Eco bouwdroger huren in Beekdaelen | Vernast",
+    title: "Bouwdroger huren Beekdaelen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Beekdaelen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen, geen waarborg.",
+      "Bouwdroger huren in Beekdaelen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Beekdaelen",
     kicker: "Nederlands Limburg · Nuth, Schinnen en Onderbanken",
     rit: { afstand: "circa 130 km", tijd: "bijna anderhalf uur" },
@@ -45260,9 +45260,9 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "sittard-geleen",
-    title: "Eco bouwdroger huren in Sittard-Geleen | Vernast",
+    title: "Bouwdroger huren Sittard-Geleen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sittard-Geleen met 100% drooggarantie. Geen gokwerk: wij berekenen uw droogpakket. Levering, plaatsing en ophaling inbegrepen.",
+      "Bouwdroger huren in Sittard-Geleen? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
     h1: "Bouwdroger huren in Sittard-Geleen",
     kicker: "Nederlands Limburg · Westelijke Mijnstreek, tegen de Maas",
     rit: { afstand: "circa 125 km", tijd: "ruim een uur" },

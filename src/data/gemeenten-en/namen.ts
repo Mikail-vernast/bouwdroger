@@ -8,9 +8,9 @@ import type { Gemeente } from "../gemeenten.js";
 export const GEMEENTEN: Record<string, Gemeente> = {
   "namen-stad": {
     slug: "namen-stad",
-    title: "Construction dehumidifier hire in Namur City | Vernast",
+    title: "Dehumidifier hire Namur City, 100% dry guaranteed",
     description:
-      "Dehumidifier hire in Namur: old town houses on the Sambre and Meuse, damp cellars and homes in Jambes and Wépion. Delivered and installed by appointment.",
+      "Construction dehumidifier hire in Namur City? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Namur City",
     kicker: "Province of Namur · the city on the Sambre and Meuse",
     rit: { afstand: "about 95 km", tijd: "about an hour" },
@@ -68,9 +68,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   dinant: {
     slug: "dinant",
-    title: "Hire a construction dehumidifier in Dinant | Vernast",
+    title: "Dehumidifier hire Dinant, 100% dry guaranteed | Vernast",
     description:
-      "Dehumidifier hire in Dinant: for houses against the rock, cellars on the Meuse and homes in Anseremme and Bouvignes. We deliver, install and measure moisture.",
+      "Construction dehumidifier hire in Dinant? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Dinant",
     kicker: "Namur · the town between the Meuse and the rock",
     rit: { afstand: "about 115 km", tijd: "nearly an hour and a half" },
@@ -124,9 +124,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   gedinne: {
     slug: "gedinne",
-    title: "Dehumidifier hire in Gedinne, in the high Ardennes | Vernast",
+    title: "Dehumidifier hire Gedinne, 100% dry guaranteed | Vernast",
     description:
-      "Dehumidifier hire in Gedinne: slate-roofed houses and second homes on the highest part of the Namur Ardennes. Installed on site, with a reading at the start.",
+      "Construction dehumidifier hire in Gedinne? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Gedinne",
     kicker: "Province of Namur · the high Ardennes by the French border",
     rit: { afstand: "about 185 km", tijd: "about two hours" },
@@ -180,9 +180,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   hamois: {
     slug: "hamois",
-    title: "Hamois construction dehumidifier hire, Condroz | Vernast",
+    title: "Dehumidifier hire Hamois, 100% dry guaranteed | Vernast",
     description:
-      "Dehumidifier hire in Hamois, Natoye, Emptinne or Schaltin: for new builds on a plot and converted houses on the Condroz plateau. Delivered and set up.",
+      "Construction dehumidifier hire in Hamois? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Hamois",
     kicker: "Province of Namur · villages on the Condroz plateau",
     rit: { afstand: "about 125 km", tijd: "almost an hour and a half" },
@@ -236,9 +236,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   hastiere: {
     slug: "hastiere",
-    title: "Dehumidifier hire in Hastière on the Meuse | Vernast",
+    title: "Dehumidifier hire Hastière, 100% dry guaranteed | Vernast",
     description:
-      "Dehumidifier hire in Hastière, Waulsort or Heer: for homes on the Meuse close to the French border and for second homes. Delivered, installed and collected.",
+      "Construction dehumidifier hire in Hastière? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Hastière",
     kicker: "Province of Namur · on the Meuse, by the French border",
     rit: { afstand: "about 125 km", tijd: "about an hour and a half" },
@@ -292,9 +292,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   havelange: {
     slug: "havelange",
-    title: "Havelange dehumidifier hire for stone farmhouses | Vernast",
+    title: "Dehumidifier hire Havelange, 100% dry guaranteed",
     description:
-      "Dehumidifier hire in Havelange, Maffe, Méan or Barvaux-Condroz: farms and village houses in the eastern Condroz, bordering Liège province. Delivered and set up.",
+      "Construction dehumidifier hire in Havelange? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Havelange",
     kicker: "Province of Namur · the eastern Condroz",
     rit: { afstand: "about 135 km", tijd: "about an hour and a half" },
@@ -348,9 +348,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   houyet: {
     slug: "houyet",
-    title: "Dehumidifier hire in Houyet, Lesse valley | Vernast",
+    title: "Dehumidifier hire Houyet, 100% dry guaranteed | Vernast",
     description:
-      "Dehumidifier hire in Houyet, Celles or Wanlin: for stone houses in the Lesse valley and farmhouses being turned into holiday homes. We deliver and install.",
+      "Construction dehumidifier hire in Houyet? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Houyet",
     kicker: "Province of Namur · on the Lesse, between Famenne and Condroz",
     rit: { afstand: "about 130 km", tijd: "about an hour and a half" },
@@ -404,9 +404,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   onhaye: {
     slug: "onhaye",
-    title: "Onhaye dehumidifier hire for farmhouse renovations | Vernast",
+    title: "Dehumidifier hire Onhaye, 100% dry guaranteed | Vernast",
     description:
-      "Dehumidifier hire in Onhaye, Anthée, Falaën or Weillen: village houses and farms on the plateau west of the Meuse, below Montaigle Castle. Delivered.",
+      "Construction dehumidifier hire in Onhaye? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Onhaye",
     kicker: "Province of Namur · villages on the plateau above the Meuse",
     rit: { afstand: "about 120 km", tijd: "almost an hour and a half" },
@@ -460,9 +460,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   rochefort: {
     slug: "rochefort",
-    title: "Dehumidifier hire in Rochefort and Han-sur-Lesse | Vernast",
+    title: "Dehumidifier hire Rochefort, 100% dry guaranteed",
     description:
-      "Dehumidifier hire in Rochefort, Han-sur-Lesse or Jemelle: stone homes on the Lesse and the Lomme, in the Famenne. Delivered, installed and set up for you.",
+      "Construction dehumidifier hire in Rochefort? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Rochefort",
     kicker: "Province of Namur · Famenne, Lesse and Lomme",
     rit: { afstand: "about 155 km", tijd: "over an hour and a half" },
@@ -516,9 +516,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   "somme-leuze": {
     slug: "somme-leuze",
-    title: "Construction dehumidifier hire in Somme-Leuze | Vernast",
+    title: "Dehumidifier hire Somme-Leuze, 100% dry guaranteed",
     description:
-      "Dehumidifier hire in Somme-Leuze, Baillonville, Noiseux or Sinsin: between Condroz and Famenne, with homes on heavy soil or by the Ourthe. Delivered, set up.",
+      "Construction dehumidifier hire in Somme-Leuze? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Somme-Leuze",
     kicker: "Province of Namur · between Condroz and Famenne",
     rit: { afstand: "about 145 km", tijd: "over an hour and a half" },
@@ -572,9 +572,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   "vresse-sur-semois": {
     slug: "vresse-sur-semois",
-    title: "Vresse-sur-Semois dehumidifier hire, Semois valley | Vernast",
+    title: "Dehumidifier hire Vresse-sur-Semois, 100% dry guaranteed",
     description:
-      "Dehumidifier hire in Vresse-sur-Semois, Alle, Bohan or Laforêt: houses and holiday homes in the bends of the Semois. Delivered and set up, even after winter.",
+      "Construction dehumidifier hire in Vresse-sur-Semois? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Vresse-sur-Semois",
     kicker: "Province of Namur · the Semois valley",
     rit: { afstand: "about 205 km", tijd: "over two hours" },
@@ -628,9 +628,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   yvoir: {
     slug: "yvoir",
-    title: "Dehumidifier hire in Yvoir, on the Meuse and Bocq | Vernast",
+    title: "Dehumidifier hire Yvoir, 100% dry guaranteed | Vernast",
     description:
-      "Dehumidifier hire in Yvoir, Godinne, Spontin or Purnode: for homes on the Meuse and the Bocq and for stone farmhouses on the plateau. Delivered and installed.",
+      "Construction dehumidifier hire in Yvoir? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Yvoir",
     kicker: "Province of Namur · where the Bocq flows into the Meuse",
     rit: { afstand: "about 105 km", tijd: "just over an hour" },
@@ -684,9 +684,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   cerfontaine: {
     slug: "cerfontaine",
-    title: "Cerfontaine dehumidifier hire by the Eau d'Heure | Vernast",
+    title: "Dehumidifier hire Cerfontaine, 100% dry guaranteed",
     description:
-      "Dehumidifier hire in Cerfontaine, Silenrieux or Senzeille: homes and holiday houses around the Eau d'Heure lakes, on the wet ground of the Fagne.",
+      "Construction dehumidifier hire in Cerfontaine? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Cerfontaine",
     kicker: "Province of Namur · by the Eau d'Heure lakes",
     rit: { afstand: "about 130 km", tijd: "about an hour and a half" },
@@ -740,9 +740,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   couvin: {
     slug: "couvin",
-    title: "Dehumidifier hire in Couvin and Mariembourg | Vernast",
+    title: "Dehumidifier hire Couvin, 100% dry guaranteed | Vernast",
     description:
-      "Dehumidifier hire in Couvin or Mariembourg: homes on the Eau Noire, on the limestone of the Calestienne and in the forest villages towards France. Delivered.",
+      "Construction dehumidifier hire in Couvin? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Couvin",
     kicker: "Province of Namur · on the Eau Noire",
     rit: { afstand: "about 145 km", tijd: "over an hour and a half" },
@@ -796,9 +796,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   doische: {
     slug: "doische",
-    title: "Doische dehumidifier hire on the French border | Vernast",
+    title: "Dehumidifier hire Doische, 100% dry guaranteed | Vernast",
     description:
-      "Dehumidifier hire in Doische, Matagne, Romerée or Gochenée: stone farmhouses and village houses on the French border, between Fagne and Calestienne.",
+      "Construction dehumidifier hire in Doische? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Doische",
     kicker: "Province of Namur · against the French border",
     rit: { afstand: "about 150 km", tijd: "almost two hours" },
@@ -852,9 +852,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   florennes: {
     slug: "florennes",
-    title: "Florennes construction dehumidifier hire | Vernast",
+    title: "Dehumidifier hire Florennes, 100% dry guaranteed",
     description:
-      "Dehumidifier hire in Florennes, Morialmé, Hemptinne or Flavion: homes and farmhouses on the Entre-Sambre-et-Meuse plateau. Installed and set up by us.",
+      "Construction dehumidifier hire in Florennes? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Florennes",
     kicker: "Province of Namur · the plateau between Sambre and Meuse",
     rit: { afstand: "about 125 km", tijd: "almost an hour and a half" },
@@ -908,9 +908,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   philippeville: {
     slug: "philippeville",
-    title: "Philippeville dehumidifier hire, the star fortress | Vernast",
+    title: "Dehumidifier hire Philippeville, 100% dry guaranteed",
     description:
-      "Dehumidifier hire in Philippeville: for homes in the old fortress town and stone farmhouses in the villages of the Fagne. We deliver, install and take readings.",
+      "Construction dehumidifier hire in Philippeville? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Philippeville",
     kicker: "Province of Namur · the fortress town in the Fagne",
     rit: { afstand: "about 125 km", tijd: "about an hour and a half" },
@@ -964,9 +964,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   viroinval: {
     slug: "viroinval",
-    title: "Viroinval dehumidifier hire in the Viroin valley | Vernast",
+    title: "Dehumidifier hire Viroinval, 100% dry guaranteed",
     description:
-      "Dehumidifier hire in Viroinval: Nismes, Olloy, Treignes and Vierves on the Viroin, stone houses among the limestone hills of the Calestienne. Measured on site.",
+      "Construction dehumidifier hire in Viroinval? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Viroinval",
     kicker: "Province of Namur · the Viroin valley",
     rit: { afstand: "about 150 km", tijd: "almost two hours" },
@@ -1020,9 +1020,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   walcourt: {
     slug: "walcourt",
-    title: "Dehumidifier hire in Walcourt, Eau d'Heure valley | Vernast",
+    title: "Dehumidifier hire Walcourt, 100% dry guaranteed | Vernast",
     description:
-      "Dehumidifier hire in Walcourt: for houses on the hill around the basilica, in the Eau d'Heure valley and in villages such as Thy-le-Château and Yves-Gomezée.",
+      "Construction dehumidifier hire in Walcourt? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Walcourt",
     kicker: "Province of Namur · the basilica above the Eau d'Heure",
     rit: { afstand: "about 115 km", tijd: "almost an hour and a half" },
@@ -1076,9 +1076,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   andenne: {
     slug: "andenne",
-    title: "Dehumidifier hire in Andenne, on the Meuse | Vernast",
+    title: "Dehumidifier hire Andenne, 100% dry guaranteed | Vernast",
     description:
-      "Dehumidifier hire in Andenne, Seilles or Sclayn: homes on the Meuse with a cellar close to river level and houses against the rock. Delivered and installed.",
+      "Construction dehumidifier hire in Andenne? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Andenne",
     kicker: "Province of Namur · the Meuse town between Namur and Huy",
     rit: { afstand: "about 105 km", tijd: "just over an hour" },
@@ -1132,9 +1132,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   assesse: {
     slug: "assesse",
-    title: "Construction dehumidifier hire in Assesse | Vernast",
+    title: "Dehumidifier hire Assesse, 100% dry guaranteed | Vernast",
     description:
-      "Dehumidifier hire in Assesse, Crupet, Courrière or Maillen: new builds along the E411 and stone farmhouses in the Condroz. Delivered by appointment.",
+      "Construction dehumidifier hire in Assesse? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Assesse",
     kicker: "Province of Namur · on the E411 in the Condroz",
     rit: { afstand: "about 110 km", tijd: "just over an hour" },
@@ -1188,9 +1188,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   fernelmont: {
     slug: "fernelmont",
-    title: "Dehumidifier hire in Fernelmont: farmhouses | Vernast",
+    title: "Dehumidifier hire Fernelmont, 100% dry guaranteed",
     description:
-      "Dehumidifier hire in Fernelmont: converted farmhouses and new builds in Noville-les-Bois, Hingeon, Franc-Waret and Marchovelette, east of Namur.",
+      "Construction dehumidifier hire in Fernelmont? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Fernelmont",
     kicker: "Province of Namur · farming villages east of Namur",
     rit: { afstand: "about 95 km", tijd: "just over an hour" },
@@ -1244,9 +1244,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   floreffe: {
     slug: "floreffe",
-    title: "Dehumidifier hire in Floreffe, below the abbey | Vernast",
+    title: "Dehumidifier hire Floreffe, 100% dry guaranteed | Vernast",
     description:
-      "Dehumidifier hire in Floreffe, Franière or Floriffoux: terraced houses in the Sambre valley below the abbey and homes on the slope. Delivered by appointment.",
+      "Construction dehumidifier hire in Floreffe? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Floreffe",
     kicker: "Province of Namur · the abbey above the Sambre",
     rit: { afstand: "about 100 km", tijd: "a little over an hour" },
@@ -1300,9 +1300,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   "fosses-la-ville": {
     slug: "fosses-la-ville",
-    title: "Construction dehumidifier hire, Fosses-la-Ville | Vernast",
+    title: "Dehumidifier hire Fosses-la-Ville, 100% dry guaranteed",
     description:
-      "Dehumidifier hire in Fosses-la-Ville, Vitrival or Sart-Saint-Laurent: stone houses around the collegiate church and farms on the plateau. Delivered and set up.",
+      "Construction dehumidifier hire in Fosses-la-Ville? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Fosses-la-Ville",
     kicker: "Province of Namur · the Chinels town between Sambre and Meuse",
     rit: { afstand: "about 110 km", tijd: "just over an hour" },
@@ -1356,9 +1356,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   gembloers: {
     slug: "gembloers",
-    title: "Dehumidifier hire in Gembloux: new builds on loam | Vernast",
+    title: "Dehumidifier hire Gembloux, 100% dry guaranteed | Vernast",
     description:
-      "Dehumidifier hire in Gembloux: new builds and converted farmhouses on the loam plateau, from Grand-Leez to Corroy-le-Château. Delivered and installed.",
+      "Construction dehumidifier hire in Gembloux? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Gembloux",
     kicker: "Province of Namur · the loam plateau of the Hesbaye",
     rit: { afstand: "about 80 km", tijd: "about an hour" },
@@ -1412,9 +1412,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   gesves: {
     slug: "gesves",
-    title: "Dehumidifier hire in Gesves, Condroz valleys | Vernast",
+    title: "Dehumidifier hire Gesves, 100% dry guaranteed | Vernast",
     description:
-      "Dehumidifier hire in Gesves, Mozet, Faulx-les-Tombes or Haltinne: limestone village houses in the Condroz valleys. Delivered and installed by appointment.",
+      "Construction dehumidifier hire in Gesves? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Gesves",
     kicker: "Province of Namur · villages in the Condroz valleys",
     rit: { afstand: "about 110 km", tijd: "just over an hour" },
@@ -1468,9 +1468,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   "jemeppe-sur-sambre": {
     slug: "jemeppe-sur-sambre",
-    title: "Dehumidifier hire, Jemeppe-sur-Sambre valley | Vernast",
+    title: "Dehumidifier hire Jemeppe-sur-Sambre, 100% dry guaranteed",
     description:
-      "Dehumidifier hire in Jemeppe-sur-Sambre, Spy, Moustier or Ham-sur-Sambre: homes in the Sambre valley with cellars by the water. Delivered and measured on site.",
+      "Construction dehumidifier hire in Jemeppe-sur-Sambre? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Jemeppe-sur-Sambre",
     kicker: "Province of Namur · the Sambre valley",
     rit: { afstand: "about 95 km", tijd: "just over an hour" },
@@ -1524,9 +1524,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   "la-bruyere": {
     slug: "la-bruyere",
-    title: "Dehumidifier hire in La Bruyère, above Namur | Vernast",
+    title: "Dehumidifier hire La Bruyère, 100% dry guaranteed",
     description:
-      "Dehumidifier hire in La Bruyère: new builds and renovations in Rhisnes, Émines, Meux and Bovesse, on the farming plateau just above Namur. Delivered and set up.",
+      "Construction dehumidifier hire in La Bruyère? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in La Bruyère",
     kicker: "Province of Namur · the plateau above Namur",
     rit: { afstand: "about 88 km", tijd: "about an hour" },
@@ -1580,9 +1580,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   mettet: {
     slug: "mettet",
-    title: "Dehumidifier hire in Mettet: farmhouses, gîtes | Vernast",
+    title: "Dehumidifier hire Mettet, 100% dry guaranteed | Vernast",
     description:
-      "Dehumidifier hire in Mettet, Saint-Gérard or Biesme: farmhouses and village houses on the Entre-Sambre-et-Meuse plateau. Delivered to the door and set up.",
+      "Construction dehumidifier hire in Mettet? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Mettet",
     kicker: "Province of Namur · the circuit on the plateau",
     rit: { afstand: "about 120 km", tijd: "almost an hour and a half" },
@@ -1636,9 +1636,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   ohey: {
     slug: "ohey",
-    title: "Dehumidifier hire in Ohey: stone farmhouses | Vernast",
+    title: "Dehumidifier hire Ohey, 100% dry guaranteed | Vernast",
     description:
-      "Dehumidifier hire in Ohey, Haillot or Évelette: natural stone farmhouses and village houses on the Condroz plateau, with thick walls that dry slowly.",
+      "Construction dehumidifier hire in Ohey? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Ohey",
     kicker: "Province of Namur · rural Condroz above the Meuse",
     rit: { afstand: "about 115 km", tijd: "almost an hour and a half" },
@@ -1692,9 +1692,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   profondeville: {
     slug: "profondeville",
-    title: "Dehumidifier hire in Profondeville on the Meuse | Vernast",
+    title: "Dehumidifier hire Profondeville, 100% dry guaranteed",
     description:
-      "Dehumidifier hire in Profondeville, Lustin or Bois-de-Villers: homes on the Meuse, houses against the rock and new builds on the plateau. Installed for you.",
+      "Construction dehumidifier hire in Profondeville? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Profondeville",
     kicker: "Province of Namur · the Meuse bend below the cliffs",
     rit: { afstand: "about 105 km", tijd: "just over an hour" },
@@ -1748,9 +1748,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   sambreville: {
     slug: "sambreville",
-    title: "Dehumidifier hire in Sambreville: terraced homes | Vernast",
+    title: "Dehumidifier hire Sambreville, 100% dry guaranteed",
     description:
-      "Dehumidifier hire in Sambreville, Auvelais, Tamines or Velaine: terraced houses from the coal and glass era along the Sambre, with cellars near the water.",
+      "Construction dehumidifier hire in Sambreville? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Sambreville",
     kicker: "Province of Namur · Auvelais, Tamines and the Basse-Sambre",
     rit: { afstand: "about 100 km", tijd: "just over an hour" },
@@ -1804,9 +1804,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   sombreffe: {
     slug: "sombreffe",
-    title: "Dehumidifier hire in Sombreffe and Ligny | Vernast",
+    title: "Dehumidifier hire Sombreffe, 100% dry guaranteed",
     description:
-      "Dehumidifier hire in Sombreffe, Ligny, Tongrinne or Boignée: converted farmhouses and new builds on the loam plateau between Gembloux and Fleurus. Delivered.",
+      "Construction dehumidifier hire in Sombreffe? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Sombreffe",
     kicker: "Province of Namur · Ligny and the plateau near Fleurus",
     rit: { afstand: "about 85 km", tijd: "about an hour" },
@@ -1860,9 +1860,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   eghezee: {
     slug: "eghezee",
-    title: "Dehumidifier hire in Éghezée: courtyard farms | Vernast",
+    title: "Dehumidifier hire Éghezée, 100% dry guaranteed | Vernast",
     description:
-      "Dehumidifier hire in Éghezée: courtyard farms on the Hesbaye grain plain, new builds in Leuze and Longchamps, cellars by the Mehaigne. Delivered and installed.",
+      "Construction dehumidifier hire in Éghezée? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Éghezée",
     kicker: "Province of Namur · grain country along the E411",
     rit: { afstand: "about 85 km", tijd: "about an hour" },
@@ -1916,9 +1916,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   anhee: {
     slug: "anhee",
-    title: "Dehumidifier hire in Anhée and the Molignée | Vernast",
+    title: "Dehumidifier hire Anhée, 100% dry guaranteed | Vernast",
     description:
-      "Dehumidifier hire in Anhée, Annevoie, Denée or Warnant: homes on the Meuse and in the Molignée valley below Maredsous. Delivered and placed room by room.",
+      "Construction dehumidifier hire in Anhée? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Anhée",
     kicker: "Province of Namur · the Molignée valley",
     rit: { afstand: "about 110 km", tijd: "just over an hour" },
@@ -1972,9 +1972,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   beauraing: {
     slug: "beauraing",
-    title: "Dehumidifier hire in Beauraing, in the Famenne | Vernast",
+    title: "Dehumidifier hire Beauraing, 100% dry guaranteed",
     description:
-      "Dehumidifier hire in Beauraing, Pondrôme or Winenne: for homes around the shrine, stone farmhouses and new builds in the Famenne. Delivered and installed.",
+      "Construction dehumidifier hire in Beauraing? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Beauraing",
     kicker: "Province of Namur · pilgrimage town in the Famenne",
     rit: { afstand: "about 135 km", tijd: "over an hour and a half" },
@@ -2028,9 +2028,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   bievre: {
     slug: "bievre",
-    title: "Dehumidifier hire in Bièvre: forest villages | Vernast",
+    title: "Dehumidifier hire Bièvre, 100% dry guaranteed | Vernast",
     description:
-      "Dehumidifier hire in Bièvre, Graide, Naomé or Gros-Fays: Ardennes villages among the forests, with slate-roofed houses and holiday homes. Delivered.",
+      "Construction dehumidifier hire in Bièvre? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Bièvre",
     kicker: "Province of Namur · forest villages on the Ardennes plateau",
     rit: { afstand: "about 185 km", tijd: "about two hours" },
@@ -2084,9 +2084,9 @@ export const GEMEENTEN: Record<string, Gemeente> = {
   },
   ciney: {
     slug: "ciney",
-    title: "Construction dehumidifier hire in Ciney, Condroz | Vernast",
+    title: "Dehumidifier hire Ciney, 100% dry guaranteed | Vernast",
     description:
-      "Dehumidifier hire in Ciney, Achêne or Leignon: for converted Condroz farmhouses and town-centre terraces. Installed, with a moisture reading at the start.",
+      "Construction dehumidifier hire in Ciney? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
     h1: "Construction dehumidifier hire in Ciney",
     kicker: "Province of Namur · the main town of the Condroz",
     rit: { afstand: "about 130 km", tijd: "about an hour and a half" },

@@ -3,9 +3,9 @@ import { routeEn, dagEn, LADDER_EN, POMP_EN, provinceEn, type RegioEn } from "./
 /** Engelse tekst van de provinciepagina West-Vlaanderen, vertaald uit regios.ts. */
 export const REGIO: RegioEn = {
   ...routeEn("west-vlaanderen"),
-  title: "Dehumidifier hire West Flanders | Drying guarantee package",
+  title: "Dehumidifier hire West Flanders, 100% dry guaranteed",
   description:
-    "Need a construction dehumidifier in West Flanders? Calculate your drying package at Vernast. Delivery, installation and collection included, with site advice.",
+    "Construction dehumidifier hire in West Flanders? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
   h1: "Construction dehumidifier hire in West Flanders",
   kicker: "Bruges · Kortrijk · Ostend · Roeselare · the coast",
   intro: [

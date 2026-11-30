@@ -4,9 +4,9 @@ import { routeFr, dagFr, LADDER_FR, POMP_FR, provinceFr, type RegioFr } from "./
 export const REGIO: RegioFr = {
   ...routeFr("brussel"),
   dans: "à Bruxelles",
-  title: "Location de déshumidificateur à Bruxelles | Vernast",
+  title: "Location déshumidificateur Bruxelles, 100 % sec garanti",
   description:
-    "Déshumidificateur de chantier à Bruxelles ? Calculez votre pack de séchage chez Vernast. Livraison, installation et reprise comprises, avec conseils.",
+    "Location de déshumidificateur de chantier à Bruxelles ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
   h1: "Location de déshumidificateur de chantier à Bruxelles",
   kicker: "Bruxelles · livraison dans les dix-neuf communes",
   intro: [
