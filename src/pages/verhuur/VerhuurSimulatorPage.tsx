@@ -5,7 +5,7 @@ import IsoHouse from "@/components/simulator/IsoHouse";
 import IsoHouseAuto from "@/components/simulator/IsoHouseAuto";
 import WaterschadeAanvraag from "@/components/simulator/WaterschadeAanvraag";
 import type { Antwoorden as WsAntwoorden } from "@/components/simulator/WaterschadeAanvraag.copy";
-import { materiaalVoor } from "@/huis3d/materiaal";
+import { type Materiaal, materiaalVoor } from "@/huis3d/materiaal";
 import { voorlaadToestellen } from "@/huis3d/3d/modellen";
 import { budget3D, heeftStraat, straatBeelden, voorlaad } from "@/huis3d/3d/bestanden";
 import { DROOG_DUUR, FILM_START, FILM_WACHT, filmStatus, plaatsDuur, voortgangNa, type FilmPlan } from "@/huis3d/film";
@@ -111,6 +111,8 @@ const MATEN = SIZE_VALUES.map(Number);
  * loopt ze per 10 m² — het antwoord valt altijd in een pakket dat bestaat, want
  * `pakketMaat` rondt naar boven af naar de eerstvolgende maat (zie werfSimulator.test.ts).
  */
+/** De kamers blijven ingericht zichtbaar, ook in een werffase die zelf nog geen inrichting heeft. */
+const metIndeling = (m: Materiaal, aan: boolean): Materiaal => (aan ? { ...m, meubels: true, inrichting: true } : m);
 /** Vaste Nederlandse stapnamen voor de meting in Vernast, los van de taal van de pagina. */
 const FUNNEL_STAPPEN = ["Woning", "Verdiepingen", "Bouwfase", "Materiaal", "Droogplan"];
 const GROOTSTE = MATEN[MATEN.length - 1] ?? 300;
@@ -314,10 +316,11 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   const materiaal = soort === "water"
     ? materiaalVoor(wsPlekken.length ? "waterschade" : null, "afgewerkt", 1)
     // Opbouw en kamers (stap 2): een afgewerkte, ingerichte woning, zodat de bezoeker zijn kamers
-    // herkent terwijl hij ze telt. Vanaf de bouwfase toont het huis de werf van die fase. Niet al bij
-    // de woningvraag: daar is het huis dicht, en "afgewerkt" laat de 3D het meubelmodel (± 650 kB)
+    // herkent terwijl hij ze telt. Vanaf de bouwfase toont het huis de werf van die fase, maar de
+    // inrichting blijft staan: zonder meubels lazen de kamers die hij net koos als verdwenen. Niet al
+    // bij de woningvraag: daar is het huis dicht, en de meubels laten de 3D het meubelmodel (± 650 kB)
     // binnenhalen terwijl de vragen nog moeten laden.
-    : materiaalVoor(stap >= 3 ? wat : null, stap >= 2 ? s.fase : stap === 1 ? "afgewerkt" : null, FASE[antwoorden.fase].vocht);
+    : metIndeling(materiaalVoor(stap >= 3 ? wat : null, stap >= 2 ? s.fase : stap === 1 ? "afgewerkt" : null, FASE[antwoorden.fase].vocht), stap >= 1);
 
   // Het droogplan speelt als film (zie droogfilm): eerst plaatsen van onder naar
   // boven, dan drogen van boven naar beneden, en daarna staat de woning droog en
