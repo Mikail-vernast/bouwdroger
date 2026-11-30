@@ -3088,3 +3088,7 @@
    scherm moeten de diktes nog passen. */
 .ds-drogen-vak h2{margin-bottom:14px}
 .ds-drogen-beeld{height:clamp(110px,16dvh,170px)}
+/* Nog kleiner: het is een uitweg, geen aanbod. */
+.ds-dk-niet{font-size:10.5px;padding:3px 8px 3px 4px;gap:4px;border-radius:8px}
+.ds-dk-niet .vink{width:12px;height:12px}
+.ds-dk-niet .vink svg{width:8px;height:8px}
