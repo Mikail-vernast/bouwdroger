@@ -3079,3 +3079,12 @@
 .ds-dk-niet{font-size:11px;font-weight:700;padding:4px 9px 4px 5px;gap:5px;border-radius:9px}
 .ds-dk-niet .vink{width:14px;height:14px}
 .ds-dk-niet .vink svg{width:9px;height:9px}
+
+/* De foto en het vraagvak horen bij elkaar: minder lucht ertussen dan tussen
+   het vak en wat erna komt. */
+.ds-drogen-vak{margin-top:8px}
+
+/* De vraag mag niet aan de knoppen plakken, en de foto mag lager: onder dit
+   scherm moeten de diktes nog passen. */
+.ds-drogen-vak h2{margin-bottom:14px}
+.ds-drogen-beeld{height:clamp(110px,16dvh,170px)}
