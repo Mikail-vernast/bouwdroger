@@ -47,6 +47,7 @@ interface PakketCopy {
   home: string;
   crumbDroging: string;
   crumbPakket: string;
+  chip: string;
   h1: string;
   afbeelding: (n: number) => string;
   usps: Usp[];
@@ -88,6 +89,7 @@ const COPY = {
     home: "Home",
     crumbDroging: "Bouwdroging",
     crumbPakket: "Uw droogpakket",
+    chip: "Alles in één Droogservice",
     h1: "Volledig droogpakket",
     afbeelding: (n) => `Afbeelding ${n}`,
     usps: [
@@ -177,6 +179,7 @@ const COPY = {
     home: "Accueil",
     crumbDroging: "Séchage de chantier",
     crumbPakket: "Votre pack de séchage",
+    chip: "Service de séchage tout compris",
     h1: "Pack de séchage complet",
     afbeelding: (n) => `Image ${n}`,
     usps: [
@@ -261,6 +264,7 @@ const COPY = {
     home: "Home",
     crumbDroging: "Construction drying",
     crumbPakket: "Your drying package",
+    chip: "All-in-one drying service",
     h1: "Complete drying package",
     afbeelding: (n) => `Image ${n}`,
     usps: [
@@ -427,6 +431,7 @@ const VerhuurPakketPage = () => {
 
       <section className="phero">
         <div className="shell">
+          <span className="pchip">{t.chip}</span>
           <div className="pgrid">
             <div className="gal">
               <div className="gmain">
@@ -456,9 +461,8 @@ const VerhuurPakketPage = () => {
 
             {/*
               Titel, prijs en boekknop bovenaan de kaart, de voordelen eronder.
-              Op gsm staat de kaart vóór de foto's (zie verhuur-fixes.css): wie
-              uit de simulator komt, wil eerst zijn prijs zien en kunnen boeken.
-              Het kruimelpad en de vier kerncijfers die hier vroeger boven
+              Op gsm volgt de kaart ná de foto's: label, pakketfoto, dan prijs
+              en boekknop. Het kruimelpad en de vier kerncijfers die hier vroeger boven
               stonden, duwden die prijs onder de vouw; de cijfers staan ook in
               "Uw pakket" verderop.
             */}
