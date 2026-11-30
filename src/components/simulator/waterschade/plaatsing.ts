@@ -137,6 +137,8 @@ export function overstromingTijdlijn(t: number) {
     buitenPeil: buitenPeilOp(t), buitenMax: buitenPeilOp(tm), buitenHoogte: buitenHoogteOp(t),
     binnenPeil: binnenPeilOp(t), binnenMax: binnenPeilOp(tm), binnenHoogte: binnenHoogteOp(t),
     /** How high the walls inside are soaked (m): the highest water plus a bit that creeps up. */
-    muurNat: binnenHoogteOp(tm) + ss(OVERSTROMING_OPEN + 1.2, 12, t) * 0.12,
+    muurNat: binnenHoogteOp(tm) + ss(OVERSTROMING_OPEN + 1.2, 13, t) * 0.24,
+    /** The highest the water stood inside (m): where the tide line on the walls is. */
+    binnenWater: binnenHoogteOp(tm),
   };
 }

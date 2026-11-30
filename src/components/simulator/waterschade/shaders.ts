@@ -310,6 +310,8 @@ void main() {
   float bereikt = ssOm(-0.35, 0.05, voor);
   float water = smoothstep(-0.015, 0.02, diep) * bereikt;
   float geweest = smoothstep(-0.06, 0.06, uMax - hoogte) * bereikt;
+  // Inside, once the water has drained, it stays behind in shallow puddles in the dips.
+  if (uBinnen > 0.5) water = max(water, smoothstep(0.17, 0.26, -bobbel - fijn) * geweest * smoothstep(0.1, 0.4, uMax - uPeil) * 0.75);
   float regenNat = uBinnen < 0.5 ? uNat * (1.0 - rand) : 0.0;
   // Where the flood stood the ground is soaked; rain alone only darkens it a little.
   float nat = max(geweest, regenNat * 0.55);
@@ -323,6 +325,16 @@ void main() {
   vec3 natKleur = mix(vec3(0.07, 0.065, 0.06), vec3(0.62, 0.68, 0.74), glans * 0.4);
   natKleur = mix(natKleur, vec3(0.40, 0.30, 0.18), slib);
   float natA = nat * (0.46 + glans * 0.12) + slib * 0.5 * geweest;
+  if (uBinnen > 0.5) {
+    // Indoors the flood leaves a film of silt on the floor: brown, patchy, thickest along the
+    // walls and in the corners where the water stood still, and in a fan inside the door.
+    float langsMuur = ssOm(0.0, 0.45, -dh);
+    float bijDeur = ssOm(0.5, 2.5, length(p - uDeur));
+    float dik = clamp(smoothstep(0.35, 0.7, bobbel + 0.5 + fijn * 3.0) * 0.6 + langsMuur * 0.7 + bijDeur * 0.5, 0.0, 1.0);
+    vec3 modder = mix(vec3(0.27, 0.21, 0.14), vec3(0.42, 0.34, 0.23), smoothstep(0.4, 0.9, dik));
+    natKleur = mix(mix(vec3(0.10, 0.09, 0.08), modder, 0.55 + dik * 0.45), vec3(0.62, 0.66, 0.68), glans * 0.25);
+    natA = geweest * (0.4 + dik * 0.35) + slib * 0.5 * geweest;
+  }
 
   // The water itself: muddy, flowing, see-through where it is shallow. Outside it runs along the
   // street and, nearer the house, towards it and round it: the part of the flow pointing into
@@ -401,20 +413,49 @@ void main() {
  * brown tide line at the top. `uGat` cuts out up to two door openings (from..to along the wall).
  */
 export const MUUR_NAT_FRAG = /* glsl */ `
-uniform float uHoog, uZicht;
+uniform float uHoog, uWater, uZicht;
 uniform vec2 uMaat;
 uniform vec4 uGat;
 varying vec2 vUv;
 ${RUIS}
+/**
+ * A wall after the flood, from the floor up: a dark band of mud along the skirting, the plaster
+ * soaked dark brown-grey up to where the water stood (uWater) with a sharp dirty tide line
+ * there, then damp that has crept higher by capillary action (up to uHoog), its ragged top
+ * edged with a pale ring of salts, and spots of mould coming through. Door openings
+ * (uGat: from..to along the wall, twice) are left out.
+ */
 void main() {
   vec2 p = vUv * uMaat;
   if ((p.x > uGat.x && p.x < uGat.y) || (p.x > uGat.z && p.x < uGat.w)) discard;
-  float top = uHoog + (ruis(vec2(p.x * 2.4, 0.5)) - 0.5) * 0.1 + (ruis(p * 9.0) - 0.5) * 0.025;
-  float nat = ssOm(top - 0.03, top + 0.008, p.y);
-  if (nat <= 0.001 || uZicht <= 0.0) discard;
-  float lijn = smoothstep(top - 0.05, top - 0.008, p.y) * nat;
-  float donker = 0.34 + 0.22 * (1.0 - clamp(p.y / max(uHoog, 0.05), 0.0, 1.0));
-  vec3 kleur = mix(vec3(0.30, 0.28, 0.25), vec3(0.42, 0.30, 0.16), lijn);
-  gl_FragColor = vec4(kleur, (nat * donker + lijn * 0.3) * uZicht);
+  if (uZicht <= 0.0) discard;
+  float r1 = ruis(vec2(p.x * 2.4, 0.5));
+  float top = uHoog + (r1 - 0.5) * 0.16 + (ruis(p * 9.0) - 0.5) * 0.03;
+  float vocht = ssOm(top - 0.04, top + 0.008, p.y);
+  if (vocht <= 0.001) discard;
+  float wl = uWater + (ruis(vec2(p.x * 7.0, 3.0)) - 0.5) * 0.012;
+  float onder = ssOm(wl - 0.004, wl + 0.004, p.y);
+  // Above the waterline: damp, lighter higher up, a pale salt ring at its top.
+  float hoger = clamp((p.y - wl) / max(top - wl, 0.02), 0.0, 1.0);
+  vec3 kleur = vec3(0.36, 0.34, 0.31);
+  float a = 0.34 * (1.0 - hoger * 0.55);
+  float zout = smoothstep(top - 0.045, top - 0.012, p.y) * vocht;
+  kleur = mix(kleur, vec3(0.62, 0.56, 0.44), zout * 0.8);
+  a = max(a, zout * 0.38);
+  // Below it: soaked, dirtier towards the floor, a band of mud at the bottom.
+  float modder = ssOm(0.02, 0.09 + (r1 - 0.5) * 0.04, p.y);
+  vec3 doorweekt = mix(vec3(0.31, 0.26, 0.20), vec3(0.25, 0.19, 0.12), modder);
+  kleur = mix(kleur, doorweekt, onder);
+  a = mix(a, 0.52 + modder * 0.25, onder);
+  // The tide line itself: a sharp dirty line where the water stood still.
+  float lijn = smoothstep(wl - 0.025, wl - 0.002, p.y) * onder;
+  kleur = mix(kleur, vec3(0.28, 0.20, 0.11), lijn * 0.9);
+  a = max(a, lijn * 0.78);
+  // Mould: small dark spots in clusters, in the soaked part.
+  float tros = smoothstep(0.55, 0.8, ruis(p * 3.0 + 5.0));
+  float stip = step(0.93, hash(floor(p * 70.0))) * tros * vocht;
+  kleur = mix(kleur, vec3(0.16, 0.16, 0.12), stip * 0.85);
+  a = max(a, stip * 0.6);
+  gl_FragColor = vec4(kleur, a * vocht * uZicht);
 }
 `;

@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
-import { BufferAttribute, BufferGeometry, DoubleSide, type Light, type Mesh, ShaderMaterial, Vector2, Vector4 } from "three";
+import { BufferAttribute, BufferGeometry, Color, DoubleSide, type InstancedMesh, type Light, type Mesh, MeshStandardMaterial, Object3D, PlaneGeometry, ShaderMaterial, Vector2, Vector4 } from "three";
 import { useHuis } from "@/huis3d/3d/IsoHouse3D";
 import { budget3D } from "@/huis3d/3d/bestanden";
 import { muurVan } from "@/huis3d/3d/interieur/plaatsing";
 import { vrijeGevels, type Wand } from "@/huis3d/woning";
 import { FH } from "@/huis3d/maten";
-import { OVERSTROMING_EIND, overstromingTijdlijn } from "./plaatsing";
+import { OVERSTROMING_EIND, OVERSTROMING_OPEN, overstromingTijdlijn } from "./plaatsing";
 import { MUUR_NAT_FRAG, REGEN_FRAG, REGEN_VERT, VLAK_VERT, VLOED_FRAG, WERELD_VERT } from "./shaders";
 
 /*
@@ -136,7 +136,7 @@ export default function OverstromingEffect({ reduced }: Props) {
     const mat = new ShaderMaterial({
       vertexShader: VLAK_VERT, fragmentShader: MUUR_NAT_FRAG, transparent: true, depthWrite: false,
       polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
-      uniforms: { uHoog: { value: 0 }, uZicht: { value: 1 }, uMaat: { value: new Vector2(1, MUUR_H) }, uGat: { value: new Vector4(-1, -1, -1, -1) } },
+      uniforms: { uHoog: { value: 0 }, uWater: { value: 0 }, uZicht: { value: 1 }, uMaat: { value: new Vector2(1, MUUR_H) }, uGat: { value: new Vector4(-1, -1, -1, -1) } },
     });
     const deuren = huis.openingen.filter((o) => o.verdieping === 0);
     const lijst = huis.kamers.filter((k) => k.verdieping === 0).flatMap((k) =>
@@ -163,6 +163,40 @@ export default function OverstromingEffect({ reduced }: Props) {
     return lijst;
   }, [huis.kamers, huis.openingen, w, l]);
   useEffect(() => () => muren.forEach((m) => m.mat.dispose()), [muren]);
+
+  /*
+    What the water carries in and leaves behind: leaves and twigs from the street. They float in
+    with the water from the front door, drift a little further while it stands, and settle on
+    the floor when it drains. Seeded once, so they lie in the same place every frame.
+  */
+  const PUIN = 26;
+  const puin = useMemo(() => {
+    const stuks = Array.from({ length: PUIN }, (_, i) => {
+      const twijg = i % 5 === 0;
+      const hoek = (Math.random() - 0.5) * 2.2;
+      const afst = 0.4 + Math.random() * Math.random() * 4;
+      // Into the house from the door: towards the middle, fanned out.
+      const dir = new Vector2(w / 2 - deur.x, l / 2 - deur.y).normalize().rotateAround(new Vector2(), hoek);
+      return {
+        x: deur.x + dir.x * afst, z: deur.y + dir.y * afst, dir, drift: 0.3 + Math.random() * 0.6,
+        rot: Math.random() * Math.PI * 2, sx: twijg ? 0.3 + Math.random() * 0.15 : 0.1 + Math.random() * 0.05,
+        sz: twijg ? 0.02 : 0.06 + Math.random() * 0.03, fase: Math.random() * 6,
+        kleur: new Color(twijg ? "#4a3b2c" : ["#5a4a22", "#6b5a2a", "#3f4a22", "#7a4f24"][i % 4]),
+      };
+    });
+    const mat = new MeshStandardMaterial({ roughness: 0.9, side: DoubleSide });
+    const geo = new PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
+    return { stuks, mat, geo };
+  }, [deur, w, l]);
+  useEffect(() => () => { puin.mat.dispose(); puin.geo.dispose(); }, [puin]);
+  const puinRef = useRef<InstancedMesh>(null);
+  const dummy = useMemo(() => new Object3D(), []);
+  useEffect(() => {
+    const im = puinRef.current;
+    if (!im) return;
+    puin.stuks.forEach((s, i) => im.setColorAt(i, s.kleur));
+    if (im.instanceColor) im.instanceColor.needsUpdate = true;
+  }, [puin]);
 
   const regenRef = useRef<Mesh>(null);
   const buitenRef = useRef<Mesh>(null);
@@ -257,10 +291,32 @@ export default function OverstromingEffect({ reduced }: Props) {
       binnenRef.current.position.y = huis.yf + T.binnenHoogte;
       binnenRef.current.visible = binnenZicht;
     }
+    const im = puinRef.current;
+    if (im) {
+      im.visible = binnenZicht && T.binnenWater > 0.03;
+      if (im.visible) {
+        // Afloat while the water stands, then down on the floor (just above the silt film).
+        const drijft = T.binnenHoogte > 0.04;
+        const y = huis.yf + Math.max(T.binnenHoogte + 0.004, 0.016);
+        const verder = Math.min(Math.max(t - OVERSTROMING_OPEN - 0.5, 0), 6) / 6;
+        puin.stuks.forEach((s, i) => {
+          const x = Math.min(Math.max(s.x + s.dir.x * s.drift * verder, 0.15), w - 0.15);
+          const z = Math.min(Math.max(s.z + s.dir.y * s.drift * verder, 0.15), l - 0.15);
+          dummy.position.set(x, y, z);
+          dummy.rotation.set(0, s.rot + (drijft ? Math.sin(t * 0.8 + s.fase) * 0.3 : 0), 0);
+          dummy.scale.set(s.sx, 1, s.sz);
+          dummy.updateMatrix();
+          im.setMatrixAt(i, dummy.matrix);
+        });
+        im.instanceMatrix.needsUpdate = true;
+      }
+    }
     for (const m of murenRef.current) {
       if (!m) continue;
       m.visible = binnenZicht && T.muurNat > 0.02;
-      (m.material as ShaderMaterial).uniforms.uHoog.value = T.muurNat;
+      const mu = (m.material as ShaderMaterial).uniforms;
+      mu.uHoog.value = T.muurNat;
+      mu.uWater.value = T.binnenWater;
     }
 
     // Shadows only while the house moves (opening); otherwise the last shadow map stands. When
@@ -287,6 +343,7 @@ export default function OverstromingEffect({ reduced }: Props) {
         position={[w / 2, huis.yf, l / 2]} visible={false}>
         <planeGeometry args={[w, l]} />
       </mesh>
+      <instancedMesh ref={puinRef} args={[puin.geo, puin.mat, PUIN]} frustumCulled={false} visible={false} renderOrder={4} />
       {muren.map((m, i) => (
         <group key={m.key} position={[m.x, huis.yf, m.z]} rotation={[0, m.rot, 0]}>
           <mesh ref={(el) => { if (el) murenRef.current[i] = el; }} position={[0, MUUR_H / 2, 0.003]} material={m.mat} renderOrder={2} visible={false}>
