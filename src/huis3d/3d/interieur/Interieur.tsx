@@ -32,8 +32,7 @@ import { type NatUniforms, natPatch } from "../nat";
 import { INTERIEUR } from "../bestanden";
 import { afwerkingVoor, type Afwerking, type Vloer } from "./palet";
 import { type LaagInrichting, type Manifest, richLaagIn, type Stuk } from "./plaatsing";
-import { valDiepte, valEinde, valPatch, valSleutel, valVolgorde } from "./val";
-import { useReducedMotion } from "../../useReducedMotion";
+import { GEEN_VAL, VAL, valDiepte, valEinde, valPatch, valSleutel, valVolgorde } from "./val";
 
 /*
   Het interieur van de opengewerkte laag: de meubels uit de Blender-kit op de
@@ -122,7 +121,7 @@ function voegSamen(stukken: Stuk[], prims: Map<string, Prim[]>, kit: Manifest, y
     const lijst = prims.get(s.naam);
     if (!lijst) continue;
     S.makeRotationY(s.rot).scale(new Vector3(s.sx, s.sy, s.sz)).setPosition(s.x, y0 + s.y, s.z);
-    const valt = val?.get(s) ?? -1;
+    const valt = val?.get(s) ?? GEEN_VAL;
     for (const p of lijst) {
       const info = kit.materialen[p.mat];
       if (!info) continue;
@@ -361,6 +360,8 @@ interface Props {
   onMeubels?: (meubels: Meubel[]) => void;
   /** Furniture that fades away by group (IsoHouseProps.wijk). */
   wijk?: Wijk;
+  /** prefers-reduced-motion (IsoHouse3D weet het al): dan valt er niets. */
+  reduced?: boolean;
 }
 
 export type { Meubel };
@@ -403,7 +404,7 @@ export function laadInterieurVooraf(): void {
 }
 
 export default function Interieur(props: Props) {
-  const { laag, kamers, openingen, ramen, trappen, w, l, act, binnenRef, inrichtingRef, snij, zicht, nat, onVakken, onMeubels, wijk } = props;
+  const { laag, kamers, openingen, ramen, trappen, w, l, act, binnenRef, inrichtingRef, snij, zicht, nat, onVakken, onMeubels, wijk, reduced = false } = props;
   const gltf = useLoader(GLTFLoader, INTERIEUR.glb);
   const kit = useLoader(FileLoader, INTERIEUR.manifest, (ld) => ld.setResponseType("json")) as unknown as Manifest;
   const tex = useLoader(TextureLoader, TEX_NAMEN.map((n) => INTERIEUR.tex[n]));
@@ -422,7 +423,12 @@ export default function Interieur(props: Props) {
   // Welke meubels er vorige keer stonden (valSleutel): enkel wat nieuw is, valt. De eerste
   // indeling valt helemaal: het huis gaat net open, en vroeger groeide alles dan uit de vloer.
   const vorigeSleutels = useRef<Set<string>>(new Set());
-  const reduced = useReducedMotion();
+  // De breedte van de vorige indeling: een andere breedte verschuift elk meubel een beetje,
+  // maar dan schuift de woning zelf (breedRef in IsoHouse3D), er valt niets.
+  const vorigeW = useRef<number | null>(null);
+  // Per meubel van de lopende val: wanneer het vertrok (performance.now, seconden). Zo valt
+  // een meubel dat nog in de lucht hangt bij een volgende klik gewoon verder.
+  const vertrek = useRef(new Map<string, number>());
   // Seconden sinds de val begon, voor de shader (val.ts). Groot = alles ligt al.
   const valKlok = useMemo(() => ({ value: 1e4 }), []);
   const valStart = useRef<number | null>(null);
@@ -442,10 +448,19 @@ export default function Interieur(props: Props) {
     }
     const meubelStukken = ins.stukken.filter((s) => !s.wand);
     const sleutels = new Set(meubelStukken.map(valSleutel));
-    const val = !reduced ? valVolgorde(meubelStukken, vorigeSleutels.current) : new Map<Stuk, number>();
+    const nu = performance.now() / 1000;
+    const onderweg = (k: string) => {
+      const a = vertrek.current.get(k);
+      return a !== undefined && nu < a + VAL ? a - nu : undefined;
+    };
+    const breedteWissel = vorigeW.current !== null && vorigeW.current !== w;
+    // Bij een andere breedte telt alles als gekend: dan valt enkel verder wat al viel.
+    const val = reduced ? new Map<Stuk, number>() : valVolgorde(meubelStukken, breedteWissel ? sleutels : vorigeSleutels.current, onderweg);
     return {
       sleutels,
-      valLaatste: val.size ? Math.max(...val.values()) : -1,
+      valt: val.size > 0,
+      valLaatste: val.size ? Math.max(...val.values()) : 0,
+      valPerSleutel: new Map([...val].map(([st, t]) => [valSleutel(st), t])),
       meubels: voegSamen(blijft, prims, kit, yf, val),
       wijkend: new Map([...groepen].map(([g, st]) => [g, voegSamen(st, prims, kit, yf, val)])),
       deuren: voegSamen(ins.stukken.filter((s) => s.wand), prims, kit, 0),
@@ -522,11 +537,12 @@ export default function Interieur(props: Props) {
   const tekenOpnieuw = useThree((st) => st.invalidate);
   useLayoutEffect(() => {
     vorigeSleutels.current = geo.sleutels;
-    if (geo.valLaatste < 0) return;
+    vorigeW.current = w;
+    if (!geo.valt) return;
     valStart.current = -1;
     valKlok.value = 0;
     tekenOpnieuw();
-  }, [geo, valKlok, tekenOpnieuw]);
+  }, [geo, w, valKlok, tekenOpnieuw]);
 
   useFrame(({ invalidate }, delta) => {
     const b = binnenRef.current, i = inrichtingRef.current;
@@ -535,7 +551,10 @@ export default function Interieur(props: Props) {
     if (i && meubels.current) meubels.current.visible = i.visible;
     if (valStart.current !== null) {
       const nu = performance.now() / 1000;
-      if (valStart.current < 0) valStart.current = nu;
+      if (valStart.current < 0) {
+        valStart.current = nu;
+        vertrek.current = new Map([...geo.valPerSleutel].map(([k, t]) => [k, nu + t]));
+      }
       const t = nu - valStart.current;
       if (t < valEinde(geo.valLaatste)) { valKlok.value = t; invalidate(); }
       else { valKlok.value = 1e4; valStart.current = null; invalidate(); }
