@@ -43,7 +43,7 @@ describe("building period of the drawn house", () => {
   it("gives each period its own street, except 1950–1990 and the apartment", () => {
     expect(straatBeelden("halfopen", 8, "mini")[0]).toBe("/simulator/straat/halfopen-b80-achter-mini.webp");
     expect(straatBeelden("halfopen", 8, "mini", 1, "1950-1990")[0]).toBe("/simulator/straat/halfopen-b80-achter-mini.webp");
-    expect(straatBeelden("halfopen", 8, "groot", 1, "voor1950")[1]).toBe("/simulator/straat/halfopen-b80-voor1950-voor.webp");
+    expect(straatBeelden("halfopen", 8, "groot", 1, "voor1950")[1]).toBe("/simulator/straat/halfopen-b80-voor1950-voor.avif");
     expect(straatBeelden("appartement", 9, "mini", 2, "na1990")[0]).toBe("/simulator/straat/appartement-b90-l2-achter-mini.webp");
   });
 });
