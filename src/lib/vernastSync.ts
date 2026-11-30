@@ -94,6 +94,15 @@ export interface VernastOrderPayload {
    * niet overschrijven.
    */
   online_payment_method?: string | null;
+
+  /** De sessie-id van de funnelmeting (`useFunnelMeting`), een uuid. */
+  funnel_session_id?: string;
+  /** Externe verwijzer van de eerste pagina van het bezoek: origin+pathname. */
+  entry_referrer?: string;
+  /** Pathname van de eerste pagina, met enkel utm_source/medium/campaign. */
+  entry_landing?: string;
+  /** Kwam het bezoek binnen via een betaalde klik (klik-ID of betaald utm_medium)? */
+  entry_paid_click?: boolean;
 }
 
 /*
