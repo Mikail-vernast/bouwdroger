@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, type MutableRefObject } from "react";
-import { useFrame, useLoader } from "@react-three/fiber";
+import { useEffect, useLayoutEffect, useMemo, useRef, type MutableRefObject } from "react";
+import { useFrame, useLoader, useThree } from "@react-three/fiber";
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import {
   BufferGeometry,
@@ -32,6 +32,8 @@ import { type NatUniforms, natPatch } from "../nat";
 import { INTERIEUR } from "../bestanden";
 import { afwerkingVoor, type Afwerking, type Vloer } from "./palet";
 import { type LaagInrichting, type Manifest, richLaagIn, type Stuk } from "./plaatsing";
+import { valDiepte, valEinde, valPatch, valSleutel, valVolgorde } from "./val";
+import { useReducedMotion } from "../../useReducedMotion";
 
 /*
   Het interieur van de opengewerkte laag: de meubels uit de Blender-kit op de
@@ -106,22 +108,27 @@ function primsVan(gltf: GLTF): Map<string, Prim[]> {
   return uit;
 }
 
-interface Buf { pos: number[]; nrm: number[]; col: number[]; idx: number[] }
+interface Buf { pos: number[]; nrm: number[]; col: number[]; val: number[]; idx: number[] }
 
-/** Zet de stukken om in één geometrie per materiaalsoort, met de kleur per hoekpunt. */
-function voegSamen(stukken: Stuk[], prims: Map<string, Prim[]>, kit: Manifest, y0: number): Map<Klasse, BufferGeometry> {
+/**
+ * Zet de stukken om in één geometrie per materiaalsoort, met de kleur per hoekpunt.
+ * Elk hoekpunt draagt ook zijn meubel mee (`aVal`, zie val.ts): voetpunt en wanneer
+ * het valt; een meubel zonder plek in `val` valt niet.
+ */
+function voegSamen(stukken: Stuk[], prims: Map<string, Prim[]>, kit: Manifest, y0: number, val?: Map<Stuk, number>): Map<Klasse, BufferGeometry> {
   const bufs = new Map<Klasse, Buf>();
   const M = new Matrix4(), S = new Matrix4(), N = new Matrix3(), v = new Vector3(), c = new Color();
   for (const s of stukken) {
     const lijst = prims.get(s.naam);
     if (!lijst) continue;
     S.makeRotationY(s.rot).scale(new Vector3(s.sx, s.sy, s.sz)).setPosition(s.x, y0 + s.y, s.z);
+    const valt = val?.get(s) ?? -1;
     for (const p of lijst) {
       const info = kit.materialen[p.mat];
       if (!info) continue;
       const kl = klasseVan(info, p.mat);
       let b = bufs.get(kl);
-      if (!b) bufs.set(kl, (b = { pos: [], nrm: [], col: [], idx: [] }));
+      if (!b) bufs.set(kl, (b = { pos: [], nrm: [], col: [], val: [], idx: [] }));
       M.multiplyMatrices(S, p.matrix);
       N.getNormalMatrix(M);
       const spiegel = M.determinant() < 0;
@@ -133,6 +140,7 @@ function voegSamen(stukken: Stuk[], prims: Map<string, Prim[]>, kit: Manifest, y
         v.set(p.nrm[i], p.nrm[i + 1], p.nrm[i + 2]).applyMatrix3(N).normalize();
         b.nrm.push(v.x, v.y, v.z);
         b.col.push(c.r, c.g, c.b);
+        b.val.push(s.x, y0 + s.y, s.z, valt);
       }
       // Een gespiegeld object (deur met het scharnier rechts) keert zijn driehoeken om.
       for (let i = 0; i < p.idx.length; i += 3) {
@@ -147,6 +155,8 @@ function voegSamen(stukken: Stuk[], prims: Map<string, Prim[]>, kit: Manifest, y
     g.setAttribute("position", new Float32BufferAttribute(b.pos, 3));
     g.setAttribute("normal", new Float32BufferAttribute(b.nrm, 3));
     g.setAttribute("color", new Float32BufferAttribute(b.col, 3));
+    // Altijd, ook als niets valt: zonder attribuut leest de shader (0, 0, 0, 1), en dat is een val.
+    g.setAttribute("aVal", new Float32BufferAttribute(b.val, 4));
     g.setIndex(b.idx);
     g.computeBoundingSphere();
     uit.set(kl, g);
@@ -409,6 +419,13 @@ export default function Interieur(props: Props) {
 
   // Furniture that makes way goes into a merged mesh of its own per group, faded as one.
   const wijkGroep = wijk?.groep;
+  // Welke meubels er vorige keer stonden (valSleutel): enkel wat nieuw is, valt. De eerste
+  // indeling valt helemaal: het huis gaat net open, en vroeger groeide alles dan uit de vloer.
+  const vorigeSleutels = useRef<Set<string>>(new Set());
+  const reduced = useReducedMotion();
+  // Seconden sinds de val begon, voor de shader (val.ts). Groot = alles ligt al.
+  const valKlok = useMemo(() => ({ value: 1e4 }), []);
+  const valStart = useRef<number | null>(null);
   const geo = useMemo(() => {
     const prims = primsVan(gltf);
     const maat = new Map(kit.objecten.map((o) => [o.naam, o]));
@@ -423,13 +440,18 @@ export default function Interieur(props: Props) {
       if (g) { groepen.set(g, [...(groepen.get(g) ?? []), st]); groepVan.set(st, g); }
       else blijft.push(st);
     }
+    const meubelStukken = ins.stukken.filter((s) => !s.wand);
+    const sleutels = new Set(meubelStukken.map(valSleutel));
+    const val = !reduced ? valVolgorde(meubelStukken, vorigeSleutels.current) : new Map<Stuk, number>();
     return {
-      meubels: voegSamen(blijft, prims, kit, yf),
-      wijkend: new Map([...groepen].map(([g, st]) => [g, voegSamen(st, prims, kit, yf)])),
+      sleutels,
+      valLaatste: val.size ? Math.max(...val.values()) : -1,
+      meubels: voegSamen(blijft, prims, kit, yf, val),
+      wijkend: new Map([...groepen].map(([g, st]) => [g, voegSamen(st, prims, kit, yf, val)])),
       deuren: voegSamen(ins.stukken.filter((s) => s.wand), prims, kit, 0),
       afw: bouwAfwerking(laag, openingen, ramen, trappen, w, l, yf, afw, ins, groepVan),
     };
-  }, [gltf, kit, ins, laag, openingen, ramen, trappen, w, l, yf, afw, wijkGroep]);
+  }, [gltf, kit, ins, laag, openingen, ramen, trappen, w, l, yf, afw, wijkGroep, reduced]);
   useEffect(() => () => {
     for (const m of [geo.meubels, geo.deuren, geo.afw.vast, geo.afw.binnen, geo.afw.gevel, ...geo.wijkend.values()]) for (const g of m.values()) g.dispose();
     geo.afw.schaduw.dispose();
@@ -466,21 +488,23 @@ export default function Interieur(props: Props) {
     const onder = { verf: verf(), wandtegel: tegel() }, boven = { verf: verf(), wandtegel: tegel() };
     for (const m of Object.values(onder)) { m.clippingPlanes = [snij.onder]; natPatch(m, nat, "muur"); }
     for (const m of Object.values(boven)) { m.clippingPlanes = [snij.boven]; m.transparent = true; natPatch(m, nat, "muur"); }
-    const klassen = new Map(KLASSEN.map((k) => [k, maakKlasse(k)]));
+    const klassen = new Map(KLASSEN.map((k) => [k, valPatch(maakKlasse(k), valKlok)]));
+    const diepte = valDiepte(valKlok);
     const schaduw = new MeshBasicMaterial({ map: schaduwTextuur(), transparent: true, opacity: 0.42, depthWrite: false, color: "#000000" });
-    return { basis, onder, boven, klassen, schaduw, tex: Object.values(t) };
-  }, [tex, snij, nat]);
+    return { basis, onder, boven, klassen, schaduw, diepte, tex: Object.values(t) };
+  }, [tex, snij, nat, valKlok]);
   useEffect(() => () => {
-    for (const m of [...Object.values(mats.basis), ...Object.values(mats.onder), ...Object.values(mats.boven), ...mats.klassen.values(), mats.schaduw]) m.dispose();
+    for (const m of [...Object.values(mats.basis), ...Object.values(mats.onder), ...Object.values(mats.boven), ...mats.klassen.values(), mats.schaduw, mats.diepte]) m.dispose();
     for (const t of mats.tex) t.dispose();
   }, [mats]);
 
   // The fading groups get their own copies of the furniture materials, transparent.
   const wijkMats = useMemo(() => new Map([...geo.wijkend].map(([g, klassen]) => [g, new Map([...klassen.keys()].map((k) => {
-    const m = mats.klassen.get(k)!.clone();
+    // Fresh rather than a clone: a clone does not carry the drop patch along.
+    const m = valPatch(maakKlasse(k), valKlok);
     m.transparent = true;
     return [k, m];
-  }))])), [geo, mats]);
+  }))])), [geo, valKlok]);
   // Their contact shadow, one material per group, faded with them.
   const wijkSchaduw = useMemo(() => new Map([...geo.afw.schaduwWijk.keys()].map((g) => [g, mats.schaduw.clone()])), [geo, mats]);
   useEffect(() => () => {
@@ -490,13 +514,32 @@ export default function Interieur(props: Props) {
   const wijkStand = useRef(new Map<string, number>());
   const wijkGroepen = useRef(new Map<string, Group>());
 
-  // Volg de animatie van de groepen in IsoHouse3D: binnenwanden zakken tot de snede, nieuwe kamers groeien uit de vloer.
+  // Volg de animatie van de groepen in IsoHouse3D: binnenwanden zakken tot de snede en groeien uit de vloer; de meubels vallen (val.ts).
   const binnen = useRef<Group>(null);
   const meubels = useRef<Group>(null);
+  // Nieuwe meubels: de klok loopt vanaf het eerste frame met de nieuwe geometrie, zoals
+  // de groei van de wanden (herstart in IsoHouse3D), zodat het opbouwen geen val opeet.
+  const tekenOpnieuw = useThree((st) => st.invalidate);
+  useLayoutEffect(() => {
+    vorigeSleutels.current = geo.sleutels;
+    if (geo.valLaatste < 0) return;
+    valStart.current = -1;
+    valKlok.value = 0;
+    tekenOpnieuw();
+  }, [geo, valKlok, tekenOpnieuw]);
+
   useFrame(({ invalidate }, delta) => {
     const b = binnenRef.current, i = inrichtingRef.current;
     if (b && binnen.current) { binnen.current.position.copy(b.position); binnen.current.scale.copy(b.scale); }
-    if (i && meubels.current) { meubels.current.position.copy(i.position); meubels.current.scale.copy(i.scale); meubels.current.visible = i.visible; }
+    // De meubels groeien niet meer mee met de wanden: ze vallen (val.ts). Enkel aan/uit volgt.
+    if (i && meubels.current) meubels.current.visible = i.visible;
+    if (valStart.current !== null) {
+      const nu = performance.now() / 1000;
+      if (valStart.current < 0) valStart.current = nu;
+      const t = nu - valStart.current;
+      if (t < valEinde(geo.valLaatste)) { valKlok.value = t; invalidate(); }
+      else { valKlok.value = 1e4; valStart.current = null; invalidate(); }
+    }
     // The paint above the cut fades with the wall, and like it stops writing depth once faded.
     for (const m of Object.values(mats.boven)) { m.opacity = zicht.current; m.depthWrite = zicht.current > 0.98; }
     let wijkt = false;
@@ -521,7 +564,7 @@ export default function Interieur(props: Props) {
   return (
     <>
       <group ref={meubels}>
-        {[...geo.meubels].map(([k, g]) => <mesh key={k} geometry={g} material={mats.klassen.get(k)} castShadow={k !== "glas"} receiveShadow />)}
+        {[...geo.meubels].map(([k, g]) => <mesh key={k} geometry={g} material={mats.klassen.get(k)} customDepthMaterial={mats.diepte} castShadow={k !== "glas"} receiveShadow />)}
         {[...geo.wijkend].map(([grp, klassen]) => (
           <group key={`w-${grp}`} ref={(x) => { if (x) wijkGroepen.current.set(grp, x); else wijkGroepen.current.delete(grp); }}>
             {[...klassen].map(([k, g]) => <mesh key={k} geometry={g} material={wijkMats.get(grp)?.get(k)} receiveShadow />)}

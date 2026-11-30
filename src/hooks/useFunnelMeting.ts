@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef } from "react";
-import { cleanUrl, type FunnelEvent, type FunnelEventType } from "@/lib/funnel";
+import { cleanUrl, clickId, readClickIds, type FunnelEvent, type FunnelEventType, type FunnelFlow } from "@/lib/funnel";
 
 /**
  * Meet de huurflow voor Vernast › Marketing › Conversies: `view` bij het openen
@@ -11,6 +11,84 @@ import { cleanUrl, type FunnelEvent, type FunnelEventType } from "@/lib/funnel";
  */
 
 const SESSION_KEY = "vernast_funnel_session:bouwdroger-huren";
+const CLICK_KEY = "vernast_click_ids";
+const INTERN_KEY = "vernast_intern";
+/** Zo lang telt een advertentieklik mee, gelijk aan het standaard klikvenster van Google Ads. */
+const CLICK_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+
+interface StoredClick {
+  gclid: string | null;
+  fbclid: string | null;
+  at: number;
+}
+
+/**
+ * Bewaart de klik-ID uit het adres waarop het bezoek binnenkomt. Wie via een advertentie op
+ * de homepage landt en dan naar de simulator klikt, heeft daar geen gclid meer in de
+ * adresbalk; zonder dit telde hij als SEO. De nieuwste klik wint. Aangeroepen vanuit de
+ * Layout (elke ingang) én bij elk event (een pagina-effect loopt vóór dat van de Layout).
+ */
+export function captureClickIds(): void {
+  if (typeof window === "undefined") return;
+  const ids = readClickIds(window.location.href);
+  if (!ids.gclid && !ids.fbclid) return;
+  try {
+    const stored: StoredClick = { ...ids, at: Date.now() };
+    window.localStorage.setItem(CLICK_KEY, JSON.stringify(stored));
+  } catch {
+    /* geen opslag: dan telt alleen een klik op deze pagina zelf */
+  }
+}
+
+function storedClickIds(): { gclid: string | null; fbclid: string | null } {
+  try {
+    const raw = window.localStorage.getItem(CLICK_KEY);
+    if (!raw) return { gclid: null, fbclid: null };
+    const v = JSON.parse(raw) as Partial<StoredClick>;
+    if (typeof v.at !== "number" || Date.now() - v.at > CLICK_TTL_MS) return { gclid: null, fbclid: null };
+    return { gclid: clickId(v.gclid), fbclid: clickId(v.fbclid) };
+  } catch {
+    return { gclid: null, fbclid: null };
+  }
+}
+
+/**
+ * Ons eigen verkeer. Open de site één keer met `?intern=1` en deze browser telt niet meer
+ * mee (`?intern=0` draait het terug). Zo'n event gaat met utm_source=test, dat Vernast al
+ * als test markeert. Op 27-11-2026 waren twee van de eerste dertien bezoekers van de
+ * droogsimulator Brent zelf, waaronder de enige die tot de betaling kwam.
+ */
+function isInternal(): boolean {
+  try {
+    const flag = new URL(window.location.href).searchParams.get("intern");
+    if (flag === "1") window.localStorage.setItem(INTERN_KEY, "1");
+    if (flag === "0") window.localStorage.removeItem(INTERN_KEY);
+    return window.localStorage.getItem(INTERN_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+const FLOW_KEY = "vernast_funnel_flow:bouwdroger-huren";
+
+/**
+ * De ingang (calculator of simulator) blijft in de sessie staan, zodat de
+ * pakket- en boekingspagina hun stappen bij dezelfde conversie tellen.
+ */
+function rememberFlow(flow: FunnelFlow): void {
+  try {
+    window.sessionStorage.setItem(FLOW_KEY, flow);
+  } catch {
+    /* geen opslag: dan telt het als calculator */
+  }
+}
+
+function currentFlow(): FunnelFlow {
+  try {
+    return window.sessionStorage.getItem(FLOW_KEY) === "simulator" ? "simulator" : "calculator";
+  } catch {
+    return "calculator";
+  }
+}
 
 function uuid(): string {
   if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
@@ -49,6 +127,9 @@ function isRealVisitor(): boolean {
 function send(type: FunnelEventType, step?: number, stepKey?: string): void {
   if (typeof window === "undefined" || !isRealVisitor()) return;
   const url = new URL(window.location.href);
+  captureClickIds();
+  const clicks = storedClickIds();
+  const internal = isInternal();
   const event: FunnelEvent = {
     session_id: sessionId(),
     event_type: type,
@@ -58,9 +139,12 @@ function send(type: FunnelEventType, step?: number, stepKey?: string): void {
     landing_page: cleanUrl(window.location.href, true),
     referrer: cleanUrl(document.referrer, false),
     device_type: window.matchMedia("(max-width: 768px)").matches ? "mobile" : "desktop",
-    utm_source: url.searchParams.get("utm_source"),
+    utm_source: internal ? "test" : url.searchParams.get("utm_source"),
     utm_medium: url.searchParams.get("utm_medium"),
     utm_campaign: url.searchParams.get("utm_campaign"),
+    flow: currentFlow(),
+    gclid: clicks.gclid,
+    fbclid: clicks.fbclid,
   };
   // keepalive: de submit valt vlak voor een navigatie, en die mag hem niet afbreken.
   void fetch("/api/funnel", {
@@ -75,19 +159,26 @@ interface Options {
   /** Huidige stap, of null zolang er geen stap in beeld is. */
   step: number | null;
   stepKey?: string;
+  /** Alleen op een ingangspagina: welke conversie de rest van de sessie telt. */
+  flow?: FunnelFlow;
+  /** false = deze pagina meet niet (bv. de waterschadesimulator, geen boeking). */
+  enabled?: boolean;
 }
 
-export function useFunnelMeting({ step, stepKey }: Options) {
+export function useFunnelMeting({ step, stepKey, flow, enabled = true }: Options) {
   // Een re-render of terugklikken mag niet opnieuw tellen; de database vangt
   // het ook af, maar dan na een netwerkrondje.
   const sent = useRef<Set<string>>(new Set());
 
   const once = useCallback((type: FunnelEventType, s?: number, key?: string) => {
+    if (!enabled) return;
+    // Vóór het eerste event, zodat ook de view van deze pagina bij de juiste conversie telt.
+    if (flow) rememberFlow(flow);
     const k = `${type}:${s ?? -1}`;
     if (sent.current.has(k)) return;
     sent.current.add(k);
     send(type, s, key);
-  }, []);
+  }, [enabled, flow]);
 
   useEffect(() => {
     once("view");

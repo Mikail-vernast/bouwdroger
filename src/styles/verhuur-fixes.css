@@ -44,12 +44,6 @@
   .vh-calc .fstage {
     padding-top: 18px;
   }
-  /* De maroon band van 150px hoort achter de vaste header te zitten; staat die
-     in de flow, dan sneed hij dwars door het kruimelpad en de titel. */
-  .vh-pkg .lead {
-    padding-top: 24px;
-    background: var(--page);
-  }
   .vh-book .rail {
     margin-top: 0;
   }
@@ -483,3 +477,193 @@
    Deze schil heeft geen tweede knop met een rand. */
 .vh-prod .btn-white{color:#17171A}
 .vh-prod .btn-white:hover{color:#000}
+
+/* 9 — Pakketpagina, kop en gsm (30-11-2026).
+   De `.lead`-sectie (kruimelpad, titel, vier kerncijfers) is weg: op gsm duwde
+   ze prijs en boekknop een volledig scherm naar beneden. De titel staat nu in
+   de infokaart, met prijs en knop er meteen onder. */
+.vh-pkg .phero {
+  padding-top: 160px;
+}
+/* Het label uit de vroegere kop, nu boven de foto's. */
+.vh-pkg .pchip {
+  display: inline-block;
+  background: var(--maroon);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 9px 17px;
+  border-radius: 99px;
+  margin-bottom: 18px;
+}
+.vh-pkg .pinfo h1 {
+  font-family: var(--fd);
+  font-weight: 700;
+  font-size: clamp(26px, 2.6vw, 34px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 8px;
+  text-wrap: balance;
+}
+.vh-pkg .pinfo .psub {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--txt-mid);
+  margin: 0 0 20px;
+}
+.vh-pkg .pinfo .pprice {
+  display: block;
+  padding-top: 18px;
+}
+.vh-pkg .pinfo .pprice .pv {
+  font-size: 38px;
+}
+.vh-pkg .pinfo .jump {
+  margin-top: 16px;
+}
+.vh-pkg .pinfo .jump .btn {
+  padding: 17px 30px;
+  font-size: 16px;
+}
+.vh-pkg .pinfo .avail {
+  justify-content: center;
+  margin: 12px 0 0;
+  font-size: 12.5px;
+}
+.vh-pkg .pinfo .usp {
+  margin: 20px 0 0;
+  padding: 16px 0 0;
+  border-bottom: 0;
+  gap: 8px;
+}
+.vh-pkg .pinfo .uspnoot {
+  margin-top: 10px;
+}
+
+/* De vaste boekbalk: alleen onder 1024px (zelfde grens als op /waterschade,
+   waar WhatsApp en "naar boven" ook boven de balk schuiven). */
+.vh-pkg .pbar {
+  display: none;
+}
+@media (max-width: 1023px) {
+  .vh-pkg .pbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -10px 30px -18px rgba(0, 0, 0, 0.35);
+    transform: translateY(110%);
+    transition: transform 0.25s ease;
+  }
+  .vh-pkg .pbar.on {
+    transform: none;
+  }
+  .vh-pkg .pbar-p {
+    min-width: 0;
+  }
+  .vh-pkg .pbar-p b {
+    display: block;
+    font-family: var(--fd);
+    font-weight: 700;
+    font-size: 21px;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .vh-pkg .pbar-p span {
+    display: block;
+    font-size: 11.5px;
+    color: var(--txt-dim);
+    margin-top: 2px;
+  }
+  .vh-pkg .pbar .btn {
+    padding: 13px 22px;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .vh-pkg .phero {
+    padding-top: 8px;
+  }
+  .vh-pkg .pgrid {
+    gap: 14px;
+  }
+  /* Op gsm geen label boven de foto's: de pakketfoto draagt dezelfde kop al. */
+  .vh-pkg .pchip {
+    display: none;
+  }
+  .vh-pkg .pinfo {
+    padding: 22px 20px 20px;
+  }
+  .vh-pkg .gal .gth {
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .vh-pkg .gal .gth button {
+    padding: 6px;
+  }
+
+  /* "Uw pakket": vier kolommen naast elkaar braken de toestelnaam over vier
+     regels. Nu aantal + foto links, naam met prijs eronder rechts. */
+  .vh-pkg .dev {
+    display: grid;
+    grid-template-columns: auto 44px 1fr;
+    column-gap: 12px;
+    row-gap: 2px;
+    align-items: center;
+  }
+  .vh-pkg .dev img {
+    width: 44px;
+    height: 44px;
+    grid-row: span 2;
+  }
+  .vh-pkg .dev .dq {
+    grid-row: span 2;
+    width: 28px;
+    height: 28px;
+    font-size: 13px;
+  }
+  .vh-pkg .dev .dn small {
+    display: none;
+  }
+  .vh-pkg .dev .dp {
+    grid-column: 3;
+    font-size: 12px;
+  }
+  .vh-pkg .spx {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .vh-pkg .spx .s {
+    padding: 12px 6px;
+  }
+  .vh-pkg .spx .s .n {
+    font-size: 21px;
+  }
+  .vh-pkg .spx .s .l {
+    font-size: 10.5px;
+  }
+}
+
+/* 10 — Boekknoppen op de pakketpagina in het groen van "Direct beschikbaar". */
+.vh-pkg .btn-g {
+  background: var(--ok);
+  color: #fff;
+}
+.vh-pkg .btn-g:hover {
+  background: #0e8a49;
+  color: #fff;
+  transform: translateY(-2px);
+}
