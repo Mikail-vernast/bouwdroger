@@ -29,9 +29,10 @@ float fbm(vec2 p) { return ruis(p) * 0.6 + ruis(p * 2.3 + 7.1) * 0.28 + ruis(p *
  * corner) and along the wall behind it; `uStraal` drives the rings where the jet lands.
  * `uWeg` 0..1 takes the water away: it shrinks back to where the jet lands and is gone, and
  * where it stood the floor stays a little darker, with a dried tide mark at its old edge.
+ * `uRest` (m): while the jet still runs, a small wet patch stays where it lands.
  */
 export const PLAS_FRAG = /* glsl */ `
-uniform float uGroei, uTijd, uStraal, uZicht, uWeg;
+uniform float uGroei, uTijd, uStraal, uZicht, uWeg, uRest;
 uniform vec2 uMaat, uBron;
 varying vec2 vUv;
 ${RUIS}
@@ -46,7 +47,7 @@ void main() {
   float oud = 1.0 - smoothstep(r0 - 0.12, r0 + 0.04, afst + rand);
   if (oud <= 0.001 || uZicht <= 0.0) discard;
   float weg = smoothstep(0.0, 1.0, uWeg);
-  float r = r0 * (1.0 - weg);
+  float r = min(r0, max(r0 * (1.0 - weg), uRest));
   float nat = (1.0 - smoothstep(r - 0.12, r + 0.04, afst + rand)) * step(0.02, r);
   // Where the water stood: a damp shade and a dried tide mark at the old edge.
   float merk = smoothstep(r0 - 0.07, r0 - 0.02, afst + rand) * ssOm(r0 - 0.02, r0 + 0.02, afst + rand);

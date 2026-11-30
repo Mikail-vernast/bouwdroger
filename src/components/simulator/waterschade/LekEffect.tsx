@@ -130,7 +130,7 @@ export default function LekEffect({ hersteld, droog, reduced }: Props) {
       plas: new ShaderMaterial({
         ...basis, fragmentShader: PLAS_FRAG,
         uniforms: {
-          uGroei: { value: 0 }, uTijd: { value: 0 }, uStraal: { value: 0 }, uZicht: { value: 0 }, uWeg: { value: 0 },
+          uGroei: { value: 0 }, uTijd: { value: 0 }, uStraal: { value: 0 }, uZicht: { value: 0 }, uWeg: { value: 0 }, uRest: { value: 0 },
           uMaat: { value: [g.k.w, g.k.l] },
           uBron: { value: [g.landing.x - g.k.x, g.landing.z - g.k.z] },
         },
@@ -248,6 +248,8 @@ export default function LekEffect({ hersteld, droog, reduced }: Props) {
     weg.current = afvoerStap(weg.current, droog && t >= LEK_DROOG ? 1 : 0, delta, reduced);
     mats.plas.uniforms.uGroei.value = plas;
     mats.plas.uniforms.uWeg.value = weg.current;
+    // Still leaking after the water was taken away: a small wet patch stays where the jet lands.
+    mats.plas.uniforms.uRest.value = Math.min(1, straal * 2.5) * 0.32;
     mats.plas.uniforms.uTijd.value = t;
     mats.plas.uniforms.uStraal.value = reduced ? 0 : straal;
     mats.plas.uniforms.uZicht.value = zicht;
