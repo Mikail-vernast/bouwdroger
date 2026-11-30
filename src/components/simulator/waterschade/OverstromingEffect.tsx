@@ -96,14 +96,16 @@ export default function OverstromingEffect({ reduced }: Props) {
 
   /* ── water: outside around the house, inside over the ground floor ── */
   /*
-    The outer water stays on this plot. The neighbours are part of the flat street picture, so
-    any water beside or behind the house would be painted over their roofs: it hugs the left
-    side (the neighbour there stands close), a little more room on the right, and it runs out
-    into the street in front.
+    Where the outer water may stand. The neighbours are part of the flat street picture, so
+    water anywhere they stand in front of would be painted over their roofs. Two areas are
+    safe: round the house (close on the left, a little more room on the right, a bit behind),
+    and everything in front of the row of houses, the front gardens and the whole street.
   */
   const vlak = useMemo(() => {
-    const x0 = -0.6, x1 = w + 1.3, z0 = -0.8, z1 = l + 11;
-    return { cx: (x0 + x1) / 2, cz: (z0 + z1) / 2, bx: x1 - x0, bz: z1 - z0 };
+    const rond = new Vector4(-1.5, -0.8, w + 1.3, l + 3);
+    const straat = new Vector4(-30, l + 0.8, w + 30, l + 16);
+    const x0 = straat.x, x1 = straat.z, z0 = rond.y, z1 = straat.w;
+    return { rond, straat, cx: (x0 + x1) / 2, cz: (z0 + z1) / 2, bx: x1 - x0, bz: z1 - z0 };
   }, [w, l]);
   const vloed = useMemo(() => {
     const maak = (binnen: boolean) => new ShaderMaterial({
@@ -113,8 +115,7 @@ export default function OverstromingEffect({ reduced }: Props) {
         uBinnen: { value: binnen ? 1 : 0 }, uRegen: { value: 0 }, uLaag: { value: start.laag ? 1 : 0 },
         // Outside stops at the outer face of the walls; inside fills up to it.
         uHuis: { value: binnen ? new Vector4(0, 0, w, l) : new Vector4(-0.26, -0.26, w + 0.26, l + 0.26) },
-        // The outer plane: centre and half size, so the water fades out before its edge.
-        uVlak: { value: new Vector4(vlak.cx, vlak.cz, vlak.bx / 2, vlak.bz / 2) },
+        uRond: { value: vlak.rond }, uStraat: { value: vlak.straat },
         uDeur: { value: deur },
       },
     });
@@ -173,7 +174,7 @@ export default function OverstromingEffect({ reduced }: Props) {
 
   /*
     Performance. The house normally draws on demand; the flood makes it draw every frame for
-    ~25 s, with a full-screen water shader on top. So while it runs: at most 1 device pixel per
+    ~20 s, with a full-screen water shader on top. So while it runs: at most 1 device pixel per
     CSS pixel (a retina or phone screen would draw four to nine times the pixels), and the
     shadow map only redraws while the house is opening (sun and walls stand still otherwise).
   */

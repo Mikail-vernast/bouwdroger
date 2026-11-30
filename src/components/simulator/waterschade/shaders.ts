@@ -267,12 +267,12 @@ void main() {
  * `uNat` wets the ground outside from the rain alone. Outside (`uBinnen` = 0) stops at the
  * facade with foam, inside (`uBinnen` = 1) fills the storey up to the walls.
  *
- * Budget: this covers most of the screen, every frame, so at most five noise lookups per pixel;
+ * Budget: this covers most of the screen, every frame, so at most six noise lookups per pixel;
  * `uLaag` = 1 drops the finer ones on a slow device.
  */
 export const VLOED_FRAG = /* glsl */ `
 uniform float uTijd, uPeil, uMax, uNat, uZicht, uBinnen, uRegen, uLaag;
-uniform vec4 uHuis, uVlak;
+uniform vec4 uHuis, uRond, uStraat;
 uniform vec2 uDeur;
 varying vec2 vXZ;
 ${RUIS}
@@ -280,6 +280,8 @@ float naarHuis(vec2 p) {
   vec2 d = max(vec2(uHuis.x, uHuis.y) - p, p - vec2(uHuis.z, uHuis.w));
   return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0);
 }
+/** How far p is inside rectangle r (x0, z0, x1, z1); negative outside. */
+float binnenIn(vec2 p, vec4 r) { return min(min(p.x - r.x, r.z - p.x), min(p.y - r.y, r.w - p.y)); }
 void main() {
   vec2 p = vXZ;
   float dh = naarHuis(p);
@@ -287,12 +289,18 @@ void main() {
   if (uZicht <= 0.0) discard;
   float bobbel = ruis(p * (uBinnen < 0.5 ? 0.28 : 0.55)) * 0.65 + ruis(p * (uBinnen < 0.5 ? 0.64 : 1.3) + 7.1) * 0.35 - 0.5;
   float fijn = uLaag > 0.5 ? 0.0 : (ruis(p * 2.2 + 3.3) - 0.5) * 0.07;
-  // Towards the edges of the plane the ground rises steeply: no straight end to the water.
-  vec2 e2 = uVlak.zw - abs(p - uVlak.xy);
-  // Sideways the plot is narrow, so a short fade there; towards the street a long one.
-  float rand = max(ssOm(0.0, 0.5, e2.x), ssOm(0.0, 1.8, e2.y));
+  // Outside, water may stand round the house (uRond) and over the whole street in front
+  // (uStraat); towards the edge of that area the ground rises, so it never ends in a straight line.
+  float rondOfStraat = max(binnenIn(p, uRond), binnenIn(p, uStraat));
+  // The drive on the right, between the house and the neighbour: the neighbour stands nearer
+  // the camera and hides the ground behind it along the view, so the edge runs diagonally.
+  float zij = min(binnenIn(p, vec4(uHuis.z, uHuis.w - 7.0, uHuis.z + 8.0, uHuis.w + 3.0)), ((p.y - uHuis.w) - (p.x - uHuis.z) + 4.5 + bobbel * 2.5) * 0.7);
+  float gebied = max(rondOfStraat, zij);
+  if (uBinnen < 0.5 && gebied < 0.0) discard;
+  float rand = uBinnen < 0.5 ? ssOm(0.0, 0.5, gebied) : 0.0;
+  // The street and the front gardens are lowest; round and behind the house it gets higher.
   float hoogte = uBinnen < 0.5
-    ? clamp((uHuis.w + 8.0 - p.y) / 10.0, 0.0, 1.0) * 0.75 + bobbel * 0.55 + fijn + rand * 1.6
+    ? clamp((uHuis.w + 2.0 - p.y) / 6.0, 0.0, 1.0) * 0.45 + bobbel * 0.45 + fijn + rand * 1.6
     : length(p - uDeur) / max(uHuis.z, uHuis.w) * 0.85 + bobbel * 0.4 + fijn;
   float diep = uPeil - hoogte;
   float water = smoothstep(-0.015, 0.02, diep);
@@ -310,11 +318,28 @@ void main() {
   natKleur = mix(natKleur, vec3(0.40, 0.30, 0.18), slib);
   float natA = nat * (0.46 + glans * 0.12) + slib * 0.5 * geweest;
 
-  // The water itself: muddy, flowing, see-through where it is shallow.
-  vec2 stroom = uBinnen < 0.5 ? vec2(0.0, -1.0) : normalize(p - uDeur + 1e-3);
-  float a1 = ruis(p * 1.3 - stroom * uTijd * 0.9) * 0.65 + (uLaag > 0.5 ? 0.17 : ruis(p * 3.1 - stroom * uTijd * 1.4 + 4.0) * 0.35);
+  // The water itself: muddy, flowing, see-through where it is shallow. Outside it runs along the
+  // street and, nearer the house, towards it and round it: the part of the flow pointing into
+  // the house is taken away (the gradient of the distance to the house is the wall's normal),
+  // so it slides along the facades, faster close to them.
+  vec2 stroom;
+  float vaart = 1.0;
+  if (uBinnen < 0.5) {
+    stroom = normalize(mix(vec2(0.35, -1.0), vec2(1.0, -0.12), smoothstep(uHuis.w + 1.0, uHuis.w + 4.0, p.y)));
+    float e = 0.05;
+    vec2 n = normalize(vec2(naarHuis(p + vec2(e, 0.0)) - naarHuis(p - vec2(e, 0.0)), naarHuis(p + vec2(0.0, e)) - naarHuis(p - vec2(0.0, e))) + 1e-5);
+    float bij = ssOm(0.0, 3.0, dh);
+    stroom = normalize(stroom - n * min(dot(stroom, n), 0.0) * bij + 1e-4);
+    vaart += bij * 0.9;
+  } else {
+    stroom = normalize(p - uDeur + 1e-3);
+  }
+  // Streaks stretched along the flow and sliding with it: this is what reads as running water.
+  vec2 q = vec2(dot(p, vec2(-stroom.y, stroom.x)), dot(p, stroom));
+  float streep = uLaag > 0.5 ? 0.5 : ruis(vec2(q.x * 4.5, q.y * 0.45 - uTijd * vaart * 1.7));
+  float a1 = ruis(p * 1.3 - stroom * uTijd * 0.9 * vaart) * 0.6 + streep * 0.4;
   vec3 kleur = mix(vec3(0.28, 0.22, 0.14), vec3(0.50, 0.40, 0.25), a1 * 0.8);
-  kleur += vec3(0.22) * smoothstep(0.72, 0.95, a1);
+  kleur += vec3(0.2) * smoothstep(0.7, 0.95, a1) + vec3(0.14) * smoothstep(0.72, 0.95, streep);
   // Raindrops: tiny rings on a grid of cells.
   vec2 cel = floor(p * 5.0), f = fract(p * 5.0) - 0.5;
   float h = hash(cel);
@@ -327,6 +352,9 @@ void main() {
   if (schuim > 0.01 && uLaag < 0.5) schuim *= smoothstep(0.3, 0.7, ruis(p * 6.0 + uTijd * 0.7));
   kleur = mix(kleur, vec3(0.84, 0.81, 0.72), schuim * 0.75);
   float waterA = water * mix(0.4, uBinnen < 0.5 ? 0.92 : 0.9, smoothstep(0.0, uBinnen < 0.5 ? 0.18 : 0.1, diep));
+  // In the drive the parked car is part of the flat picture: thinner water there, so it
+  // stands in the flood instead of vanishing under it.
+  if (uBinnen < 0.5) waterA *= 1.0 - 0.45 * smoothstep(0.0, 0.6, zij) * ssOm(0.0, 0.6, rondOfStraat);
 
   float a = waterA + natA * (1.0 - waterA);
   vec3 c = (kleur * waterA + natKleur * natA * (1.0 - waterA)) / max(a, 1e-3);

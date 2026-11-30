@@ -93,13 +93,13 @@ export function lekTijdlijn(t: number, hersteld: boolean) {
 }
 
 /** When the page opens the house during the flood (seconds after the cause is picked). */
-export const OVERSTROMING_OPEN = 5.5;
+export const OVERSTROMING_OPEN = 4;
 
 /** Lightning strikes: start time and strength. The overlay in CSS uses the same moments. */
-export const BLIKSEM: [number, number][] = [[1.3, 1], [1.55, 0.6], [4.1, 0.8], [9.2, 0.5]];
+export const BLIKSEM: [number, number][] = [[0.9, 1], [1.15, 0.6], [3, 0.8], [7, 0.5]];
 
 /** When the flood is over: the water has gone, the stains stay, the picture stops redrawing. */
-export const OVERSTROMING_EIND = 25;
+export const OVERSTROMING_EIND = 19;
 
 /*
   Water levels are given in two units. `…Peil` is a level on the shader's ground relief
@@ -107,12 +107,13 @@ export const OVERSTROMING_EIND = 25;
   puddles form in the low spots, grow and merge, so the water never appears as a sheet.
   `…Hoogte` is how high the water surface stands in metres.
 */
-const buitenPeilOp = (t: number) => -0.4 + ss(1.2, 9.5, t) * 1.3 - ss(15, 23, t) * 1.35;
-const binnenPeilOp = (t: number) => -0.25 + ss(OVERSTROMING_OPEN + 0.5, 12.5, t) * 1.2 - ss(16, 23.5, t) * 1.3;
-const buitenHoogteOp = (t: number) => 0.06 + ss(3.5, 10, t) * 0.45 * (1 - ss(15, 22, t));
-const binnenHoogteOp = (t: number) => 0.01 + ss(OVERSTROMING_OPEN + 1.2, 13, t) * 0.3 * (1 - ss(16, 23, t));
+// Outside it rises past the highest ground (1.2 is over nearly all of it): the whole street under water.
+const buitenPeilOp = (t: number) => -0.4 + ss(0.8, 6.5, t) * 1.6 - ss(11.5, 17, t) * 1.65;
+const binnenPeilOp = (t: number) => -0.25 + ss(OVERSTROMING_OPEN + 0.3, 9, t) * 1.3 - ss(12, 17.5, t) * 1.4;
+const buitenHoogteOp = (t: number) => 0.06 + ss(2.5, 7, t) * 0.5 * (1 - ss(11.5, 16.5, t));
+const binnenHoogteOp = (t: number) => 0.01 + ss(OVERSTROMING_OPEN + 0.8, 9.5, t) * 0.35 * (1 - ss(12, 17, t));
 /** The level is highest here; the highest level so far is the level at min(t, this). */
-const TOP = 15;
+const TOP = 11.5;
 
 /**
  * The flood, in seconds after the cause is picked. Rain comes down hard at once and wets the
@@ -122,18 +123,18 @@ const TOP = 15;
  * a muddy edge where it stood and a tide line on the walls.
  */
 export function overstromingTijdlijn(t: number) {
-  const regen = ss(0, 0.8, t) * (1 - ss(11, 17, t) * 0.97);
-  const donker = ss(0, 0.8, t) * (1 - ss(11, 18, t));
+  const regen = ss(0, 0.6, t) * (1 - ss(9, 13, t) * 0.97);
+  const donker = ss(0, 0.6, t) * (1 - ss(9, 14, t));
   let flits = 0;
   for (const [t0, k] of BLIKSEM) flits = Math.max(flits, k * Math.max(0, 1 - Math.abs(t - t0 - 0.05) / 0.12));
   const tm = Math.min(t, TOP);
   return {
     regen, donker, flits,
     /** How wet the ground outside is from the rain alone (0..1); it dries a little afterwards. */
-    nat: ss(0.3, 3, t) * (1 - ss(19, 30, t) * 0.45),
+    nat: ss(0.2, 2, t) * (1 - ss(15, 24, t) * 0.45),
     buitenPeil: buitenPeilOp(t), buitenMax: buitenPeilOp(tm), buitenHoogte: buitenHoogteOp(t),
     binnenPeil: binnenPeilOp(t), binnenMax: binnenPeilOp(tm), binnenHoogte: binnenHoogteOp(t),
     /** How high the walls inside are soaked (m): the highest water plus a bit that creeps up. */
-    muurNat: binnenHoogteOp(tm) + ss(OVERSTROMING_OPEN + 2, 20, t) * 0.12,
+    muurNat: binnenHoogteOp(tm) + ss(OVERSTROMING_OPEN + 1.5, 15, t) * 0.12,
   };
 }
