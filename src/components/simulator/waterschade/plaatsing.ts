@@ -93,13 +93,13 @@ export function lekTijdlijn(t: number, hersteld: boolean) {
 }
 
 /** When the page opens the house during the flood (seconds after the cause is picked). */
-export const OVERSTROMING_OPEN = 4;
+export const OVERSTROMING_OPEN = 3.2;
 
 /** Lightning strikes: start time and strength. The overlay in CSS uses the same moments. */
-export const BLIKSEM: [number, number][] = [[0.9, 1], [1.15, 0.6], [3, 0.8], [7, 0.5]];
+export const BLIKSEM: [number, number][] = [[0.7, 1], [0.9, 0.6], [2.4, 0.8], [5.5, 0.5]];
 
 /** When the flood is over: the water has gone, the stains stay, the picture stops redrawing. */
-export const OVERSTROMING_EIND = 19;
+export const OVERSTROMING_EIND = 15;
 
 /*
   Water levels are given in two units. `…Peil` is a level on the shader's ground relief
@@ -107,34 +107,36 @@ export const OVERSTROMING_EIND = 19;
   puddles form in the low spots, grow and merge, so the water never appears as a sheet.
   `…Hoogte` is how high the water surface stands in metres.
 */
-// Outside it rises past the highest ground (1.2 is over nearly all of it): the whole street under water.
-const buitenPeilOp = (t: number) => -0.4 + ss(0.8, 6.5, t) * 1.6 - ss(11.5, 17, t) * 1.65;
-const binnenPeilOp = (t: number) => -0.25 + ss(OVERSTROMING_OPEN + 0.3, 9, t) * 1.3 - ss(12, 17.5, t) * 1.4;
-const buitenHoogteOp = (t: number) => 0.06 + ss(2.5, 7, t) * 0.5 * (1 - ss(11.5, 16.5, t));
-const binnenHoogteOp = (t: number) => 0.01 + ss(OVERSTROMING_OPEN + 0.8, 9.5, t) * 0.35 * (1 - ss(12, 17, t));
+// Outside the water rolls in from the street (`buitenReik`, its front) and stands high behind
+// that front at once; it drains by level, so the dips hold it longest.
+const buitenPeilOp = (t: number) => -0.4 + ss(0.3, 1.6, t) * 1.6 - ss(9, 13.5, t) * 1.65;
+const binnenPeilOp = (t: number) => -0.25 + ss(OVERSTROMING_OPEN + 0.2, 7, t) * 1.3 - ss(9.5, 14, t) * 1.4;
+const buitenHoogteOp = (t: number) => 0.06 + ss(1.8, 5.5, t) * 0.5 * (1 - ss(9, 13, t));
+const binnenHoogteOp = (t: number) => 0.01 + ss(OVERSTROMING_OPEN + 0.6, 7.5, t) * 0.35 * (1 - ss(9.5, 13.5, t));
 /** The level is highest here; the highest level so far is the level at min(t, this). */
-const TOP = 11.5;
+const TOP = 9;
 
 /**
  * The flood, in seconds after the cause is picked. Rain comes down hard at once and wets the
- * ground; puddles form in the street and the low spots, grow and merge and roll up to the
- * facade. Once the house is open the water comes in at the front door and rises over the
+ * ground; the water rolls in over the street towards the house and rises against the facade. Once the house is open the water comes in at the front door and rises over the
  * ground floor. The rain stops, the sky clears, the water drains away and leaves wet floors,
  * a muddy edge where it stood and a tide line on the walls.
  */
 export function overstromingTijdlijn(t: number) {
-  const regen = ss(0, 0.6, t) * (1 - ss(9, 13, t) * 0.97);
-  const donker = ss(0, 0.6, t) * (1 - ss(9, 14, t));
+  const regen = ss(0, 0.5, t) * (1 - ss(7, 10.5, t) * 0.97);
+  const donker = ss(0, 0.5, t) * (1 - ss(7, 11, t));
   let flits = 0;
   for (const [t0, k] of BLIKSEM) flits = Math.max(flits, k * Math.max(0, 1 - Math.abs(t - t0 - 0.05) / 0.12));
   const tm = Math.min(t, TOP);
   return {
     regen, donker, flits,
     /** How wet the ground outside is from the rain alone (0..1); it dries a little afterwards. */
-    nat: ss(0.2, 2, t) * (1 - ss(15, 24, t) * 0.45),
+    nat: ss(0.2, 1.6, t) * (1 - ss(12, 20, t) * 0.45),
+    /** How far the water front has come from the street towards the house (0..1). */
+    buitenReik: ss(0.6, 4.2, t),
     buitenPeil: buitenPeilOp(t), buitenMax: buitenPeilOp(tm), buitenHoogte: buitenHoogteOp(t),
     binnenPeil: binnenPeilOp(t), binnenMax: binnenPeilOp(tm), binnenHoogte: binnenHoogteOp(t),
     /** How high the walls inside are soaked (m): the highest water plus a bit that creeps up. */
-    muurNat: binnenHoogteOp(tm) + ss(OVERSTROMING_OPEN + 1.5, 15, t) * 0.12,
+    muurNat: binnenHoogteOp(tm) + ss(OVERSTROMING_OPEN + 1.2, 12, t) * 0.12,
   };
 }

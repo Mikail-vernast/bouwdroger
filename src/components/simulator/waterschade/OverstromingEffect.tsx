@@ -14,8 +14,8 @@ import { MUUR_NAT_FRAG, REGEN_FRAG, REGEN_VERT, VLAK_VERT, VLOED_FRAG, WERELD_VE
 
   It starts with the house closed: the picture dims, it pours, lightning flashes over the
   whole picture (the street too, through CSS variables on .ds-canvas, because the street is a
-  flat image the 3D lights cannot reach). The ground turns wet, puddles form in the street and
-  the low spots, grow, merge and roll up against the facade. The page opens the house after
+  flat image the 3D lights cannot reach). The ground turns wet, then muddy water rolls in over the
+  street towards the house and rises against the facade. The page opens the house after
   OVERSTROMING_OPEN seconds; the water comes in at the front door and rises over the ground
   floor. Then the rain stops, the sky clears and the water drains away, the dips last. What
   stays: wet floors, a muddy edge where the water stood and a tide line on the walls.
@@ -112,7 +112,7 @@ export default function OverstromingEffect({ reduced }: Props) {
       vertexShader: WERELD_VERT, fragmentShader: VLOED_FRAG, transparent: true, depthWrite: false,
       uniforms: {
         uTijd: { value: 0 }, uPeil: { value: -1 }, uMax: { value: -1 }, uNat: { value: 0 }, uZicht: { value: 1 },
-        uBinnen: { value: binnen ? 1 : 0 }, uRegen: { value: 0 }, uLaag: { value: start.laag ? 1 : 0 },
+        uBinnen: { value: binnen ? 1 : 0 }, uRegen: { value: 0 }, uLaag: { value: start.laag ? 1 : 0 }, uReik: { value: 0 },
         // Outside stops at the outer face of the walls; inside fills up to it.
         uHuis: { value: binnen ? new Vector4(0, 0, w, l) : new Vector4(-0.26, -0.26, w + 0.26, l + 0.26) },
         uRond: { value: vlak.rond }, uStraat: { value: vlak.straat },
@@ -174,7 +174,7 @@ export default function OverstromingEffect({ reduced }: Props) {
 
   /*
     Performance. The house normally draws on demand; the flood makes it draw every frame for
-    ~20 s, with a full-screen water shader on top. So while it runs: at most 1 device pixel per
+    ~15 s, with a full-screen water shader on top. So while it runs: at most 1 device pixel per
     CSS pixel (a retina or phone screen would draw four to nine times the pixels), and the
     shadow map only redraws while the house is opening (sun and walls stand still otherwise).
   */
@@ -241,7 +241,7 @@ export default function OverstromingEffect({ reduced }: Props) {
       m.uniforms.uRegen.value = reduced ? 0 : T.regen;
     }
     const bu = vloed.buiten.uniforms, bi = vloed.binnen.uniforms;
-    bu.uPeil.value = T.buitenPeil; bu.uMax.value = T.buitenMax; bu.uNat.value = T.nat;
+    bu.uPeil.value = T.buitenPeil; bu.uMax.value = T.buitenMax; bu.uNat.value = T.nat; bu.uReik.value = T.buitenReik;
     bi.uPeil.value = T.binnenPeil; bi.uMax.value = T.binnenMax;
     if (buitenRef.current) buitenRef.current.position.y = T.buitenHoogte;
     const binnenZicht = huis.act === 0 && open > 0.5;

@@ -261,8 +261,9 @@ void main() {
  * Flood water, from the first wet sheen to the mud it leaves behind. The ground gets a fixed
  * relief per pixel (`hoogte`): low in the street (outside) or at the front door (inside), with
  * dips and humps from noise, and high towards the edges of the plane so the water never ends
- * in a straight line. `uPeil` is the water level on that relief: as it rises, puddles form in
- * the dips, grow and merge; as it falls, the dips keep their water longest. Where the water
+ * in a straight line. `uPeil` is the water level on that relief; outside the water only stands
+ * behind its front (`uReik`), which rolls in from the street. As the level falls, the dips keep
+ * their water longest. Where the water
  * has been (`uMax`) the ground stays dark and wet, with a muddy line where it stood highest.
  * `uNat` wets the ground outside from the rain alone. Outside (`uBinnen` = 0) stops at the
  * facade with foam, inside (`uBinnen` = 1) fills the storey up to the walls.
@@ -271,7 +272,7 @@ void main() {
  * `uLaag` = 1 drops the finer ones on a slow device.
  */
 export const VLOED_FRAG = /* glsl */ `
-uniform float uTijd, uPeil, uMax, uNat, uZicht, uBinnen, uRegen, uLaag;
+uniform float uTijd, uPeil, uMax, uNat, uZicht, uBinnen, uRegen, uLaag, uReik;
 uniform vec4 uHuis, uRond, uStraat;
 uniform vec2 uDeur;
 varying vec2 vXZ;
@@ -303,8 +304,12 @@ void main() {
     ? clamp((uHuis.w + 2.0 - p.y) / 6.0, 0.0, 1.0) * 0.45 + bobbel * 0.45 + fijn + rand * 1.6
     : length(p - uDeur) / max(uHuis.z, uHuis.w) * 0.85 + bobbel * 0.4 + fijn;
   float diep = uPeil - hoogte;
-  float water = smoothstep(-0.015, 0.02, diep);
-  float geweest = smoothstep(-0.06, 0.06, uMax - hoogte);
+  // Outside the water arrives as a front rolling over the street towards the house, with a
+  // ragged, foaming edge; behind it the level decides (so it drains from the high ground first).
+  float voor = uBinnen < 0.5 ? (uHuis.w + 14.0 - p.y) - uReik * 17.0 + bobbel * 2.2 + fijn * 6.0 : -1.0;
+  float bereikt = ssOm(-0.35, 0.05, voor);
+  float water = smoothstep(-0.015, 0.02, diep) * bereikt;
+  float geweest = smoothstep(-0.06, 0.06, uMax - hoogte) * bereikt;
   float regenNat = uBinnen < 0.5 ? uNat * (1.0 - rand) : 0.0;
   // Where the flood stood the ground is soaked; rain alone only darkens it a little.
   float nat = max(geweest, regenNat * 0.55);
@@ -326,7 +331,7 @@ void main() {
   vec2 stroom;
   float vaart = 1.0;
   if (uBinnen < 0.5) {
-    stroom = normalize(mix(vec2(0.35, -1.0), vec2(1.0, -0.12), smoothstep(uHuis.w + 1.0, uHuis.w + 4.0, p.y)));
+    stroom = normalize(vec2(0.25, -1.0));
     float e = 0.05;
     vec2 n = normalize(vec2(naarHuis(p + vec2(e, 0.0)) - naarHuis(p - vec2(e, 0.0)), naarHuis(p + vec2(0.0, e)) - naarHuis(p - vec2(0.0, e))) + 1e-5);
     float bij = ssOm(0.0, 3.0, dh);
@@ -365,7 +370,8 @@ void main() {
   float kant = smoothstep(-0.015, 0.0, diep) * ssOm(0.0, 0.035, diep);
   float tegenMuur = uBinnen < 0.5 ? ssOm(0.0, 1.2, dh) : 0.0;
   float plukken = smoothstep(0.4 - tegenMuur * 0.15, 0.75, klein * 0.6 + golf * 0.4);
-  float schuim = plukken * (tegenMuur * 0.85 + ssOm(0.0, 0.12, diep) * 0.6) * smoothstep(0.0, 0.05, diep);
+  float schuimVoor = smoothstep(-1.2, -0.15, voor) * (0.6 + plukken * 0.6);
+  float schuim = plukken * (tegenMuur * 0.85 + ssOm(0.0, 0.12, diep) * 0.6) * smoothstep(0.0, 0.05, diep) + schuimVoor;
   schuim = clamp(max(schuim, kant * 0.6), 0.0, 1.0);
   kleur = mix(kleur, vec3(0.82, 0.79, 0.70), schuim * 0.8);
   float waterA = water * mix(0.4, uBinnen < 0.5 ? 0.92 : 0.9, smoothstep(0.0, uBinnen < 0.5 ? 0.18 : 0.1, diep));
