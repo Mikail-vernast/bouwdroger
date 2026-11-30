@@ -76,6 +76,7 @@ import "@/styles/verhuur.css";
 import "@/styles/verhuur-fixes.css";
 import "@/styles/verhuur-betaling.css";
 import { reportBookingEvent } from "@/lib/reportBookingEvent";
+import { herkomstVoorCheckout } from "@/lib/herkomst";
 import { boekingStep } from "@/lib/funnel";
 import { useFunnelMeting } from "@/hooks/useFunnelMeting";
 
@@ -866,7 +867,9 @@ const VerhuurBoekingPage = () => {
         // toestellen teruggeeft vóór hij opnieuw kijkt wat er vrij is.
         // `taal` bepaalt de taal van Stripe en de terugkeer-URL, nooit het
         // bedrag; hij zit bewust niet in de vingerafdruk van de boeking.
-        body: JSON.stringify({ ...payload, previousSessionId: session?.id, taal }),
+        // `herkomst`: hoe deze bezoeker binnenkwam, voor de SEO-cijfers in het
+        // portaal. Niet in de vingerafdruk — het verandert niets aan de boeking.
+        body: JSON.stringify({ ...payload, previousSessionId: session?.id, taal, herkomst: herkomstVoorCheckout() }),
       });
       const data = (await response.json()) as {
         clientSecret?: string;
