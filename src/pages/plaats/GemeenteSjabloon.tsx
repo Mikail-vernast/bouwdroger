@@ -555,7 +555,7 @@ const GemeenteSjabloon = ({ gemeente, beeld }: Props) => {
             <img
               className="cut vervaagd"
               src="/vernast/man-zen-crop.webp"
-              alt={g.prijs.beeldAlt}
+              alt={g.prijs.beeldAlt(naam)}
               width={800}
               height={600}
               loading="lazy"
@@ -1067,7 +1067,7 @@ const GemeenteSjabloon = ({ gemeente, beeld }: Props) => {
         <img
           className="mb-man breed tegenrand bijsnijden"
           src="/vernast/man-bestelwagen.webp"
-          alt={g.slot.beeldAlt}
+          alt={g.slot.beeldAlt(naam)}
           width={1440}
           height={827}
           loading="lazy"

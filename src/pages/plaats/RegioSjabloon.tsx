@@ -140,7 +140,7 @@ const COPY = {
         inclusief levering in {naam}, installatie, voor- en nameting en ophaling.
       </>
     ),
-    prijsBeeldAlt: "Zorgeloos huren bij Vernast: één prijs vooraf, geen waarborg",
+    prijsBeeldAlt: (waar: string) => `Bouwdroger huren in ${waar}: één prijs vooraf, levering en ophaling inbegrepen, geen waarborg`,
     kaartAlt: (naam: string) => `Werkgebied van Vernast, met ${naam} aangeduid`,
     heroFactsAria: "Inbegrepen bij uw droogpakket",
     badgeAfspraak: "Levering op afspraak",
@@ -213,7 +213,7 @@ const COPY = {
         et reprise comprises.
       </>
     ),
-    prijsBeeldAlt: "Louer sans souci chez Vernast : un prix connu à l'avance, sans caution",
+    prijsBeeldAlt: (waar: string) => `Location de déshumidificateur en ${waar} : un prix connu à l'avance, livraison et reprise comprises, sans caution`,
     kaartAlt: (naam: string) => `Zone d'activité de Vernast, avec ${naam} mis en évidence`,
     heroFactsAria: "Compris dans votre pack de séchage",
     badgeAfspraak: "Livraison sur rendez-vous",
@@ -285,7 +285,7 @@ const COPY = {
         before and after, and collection.
       </>
     ),
-    prijsBeeldAlt: "Worry-free hire with Vernast: one price up front, no deposit",
+    prijsBeeldAlt: (waar: string) => `Dehumidifier hire in ${waar}: one price up front, delivery and collection included, no deposit`,
     kaartAlt: (naam: string) => `Vernast's service area, with ${naam} highlighted`,
     heroFactsAria: "Included in your drying package",
     badgeAfspraak: "Delivery by appointment",
@@ -380,7 +380,7 @@ const RegioSjabloon = ({ regio, dans }: Props) => {
   */
   const prijsBeeld = isWest
     ? { ...regio.beeld, uitsnede: false }
-    : { src: "/vernast/man-zen-crop.webp", alt: t.prijsBeeldAlt, uitsnede: true };
+    : { src: "/vernast/man-zen-crop.webp", alt: t.prijsBeeldAlt(regio.name), uitsnede: true };
 
   const feitenLijst = (feiten: { label: string; waarde: string }[]) => (
     <dl className="feiten">
@@ -602,7 +602,7 @@ const RegioSjabloon = ({ regio, dans }: Props) => {
           <img
             className={`mb-man breed tegenrand ${isWest ? "regio-wagen" : "bijsnijden"}`}
             src="/vernast/man-bestelwagen.webp"
-            alt={g.slot.beeldAlt}
+            alt={g.slot.beeldAlt(regio.name)}
             width={1440}
             height={827}
             loading="lazy"
