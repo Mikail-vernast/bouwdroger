@@ -1,4 +1,4 @@
-import { COPY, type Antwoorden } from "./WaterschadeAanvraag.copy";
+import { COPY, heeftHerstel, type Antwoorden } from "./WaterschadeAanvraag.copy";
 
 /** Het bericht voor het portaal: één regel per antwoord, altijd in het Nederlands. */
 export function berichtVoorPortaal(a: Antwoorden): string {
@@ -10,7 +10,7 @@ export function berichtVoorPortaal(a: Antwoorden): string {
     "",
     `Oorzaak: ${een(a.oorzaak, nl.oorzaken)}`,
     `Staat er nog water: ${een(a.waterStaat, nl.jaNee)}`,
-    `Oorzaak hersteld: ${een(a.hersteld, nl.jaNeeWeet)}`,
+    `Oorzaak hersteld: ${heeftHerstel(a.oorzaak) ? een(a.hersteld, nl.jaNeeWeet) : "n.v.t."}`,
     `Waar nat: ${lijst(a.plekken, nl.plekken)} · ${een(a.ruimtes, nl.ruimtes)}`,
     `Wat nat: ${lijst(a.nat, nl.natOpties)}`,
     `Sinds: ${een(a.sinds, nl.sindsOpties)} · schimmel zichtbaar: ${a.schimmel ? "ja" : "nee"}`,

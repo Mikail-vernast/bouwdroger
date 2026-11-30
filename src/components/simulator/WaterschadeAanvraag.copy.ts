@@ -14,6 +14,10 @@ export interface Keuze {
   klant: "particulier" | "bedrijf";
 }
 
+/** The causes with something to repair (a pipe, a roof); a flood or a fire has none. */
+export type HerstelOorzaak = "lek" | "dak" | "anders";
+export const heeftHerstel = (o: Keuze["oorzaak"] | null): o is HerstelOorzaak => o === "lek" || o === "dak" || o === "anders";
+
 export interface Antwoorden {
   oorzaak: Keuze["oorzaak"] | null;
   waterStaat: Keuze["jaNee"] | null;
@@ -47,7 +51,8 @@ export interface WaterschadeCopy {
   andersLink: string;
   waterStaatVraag: string;
   waterStaatTip: string;
-  hersteldVraag: string;
+  /** Only for a cause that can be repaired: a flood or a fire has nothing to fix. */
+  hersteldVraag: Record<HerstelOorzaak, string>;
   hersteldTip: string;
   jaNee: Record<Keuze["jaNee"], string>;
   jaNeeWeet: Record<Keuze["jaNeeWeet"], string>;
@@ -109,7 +114,7 @@ export const COPY: Copy<WaterschadeCopy> = {
     andersLink: "Iets anders gebeurd? →",
     waterStaatVraag: "Staat er nog water?",
     waterStaatTip: "Dan brengen we ook een waterzuiger of pomp mee: eerst het water weg, dan drogen.",
-    hersteldVraag: "Is het lek of de oorzaak hersteld?",
+    hersteldVraag: { lek: "Is het lek hersteld?", dak: "Is het dak al hersteld?", anders: "Is de oorzaak hersteld?" },
     hersteldTip: "Drogen heeft pas zin als het water niet meer bijkomt. We helpen u graag met wie u daarvoor belt.",
     jaNee: { ja: "Ja", nee: "Nee" },
     jaNeeWeet: { ja: "Ja", nee: "Nee", weet_niet: "Weet niet" },
@@ -169,7 +174,7 @@ export const COPY: Copy<WaterschadeCopy> = {
     andersLink: "Autre chose ? →",
     waterStaatVraag: "Y a-t-il encore de l'eau ?",
     waterStaatTip: "Nous apportons alors aussi un aspirateur à eau ou une pompe : d'abord évacuer l'eau, ensuite sécher.",
-    hersteldVraag: "La fuite ou la cause est-elle réparée ?",
+    hersteldVraag: { lek: "La fuite est-elle réparée ?", dak: "Le toit est-il déjà réparé ?", anders: "La cause est-elle réparée ?" },
     hersteldTip: "Sécher n'a de sens que si l'eau n'arrive plus. Nous vous aidons volontiers à trouver qui appeler.",
     jaNee: { ja: "Oui", nee: "Non" },
     jaNeeWeet: { ja: "Oui", nee: "Non", weet_niet: "Je ne sais pas" },
@@ -229,7 +234,7 @@ export const COPY: Copy<WaterschadeCopy> = {
     andersLink: "Something else? →",
     waterStaatVraag: "Is there still standing water?",
     waterStaatTip: "Then we also bring a water vacuum or pump: first the water out, then drying.",
-    hersteldVraag: "Has the leak or cause been fixed?",
+    hersteldVraag: { lek: "Has the leak been fixed?", dak: "Has the roof been repaired?", anders: "Has the cause been fixed?" },
     hersteldTip: "Drying only makes sense once no more water comes in. We're happy to tell you who to call.",
     jaNee: { ja: "Yes", nee: "No" },
     jaNeeWeet: { ja: "Yes", nee: "No", weet_niet: "Not sure" },

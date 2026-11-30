@@ -1,9 +1,9 @@
-import { useEffect, useState, type ChangeEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type ReactNode } from "react";
 import { isValidEmail, maskEmail, maskPhone } from "@/lib/inputMask";
 import { MAX_FILES, filterAcceptable, uploadFormFiles } from "@/lib/formUploads";
 import { CONTACT } from "@/lib/site";
 import { useCopy, useTaal } from "@/i18n/useTaal";
-import { COPY, type Antwoorden, type Keuze } from "./WaterschadeAanvraag.copy";
+import { COPY, heeftHerstel, type Antwoorden, type Keuze } from "./WaterschadeAanvraag.copy";
 import { berichtVoorPortaal } from "./waterschadeBericht";
 
 /**
@@ -94,8 +94,8 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig }: Pr
 
   /* Per scherm wat minstens nodig is om verder te mogen. */
   const klaar: Record<0 | 1 | 2 | 3, boolean> = {
-    0: !!a.oorzaak && !!a.waterStaat && !!a.hersteld,
-    1: a.plekken.length > 0 && !!a.ruimtes && a.nat.length > 0 && !!a.sinds,
+    0: !!a.oorzaak,
+    1: a.plekken.length > 0 && !!a.ruimtes && a.nat.length > 0 && !!a.waterStaat && (!heeftHerstel(a.oorzaak) || !!a.hersteld) && !!a.sinds,
     2: a.postcode.trim().length > 3 && a.gemeente.trim().length > 1 && !!a.levering && !!a.verzekering && !!a.stroom,
     // Telefoon is hier verplicht: bij waterschade bellen we terug. Mail eist het portaal.
     3: a.voornaam.trim().length > 1 && a.achternaam.trim().length > 1 && a.telefoon.replace(/\D/g, "").length >= 9 && isValidEmail(a.email),
@@ -145,6 +145,18 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig }: Pr
     } finally {
       setBezig(false);
     }
+  };
+
+  /*
+    Step one is only the cause: picking one goes straight on to the next step (after a beat, so
+    the tick shows). A flood or a fire has nothing to repair: its repair answer is dropped.
+  */
+  const doorTimer = useRef<number | null>(null);
+  useEffect(() => () => { if (doorTimer.current) window.clearTimeout(doorTimer.current); }, []);
+  const kiesOorzaak = (k: Keuze["oorzaak"]) => {
+    setA((p) => ({ ...p, oorzaak: k, hersteld: heeftHerstel(k) ? p.hersteld : null }));
+    if (doorTimer.current) window.clearTimeout(doorTimer.current);
+    doorTimer.current = window.setTimeout(() => setScherm(1), 280);
   };
 
   const terug = () => (scherm === 0 ? onTerug() : setScherm((s) => (s - 1) as Scherm));
@@ -204,7 +216,7 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig }: Pr
             <div className="ds-kaart">
               <div className="ds-wsfotos" role="radiogroup" aria-label={t.s0Kop}>
                 {(Object.keys(OORZAAK_FOTO) as (keyof typeof OORZAAK_FOTO)[]).map((k) => (
-                  <button key={k} type="button" role="radio" aria-checked={a.oorzaak === k} className={`ds-wsfoto${a.oorzaak === k ? " on" : ""}`} onClick={() => zet("oorzaak", k)}>
+                  <button key={k} type="button" role="radio" aria-checked={a.oorzaak === k} className={`ds-wsfoto${a.oorzaak === k ? " on" : ""}`} onClick={() => kiesOorzaak(k)}>
                     <img src={OORZAAK_FOTO[k]} alt="" loading="lazy" decoding="async" />
                     <span>
                       <b>{t.oorzaken[k]}</b>
@@ -213,20 +225,10 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig }: Pr
                   </button>
                 ))}
               </div>
-              <button type="button" role="radio" aria-checked={a.oorzaak === "anders"} className={`ds-wsanders${a.oorzaak === "anders" ? " on" : ""}`} onClick={() => zet("oorzaak", "anders")}>
+              <button type="button" role="radio" aria-checked={a.oorzaak === "anders"} className={`ds-wsanders${a.oorzaak === "anders" ? " on" : ""}`} onClick={() => kiesOorzaak("anders")}>
                 {t.andersLink}
               </button>
             </div>
-            <div className="ds-kaart ds-ws-rij">
-              <b>{t.waterStaatVraag}</b>
-              {keuzes(t.jaNee, a.waterStaat, (k) => zet("waterStaat", k), t.waterStaatVraag)}
-            </div>
-            {a.waterStaat === "ja" && <p className="ds-ws-tip">{t.waterStaatTip}</p>}
-            <div className="ds-kaart ds-ws-rij ds-ws-rij--stapel">
-              <b>{t.hersteldVraag}</b>
-              {keuzes(t.jaNeeWeet, a.hersteld, (k) => zet("hersteld", k), t.hersteldVraag)}
-            </div>
-            {a.hersteld === "nee" && <p className="ds-ws-tip">{t.hersteldTip}</p>}
           </>
         )}
 
@@ -242,7 +244,19 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig }: Pr
             <div className="ds-kaart">
               <div className="ds-kaart-kop">{t.natVraag}</div>
               {vinkjes(t.natOpties, a.nat, (k) => wissel("nat", k), t.natVraag)}
+              <div className="ds-ws-rij ds-ws-rij--in">
+                <b>{t.waterStaatVraag}</b>
+                {keuzes(t.jaNee, a.waterStaat, (k) => zet("waterStaat", k), t.waterStaatVraag)}
+              </div>
+              {a.waterStaat === "ja" && <p className="ds-ws-tip ds-ws-tip--in">{t.waterStaatTip}</p>}
             </div>
+            {heeftHerstel(a.oorzaak) && (
+              <div className="ds-kaart ds-ws-rij ds-ws-rij--stapel">
+                <b>{t.hersteldVraag[a.oorzaak]}</b>
+                {keuzes(t.jaNeeWeet, a.hersteld, (k) => zet("hersteld", k), t.hersteldVraag[a.oorzaak])}
+                {a.hersteld === "nee" && <p className="ds-ws-tip ds-ws-tip--in">{t.hersteldTip}</p>}
+              </div>
+            )}
             <div className="ds-kaart">
               <div className="ds-kaart-kop">{t.sindsVraag}</div>
               {keuzes(t.sindsOpties, a.sinds, (k) => zet("sinds", k), t.sindsVraag)}

@@ -54,3 +54,14 @@ describe("het bericht van de waterschade-aanvraag voor het portaal", () => {
     expect(bericht).not.toContain("null");
   });
 });
+
+describe("herstel per oorzaak", () => {
+  it("a flood or a fire has nothing to repair: the message says so instead of an answer", () => {
+    expect(berichtVoorPortaal(basis)).toContain("Oorzaak hersteld: n.v.t.");
+    expect(berichtVoorPortaal({ ...basis, oorzaak: "bluswater" })).toContain("Oorzaak hersteld: n.v.t.");
+  });
+  it("a leak or a roof does: its answer goes along", () => {
+    expect(berichtVoorPortaal({ ...basis, oorzaak: "lek", hersteld: "ja" })).toContain("Oorzaak hersteld: Ja");
+    expect(berichtVoorPortaal({ ...basis, oorzaak: "dak", hersteld: "nee" })).toContain("Oorzaak hersteld: Nee");
+  });
+});

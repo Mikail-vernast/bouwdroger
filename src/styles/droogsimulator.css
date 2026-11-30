@@ -2050,6 +2050,8 @@
 .ds-ws-rij .ds-ws-seg{flex:none;width:150px}
 .ds-ws-rij--stapel{flex-direction:column;align-items:stretch}
 .ds-ws-rij--stapel .ds-ws-seg{width:auto}
+/* A yes/no question inside a card, under the ticks it belongs to. */
+.ds-ws-rij--in{margin-top:14px;padding-top:12px;border-top:1px solid #efe4e1}
 .ds-ws-vink{display:flex;flex-wrap:wrap;gap:6px}
 .ds-sim .ds-ws-vink button,.ds-sim .ds-ws-check{display:inline-flex;align-items:center;gap:7px;padding:8px 12px 8px 8px;border-radius:99px;background:#f6efed;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;text-align:left}
 .ds-ws-check{margin-top:10px}
