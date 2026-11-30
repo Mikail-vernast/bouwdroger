@@ -1528,7 +1528,7 @@ function Scene(props: SceneProps) {
               <Interieur
                 laag={actKamers} kamers={kamers} openingen={laagOpeningen} ramen={laagRamen} trappen={laagTrappen}
                 w={w} l={l} act={act} binnenRef={binnenRef} inrichtingRef={inrichtingRef}
-                snij={snij} zicht={zichtRef} nat={nat} onVakken={setMeubelVakken} onMeubels={setMeubels} wijk={props.wijk}
+                snij={snij} zicht={zichtRef} nat={nat} onVakken={setMeubelVakken} onMeubels={setMeubels} wijk={props.wijk} reduced={reduced}
               />
             </Suspense>
           )}

@@ -9,7 +9,8 @@ import type { Stuk } from "./plaatsing";
   De meubels van een laag zijn per materiaalsoort samengevoegd tot één geometrie
   (Interieur.tsx), dus een meubel is geen eigen object dat je kan verplaatsen. Elk
   hoekpunt draagt daarom zijn meubel mee in het attribuut `aVal`: het voetpunt
-  (x, y, z) en wanneer het begint te vallen (w, seconden; < 0 = valt niet). De
+  (x, y, z) en wanneer het begint te vallen (w, seconden; GEEN_VAL = valt niet; negatief
+  = was al aan het vallen en valt verder). De
   vertex shader zet het meubel op zijn plek in de val. Zo blijft een ingerichte
   laag een handvol draw calls, ook terwijl alles valt.
 
@@ -17,10 +18,12 @@ import type { Stuk } from "./plaatsing";
   kamer toevoegt of weghaalt, blijft staan.
 */
 
+/** Vertrektijd van een meubel dat niet valt. Geen -1: een negatieve vertrektijd is een meubel dat al onderweg was. */
+export const GEEN_VAL = -1000;
 /** Hoogte waarvan een meubel neervalt (meter boven zijn plek). */
 export const VAL_HOOGTE = 1.1;
 /** Duur van één val, tot het meubel op de vloer staat. */
-const VAL = 0.45;
+export const VAL = 0.45;
 /** Eerste meubel: als de wanden al grotendeels staan (die groeien 720 ms, ease-out). */
 const EERSTE = 0.25;
 /** Tussen twee kamers, en tussen twee meubels in één kamer: net genoeg om het als een golf te lezen. */
@@ -51,15 +54,30 @@ const blokVan = (s: Stuk): string | null => (KEUKENBLOK.test(s.naam) ? `keukenbl
  * wat op de vloer staat (groot eerst), daarna wat erop staat, zodat niets landt op
  * iets dat er nog niet is. Een blok valt in zijn geheel zodra één stuk ervan nieuw is
  * (anders viel een halve keuken).
+ *
+ * `onderweg` geeft voor een meubel dat er al stond maar nog in de lucht hangt (je klikte
+ * opnieuw tijdens een val) zijn vertrektijd ten opzichte van nu: dat valt gewoon verder,
+ * in plaats van naar de vloer te springen of opnieuw van boven te beginnen.
  */
-export function valVolgorde(stukken: Stuk[], vorig: ReadonlySet<string>): Map<Stuk, number> {
+export function valVolgorde(
+  stukken: Stuk[],
+  vorig: ReadonlySet<string>,
+  onderweg: (sleutel: string) => number | undefined = () => undefined,
+): Map<Stuk, number> {
   // Eenheden: een blok, of één los meubel.
   const eenheden = new Map<string | Stuk, Stuk[]>();
   for (const s of stukken) {
     const sleutel = blokVan(s) ?? s;
     eenheden.set(sleutel, [...(eenheden.get(sleutel) ?? []), s]);
   }
-  const nieuw = [...eenheden.values()].filter((st) => st.some((s) => !vorig.has(valSleutel(s))));
+  const uit = new Map<Stuk, number>();
+  const nieuw: Stuk[][] = [];
+  for (const st of eenheden.values()) {
+    if (st.some((s) => !vorig.has(valSleutel(s)))) { nieuw.push(st); continue; }
+    // Bestaand: valt het nog, dan verder met de vroegste vertrektijd van de eenheid (een blok blijft één blok).
+    const t = st.map((s) => onderweg(valSleutel(s))).filter((x): x is number => x !== undefined);
+    if (t.length) for (const s of st) uit.set(s, Math.min(...t));
+  }
   const grootte = (s: Stuk) => s.top * (s.vak ? Math.abs((s.vak.x1 - s.vak.x0) * (s.vak.z1 - s.vak.z0)) : 0.1);
   const laagste = (st: Stuk[]) => Math.min(...st.map((s) => s.y));
   const som = (st: Stuk[]) => st.reduce((t, s) => t + grootte(s), 0);
@@ -73,7 +91,8 @@ export function valVolgorde(stukken: Stuk[], vorig: ReadonlySet<string>): Map<St
   });
   const max = Math.max(0, ...rij.map((r) => r.t));
   const k = max > LAATSTE - EERSTE ? (LAATSTE - EERSTE) / max : 1;
-  return new Map(rij.flatMap(({ st, t }) => st.map((s) => [s, EERSTE + t * k] as const)));
+  for (const { st, t } of rij) for (const s of st) uit.set(s, EERSTE + t * k);
+  return uit;
 }
 
 const GLSL_KOP = /* glsl */ `
@@ -88,7 +107,7 @@ float valHoogte(float p) {
 // Vóór de val onzichtbaar klein (zoals Toestel3D), dan vallen.
 const GLSL_VAL = /* glsl */ `
 #include <begin_vertex>
-if (aVal.w >= 0.0) {
+if (aVal.w > ${(GEEN_VAL / 2).toFixed(1)}) {
   float valP = clamp((uValT - aVal.w) / ${VAL.toFixed(3)}, 0.0, 1.0);
   float valEr = uValT >= aVal.w ? 1.0 : 0.0001;
   vec3 valVoet = aVal.xyz;
