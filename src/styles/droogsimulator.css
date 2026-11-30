@@ -2338,3 +2338,10 @@
 /* Gekozen = zwart, zoals elke keuzeknop in het witte paneel (rood is de pagina, wit het paneel). */
 .ds-sim .ds-laagtegel.on{background:#141414;color:#fff}
 .ds-laagtegel.on .ds-hk-ico{color:#fff}
+
+/* Waterschade › overstroming: the storm darkens and lights up the whole picture, the
+   pre-rendered street included. OverstromingEffect drives --storm (0..1) and --flits (0..1). */
+.ds-storm{position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:linear-gradient(180deg,rgba(12,17,28,calc(var(--storm,0)*.62)),rgba(18,24,36,calc(var(--storm,0)*.42)) 60%);
+  box-shadow:inset 0 0 0 100vmax rgba(220,232,255,calc(var(--flits,0)*.55));
+  mix-blend-mode:normal}

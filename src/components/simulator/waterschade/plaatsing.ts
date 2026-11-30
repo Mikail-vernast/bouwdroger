@@ -91,3 +91,28 @@ export function lekTijdlijn(t: number, hersteld: boolean) {
   const muur = ss(BARST + 0.4, 10, t);
   return { straal, loop, plas, muur };
 }
+
+/** When the page opens the house during the flood (seconds after the cause is picked). */
+export const OVERSTROMING_OPEN = 5.5;
+
+/** Lightning strikes: start time and strength. The overlay in CSS uses the same moments. */
+export const BLIKSEM: [number, number][] = [[1.3, 1], [1.55, 0.6], [4.1, 0.8], [9.2, 0.5]];
+
+/**
+ * The flood, in seconds after the cause is picked. Rain comes down hard at once; the water
+ * rolls in from the street, rises against the facade, and once the house is open it comes in
+ * at the front door and rises over the ground floor. The rain eases off at the end.
+ */
+export function overstromingTijdlijn(t: number) {
+  const regen = ss(0, 0.8, t) * (1 - ss(12, 16, t) * 0.65);
+  const donker = ss(0, 0.8, t) * (1 - ss(12, 16, t) * 0.5);
+  let flits = 0;
+  for (const [t0, k] of BLIKSEM) flits = Math.max(flits, k * Math.max(0, 1 - Math.abs(t - t0 - 0.05) / 0.12));
+  const buitenReik = ss(1.2, 5.2, t);
+  /** Height of the water outside above the ground (m): over the doorstep by the time it opens. */
+  const buitenPeil = 0.02 + ss(3, 6, t) * 0.33 + ss(6, 12, t) * 0.3;
+  const binnenReik = ss(OVERSTROMING_OPEN + 0.6, OVERSTROMING_OPEN + 3.5, t);
+  /** Height of the water above the ground-floor floor (m). */
+  const binnenPeil = 0.015 + ss(OVERSTROMING_OPEN + 1.2, 13, t) * 0.34;
+  return { regen, donker, flits, buitenReik, buitenPeil, binnenReik, binnenPeil };
+}

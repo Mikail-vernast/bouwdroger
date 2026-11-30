@@ -13,6 +13,8 @@ void main() {
 `;
 
 const RUIS = /* glsl */ `
+// smoothstep with edge0 > edge1 is undefined in GLSL (0 on some GPUs): use this instead.
+float ssOm(float lo, float hi, float x) { return 1.0 - smoothstep(lo, hi, x); }
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float ruis(vec2 p) {
   vec2 i = floor(p), f = fract(p);
@@ -138,7 +140,7 @@ void main() {
   steen *= 0.85 + ruis(p * 40.0) * 0.25;
   vec3 kleur = mix(steen, vec3(0.62, 0.60, 0.56), voeg);
   // Shadow from the lip above, and soaked darker where the water came out.
-  kleur *= 0.55 + 0.45 * smoothstep(1.0, 0.25, vUv.y);
+  kleur *= 0.55 + 0.45 * ssOm(0.25, 1.0, vUv.y);
   kleur *= 1.0 - uNat * 0.35;
   gl_FragColor = vec4(kleur, 1.0);
 }
@@ -195,6 +197,117 @@ void main() {
   float alpha = (0.16 + fres * 0.6 + streep * 0.45) * eind * uSterk * uZicht;
   if (alpha < 0.01) discard;
   vec3 kleur = mix(vec3(0.70, 0.84, 0.95), vec3(1.0), clamp(fres * 0.6 + streep, 0.0, 1.0));
+  gl_FragColor = vec4(kleur, alpha);
+}
+`;
+
+/**
+ * Heavy rain: one quad per streak. Each streak's corners carry (x, z, phase, speed); the
+ * vertex shader drops it from `uHoog` to the ground on a loop, stretches it along the fall
+ * and keeps it a few pixels wide facing the camera. Streaks over the opened house are
+ * folded away (`uMasker`), and so are streaks below the water.
+ */
+export const REGEN_VERT = /* glsl */ `
+attribute vec4 aZaad;
+uniform float uTijd, uHoog, uDicht, uMasker, uPeil, uBreed;
+uniform vec4 uHuis;
+uniform vec2 uWind;
+varying vec2 vUv;
+varying float vHelder;
+void main() {
+  vUv = uv;
+  float y = uHoog - mod(uTijd * 11.0 * aZaad.w + aZaad.z * uHoog, uHoog);
+  float drift = (uHoog - y) * 0.08;
+  float x = aZaad.x + uWind.x * drift, z = aZaad.y + uWind.y * drift;
+  float lang = 0.35 + 0.3 * fract(aZaad.z * 13.7);
+  // The streak runs along the fall (world), its width is a fixed number of pixels (clip
+  // space): in an orthographic view a world-space width of a few millimetres is under a
+  // pixel, and the streaks vanish.
+  vec3 val = normalize(vec3(uWind.x * 0.08, -1.0, uWind.y * 0.08));
+  vec4 k = projectionMatrix * viewMatrix * vec4(vec3(x, y, z) + val * position.y * lang, 1.0);
+  k.x += position.x * uBreed * k.w;
+  bool weg = fract(aZaad.z * 7.31) >= uDicht || y < uPeil
+    || (uMasker > 0.5 && x > uHuis.x && x < uHuis.z && z > uHuis.y && z < uHuis.w);
+  vHelder = 0.5 + 0.4 * fract(aZaad.z * 3.9);
+  if (weg) k.y += 100.0;
+  gl_Position = k;
+}
+`;
+
+export const REGEN_FRAG = /* glsl */ `
+float ssOm(float lo, float hi, float x) { return 1.0 - smoothstep(lo, hi, x); }
+uniform float uZicht;
+varying vec2 vUv;
+varying float vHelder;
+void main() {
+  float zacht = smoothstep(0.0, 0.3, vUv.y) * ssOm(0.8, 1.0, vUv.y);
+  float a = vHelder * zacht * uZicht;
+  if (a < 0.01) discard;
+  gl_FragColor = vec4(0.88, 0.92, 0.98, a);
+}
+`;
+
+/** A horizontal plane that knows where it is in the world (for the flood shader). */
+export const WERELD_VERT = /* glsl */ `
+varying vec2 vXZ;
+void main() {
+  vec4 w = modelMatrix * vec4(position, 1.0);
+  vXZ = w.xz;
+  gl_Position = projectionMatrix * viewMatrix * w;
+}
+`;
+
+/**
+ * Flood water: muddy, opaque-ish, flowing towards the house. Outside (`uBinnen` = 0) it
+ * rolls in from the street (large z) and stops at the house with a broken line of foam;
+ * inside (`uBinnen` = 1) it spreads from the front door (`uDeur`) over the storey.
+ * `uReik` 0..1 is how far it has come, `uRegen` drives the raindrop rings on the surface.
+ */
+export const VLOED_FRAG = /* glsl */ `
+uniform float uTijd, uReik, uZicht, uBinnen, uRegen;
+uniform vec4 uHuis;
+uniform vec2 uDeur;
+varying vec2 vXZ;
+${RUIS}
+float naarHuis(vec2 p) {
+  vec2 d = max(vec2(uHuis.x, uHuis.y) - p, p - vec2(uHuis.z, uHuis.w));
+  return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0);
+}
+void main() {
+  vec2 p = vXZ;
+  float dh = naarHuis(p);
+  float rand = (fbm(p * 0.9 + uTijd * 0.1) - 0.5) * 1.4;
+  float voor;
+  if (uBinnen < 0.5) {
+    if (dh < 0.0) discard;
+    // From the street towards the house: the front reaches the facade at uReik ~ 0.75.
+    float straat = uHuis.w + 11.0;
+    voor = (straat - p.y) - uReik * 15.0;
+  } else {
+    if (dh > 0.0) discard;
+    voor = length(p - uDeur) - uReik * 14.0;
+  }
+  float nat = 1.0 - smoothstep(-0.25, 0.05, voor + rand);
+  if (nat <= 0.001 || uZicht <= 0.0) discard;
+  // Flowing: two noise layers dragged towards the house (or away from the door).
+  vec2 stroom = uBinnen < 0.5 ? vec2(0.0, -1.0) : normalize(p - uDeur + 1e-3);
+  float a1 = fbm(p * 1.3 - stroom * uTijd * 0.9);
+  float a2 = fbm(p * 3.7 - stroom * uTijd * 1.6 + 4.0);
+  vec3 diep = vec3(0.30, 0.23, 0.14), modder = vec3(0.52, 0.41, 0.25);
+  vec3 kleur = mix(diep, modder, a1 * 0.8);
+  // Light on the moving surface, in streaks along the flow.
+  kleur += vec3(0.55, 0.55, 0.5) * smoothstep(0.68, 0.92, a2) * 0.5;
+  // Raindrops: tiny rings popping up on a grid of cells.
+  vec2 cel = floor(p * 5.0), f = fract(p * 5.0) - 0.5;
+  float fase = fract(uTijd * 1.7 + ruis(cel * 1.7) * 9.0);
+  float ring = ssOm(0.0, 0.03, abs(length(f) - fase * 0.45)) * (1.0 - fase) * step(0.72, ruis(cel * 3.3));
+  kleur += vec3(0.35) * ring * uRegen;
+  // Foam: a broken dirty-white band where the water meets the facade, and at the front.
+  float schuimRand = uBinnen < 0.5 ? ssOm(0.0, 0.35, dh) : 0.0;
+  float schuimVoor = smoothstep(-0.5, -0.05, voor + rand) * nat;
+  float schuim = max(schuimRand, schuimVoor) * smoothstep(0.35, 0.7, fbm(p * 6.0 + uTijd * 0.7));
+  kleur = mix(kleur, vec3(0.86, 0.83, 0.74), schuim * 0.85);
+  float alpha = nat * (uBinnen < 0.5 ? 0.93 : 0.82) * uZicht;
   gl_FragColor = vec4(kleur, alpha);
 }
 `;
