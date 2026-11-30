@@ -267,7 +267,7 @@ void main() {
  * `uNat` wets the ground outside from the rain alone. Outside (`uBinnen` = 0) stops at the
  * facade with foam, inside (`uBinnen` = 1) fills the storey up to the walls.
  *
- * Budget: this covers most of the screen, every frame, so at most six noise lookups per pixel;
+ * Budget: this covers most of the screen, every frame, so at most seven noise lookups per pixel;
  * `uLaag` = 1 drops the finer ones on a slow device.
  */
 export const VLOED_FRAG = /* glsl */ `
@@ -304,10 +304,11 @@ void main() {
     : length(p - uDeur) / max(uHuis.z, uHuis.w) * 0.85 + bobbel * 0.4 + fijn;
   float diep = uPeil - hoogte;
   float water = smoothstep(-0.015, 0.02, diep);
-  float geweest = smoothstep(-0.03, 0.03, uMax - hoogte);
+  float geweest = smoothstep(-0.06, 0.06, uMax - hoogte);
   float regenNat = uBinnen < 0.5 ? uNat * (1.0 - rand) : 0.0;
   // Where the flood stood the ground is soaked; rain alone only darkens it a little.
   float nat = max(geweest, regenNat * 0.55);
+  if (uBinnen < 0.5) nat *= smoothstep(0.0, 1.0, gebied);
   if (water <= 0.001 && nat <= 0.01) discard;
 
   // Wet ground: darker, with a faint sky sheen. A brown line of silt where the water stood highest.
@@ -334,23 +335,39 @@ void main() {
   } else {
     stroom = normalize(p - uDeur + 1e-3);
   }
-  // Streaks stretched along the flow and sliding with it: this is what reads as running water.
-  vec2 q = vec2(dot(p, vec2(-stroom.y, stroom.x)), dot(p, stroom));
-  float streep = uLaag > 0.5 ? 0.5 : ruis(vec2(q.x * 4.5, q.y * 0.45 - uTijd * vaart * 1.7));
-  float a1 = ruis(p * 1.3 - stroom * uTijd * 0.9 * vaart) * 0.6 + streep * 0.4;
-  vec3 kleur = mix(vec3(0.28, 0.22, 0.14), vec3(0.50, 0.40, 0.25), a1 * 0.8);
-  kleur += vec3(0.2) * smoothstep(0.7, 0.95, a1) + vec3(0.14) * smoothstep(0.72, 0.95, streep);
+  // The surface is carried by the flow (a flow map): two copies of the same noise slide along
+  // the flow, each restarting in turn and faded in while the other fades out, so the pattern
+  // drifts with the water without ever stretching into lines.
+  vec2 v = stroom * vaart * 0.55;
+  float f0 = fract(uTijd * 0.3), f1 = fract(uTijd * 0.3 + 0.5);
+  float meng = abs(0.5 - f0) * 2.0;
+  vec2 d0 = v * f0 / 0.3, d1 = v * f1 / 0.3;
+  // Broad swells (a metre or so) and fine ripples (a few cm), both carried by the flow.
+  float g0 = ruis(p * 0.8 - d0), g1 = ruis(p * 0.8 - d1 + 3.7);
+  float k0 = 0.5, k1 = 0.5;
+  if (uLaag < 0.5) { k0 = ruis(p * 5.5 - d0 * 1.3 + 9.1); k1 = ruis(p * 5.5 - d1 * 1.3 + 1.3); }
+  float golf = mix(g0, g1, meng);
+  float klein = mix(k0, k1, meng);
+  // Muddy water is opaque: its colour is the mud, its light is the sky. Seen from above it is
+  // an even brown; the swells shift it only a little, they catch the grey sky as broad soft
+  // sheens, and the ripples break that sheen into small glints.
+  vec3 kleur = mix(vec3(0.27, 0.21, 0.13), vec3(0.36, 0.29, 0.19), golf);
+  float lucht = smoothstep(0.45, 0.85, golf) * (0.55 + klein * 0.45);
+  kleur = mix(kleur, vec3(0.60, 0.62, 0.60), lucht * 0.3);
+  kleur += vec3(0.55) * smoothstep(0.8, 0.95, klein) * smoothstep(0.35, 0.7, golf) * 0.35;
   // Raindrops: tiny rings on a grid of cells.
   vec2 cel = floor(p * 5.0), f = fract(p * 5.0) - 0.5;
   float h = hash(cel);
   float fase = fract(uTijd * 1.7 + h * 9.0);
   kleur += vec3(0.32) * ssOm(0.0, 0.03, abs(length(f) - fase * 0.45)) * (1.0 - fase) * step(0.72, h) * uRegen;
-  // A bright wet edge where the water meets the ground, foam against the facade.
+  // Foam: clumps that drift with the water, thick where it piles up against the house and at
+  // the front of the water, a thin scatter elsewhere. A bright wet line where it meets the ground.
   float kant = smoothstep(-0.015, 0.0, diep) * ssOm(0.0, 0.035, diep);
-  float schuim = uBinnen < 0.5 ? ssOm(0.0, 0.3, dh) * smoothstep(0.05, 0.2, diep) : 0.0;
-  schuim = max(schuim, kant * 0.7);
-  if (schuim > 0.01 && uLaag < 0.5) schuim *= smoothstep(0.3, 0.7, ruis(p * 6.0 + uTijd * 0.7));
-  kleur = mix(kleur, vec3(0.84, 0.81, 0.72), schuim * 0.75);
+  float tegenMuur = uBinnen < 0.5 ? ssOm(0.0, 1.2, dh) : 0.0;
+  float plukken = smoothstep(0.4 - tegenMuur * 0.15, 0.75, klein * 0.6 + golf * 0.4);
+  float schuim = plukken * (tegenMuur * 0.85 + ssOm(0.0, 0.12, diep) * 0.6) * smoothstep(0.0, 0.05, diep);
+  schuim = clamp(max(schuim, kant * 0.6), 0.0, 1.0);
+  kleur = mix(kleur, vec3(0.82, 0.79, 0.70), schuim * 0.8);
   float waterA = water * mix(0.4, uBinnen < 0.5 ? 0.92 : 0.9, smoothstep(0.0, uBinnen < 0.5 ? 0.18 : 0.1, diep));
   // In the drive the parked car is part of the flat picture: thinner water there, so it
   // stands in the flood instead of vanishing under it.

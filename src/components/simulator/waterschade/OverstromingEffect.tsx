@@ -190,6 +190,8 @@ export default function OverstromingEffect({ reduced }: Props) {
   const lampen = useRef<Light[]>([]);
   /** Frame time, smoothed, and whether we already stepped down for a slow device. */
   const meting = useRef({ vorige: 0, ms: 16, terug: false });
+  /** Whether the house was moving last frame, and for how many frames it has stood still. */
+  const schaduw = useRef({ beweegt: false, stil: 0 });
 
   useFrame(() => {
     const nu = performance.now();
@@ -253,10 +255,14 @@ export default function OverstromingEffect({ reduced }: Props) {
       (m.material as ShaderMaterial).uniforms.uHoog.value = T.muurNat;
     }
 
-    // Shadows only while the house moves (opening); otherwise the last shadow map stands.
-    const beweegt = open > 0.02 && open < 0.98;
-    gl.shadowMap.autoUpdate = beweegt;
-    if (beweegt) gl.shadowMap.needsUpdate = true;
+    // Shadows only while the house moves (opening); otherwise the last shadow map stands. When
+    // it comes to rest, one more update: without it the shadow of the storeys that were just
+    // lifted away stayed on the ground, a big dark band over the neighbour.
+    const beweegt = open > 0.001 && open < 0.999;
+    gl.shadowMap.autoUpdate = false;
+    if (beweegt || beweegt !== schaduw.current.beweegt || schaduw.current.stil < 3) gl.shadowMap.needsUpdate = true;
+    schaduw.current.stil = beweegt ? 0 : schaduw.current.stil + 1;
+    schaduw.current.beweegt = beweegt;
 
     if (!reduced && t < OVERSTROMING_EIND) invalidate();
   });
