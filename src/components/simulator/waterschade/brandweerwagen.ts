@@ -1,5 +1,6 @@
 import {
   BoxGeometry, type BufferGeometry, CanvasTexture, CylinderGeometry, MeshPhysicalMaterial, MeshStandardMaterial, PlaneGeometry, SRGBColorSpace,
+  TorusGeometry,
 } from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -42,6 +43,12 @@ function zijkant(tekst: string): CanvasTexture {
     g.fillStyle = "rgba(60,64,70,0.45)";
     for (let y = 1.08; y < 3.1; y += 0.045) g.fillRect(px(a), py(y), px(b) - px(a), 2);
     rect(a + 0.08, b - 0.08, 1.1, 1.16, "#5a5f66");
+    // The locker's aluminium frame, and the shadow of the top box over the shutter.
+    g.strokeStyle = "#e4e7ea"; g.lineWidth = 5;
+    g.strokeRect(px(a), py(3.1), px(b) - px(a), py(1.05) - py(3.1));
+    const kop = g.createLinearGradient(0, py(3.1), 0, py(2.85));
+    kop.addColorStop(0, "rgba(0,0,0,0.35)"); kop.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = kop; g.fillRect(px(a), py(3.1), px(b) - px(a), py(2.85) - py(3.1));
   }
   // Two rows of reflective blocks, yellow and red, along the cab and the bottom of the body.
   const blokken = (xa: number, xb: number, ya: number, rij: number, rijen: number) => {
@@ -58,6 +65,20 @@ function zijkant(tekst: string): CanvasTexture {
   g.font = `900 ${Math.round(py(1.4) - py(1.66))}px Arial, Helvetica, sans-serif`;
   g.textAlign = "center"; g.textBaseline = "middle";
   g.fillText(tekst, px(2.65), py(1.53), px(3.95) - px(1.35));
+  // Road grime and the shade under the body: darker towards the bottom, the way a real truck is.
+  const vuil = g.createLinearGradient(0, py(1.5), 0, py(0.8));
+  vuil.addColorStop(0, "rgba(20,10,8,0)"); vuil.addColorStop(1, "rgba(20,10,8,0.32)");
+  g.fillStyle = vuil; g.fillRect(0, py(1.5), W, py(0.8) - py(1.5));
+  // Wheel arches: the body is cut out round each wheel (one long arch over the tandem).
+  g.fillStyle = "#0e0e0f";
+  for (const [xa, xb] of [[3.0, 3.0], [-2.75, -1.55]]) {
+    const r = px(0.64) - px(0);
+    g.beginPath();
+    g.arc(px(xa), py(0.5), r, Math.PI, 1.5 * Math.PI);
+    g.lineTo(px(xb), py(0.5) - r);
+    g.arc(px(xb), py(0.5), r, 1.5 * Math.PI, 2 * Math.PI);
+    g.closePath(); g.fill();
+  }
   // Door seams and handles.
   g.fillStyle = "rgba(40,0,0,0.75)";
   for (const x of [1.35, 2.85, 4.0]) g.fillRect(px(x), py(2.95), 3, py(0.85) - py(2.95));
@@ -69,11 +90,15 @@ function zijkant(tekst: string): CanvasTexture {
 }
 
 export function bouwWagen(tekst: string) {
-  const delen: Record<string, BufferGeometry[]> = { rood: [], glas: [], zwart: [], rubber: [], metaal: [], blauwA: [], blauwB: [], lamp: [], achterlicht: [] };
+  const delen: Record<string, BufferGeometry[]> = { rood: [], glas: [], zwart: [], rubber: [], metaal: [], plaat: [], blauwA: [], blauwB: [], lamp: [], achterlicht: [] };
   const voeg = (mat: string, geo: BufferGeometry) => delen[mat].push(geo.index ? geo.toNonIndexed() : geo);
-  const blok = (mat: string, x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, r = 0) =>
+  // Bounds in either order: mirrored parts (s = -1) come in with z0 > z1, and a box with a negative
+  // depth is turned inside out (black from outside).
+  const blok = (mat: string, xa: number, xb: number, ya: number, yb: number, za: number, zb: number, r = 0) => {
+    const [x0, x1] = [Math.min(xa, xb), Math.max(xa, xb)], [y0, y1] = [Math.min(ya, yb), Math.max(ya, yb)], [z0, z1] = [Math.min(za, zb), Math.max(za, zb)];
     voeg(mat, (r > 0 ? new RoundedBoxGeometry(x1 - x0, y1 - y0, z1 - z0, 3, r) : new BoxGeometry(x1 - x0, y1 - y0, z1 - z0))
       .translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2));
+  };
   const rol = (mat: string, x: number, y: number, z: number, r: number, b: number, n = 20) =>
     voeg(mat, new CylinderGeometry(r, r, b, n).rotateX(Math.PI / 2).translate(x, y, z));
   const b = WAGEN.breed / 2;
@@ -92,6 +117,12 @@ export function bouwWagen(tekst: string) {
     blok(s > 0 ? "blauwA" : "blauwB", 4.04, 4.1, 1.3, 1.4, s * 1.0 - 0.1, s * 1.0 + 0.1);
   }
   blok("rubber", 3.98, 4.2, 0.48, 0.86, -1.2, 1.2, 0.05);
+  // A black frame round the windscreen, a sun visor over it, two wipers parked at its foot.
+  blok("zwart", 4.03, 4.075, 1.78, 2.95, -1.18, 1.18, 0.02);
+  blok("zwart", 3.98, 4.2, 2.93, 2.99, -1.16, 1.16, 0.02);
+  for (const z of [-0.5, 0.45]) blok("zwart", 4.085, 4.1, 1.88, 1.91, z - 0.42, z + 0.42);
+  // A step under the bumper.
+  blok("plaat", 4.0, 4.28, 0.4, 0.46, -0.7, 0.7);
   // Crew cab windows (front door, rear crew door) on both sides, mirrors on arms.
   for (const s of [-1, 1]) {
     const z0 = s > 0 ? b - 0.01 : -b - 0.02, z1 = s > 0 ? b + 0.02 : -b + 0.01;
@@ -107,11 +138,27 @@ export function bouwWagen(tekst: string) {
   for (const x of [3.0, -1.55, -2.75]) {
     for (const s of [-1, 1]) {
       rol("rubber", x, 0.5, s * 1.0, 0.5, 0.4);
-      rol("metaal", x, 0.5, s * 1.205, 0.3, 0.02);
-      rol("zwart", x, 0.5, s * 1.215, 0.1, 0.02, 10);
+      rol("metaal", x, 0.5, s * 1.205, 0.32, 0.02);
+      rol("zwart", x, 0.5, s * 1.21, 0.2, 0.02, 16);
+      rol("metaal", x, 0.5, s * 1.215, 0.12, 0.02, 10);
     }
   }
-  for (const s of [-1, 1]) blok("zwart", 2.35, 3.65, 0.98, 1.06, s * b - 0.06, s * b + 0.04);
+  // Black mudguards round the wheel arches (one over the tandem), flaps behind the wheels.
+  const kap = (x: number, z: number) => voeg("zwart", new TorusGeometry(0.645, 0.035, 6, 18, Math.PI).translate(x, 0.5, z));
+  for (const s of [-1, 1]) {
+    kap(3.0, s * (b + 0.015));
+    kap(-1.55, s * (b + 0.015));
+    kap(-2.75, s * (b + 0.015));
+    blok("zwart", -2.75, -1.55, 1.11, 1.18, s * (b + 0.015) - 0.035, s * (b + 0.015) + 0.035);
+    blok("rubber", 2.3, 2.34, 0.25, 0.75, s * (b - 0.25), s * (b - 0.02));
+    blok("rubber", -3.45, -3.41, 0.25, 0.75, s * (b - 0.25), s * (b - 0.02));
+  }
+  // Fold-down steps in chequer plate under the lockers and the crew door, a black rubbing strip
+  // along the bottom of the body: they hide the chassis, as on the real thing.
+  for (const s of [-1, 1]) {
+    for (const [xa, xb] of [[-0.85, 1.2], [1.4, 2.3], [-4.05, -3.45]]) blok("plaat", xa, xb, 0.46, 0.74, s * (b - 0.3), s * (b + 0.04), 0.015);
+    blok("zwart", -4.1, 1.15, 0.76, 0.8, s * (b - 0.02), s * (b + 0.018));
+  }
   // Roof: the ladder on two supports, a hose reel box, the light bar on the cab.
   for (const z of [-0.5, 0.5]) blok("metaal", -3.7, 2.8, 3.34, 3.42, z - 0.035, z + 0.035);
   for (let x = -3.55; x < 2.7; x += 0.32) blok("metaal", x - 0.018, x + 0.018, 3.35, 3.4, -0.5, 0.5);
@@ -136,6 +183,8 @@ export function bouwWagen(tekst: string) {
     zwart: new MeshStandardMaterial({ color: "#1c1c1e", roughness: 0.7 }),
     rubber: new MeshStandardMaterial({ color: "#151515", roughness: 0.92 }),
     metaal: new MeshStandardMaterial({ color: "#c3c8ce", roughness: 0.3, metalness: 0.8 }),
+    // Chequer plate: brighter and rougher than the chrome.
+    plaat: new MeshStandardMaterial({ color: "#b9bec4", roughness: 0.42, metalness: 0.65 }),
     blauwA: new MeshStandardMaterial({ color: "#1534b8", emissive: "#3a6bff", emissiveIntensity: 0, roughness: 0.2 }),
     blauwB: new MeshStandardMaterial({ color: "#1534b8", emissive: "#3a6bff", emissiveIntensity: 0, roughness: 0.2 }),
     lamp: new MeshStandardMaterial({ color: "#fffbe8", emissive: "#fff6d0", emissiveIntensity: 1.3 }),
