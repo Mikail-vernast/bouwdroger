@@ -39,6 +39,8 @@ interface Props {
   droog: boolean;
   /** The roof is repaired: once the bed is soaked, the underlay is closed, new tiles go on, the water stops. */
   hersteld: boolean;
+  /** The walls are wet (or nothing answered yet): the room's walls soak. */
+  muren: boolean;
 }
 
 const WANDEN: Wand[] = ["achter", "voor", "links", "rechts"];
@@ -67,7 +69,7 @@ const maakVal = (hoog: number) => new ShaderMaterial({
   uniforms: { uTijd: { value: 0 }, uSterk: { value: 0 }, uReik: { value: 0 }, uZicht: { value: 0 }, uMaat: { value: new Vector2(0.32, hoog) } },
 });
 
-export default function DakEffect({ reduced, dak, droog, hersteld }: Props) {
+export default function DakEffect({ reduced, dak, droog, hersteld, muren: murenNat }: Props) {
   const huis = useHuis();
   const { invalidate, scene, gl } = useThree();
   const setDpr = useThree((st) => st.setDpr);
@@ -627,7 +629,7 @@ export default function DakEffect({ reduced, dak, droog, hersteld }: Props) {
       mu.uTijd.value = t;
       mu.uDrup.value = reduced ? 0 : Math.max(T.drup, T.straal);
       mu.uZicht.value = zicht;
-      m.visible = zicht > 0 && T.muur > 0.01;
+      m.visible = murenNat && zicht > 0 && T.muur > 0.01;
     }
 
     // Shadows only while the house moves; one more update when it comes to rest (see the flood).

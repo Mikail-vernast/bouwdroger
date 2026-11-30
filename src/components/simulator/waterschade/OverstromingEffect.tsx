@@ -32,6 +32,8 @@ interface Props {
   reduced: boolean;
   /** No water standing any more: the water inside drains away completely instead of staying ~10 cm deep. */
   droog: boolean;
+  /** The walls are wet (or nothing answered yet): the tide line shows. */
+  muren: boolean;
 }
 
 const WANDEN: Wand[] = ["achter", "voor", "links", "rechts"];
@@ -43,7 +45,7 @@ const MUUR_H = 0.8;
  */
 const KELDER_DIEP = 2.2;
 
-export default function OverstromingEffect({ reduced, droog }: Props) {
+export default function OverstromingEffect({ reduced, droog, muren: murenNat }: Props) {
   const huis = useHuis();
   const { invalidate, scene, gl } = useThree();
   const setDpr = useThree((st) => st.setDpr);
@@ -227,7 +229,7 @@ export default function OverstromingEffect({ reduced, droog }: Props) {
 
   /** How far the standing water has been taken away (0..1), see afvoerStap. */
   const weg = useRef(0);
-  useEffect(() => { invalidate(); }, [droog, invalidate]);
+  useEffect(() => { invalidate(); }, [droog, murenNat, invalidate]);
 
   useFrame((_, delta) => {
     const nu = performance.now();
@@ -312,7 +314,7 @@ export default function OverstromingEffect({ reduced, droog }: Props) {
     }
     for (const m of murenRef.current) {
       if (!m) continue;
-      m.visible = binnenZicht && T.muurNat > 0.02;
+      m.visible = murenNat && binnenZicht && T.muurNat > 0.02;
       const mu = (m.material as ShaderMaterial).uniforms;
       mu.uHoog.value = T.muurNat * diep;
       mu.uWater.value = T.binnenWater * diep;

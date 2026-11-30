@@ -588,3 +588,33 @@ export function dakHerstel(k: number, nr = 0, n = 1) {
     dicht: ss(0.85, 1, k),
   };
 }
+
+/** Two rooms share a wall: they touch along an edge for at least `min` metres. */
+export function grenzen(a: Kamer, b: Kamer, min = 0.6): boolean {
+  const e = 0.12;
+  const langsX = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+  const langsZ = Math.min(a.z + a.l, b.z + b.l) - Math.max(a.z, b.z);
+  const zRaak = Math.abs(a.z + a.l - b.z) < e || Math.abs(b.z + b.l - a.z) < e;
+  const xRaak = Math.abs(a.x + a.w - b.x) < e || Math.abs(b.x + b.w - a.x) < e;
+  return (zRaak && langsX >= min) || (xRaak && langsZ >= min);
+}
+
+/**
+ * The rooms the damage reaches, from the room where it started (`bron`): one room, two to three,
+ * four or more (every room on the storey). The water spreads to the rooms next door first, rooms
+ * before hall and landing; the storey's rooms only, in the order it reaches them.
+ */
+export function natteKamers(bron: Kamer | null, kamers: Kamer[], ruimtes: "1" | "2-3" | "4+" | "alle" | null): Kamer[] {
+  const op = bron ? kamers.filter((k) => k.verdieping === bron.verdieping) : kamers;
+  if (!op.length) return [];
+  const start = bron ?? [...op].filter((k) => k.soort !== "circulatie").sort((a, b) => b.w * b.l - a.w * a.l)[0] ?? op[0];
+  const n = ruimtes === "alle" || ruimtes === "4+" ? op.length : ruimtes === "2-3" ? 3 : 1;
+  const uit: Kamer[] = [start];
+  while (uit.length < n) {
+    const buren = op.filter((k) => !uit.includes(k) && uit.some((u) => grenzen(u, k)));
+    if (!buren.length) break;
+    buren.sort((a, b) => Number(a.soort === "circulatie") - Number(b.soort === "circulatie") || b.w * b.l - a.w * a.l);
+    uit.push(buren[0]);
+  }
+  return uit;
+}
