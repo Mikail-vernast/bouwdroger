@@ -3039,3 +3039,19 @@
 .ds-dk-niet:hover{background:var(--p-vlak);box-shadow:0 0 0 1.5px #ded2cf}
 .ds-dk-niet .vink{width:16px;height:16px}
 .ds-dk-niet.on{background:#eaf6ef;box-shadow:0 0 0 2px var(--ok)}
+
+/* ───── de dikte in de kop (30-11-2026) ─────
+   Het getal is het antwoord van deze kaart: groter dan de titel ernaast, en
+   groen zodra de bezoeker het zelf zet — zwart zolang het de gangbare maat is. */
+.ds-laagk-veld input{font-size:26px}
+.ds-laagk-veld{padding:3px 10px 4px}
+.ds-laagk.gezet .ds-laagk-veld{box-shadow:inset 0 0 0 2px var(--ok)}
+.ds-laagk.gezet .ds-laagk-veld input,.ds-laagk.gezet .ds-laagk-veld > span{color:var(--ok)}
+/* "Weet u het niet?" is een korte vraag, geen alinea. */
+.ds-dk-niet{font-size:11.5px;padding:5px 9px;width:auto;align-self:flex-start}
+/* De twee vakken van dit scherm: zelfde gebroken wit als de kaarten van stap 2. */
+.ds-drogen-vak,.ds-kaart.ds-drogen-dikte{padding:13px 14px 14px;border-radius:16px}
+.ds-drogen-vak .ds-drogen-vraag{margin-top:0}
+.ds-drogen-vak h2{font-size:15px;font-weight:800;letter-spacing:-.01em;margin-bottom:10px}
+.ds-kaart.ds-drogen-dikte{gap:9px;margin-top:10px}
+.ds-drogen-dikte .ds-laagk{background:#fff;border-color:#ece3e1}

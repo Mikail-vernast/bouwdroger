@@ -794,9 +794,10 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                       <img src={drogen === "pleister" ? FASE.gepleisterd.foto : FASE.chape.foto} alt="" decoding="async" />
                     )}
                   </div>
+                  {/* Vraag en keuze in één gebroken wit vak, zoals de kaarten van stap 2:
+                      de vraag hoort bij de knoppen eronder, niet bij de foto erboven. */}
+                  <div className="ds-kaart ds-drogen-vak">
                   <div className="ds-drogen-vraag">
-                    {/* Alleen de vraag: de drie knoppen eronder zeggen zelf al chape,
-                        pleister of allebei, en de centimeters komen vanzelf. */}
                     <h2>{t.s3Kop}</h2>
                   </div>
                   <div className="ds-drogen" role="radiogroup" aria-label={t.s3Kop}>
@@ -815,9 +816,10 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                       </button>
                     ))}
                   </div>
+                  </div>
                   {/* Desktop: de centimeters verschijnen hier zodra er een keuze is. */}
                   {samen && drogen && (
-                    <div className="ds-drogen-dikte">
+                    <div className="ds-kaart ds-drogen-dikte">
                       {/* Eigen klasse: `.ds-lbl` wordt op deze stap door een containerregel
                           verborgen, en die regel hoort bij de oude fasevraag. */}
                       <div className="ds-dikte-kop">{t.diktesKop}</div>
