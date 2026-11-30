@@ -1,10 +1,9 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import {
-  AdditiveBlending, BoxGeometry, BufferAttribute, BufferGeometry, CylinderGeometry, type Group, type InstancedMesh,
+  AdditiveBlending, BoxGeometry, BufferAttribute, BufferGeometry, type Group, type InstancedMesh,
   type Light, type Mesh, MeshStandardMaterial, type PointLight, NormalBlending, Object3D, ShaderMaterial, Vector2, Vector3, Vector4,
 } from "three";
-import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { useHuis } from "@/huis3d/3d/IsoHouse3D";
 import { budget3D } from "@/huis3d/3d/bestanden";
 import { muurVan } from "@/huis3d/3d/interieur/plaatsing";
@@ -12,6 +11,7 @@ import type { Gevel, Raam, Wand } from "@/huis3d/woning";
 import { H, HC, T } from "@/huis3d/maten";
 import { BLUS_EIND, blusTijdlijn, brandPlek, raamMidden, rijstrookZ } from "./plaatsing";
 import { VLAK_VERT, WERELD_VERT } from "./shaders";
+import { bouwWagen, KANON } from "./brandweerwagen";
 import {
   BRAND_VLOER_FRAG, DEELTJE_FRAG, DEELTJE_VERT, DOOS_VERT, GEVEL_ROET_FRAG, MEUBEL_ROET_FRAG, RAAM_FRAG, ROET_MUUR_FRAG, SCHADUW_FRAG,
 } from "./brandShaders";
@@ -69,58 +69,6 @@ function maakStroom(aantal: number, soort: 0 | 1 | 2, u: Partial<Record<string, 
   return { geo, mat };
 }
 
-/** The fire engine, front towards +x, standing on y = 0: merged boxes and cylinders per material. */
-function bouwWagen() {
-  const delen: Record<string, BufferGeometry[]> = { rood: [], wit: [], geel: [], glas: [], zwart: [], metaal: [], blauwA: [], blauwB: [], lamp: [] };
-  const blok = (mat: string, x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) =>
-    delen[mat].push(new BoxGeometry(x1 - x0, y1 - y0, z1 - z0).translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2));
-  const wiel = (mat: string, x: number, z: number, r: number, b: number) =>
-    delen[mat].push(new CylinderGeometry(r, r, b, 18).rotateX(Math.PI / 2).translate(x, 0.5, z));
-  const B = 2.45, b = B / 2;
-  blok("zwart", -3.8, 3.8, 0.42, 0.78, -1.1, 1.1);
-  blok("rood", -3.8, 1.55, 0.75, 3.05, -b, b);
-  blok("rood", 1.6, 3.8, 0.75, 2.85, -b, b);
-  blok("glas", 3.79, 3.83, 1.75, 2.62, -1.06, 1.06);
-  for (const s of [-1, 1]) {
-    blok("glas", 2.3, 3.6, 1.8, 2.6, s > 0 ? b : -b - 0.02, s > 0 ? b + 0.02 : -b);
-    blok("wit", -3.81, 3.81, 1.22, 1.38, s > 0 ? b - 0.01 : -b - 0.012, s > 0 ? b + 0.012 : -b + 0.01);
-    blok("geel", -3.81, 3.81, 1.38, 1.48, s > 0 ? b - 0.01 : -b - 0.012, s > 0 ? b + 0.012 : -b + 0.01);
-    // Roller shutters on the body: grey seams.
-    for (let x = -3.35; x < 1.3; x += 1.15) blok("metaal", x - 0.025, x + 0.025, 0.9, 2.95, s > 0 ? b : -b - 0.014, s > 0 ? b + 0.014 : -b);
-    blok("lamp", 3.8, 3.84, 0.95, 1.15, s * 0.75 - 0.15, s * 0.75 + 0.15);
-    blok(s > 0 ? "blauwA" : "blauwB", -3.86, -3.8, 2.75, 2.95, s * 0.9 - 0.2, s * 0.9 + 0.2);
-  }
-  blok("zwart", 3.8, 3.96, 0.42, 0.8, -1.15, 1.15);
-  for (const x of [2.65, -1.55, -2.75]) for (const z of [-0.98, 0.98]) { wiel("zwart", x, z, 0.5, 0.36); wiel("metaal", x, z * 1.02, 0.24, 0.36); }
-  // The ladder on the roof.
-  for (const z of [-0.45, 0.45]) blok("metaal", -3.6, 2.7, 3.12, 3.22, z - 0.04, z + 0.04);
-  for (let x = -3.45; x < 2.6; x += 0.36) blok("metaal", x - 0.02, x + 0.02, 3.13, 3.2, -0.45, 0.45);
-  for (const x of [-3.0, 1.2]) blok("metaal", x - 0.15, x + 0.15, 3.05, 3.13, -0.5, 0.5);
-  // Light bar on the cab: two halves that flash in turn.
-  blok("blauwA", 2.7, 3.35, 2.85, 3.0, -0.95, -0.05);
-  blok("blauwB", 2.7, 3.35, 2.85, 3.0, 0.05, 0.95);
-  const geos: Record<string, BufferGeometry> = {};
-  for (const [k, lijst] of Object.entries(delen)) {
-    geos[k] = mergeGeometries(lijst.map((g) => g.index ? g.toNonIndexed() : g));
-    lijst.forEach((g) => g.dispose());
-  }
-  const mats: Record<string, MeshStandardMaterial> = {
-    rood: new MeshStandardMaterial({ color: "#c0151b", roughness: 0.42, metalness: 0.15 }),
-    wit: new MeshStandardMaterial({ color: "#f4f4f2", roughness: 0.5 }),
-    geel: new MeshStandardMaterial({ color: "#f2d21b", roughness: 0.5, emissive: "#3a3000" }),
-    glas: new MeshStandardMaterial({ color: "#1b232c", roughness: 0.12, metalness: 0.4 }),
-    zwart: new MeshStandardMaterial({ color: "#191919", roughness: 0.85 }),
-    metaal: new MeshStandardMaterial({ color: "#b8bdc3", roughness: 0.35, metalness: 0.7 }),
-    blauwA: new MeshStandardMaterial({ color: "#1d3fd6", emissive: "#3a6bff", emissiveIntensity: 0 }),
-    blauwB: new MeshStandardMaterial({ color: "#1d3fd6", emissive: "#3a6bff", emissiveIntensity: 0 }),
-    lamp: new MeshStandardMaterial({ color: "#fffbe8", emissive: "#fff6d0", emissiveIntensity: 1.2 }),
-  };
-  // Transparent (at full opacity): only then does renderOrder put it after the street's foreground
-  // plate, which is transparent and has no depth test. Opaque, the lamp post was painted over it.
-  for (const m of Object.values(mats)) m.transparent = true;
-  return { geos, mats };
-}
-
 export default function BluswaterEffect({ reduced }: Props) {
   const huis = useHuis();
   const { invalidate, scene, gl } = useThree();
@@ -153,7 +101,7 @@ export default function BluswaterEffect({ reduced }: Props) {
   /** Where the engine stops (x of its middle) and where its monitor sits then. */
   const stop = useMemo(() => {
     const x = raam.gevel === "zij" ? w + 3.5 : Math.min(Math.max(raam.x + 1.2, -1), w + 4);
-    return { x, spuit: new Vector3(x + 1.0, 3.45, wagenZ - 0.2) };
+    return { x, spuit: new Vector3(x + KANON.x + 0.3, KANON.y + 0.12, wagenZ + KANON.z) };
   }, [raam, w, wagenZ]);
   /** Flames and smoke out of each burning window. */
   const vuren = useMemo(() => vensters.map(({ nrm, langs, midden, breed, boven }) => {
@@ -311,8 +259,12 @@ export default function BluswaterEffect({ reduced }: Props) {
   }, [meubelRoet, yf]);
 
   /* ── the fire engine ── */
-  const wagen = useMemo(bouwWagen, []);
-  useEffect(() => () => { Object.values(wagen.geos).forEach((g) => g.dispose()); Object.values(wagen.mats).forEach((m) => m.dispose()); }, [wagen]);
+  // The lettering in the visitor's language: a French page gets the Walloon "POMPIERS".
+  const wagen = useMemo(() => bouwWagen(document.documentElement.lang.startsWith("fr") ? "POMPIERS" : "BRANDWEER"), []);
+  useEffect(() => () => {
+    Object.values(wagen.geos).forEach((g) => g.dispose());
+    Object.values(wagen.mats).forEach((m) => { m.map?.dispose(); m.dispose(); });
+  }, [wagen]);
   const schaduwMat = useMemo(() => new ShaderMaterial({
     vertexShader: VLAK_VERT, fragmentShader: SCHADUW_FRAG, transparent: true, depthWrite: false, uniforms: { uZicht: { value: 1 } },
   }), []);
@@ -501,10 +453,10 @@ export default function BluswaterEffect({ reduced }: Props) {
       <group ref={wagenRef} visible={false} renderOrder={9}>
         {Object.entries(wagen.geos).map(([k, geo]) => <mesh key={k} geometry={geo} material={wagen.mats[k]} renderOrder={9} />)}
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]} material={schaduwMat} renderOrder={9}>
-          <planeGeometry args={[8.4, 3.0]} />
+          <planeGeometry args={[8.8, 3.1]} />
         </mesh>
         {/* The roof monitor: a short barrel, turned to the window. */}
-        <group ref={kanonRef} position={[stop.spuit.x - stop.x - 0.25, 3.2, stop.spuit.z - wagenZ]}>
+        <group ref={kanonRef} position={[KANON.x, KANON.y, KANON.z]}>
           <mesh position={[0, 0, 0.25]} rotation={[Math.PI / 2, 0, 0]} material={wagen.mats.metaal} renderOrder={9}>
             <cylinderGeometry args={[0.07, 0.1, 0.6, 10]} />
           </mesh>

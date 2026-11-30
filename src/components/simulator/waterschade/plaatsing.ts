@@ -224,24 +224,24 @@ const ease = (k: number) => k * k * (3 - 2 * k);
  * charred floor and the extinguishing water everywhere. The engine drives off.
  */
 export function blusTijdlijn(t: number) {
-  const straal = ss(5.4, 5.8, t) * (1 - ss(8.7, 9.3, t));
-  const uit = ss(5.9, 8.6, t);
+  const straal = ss(4.4, 4.8, t) * (1 - ss(8.7, 9.3, t));
+  const uit = ss(5.0, 8.6, t);
   const vuur = ss(0, 0.9, t) * (1 - uit);
   // Arrives from far up the street, brakes to a stop; drives on after the fire is out.
-  const aankomst = ease(Math.min(1, Math.max(0, (t - 1.4) / 3.6)));
-  const vertrek = Math.pow(Math.min(1, Math.max(0, (t - 12.4) / 3.4)), 2);
+  const aankomst = ease(Math.min(1, Math.max(0, (t - 1.2) / 2.5)));
+  const vertrek = Math.pow(Math.min(1, Math.max(0, (t - 12.4) / 2.4)), 2);
   return {
     vuur,
     /** Flames out of the window: once the glass breaks. */
-    uitslaan: ss(0.7, 1.4, t) * (1 - ss(5.8, 8.0, t)),
+    uitslaan: ss(0.7, 1.4, t) * (1 - ss(5.0, 8.0, t)),
     rook: ss(0.2, 1.6, t) * (1 - ss(7.5, 11.5, t)),
     /** How much of the smoke is steam (white) instead of soot (black). */
-    stoom: ss(5.8, 7.2, t),
+    stoom: ss(5.0, 6.4, t),
     straal,
     /** The engine along the street: -1 far up the street, 0 at the house, +1 gone down it. */
     wagen: aankomst - 1 + vertrek,
-    rijdt: t < 5 || t > 12.4,
-    zwaai: t > 1.4 && t < 14.5 ? 1 : 0,
+    rijdt: t < 3.7 || t > 12.4,
+    zwaai: t > 1.2 && t < 14.6 ? 1 : 0,
     /** How sooted the facade above the window is (grows while it burns). */
     gevelRoet: ss(1, 7, t),
     /** The embers in the charred floor, dying out after the house opens. */
