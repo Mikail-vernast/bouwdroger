@@ -2345,3 +2345,10 @@
   background:linear-gradient(180deg,rgba(14,20,32,calc(var(--storm,0)*.36)),rgba(22,30,44,calc(var(--storm,0)*.2)) 65%);
   box-shadow:inset 0 0 0 100vmax rgba(220,232,255,calc(var(--flits,0)*.55));
   mix-blend-mode:normal}
+/* Waterschade › bluswater: smoke darkens the sky, the fire warms the picture, the fire engine's
+   blue lights flash over all of it, the pre-rendered street included. */
+.ds-brand{position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:
+    radial-gradient(120% 70% at 50% 100%,rgba(255,110,30,calc(var(--gloed,0)*.1)),transparent 70%),
+    linear-gradient(180deg,rgba(28,24,22,calc(var(--rook,0)*.32)),rgba(28,24,22,calc(var(--rook,0)*.08)) 70%);
+  box-shadow:inset 0 0 0 100vmax rgba(50,95,255,calc(var(--zwaai,0)*.12))}

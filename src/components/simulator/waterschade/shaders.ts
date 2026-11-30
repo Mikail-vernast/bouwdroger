@@ -12,7 +12,7 @@ void main() {
 }
 `;
 
-const RUIS = /* glsl */ `
+export const RUIS = /* glsl */ `
 // smoothstep with edge0 > edge1 is undefined in GLSL (0 on some GPUs): use this instead.
 float ssOm(float lo, float hi, float x) { return 1.0 - smoothstep(lo, hi, x); }
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }

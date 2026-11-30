@@ -1,4 +1,4 @@
-import type { Kamer, Vak, Wand } from "@/huis3d/woning";
+import type { Kamer, Raam, Vak, Wand, Woning } from "@/huis3d/woning";
 import { muurVan, type Muur } from "@/huis3d/3d/interieur/plaatsing";
 
 /*
@@ -143,5 +143,107 @@ export function overstromingTijdlijn(t: number) {
     muurNat: binnenHoogteOp(tm) + ss(OVERSTROMING_OPEN + 1.2, 13, t) * 0.24,
     /** The highest the water stood inside (m): where the tide line on the walls is. */
     binnenWater: binnenHoogteOp(tm),
+  };
+}
+
+/* ───────────────────────── bluswater ───────────────────────── */
+
+/** Where the fire starts: a ground-floor room with a window the camera sees, and a spot in it. */
+export interface BrandPlek {
+  kamer: Kamer;
+  /** The window the flames come out of (front or right facade), null if the room has none in view. */
+  raam: Raam | null;
+  /** Where on the floor it burned hardest (x, z), between the middle of the room and its window. */
+  bron: [number, number];
+}
+
+/** Rooms a fire believably starts in, most likely first. */
+const BRAND_KAMERS = ["Keuken", "Leefruimte", "Bureau", "Berging", "Wasplaats"];
+
+/** The window's centre on the ground plan (x, z), on the outer face of its facade. */
+export function raamMidden(r: Raam, w: number, l: number, buiten = 0): [number, number] {
+  const m = (r.van + r.tot) / 2;
+  if (r.gevel === "voor") return [m, l + buiten];
+  if (r.gevel === "achter") return [m, -buiten];
+  if (r.gevel === "zij") return [w + buiten, m];
+  return [-buiten, m];
+}
+
+/**
+ * The fire plays on the ground floor, behind a window on a facade the camera looks at (front or
+ * right), so the flames are seen coming out before the house opens. A kitchen first, then the
+ * living room; a room without such a window only when no room has one.
+ */
+export function brandPlek(kamers: Kamer[], ramen: Raam[], w: number, l: number): BrandPlek | null {
+  const beneden = kamers.filter((k) => k.verdieping === 0 && k.soort !== "circulatie");
+  if (!beneden.length) return null;
+  const inZicht = (k: Kamer) =>
+    ramen.filter((r) => r.verdieping === 0 && r.kamer === k.id && (r.gevel === "voor" || r.gevel === "zij"))
+      .sort((a, b) => (b.tot - b.van) * (b.boven - b.onder) - (a.tot - a.van) * (a.boven - a.onder))[0] ?? null;
+  const rang = (k: Kamer) => { const i = BRAND_KAMERS.indexOf(k.naam); return i < 0 ? BRAND_KAMERS.length : i; };
+  const metRaam = beneden.filter((k) => inZicht(k)).sort((a, b) => rang(a) - rang(b));
+  const kamer = metRaam[0] ?? [...beneden].sort((a, b) => rang(a) - rang(b))[0];
+  const raam = inZicht(kamer);
+  const mx = kamer.x + kamer.w / 2, mz = kamer.z + kamer.l / 2;
+  const [rx, rz] = raam ? raamMidden(raam, w, l) : [mx, mz];
+  return { kamer, raam, bron: [mx + (rx - mx) * 0.35, mz + (rz - mz) * 0.35] };
+}
+
+/**
+ * The near lane of the street in front of the house (z of its middle), from the street
+ * profile in scripts/simulator-3d/straat.py (front garden, pavement, kerb, parking, cycle
+ * lane, then the road): the fire engine drives there, over the rendered asphalt.
+ */
+export function rijstrookZ(woning: Woning, l: number): number {
+  const T = 0.24;
+  const app = woning === "appartement";
+  const tuin = app ? 1.6 : woning === "rijwoning" ? 5.6 : 4.2;
+  const voetpad = app ? 2.2 : 1.6, park = app ? 2.1 : 0;
+  const weg0 = l + T + tuin + voetpad + 0.15 + park + 1.3;
+  return weg0 + 1.55;
+}
+
+/** When the page opens the house after the fire (seconds after the cause is picked). */
+export const BLUS_OPEN = 9.2;
+/** When it is all over: the fire out, the engine gone, the damage stays. */
+export const BLUS_EIND = 16;
+
+const ease = (k: number) => k * k * (3 - 2 * k);
+
+/**
+ * The fire, in seconds after the cause is picked. A fire glows behind the window and breaks it;
+ * flames lick out and black smoke climbs the facade. The fire engine comes down the street with
+ * its blue lights, stops in front of the house and puts the fire out with its roof monitor: the
+ * flames shrink, the smoke turns to white steam. The house opens on the ground floor: soot, a
+ * charred floor and the extinguishing water everywhere. The engine drives off.
+ */
+export function blusTijdlijn(t: number) {
+  const straal = ss(5.4, 5.8, t) * (1 - ss(8.7, 9.3, t));
+  const uit = ss(5.9, 8.6, t);
+  const vuur = ss(0, 0.9, t) * (1 - uit);
+  // Arrives from far up the street, brakes to a stop; drives on after the fire is out.
+  const aankomst = ease(Math.min(1, Math.max(0, (t - 1.4) / 3.6)));
+  const vertrek = Math.pow(Math.min(1, Math.max(0, (t - 12.4) / 3.4)), 2);
+  return {
+    vuur,
+    /** Flames out of the window: once the glass breaks. */
+    uitslaan: ss(0.7, 1.4, t) * (1 - ss(5.8, 8.0, t)),
+    rook: ss(0.2, 1.6, t) * (1 - ss(7.5, 11.5, t)),
+    /** How much of the smoke is steam (white) instead of soot (black). */
+    stoom: ss(5.8, 7.2, t),
+    straal,
+    /** The engine along the street: -1 far up the street, 0 at the house, +1 gone down it. */
+    wagen: aankomst - 1 + vertrek,
+    rijdt: t < 5 || t > 12.4,
+    zwaai: t > 1.4 && t < 14.5 ? 1 : 0,
+    /** How sooted the facade above the window is (grows while it burns). */
+    gevelRoet: ss(1, 7, t),
+    /** The embers in the charred floor, dying out after the house opens. */
+    gloed: 1 - ss(BLUS_OPEN, BLUS_OPEN + 4, t),
+    /** Extinguishing water on the floor inside: everywhere at first, then a little drains away. */
+    water: 1 - ss(BLUS_OPEN + 2, BLUS_EIND, t) * 0.35,
+    /** Steam still rising inside, right after it opens. */
+    damp: ss(BLUS_OPEN - 0.5, BLUS_OPEN + 0.5, t) * (1 - ss(BLUS_OPEN + 1, BLUS_OPEN + 5, t)),
+    donker: ss(0.5, 2.5, t) * (1 - ss(7, 11, t)),
   };
 }

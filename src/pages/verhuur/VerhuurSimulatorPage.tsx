@@ -5,7 +5,7 @@ import IsoHouse from "@/components/simulator/IsoHouse";
 import IsoHouseAuto from "@/components/simulator/IsoHouseAuto";
 import WaterschadeAanvraag from "@/components/simulator/WaterschadeAanvraag";
 import type { Antwoorden as WsAntwoorden } from "@/components/simulator/WaterschadeAanvraag.copy";
-import { lekKamer, OVERSTROMING_OPEN } from "@/components/simulator/waterschade/plaatsing";
+import { BLUS_OPEN, lekKamer, OVERSTROMING_OPEN } from "@/components/simulator/waterschade/plaatsing";
 
 // The cause animation lives in the 3D chunk (it pulls in three.js): only loaded once a cause is picked.
 const OorzaakEffect = lazy(() => import("@/components/simulator/waterschade/OorzaakEffect"));
@@ -487,20 +487,21 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
    * that their own answer wins, and the animation only shows if it is on that storey.
    */
   const wsOorzaak = soort === "water" ? ws?.oorzaak ?? null : null;
-  const metEffect = wsOorzaak === "lek" || wsOorzaak === "overstroming";
-  // A leak plays in the bathroom's storey; a flood on the ground floor.
+  const metEffect = wsOorzaak === "lek" || wsOorzaak === "overstroming" || wsOorzaak === "bluswater";
+  // A leak plays in the bathroom's storey; a flood and a fire on the ground floor.
   const effectVerd = wsOorzaak === "lek" ? lekKamer(kamers)?.verdieping ?? 0 : 0;
   const wsToonVerd = wsPlekken.length ? wsVerd : effectVerd;
-  // The flood starts outside with the house closed: the storm and the rising water first,
-  // then the house opens and the water comes in (OverstromingEffect follows the same clock).
+  // A flood and a fire start outside with the house closed (the storm and the rising water; the
+  // fire and the fire brigade), then the house opens on the damage. The effect follows the same clock.
+  const buitenEerst = wsOorzaak === "overstroming" ? OVERSTROMING_OPEN : wsOorzaak === "bluswater" ? BLUS_OPEN : null;
   const [stormOpen, setStormOpen] = useState(false);
   useEffect(() => {
     setStormOpen(false);
-    if (wsOorzaak !== "overstroming") return;
+    if (buitenEerst === null) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const id = window.setTimeout(() => setStormOpen(true), reduced ? 0 : OVERSTROMING_OPEN * 1000);
+    const id = window.setTimeout(() => setStormOpen(true), reduced ? 0 : buitenEerst * 1000);
     return () => window.clearTimeout(id);
-  }, [wsOorzaak]);
+  }, [wsOorzaak, buitenEerst]);
   const stageKop = soort === "water"
     ? { eyebrow: t.wsStage.eyebrow, titel: wsPlekken.length ? t.wsStage.nat(wsPlekken.map((p) => t.wsStage.plek[p]).join(" en ")) : t.wsStage.leeg }
     : kop;
@@ -935,7 +936,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                 openingen={plan.openingen}
                 trappen={plan.trappen}
                 ramen={plan.ramen}
-                open={soort === "water" ? wsPlekken.length > 0 || wsOorzaak === "lek" || (wsOorzaak === "overstroming" && stormOpen) : (stap >= 2 && !(stap === 4 && filmKlaar)) || (stap === 1 && toonPlan)}
+                open={soort === "water" ? wsPlekken.length > 0 || wsOorzaak === "lek" || (buitenEerst !== null && stormOpen) : (stap >= 2 && !(stap === 4 && filmKlaar)) || (stap === 1 && toonPlan)}
                 actief={soort === "water" ? wsToonVerd : stap === 4 ? toonVerd : stap === 1 ? verd : 0}
                 plaatsingen={filmKlaar ? GEEN_PLAATSINGEN : plaatsingen}
                 werkend={stap === 4 && !!resultaat && !filmKlaar}
@@ -952,6 +953,8 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
               </IsoHouseAuto>
               {/* The storm over the whole picture, street included: OverstromingEffect sets --storm and --flits. */}
               {wsOorzaak === "overstroming" && <div className="ds-storm" aria-hidden="true" />}
+              {/* Smoke, firelight and the blue lights over the whole picture: BluswaterEffect sets --rook, --gloed and --zwaai. */}
+              {wsOorzaak === "bluswater" && <div className="ds-brand" aria-hidden="true" />}
               {stap === 3 && wat && <Doorsnede wat={wat} pd={antwoorden.pd} cd={antwoorden.cd} />}
               {stap === 4 && resultaat && (
                 <DagTeller
