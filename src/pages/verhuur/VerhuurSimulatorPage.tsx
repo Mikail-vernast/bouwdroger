@@ -1253,7 +1253,10 @@ const VerhuurSimulatorPage = () => <DroogSimulator soort="werf" />;
 
 function Foto({ sleutel, children }: { sleutel: FotoSleutel; children: ReactNode }) {
   const src = fotoVoor(sleutel);
-  const desktopSrc = sleutel.startsWith("woning-") ? `/simulator/${sleutel}-foto-v1.webp` : null;
+  // De desktopfoto's (`/simulator/woning-*-foto-v1.webp`) zijn nooit gecommit: een <source>
+  // naar een 404 valt niet terug op de <img>, dus de woningkaarten bleven leeg (live 30-11).
+  // Zet ze terug zodra de bestanden in public/simulator staan.
+  const desktopSrc: string | null = null;
   // De woningkaarten zijn het eerste wat je ziet: niet lazy (dat stelt ze uit tot na de
   // layout, met lage prioriteit) maar meteen en met voorrang. React 18 kent
   // fetchPriority nog niet als prop, vandaar de attribuutnaam in kleine letters.
