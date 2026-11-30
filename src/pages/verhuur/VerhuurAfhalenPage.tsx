@@ -34,7 +34,7 @@ import { bookingFingerprint, DEPOSIT_GROSS, ONLINE_DISCOUNT } from "@/lib/bookin
 import { breadcrumbSchema, offerCatalogSchema } from "@/lib/schema";
 import { isValidEmail, isValidPhone, maskEmail, maskPhone } from "@/lib/inputMask";
 import { STRIPE_APPEARANCE } from "@/lib/stripeAppearance";
-import { herkomstVoorCheckout } from "@/lib/herkomst";
+import { herkomstVoorCheckout } from "@/lib/herkomstBrowser";
 import { firstFreeDate, usePickupAvailability } from "@/hooks/usePickupAvailability";
 import "@/styles/verhuur.css";
 import "@/styles/verhuur-fixes.css";

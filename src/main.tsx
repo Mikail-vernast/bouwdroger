@@ -1,6 +1,6 @@
 import { ViteReactSSG } from "vite-react-ssg";
 import { routes } from "./App";
-import { captureEntry } from "./lib/herkomst";
+import { captureEntry } from "./lib/herkomstBrowser";
 import "./index.css";
 
 /**
@@ -10,8 +10,8 @@ import "./index.css";
  * route naar dist/<route>/index.html schrijft.
  *
  * De callback draait in de browser één keer per volledige paginalading, vóór
- * de eerste render — het enige moment waarop `location` en `document.referrer`
- * nog die van de landingspagina zijn. Zie `src/lib/herkomst.ts`.
+ * de eerste render — het moment waarop `location` en `document.referrer` nog
+ * die van de binnenkomst zijn. Zie `src/lib/herkomstBrowser.ts`.
  */
 export const createRoot = ViteReactSSG({ routes }, ({ isClient }) => {
   if (isClient) captureEntry();

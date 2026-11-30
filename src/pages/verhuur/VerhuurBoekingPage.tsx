@@ -76,7 +76,7 @@ import "@/styles/verhuur.css";
 import "@/styles/verhuur-fixes.css";
 import "@/styles/verhuur-betaling.css";
 import { reportBookingEvent } from "@/lib/reportBookingEvent";
-import { herkomstVoorCheckout } from "@/lib/herkomst";
+import { herkomstVoorCheckout } from "@/lib/herkomstBrowser";
 import { boekingStep } from "@/lib/funnel";
 import { useFunnelMeting } from "@/hooks/useFunnelMeting";
 

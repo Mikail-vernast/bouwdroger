@@ -448,9 +448,12 @@ export async function POST(request: Request): Promise<Response> {
         taal,
         /*
           Herkomst van het bezoek, voor de SEO-cijfers in het portaal: max vier
-          sleutels (zie `HERKOMST_META`). Samen met de rest en de drie vlaggen
-          die later bijkomen (`mail_bevestiging`, `slack_melding`,
-          `saldo_betaald`) blijft dit ruim onder Stripes maximum van 50.
+          sleutels (zie `HERKOMST_META`). Hiermee staan er bij het aanmaken 33
+          sleutels op de sessie (de afhaalroute: 32). Later komen er nog vijf
+          vlaggen bij — `mail_bevestiging`, `slack_melding`, `saldo_betaald`
+          (`vernastOrder.ts`) en `mail_levering`, `mail_verlengen`
+          (`api/reminders.ts`) — samen max 38 (afhaal: 37), onder Stripes
+          maximum van 50. Wie hier sleutels toevoegt: tel opnieuw.
         */
         ...herkomstToMetadata(parseHerkomst(body.herkomst)),
       },
