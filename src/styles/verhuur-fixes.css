@@ -655,3 +655,14 @@
     font-size: 10.5px;
   }
 }
+
+/* 10 — Boekknoppen op de pakketpagina in het groen van "Direct beschikbaar". */
+.vh-pkg .btn-g {
+  background: var(--ok);
+  color: #fff;
+}
+.vh-pkg .btn-g:hover {
+  background: #0e8a49;
+  color: #fff;
+  transform: translateY(-2px);
+}

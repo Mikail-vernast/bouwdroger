@@ -482,7 +482,7 @@ const VerhuurPakketPage = () => {
                 </div>
               </div>
               <div className="jump" ref={jumpRef}>
-                <Link className="btn btn-r" to={bookingHref}>
+                <Link className="btn btn-g" to={bookingHref}>
                   {t.doorgaan}
                   <ArrowRightIcon />
                 </Link>
@@ -723,7 +723,7 @@ const VerhuurPakketPage = () => {
             {t.voor(weeks)} · {toon(total).label}
           </span>
         </div>
-        <Link className="btn btn-r" to={bookingHref} tabIndex={toonBalk ? undefined : -1}>
+        <Link className="btn btn-g" to={bookingHref} tabIndex={toonBalk ? undefined : -1}>
           {t.boek}
           <ArrowRightIcon />
         </Link>
