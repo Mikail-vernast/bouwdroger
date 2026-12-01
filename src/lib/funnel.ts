@@ -62,6 +62,35 @@ export interface FunnelEvent {
   utm_campaign?: string | null;
   /** Ingang van de sessie; zonder waarde telt het als calculator (oudere tabbladen). */
   flow?: FunnelFlow;
+  /** Klik-ID van de advertentie waarmee het bezoek binnenkwam (zie `readClickIds`). */
+  gclid?: string | null;
+  fbclid?: string | null;
+}
+
+/**
+ * Klik-ID's uit een adres. `cleanUrl` haalt ze bewust uit `landing_page` (een meting
+ * hoort geen querystring te dragen), maar daardoor telde in Vernast elke
+ * advertentiebezoeker als SEO: zonder gclid/fbclid kan de database geen advertentie
+ * herkennen. Ze gaan nu als eigen veld mee. gbraid/wbraid zijn Google's varianten
+ * voor iOS-verkeer zonder gclid; ze tellen als Google Ads.
+ */
+export function readClickIds(href: string): { gclid: string | null; fbclid: string | null } {
+  let u: URL;
+  try {
+    u = new URL(href);
+  } catch {
+    return { gclid: null, fbclid: null };
+  }
+  const p = u.searchParams;
+  return {
+    gclid: clickId(p.get("gclid") ?? p.get("gbraid") ?? p.get("wbraid")),
+    fbclid: clickId(p.get("fbclid")),
+  };
+}
+
+/** Een klik-ID is een token van letters, cijfers, `-` en `_`; al de rest is geen klik-ID. */
+export function clickId(value: unknown): string | null {
+  return typeof value === "string" && /^[A-Za-z0-9_-]{4,200}$/.test(value) ? value : null;
 }
 
 const SESSION_ID = /^[A-Za-z0-9-]{8,64}$/;
@@ -131,5 +160,7 @@ export function funnelArgs(body: unknown): Record<string, unknown> | null {
     p_landing_page: cleanUrl(b.landing_page, true),
     p_referrer: cleanUrl(b.referrer, false),
     p_device_type: device,
+    p_gclid: clickId(b.gclid),
+    p_fbclid: clickId(b.fbclid),
   };
 }

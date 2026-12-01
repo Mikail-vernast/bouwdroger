@@ -4,9 +4,9 @@ import { routeFr, dagFr, LADDER_FR, POMP_FR, provinceFr, type RegioFr } from "./
 export const REGIO: RegioFr = {
   ...routeFr("waals-brabant"),
   dans: "en Brabant wallon",
-  title: "Location déshumidificateur en Brabant wallon | Vernast",
+  title: "Location déshumidificateur Brabant wallon, 100 % sec garanti",
   description:
-    "Louer un déshumidificateur en Brabant wallon ? Calculez votre pack de séchage chez Vernast. Livraison, installation et reprise comprises, avec conseils.",
+    "Location de déshumidificateur de chantier en Brabant wallon ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
   h1: "Location de déshumidificateur de chantier en Brabant wallon",
   kicker: "Brabant wallon · livraison dans les 27 communes",
   intro: [

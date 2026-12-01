@@ -43,8 +43,9 @@ const FloatingWhatsApp = () => {
     return () => observer.disconnect();
   }, [pathname]);
 
-  // On waterschade page, position above sticky bar on mobile
-  const isWaterschade = nlPad === "/waterschade";
+  // Waterschade en de pakketpagina hebben op gsm een vaste balk onderaan;
+  // de knop schuift erboven.
+  const isWaterschade = nlPad === "/waterschade" || nlPad === "/verhuur/pakket";
 
   // De droogsimulator vult precies één scherm en zet zijn Volgende-knop
   // rechtsonder — net waar deze knop zweeft. Zijn eigen kop heeft al een

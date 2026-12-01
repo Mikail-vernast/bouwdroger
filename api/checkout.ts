@@ -26,6 +26,7 @@ import { type BookingEvent, type BookingEventCode, recordBookingEvent } from "..
 import { betaalPad, betaalTaal, foutmelding } from "../src/lib/betaalTaal.js";
 import { releaseSession } from "../src/lib/checkoutSession.js";
 import { safeOrigin } from "../src/lib/origin.js";
+import { herkomstToMetadata, parseHerkomst } from "../src/lib/herkomst.js";
 import { customerType } from "../src/lib/orderIntake.js";
 import { clientIp, gate, rateLimit, tooManyRequests } from "../src/lib/rateLimit.js";
 import {
@@ -50,6 +51,12 @@ interface CheckoutBody {
    * nooit een bedrag. Zie `src/lib/betaalTaal.ts`.
    */
   taal?: unknown;
+  /**
+   * Hoe de bezoeker binnenkwam (`src/lib/herkomst.ts`). Externe input: wordt
+   * streng gevalideerd, en wat niet klopt valt stil weg — een boeking mag hier
+   * nooit op mislukken.
+   */
+  herkomst?: unknown;
 }
 
 function json(body: unknown, status = 200): Response {
@@ -439,6 +446,16 @@ export async function POST(request: Request): Promise<Response> {
           extra sleutel verandert daar niets.
         */
         taal,
+        /*
+          Herkomst van het bezoek, voor de SEO-cijfers in het portaal: max vier
+          sleutels (zie `HERKOMST_META`). Hiermee staan er bij het aanmaken 33
+          sleutels op de sessie (de afhaalroute: 32). Later komen er nog vijf
+          vlaggen bij — `mail_bevestiging`, `slack_melding`, `saldo_betaald`
+          (`vernastOrder.ts`) en `mail_levering`, `mail_verlengen`
+          (`api/reminders.ts`) — samen max 38 (afhaal: 37), onder Stripes
+          maximum van 50. Wie hier sleutels toevoegt: tel opnieuw.
+        */
+        ...herkomstToMetadata(parseHerkomst(body.herkomst)),
       },
       /*
         Stripe-sessies leven standaard 24 uur. Zo lang toestellen apart houden

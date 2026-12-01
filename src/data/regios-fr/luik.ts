@@ -4,9 +4,9 @@ import { routeFr, dagFr, LADDER_FR, POMP_FR, provinceFr, type RegioFr } from "./
 export const REGIO: RegioFr = {
   ...routeFr("luik"),
   dans: "en province de Liège",
-  title: "Location déshumidificateur en province de Liège | Vernast",
+  title: "Location déshumidificateur province de Liège, 100 % sec",
   description:
-    "Déshumidificateur à louer en province de Liège : Huy, Verviers, Seraing, Spa et les Cantons de l'Est. Livré, installé et repris depuis Aartselaar, sans caution.",
+    "Location de déshumidificateur de chantier en province de Liège ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
   h1: "Location de déshumidificateur en province de Liège",
   kicker: "Province de Liège · 84 communes · de Hannut aux Cantons de l'Est",
   intro: [

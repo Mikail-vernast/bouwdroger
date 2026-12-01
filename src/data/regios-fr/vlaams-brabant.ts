@@ -4,9 +4,9 @@ import { routeFr, dagFr, LADDER_FR, POMP_FR, provinceFr, type RegioFr } from "./
 export const REGIO: RegioFr = {
   ...routeFr("vlaams-brabant"),
   dans: "en Brabant flamand",
-  title: "Location de déshumidificateur en Brabant flamand | Vernast",
+  title: "Location déshumidificateur Brabant flamand, 100 % sec",
   description:
-    "Déshumidificateur de chantier en Brabant flamand ? Calculez votre pack de séchage chez Vernast. Livraison, installation et reprise comprises, avec conseils.",
+    "Location de déshumidificateur de chantier en Brabant flamand ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
   h1: "Location de déshumidificateur de chantier en Brabant flamand",
   kicker: "Louvain · Vilvorde · Hal · Aarschot · la périphérie bruxelloise",
   intro: [

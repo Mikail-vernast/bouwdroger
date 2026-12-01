@@ -3,9 +3,9 @@ import { routeEn, dagEn, LADDER_EN, POMP_EN, provinceEn, type RegioEn } from "./
 /** Engelse tekst van de provinciepagina Vlaams-Brabant, vertaald uit regios.ts. */
 export const REGIO: RegioEn = {
   ...routeEn("vlaams-brabant"),
-  title: "Dehumidifier hire, Flemish Brabant: Leuven, Halle | Vernast",
+  title: "Dehumidifier hire Flemish Brabant, 100% dry guaranteed",
   description:
-    "Hiring a construction dehumidifier in Flemish Brabant? Calculate your drying package at Vernast. Delivery, installation and collection included, with advice.",
+    "Construction dehumidifier hire in Flemish Brabant? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
   h1: "Construction dehumidifier hire in Flemish Brabant",
   kicker: "Leuven · Vilvoorde · Halle · Aarschot · the Brussels periphery",
   intro: [

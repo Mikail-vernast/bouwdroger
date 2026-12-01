@@ -61,6 +61,17 @@ import Straat3D, { StraatVangnet } from "./straat";
   getekend.
 */
 
+/**
+ * `?startbeeld=<f>`: het kader f keer ruimer, en het kader op window.__startKader. Alleen voor
+ * scripts/simulator-3d/startbeeld.mjs, dat de openingsscène met marge fotografeert zodat de
+ * pagina die foto met de regel van de camera kan schalen (droogsimulator.css). Begrensd op
+ * 1–3: een gedeelde link met ?startbeeld=-1 spiegelde anders de hele scène.
+ */
+const STARTBEELD_RUIM = typeof window === "undefined" ? 1 : Math.min(3, Math.max(1, Number(new URLSearchParams(window.location.search).get("startbeeld")) || 1));
+
+/** Hoe lang de 3D hooguit op de scherpe straat wacht voor ze zich klaar meldt (ms). */
+const STRAAT_WACHT = 4000;
+
 const REV = 0.09; // hoe diep het schrijnwerk in de muur staat
 const OV = 0.35; // dakoversteek
 const DUUR = 900; // ms, zoals de SVG
@@ -1220,6 +1231,25 @@ function Scene(props: SceneProps) {
     });
     straatTeken();
   }, [straatTeken]);
+  // De eerste straat in haar eindmaat: pas dan mag de onderlaag (startbeeld of SVG) weg.
+  // Eerst meldde de scène zich klaar zodra het huis getekend was, terwijl de straat apart
+  // laadt (eigen Suspense): na het startbeeld met straat stond er dan even een kaal 3D-huis,
+  // of een wazige mini-straat waar de foto scherp was.
+  const [scherpe, setScherpe] = useState<string | null>(null);
+  const klaarGemeld = useRef(false);
+  const onKlaar = props.onKlaar;
+  useEffect(() => {
+    if (klaarGemeld.current || !getekend) return;
+    const meldKlaar = () => {
+      if (klaarGemeld.current) return;
+      klaarGemeld.current = true;
+      onKlaar?.();
+    };
+    if (!heeftStraat(sWoning) || scherpe === straatSleutel) return meldKlaar();
+    // Hooguit zo lang: een trage lijn houdt de 3D niet eindeloos tegen.
+    const t = window.setTimeout(meldKlaar, STRAAT_WACHT);
+    return () => window.clearTimeout(t);
+  }, [getekend, scherpe, straatSleutel, sWoning, onKlaar]);
   // Staat de nieuwste straat er, dan mag de woning van type wisselen (useTypeNaStraat).
   const onStraat = props.onStraat;
   const bovenste = straten[straten.length - 1];
@@ -1306,8 +1336,8 @@ function Scene(props: SceneProps) {
   });
 
   useFrame(({ invalidate: volgende }, delta) => {
-    // Na twee getekende frames staat alles (texturen, schaduw) er: de SVG mag weg.
-    if (frames.current < 3 && ++frames.current === 2) { props.onKlaar?.(); setGetekend(true); }
+    // Na twee getekende frames staan het huis, zijn texturen en de schaduw er (zie useKlaarMetStraat).
+    if (frames.current < 3 && ++frames.current === 2) setGetekend(true);
     if (import.meta.env.DEV) (window as unknown as { __sim3d?: unknown }).__sim3d = { scene, camera, info: gl.info };
     const A = anim.current;
     const o = stap(A.o), camT = stap(A.cam), camA = stap(A.act);
@@ -1391,8 +1421,9 @@ function Scene(props: SceneProps) {
     cam.position.copy(doel).addScaledVector(assen.kijk, 60);
     cam.up.set(0, 1, 0);
     cam.lookAt(doel);
-    cam.zoom = Math.min(size.width / (2 * k.ex), size.height / (2 * k.ey));
+    cam.zoom = Math.min(size.width / (2 * k.ex), size.height / (2 * k.ey)) / STARTBEELD_RUIM;
     cam.updateProjectionMatrix();
+    if (STARTBEELD_RUIM !== 1) (window as unknown as { __startKader?: unknown }).__startKader = { ex: k.ex, ey: k.ey, zoom: cam.zoom, w: size.width, h: size.height };
 
     // Deksel eraf: de lagen erboven en het dak tillen en vervagen.
     const lift = (H + 3) * o;
@@ -1509,7 +1540,7 @@ function Scene(props: SceneProps) {
           <Suspense fallback={null}>
             <Straat3D
               woning={st.woning} w={st.w} l={st.l} lagen={st.lagen} periode={st.periode} doel={straatMaat(budget3D(), GSM)}
-              open={openStand} snede={yfAct + HC} zicht={{ get current() { return st.zicht.current * straatHoek.current; } }} orde={straten.length - 1 - i} onKlaar={() => straatKlaar(st.sleutel)} hoek={hoek} gaten={gaten}
+              open={openStand} snede={yfAct + HC} zicht={{ get current() { return st.zicht.current * straatHoek.current; } }} orde={straten.length - 1 - i} onKlaar={() => straatKlaar(st.sleutel)} onScherp={() => setScherpe(st.sleutel)} hoek={hoek} gaten={gaten}
             />
           </Suspense>
         </StraatVangnet>

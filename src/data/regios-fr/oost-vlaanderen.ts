@@ -4,9 +4,9 @@ import { routeFr, dagFr, LADDER_FR, POMP_FR, provinceFr, type RegioFr } from "./
 export const REGIO: RegioFr = {
   ...routeFr("oost-vlaanderen"),
   dans: "en Flandre orientale",
-  title: "Location déshumidificateur en Flandre orientale | Vernast",
+  title: "Location déshumidificateur Flandre orientale, 100 % sec",
   description:
-    "Besoin d'un déshumidificateur de chantier en Flandre orientale ? Calculez votre pack de séchage Vernast. Livraison, installation et reprise incluses.",
+    "Location de déshumidificateur de chantier en Flandre orientale ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
   h1: "Location de déshumidificateur de chantier en Flandre orientale",
   kicker: "Gand · Alost · Saint-Nicolas · Termonde",
   intro: [

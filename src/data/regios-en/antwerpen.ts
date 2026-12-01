@@ -3,9 +3,9 @@ import { routeEn, dagEn, LADDER_EN, POMP_EN, provinceEn, type RegioEn } from "./
 /** Engelse tekst van de provinciepagina Antwerpen, vertaald uit regios.ts. */
 export const REGIO: RegioEn = {
   ...routeEn("antwerpen"),
-  title: "Dehumidifier hire in the province of Antwerp | Vernast",
+  title: "Dehumidifier hire province of Antwerp, 100% dry guaranteed",
   description:
-    "Construction dehumidifier hire in the province of Antwerp? Calculate your Vernast drying package. Delivery, installation and collection included, with advice.",
+    "Dehumidifier hire in the province of Antwerp? All-in drying package, fixed price and end date up front. 100% dry or you keep renting at no cost.",
   h1: "Construction dehumidifier hire in the province of Antwerp",
   kicker: "Whole province · warehouse in Aartselaar",
   intro: [

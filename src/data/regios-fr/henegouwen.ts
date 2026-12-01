@@ -4,9 +4,9 @@ import { routeFr, dagFr, LADDER_FR, POMP_FR, provinceFr, type RegioFr } from "./
 export const REGIO: RegioFr = {
   ...routeFr("henegouwen"),
   dans: "dans le Hainaut",
-  title: "Location déshumidificateur dans le Hainaut | Vernast",
+  title: "Location déshumidificateur Hainaut, 100 % sec garanti",
   description:
-    "Location de déshumidificateur dans le Hainaut : Charleroi, Mons, Tournai et Mouscron. Livré, installé et repris depuis Aartselaar, sans caution.",
+    "Location de déshumidificateur de chantier dans le Hainaut ? Pack tout compris : prix et date de fin connus d'avance. 100 % sec ou vous louez sans frais.",
   h1: "Location de déshumidificateur de chantier dans le Hainaut",
   kicker: "Hainaut · 69 communes · d'Enghien à Chimay",
   intro: [

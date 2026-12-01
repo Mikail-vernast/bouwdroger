@@ -43,6 +43,7 @@ import { newReference, toCents } from "../src/lib/booking.js";
 import { type BookingEvent, type BookingEventCode, recordBookingEvent } from "../src/lib/bookingEvents.js";
 import { betaalPad, betaalTaal, foutmelding } from "../src/lib/betaalTaal.js";
 import { releaseSession } from "../src/lib/checkoutSession.js";
+import { herkomstToMetadata, parseHerkomst } from "../src/lib/herkomst.js";
 import { afhaalOrder } from "../src/lib/orderIntake.js";
 import { safeOrigin } from "../src/lib/origin.js";
 import { clientIp, gate, rateLimit, tooManyRequests } from "../src/lib/rateLimit.js";
@@ -111,7 +112,7 @@ export async function POST(request: Request): Promise<Response> {
     `taal` staat naast `data`, net als `payment`: de allowlist van `afhaalOrder`
     laat alleen klant- en reservatievelden door. Zie `src/lib/betaalTaal.ts`.
   */
-  let body: { data?: unknown; payment?: unknown; previousSessionId?: unknown; taal?: unknown };
+  let body: { data?: unknown; payment?: unknown; previousSessionId?: unknown; taal?: unknown; herkomst?: unknown };
   try {
     body = (await request.json()) as {
       data?: unknown;
@@ -352,6 +353,8 @@ export async function POST(request: Request): Promise<Response> {
         ),
         // Zie `api/checkout.ts`: voor de mails van straks, het portaal negeert hem.
         taal,
+        // Herkomst van het bezoek; zie `api/checkout.ts` en `src/lib/herkomst.ts`.
+        ...herkomstToMetadata(parseHerkomst(body.herkomst)),
       },
       expires_at: Math.floor(Date.now() / 1000) + HOLD_MINUTES * 60,
     });

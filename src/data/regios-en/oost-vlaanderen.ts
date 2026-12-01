@@ -3,9 +3,9 @@ import { routeEn, dagEn, LADDER_EN, POMP_EN, provinceEn, type RegioEn } from "./
 /** Engelse tekst van de provinciepagina Oost-Vlaanderen, vertaald uit regios.ts. */
 export const REGIO: RegioEn = {
   ...routeEn("oost-vlaanderen"),
-  title: "Dehumidifier hire in East Flanders | Vernast",
+  title: "Dehumidifier hire East Flanders, 100% dry guaranteed",
   description:
-    "Need a construction dehumidifier in East Flanders? Calculate your Vernast drying package. Delivery, installation and collection included.",
+    "Construction dehumidifier hire in East Flanders? All-in drying package with a fixed price and end date up front. 100% dry or you keep renting at no cost.",
   h1: "Construction dehumidifier hire in East Flanders",
   kicker: "Ghent · Aalst · Sint-Niklaas · Dendermonde",
   intro: [

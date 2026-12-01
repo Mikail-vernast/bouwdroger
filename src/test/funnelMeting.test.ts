@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CALCULATOR_CONVERSION_ID, SIMULATOR_CONVERSION_ID, boekingStep, cleanUrl, funnelArgs } from "../lib/funnel";
+import { CALCULATOR_CONVERSION_ID, SIMULATOR_CONVERSION_ID, boekingStep, cleanUrl, clickId, funnelArgs, readClickIds } from "../lib/funnel";
 
 const SESSIE = "0b54f322-fdc8-46dd-bfb2-1e6fd5500fd2";
 
@@ -82,5 +82,36 @@ describe("cleanUrl", () => {
       landing_page: "https://www.bouwdrogers.be/verhuur/boeken?session_id=cs_live_abc",
     });
     expect(args?.p_landing_page).toBe("https://www.bouwdrogers.be/verhuur/boeken");
+  });
+});
+
+describe("klik-ID's", () => {
+  it("leest gclid en fbclid uit het adres", () => {
+    expect(readClickIds("https://vernast-bouwdrogers.be/verhuur/simulator?gclid=EAIaIQobChMI_x-1&utm_source=google"))
+      .toEqual({ gclid: "EAIaIQobChMI_x-1", fbclid: null });
+    expect(readClickIds("https://vernast-bouwdrogers.be/?fbclid=IwAR3abc")).toEqual({ gclid: null, fbclid: "IwAR3abc" });
+  });
+
+  it("telt gbraid en wbraid (iOS) als Google-klik", () => {
+    expect(readClickIds("https://vernast-bouwdrogers.be/?gbraid=0AAAAAoQabc").gclid).toBe("0AAAAAoQabc");
+    expect(readClickIds("https://vernast-bouwdrogers.be/?wbraid=CjkKCQiAabc").gclid).toBe("CjkKCQiAabc");
+  });
+
+  it("zonder klik-ID of met rommel is er niets", () => {
+    expect(readClickIds("https://vernast-bouwdrogers.be/verhuur/simulator")).toEqual({ gclid: null, fbclid: null });
+    expect(readClickIds("geen url")).toEqual({ gclid: null, fbclid: null });
+    expect(clickId("<script>")).toBeNull();
+    expect(clickId("abc")).toBeNull();
+    expect(clickId(42)).toBeNull();
+  });
+
+  it("funnelArgs geeft een geldige klik-ID door en laat een ongeldige weg", () => {
+    const args = funnelArgs({ session_id: SESSIE, event_type: "view", gclid: "EAIaIQob", fbclid: "x y" });
+    expect([args?.p_gclid, args?.p_fbclid]).toEqual(["EAIaIQob", null]);
+  });
+
+  it("de klik-ID belandt niet in landing_page", () => {
+    const args = funnelArgs({ session_id: SESSIE, event_type: "view", landing_page: "https://vernast-bouwdrogers.be/verhuur/simulator?gclid=EAIaIQob" });
+    expect(args?.p_landing_page).toBe("https://vernast-bouwdrogers.be/verhuur/simulator");
   });
 });
