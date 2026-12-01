@@ -1,6 +1,6 @@
 import { H, T } from "./maten";
 import type { Hoek } from "./types";
-import type { Kamer, Raam, Trap, Vak, Woning } from "./woning";
+import type { Kamer, Raam, Trap, Vak } from "./woning";
 
 /*
   The cellar under the house: one room over the whole footprint, a storey below the ground
@@ -50,32 +50,14 @@ export function kelderRaam(trappen: readonly Trap[], w: number): Raam {
   return { verdieping: KELDER, gevel: "achter", van: mid - RAAM_B / 2, tot: mid + RAAM_B / 2, ...KELDERRAAM, soort: "raam", kamer: "kelder" };
 }
 
-/**
- * The trench in front of the near walls, in metres: wide enough to look over their cut (HC)
- * from the iso camera's height (35°) into the cellar. The street around covers the rest.
- */
-export const GREPPEL = 1.8;
-
-/**
- * The trench beside the house, on its near side. A semi-detached or detached house has the car
- * on the drive there (straat.py: 1.15 m from the side wall), and the car is in both street
- * pictures: a full trench ran under it, and the car hung over the cellar. So there the trench
- * stops short of the car, and the car stands in front of the pit as it should.
- */
-export function greppelZij(woning: Woning): number {
-  return opritAuto(woning, 0, 0) ? 0.8 : GREPPEL;
-}
-
-/**
- * The car on the drive in the front-right street picture (straat.py: hatchback, 4.10 × 1.78 m,
- * 1.46 m high, its nose 1.8 m behind the front facade), as a box: x0, x1, z0, z1, and its height.
- * Only semi-detached and detached houses have one.
- */
-export function opritAuto(woning: Woning, w: number, l: number): (Vak & { h: number }) | null {
-  if (woning !== "halfopen" && woning !== "open") return null;
-  const cx = w + T + 1.8, neus = l + T - 1.8;
-  return { x0: cx - 0.89, x1: cx + 0.89, z0: neus, z1: neus + 4.1, h: 1.46 };
-}
+/*
+  No trench in front of the near walls (until 01-12-2026 there was one, 1.8 m wide, with the near
+  walls cut at HC): the street is a flat picture, and its front layer holds whatever stands in
+  front of the house, the neighbour's house beside the drive included. Over a trench that layer
+  had to fade, and the cellar then showed through the neighbour's roof, the car stood in the
+  trench, and its soil and dark rim read as a slab hanging over the street. The pit is the
+  cellar itself: walls up to the ground, and everything of the street stands in front of it.
+*/
 /** The light well, out from the back wall. */
 export const KOKER = 0.7;
 
@@ -84,12 +66,9 @@ export const KOKER = 0.7;
  * near sides) and the light well. The ground of the street (straat.tsx) stays everywhere else,
  * so it covers the cellar where it really lies in front of it.
  */
-export function kelderGaten(trappen: readonly Trap[], w: number, l: number, hoek: Hoek, zij = GREPPEL): Vak[] {
-  const voorNabij = hoek.kant === "voor", rechtsNabij = hoek.zij === "rechts";
-  const put: Vak = {
-    x0: rechtsNabij ? -T : -T - zij, x1: rechtsNabij ? w + T + zij : w + T,
-    z0: voorNabij ? -T : -T - GREPPEL, z1: voorNabij ? l + T + GREPPEL : l + T,
-  };
+export function kelderGaten(trappen: readonly Trap[], w: number, l: number, hoek: Hoek): Vak[] {
+  const voorNabij = hoek.kant === "voor";
+  const put: Vak = { x0: -T, x1: w + T, z0: -T, z1: l + T };
   if (!voorNabij) return [put];
   const r = kelderRaam(trappen, w);
   return [put, { x0: r.van - 0.12, x1: r.tot + 0.12, z0: -T - KOKER, z1: -T }];

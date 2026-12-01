@@ -6,7 +6,7 @@ import { budget3D } from "@/huis3d/3d/bestanden";
 import { muurVan } from "@/huis3d/3d/interieur/plaatsing";
 import { vrijeGevels, type Wand } from "@/huis3d/woning";
 import { FH } from "@/huis3d/maten";
-import { KELDER, greppelZij, kelderGaten, kelderRaam } from "@/huis3d/kelder";
+import { KELDER, kelderGaten, kelderRaam } from "@/huis3d/kelder";
 import { OVERSTROMING_EIND, OVERSTROMING_OPEN, afvoerStap, natteKamers, overstromingTijdlijn, raamMidden, vloedBron, type Grootte, type Omvang } from "./plaatsing";
 import { MUUR_NAT_FRAG, VLAK_VERT, VLOED_FRAG, WERELD_VERT } from "./shaders";
 import { maakRegen } from "./deeltjes";
@@ -91,8 +91,8 @@ export default function OverstromingEffect({ reduced, droog, muren: murenNat, om
 
   /** The opened cellar's pit in the ground (as IsoHouse3D cuts it in the street), or null. */
   const put = useMemo(
-    () => (kelder ? kelderGaten(huis.trappen, w, l, huis.hoek, greppelZij(huis.woning))[0] : null),
-    [kelder, huis.trappen, huis.hoek, huis.woning, w, l],
+    () => (kelder ? kelderGaten(huis.trappen, w, l, huis.hoek)[0] : null),
+    [kelder, huis.trappen, huis.hoek, w, l],
   );
 
   /** The rooms the water stands in: from where it comes in, as far as the visitor said. */

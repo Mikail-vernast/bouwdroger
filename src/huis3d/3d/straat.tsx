@@ -3,7 +3,6 @@ import { useFrame, useLoader, useThree } from "@react-three/fiber";
 import { BufferGeometry, DoubleSide, Float32BufferAttribute, type Mesh, type MeshBasicMaterial, Matrix4, Quaternion, SRGBColorSpace, type Texture, TextureLoader, Vector3 } from "three";
 import type { Periode } from "../periode";
 import { meld, straatBeelden, type StraatMaat, type StraatWoning } from "./bestanden";
-import { opritAuto } from "../kelder";
 import type { Hoek } from "../types";
 import type { Vak } from "../woning";
 import { muurMinGaten } from "./geo";
@@ -101,22 +100,6 @@ function grondMetBeeld(gaten: Vak[], w: number, l: number, vlak: Matrix4): Buffe
   return g;
 }
 
-/** The cut edge round the pit, dark as a section on a drawing: without it the cellar read as a plate over the street. */
-function snijrand(put: Vak, d = 0.09): BufferGeometry {
-  const pos: number[] = [];
-  const vlak = (x0: number, x1: number, z0: number, z1: number) => {
-    const y = 0.008;
-    pos.push(x0, y, z0, x0, y, z1, x1, y, z1, x0, y, z0, x1, y, z1, x1, y, z0);
-  };
-  vlak(put.x0 - d, put.x1 + d, put.z0 - d, put.z0);
-  vlak(put.x0 - d, put.x1 + d, put.z1, put.z1 + d);
-  vlak(put.x0 - d, put.x0, put.z0, put.z1);
-  vlak(put.x1, put.x1 + d, put.z0, put.z1);
-  const g = new BufferGeometry();
-  g.setAttribute("position", new Float32BufferAttribute(pos, 3));
-  return g;
-}
-
 const HEEL = { current: 1 };
 
 /** Must match T in maten.ts: the outer walls stand outside 0..w and 0..l. */
@@ -136,11 +119,6 @@ interface VoorUniforms {
   uHuis: { value: [number, number, number, number] };
   /** The view axis for this corner: KIJK mirrored like the street picture (spiegel). */
   uKijk: { value: Vector3 };
-  /** The opened cellar's pit (x0, x1, z0, z1); zero size without one. */
-  uPut: { value: [number, number, number, number] };
-  /** The car on the drive, as a box (min, max corner); empty without one. */
-  uAutoMin: { value: Vector3 };
-  uAutoMax: { value: Vector3 };
 }
 
 function voorShader(u: VoorUniforms) {
@@ -155,23 +133,11 @@ varying vec3 vWereld;
 uniform float uVaag;
 uniform float uSnede;
 uniform vec4 uHuis;
-uniform vec3 uKijk;
-uniform vec4 uPut;
-uniform vec3 uAutoMin, uAutoMax;`)
+uniform vec3 uKijk;`)
       .replace("#include <map_fragment>", `#include <map_fragment>
 {
   vec3 p = vWereld - uKijk * ((vWereld.y - uSnede) / uKijk.y);
   float binnen = step(uHuis.x, p.x) * step(p.x, uHuis.y) * step(uHuis.z, p.z) * step(p.z, uHuis.w);
-  if (uPut.y > uPut.x) {
-    // The opened cellar: what stands in the pit goes (the shrubs of the front garden), what stands
-    // in front of it stays. The ray at shrub height tells where a pixel stands, except for the
-    // car, which is tall enough to reach over the pit from the drive: a ray through its box is car.
-    vec3 q = vWereld - uKijk * ((vWereld.y - 0.35) / uKijk.y);
-    binnen = step(uPut.x, q.x) * step(q.x, uPut.y) * step(uPut.z, q.z) * step(q.z, uPut.w);
-    vec3 t0 = (uAutoMin - vWereld) / -uKijk, t1 = (uAutoMax - vWereld) / -uKijk;
-    vec3 tn = min(t0, t1), tf = max(t0, t1);
-    if (min(min(tf.x, tf.y), tf.z) >= max(max(max(tn.x, tn.y), tn.z), 0.0)) binnen = 0.0;
-  }
   diffuseColor.a *= 1.0 - uVaag * binnen;
 }`);
   };
@@ -263,44 +229,28 @@ export default function Straat3D({ woning, w, l, lagen, periode, doel, open, sne
     return grondMetBeeld(gaten, w, l, m);
   }, [gaten, w, l, achter]);
   useEffect(() => () => grond?.dispose(), [grond]);
-  const rand = useMemo(() => (gaten?.length ? snijrand(gaten[0]) : null), [gaten]);
-  useEffect(() => () => rand?.dispose(), [rand]);
-  const randRef = useRef<Mesh>(null);
 
   const voorU = useMemo<VoorUniforms>(() => ({
     uVaag: { value: 0 }, uSnede: { value: 0 }, uHuis: { value: [0, 0, 0, 0] }, uKijk: { value: KIJK.clone() },
-    uPut: { value: [0, 0, 0, 0] }, uAutoMin: { value: new Vector3(1, 1, 1) }, uAutoMax: { value: new Vector3(-1, -1, -1) },
   }), []);
   const voorCompile = useMemo(() => voorShader(voorU), [voorU]);
   useEffect(() => {
     voorU.uSnede.value = snede;
     voorU.uHuis.value = [-MUUR, w + MUUR, -MUUR, l + MUUR];
-    const sx = hoek?.zij === "links" ? -1 : 1, sz = hoek?.kant === "achter" ? -1 : 1;
-    voorU.uKijk.value.set(sx, 1, sz).normalize();
-    const put = gaten?.[0];
-    voorU.uPut.value = put ? [put.x0, put.x1, put.z0, put.z1] : [0, 0, 0, 0];
-    // The car stands in the picture for front right; another corner mirrors it like the picture.
-    const auto = opritAuto(woning, w, l);
-    if (auto) {
-      const mx = (x: number) => (sx > 0 ? x : w - x), mz = (z: number) => (sz > 0 ? z : l - z);
-      voorU.uAutoMin.value.set(Math.min(mx(auto.x0), mx(auto.x1)), 0, Math.min(mz(auto.z0), mz(auto.z1)));
-      voorU.uAutoMax.value.set(Math.max(mx(auto.x0), mx(auto.x1)), auto.h, Math.max(mz(auto.z0), mz(auto.z1)));
-    } else {
-      voorU.uAutoMin.value.set(1, 1, 1);
-      voorU.uAutoMax.value.set(-1, -1, -1);
-    }
+    voorU.uKijk.value.set(hoek?.zij === "links" ? -1 : 1, 1, hoek?.kant === "achter" ? -1 : 1).normalize();
     invalidate();
-  }, [voorU, snede, w, l, hoek, gaten, woning, invalidate]);
+  }, [voorU, snede, w, l, hoek, invalidate]);
 
   useFrame(() => {
     const m = voorRef.current?.material as MeshBasicMaterial | undefined;
     if (m) m.opacity = zicht.current;
-    voorU.uVaag.value = 0.92 * open.current;
+    // Over the opened cellar the front layer stays whole: the pit is the cellar itself, so all
+    // it holds (the neighbour's house, the car, the shrubs, the lamp post) stands in front of it.
+    voorU.uVaag.value = gaten?.length ? 0 : 0.92 * open.current;
     const a = achterRef.current?.material as MeshBasicMaterial | undefined;
     if (a) a.opacity = zicht.current;
     // Only while the picture stands in full: half faded, the ground would show as a plate.
     if (grondRef.current) grondRef.current.visible = zicht.current > 0.99;
-    if (randRef.current) randRef.current.visible = zicht.current > 0.99;
   });
 
   return (
@@ -314,11 +264,6 @@ export default function Straat3D({ woning, w, l, lagen, periode, doel, open, sne
         // It casts the sun's shadow into the pit: the edge of the ground over the cellar is what makes it read as below ground.
         <mesh ref={grondRef} geometry={grond} visible={false} castShadow>
           <meshBasicMaterial map={achterTex} toneMapped={false} />
-        </mesh>
-      )}
-      {rand && (
-        <mesh ref={randRef} geometry={rand} visible={false}>
-          <meshBasicMaterial color="#2a2422" />
         </mesh>
       )}
       {/* In front of the house: no depth test, drawn last. */}
