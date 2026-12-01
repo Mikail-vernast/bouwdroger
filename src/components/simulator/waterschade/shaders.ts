@@ -287,6 +287,8 @@ void main() {
 export const VLOED_FRAG = /* glsl */ `
 uniform float uTijd, uPeil, uMax, uNat, uZicht, uBinnen, uRegen, uLaag, uReik, uLoop, uDroog, uWeg;
 uniform vec4 uHuis, uRond, uStraat, uTuin;
+/** Outside only: the opened cellar's pit (x0, z0, x1, z1), where no ground is to stand on. */
+uniform vec4 uPut;
 uniform vec2 uDeur;
 /** Inside only: the wet rooms (x0, z0, x1, z1); uNK = 0 means the whole storey. */
 uniform vec4 uKamers[8];
@@ -312,6 +314,9 @@ void main() {
   }
   float dh = naarHuis(p);
   if (uBinnen < 0.5 ? dh < 0.0 : dh > 0.0) discard;
+#ifndef ALLEEN_WATER
+  if (uBinnen < 0.5 && binnenIn(p, uPut) > 0.0) discard;
+#endif
   if (uZicht <= 0.0) discard;
   float bobbel = ruis(p * (uBinnen < 0.5 ? 0.28 : 0.55)) * 0.65 + ruis(p * (uBinnen < 0.5 ? 0.64 : 1.3) + 7.1) * 0.35 - 0.5;
   float fijn = uLaag > 0.5 ? 0.0 : (ruis(p * 2.2 + 3.3) - 0.5) * 0.07;

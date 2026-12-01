@@ -6,7 +6,7 @@ import { budget3D } from "@/huis3d/3d/bestanden";
 import { muurVan } from "@/huis3d/3d/interieur/plaatsing";
 import { vrijeGevels, type Wand } from "@/huis3d/woning";
 import { FH } from "@/huis3d/maten";
-import { KELDER, kelderRaam } from "@/huis3d/kelder";
+import { KELDER, greppelZij, kelderGaten, kelderRaam } from "@/huis3d/kelder";
 import { OVERSTROMING_EIND, OVERSTROMING_OPEN, afvoerStap, natteKamers, overstromingTijdlijn, raamMidden, vloedBron, type Grootte, type Omvang } from "./plaatsing";
 import { MUUR_NAT_FRAG, VLAK_VERT, VLOED_FRAG, WERELD_VERT } from "./shaders";
 import { maakRegen } from "./deeltjes";
@@ -89,6 +89,12 @@ export default function OverstromingEffect({ reduced, droog, muren: murenNat, om
     return o.as === "x" ? new Vector2(m, o.vast) : new Vector2(o.vast, m);
   }, [kelder, huis.trappen, huis.openingen, w, l]);
 
+  /** The opened cellar's pit in the ground (as IsoHouse3D cuts it in the street), or null. */
+  const put = useMemo(
+    () => (kelder ? kelderGaten(huis.trappen, w, l, huis.hoek, greppelZij(huis.woning))[0] : null),
+    [kelder, huis.trappen, huis.hoek, huis.woning, w, l],
+  );
+
   /** The rooms the water stands in: from where it comes in, as far as the visitor said. */
   const natKamers = useMemo(() => {
     const bron = vloedBron(huis.kamers, verd, grootte);
@@ -140,6 +146,8 @@ export default function OverstromingEffect({ reduced, droog, muren: murenNat, om
         uHuis: { value: binnen ? new Vector4(0, 0, w, l) : new Vector4(-0.26, -0.26, w + 0.26, l + 0.26) },
         uRond: { value: vlak.rond }, uStraat: { value: vlak.straat }, uTuin: { value: vlak.tuin }, uLoop: { value: vlak.loop },
         uDeur: { value: deur },
+        // The opened cellar's pit: the street's ground has a hole there, so no water either.
+        uPut: { value: put ? new Vector4(put.x0, put.z0, put.x1, put.z1) : new Vector4(0, 0, 0, 0) },
         uKamers: { value: Array.from({ length: 8 }, (_, i) => {
           const k = binnen && natKamers.length < huis.kamers.filter((x) => x.verdieping === verd).length ? natKamers[i] : undefined;
           return k ? new Vector4(k.x, k.z, k.x + k.w, k.z + k.l) : new Vector4();
@@ -154,7 +162,7 @@ export default function OverstromingEffect({ reduced, droog, muren: murenNat, om
       uniforms: buiten.uniforms, defines: { ALLEEN_WATER: 1 },
     });
     return { buiten, binnen: maak(true), huid };
-  }, [w, l, deur, start, vlak, natKamers, huis.kamers, verd]);
+  }, [w, l, deur, start, vlak, natKamers, huis.kamers, verd, put]);
   useEffect(() => () => { vloed.buiten.dispose(); vloed.binnen.dispose(); vloed.huid.dispose(); }, [vloed]);
 
   /* ── the walls of the ground floor, soaked up to where the water stood ── */
@@ -332,6 +340,13 @@ export default function OverstromingEffect({ reduced, droog, muren: murenNat, om
     const bu = vloed.buiten.uniforms, bi = vloed.binnen.uniforms;
     bu.uPeil.value = T.buitenPeil; bu.uMax.value = T.buitenMax; bu.uNat.value = T.nat; bu.uReik.value = T.buitenReik; bu.uDroog.value = T.buitenDroog;
     bi.uPeil.value = T.binnenPeil; bi.uMax.value = T.binnenMax; bi.uWeg.value = weg.current;
+    if (put) {
+      // The water stands T.buitenHoogte above the ground: its edge at the pit moves out by that much
+      // on the near sides, along the view (35°, 45°), so it lines up with the pit's rim on screen.
+      // Cut off right above the rim, it looked like a slab hanging over the cellar.
+      const h = T.buitenHoogte, rechts = huis.hoek.zij === "rechts", voor = huis.hoek.kant === "voor";
+      bu.uPut.value.set(put.x0 - (rechts ? 0 : h), put.z0 - (voor ? 0 : h), put.x1 + (rechts ? h : 0), put.z1 + (voor ? h : 0));
+    }
     if (buitenRef.current) buitenRef.current.position.y = T.buitenHoogte;
     if (auto && huidRef.current && autoRef.current) {
       // Water stands at the car once the front has passed it and the level covers its spot on

@@ -39,7 +39,7 @@ function tegel(t: Texture, pw: number, ph: number): Texture {
   return c;
 }
 
-function bouwKelder(w: number, l: number, hoek: Hoek, trap: Trap, raam: Raam) {
+function bouwKelder(w: number, l: number, hoek: Hoek, trap: Trap, raam: Raam, zij: number) {
   const B = new Bouwer();
   const yb = KELDER * FH, yf = yb + SLAB, snede = yf + HC;
   const voorNabij = hoek.kant === "voor", rechtsNabij = hoek.zij === "rechts";
@@ -47,7 +47,7 @@ function bouwKelder(w: number, l: number, hoek: Hoek, trap: Trap, raam: Raam) {
   // The soil: a layer under the slab over the whole block, and full height beyond the far walls.
   // On the near sides the soil stops at the far end of the trench (kelder.ts: GREPPEL), where
   // the street's ground takes over: its cut ends show at the ends of the trench.
-  const x0 = rechtsNabij ? -T - MARGE : -T - GREPPEL, x1 = rechtsNabij ? w + T + GREPPEL : w + T + MARGE;
+  const x0 = rechtsNabij ? -T - MARGE : -T - zij, x1 = rechtsNabij ? w + T + zij : w + T + MARGE;
   const z0 = voorNabij ? -T - MARGE : -T - GREPPEL, z1 = voorNabij ? l + T + GREPPEL : l + T + MARGE;
   B.blok("grond", x0, x1, yb - ONDER, yb, z0, z1);
   if (rechtsNabij) B.blok("grond", x0, -T, yb, 0, z0, z1, { boven: "gras" });
@@ -298,9 +298,11 @@ interface Props {
   trappen: readonly Trap[];
   /** How much of the street picture stands: its garden replaces the grass on the soil. */
   straat?: { readonly current: number };
+  /** Width of the trench beside the house (kelder.ts: greppelZij). */
+  zij?: number;
 }
 
-export default function Kelder3D({ w, l, hoek, trappen, straat }: Props) {
+export default function Kelder3D({ w, l, hoek, trappen, straat, zij = GREPPEL }: Props) {
   const [grondTex, betonTex, steenTex] = useLoader(TextureLoader, [KELDER_TEXTUUR.grond, KELDER_TEXTUUR.beton, TEXTUUR.baksteen]);
   const mats = useMemo(() => {
     const grond = tegel(grondTex, 1, 3.4), beton = tegel(betonTex, 1, 1), steen = tegel(steenTex, 16 * 0.202, 32 * 0.062);
@@ -352,7 +354,7 @@ export default function Kelder3D({ w, l, hoek, trappen, straat }: Props) {
 
   const trap = useMemo<Trap>(() => ({ ...kelderTrap(trappen, w), richting: hoek.zij === "rechts" ? -1 : 1 }), [trappen, w, hoek.zij]);
   const raam = useMemo(() => kelderRaam(trappen, w), [trappen, w]);
-  const geos = useMemo(() => bouwKelder(w, l, hoek, trap, raam), [w, l, hoek, trap, raam]);
+  const geos = useMemo(() => bouwKelder(w, l, hoek, trap, raam, zij), [w, l, hoek, trap, raam, zij]);
   useEffect(() => () => { for (const g of geos.values()) g.dispose(); }, [geos]);
 
   return (

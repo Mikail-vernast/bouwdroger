@@ -35,7 +35,7 @@ import type { Vak } from "../woning";
 import { Druppels3D, FilmStart, FilmWacht, Luchtstroom3D, Toestel3D, ToestelVangnet, type Geplaatst } from "./onderdelen";
 import { GEEN_PLAN, aankomst, aanVoortgang, droogStand, type Film } from "../film";
 import { FH, H, HC, SLAB, T, TI, VENSTER_OP, dakVoet, muurHoogte, nokHoogte } from "../maten";
-import { KELDER, kelderGaten, kelderKamer } from "../kelder";
+import { KELDER, greppelZij, kelderGaten, kelderKamer } from "../kelder";
 import Kelder3D from "./Kelder3D";
 import { bouwOmgeving } from "./omgeving";
 import { PERIODE_STIJL, periodeVan, type Periode } from "../periode";
@@ -1002,7 +1002,7 @@ function Scene(props: SceneProps) {
   }, [omgeving]);
   const omgevingRef = useRef<Group>(null);
   // The opened cellar's pit in the street's ground (straat.tsx: gaten).
-  const gaten = useMemo(() => (props.kelder && act === KELDER ? kelderGaten(trappen, w, l, hoek) : null), [props.kelder, act, trappen, w, l, hoek]);
+  const gaten = useMemo(() => (props.kelder && act === KELDER ? kelderGaten(trappen, w, l, hoek, greppelZij(woning)) : null), [props.kelder, act, trappen, w, l, hoek, woning]);
   // Only a house that turns (the damp simulator passes `hoek`) ever shows the live street: its
   // grass loads in the background, never in the drying simulator, which looks from one corner.
   const draaitOoit = props.hoek !== undefined;
@@ -1564,7 +1564,7 @@ function Scene(props: SceneProps) {
       <HuisContext.Provider value={huisInfo}>{children}</HuisContext.Provider>
       {props.kelder && act === KELDER && (
         <Suspense fallback={null}>
-          <Kelder3D w={w} l={l} hoek={hoek} trappen={trappen} straat={straatVol} />
+          <Kelder3D w={w} l={l} hoek={hoek} trappen={trappen} straat={straatVol} zij={greppelZij(woning)} />
         </Suspense>
       )}
       <Meshes geos={geo.vast} mats={sets.vast} />

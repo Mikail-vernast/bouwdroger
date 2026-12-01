@@ -1,6 +1,6 @@
 import { H, T } from "./maten";
 import type { Hoek } from "./types";
-import type { Kamer, Raam, Trap, Vak } from "./woning";
+import type { Kamer, Raam, Trap, Vak, Woning } from "./woning";
 
 /*
   The cellar under the house: one room over the whole footprint, a storey below the ground
@@ -55,6 +55,27 @@ export function kelderRaam(trappen: readonly Trap[], w: number): Raam {
  * from the iso camera's height (35°) into the cellar. The street around covers the rest.
  */
 export const GREPPEL = 1.8;
+
+/**
+ * The trench beside the house, on its near side. A semi-detached or detached house has the car
+ * on the drive there (straat.py: 1.15 m from the side wall), and the car is in both street
+ * pictures: a full trench ran under it, and the car hung over the cellar. So there the trench
+ * stops short of the car, and the car stands in front of the pit as it should.
+ */
+export function greppelZij(woning: Woning): number {
+  return opritAuto(woning, 0, 0) ? 0.8 : GREPPEL;
+}
+
+/**
+ * The car on the drive in the front-right street picture (straat.py: hatchback, 4.10 × 1.78 m,
+ * 1.46 m high, its nose 1.8 m behind the front facade), as a box: x0, x1, z0, z1, and its height.
+ * Only semi-detached and detached houses have one.
+ */
+export function opritAuto(woning: Woning, w: number, l: number): (Vak & { h: number }) | null {
+  if (woning !== "halfopen" && woning !== "open") return null;
+  const cx = w + T + 1.8, neus = l + T - 1.8;
+  return { x0: cx - 0.89, x1: cx + 0.89, z0: neus, z1: neus + 4.1, h: 1.46 };
+}
 /** The light well, out from the back wall. */
 export const KOKER = 0.7;
 
@@ -63,10 +84,10 @@ export const KOKER = 0.7;
  * near sides) and the light well. The ground of the street (straat.tsx) stays everywhere else,
  * so it covers the cellar where it really lies in front of it.
  */
-export function kelderGaten(trappen: readonly Trap[], w: number, l: number, hoek: Hoek): Vak[] {
+export function kelderGaten(trappen: readonly Trap[], w: number, l: number, hoek: Hoek, zij = GREPPEL): Vak[] {
   const voorNabij = hoek.kant === "voor", rechtsNabij = hoek.zij === "rechts";
   const put: Vak = {
-    x0: rechtsNabij ? -T : -T - GREPPEL, x1: rechtsNabij ? w + T + GREPPEL : w + T,
+    x0: rechtsNabij ? -T : -T - zij, x1: rechtsNabij ? w + T + zij : w + T,
     z0: voorNabij ? -T : -T - GREPPEL, z1: voorNabij ? l + T + GREPPEL : l + T,
   };
   if (!voorNabij) return [put];
