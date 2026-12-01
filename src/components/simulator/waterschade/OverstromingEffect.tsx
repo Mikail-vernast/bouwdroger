@@ -6,9 +6,9 @@ import { budget3D } from "@/huis3d/3d/bestanden";
 import { muurVan } from "@/huis3d/3d/interieur/plaatsing";
 import { vrijeGevels, type Wand } from "@/huis3d/woning";
 import { FH } from "@/huis3d/maten";
-import { KELDER, kelderGaten, kelderRaam } from "@/huis3d/kelder";
+import { KELDER, kelderGaten, kelderRaam, kelderTrap } from "@/huis3d/kelder";
 import { OVERSTROMING_EIND, OVERSTROMING_OPEN, afvoerStap, natteKamers, overstromingTijdlijn, raamMidden, vloedBron, type Grootte, type Omvang } from "./plaatsing";
-import { MUUR_NAT_FRAG, VLAK_VERT, VLOED_FRAG, WERELD_VERT } from "./shaders";
+import { MUUR_NAT_FRAG, VAL_FRAG, VLAK_VERT, VLOED_FRAG, WERELD_VERT } from "./shaders";
 import { maakRegen } from "./deeltjes";
 
 /*
@@ -95,6 +95,21 @@ export default function OverstromingEffect({ reduced, droog, muren: murenNat, om
     [kelder, huis.trappen, huis.hoek, w, l],
   );
 
+  /** The cellar stair, for the line where the water laps against it. */
+  const trapVak = useMemo(() => (kelder ? kelderTrap(huis.trappen, w) : null), [kelder, huis.trappen, w]);
+  /** While the cellar fills, the water pours in through its window: a curtain down the back wall. */
+  const val = useMemo(() => {
+    if (!kelder) return null;
+    const r = kelderRaam(huis.trappen, w);
+    const mat = new ShaderMaterial({
+      vertexShader: VLAK_VERT, fragmentShader: VAL_FRAG, transparent: true, depthWrite: false, side: DoubleSide,
+      uniforms: { uTijd: { value: 0 }, uSterk: { value: 0 } },
+    });
+    return { x: (r.van + r.tot) / 2, b: (r.tot - r.van) * 1.05, top: huis.yf + r.onder + 0.02, mat };
+  }, [kelder, huis.trappen, huis.yf, w]);
+  useEffect(() => () => val?.mat.dispose(), [val]);
+  const valRef = useRef<Mesh>(null);
+
   /** The rooms the water stands in: from where it comes in, as far as the visitor said. */
   const natKamers = useMemo(() => {
     const bron = vloedBron(huis.kamers, verd, grootte);
@@ -146,6 +161,10 @@ export default function OverstromingEffect({ reduced, droog, muren: murenNat, om
         uHuis: { value: binnen ? new Vector4(0, 0, w, l) : new Vector4(-0.26, -0.26, w + 0.26, l + 0.26) },
         uRond: { value: vlak.rond }, uStraat: { value: vlak.straat }, uTuin: { value: vlak.tuin }, uLoop: { value: vlak.loop },
         uDeur: { value: deur },
+        // Inside a flooded cellar: how deep the water stands (m), its surface, and the stair it laps against.
+        uDiepte: { value: 0 }, uY: { value: 0 },
+        uTrap: { value: trapVak ? new Vector4(trapVak.x, trapVak.z, trapVak.x + trapVak.w, trapVak.z + trapVak.l) : new Vector4() },
+        uTrapV: { value: trapVak ? new Vector4(trapVak.richting > 0 ? trapVak.x : trapVak.x + trapVak.w, trapVak.richting, -huis.yf / trapVak.w, huis.yf) : new Vector4() },
         // The opened cellar's pit: the street's ground has a hole there, so no water either.
         uPut: { value: put ? new Vector4(put.x0, put.z0, put.x1, put.z1) : new Vector4(0, 0, 0, 0) },
         uKamers: { value: Array.from({ length: 8 }, (_, i) => {
@@ -162,7 +181,7 @@ export default function OverstromingEffect({ reduced, droog, muren: murenNat, om
       uniforms: buiten.uniforms, defines: { ALLEEN_WATER: 1 },
     });
     return { buiten, binnen: maak(true), huid };
-  }, [w, l, deur, start, vlak, natKamers, huis.kamers, verd, put]);
+  }, [w, l, deur, start, vlak, natKamers, huis.kamers, verd, put, trapVak, huis.yf]);
   useEffect(() => () => { vloed.buiten.dispose(); vloed.binnen.dispose(); vloed.huid.dispose(); }, [vloed]);
 
   /* ── the walls of the ground floor, soaked up to where the water stood ── */
@@ -361,6 +380,18 @@ export default function OverstromingEffect({ reduced, droog, muren: murenNat, om
     }
     const binnenZicht = huis.act === verd && open > 0.5;
     const binnenHoogte = T.binnenHoogte * diep;
+    bi.uDiepte.value = kelder ? binnenHoogte : 0;
+    bi.uY.value = huis.yf + binnenHoogte;
+    if (val && valRef.current) {
+      // It pours while the level rises, and stops before the water drains.
+      const sterk = Math.min(1, Math.max(0, (t - OVERSTROMING_OPEN - 0.1) / 0.6)) * (1 - Math.min(1, Math.max(0, (t - 8.5) / 1.2)));
+      const onder = huis.yf + binnenHoogte;
+      valRef.current.visible = binnenZicht && sterk > 0.01 && val.top > onder + 0.05;
+      valRef.current.scale.y = Math.max(0.01, val.top - onder);
+      valRef.current.position.y = (val.top + onder) / 2;
+      val.mat.uniforms.uTijd.value = t;
+      val.mat.uniforms.uSterk.value = sterk;
+    }
     if (binnenRef.current) {
       binnenRef.current.position.y = huis.yf + binnenHoogte;
       binnenRef.current.visible = binnenZicht;
@@ -430,6 +461,11 @@ export default function OverstromingEffect({ reduced, droog, muren: murenNat, om
         position={[vlak.cx, 0, vlak.cz]}>
         <planeGeometry args={[vlak.bx, vlak.bz]} />
       </mesh>
+      {val && (
+        <mesh ref={valRef} material={val.mat} renderOrder={4} visible={false} position={[val.x, 0, 0.07]} scale={[val.b, 1, 1]}>
+          <planeGeometry args={[1, 1]} />
+        </mesh>
+      )}
       <mesh ref={binnenRef} rotation={[-Math.PI / 2, 0, 0]} material={vloed.binnen} renderOrder={3}
         position={[w / 2, huis.yf, l / 2]} visible={false}>
         <planeGeometry args={[w, l]} />

@@ -289,6 +289,10 @@ uniform float uTijd, uPeil, uMax, uNat, uZicht, uBinnen, uRegen, uLaag, uReik, u
 uniform vec4 uHuis, uRond, uStraat, uTuin;
 /** Outside only: the opened cellar's pit (x0, z0, x1, z1), where no ground is to stand on. */
 uniform vec4 uPut;
+/** Inside a flooded cellar (uDiepte > 0): the depth (m), the surface (world y), the stair's
+ *  footprint (x0, z0, x1, z1) and its foot, direction, pitch and floor (voetX, r, helling, yf). */
+uniform float uDiepte, uY;
+uniform vec4 uTrap, uTrapV;
 uniform vec2 uDeur;
 /** Inside only: the wet rooms (x0, z0, x1, z1); uNK = 0 means the whole storey. */
 uniform vec4 uKamers[8];
@@ -457,6 +461,25 @@ void main() {
     ? mix(0.18, 0.92, smoothstep(0.0, 0.32, diep))
     : mix(0.4, 0.9, smoothstep(0.0, 0.1, diep)));
 
+  if (uBinnen > 0.5 && uDiepte > 0.0) {
+    // A flooded cellar: the water stands level and deep from wall to wall, so past ~15 cm it is
+    // an opaque brown sheet, not a film over the floor. What makes it read as water is where it
+    // meets things: a pale line of scum along the walls and round the stair where it sticks out.
+    water = max(water, smoothstep(0.02, 0.08, uDiepte));
+    waterA = max(waterA, water * mix(0.55, 0.94, smoothstep(0.05, 0.25, uDiepte)));
+    float lijn = ssOm(0.03, 0.11, -dh) + ssOm(0.11, 0.35, -dh) * 0.5 * plukken;
+    if (uTrap.z > uTrap.x) {
+      float dr = max(max(uTrap.x - p.x, p.x - uTrap.z), max(uTrap.y - p.y, p.y - uTrap.w));
+      float d = clamp((p.x - uTrapV.x) * uTrapV.y, 0.0, uTrap.z - uTrap.x);
+      float trede = uTrapV.w + d * uTrapV.z + 0.12, onder = max(uTrapV.w, uTrapV.w + d * uTrapV.z - 0.21);
+      float vast = step(uY, trede) * step(onder, uY);
+      lijn = max(lijn, ssOm(0.02, 0.09, dr) * step(-0.01, dr) * vast);
+    }
+    lijn = clamp(lijn, 0.0, 1.0) * water;
+    kleur = mix(kleur, vec3(0.88, 0.85, 0.77), lijn * 0.92);
+    waterA = max(waterA, lijn * 0.95);
+  }
+
 #ifdef ALLEEN_WATER
   // The skin round the parked car: only where water stands, never the wet ground.
   if (waterA < 0.02) discard;
@@ -518,5 +541,29 @@ void main() {
   kleur = mix(kleur, vec3(0.16, 0.16, 0.12), stip * 0.85);
   a = max(a, stip * 0.6);
   gl_FragColor = vec4(kleur, a * vocht * uZicht);
+}
+`;
+
+/**
+ * Water pouring in through the cellar window: a curtain down the inner face of the back wall,
+ * streaks running down fast, ragged at the sides, foaming where it hits the water (vUv.y 0).
+ */
+export const VAL_FRAG = /* glsl */ `
+uniform float uTijd, uSterk;
+varying vec2 vUv;
+${RUIS}
+void main() {
+  float x = vUv.x, y = vUv.y;
+  float s0 = ruis(vec2(x * 11.0, y * 2.2 + uTijd * 3.4));
+  float s1 = ruis(vec2(x * 23.0 + 4.0, y * 4.0 + uTijd * 5.1));
+  float streep = s0 * 0.6 + s1 * 0.4;
+  float breed = 0.12 + (ruis(vec2(y * 3.0 - uTijd * 2.0, 1.7)) - 0.5) * 0.1;
+  float rand = smoothstep(0.0, breed, x) * smoothstep(0.0, breed, 1.0 - x);
+  vec3 c = mix(vec3(0.38, 0.30, 0.20), vec3(0.86, 0.83, 0.74), smoothstep(0.4, 0.8, streep));
+  float voet = ssOm(0.0, 0.18, y);
+  c = mix(c, vec3(0.86, 0.83, 0.75), voet * 0.75);
+  float a = rand * (0.72 + 0.28 * streep) * uSterk;
+  if (a < 0.01) discard;
+  gl_FragColor = vec4(c, a);
 }
 `;

@@ -21,14 +21,17 @@ export function kelderKamer(w: number, l: number): Kamer {
 const LOS_RUN = 3.2;
 
 /**
- * The cellar stair: under the ground floor's stair, climbing the same way, so you come up
- * under its high end, where there is headroom. A house of one storey has no stair: then
- * along the back wall, from the left.
+ * The cellar stair: against the back wall, from the left wall, climbing towards it (richting
+ * -1), so its foot faces the camera from the front right and it comes up in the corner, its top
+ * tread level with the ground. As long as the house's own stair, within limits, and short
+ * enough to leave the window a free stretch of the back wall. (Until 01-12-2026 it stood
+ * under the ground floor's stair, in the middle of the room: with the house lifted away that
+ * read as a block standing loose on the floor.)
  */
 export function kelderTrap(trappen: readonly Trap[], w: number): Trap {
   const boven = trappen.find((t) => t.verdieping === 0 && t.op);
-  if (boven) return { ...boven, verdieping: KELDER };
-  return { verdieping: KELDER, x: 0.3, z: 0, w: Math.min(LOS_RUN, w - 0.6), l: 0.9, op: true, richting: 1 };
+  const run = Math.max(2.6, Math.min(Math.max(boven?.w ?? LOS_RUN, LOS_RUN), 3.9, w - 2.2));
+  return { verdieping: KELDER, x: 0, z: 0, w: run, l: 0.95, op: true, richting: -1 };
 }
 
 /** The cellar window: 80 cm wide, just under the ground, in the back wall (the garden side). */
