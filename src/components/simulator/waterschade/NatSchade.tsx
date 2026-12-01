@@ -121,7 +121,8 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, dak, reduced 
       });
       // The ceiling stain only on a wall that stands to full height, around the middle of the
       // part the camera sees best (or right above where the drops fall, in the cause's room).
-      const plafond = m.hoog ? new ShaderMaterial({
+      // An attic has knee walls only: no wall up to a ceiling to stain.
+      const plafond = m.hoog && huis.muurH >= H ? new ShaderMaterial({
         vertexShader: VLAK_VERT, fragmentShader: PLAFOND_VLEK_FRAG, transparent: true, depthWrite: false,
         polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
         uniforms: { uZicht: { value: 0 }, uMidden: { value: m.L * 0.55 }, uMaat: { value: new Vector2(m.L, 1.2) } },
@@ -129,7 +130,7 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, dak, reduced 
       const [x, z] = m.p(m.L / 2, m.n0);
       return { key: `${k.id}-${wand}`, x, z, rot: m.rot, L: m.L, band, plafond };
     }));
-  }, [kamers, huis.openingen, act, w, l]);
+  }, [kamers, huis.openingen, huis.muurH, act, w, l]);
   useEffect(() => () => muren.forEach((m) => { m.band.dispose(); m.plafond?.dispose(); }), [muren]);
 
   /* ── ceiling: drops onto free floor in the cause's room ── */

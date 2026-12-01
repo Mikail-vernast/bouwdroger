@@ -9,7 +9,7 @@ import type { Meubel } from "@/huis3d/types";
 import { budget3D } from "@/huis3d/3d/bestanden";
 import { muurVan } from "@/huis3d/3d/interieur/plaatsing";
 import { type Dak, type Gevel, type Vak, type Wand, WONING } from "@/huis3d/woning";
-import { FH, H, HC, T as MUUR } from "@/huis3d/maten";
+import { FH, H, HC, T as MUUR, dakVoet } from "@/huis3d/maten";
 import { BED_TOP, type BedNat, DAK_EIND, DAK_HERSTEL, DAK_HERSTEL_DUUR, DAK_OPEN, DAK_STRAAL, afvoerStap, bedOnderGat, dakHerstel, stapNaar, dakGat, dakTijdlijn, dakVlak, landing, opDak } from "./plaatsing";
 import { VLAK_VERT } from "./shaders";
 import { BED_NAT_FRAG, DAK_FRAG, DAK_MUUR_FRAG, DAK_VLOER_FRAG, VAL_FRAG } from "./dakShaders";
@@ -190,10 +190,11 @@ export default function DakEffect({ reduced, dak, droog, hersteld, muren: murenN
   const snede = useMemo(() => {
     const xs = gat.splijt;
     const [z0, z1] = huis.hoek.kant === "voor" ? [l, l + MUUR] : [-MUUR, 0];
-    const muurTop = lagen * FH;
+    // Under an attic the wall is a knee wall, lower than the cut: then there is nothing to cut.
+    const muurTop = dakVoet(lagen, dak), muurCut = Math.min(yf + HC, muurTop);
     const q: [number, number, number][] = [
       opDak(vlak, xs, 0, 0.03), opDak(vlak, xs, vlak.lengte, 0.03), opDak(vlak, xs, vlak.lengte, -DAK_DIK), opDak(vlak, xs, 0, -DAK_DIK),
-      [xs, yf + HC, z0], [xs, yf + HC, z1], [xs, muurTop, z1], [xs, muurTop, z0],
+      [xs, muurCut, z0], [xs, muurCut, z1], [xs, muurTop, z1], [xs, muurTop, z0],
     ];
     const pos: number[] = [];
     for (const b of [0, 4]) for (const i of [0, 1, 2, 0, 2, 3]) pos.push(...q[b + i]);
@@ -202,7 +203,7 @@ export default function DakEffect({ reduced, dak, droog, hersteld, muren: murenN
     geo.computeVertexNormals();
     const mat = new MeshStandardMaterial({ color: "#2a2422", roughness: 0.95, side: DoubleSide });
     return { geo, mat };
-  }, [gat, vlak, l, lagen, yf, huis.hoek.kant]);
+  }, [gat, vlak, l, lagen, dak, yf, huis.hoek.kant]);
   useEffect(() => () => { snede.geo.dispose(); snede.mat.dispose(); }, [snede]);
 
   /* ── the water from under the roof into the room: drops first, then a stream ── */

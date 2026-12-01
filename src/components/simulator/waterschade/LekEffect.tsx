@@ -363,8 +363,8 @@ export default function LekEffect({ hersteld, droog, reduced, grootte }: Props) 
 
       {/* the wall soaking up, over the whole wall */}
       <group ref={vlekRef} position={g.muurMidden} rotation={[0, g.m.rot, 0]} visible={false}>
-        <mesh position={[0, 0.625, 0.003]} material={mats.vlek} renderOrder={2}>
-          <planeGeometry args={[g.m.L - 0.04, 1.25]} />
+        <mesh position={[0, Math.min(1.25, huis.muurH) / 2, 0.003]} material={mats.vlek} renderOrder={2}>
+          <planeGeometry args={[g.m.L - 0.04, Math.min(1.25, huis.muurH)]} />
         </mesh>
       </group>
 

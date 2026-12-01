@@ -218,7 +218,7 @@ function blokOp(B: Bouwer, mat: string, z: Zijde, n0: number, n1: number, a0: nu
 }
 
 function bouwAfwerking(laag: Kamer[], openingen: Opening[], ramen: Raam[], trappen: Trap[], w: number, l: number, yf: number,
-  afw: Map<string, Afwerking>, ins: LaagInrichting, groepVan: ReadonlyMap<Stuk, string> = new Map()): Afwerkingen {
+  afw: Map<string, Afwerking>, ins: LaagInrichting, groepVan: ReadonlyMap<Stuk, string> = new Map(), gevelH = H): Afwerkingen {
   const vast = new Bouwer(), binnen = new Bouwer(), gevel = new Bouwer(), schaduw = new Bouwer();
   const gat = trappen.find((t) => !t.op);
   for (const k of laag) {
@@ -248,7 +248,8 @@ function bouwAfwerking(laag: Kamer[], openingen: Opening[], ramen: Raam[], trapp
       const kleur = accent === z.wand ? a.accent : a.muur;
       const mat = a.wandtegel ? "wandtegel" : "verf";
       groep.kleur = lin(a.wandtegel ? (accent === z.wand ? a.accent : "#ffffff") : kleur);
-      for (const r of muurMinGaten(z.a0, z.a1, 0, H, holes)) vlakOp(groep, mat, z, n, r.a0, r.a1, y + r.b0, y + r.b1);
+      // Langs een gevel tot de muurkop: op een zolder is dat het knieschot, daarboven begint het dak.
+      for (const r of muurMinGaten(z.a0, z.a1, 0, z.gevel ? gevelH : H, holes)) vlakOp(groep, mat, z, n, r.a0, r.a1, y + r.b0, y + r.b1);
       // Plint, behalve in deuropeningen en onder een raamdeur.
       vast.kleur = lin("#f4f1ec");
       const deuren = holes.filter((h) => h.b0 < 0.1).map((h) => ({ ...h, b0: 0, b1: 1 }));
@@ -351,6 +352,8 @@ interface Props {
   onMeubels?: (meubels: Meubel[]) => void;
   /** Furniture that fades away by group (IsoHouseProps.wijk). */
   wijk?: Wijk;
+  /** Height of the outside walls on this storey (maten.muurHoogte): lower on an attic. */
+  gevelHoogte?: number;
 }
 
 export type { Meubel };
@@ -393,7 +396,7 @@ export function laadInterieurVooraf(): void {
 }
 
 export default function Interieur(props: Props) {
-  const { laag, kamers, openingen, ramen, trappen, w, l, act, binnenRef, inrichtingRef, snij, zicht, nat, onVakken, onMeubels, wijk } = props;
+  const { laag, kamers, openingen, ramen, trappen, w, l, act, binnenRef, inrichtingRef, snij, zicht, nat, onVakken, onMeubels, wijk, gevelHoogte = H } = props;
   const gltf = useLoader(GLTFLoader, INTERIEUR.glb);
   const kit = useLoader(FileLoader, INTERIEUR.manifest, (ld) => ld.setResponseType("json")) as unknown as Manifest;
   const tex = useLoader(TextureLoader, TEX_NAMEN.map((n) => INTERIEUR.tex[n]));
@@ -427,9 +430,9 @@ export default function Interieur(props: Props) {
       meubels: voegSamen(blijft, prims, kit, yf),
       wijkend: new Map([...groepen].map(([g, st]) => [g, voegSamen(st, prims, kit, yf)])),
       deuren: voegSamen(ins.stukken.filter((s) => s.wand), prims, kit, 0),
-      afw: bouwAfwerking(laag, openingen, ramen, trappen, w, l, yf, afw, ins, groepVan),
+      afw: bouwAfwerking(laag, openingen, ramen, trappen, w, l, yf, afw, ins, groepVan, gevelHoogte),
     };
-  }, [gltf, kit, ins, laag, openingen, ramen, trappen, w, l, yf, afw, wijkGroep]);
+  }, [gltf, kit, ins, laag, openingen, ramen, trappen, w, l, yf, afw, wijkGroep, gevelHoogte]);
   useEffect(() => () => {
     for (const m of [geo.meubels, geo.deuren, geo.afw.vast, geo.afw.binnen, geo.afw.gevel, ...geo.wijkend.values()]) for (const g of m.values()) g.dispose();
     geo.afw.schaduw.dispose();

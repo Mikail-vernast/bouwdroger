@@ -1,6 +1,6 @@
 import type { Dak, Kamer, Raam, Vak, Wand, Woning } from "@/huis3d/woning";
 import type { Meubel } from "@/huis3d/types";
-import { FH, T, nokHoogte } from "@/huis3d/maten";
+import { FH, T, dakVoet, nokHoogte } from "@/huis3d/maten";
 import { muurVan, type Muur } from "@/huis3d/3d/interieur/plaatsing";
 
 /*
@@ -287,7 +287,7 @@ export interface DakVlak {
 }
 
 export function dakVlak(dak: Dak, w: number, l: number, lagen: number, buren: number): DakVlak {
-  const y = lagen * FH;
+  const y = dakVoet(lagen, dak);
   const nok = nokHoogte(dak, l);
   const x0 = buren >= 1 ? -T : -T - OV, x1 = buren === 2 ? w + T : w + T + OV;
   if (dak === "plat") return { dak, zE: l + T - 0.2, yE: y + 0.36, hoek: 0, lengte: l + 2 * T - 0.4, x0: -T + 0.2, x1: w + T - 0.2, cel: [0.6, 0.6] };

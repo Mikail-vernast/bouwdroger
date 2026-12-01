@@ -1145,7 +1145,9 @@ export function planVoor(woning: Woning, verdiepingen: number, dak: Dak, program
   const voordeur = uit.openingen.find((o) => o.soort === "voordeur");
   for (let v = 0; v < lagen; v++) {
     const laag = uit.kamers.filter((k) => k.verdieping === v);
-    const ramen = ramenVan(laag, uit.openingen.filter((o) => o.verdieping === v), woning, v, breedte, l, voordeur, periode);
+    // Een zolder heeft alleen knieschoten (maten.KNIE): daar past geen gevelraam in. Zijn licht komt
+    // van de dakramen, die het dak zelf tekent.
+    const ramen = isZolder(v, lagen, dak) ? [] : ramenVan(laag, uit.openingen.filter((o) => o.verdieping === v), woning, v, breedte, l, voordeur, periode);
     uit.ramen.push(...ramen);
     for (const k of laag) {
       if ((k.naam === "Badkamer" || k.naam === "Toilet") && !ramen.some((r) => r.kamer === k.id)) k.rooster = true;

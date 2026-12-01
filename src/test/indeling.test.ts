@@ -16,6 +16,7 @@ import {
   MAX_VERDIEPINGEN,
   RUIMTES,
   WONING,
+  isZolder,
   laagSoort,
   planVoor,
   standaardProgramma,
@@ -249,7 +250,8 @@ function overtredingen({ woning, b: w, lagen, v, dak, plan }: Geval): string[] {
   }
   for (const k of kamers) {
     const eigen = ramen.filter((r) => r.kamer === k.id);
-    if (MOET_RAAM.includes(k.naam) && eigen.length === 0) fout.push(`${k.naam} zonder raam`);
+    // Een zolder heeft knieschoten, geen gevelramen: zijn licht komt van de dakramen.
+    if (MOET_RAAM.includes(k.naam) && eigen.length === 0 && !isZolder(v, lagen, dak)) fout.push(`${k.naam} zonder raam`);
     if ((k.naam === "Badkamer" || k.naam === "Toilet") && eigen.length === 0 && !k.rooster) fout.push(`${k.naam} zonder raam en zonder rooster`);
   }
 

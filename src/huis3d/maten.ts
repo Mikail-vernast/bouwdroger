@@ -13,6 +13,24 @@ export const FH = H + SLAB;
 export const T = 0.24; // buitenmuur
 export const TI = 0.12; // binnenmuur
 export const HC = 1.1; // snijhoogte opengewerkt
+/** Knieschot van een zolder: zo hoog boven de zoldervloer begint het dak. */
+export const KNIE = 1.0;
+
+/** Is de bovenste laag een zolder: een schuin dak boven drie of meer lagen (zie woning.isZolder). */
+const zolderBoven = (lagen: number, dak: Dak) => dak !== "plat" && lagen > 2;
+
+/**
+ * Hoogte van de buitenmuren van bouwlaag v. Een zolder heeft alleen knieschoten: hij
+ * zit ónder het dak, niet eronder als een volle verdieping met het dak erbovenop.
+ */
+export function muurHoogte(v: number, lagen: number, dak: Dak): number {
+  return zolderBoven(lagen, dak) && v === lagen - 1 ? KNIE : H;
+}
+
+/** Waar het dak begint: bovenop de muren van de bovenste laag. Zonder zolder is dat lagen * FH. */
+export function dakVoet(lagen: number, dak: Dak): number {
+  return (lagen - 1) * FH + SLAB + muurHoogte(lagen - 1, lagen, dak);
+}
 /** Dorpel en vensterbank liggen zo ver boven de onderkant van het raamgat: nooit in hetzelfde vlak (z-fighting). */
 export const VENSTER_OP = 0.012;
 
