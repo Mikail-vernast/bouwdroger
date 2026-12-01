@@ -250,7 +250,7 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig }: Pr
         {scherm === 0 && (
           <>
             <h2>{t.s0Kop}</h2>
-            <div>
+            <div className="ds-wskeuze">
               <div className="ds-wsfotos" role="radiogroup" aria-label={t.s0Kop}>
                 {(Object.keys(OORZAAK_FOTO) as (keyof typeof OORZAAK_FOTO)[]).map((k) => (
                   <button key={k} type="button" role="radio" aria-checked={a.oorzaak === k} className={`ds-wsfoto${a.oorzaak === k ? " on" : ""}`} onClick={() => kiesOorzaak(k)}>

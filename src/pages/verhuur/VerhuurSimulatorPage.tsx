@@ -460,28 +460,6 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   // Before a phase is chosen, neither answer is shown as picked.
   const verwarmd = s.verwarmt ?? (s.fase ? FASE[s.fase].verwarmtWaarschijnlijk : null);
 
-  const kop = [
-    { eyebrow: t.kop.stap1, titel: s.woning ? woningTekst(s.woning, taal).label : t.kop.welkeWoning },
-    {
-      // Na + of − toont de tekening één verdieping: zeg dan welke, anders weet je niet waar de kamer bijkwam.
-      eyebrow: toonPlan ? `${t.kop.stap2} · ${verdiepingNaam(verd, lagen, dak, taal)}` : t.kop.stap2,
-      titel: t.kop.lagenKamers(woningLagen(lagen, dak, t), totaalKamers),
-    },
-    { eyebrow: t.kop.stap3, titel: s.fase ? faseInTaal(s.fase, taal).label : t.kop.hoeVer },
-    { eyebrow: t.kop.stap4, titel: wat ? t.kop.nogNat(watTekst(wat, taal).label) : t.kop.watNat },
-    {
-      eyebrow: filmKlaar
-        ? t.kop.planKlaar
-        : t.kop.plan(filmSeg?.modus === "plaatsen" ? "plaatsen" : "drogen", verdiepingNaam(toonVerd, lagen, dak, taal)),
-      titel: !resultaat
-        ? t.kop.maatwerk
-        : filmKlaar
-          ? t.kop.droogKlaar
-          : filmSeg?.modus === "plaatsen"
-            ? t.kop.geplaatst
-            : t.kop.aanHetWerk(aantalToestellen),
-    },
-  ][stap];
   /**
    * Waterschade: the house opens on the storey the visitor ticked last, and the cause plays there
    * (waterschadeScene.ts). Without a tick, the cause's own storey: a leak in the bathroom's storey,
@@ -505,9 +483,6 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
     const id = window.setTimeout(() => setStormOpen(true), reduced ? 0 : buitenEerst * 1000);
     return () => window.clearTimeout(id);
   }, [wsOorzaak, buitenEerst]);
-  const stageKop = soort === "water"
-    ? { eyebrow: t.wsStage.eyebrow, titel: wsPassend.length ? t.wsStage.nat(wsPassend.map((p) => t.wsStage.plek[p]).join(" en ")) : t.wsStage.leeg }
-    : kop;
 
   /** De lagen van deze fase; zonder lagen valt de diktevraag (stap 4) weg. */
   const faseLagen = s.fase ? LAGEN_PER_FASE[s.fase] : (["pd", "cd"] as const);
@@ -563,9 +538,11 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
       />
       {/* Conversiepagina: geen sitemenu en geen footer, het hele scherm is de simulator. */}
       {soort !== "werf" && (
-        <a className="ds-bellen" href={`tel:${CONTACT.phoneE164}`}>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
-          {t.funnel.lieverBellen} <b>{CONTACT.phoneLocal}</b>
+        /* A round button instead of a wide bar: the bar covered the legend in the drawing.
+           The number only rolls out on hover/focus. */
+        <a className="ds-bellen" href={`tel:${CONTACT.phoneE164}`} aria-label={`${t.funnel.lieverBellen} ${CONTACT.phoneLocal}`}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+          <span className="ds-bellen-t" aria-hidden="true"><span>{t.funnel.lieverBellen} <b>{CONTACT.phoneLocal}</b></span></span>
         </a>
       )}
       <div className="ds-app">
@@ -575,18 +552,9 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
 
           {/* ───────────── vraagpaneel ───────────── */}
           <section className="ds-panel" aria-label={t.vragen}>
-            <div className="ds-ptop">
-              <span className="ds-merk">
-                <span className="ds-merk-v"><img src="/simulator/merk-v.webp" alt="" width={159} height={140} /></span>
-                <span className="ds-merk-t">
-                  <img src="/simulator/merk-woord.webp" alt="Vernast" width={607} height={75} />
-                  <small>{t.droogsimulator}</small>
-                </span>
-              </span>
-              <span className="ds-count" hidden={soort !== "werf"}>
-                {stap < 4 ? <>{t.stapTeller[0]} <b>{stapNr}</b> {t.stapTeller[1]} {zichtbareStappen.length - 1}</> : t.droogplan}
-              </span>
-            </div>
+            {/* The brand sits bottom-left in the drawing (.ds-vlag), not above the question:
+                the question is read first, and on a phone the header took a tenth of the panel.
+                Same layout as the redesign on simulator-herontwerp-v2. */}
 
             {soort === "water" ? (
               // Terug vanaf de eerste vraag (of na het versturen): naar de waterschadepagina.
@@ -919,14 +887,19 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
           {/* ───────────── tekening ───────────── */}
           <section className="ds-stage" aria-label={t.tekening}>
             <div className="ds-shead">
-              {/* Eigen klasse: de kop staat op een glasplaatje boven de tekening, zie droogsimulator.css. */}
-              <div className="ds-shead-kop">
-                <p className="ds-eyebrow">{stageKop.eyebrow}</p>
-                <p className="ds-stitel" aria-live="polite">{stageKop.titel}</p>
+              {/* The drawing carries no text: the title plate repeated the question in the
+                  panel. Only the legend, top-right. */}
+              <div className="ds-shead-rechts">
+                <div className="ds-legend">
+                  <p>{t.legende}</p>
+                  <div>
+                    <span><i className="ds-l-droger" />{t.droger}</span>
+                    <span><i className="ds-l-fan" />{t.ventilator}</span>
+                    <span><i className="ds-l-kachel" />{t.kachel}</span>
+                    <span><i className="ds-l-nat" />{t.vocht}</span>
+                  </div>
+                </div>
               </div>
-              <span className="ds-badge" hidden={soort !== "werf"}>
-                {woningTekst(woning, taal).label} · {t.lagen(lagen)} · {maat}
-              </span>
             </div>
 
             <div className="ds-canvas">
@@ -980,6 +953,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
             </div>
 
             <div className="ds-sfoot">
+              <span className="ds-vlag"><img src="/simulator/merk-v.webp" alt="Vernast" width={159} height={140} /></span>
               {stap === 4 && lagen > 1 && (
                 <div className="ds-tabs" role="tablist" aria-label={t.verdieping}>
                   {Array.from({ length: lagen }, (_, v) => {
@@ -1006,24 +980,15 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                   })}
                 </div>
               )}
-              <div className="ds-cart">
-                <div className="ds-legend">
-                  <p>{t.legende}</p>
-                  <div>
-                    <span><i className="ds-l-droger" />{t.droger}</span>
-                    <span><i className="ds-l-fan" />{t.ventilator}</span>
-                    <span><i className="ds-l-kachel" />{t.kachel}</span>
-                    <span><i className="ds-l-nat" />{t.vocht}</span>
-                  </div>
-                </div>
-                {/* De prijs pas in het droogplan: tijdens de vragen leidt hij af van het antwoorden. */}
-                {stap === 4 && (
+              {/* The price only in the drying plan; without a price no empty frame either. */}
+              {stap === 4 && (
+                <div className="ds-cart">
                   <div className="ds-cart-prijs">
                     <p>{t.uwPakket}</p>
                     {prijs ? <b>{prijs.tekst}</b> : <b className="dim">{t.kop.maatwerk}</b>}
                   </div>
-                )}
-              </div>
+                </div>
+              )}
             </div>
           </section>
         </main>
