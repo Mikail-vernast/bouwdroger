@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
-import { Color, DoubleSide, type InstancedMesh, type Light, type Mesh, MeshStandardMaterial, Object3D, PlaneGeometry, ShaderMaterial, Vector2, Vector4 } from "three";
+import { BoxGeometry, Color, DoubleSide, type InstancedMesh, type Light, type Mesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, PlaneGeometry, ShaderMaterial, Vector2, Vector4 } from "three";
 import { useHuis } from "@/huis3d/3d/IsoHouse3D";
 import { budget3D } from "@/huis3d/3d/bestanden";
 import { muurVan } from "@/huis3d/3d/interieur/plaatsing";
@@ -40,6 +40,14 @@ interface Props {
 }
 
 const WANDEN: Wand[] = ["achter", "voor", "links", "rechts"];
+
+/**
+ * The car parked on the house's own drive in the street picture (scripts/simulator-3d/straat.py:
+ * the first car parked, so always there, a hatchback, beside the front of a semi-detached or
+ * detached house; a terraced house has none). The picture only knows it as pixels, so the water
+ * learns its place from these numbers: they must follow straat.py (T, ZIJ, OPRIT_B, MODELLEN).
+ */
+const AUTO = { opzij: 0.24 + 3.6 - 0.3 - 1.5, neusVoorGevel: 1.8 - 0.24, L: 4.1, B: 1.78, gordel: 0.93, dak: 1.46, cabine: [0.35, 2.7] as const };
 const MUUR_H = 0.8;
 /**
  * A flooded cellar: the water comes in through the cellar window and stands deeper than on the
@@ -54,6 +62,12 @@ export default function OverstromingEffect({ reduced, droog, muren: murenNat, om
   const setDpr = useThree((st) => st.setDpr);
   const dpr = useThree((st) => st.viewport.dpr);
   const { w, l, lagen } = huis;
+  /** The car on the drive (footprint x0, x1, z0, z1), or null: only seen from the front right. */
+  const auto = useMemo(() => {
+    if ((huis.woning !== "halfopen" && huis.woning !== "open") || huis.hoek.kant !== "voor" || huis.hoek.zij !== "rechts") return null;
+    const cx = w + AUTO.opzij, zn = l - AUTO.neusVoorGevel;
+    return { x0: cx - AUTO.B / 2, x1: cx + AUTO.B / 2, z0: zn, z1: zn + AUTO.L };
+  }, [huis.woning, huis.hoek.kant, huis.hoek.zij, w, l]);
   /** The storey that floods: the cellar when the visitor ticked it, else the ground floor. */
   const kelder = huis.act === KELDER;
   const verd = kelder ? KELDER : 0;
@@ -133,9 +147,15 @@ export default function OverstromingEffect({ reduced, droog, muren: murenNat, om
         uNK: { value: binnen && natKamers.length < huis.kamers.filter((x) => x.verdieping === verd).length ? Math.min(8, natKamers.length) : 0 },
       },
     });
-    return { buiten: maak(false), binnen: maak(true) };
+    const buiten = maak(false);
+    // The water round the parked car: the same water (the very same uniforms), but only the water.
+    const huid = new ShaderMaterial({
+      vertexShader: WERELD_VERT, fragmentShader: VLOED_FRAG, transparent: true, depthWrite: false,
+      uniforms: buiten.uniforms, defines: { ALLEEN_WATER: 1 },
+    });
+    return { buiten, binnen: maak(true), huid };
   }, [w, l, deur, start, vlak, natKamers, huis.kamers, verd]);
-  useEffect(() => () => { vloed.buiten.dispose(); vloed.binnen.dispose(); }, [vloed]);
+  useEffect(() => () => { vloed.buiten.dispose(); vloed.binnen.dispose(); vloed.huid.dispose(); }, [vloed]);
 
   /* ── the walls of the ground floor, soaked up to where the water stood ── */
   const muren = useMemo(() => {
@@ -241,6 +261,19 @@ export default function OverstromingEffect({ reduced, droog, muren: murenNat, om
   /** Whether the house was moving last frame, and for how many frames it has stood still. */
   const schaduw = useRef({ beweegt: false, stil: 0 });
 
+  /** The water round the foot of the car, and the car above the water as depth only. */
+  const huidRef = useRef<Mesh>(null);
+  const autoRef = useRef<Mesh>(null);
+  // Transparent, so it is drawn in the same pass as the street picture and after it (renderOrder 6
+  // > -12): drawn with the opaque things, before the picture, it punched a hole in the street.
+  const occluder = useMemo(() => new MeshBasicMaterial({ colorWrite: false, transparent: true, depthWrite: true }), []);
+  // Both stand on the ground (y 0..1) and are scaled up to their height each frame.
+  const autoGeo = useMemo(() => ({
+    romp: new BoxGeometry(AUTO.B - 0.1, 1, AUTO.L - 0.1).translate(0, 0.5, 0),
+    huid: new BoxGeometry(AUTO.B + 0.06, 1, AUTO.L + 0.06).translate(0, 0.5, 0),
+  }), []);
+  useEffect(() => () => { occluder.dispose(); autoGeo.romp.dispose(); autoGeo.huid.dispose(); }, [occluder, autoGeo]);
+
   /** How far the standing water has been taken away (0..1), see afvoerStap. */
   const weg = useRef(0);
   useEffect(() => { invalidate(); }, [droog, murenNat, invalidate]);
@@ -300,6 +333,17 @@ export default function OverstromingEffect({ reduced, droog, muren: murenNat, om
     bu.uPeil.value = T.buitenPeil; bu.uMax.value = T.buitenMax; bu.uNat.value = T.nat; bu.uReik.value = T.buitenReik; bu.uDroog.value = T.buitenDroog;
     bi.uPeil.value = T.binnenPeil; bi.uMax.value = T.binnenMax; bi.uWeg.value = weg.current;
     if (buitenRef.current) buitenRef.current.position.y = T.buitenHoogte;
+    if (auto && huidRef.current && autoRef.current) {
+      // Water stands at the car once the front has passed it and the level covers its spot on
+      // the drive (the shader's relief there is about -0.09); then up to the surface, in metres.
+      const daar = Math.min(1, Math.max(0, (T.buitenPeil + 0.09) / 0.12)) * Math.min(1, Math.max(0, (T.buitenReik - 0.36) / 0.12));
+      const h = Math.max(0.001, T.buitenHoogte * daar);
+      huidRef.current.scale.y = h;
+      huidRef.current.visible = daar > 0.01;
+      // The body above the water: it hides the water behind and under it.
+      autoRef.current.scale.y = Math.max(0.001, AUTO.gordel - h);
+      autoRef.current.position.y = h;
+    }
     const binnenZicht = huis.act === verd && open > 0.5;
     const binnenHoogte = T.binnenHoogte * diep;
     if (binnenRef.current) {
@@ -353,6 +397,20 @@ export default function OverstromingEffect({ reduced, droog, muren: murenNat, om
       {/* Above the street's foreground plate (renderOrder 8, no depth test), or it paints over the rain. */}
       <mesh ref={regenRef} geometry={regen.geo} material={regen.mat} frustumCulled={false} renderOrder={10} />
       {/* Below that plate: the car on the drive, the hedge and the lamp post stand in the water, not under it. */}
+      {auto && (
+        <>
+          {/* The car's body and cabin above the water, depth only: the water skin never shows through them. */}
+          <mesh ref={autoRef} geometry={autoGeo.romp} material={occluder} renderOrder={6}
+            position={[(auto.x0 + auto.x1) / 2, 0, (auto.z0 + auto.z1) / 2]} />
+          <mesh material={occluder} renderOrder={6}
+            position={[(auto.x0 + auto.x1) / 2, (AUTO.gordel + AUTO.dak) / 2, auto.z1 - (AUTO.cabine[0] + AUTO.cabine[1]) / 2]}>
+            <boxGeometry args={[AUTO.B - 0.3, AUTO.dak - AUTO.gordel, AUTO.cabine[1] - AUTO.cabine[0]]} />
+          </mesh>
+          {/* The water round its foot, drawn over the picture (after the front plate): the wheels and sills go under. */}
+          <mesh ref={huidRef} geometry={autoGeo.huid} material={vloed.huid} renderOrder={9} visible={false}
+            position={[(auto.x0 + auto.x1) / 2, 0, (auto.z0 + auto.z1) / 2]} />
+        </>
+      )}
       <mesh ref={buitenRef} rotation={[-Math.PI / 2, 0, 0]} material={vloed.buiten} renderOrder={7}
         position={[vlak.cx, 0, vlak.cz]}>
         <planeGeometry args={[vlak.bx, vlak.bz]} />

@@ -317,10 +317,13 @@ void main() {
   float fijn = uLaag > 0.5 ? 0.0 : (ruis(p * 2.2 + 3.3) - 0.5) * 0.07;
   // Outside, water may stand round the house (uRond) and over the whole street in front
   // (uStraat); towards the edge of that area the ground rises, so it never ends in a straight line.
-  float rondOfStraat = max(max(binnenIn(p, uRond), binnenIn(p, uStraat)), binnenIn(p, uTuin));
+  // Every edge of the area meanders on a half-metre scale: on the bigger scale of bobbel alone a
+  // 3 m wide drive got one smooth arc, which reads as a drawn line.
+  float ruw = uBinnen < 0.5 ? (ruis(p * 1.9 + 2.3) - 0.5) * 1.1 : 0.0;
+  float rondOfStraat = max(max(binnenIn(p, uRond) + ruw * 0.6, binnenIn(p, uStraat) + ruw * 0.5), binnenIn(p, uTuin) + ruw * 0.6);
   // The drive on the right, between the house and the neighbour: the neighbour stands nearer
   // the camera and hides the ground behind it along the view, so the edge runs diagonally.
-  float zij = min(binnenIn(p, vec4(uHuis.z, uHuis.w - 7.0, uHuis.z + 8.0, uHuis.w + 3.0)), ((p.y - uHuis.w) - (p.x - uHuis.z) + 4.5 + bobbel * 2.5) * 0.7);
+  float zij = min(binnenIn(p, vec4(uHuis.z, uHuis.w - 7.0, uHuis.z + 8.0, uHuis.w + 3.0)) + ruw * 0.6, ((p.y - uHuis.w) - (p.x - uHuis.z) + 4.5 + bobbel * 2.5) * 0.7);
   // The drive itself (a free right side only: uRond reaches past the facade), 3 m wide and
   // running to the back of the house. Further back the neighbour hides it, so the same
   // diagonal cuts it off, but later: the drive lies nearer the house than the neighbour does.
@@ -329,7 +332,7 @@ void main() {
   bool vrijRechts = uRond.z > uHuis.z + 0.5;
   // Only the outer edges (towards the neighbour, and where it hides the drive) meander: along
   // the facade the drive meets the water round the house, and noise there would leave dry holes.
-  float opRuw = vrijRechts ? (ruis(p * 1.9 + 2.3) - 0.5) * 1.1 : 0.0;
+  float opRuw = vrijRechts ? ruw : 0.0;
   float opDiag = ((p.y - uHuis.w) - (p.x - uHuis.z) + 5.7 + bobbel * 2.5 + opRuw * 1.4) * 0.7;
   float opRechts = (uHuis.z + 3.6 - p.x) + bobbel * 1.4 + opRuw + fijn * 4.0;
   float opBox = min(opRechts, min(p.x - uHuis.z + 0.1, min(p.y - uHuis.y - 0.8, uHuis.w + 3.0 - p.y)));
@@ -449,6 +452,12 @@ void main() {
     ? mix(0.18, 0.92, smoothstep(0.0, 0.32, diep))
     : mix(0.4, 0.9, smoothstep(0.0, 0.1, diep)));
 
+#ifdef ALLEEN_WATER
+  // The skin round the parked car: only where water stands, never the wet ground.
+  if (waterA < 0.02) discard;
+  gl_FragColor = vec4(kleur, waterA * uZicht);
+  return;
+#endif
   float a = waterA + natA * (1.0 - waterA);
   vec3 c = (kleur * waterA + natKleur * natA * (1.0 - waterA)) / max(a, 1e-3);
   gl_FragColor = vec4(c, a * uZicht);
