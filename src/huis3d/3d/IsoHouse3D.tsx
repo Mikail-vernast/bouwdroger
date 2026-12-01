@@ -1464,11 +1464,10 @@ function Scene(props: SceneProps) {
     spook.vlak.opacity = 0.035 * zicht;
     spook.lijn.opacity = 0.6 * zicht;
 
-    // Binnenwanden zakken tot de snijhoogte, deurbladen met hen mee.
+    // Binnenwanden zakken tot de snijhoogte; deurbladen en kozijnen worden er afgesneden (sets.onder).
     // Nieuwe kamers: wanden, deuren en inrichting groeien uit de vloer.
     const wandH = (HC + (H - HC) * zicht) * Math.max(0.001, wg);
     if (binnenRef.current) binnenRef.current.scale.y = wandH / H;
-    if (bladenRef.current) bladenRef.current.scale.y = Math.min(2.05, wandH) / 2.05;
     if (inrichtingRef.current) {
       const si = Math.max(0.001, wg);
       inrichtingRef.current.scale.y = si;
@@ -1579,8 +1578,9 @@ function Scene(props: SceneProps) {
         {/* binnenwanden en deuren werpen geen schaduw: in een opengewerkte laag lazen die als vlekken op de vloer */}
         <Meshes geos={geo.binnen} mats={sets.vast} schaduw={false} />
       </group>
+      {/* Door leaves are cut at the cut height like the walls (sets.onder), not squashed with them. */}
       <group ref={bladenRef} position={[0, yfAct, 0]}>
-        <Meshes geos={geo.bladen} mats={sets.vast} schaduw={false} />
+        <Meshes geos={geo.bladen} mats={sets.onder} schaduw={false} />
       </group>
       <group ref={bovenRef}>
         <Meshes geos={geo.boven} mats={sets.vaag} />

@@ -382,10 +382,47 @@ def staande_lamp():
     klaar('leefruimte_lamp_staand', meta(muur=False, rond=0.05, licht=True))
 
 
+def binnenwand(m, x, y, z0, z1, r, r2, seg=20):
+    """De binnenkant van een open pot: een kegelmantel met de normalen naar binnen."""
+    ob = cil(m, x, y, z0, z1, r, seg=seg, r2=r2, dicht=False)
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    bmesh.ops.reverse_faces(bm, faces=bm.faces)
+    bm.to_mesh(ob.data)
+    bm.free()
+    return ob
+
+
+def potgrond(x, y, z, r, rnd):
+    """Potgrond: een licht bolle schijf aarde net onder de rand, met kluitjes en wat schors."""
+    cil('aarde', x, y, z - 0.03, z, r, seg=24)
+    bol('aarde', x, y, z - 0.012, r * 0.92, sub=2, sz=0.08)
+    for _ in range(14):
+        a, d = rnd.uniform(0, math.tau), r * math.sqrt(rnd.uniform(0.05, 0.8))
+        bol('aarde', x + math.cos(a) * d, y + math.sin(a) * d, z + 0.004, rnd.uniform(0.012, 0.024), sub=1, sz=0.55)
+    for _ in range(7):
+        a, d = rnd.uniform(0, math.tau), r * math.sqrt(rnd.uniform(0.1, 0.75))
+        bol('eik_donker', x + math.cos(a) * d, y + math.sin(a) * d, z + 0.006, rnd.uniform(0.014, 0.022), sub=1, sx=1.6, sz=0.35)
+
+
 def plant_groot():
     rnd = random.Random(11)
-    cil('terracotta', 0, -0.25, 0, 0.36, 0.2, seg=20, r2=0.24)
-    cil('aarde', 0, -0.25, 0.3, 0.34, 0.22, seg=20)
+    # Open terracotta pot: no lid over the soil (it used to be closed at the rim, so from above you
+    # saw an orange disc), a thicker rolled rim, the inside wall, and the soil 3 cm under the rim.
+    cil('terracotta', 0, -0.25, 0, 0.33, 0.2, seg=24, r2=0.235, dicht=False)
+    cil('terracotta', 0, -0.25, 0.0, 0.002, 0.2, seg=24)
+    cil('terracotta', 0, -0.25, 0.31, 0.36, 0.25, seg=24, dicht=False)
+    binnenwand('terracotta', 0, -0.25, 0.25, 0.36, 0.205, 0.225, seg=24)
+    # Top of the rim: a flat ring between the inside and outside wall.
+    bm = bmesh.new()
+    buiten = [bm.verts.new((math.cos(i / 24 * math.tau) * 0.25, -0.25 + math.sin(i / 24 * math.tau) * 0.25, 0.36)) for i in range(24)]
+    binnen = [bm.verts.new((math.cos(i / 24 * math.tau) * 0.225, -0.25 + math.sin(i / 24 * math.tau) * 0.225, 0.36)) for i in range(24)]
+    for i in range(24):
+        j = (i + 1) % 24
+        bm.faces.new((binnen[i], buiten[i], buiten[j], binnen[j]))
+    _ob(bm, 'terracotta')
+    # Own random stream: the leaves below stay exactly the plant they were.
+    potgrond(0, -0.25, 0.33, 0.22, random.Random(12))
     buis('eik_donker', (0, -0.25, 0.3), (0.02, -0.25, 1.15), r=0.018)
     for i in range(34):
         h = rnd.uniform(0.55, 1.5)

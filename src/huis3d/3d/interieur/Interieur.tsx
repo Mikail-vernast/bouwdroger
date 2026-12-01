@@ -492,12 +492,19 @@ export default function Interieur(props: Props) {
     for (const m of Object.values(onder)) { m.clippingPlanes = [snij.onder]; natPatch(m, nat, "muur"); }
     for (const m of Object.values(boven)) { m.clippingPlanes = [snij.boven]; m.transparent = true; natPatch(m, nat, "muur"); }
     const klassen = new Map(KLASSEN.map((k) => [k, valPatch(maakKlasse(k), valKlok)]));
+    // Door frames are cut at the cut height like the walls, never squashed with them: squashed,
+    // a 2.17 m frame became a 0.9 m one whose head hung as a loose beam in the doorway.
+    const klassenSnij = new Map(KLASSEN.map((k) => {
+      const m = valPatch(maakKlasse(k), valKlok);
+      m.clippingPlanes = [snij.onder];
+      return [k, m];
+    }));
     const diepte = valDiepte(valKlok);
     const schaduw = new MeshBasicMaterial({ map: schaduwTextuur(), transparent: true, opacity: 0.42, depthWrite: false, color: "#000000" });
-    return { basis, onder, boven, klassen, schaduw, diepte, tex: Object.values(t) };
+    return { basis, onder, boven, klassen, klassenSnij, schaduw, diepte, tex: Object.values(t) };
   }, [tex, snij, nat, valKlok]);
   useEffect(() => () => {
-    for (const m of [...Object.values(mats.basis), ...Object.values(mats.onder), ...Object.values(mats.boven), ...mats.klassen.values(), mats.schaduw, mats.diepte]) m.dispose();
+    for (const m of [...Object.values(mats.basis), ...Object.values(mats.onder), ...Object.values(mats.boven), ...mats.klassen.values(), ...mats.klassenSnij.values(), mats.schaduw, mats.diepte]) m.dispose();
     for (const t of mats.tex) t.dispose();
   }, [mats]);
 
@@ -583,7 +590,9 @@ export default function Interieur(props: Props) {
       ))}
       <group ref={binnen}>
         {[...geo.afw.binnen].map(([k, g]) => <mesh key={`b-${k}`} geometry={g} material={mats.basis[k]} receiveShadow />)}
-        {[...geo.deuren].map(([k, g]) => <mesh key={`d-${k}`} geometry={g} material={mats.klassen.get(k)} receiveShadow />)}
+      </group>
+      <group position={[0, yf, 0]}>
+        {[...geo.deuren].map(([k, g]) => <mesh key={`d-${k}`} geometry={g} material={mats.klassenSnij.get(k)} receiveShadow />)}
       </group>
       <mesh geometry={geo.afw.schaduw} material={mats.schaduw} renderOrder={1} />
       {[...geo.afw.schaduwWijk].map(([g, s]) => <mesh key={`ws-${g}`} geometry={s} material={wijkSchaduw.get(g)} renderOrder={1} />)}
