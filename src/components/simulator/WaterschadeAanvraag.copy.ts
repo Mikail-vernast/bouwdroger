@@ -63,6 +63,8 @@ export interface WaterschadeCopy {
   jaNee: Record<Keuze["jaNee"], string>;
   jaNeeWeet: Record<Keuze["jaNeeWeet"], string>;
   s1Kop: string;
+  /** Screen 3: standing water and whether the cause is fixed. */
+  toestandKop: string;
   waarVraag: string;
   plekken: Record<Keuze["plek"], string>;
   /** Why some storeys are greyed out for this cause. */
@@ -135,6 +137,7 @@ export const COPY: Copy<WaterschadeCopy> = {
     jaNee: { ja: "Ja", nee: "Nee" },
     jaNeeWeet: { ja: "Ja", nee: "Nee", weet_niet: "Weet niet" },
     s1Kop: "Waar is het nat?",
+    toestandKop: "Hoe staat het er nu voor?",
     waarVraag: "Op welke verdieping?",
     plekken: { kelder: "Kelder", gelijkvloers: "Gelijkvloers", verdieping: "Verdieping", zolder: "Zolder" },
     plekNoot: { overstroming: "Bij een overstroming komt het water van onderen binnen.", dak: "Bij een daklek komt het water binnen onder het dak.", bluswater: "Bluswater komt via de ramen binnen, niet in de kelder." },
@@ -202,6 +205,7 @@ export const COPY: Copy<WaterschadeCopy> = {
     jaNee: { ja: "Oui", nee: "Non" },
     jaNeeWeet: { ja: "Oui", nee: "Non", weet_niet: "Je ne sais pas" },
     s1Kop: "Où est-ce humide ?",
+    toestandKop: "Où en est-on maintenant ?",
     waarVraag: "À quel niveau ?",
     plekken: { kelder: "Cave", gelijkvloers: "Rez-de-chaussée", verdieping: "Étage", zolder: "Grenier" },
     plekNoot: { overstroming: "Lors d'une inondation, l'eau entre par le bas.", dak: "Avec une fuite de toiture, l'eau entre sous le toit.", bluswater: "L'eau d'extinction entre par les fenêtres, pas dans la cave." },
@@ -269,6 +273,7 @@ export const COPY: Copy<WaterschadeCopy> = {
     jaNee: { ja: "Yes", nee: "No" },
     jaNeeWeet: { ja: "Yes", nee: "No", weet_niet: "Not sure" },
     s1Kop: "Where is it wet?",
+    toestandKop: "How do things stand now?",
     waarVraag: "On which floor?",
     plekken: { kelder: "Basement", gelijkvloers: "Ground floor", verdieping: "Upper floor", zolder: "Attic" },
     plekNoot: { overstroming: "In a flood, the water comes in from below.", dak: "With a roof leak, the water comes in under the roof.", bluswater: "Firefighting water comes in through the windows, not in the cellar." },

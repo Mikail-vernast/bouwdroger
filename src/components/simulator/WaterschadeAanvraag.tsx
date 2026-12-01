@@ -25,8 +25,13 @@ import { GrootteIcoon, HerstelIcoon, NatIcoon, OmvangIcoon, SchimmelIcoon, Verdi
  * Alles wat de bezoeker invulde blijft staan als verzenden mislukt (zoals in V3Cta).
  */
 
-type Scherm = 0 | 1 | 2 | 3 | 4;
-const AANTAL_SCHERMEN = 4;
+/*
+  One question group per screen: the cause, where it is wet, how it stands now (water,
+  repair), what is wet, then address and contact. Screen 6 is the thank-you.
+*/
+type Scherm = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+const AANTAL_SCHERMEN = 6;
+const LAATSTE_VRAAG = 5;
 
 const LEEG: Antwoorden = {
   oorzaak: null,
@@ -96,12 +101,14 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig }: Pr
     (e: ChangeEvent<HTMLInputElement>) => zet(k, masker ? masker(e.target.value) : e.target.value);
 
   /* Per scherm wat minstens nodig is om verder te mogen. */
-  const klaar: Record<0 | 1 | 2 | 3, boolean> = {
+  const klaar: Record<0 | 1 | 2 | 3 | 4 | 5, boolean> = {
     0: !!a.oorzaak,
-    1: a.plekken.length > 0 && !!a.omvang && (a.omvang === "verdieping" || !!a.grootte) && a.nat.length > 0 && !!a.waterStaat && (!heeftHerstel(a.oorzaak) || !!a.hersteld) && !!a.sinds,
-    2: a.postcode.trim().length > 3 && a.gemeente.trim().length > 1 && !!a.levering && !!a.verzekering && !!a.stroom,
+    1: a.plekken.length > 0 && !!a.omvang && (a.omvang === "verdieping" || !!a.grootte),
+    2: !!a.waterStaat && (!heeftHerstel(a.oorzaak) || !!a.hersteld),
+    3: a.nat.length > 0 && !!a.sinds,
+    4: a.postcode.trim().length > 3 && a.gemeente.trim().length > 1 && !!a.levering && !!a.verzekering && !!a.stroom,
     // Telefoon is hier verplicht: bij waterschade bellen we terug. Mail eist het portaal.
-    3: a.voornaam.trim().length > 1 && a.achternaam.trim().length > 1 && a.telefoon.replace(/\D/g, "").length >= 9 && isValidEmail(a.email),
+    5: a.voornaam.trim().length > 1 && a.achternaam.trim().length > 1 && a.telefoon.replace(/\D/g, "").length >= 9 && isValidEmail(a.email),
   };
 
   const fotosErbij = (e: ChangeEvent<HTMLInputElement>) => {
@@ -142,7 +149,7 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig }: Pr
         setFout((taal === "nl" ? data.error : undefined) ?? t.fout(CONTACT.phoneLocal));
         return;
       }
-      setScherm(4);
+      setScherm(6);
     } catch {
       setFout(t.fout(CONTACT.phoneLocal));
     } finally {
@@ -163,9 +170,9 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig }: Pr
   };
 
   const terug = () => (scherm === 0 ? onTerug() : setScherm((s) => (s - 1) as Scherm));
-  const verder = () => (scherm === 3 ? void verstuur() : setScherm((s) => (s + 1) as Scherm));
+  const verder = () => (scherm === LAATSTE_VRAAG ? void verstuur() : setScherm((s) => (s + 1) as Scherm));
 
-  if (scherm === 4) {
+  if (scherm === 6) {
     return (
       <>
         <div className="ds-body ds-ws" key="klaar">
@@ -243,7 +250,7 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig }: Pr
         {scherm === 0 && (
           <>
             <h2>{t.s0Kop}</h2>
-            <div className="ds-kaart">
+            <div>
               <div className="ds-wsfotos" role="radiogroup" aria-label={t.s0Kop}>
                 {(Object.keys(OORZAAK_FOTO) as (keyof typeof OORZAAK_FOTO)[]).map((k) => (
                   <button key={k} type="button" role="radio" aria-checked={a.oorzaak === k} className={`ds-wsfoto${a.oorzaak === k ? " on" : ""}`} onClick={() => kiesOorzaak(k)}>
@@ -269,7 +276,9 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig }: Pr
               <div className="ds-kaart-kop">{t.waarVraag}</div>
               {tegels(t.plekken, (k) => a.plekken.includes(k), (k) => wissel("plekken", k), t.waarVraag, (k) => <VerdiepIcoon laag={k} />, "vier", true, undefined, (k) => !kanOp(a.oorzaak, k))}
               {a.oorzaak && t.plekNoot[a.oorzaak] && <p className="ds-ws-noot">{t.plekNoot[a.oorzaak]}</p>}
-              <div className="ds-kaart-kop ds-ws-sub">{t.omvangVraag}</div>
+            </div>
+            <div className="ds-kaart">
+              <div className="ds-kaart-kop">{t.omvangVraag}</div>
               {tegels(t.omvang, (k) => a.omvang === k, (k) => zet("omvang", k), t.omvangVraag, (k) => <OmvangIcoon omvang={k} />, "vier")}
               {a.omvang && a.omvang !== "verdieping" && (
                 <>
@@ -278,15 +287,17 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig }: Pr
                 </>
               )}
             </div>
-            {/* First whether water still stands (that decides a pump), then what it soaked. */}
+          </>
+        )}
+
+        {/* First whether water still stands (that decides a pump), then whether the cause is fixed. */}
+        {scherm === 2 && (
+          <>
+            <h2>{t.toestandKop}</h2>
             <div className="ds-kaart">
               <div className="ds-kaart-kop">{t.waterStaatVraag}</div>
               {tegels(t.jaNee, (k) => a.waterStaat === k, (k) => zet("waterStaat", k), t.waterStaatVraag, (k) => <WaterStaatIcoon staat={k} />, "twee", false, t.waterStaatSub)}
               {a.waterStaat === "ja" && <p className="ds-ws-tip ds-ws-tip--in">{t.waterStaatTip}</p>}
-            </div>
-            <div className="ds-kaart">
-              <div className="ds-kaart-kop">{t.natVraag}</div>
-              {tegels(t.natKort, (k) => a.nat.includes(k), (k) => wissel("nat", k), t.natVraag, (k) => <NatIcoon wat={k} />, "vier", true, t.natSub)}
             </div>
             {heeftHerstel(a.oorzaak) && (
               <div className="ds-kaart">
@@ -295,6 +306,15 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig }: Pr
                 {a.hersteld === "nee" && <p className="ds-ws-tip ds-ws-tip--in">{t.hersteldTip}</p>}
               </div>
             )}
+          </>
+        )}
+
+        {scherm === 3 && (
+          <>
+            <h2>{t.natVraag}</h2>
+            <div className="ds-kaart">
+              {tegels(t.natKort, (k) => a.nat.includes(k), (k) => wissel("nat", k), t.natVraag, (k) => <NatIcoon wat={k} />, "vier", true, t.natSub)}
+            </div>
             <div className="ds-kaart">
               <div className="ds-kaart-kop">{t.sindsVraag}</div>
               {keuzes(t.sindsOpties, a.sinds, (k) => zet("sinds", k), t.sindsVraag)}
@@ -308,7 +328,7 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig }: Pr
           </>
         )}
 
-        {scherm === 2 && (
+        {scherm === 4 && (
           <>
             <h2>{t.s2Kop}</h2>
             <div className="ds-kaart ds-ws-velden">
@@ -344,7 +364,7 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig }: Pr
           </>
         )}
 
-        {scherm === 3 && (
+        {scherm === 5 && (
           <>
             <h2>{t.s3Kop}</h2>
             <p className="ds-sub">{t.s3Sub}</p>
@@ -376,7 +396,7 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig }: Pr
           ))}
         </ol>
         <button type="button" className="ds-next" disabled={!klaar[scherm] || bezig} onClick={verder}>
-          {scherm === 3 ? (bezig ? t.bezig : t.verstuur) : t.volgende}
+          {scherm === LAATSTE_VRAAG ? (bezig ? t.bezig : t.verstuur) : t.volgende}
         </button>
       </div>
     </>
