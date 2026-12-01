@@ -340,10 +340,12 @@ void main() {
   if (uBinnen < 0.5 && natGebied < 0.0) discard;
   // Outside, the ground rises towards the edge of the area: on the drive over a longer stretch,
   // so the water there gets shallow and see-through before it ends.
-  float rand = uBinnen < 0.5 ? ssOm(0.0, oprit > max(rondOfStraat, zij) ? 1.1 : 0.5, gebied) : 0.0;
+  float rand = uBinnen < 0.5 ? ssOm(0.0, 0.5, gebied) : 0.0;
   // The street and the front gardens are lowest; round and behind the house it gets higher.
   float hoogte = uBinnen < 0.5
-    ? clamp((uHuis.w + 2.0 - p.y) / 6.0, 0.0, 1.0) * 0.45 + bobbel * 0.45 + fijn + rand * 1.6
+    // The drive is paved and slopes to the street: it lies lower than the garden beside it, so the
+    // water runs onto it early and stays there, not only at the very peak.
+    ? clamp((uHuis.w + 2.0 - p.y) / 6.0, 0.0, 1.0) * 0.45 + bobbel * 0.45 + fijn + rand * 1.6 - 0.22 * smoothstep(0.2, 0.9, oprit)
     : length(p - uDeur) / max(uHuis.z, uHuis.w) * 0.85 + bobbel * 0.4 + fijn;
   float diep = uPeil - hoogte;
   // Outside the water arrives as a front rolling over the street towards the house, with a
