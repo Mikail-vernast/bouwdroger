@@ -324,12 +324,23 @@ void main() {
   // The drive itself (a free right side only: uRond reaches past the facade), 3 m wide and
   // running to the back of the house. Further back the neighbour hides it, so the same
   // diagonal cuts it off, but later: the drive lies nearer the house than the neighbour does.
-  float oprit = uRond.z > uHuis.z + 0.5
-    ? min(binnenIn(p, vec4(uHuis.z - 0.1, uHuis.y + 0.8, uHuis.z + 3.6, uHuis.w + 3.0)), ((p.y - uHuis.w) - (p.x - uHuis.z) + 6.0 + bobbel * 2.5) * 0.7)
-    : -1.0;
+  // Its edge meanders over the pavers instead of following the box, and beyond it a strip of
+  // pavers is wet without standing water, so the flood thins out instead of stopping at a line.
+  bool vrijRechts = uRond.z > uHuis.z + 0.5;
+  // Only the outer edges (towards the neighbour, and where it hides the drive) meander: along
+  // the facade the drive meets the water round the house, and noise there would leave dry holes.
+  float opRuw = vrijRechts ? (ruis(p * 1.9 + 2.3) - 0.5) * 1.1 : 0.0;
+  float opDiag = ((p.y - uHuis.w) - (p.x - uHuis.z) + 5.7 + bobbel * 2.5 + opRuw * 1.4) * 0.7;
+  float opRechts = (uHuis.z + 3.6 - p.x) + bobbel * 1.4 + opRuw + fijn * 4.0;
+  float opBox = min(opRechts, min(p.x - uHuis.z + 0.1, min(p.y - uHuis.y - 0.8, uHuis.w + 3.0 - p.y)));
+  float oprit = vrijRechts ? min(opBox, opDiag) : -1.0;
   float gebied = max(max(rondOfStraat, zij), oprit);
-  if (uBinnen < 0.5 && gebied < 0.0) discard;
-  float rand = uBinnen < 0.5 ? ssOm(0.0, 0.5, gebied) : 0.0;
+  /** Where the ground may be wet: the water's area, plus a fringe along the drive. */
+  float natGebied = max(gebied, vrijRechts ? min(opBox + 1.3, opDiag) : -1.0);
+  if (uBinnen < 0.5 && natGebied < 0.0) discard;
+  // Outside, the ground rises towards the edge of the area: on the drive over a longer stretch,
+  // so the water there gets shallow and see-through before it ends.
+  float rand = uBinnen < 0.5 ? ssOm(0.0, oprit > max(rondOfStraat, zij) ? 1.1 : 0.5, gebied) : 0.0;
   // The street and the front gardens are lowest; round and behind the house it gets higher.
   float hoogte = uBinnen < 0.5
     ? clamp((uHuis.w + 2.0 - p.y) / 6.0, 0.0, 1.0) * 0.45 + bobbel * 0.45 + fijn + rand * 1.6
@@ -339,14 +350,15 @@ void main() {
   // ragged, foaming edge; behind it the level decides (so it drains from the high ground first).
   float voor = uBinnen < 0.5 ? (uHuis.w + 14.0 - p.y) - uReik * uLoop + bobbel * 2.2 + fijn * 6.0 : -1.0;
   float bereikt = ssOm(-0.35, 0.05, voor);
-  float water = smoothstep(-0.015, 0.02, diep) * bereikt;
+  float water = smoothstep(-0.015, 0.02, diep) * bereikt * (uBinnen < 0.5 ? smoothstep(-0.05, 0.25, gebied) : 1.0);
   float geweest = smoothstep(-0.06, 0.06, uMax - hoogte) * bereikt;
   // Inside, once the water has drained, it stays behind in shallow puddles in the dips.
   if (uBinnen > 0.5) water = max(water, smoothstep(0.17 + uWeg * 0.3, 0.26 + uWeg * 0.3, -bobbel - fijn) * geweest * smoothstep(0.1, 0.4, uMax - uPeil) * 0.75 * (1.0 - uWeg));
   float regenNat = uBinnen < 0.5 ? uNat * (1.0 - rand) : 0.0;
   // Where the flood stood the ground is soaked; rain alone only darkens it a little.
   float nat = max(geweest, regenNat * 0.55);
-  if (uBinnen < 0.5) nat *= smoothstep(0.0, 1.0, gebied) * (1.0 - uDroog);
+  // The wet fringe beside the drive darkens less the further it is from the water.
+  if (uBinnen < 0.5) nat = max(nat * smoothstep(0.0, 1.0, gebied), max(uNat, step(0.0, uMax) * 0.7) * 0.6 * smoothstep(0.0, 1.3, natGebied) * step(gebied, 0.0)) * (1.0 - uDroog);
   if (water <= 0.001 && nat <= 0.01) discard;
 
   // Wet ground: darker, with a faint sky sheen. A brown line of silt where the water stood highest.
@@ -418,7 +430,7 @@ void main() {
   float plukken = smoothstep(0.4 - tegenMuur * 0.15, 0.75, klein * 0.6 + golf * 0.4);
   float schuimVoor = smoothstep(-1.2, -0.15, voor) * (0.6 + plukken * 0.6);
   float schuim = plukken * (tegenMuur * 0.85 + ssOm(0.0, 0.12, diep) * 0.6) * smoothstep(0.0, 0.05, diep) + schuimVoor;
-  schuim = clamp(max(schuim, kant * 0.6), 0.0, 1.0);
+  schuim = clamp(max(schuim, kant * (uBinnen < 0.5 ? 0.25 : 0.6)), 0.0, 1.0);
   kleur = mix(kleur, vec3(0.82, 0.79, 0.70), schuim * 0.8);
   if (uBinnen > 0.5) {
     // Rings running out from the door while the water pours in, dying out as it spreads;
@@ -428,10 +440,12 @@ void main() {
     kleur = mix(kleur, vec3(0.62, 0.6, 0.55), golven * 0.35);
     kleur = mix(kleur, vec3(0.82, 0.79, 0.70), ssOm(0.4, 1.6, r) * plukken * 0.8 * water);
   }
-  float waterA = water * mix(0.4, uBinnen < 0.5 ? 0.92 : 0.9, smoothstep(0.0, uBinnen < 0.5 ? 0.18 : 0.1, diep));
-  // In the drive the parked car is part of the flat picture: thinner water there, so it
-  // stands in the flood instead of vanishing under it.
-  if (uBinnen < 0.5) waterA *= 1.0 - 0.45 * smoothstep(0.0, 0.6, zij) * ssOm(0.0, 0.6, rondOfStraat);
+  // Outside the edge is a thin, see-through film over the ground before it turns to mud. (The
+  // parked car needs no thinner water any more: the water is drawn under the street's front
+  // layer, OverstromingEffect.)
+  float waterA = water * (uBinnen < 0.5
+    ? mix(0.18, 0.92, smoothstep(0.0, 0.32, diep))
+    : mix(0.4, 0.9, smoothstep(0.0, 0.1, diep)));
 
   float a = waterA + natA * (1.0 - waterA);
   vec3 c = (kleur * waterA + natKleur * natA * (1.0 - waterA)) / max(a, 1e-3);
