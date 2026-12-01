@@ -352,7 +352,8 @@ export default function OverstromingEffect({ reduced, droog, muren: murenNat, om
     <>
       {/* Above the street's foreground plate (renderOrder 8, no depth test), or it paints over the rain. */}
       <mesh ref={regenRef} geometry={regen.geo} material={regen.mat} frustumCulled={false} renderOrder={10} />
-      <mesh ref={buitenRef} rotation={[-Math.PI / 2, 0, 0]} material={vloed.buiten} renderOrder={9}
+      {/* Below that plate: the car on the drive, the hedge and the lamp post stand in the water, not under it. */}
+      <mesh ref={buitenRef} rotation={[-Math.PI / 2, 0, 0]} material={vloed.buiten} renderOrder={7}
         position={[vlak.cx, 0, vlak.cz]}>
         <planeGeometry args={[vlak.bx, vlak.bz]} />
       </mesh>

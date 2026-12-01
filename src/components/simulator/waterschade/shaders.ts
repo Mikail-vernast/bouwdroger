@@ -321,7 +321,13 @@ void main() {
   // The drive on the right, between the house and the neighbour: the neighbour stands nearer
   // the camera and hides the ground behind it along the view, so the edge runs diagonally.
   float zij = min(binnenIn(p, vec4(uHuis.z, uHuis.w - 7.0, uHuis.z + 8.0, uHuis.w + 3.0)), ((p.y - uHuis.w) - (p.x - uHuis.z) + 4.5 + bobbel * 2.5) * 0.7);
-  float gebied = max(rondOfStraat, zij);
+  // The drive itself (a free right side only: uRond reaches past the facade), 3 m wide and
+  // running to the back of the house. Further back the neighbour hides it, so the same
+  // diagonal cuts it off, but later: the drive lies nearer the house than the neighbour does.
+  float oprit = uRond.z > uHuis.z + 0.5
+    ? min(binnenIn(p, vec4(uHuis.z - 0.1, uHuis.y + 0.8, uHuis.z + 3.6, uHuis.w + 3.0)), ((p.y - uHuis.w) - (p.x - uHuis.z) + 6.0 + bobbel * 2.5) * 0.7)
+    : -1.0;
+  float gebied = max(max(rondOfStraat, zij), oprit);
   if (uBinnen < 0.5 && gebied < 0.0) discard;
   float rand = uBinnen < 0.5 ? ssOm(0.0, 0.5, gebied) : 0.0;
   // The street and the front gardens are lowest; round and behind the house it gets higher.
