@@ -1,17 +1,16 @@
 import { useEffect, useMemo } from "react";
 import { useFrame, useLoader } from "@react-three/fiber";
 import { MeshStandardMaterial, RepeatWrapping, SRGBColorSpace, type Texture, TextureLoader } from "three";
-import { FH, HC, SLAB, T } from "../maten";
-import { GREPPEL, KELDER, KOKER, kelderRaam, kelderTrap } from "../kelder";
+import { FH, SLAB, T } from "../maten";
+import { KELDER, KOKER, kelderRaam, kelderTrap } from "../kelder";
 import type { Hoek } from "../types";
 import type { Raam, Trap } from "../woning";
 import { KELDER_TEXTUUR, TEXTUUR } from "./bestanden";
 import { Bouwer, muurMinGaten } from "./geo";
 
 /*
-  The cellar, opened up like the storeys above it: the walls nearest the camera cut at the
-  same height (HC), the far ones up to the ground, standing in a block of soil drawn in
-  section. Built after the damp simulator's cellar render (Vernast: kelder_scene.py): red
+  The cellar, open at the top: the house above it lifted away, all four walls up to the ground
+  (kelder.ts: why there is no trench in front of the near ones). Built after the damp simulator's cellar render (Vernast: kelder_scene.py): red
   brick inside, a concrete floor on a layer of soil, light concrete wall heads, a massive
   concrete stair with a steel rail, and grass on the soil behind the far walls.
 
@@ -23,7 +22,7 @@ import { Bouwer, muurMinGaten } from "./geo";
 const MARGE = 1.0;
 const ONDER = 0.6;
 /** A massive stair: as many steps as the house's own stair, as high as one storey. */
-const TREDEN = 13;
+const TREDEN = 12;
 
 const ZONDER_SCHADUW = new Set(["leuning", "glas", "rooster"]);
 /** The light well in front of the cellar window: how far it reaches out, and its wall. */
@@ -41,14 +40,13 @@ function tegel(t: Texture, pw: number, ph: number): Texture {
 
 function bouwKelder(w: number, l: number, hoek: Hoek, trap: Trap, raam: Raam) {
   const B = new Bouwer();
-  const yb = KELDER * FH, yf = yb + SLAB, snede = yf + HC;
+  const yb = KELDER * FH, yf = yb + SLAB;
   const voorNabij = hoek.kant === "voor", rechtsNabij = hoek.zij === "rechts";
 
-  // The soil: a layer under the slab over the whole block, and full height beyond the far walls.
-  // On the near sides the soil stops at the far end of the trench (kelder.ts: GREPPEL), where
-  // the street's ground takes over: its cut ends show at the ends of the trench.
-  const x0 = rechtsNabij ? -T - MARGE : -T - GREPPEL, x1 = rechtsNabij ? w + T + GREPPEL : w + T + MARGE;
-  const z0 = voorNabij ? -T - MARGE : -T - GREPPEL, z1 = voorNabij ? l + T + GREPPEL : l + T + MARGE;
+  // The soil: a layer under the slab, and full height beyond the far walls. On the near sides
+  // the street's own ground (straat.tsx) runs up to the walls.
+  const x0 = rechtsNabij ? -T - MARGE : -T, x1 = rechtsNabij ? w + T : w + T + MARGE;
+  const z0 = voorNabij ? -T - MARGE : -T, z1 = voorNabij ? l + T : l + T + MARGE;
   B.blok("grond", x0, x1, yb - ONDER, yb, z0, z1);
   if (rechtsNabij) B.blok("grond", x0, -T, yb, 0, z0, z1, { boven: "gras" });
   else B.blok("grond", w + T, x1, yb, 0, z0, z1, { boven: "gras" });
@@ -72,11 +70,11 @@ function bouwKelder(w: number, l: number, hoek: Hoek, trap: Trap, raam: Raam) {
   // The floor slab, its cut ends showing on the near sides.
   B.blok("beton", -T, w + T, yb, yf, -T, l + T, { boven: "vloer" });
 
-  // The walls. A corner column stands full height when a far wall meets it, so the cut
-  // never runs into a far wall; the near corner is cut with both near walls.
+  // The walls, all up to the ground with a light concrete head: an open cellar in the ground
+  // (kelder.ts), not a section. The near ones hide the floor just behind them, as in reality.
   const linksVer = rechtsNabij, rechtsVer = !rechtsNabij, achterVer = voorNabij, voorVer = !voorNabij;
-  const top = (ver: boolean) => (ver ? 0 : snede);
-  const kop = (ver: boolean) => ({ boven: ver ? "rand" : "snede" });
+  const top = (_ver: boolean) => 0;
+  const kop = (_ver: boolean) => ({ boven: "rand" });
   for (const [ver, za, zb] of [[achterVer, -T, 0], [voorVer, l, l + T]] as const) {
     const xa = !ver && linksVer ? 0 : -T, xb = !ver && rechtsVer ? w : w + T;
     const gat = za < 0 ? [{ a0: raam.van, a1: raam.tot, b0: ry0, b1: ry1 }] : [];
@@ -102,30 +100,61 @@ function bouwKelder(w: number, l: number, hoek: Hoek, trap: Trap, raam: Raam) {
     B.blok("baksteen", xa, xb, yf, top(ver), za, zb, kop(ver));
   }
 
-  // The stair: massive concrete steps up to the ground floor, with a rail on the open side.
-  const op = FH / TREDEN, aan = trap.w / TREDEN, r = trap.richting;
+  // The stair: concrete steps on a sloping slab (open underneath, as a cast stair is), against
+  // the back wall and climbing to the side wall, its top tread level with the ground. Lighter
+  // treads with a dark steel nosing make each step read; a steel rail on the open side, a
+  // handrail on brackets along the wall.
+  const op = -yf / TREDEN, aan = trap.w / TREDEN, r = trap.richting;
   const tz0 = trap.z, tz1 = trap.z + trap.l;
+  // Distance climbed from the foot, along the run: the foot is at the high-x end when r < 0.
+  const voetX = r > 0 ? trap.x : trap.x + trap.w;
+  const langs = (x: number) => (x - voetX) * r;
+  const xOp = (d: number) => voetX + d * r;
+  const lo = (x0: number, x1: number): [number, number] => [Math.min(x0, x1), Math.max(x0, x1)];
   for (let i = 0; i < TREDEN; i++) {
-    const hoog = Math.min(yf + op * (i + 1), 0);
-    const [a, b] = r > 0 ? [trap.x + aan * i, trap.x + aan * (i + 1)] : [trap.x + trap.w - aan * (i + 1), trap.x + trap.w - aan * i];
-    B.blok("trede", a, b, yf, hoog, tz0, tz1);
+    const [a, b] = lo(xOp(aan * i), xOp(aan * (i + 1)));
+    const top = yf + op * (i + 1);
+    B.blok("stootbord", a, b, top - op, top, tz0, tz1, { boven: "trede" });
+    // The nosing: a dark steel strip along the front edge of the tread.
+    const [n0, n1] = lo(xOp(aan * i), xOp(aan * i + 0.045));
+    B.blok("neus", n0, n1, top - 0.012, top + 0.006, tz0, tz1);
   }
+  // The slab under the steps: its top runs through the inner corners of the steps, 16 cm thick
+  // square to the pitch, from where its underside leaves the floor up to the side wall.
+  const helling = op / aan, dik = 0.16 * Math.sqrt(1 + helling * helling);
+  const hoek0 = (d: number) => yf + d * helling;
+  const dS = dik / helling, dT = trap.w;
+  const p = (d: number, y: number, z: number): [number, number, number] => [xOp(d), y, z];
+  const [eersteD, laatsteD] = r > 0 ? [dS, dT] : [dT, dS];
+  B.hexa("stootbord", [
+    p(eersteD, hoek0(eersteD) - dik, tz0), p(laatsteD, hoek0(laatsteD) - dik, tz0), p(laatsteD, hoek0(laatsteD) - dik, tz1), p(eersteD, hoek0(eersteD) - dik, tz1),
+    p(eersteD, hoek0(eersteD), tz0), p(laatsteD, hoek0(laatsteD), tz0), p(laatsteD, hoek0(laatsteD), tz1), p(eersteD, hoek0(eersteD), tz1),
+  ].map(([x, y, z]) => [x, Math.max(y, yf), z] as [number, number, number]), { boven: "stootbord", onder: "stootbord" });
+
+  // The rail, 90 cm over the nosings, up to where it would rise above the ground: there a newel
+  // post ends it. Balusters on every other step, a mid rail halfway.
   const tegenAchter = tz0 < l - tz1;
-  const [rz0, rz1] = tegenAchter ? [tz1 - 0.06, tz1 - 0.03] : [tz0 + 0.03, tz0 + 0.06];
-  const neus = (x: number) => yf + ((r > 0 ? x - trap.x : trap.x + trap.w - x) / trap.w) * FH;
-  const lh = 0.9, xa = trap.x, xb = trap.x + trap.w;
-  const knip = (y: number) => Math.min(y, 0.05);
-  B.hexa("leuning", [
-    [xa, knip(neus(xa) + lh), rz0], [xb, knip(neus(xb) + lh), rz0], [xb, knip(neus(xb) + lh), rz1], [xa, knip(neus(xa) + lh), rz1],
-    [xa, knip(neus(xa) + lh) + 0.04, rz0], [xb, knip(neus(xb) + lh) + 0.04, rz0], [xb, knip(neus(xb) + lh) + 0.04, rz1], [xa, knip(neus(xa) + lh) + 0.04, rz1],
-  ]);
-  for (let i = 1; i < TREDEN; i += 3) {
-    const x = r > 0 ? trap.x + aan * (i + 0.5) : trap.x + trap.w - aan * (i + 0.5);
-    const voet = Math.min(yf + op * (i + 1), 0);
-    if (voet >= -0.05) continue;
-    B.blok("leuning", x - 0.015, x + 0.015, voet, knip(neus(x) + lh), rz0, rz1);
+  const zR = tegenAchter ? tz1 - 0.05 : tz0 + 0.05, zW = tegenAchter ? tz0 + 0.07 : tz1 - 0.07;
+  const lh = 0.9, neusY = (d: number) => yf + d * helling;
+  const dEind = Math.min(dT - aan * 0.5, (-lh - 0.03 - yf) / helling);
+  const dBegin = aan * 0.5;
+  B.cilinder("leuning", [xOp(dBegin), neusY(dBegin) + lh, zR], [xOp(dEind), neusY(dEind) + lh, zR], 0.024, 12);
+  B.cilinder("leuning", [xOp(dBegin), neusY(dBegin) + lh * 0.5, zR], [xOp(dEind), neusY(dEind) + lh * 0.5, zR], 0.013, 10);
+  for (let i = 0; i < TREDEN; i += 2) {
+    const d = aan * (i + 0.5);
+    if (d > dEind + 1e-3) break;
+    const dik2 = i === 0 ? 0.03 : 0.013;
+    B.cilinder("leuning", [xOp(d), yf + op * (i + 1), zR], [xOp(d), neusY(d) + lh, zR], dik2, 10);
   }
-  inrichten(B, w, l, hoek, trap, yf);
+  B.cilinder("leuning", [xOp(dEind), neusY(dEind) + op, zR], [xOp(dEind), neusY(dEind) + lh + 0.04, zR], 0.03, 12);
+  // The handrail along the wall, on three brackets.
+  const dWEind = Math.min(dT - aan, (-lh - yf) / helling);
+  B.cilinder("leuning", [xOp(aan), neusY(aan) + lh, zW], [xOp(dWEind), neusY(dWEind) + lh, zW], 0.02, 10);
+  for (const f of [0.15, 0.5, 0.85]) {
+    const d = aan + (dWEind - aan) * f, y = neusY(d) + lh - 0.02;
+    B.blok("leuning", xOp(d) - 0.012, xOp(d) + 0.012, y - 0.03, y, Math.min(zW, tz0 + 0.001), Math.max(zW, tz0 + 0.001));
+  }
+  inrichten(B, w, l, hoek, trap, raam, yf);
   return B.bouw();
 }
 
@@ -225,7 +254,7 @@ const STUKKEN = [REK, WERKBANK, KETEL, DIEPVRIES, WIJNREK, DOZEN];
  * the cut would slice them), clear of the stair and its foot, and out of the far corners,
  * where the mould shows. Each piece takes the free spot nearest the middle of its wall.
  */
-function inrichten(B: Bouwer, w: number, l: number, hoek: Hoek, trap: Trap, yf: number) {
+function plaatsStukken(w: number, l: number, hoek: Hoek, trap: Trap, raam: Raam) {
   const voorNabij = hoek.kant === "voor", rechtsNabij = hoek.zij === "rechts";
   const muren: Muur[] = [
     { as: "x", vast: 0, binnen: 1, lengte: w, ver: voorNabij },
@@ -241,8 +270,10 @@ function inrichten(B: Bouwer, w: number, l: number, hoek: Hoek, trap: Trap, yf: 
   const raakt = (a: Rechthoek, b: Rechthoek) => a.x0 < b.x1 && b.x0 < a.x1 && a.z0 < b.z1 && b.z0 < a.z1;
   // The stair, with room to walk round it, and a metre free at its foot.
   const voet = trap.richting > 0 ? { x0: trap.x - 1, x1: trap.x, z0: trap.z, z1: trap.z + trap.l } : { x0: trap.x + trap.w, x1: trap.x + trap.w + 1, z0: trap.z, z1: trap.z + trap.l };
-  const bezet: Rechthoek[] = [{ x0: trap.x - 0.25, x1: trap.x + trap.w + 0.25, z0: trap.z - 0.25, z1: trap.z + trap.l + 0.25 }, voet];
-  const rnd = toeval(7);
+  const bezet: Rechthoek[] = [{ x0: trap.x - 0.25, x1: trap.x + trap.w + 0.25, z0: trap.z - 0.25, z1: trap.z + trap.l + 0.25 }, voet,
+    // The window stays free: nothing tall in front of it, and the flood pours in there.
+    { x0: raam.van - 0.25, x1: raam.tot + 0.25, z0: -1, z1: 0.9 }];
+  const gekozen: { stuk: (typeof STUKKEN)[number]; m: Muur; u: number; vak: Rechthoek }[] = [];
   for (const stuk of STUKKEN) {
     let keus: { m: Muur; u: number } | null = null;
     for (const m of muren) {
@@ -260,6 +291,24 @@ function inrichten(B: Bouwer, w: number, l: number, hoek: Hoek, trap: Trap, yf: 
     if (!keus) continue;
     const { m, u } = keus;
     bezet.push(vak(m, u - 0.12, u + stuk.L + 0.12, 0, stuk.D + 0.1));
+    gekozen.push({ stuk, m, u, vak: vak(m, u, u + stuk.L, 0, stuk.D) });
+  }
+  return { gekozen, plek, vak };
+}
+
+/**
+ * The floor the cellar's contents stand on (x/z rectangles), for effects that must keep clear
+ * of them, like the water damage simulator's burst pipe.
+ */
+export function kelderBezet(w: number, l: number, hoek: Hoek, trappen: readonly Trap[]): { vak: Rechthoek }[] {
+  const trap = kelderTrap(trappen, w);
+  return plaatsStukken(w, l, hoek, trap, kelderRaam(trappen, w)).gekozen.map((g) => ({ vak: g.vak }));
+}
+
+function inrichten(B: Bouwer, w: number, l: number, hoek: Hoek, trap: Trap, raam: Raam, yf: number) {
+  const { gekozen, plek, vak } = plaatsStukken(w, l, hoek, trap, raam);
+  const rnd = toeval(7);
+  for (const { stuk, m, u } of gekozen) {
     const blok = (mat: string, u0: number, u1: number, n0: number, n1: number, y0: number, y1: number) => {
       const r = vak(m, u + u0, u + u1, n0, n1);
       B.blok(mat, r.x0, r.x1, yf + y0, yf + y1, r.z0, r.z1);
@@ -293,9 +342,10 @@ export default function Kelder3D({ w, l, hoek, trappen, straat }: Props) {
       ["beton", s("#d2cfc8", { map: beton })],
       ["vloer", s("#bdb9b1", { map: beton, roughness: 0.85 })],
       ["rand", s("#e6e3dc", { map: beton })],
-      ["trede", s("#cdcac3", { map: beton, roughness: 0.8 })],
+      ["trede", s("#d8d5ce", { map: beton, roughness: 0.8 })],
+      ["stootbord", s("#b4b0a8", { map: beton, roughness: 0.9 })],
+      ["neus", s("#4a4e53", { metalness: 0.6, roughness: 0.45 })],
       ["baksteen", s("#f3e2d8", { map: steen, bumpMap: steen, bumpScale: 1.2, roughness: 0.92 })],
-      ["snede", s("#2a2422", { roughness: 0.95 })],
       ["leuning", s("#55595e", { metalness: 0.6, roughness: 0.4 })],
       ["kader", s("#f4f1ec", { roughness: 0.32 })],
       ["glas", s("#33454f", { roughness: 0.05, metalness: 0.15, envMapIntensity: 2.4 })],
@@ -332,7 +382,7 @@ export default function Kelder3D({ w, l, hoek, trappen, straat }: Props) {
     if (Math.abs(g.opacity - o) > 0.001) { g.opacity = o; g.depthWrite = o > 0.5; }
   });
 
-  const trap = useMemo<Trap>(() => ({ ...kelderTrap(trappen, w), richting: hoek.zij === "rechts" ? -1 : 1 }), [trappen, w, hoek.zij]);
+  const trap = useMemo<Trap>(() => kelderTrap(trappen, w), [trappen, w]);
   const raam = useMemo(() => kelderRaam(trappen, w), [trappen, w]);
   const geos = useMemo(() => bouwKelder(w, l, hoek, trap, raam), [w, l, hoek, trap, raam]);
   useEffect(() => () => { for (const g of geos.values()) g.dispose(); }, [geos]);

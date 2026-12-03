@@ -15,7 +15,7 @@ import {
 } from "@/lib/droogSimulator";
 import type { DeviceKey } from "@/data/verhuur";
 import type { Materiaal } from "@/huis3d/materiaal";
-import { FH, H, HC, SLAB, T, TI, nokHoogte } from "@/huis3d/maten";
+import { FH, H, HC, SLAB, T, TI, dakVoet, muurHoogte, nokHoogte } from "@/huis3d/maten";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useTaal } from "@/i18n/useTaal";
 
@@ -282,7 +282,7 @@ export default function IsoHouse({
     : { top: "#e9e2d7", px: `url(#${uid}-bx)`, pz: `url(#${uid}-bz)`, stroke: "#00000022" };
   const vloerband = (v: number): BlokKleur => (v === 0 ? ARDUIN : { ...PLAAT, px: gevel.px, pz: gevel.pz, stroke: "#00000022" });
 
-  const daktop = lagen * FH;
+  const daktop = dakVoet(lagen, dak);
   const nok = nokHoogte(dak, l);
 
   // Camera: dicht = de hele woning, open = tot en met de actieve laag.
@@ -374,7 +374,7 @@ export default function IsoHouse({
     return (
       <g key={`dicht-${v}`}>
         <Blok x0={-T} x1={w + T} y0={yb} y1={yb + SLAB} z0={-T} z1={l + T} c={vloerband(v)} />
-        <Blok x0={-T} x1={w + T} y0={yb + SLAB} y1={yb + FH} z0={-T} z1={l + T} c={gevel} />
+        <Blok x0={-T} x1={w + T} y0={yb + SLAB} y1={yb + SLAB + muurHoogte(v, lagen, dak)} z0={-T} z1={l + T} c={gevel} />
         {ramenZ(yb + SLAB, v)}
         {ramenX(yb + SLAB, v)}
       </g>

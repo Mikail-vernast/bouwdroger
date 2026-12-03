@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, type MutableRefObject } from "react";
 import { useFrame, useLoader, useThree } from "@react-three/fiber";
-import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
+import type { GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { GlbLoader } from "../glb";
 import {
   BufferGeometry,
   MathUtils,
@@ -20,6 +21,7 @@ import {
   type Plane,
   RepeatWrapping,
   SRGBColorSpace,
+  type Material,
   type Texture,
   TextureLoader,
   Vector3,
@@ -32,7 +34,7 @@ import { type NatUniforms, natPatch } from "../nat";
 import { INTERIEUR } from "../bestanden";
 import { afwerkingVoor, type Afwerking, type Vloer } from "./palet";
 import { type LaagInrichting, type Manifest, richLaagIn, type Stuk } from "./plaatsing";
-import { valDiepte, valEinde, valPatch, valSleutel, valVolgorde } from "./val";
+import { valDiepte, valEinde, valPatch, valSleutels, valVolgorde } from "./val";
 import { useReducedMotion } from "../../useReducedMotion";
 
 /*
@@ -228,7 +230,7 @@ function blokOp(B: Bouwer, mat: string, z: Zijde, n0: number, n1: number, a0: nu
 }
 
 function bouwAfwerking(laag: Kamer[], openingen: Opening[], ramen: Raam[], trappen: Trap[], w: number, l: number, yf: number,
-  afw: Map<string, Afwerking>, ins: LaagInrichting, groepVan: ReadonlyMap<Stuk, string> = new Map()): Afwerkingen {
+  afw: Map<string, Afwerking>, ins: LaagInrichting, groepVan: ReadonlyMap<Stuk, string> = new Map(), gevelH = H): Afwerkingen {
   const vast = new Bouwer(), binnen = new Bouwer(), gevel = new Bouwer(), schaduw = new Bouwer();
   const gat = trappen.find((t) => !t.op);
   for (const k of laag) {
@@ -258,7 +260,8 @@ function bouwAfwerking(laag: Kamer[], openingen: Opening[], ramen: Raam[], trapp
       const kleur = accent === z.wand ? a.accent : a.muur;
       const mat = a.wandtegel ? "wandtegel" : "verf";
       groep.kleur = lin(a.wandtegel ? (accent === z.wand ? a.accent : "#ffffff") : kleur);
-      for (const r of muurMinGaten(z.a0, z.a1, 0, H, holes)) vlakOp(groep, mat, z, n, r.a0, r.a1, y + r.b0, y + r.b1);
+      // Langs een gevel tot de muurkop: op een zolder is dat het knieschot, daarboven begint het dak.
+      for (const r of muurMinGaten(z.a0, z.a1, 0, z.gevel ? gevelH : H, holes)) vlakOp(groep, mat, z, n, r.a0, r.a1, y + r.b0, y + r.b1);
       // Plint, behalve in deuropeningen en onder een raamdeur.
       vast.kleur = lin("#f4f1ec");
       const deuren = holes.filter((h) => h.b0 < 0.1).map((h) => ({ ...h, b0: 0, b1: 1 }));
@@ -361,6 +364,10 @@ interface Props {
   onMeubels?: (meubels: Meubel[]) => void;
   /** Furniture that fades away by group (IsoHouseProps.wijk). */
   wijk?: Wijk;
+  /** Height of the outside walls on this storey (maten.muurHoogte): lower on an attic. */
+  gevelHoogte?: number;
+  /** On an attic: the free height under the roof at depth z (maten.zolderHoogte). */
+  dakHoogte?: (z: number) => number;
 }
 
 export type { Meubel };
@@ -369,7 +376,7 @@ export type { Meubel };
 function meubelVan(st: Stuk, maat: ReadonlyMap<string, Manifest["objecten"][number]>): Meubel | null {
   if (st.wand) return null;
   const o = maat.get(st.naam);
-  if (st.vak) return { vak: st.vak, onder: 0, top: st.top, muur: o?.muur };
+  if (st.vak) return { vak: st.vak, onder: 0, top: st.top, muur: o?.muur, naam: st.naam, rot: st.rot };
   if (!o) return null;
   // A wall object (a counter, a sink, a hood) has its origin at its back, against the wall, and
   // its front (+Z) into the room; anything else is centred on its origin. Turned by `rot` about y.
@@ -382,7 +389,7 @@ function meubelVan(st: Stuk, maat: ReadonlyMap<string, Manifest["objecten"][numb
     x0 = Math.min(x0, x); x1 = Math.max(x1, x); zz0 = Math.min(zz0, z); zz1 = Math.max(zz1, z);
   }
   const onder = st.y + (o.boven ?? 0);
-  return { vak: { x0, x1, z0: zz0, z1: zz1 }, onder, top: Math.max(st.top, onder + o.h), muur: o.muur };
+  return { vak: { x0, x1, z0: zz0, z1: zz1 }, onder, top: Math.max(st.top, onder + o.h), muur: o.muur, naam: st.naam, rot: st.rot };
 }
 
 function meubelsVan(stukken: Stuk[], kit: Manifest): Meubel[] {
@@ -397,29 +404,35 @@ function meubelsVan(stukken: Stuk[], kit: Manifest): Meubel[] {
  */
 // eslint-disable-next-line react-refresh/only-export-components
 export function laadInterieurVooraf(): void {
-  useLoader.preload(GLTFLoader, INTERIEUR.glb);
+  useLoader.preload(GlbLoader, INTERIEUR.glb);
   useLoader.preload(FileLoader, INTERIEUR.manifest, (ld) => { (ld as FileLoader).setResponseType("json"); });
   useLoader.preload(TextureLoader, TEX_NAMEN.map((n) => INTERIEUR.tex[n]));
 }
 
+/** Marks a material as furniture (`userData.meubel`), for effects that tint furniture by place. */
+function meubel<M extends Material>(m: M): M {
+  m.userData.meubel = true;
+  return m;
+}
+
 export default function Interieur(props: Props) {
-  const { laag, kamers, openingen, ramen, trappen, w, l, act, binnenRef, inrichtingRef, snij, zicht, nat, onVakken, onMeubels, wijk } = props;
-  const gltf = useLoader(GLTFLoader, INTERIEUR.glb);
+  const { laag, kamers, openingen, ramen, trappen, w, l, act, binnenRef, inrichtingRef, snij, zicht, nat, onVakken, onMeubels, wijk, gevelHoogte = H, dakHoogte } = props;
+  const gltf = useLoader(GlbLoader, INTERIEUR.glb);
   const kit = useLoader(FileLoader, INTERIEUR.manifest, (ld) => ld.setResponseType("json")) as unknown as Manifest;
   const tex = useLoader(TextureLoader, TEX_NAMEN.map((n) => INTERIEUR.tex[n]));
   const yf = act * FH + SLAB;
 
   const afw = useMemo(() => afwerkingVoor(kamers), [kamers]);
   const ins = useMemo(
-    () => richLaagIn({ laag, openingen, ramen, trappen, w, l, kit, palet: (k) => afw.get(k.id)!.palet }),
-    [laag, openingen, ramen, trappen, w, l, kit, afw],
+    () => richLaagIn({ laag, openingen, ramen, trappen, w, l, kit, palet: (k) => afw.get(k.id)!.palet, dakHoogte }),
+    [laag, openingen, ramen, trappen, w, l, kit, afw, dakHoogte],
   );
   useEffect(() => onVakken?.(ins.vakken), [ins, onVakken]);
   useEffect(() => onMeubels?.(meubelsVan(ins.stukken, kit)), [ins, kit, onMeubels]);
 
   // Furniture that makes way goes into a merged mesh of its own per group, faded as one.
   const wijkGroep = wijk?.groep;
-  // Welke meubels er vorige keer stonden (valSleutel): enkel wat nieuw is, valt. De eerste
+  // Welke meubels er vorige keer stonden (valSleutels): enkel wat nieuw is, valt. De eerste
   // indeling valt helemaal: het huis gaat net open, en vroeger groeide alles dan uit de vloer.
   const vorigeSleutels = useRef<Set<string>>(new Set());
   const reduced = useReducedMotion();
@@ -441,7 +454,7 @@ export default function Interieur(props: Props) {
       else blijft.push(st);
     }
     const meubelStukken = ins.stukken.filter((s) => !s.wand);
-    const sleutels = new Set(meubelStukken.map(valSleutel));
+    const sleutels = new Set(valSleutels(meubelStukken).values());
     const val = !reduced ? valVolgorde(meubelStukken, vorigeSleutels.current) : new Map<Stuk, number>();
     return {
       sleutels,
@@ -449,9 +462,9 @@ export default function Interieur(props: Props) {
       meubels: voegSamen(blijft, prims, kit, yf, val),
       wijkend: new Map([...groepen].map(([g, st]) => [g, voegSamen(st, prims, kit, yf, val)])),
       deuren: voegSamen(ins.stukken.filter((s) => s.wand), prims, kit, 0),
-      afw: bouwAfwerking(laag, openingen, ramen, trappen, w, l, yf, afw, ins, groepVan),
+      afw: bouwAfwerking(laag, openingen, ramen, trappen, w, l, yf, afw, ins, groepVan, gevelHoogte),
     };
-  }, [gltf, kit, ins, laag, openingen, ramen, trappen, w, l, yf, afw, wijkGroep, reduced]);
+  }, [gltf, kit, ins, laag, openingen, ramen, trappen, w, l, yf, afw, wijkGroep, gevelHoogte, reduced]);
   useEffect(() => () => {
     for (const m of [geo.meubels, geo.deuren, geo.afw.vast, geo.afw.binnen, geo.afw.gevel, ...geo.wijkend.values()]) for (const g of m.values()) g.dispose();
     geo.afw.schaduw.dispose();
@@ -488,20 +501,28 @@ export default function Interieur(props: Props) {
     const onder = { verf: verf(), wandtegel: tegel() }, boven = { verf: verf(), wandtegel: tegel() };
     for (const m of Object.values(onder)) { m.clippingPlanes = [snij.onder]; natPatch(m, nat, "muur"); }
     for (const m of Object.values(boven)) { m.clippingPlanes = [snij.boven]; m.transparent = true; natPatch(m, nat, "muur"); }
-    const klassen = new Map(KLASSEN.map((k) => [k, valPatch(maakKlasse(k), valKlok)]));
+    // Tagged as furniture: an effect may mark it by where it stands (the soot of a fire, waterschade).
+    const klassen = new Map(KLASSEN.map((k) => [k, meubel(valPatch(maakKlasse(k), valKlok))]));
+    // Door frames are cut at the cut height like the walls, never squashed with them: squashed,
+    // a 2.17 m frame became a 0.9 m one whose head hung as a loose beam in the doorway.
+    const klassenSnij = new Map(KLASSEN.map((k) => {
+      const m = valPatch(maakKlasse(k), valKlok);
+      m.clippingPlanes = [snij.onder];
+      return [k, m];
+    }));
     const diepte = valDiepte(valKlok);
     const schaduw = new MeshBasicMaterial({ map: schaduwTextuur(), transparent: true, opacity: 0.42, depthWrite: false, color: "#000000" });
-    return { basis, onder, boven, klassen, schaduw, diepte, tex: Object.values(t) };
+    return { basis, onder, boven, klassen, klassenSnij, schaduw, diepte, tex: Object.values(t) };
   }, [tex, snij, nat, valKlok]);
   useEffect(() => () => {
-    for (const m of [...Object.values(mats.basis), ...Object.values(mats.onder), ...Object.values(mats.boven), ...mats.klassen.values(), mats.schaduw, mats.diepte]) m.dispose();
+    for (const m of [...Object.values(mats.basis), ...Object.values(mats.onder), ...Object.values(mats.boven), ...mats.klassen.values(), ...mats.klassenSnij.values(), mats.schaduw, mats.diepte]) m.dispose();
     for (const t of mats.tex) t.dispose();
   }, [mats]);
 
   // The fading groups get their own copies of the furniture materials, transparent.
   const wijkMats = useMemo(() => new Map([...geo.wijkend].map(([g, klassen]) => [g, new Map([...klassen.keys()].map((k) => {
     // Fresh rather than a clone: a clone does not carry the drop patch along.
-    const m = valPatch(maakKlasse(k), valKlok);
+    const m = meubel(valPatch(maakKlasse(k), valKlok));
     m.transparent = true;
     return [k, m];
   }))])), [geo, valKlok]);
@@ -580,7 +601,9 @@ export default function Interieur(props: Props) {
       ))}
       <group ref={binnen}>
         {[...geo.afw.binnen].map(([k, g]) => <mesh key={`b-${k}`} geometry={g} material={mats.basis[k]} receiveShadow />)}
-        {[...geo.deuren].map(([k, g]) => <mesh key={`d-${k}`} geometry={g} material={mats.klassen.get(k)} receiveShadow />)}
+      </group>
+      <group position={[0, yf, 0]}>
+        {[...geo.deuren].map(([k, g]) => <mesh key={`d-${k}`} geometry={g} material={mats.klassenSnij.get(k)} receiveShadow />)}
       </group>
       <mesh geometry={geo.afw.schaduw} material={mats.schaduw} renderOrder={1} />
       {[...geo.afw.schaduwWijk].map(([g, s]) => <mesh key={`ws-${g}`} geometry={s} material={wijkSchaduw.get(g)} renderOrder={1} />)}

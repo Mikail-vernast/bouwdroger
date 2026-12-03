@@ -21,14 +21,17 @@ export function kelderKamer(w: number, l: number): Kamer {
 const LOS_RUN = 3.2;
 
 /**
- * The cellar stair: under the ground floor's stair, climbing the same way, so you come up
- * under its high end, where there is headroom. A house of one storey has no stair: then
- * along the back wall, from the left.
+ * The cellar stair: against the back wall, from the left wall, climbing towards it (richting
+ * -1), so its foot faces the camera from the front right and it comes up in the corner, its top
+ * tread level with the ground. As long as the house's own stair, within limits, and short
+ * enough to leave the window a free stretch of the back wall. (Until 01-12-2026 it stood
+ * under the ground floor's stair, in the middle of the room: with the house lifted away that
+ * read as a block standing loose on the floor.)
  */
 export function kelderTrap(trappen: readonly Trap[], w: number): Trap {
   const boven = trappen.find((t) => t.verdieping === 0 && t.op);
-  if (boven) return { ...boven, verdieping: KELDER };
-  return { verdieping: KELDER, x: 0.3, z: 0, w: Math.min(LOS_RUN, w - 0.6), l: 0.9, op: true, richting: 1 };
+  const run = Math.max(2.6, Math.min(Math.max(boven?.w ?? LOS_RUN, LOS_RUN), 3.9, w - 2.2));
+  return { verdieping: KELDER, x: 0, z: 0, w: run, l: 0.95, op: true, richting: -1 };
 }
 
 /** The cellar window: 80 cm wide, just under the ground, in the back wall (the garden side). */
@@ -50,11 +53,14 @@ export function kelderRaam(trappen: readonly Trap[], w: number): Raam {
   return { verdieping: KELDER, gevel: "achter", van: mid - RAAM_B / 2, tot: mid + RAAM_B / 2, ...KELDERRAAM, soort: "raam", kamer: "kelder" };
 }
 
-/**
- * The trench in front of the near walls, in metres: wide enough to look over their cut (HC)
- * from the iso camera's height (35°) into the cellar. The street around covers the rest.
- */
-export const GREPPEL = 1.8;
+/*
+  No trench in front of the near walls (until 01-12-2026 there was one, 1.8 m wide, with the near
+  walls cut at HC): the street is a flat picture, and its front layer holds whatever stands in
+  front of the house, the neighbour's house beside the drive included. Over a trench that layer
+  had to fade, and the cellar then showed through the neighbour's roof, the car stood in the
+  trench, and its soil and dark rim read as a slab hanging over the street. The pit is the
+  cellar itself: walls up to the ground, and everything of the street stands in front of it.
+*/
 /** The light well, out from the back wall. */
 export const KOKER = 0.7;
 
@@ -64,11 +70,8 @@ export const KOKER = 0.7;
  * so it covers the cellar where it really lies in front of it.
  */
 export function kelderGaten(trappen: readonly Trap[], w: number, l: number, hoek: Hoek): Vak[] {
-  const voorNabij = hoek.kant === "voor", rechtsNabij = hoek.zij === "rechts";
-  const put: Vak = {
-    x0: rechtsNabij ? -T : -T - GREPPEL, x1: rechtsNabij ? w + T + GREPPEL : w + T,
-    z0: voorNabij ? -T : -T - GREPPEL, z1: voorNabij ? l + T + GREPPEL : l + T,
-  };
+  const voorNabij = hoek.kant === "voor";
+  const put: Vak = { x0: -T, x1: w + T, z0: -T, z1: l + T };
   if (!voorNabij) return [put];
   const r = kelderRaam(trappen, w);
   return [put, { x0: r.van - 0.12, x1: r.tot + 0.12, z0: -T - KOKER, z1: -T }];

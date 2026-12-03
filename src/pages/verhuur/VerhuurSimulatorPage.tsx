@@ -1,10 +1,15 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import PageMeta from "@/components/PageMeta";
 import IsoHouse from "@/components/simulator/IsoHouse";
 import IsoHouseAuto from "@/components/simulator/IsoHouseAuto";
 import WaterschadeAanvraag from "@/components/simulator/WaterschadeAanvraag";
-import type { Antwoorden as WsAntwoorden } from "@/components/simulator/WaterschadeAanvraag.copy";
+import { COPY as WS_COPY, type Antwoorden as WsAntwoorden } from "@/components/simulator/WaterschadeAanvraag.copy";
+import { BLUS_OPEN, DAK_OPEN, lekKamer, OVERSTROMING_OPEN } from "@/components/simulator/waterschade/plaatsing";
+import { passend, verdiepingVan, wsBreedte, wsScene, type Plek as WsPlek } from "@/components/simulator/waterschadeScene";
+
+// The cause animation lives in the 3D chunk (it pulls in three.js): only loaded once a cause is picked.
+const OorzaakEffect = lazy(() => import("@/components/simulator/waterschade/OorzaakEffect"));
 import { materiaalVoor } from "@/huis3d/materiaal";
 import { voorlaadToestellen } from "@/huis3d/3d/modellen";
 import { budget3D, heeftStraat, straatBeelden, voorlaad } from "@/huis3d/3d/bestanden";
@@ -22,6 +27,7 @@ import {
   maxKamers,
   maxKamersBijOppervlakte,
   MAX_VERDIEPINGEN,
+  BREEDTES,
   MIN_KAMERS,
   LAGEN_PER_FASE,
   WONING,
@@ -63,6 +69,19 @@ import "@/styles/verhuur.css";
 import "@/styles/verhuur-fixes.css";
 import "@/styles/droogsimulator.css";
 import { useFunnelMeting } from "@/hooks/useFunnelMeting";
+
+/** The ground floor of the water damage house: four rooms you can see wet, no toilet. */
+const WS_GELIJKVLOERS: Programma = { Leefruimte: 1, Keuken: 1, Bureau: 1, Slaapkamer: 1 };
+/**
+ * A converted attic by its number of rooms (the storage attic at the back counted, the landing
+ * not). On a narrow facade the study of five does not fit and is left out.
+ */
+const WS_ZOLDER_INGERICHT: Record<number, Programma> = {
+  2: { Zolder: 1, Slaapkamer: 1 },
+  3: { Zolder: 1, Slaapkamer: 1, Badkamer: 1 },
+  4: { Zolder: 1, Slaapkamer: 2, Badkamer: 1 },
+  5: { Zolder: 1, Slaapkamer: 2, Bureau: 1, Badkamer: 1 },
+};
 
 /*
   De simulator past altijd op één scherm onder de site-header — gsm, tablet en
@@ -189,9 +208,15 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   const STAPPEN = t.stappen;
   const [s, setS] = useState<State>(START);
   /** Wat de bezoeker bij waterschade aanvinkte: de natte verdiepingen kleuren in het 3D-huis. */
-  const [ws, setWs] = useState<Pick<WsAntwoorden, "plekken" | "nat"> | null>(null);
+  const [ws, setWs] = useState<Pick<WsAntwoorden, "plekken" | "nat" | "oorzaak" | "hersteld" | "waterStaat" | "omvang" | "grootte" | "kamers" | "m2" | "m2Gezet" | "zolder" | "zolderKamers" | "schimmel" | "sinds"> | null>(null);
   /** Telt op bij "naar het begin" na een verstuurde aanvraag: de aanvraag begint dan opnieuw. */
   const [wsRonde, setWsRonde] = useState(0);
+  /** Het scherm van de aanvraag: vanaf het adres (5) speelt de droogfilm in het huis. */
+  const [wsScherm, setWsScherm] = useState(0);
+  /** De ronde van de droogfilm: "opnieuw afspelen" telt op, en de film begint van voren. */
+  const [wsFilm, setWsFilm] = useState(1);
+  /** Wat de droogfilm neerzet, voor de samenvatting in het paneel. */
+  const [wsPlan, setWsPlan] = useState<{ drogers: number; ventilatoren: number; pomp: boolean } | null>(null);
   const [stap, setStap] = useState(0);
   // Marketing › Conversies in Vernast: de werfsimulator is de ingang van de huurflow
   // ("Bouwdroger huren — droogsimulator"). De waterschadesimulator eindigt op een
@@ -218,15 +243,22 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   // Bij waterschade is er geen woningvraag: het huis is een gewone halfopen woning, met een
   // zolder erbij als die nat is. De keuzes van de werf-flow blijven onaangeroerd.
   const wsPlekken = soort === "water" ? ws?.plekken ?? [] : [];
+  // Only the storeys that fit the cause count (waterschadeScene.ts): the form greys out the rest.
+  const wsPassend = soort === "water" ? passend(ws?.oorzaak ?? null, wsPlekken) : [];
   const huis: State = soort === "water"
-    ? { ...s, woning: "halfopen", dak: "zadeldak", verdiepingen: wsPlekken.includes("zolder") ? 3 : 2, kamers: [] }
+    ? { ...s, woning: "halfopen", dak: "zadeldak", verdiepingen: wsPassend.includes("zolder") ? 3 : 2, kamers: [] }
     : s;
   const antwoorden = volledig(huis, wat);
   const woning = antwoorden.woning;
   const lagen = antwoorden.verdiepingen;
   const dak = antwoorden.dak;
   // The floor area sets the facade width: a bigger house is drawn wider, not just labelled bigger.
-  const breedte = woningBreedte(woning, huis.size, lagen);
+  // Water damage: the wet m² sets it instead, so the slider grows the house and its rooms. Only
+  // once the visitor moved the slider: picking a number of rooms changes the estimate, and the
+  // house must not jump with it (Brent 01-12-2026).
+  // The attic is a storey on top, not a reason to draw the house narrower: the width is that of
+  // the house without it (woningBreedte spreads the area over the storeys; Brent 01-12-2026).
+  const breedte = soort === "water" && ws?.m2 && ws.m2Gezet ? wsBreedte(ws.m2, BREEDTES[woning]) : woningBreedte(woning, huis.size, soort === "water" ? 2 : lagen);
   // Bij de woningvraag de mini-straat van de andere types al ophalen, in de breedte waarop
   // een wissel uitkomt (kiesWoning zet de geschatte oppervlakte van dat type). Zonder dit
   // stond er na een wissel even geen straat, tot het beeld binnen was.
@@ -263,6 +295,12 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   const oppMax = maxKamersBijOppervlakte(huis.size, lagen);
   const maxPer = gevelMax.map((n) => Math.min(n, oppMax));
   const programma = (v: number) => {
+    // Water damage: four big rooms downstairs and no toilet. A wet toilet of 1 m² was counted as
+    // one of the wet rooms and could not be seen (Brent, 01-12-2026). Fits every halfopen width.
+    if (soort === "water" && v === 0) return WS_GELIJKVLOERS;
+    // A converted attic: rooms with walls under the roof, so a number of wet rooms means something.
+    // An open attic stays one room (Brent 01-12-2026).
+    if (soort === "water" && isZolder(v, lagen, dak)) return ws?.zolder === "ingericht" ? WS_ZOLDER_INGERICHT[Math.min(5, Math.max(2, ws.zolderKamers ?? 5))] : { Zolder: 1 };
     const p = huis.kamers[v] ?? standaardProgramma(woning, v, lagen, dak, breedte);
     return aantalKamers(p) > maxPer[v] ? programmaVan(laagSoort(woning, v, lagen, dak), maxPer[v], lagen) : p;
   };
@@ -307,6 +345,11 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
     // Ook in stap 2: zonder lagen (ruwbouw, ramen) springt die meteen naar het droogplan.
     if ((stap === 2 || stap === 3) && resultaat) voorlaadToestellen([...new Set(resultaat.items.map((it) => it.k))]);
   }, [stap, resultaat]);
+
+  // Waterschade: bij "wat is nat" al de toestellen van de droogfilm binnenhalen (die speelt vanaf het adres).
+  useEffect(() => {
+    if (soort === "water" && wsScherm >= 4) voorlaadToestellen(["small", "medium", "axiaal"]);
+  }, [soort, wsScherm]);
 
   // Toestellen per verdieping, één keer geteld: voor de film (plaatsen duurt zo lang
   // als de valpartijen), de teller en de verdiepingsknoppen.
@@ -453,33 +496,39 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   // Before a phase is chosen, neither answer is shown as picked.
   const verwarmd = s.verwarmt ?? (s.fase ? FASE[s.fase].verwarmtWaarschijnlijk : null);
 
-  const kop = [
-    { eyebrow: t.kop.stap1, titel: s.woning ? woningTekst(s.woning, taal).label : t.kop.welkeWoning },
-    {
-      // Na + of − toont de tekening één verdieping: zeg dan welke, anders weet je niet waar de kamer bijkwam.
-      eyebrow: toonPlan ? `${t.kop.stap2} · ${verdiepingNaam(verd, lagen, dak, taal)}` : t.kop.stap2,
-      titel: t.kop.lagenKamers(woningLagen(lagen, dak, t), totaalKamers),
-    },
-    { eyebrow: t.kop.stap3, titel: s.fase ? faseInTaal(s.fase, taal).label : t.kop.hoeVer },
-    { eyebrow: t.kop.stap4, titel: wat ? t.kop.nogNat(watTekst(wat, taal).label) : t.kop.watNat },
-    {
-      eyebrow: filmKlaar
-        ? t.kop.planKlaar
-        : t.kop.plan(filmSeg?.modus === "plaatsen" ? "plaatsen" : "drogen", verdiepingNaam(toonVerd, lagen, dak, taal)),
-      titel: !resultaat
-        ? t.kop.maatwerk
-        : filmKlaar
-          ? t.kop.droogKlaar
-          : filmSeg?.modus === "plaatsen"
-            ? t.kop.geplaatst
-            : t.kop.aanHetWerk(aantalToestellen),
-    },
-  ][stap];
-  /** De verdieping die het huis bij waterschade toont: de hoogste natte (kelder = gelijkvloers). */
-  const wsVerd = wsPlekken.includes("zolder") ? lagen - 1 : wsPlekken.includes("verdieping") ? 1 : 0;
-  const stageKop = soort === "water"
-    ? { eyebrow: t.wsStage.eyebrow, titel: wsPlekken.length ? t.wsStage.nat(wsPlekken.map((p) => t.wsStage.plek[p]).join(" en ")) : t.wsStage.leeg }
-    : kop;
+  /**
+   * Waterschade: the house opens on the storey the visitor ticked last, and the cause plays there
+   * (waterschadeScene.ts). Without a tick, the cause's own storey: a leak in the bathroom's storey,
+   * a flood and a fire on the ground floor, a roof under the roof. Ticking the cellar gives the
+   * house its cellar.
+   */
+  const wsOorzaak = soort === "water" ? ws?.oorzaak ?? null : null;
+  const metEffect = wsOorzaak === "lek" || wsOorzaak === "overstroming" || wsOorzaak === "bluswater" || wsOorzaak === "dak";
+  const wsStandaard = wsOorzaak === "lek" ? lekKamer(kamers)?.verdieping ?? 0 : 0;
+  // Several wet storeys: the house can only cut one open, so tabs under the drawing switch
+  // between them (review 01-12-2026: kelder + gelijkvloers showed one wet storey, the last
+  // ticked). wsScene shows the last of the list, so the one looked at goes last. Ticking or
+  // unticking a storey hands the view back to the last ticked one.
+  const [wsKijk, setWsKijk] = useState<WsPlek | null>(null);
+  const wsPassendSleutel = wsPassend.join(",");
+  useEffect(() => setWsKijk(null), [wsPassendSleutel]);
+  const wsTabs = wsOorzaak !== "dak" && wsPassend.length > 1;
+  const wsVolgorde = wsTabs && wsKijk && wsPassend.includes(wsKijk) ? [...wsPassend.filter((p) => p !== wsKijk), wsKijk] : wsPassend;
+  const scene = wsScene(wsOorzaak, wsVolgorde, wsStandaard);
+  const wsToonVerd = scene.verdieping;
+  // A flood, a fire and a storm start outside with the house closed (the rising water; the fire
+  // and the fire brigade; the tiles blowing off), then the house opens on the damage. The effect
+  // follows the same clock. Ticking a storey meanwhile does not open it early: that cut the fire
+  // off before the engine arrived (Brent 01-12-2026, review).
+  const buitenEerst = wsOorzaak === "overstroming" ? OVERSTROMING_OPEN : wsOorzaak === "bluswater" ? BLUS_OPEN : wsOorzaak === "dak" ? DAK_OPEN : null;
+  const [stormOpen, setStormOpen] = useState(false);
+  useEffect(() => {
+    setStormOpen(false);
+    if (buitenEerst === null) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const id = window.setTimeout(() => setStormOpen(true), reduced ? 0 : buitenEerst * 1000);
+    return () => window.clearTimeout(id);
+  }, [wsOorzaak, buitenEerst]);
 
   /** De lagen van deze fase; zonder lagen valt de diktevraag (stap 4) weg. */
   const faseLagen = s.fase ? LAGEN_PER_FASE[s.fase] : (["pd", "cd"] as const);
@@ -535,9 +584,11 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
       />
       {/* Conversiepagina: geen sitemenu en geen footer, het hele scherm is de simulator. */}
       {soort !== "werf" && (
-        <a className="ds-bellen" href={`tel:${CONTACT.phoneE164}`}>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
-          {t.funnel.lieverBellen} <b>{CONTACT.phoneLocal}</b>
+        /* A round button instead of a wide bar: the bar covered the legend in the drawing.
+           The number only rolls out on hover/focus. */
+        <a className="ds-bellen" href={`tel:${CONTACT.phoneE164}`} aria-label={`${t.funnel.lieverBellen} ${CONTACT.phoneLocal}`}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+          <span className="ds-bellen-t" aria-hidden="true"><span>{t.funnel.lieverBellen} <b>{CONTACT.phoneLocal}</b></span></span>
         </a>
       )}
       <div className="ds-app">
@@ -547,18 +598,9 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
 
           {/* ───────────── vraagpaneel ───────────── */}
           <section className="ds-panel" aria-label={t.vragen}>
-            <div className="ds-ptop">
-              <span className="ds-merk">
-                <span className="ds-merk-v"><img src="/simulator/merk-v.webp" alt="" width={159} height={140} /></span>
-                <span className="ds-merk-t">
-                  <img src="/simulator/merk-woord.webp" alt="Vernast" width={607} height={75} />
-                  <small>{t.droogsimulator}</small>
-                </span>
-              </span>
-              <span className="ds-count" hidden={soort !== "werf"}>
-                {stap < 4 ? <>{t.stapTeller[0]} <b>{stapNr}</b> {t.stapTeller[1]} {zichtbareStappen.length - 1}</> : t.droogplan}
-              </span>
-            </div>
+            {/* The brand sits bottom-left in the drawing (.ds-vlag), not above the question:
+                the question is read first, and on a phone the header took a tenth of the panel.
+                Same layout as the redesign on simulator-herontwerp-v2. */}
 
             {soort === "water" ? (
               // Terug vanaf de eerste vraag (of na het versturen): naar de waterschadepagina.
@@ -566,7 +608,10 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                 key={wsRonde}
                 onTerug={() => navigate(lp("/waterschade"))}
                 onOpnieuw={() => { setWs(null); setWsRonde((r) => r + 1); }}
-                onWijzig={(a) => setWs({ plekken: a.plekken, nat: a.nat })}
+                onScherm={setWsScherm}
+                droogplan={wsScherm >= 5 ? wsPlan : null}
+                onFilmOpnieuw={() => setWsFilm((r) => r + 1)}
+                onWijzig={(a) => setWs({ plekken: a.plekken, nat: a.nat, oorzaak: a.oorzaak, hersteld: a.hersteld, waterStaat: a.waterStaat, omvang: a.omvang, grootte: a.grootte, kamers: a.kamers, m2: a.m2, m2Gezet: a.m2Gezet, zolder: a.zolder, zolderKamers: a.zolderKamers, schimmel: a.schimmel, sinds: a.sinds })}
               />
             ) : (
             <>
@@ -891,14 +936,19 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
           {/* ───────────── tekening ───────────── */}
           <section className="ds-stage" aria-label={t.tekening}>
             <div className="ds-shead">
-              {/* Eigen klasse: de kop staat op een glasplaatje boven de tekening, zie droogsimulator.css. */}
-              <div className="ds-shead-kop">
-                <p className="ds-eyebrow">{stageKop.eyebrow}</p>
-                <p className="ds-stitel" aria-live="polite">{stageKop.titel}</p>
+              {/* The drawing carries no text: the title plate repeated the question in the
+                  panel. Only the legend, top-right. */}
+              <div className="ds-shead-rechts">
+                <div className="ds-legend">
+                  <p>{t.legende}</p>
+                  <div>
+                    <span><i className="ds-l-droger" />{t.droger}</span>
+                    <span><i className="ds-l-fan" />{t.ventilator}</span>
+                    <span><i className="ds-l-kachel" />{t.kachel}</span>
+                    <span><i className="ds-l-nat" />{t.vocht}</span>
+                  </div>
+                </div>
               </div>
-              <span className="ds-badge" hidden={soort !== "werf"}>
-                {woningTekst(woning, taal).label} · {t.lagen(lagen)} · {maat}
-              </span>
             </div>
 
             <div className="ds-canvas">
@@ -912,15 +962,26 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                 openingen={plan.openingen}
                 trappen={plan.trappen}
                 ramen={plan.ramen}
-                open={soort === "water" ? wsPlekken.length > 0 : (stap >= 2 && !(stap === 4 && filmKlaar)) || (stap === 1 && toonPlan)}
-                actief={soort === "water" ? wsVerd : stap === 4 ? toonVerd : stap === 1 ? verd : 0}
+                open={soort === "water" ? (buitenEerst !== null ? stormOpen : wsPassend.length > 0 || wsOorzaak === "lek") : (stap >= 2 && !(stap === 4 && filmKlaar)) || (stap === 1 && toonPlan)}
+                actief={soort === "water" ? wsToonVerd : stap === 4 ? toonVerd : stap === 1 ? verd : 0}
+                kelder={soort === "water" && scene.kelder}
                 plaatsingen={filmKlaar ? GEEN_PLAATSINGEN : plaatsingen}
                 werkend={stap === 4 && !!resultaat && !filmKlaar}
                 materiaal={stap === 4 && filmKlaar ? { ...materiaal, vocht: 0 } : materiaal}
                 cyclus={CYCLUS}
                 filmPlan={filmSeg}
                 filmRonde={ronde}
-              />
+              >
+                {(metEffect || (soort === "water" && (ws?.nat.length ?? 0) > 0)) && (
+                  <Suspense fallback={null}>
+                    <OorzaakEffect oorzaak={wsOorzaak} hersteld={ws?.hersteld === "ja"} droog={ws?.waterStaat === "nee"} dak={dak} nat={ws?.nat ?? []} omvang={ws?.omvang ?? null} grootte={ws?.grootte ?? null} kamers={ws?.kamers ?? null} m2={ws?.m2 ?? null} water={ws?.waterStaat !== "nee"} droogfilm={soort === "water" && wsScherm >= 5 ? wsFilm : 0} onDroogplan={setWsPlan} schimmel={ws?.schimmel ?? false} sinds={ws?.sinds ?? null} heelOpen={ws?.zolder === "ingericht"} />
+                  </Suspense>
+                )}
+              </IsoHouseAuto>
+              {/* The storm over the whole picture, street included: OverstromingEffect and DakEffect set --storm and --flits. */}
+              {(wsOorzaak === "overstroming" || wsOorzaak === "dak") && <div className="ds-storm" aria-hidden="true" />}
+              {/* Smoke, firelight and the blue lights over the whole picture: BluswaterEffect sets --rook, --gloed and --zwaai. */}
+              {wsOorzaak === "bluswater" && <div className="ds-brand" aria-hidden="true" />}
               {stap === 3 && wat && <Doorsnede wat={wat} pd={antwoorden.pd} cd={antwoorden.cd} />}
               {stap === 4 && resultaat && (
                 <DagTeller
@@ -942,6 +1003,19 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
             </div>
 
             <div className="ds-sfoot">
+              <span className="ds-vlag"><img src="/simulator/merk-v.webp" alt="Vernast" width={159} height={140} /></span>
+              {soort === "water" && wsTabs && (
+                <div className="ds-tabs ds-tabs-ws" role="tablist" aria-label={t.verdieping}>
+                  {[...wsPassend].sort((a, b) => verdiepingVan(a, scene.lagen) - verdiepingVan(b, scene.lagen)).map((p) => {
+                    const v = verdiepingVan(p, scene.lagen);
+                    return (
+                      <button key={p} type="button" role="tab" aria-selected={wsToonVerd === v} className={wsToonVerd === v ? "on" : undefined} onClick={() => setWsKijk(p)}>
+                        {WS_COPY[taal].plekken[p]}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
               {stap === 4 && lagen > 1 && (
                 <div className="ds-tabs" role="tablist" aria-label={t.verdieping}>
                   {Array.from({ length: lagen }, (_, v) => {
@@ -968,24 +1042,15 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                   })}
                 </div>
               )}
-              <div className="ds-cart">
-                <div className="ds-legend">
-                  <p>{t.legende}</p>
-                  <div>
-                    <span><i className="ds-l-droger" />{t.droger}</span>
-                    <span><i className="ds-l-fan" />{t.ventilator}</span>
-                    <span><i className="ds-l-kachel" />{t.kachel}</span>
-                    <span><i className="ds-l-nat" />{t.vocht}</span>
-                  </div>
-                </div>
-                {/* De prijs pas in het droogplan: tijdens de vragen leidt hij af van het antwoorden. */}
-                {stap === 4 && (
+              {/* The price only in the drying plan; without a price no empty frame either. */}
+              {stap === 4 && (
+                <div className="ds-cart">
                   <div className="ds-cart-prijs">
                     <p>{t.uwPakket}</p>
                     {prijs ? <b>{prijs.tekst}</b> : <b className="dim">{t.kop.maatwerk}</b>}
                   </div>
-                )}
-              </div>
+                </div>
+              )}
             </div>
           </section>
         </main>
@@ -1355,5 +1420,6 @@ function DagTeller({ segment, naam, geplaatst, dagen, water, klaar }: {
     </div>
   );
 }
+
 
 export default VerhuurSimulatorPage;

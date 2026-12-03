@@ -612,7 +612,7 @@ function gedeeldeWanden(k: Kamer, c: Kamer): { as: "x" | "z"; vast: number; a0: 
  * bij een hoek, zodat het open blad tegen de muur valt en de rest van de wand
  * vrij blijft voor een kast of een bed.
  */
-function deurNaar(k: Kamer, circ: Kamer[], hinder: Vak[], bezet: Vak[]): Opening | null {
+function deurNaar(k: Kamer, circ: Kamer[], hinder: Vak[], bezet: Vak[], w = Infinity, l = Infinity): Opening | null {
   const breedte = KLEINE_DEUR.has(k.naam) ? DEUR_KLEIN : DEUR;
   const circVakken = circ.map(vakVan);
   const kamerVak = vakVan(k);
@@ -636,7 +636,14 @@ function deurNaar(k: Kamer, circ: Kamer[], hinder: Vak[], bezet: Vak[]): Opening
         const score = Math.min(naarVan, naarTot) - 0.01 * trapAfstand;
         if (score < bestScore - 1e-9) {
           bestScore = score;
-          best = { ...o, scharnier: naarVan <= naarTot ? "van" : "tot" };
+          // The leaf falls open against the nearest corner. When that corner is the right side wall
+          // (x = w) or the front wall (z = l), the walls facing the camera (VOOR_RECHTS), the leaf and
+          // the opening both vanish behind the cut facade: then the hinge goes on the far side, so
+          // the open leaf stands in the room where it can be seen (Brent, 01-12-2026).
+          let scharnier: "van" | "tot" = naarVan <= naarTot ? "van" : "tot";
+          const rand = s.as === "x" ? w : l;
+          if (scharnier === "tot" && Math.abs(s.a1 - rand) < EPS) scharnier = "van";
+          best = { ...o, scharnier };
         }
       }
     }
@@ -921,7 +928,7 @@ function probeer(P: Poging): Omit<Plan, "ramen"> | Mislukt {
   const zonderDeur: Kamer[] = [];
   // Kleine ruimtes eerst: die hebben de minste keuze.
   for (const k of kamers.filter((kk) => kk.soort === "kamer").sort((a, b) => a.w * a.l - b.w * b.l)) {
-    const o = deurNaar(k, circ, hinder, bezet);
+    const o = deurNaar(k, circ, hinder, bezet, w, l);
     if (!o) {
       zonderDeur.push(k);
       continue;
@@ -1145,7 +1152,9 @@ export function planVoor(woning: Woning, verdiepingen: number, dak: Dak, program
   const voordeur = uit.openingen.find((o) => o.soort === "voordeur");
   for (let v = 0; v < lagen; v++) {
     const laag = uit.kamers.filter((k) => k.verdieping === v);
-    const ramen = ramenVan(laag, uit.openingen.filter((o) => o.verdieping === v), woning, v, breedte, l, voordeur, periode);
+    // Een zolder heeft alleen knieschoten (maten.KNIE): daar past geen gevelraam in. Zijn licht komt
+    // van de dakramen, die het dak zelf tekent.
+    const ramen = isZolder(v, lagen, dak) ? [] : ramenVan(laag, uit.openingen.filter((o) => o.verdieping === v), woning, v, breedte, l, voordeur, periode);
     uit.ramen.push(...ramen);
     for (const k of laag) {
       if ((k.naam === "Badkamer" || k.naam === "Toilet") && !ramen.some((r) => r.kamer === k.id)) k.rooster = true;

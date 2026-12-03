@@ -4,7 +4,8 @@
 #   Blender -b -P scripts/simulator-3d/toestellen.py -- <uitmap> [--render]
 #
 # Uitvoer: <uitmap>/<naam>.glb (droger-small, droger-medium, ventilator, kachel) en met
-# --render ook een controlebeeld <naam>.png. Daarna naar public/simulator/3d/.
+# --render ook een controlebeeld <naam>.png. Daarna naar public/simulator/3d/, en dan
+# node scripts/simulator-3d/glb-gz.mjs: de gzip-kopie die de site laadt (src/huis3d/3d/glb.ts).
 #
 # Afspraken met IsoHouse3D/onderdelen.tsx:
 #   - meter, oorsprong midden onderaan, voorkant naar Blender -Y (= +Z in three.js);

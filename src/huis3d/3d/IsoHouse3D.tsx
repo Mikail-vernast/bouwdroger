@@ -23,7 +23,7 @@ import {
   MathUtils,
 } from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { BREEDTES, WONING, kamerNaam, woningTekst, type Dak, type Kamer, type Opening, type Raam, type Trap, type Woning } from "../woning";
+import { BREEDTES, WONING, isZolder, kamerNaam, woningTekst, type Dak, type Kamer, type Opening, type Raam, type Trap, type Woning } from "../woning";
 import type { Hoek, IsoHouseProps } from "../types";
 import type { Materiaal } from "../materiaal";
 import { Bouwer, type Gat, muurMinGaten, type UvFn, type V3 } from "./geo";
@@ -34,7 +34,7 @@ import { INGERICHTE_KAMERS, vrijePlek } from "./interieur/plaatsing";
 import type { Vak } from "../woning";
 import { Druppels3D, FilmStart, FilmWacht, Luchtstroom3D, Toestel3D, ToestelVangnet, type Geplaatst } from "./onderdelen";
 import { GEEN_PLAN, aankomst, aanVoortgang, droogStand, type Film } from "../film";
-import { FH, H, HC, SLAB, T, TI, VENSTER_OP, nokHoogte } from "../maten";
+import { FH, H, HC, SLAB, T, TI, VENSTER_OP, dakVoet, muurHoogte, nokHoogte, zolderHoogte } from "../maten";
 import { KELDER, kelderGaten, kelderKamer } from "../kelder";
 import Kelder3D from "./Kelder3D";
 import { bouwOmgeving } from "./omgeving";
@@ -328,10 +328,11 @@ function bouw(p: Woningplan) {
    * simulator walks round the house.
    */
   const gevels = (b: Bouwer, v: number, yf: number) => {
+    const mh = muurHoogte(v, lagen, dak);
     for (const g of ALLE_GEVELS) {
       const gaten = gevelGaten(g, v, yf);
       const [a0, a1] = gevelSpan(g, w, l);
-      for (const r of muurMinGaten(a0, a1, yf, yf + H, gaten)) gblok(b, "baksteen", g, r.a0, r.a1, -T, 0, r.b0, r.b1);
+      for (const r of muurMinGaten(a0, a1, yf, yf + mh, gaten)) gblok(b, "baksteen", g, r.a0, r.a1, -T, 0, r.b0, r.b1);
       for (const gat of gaten) {
         if (gat.soort === "raam") raam(b, g, gat.a0, gat.a1, gat.b0, gat.b1, gat.kalf, gat.stijl);
         else deur(b, b, g, gat);
@@ -356,6 +357,8 @@ function bouw(p: Woningplan) {
   /* ── de opengewerkte, actieve bouwlaag ── */
   const actieveLaag = (v: number) => {
     const yb = v * FH, yf = yb + SLAB;
+    // Op een zolder zijn de gevels knieschoten: lager dan de snijhoogte, dus de snede ligt erop.
+    const mh = muurHoogte(v, lagen, dak), sh = Math.min(HC, mh);
     const laagKamers = kamers.filter((k) => k.verdieping === v);
     const laagOpeningen = openingen.filter((o) => o.verdieping === v);
     const laagTrappen = trappen.filter((t) => t.verdieping === v);
@@ -378,9 +381,9 @@ function bouw(p: Woningplan) {
       const deurGat = zijDeur ? { a0: zijDeur.van, a1: zijDeur.tot, b0: yf, b1: yf + 2.15, kalf: 0, stijl: false } : undefined;
       const open = deurGat ? [...gaten, deurGat] : gaten;
       const [a0, a1] = gevelSpan(g, w, l);
-      for (const r of muurMinGaten(a0, a1, yf, yf + H, open)) {
+      for (const r of muurMinGaten(a0, a1, yf, yf + mh, open)) {
         // Bovenop een stuk onder een raam ligt de vensterbank, niet de snede.
-        gblok(B.vast, "baksteen", g, r.a0, r.a1, -T, 0, r.b0, r.b1, { boven: r.b1 > yf + H - 1e-4 ? "snede" : "arduin" });
+        gblok(B.vast, "baksteen", g, r.a0, r.a1, -T, 0, r.b0, r.b1, { boven: r.b1 > yf + mh - 1e-4 ? "snede" : "arduin" });
       }
       for (const gt of gaten) {
         // Seen from the garden the front door is in a far wall: a door, not a window.
@@ -392,7 +395,7 @@ function bouw(p: Woningplan) {
       const ib = 0.002, kd = -REV - 0.06; // binnenvlak en achterkant van het kader, gemeten vanaf het buitenvlak
       // Plaster only between the inner corners: the corner pieces belong to the walls either side.
       const binnenEind = g === "voor" || g === "achter" ? w : l;
-      for (const r of muurMinGaten(0, binnenEind, yf, yf + H, open)) lijn(r.a0, r.a1, r.b0, r.b1, -T - ib, -T);
+      for (const r of muurMinGaten(0, binnenEind, yf, yf + mh, open)) lijn(r.a0, r.a1, r.b0, r.b1, -T - ib, -T);
       if (deurGat) {
         // Deurblad in de muur, met een wit kader aan de binnenkant.
         const fr = 0.06, n0 = -T - 0.012, n1 = -T + 0.04;
@@ -412,14 +415,14 @@ function bouw(p: Woningplan) {
     for (const g of nabij) {
       const gaten = gevelGaten(g, v, yf);
       const [a0, a1] = gevelSpan(g, w, l);
-      for (const r of muurMinGaten(a0, a1, yf, yf + H, gaten)) gblok(B.gevel, "baksteen", g, r.a0, r.a1, -T, 0, r.b0, r.b1);
+      for (const r of muurMinGaten(a0, a1, yf, yf + mh, gaten)) gblok(B.gevel, "baksteen", g, r.a0, r.a1, -T, 0, r.b0, r.b1);
       for (const gt of gaten) {
         if (gt.soort === "raam") raam(B.gevel, g, gt.a0, gt.a1, gt.b0, gt.b1, gt.kalf, gt.stijl);
       }
       // De snede bovenop het onderste deel: donker, zoals op een bouwplan. Waar een
       // opening door de snijhoogte loopt, is er geen muur om door te snijden.
-      const doorSnede = gaten.filter((gt) => gt.b0 < yf + HC && gt.b1 > yf + HC).map((gt) => ({ a0: gt.a0, a1: gt.a1, b0: 0, b1: 1 }));
-      for (const r of muurMinGaten(a0, a1, 0, 1, doorSnede)) gblok(B.vast, "snede", g, r.a0, r.a1, -T, 0, yf + HC - 0.004, yf + HC);
+      const doorSnede = gaten.filter((gt) => gt.b0 < yf + sh && gt.b1 > yf + sh).map((gt) => ({ a0: gt.a0, a1: gt.a1, b0: 0, b1: 1 }));
+      for (const r of muurMinGaten(a0, a1, 0, 1, doorSnede)) gblok(B.vast, "snede", g, r.a0, r.a1, -T, 0, yf + sh - 0.004, yf + sh);
       // Voordeur, trede en dorpel: onder de snede, dus vast; de trede op de vaste laag.
       for (const gt of gaten.filter((x) => x.soort === "deur")) deur(B.gevel, B.vast, g, gt);
     }
@@ -530,7 +533,7 @@ function bouw(p: Woningplan) {
 
 /** Het dak bovenop `lagen` bouwlagen, met goten, afvoeren, schoorsteen en dakramen. */
 function dakBouw(b: Bouwer, { dak, w, l, buren, lagen, periode }: { dak: Dak; w: number; l: number; buren: number; lagen: number; periode: Periode }) {
-  const y = lagen * FH;
+  const y = dakVoet(lagen, dak);
   const nok = nokHoogte(dak, l, periode);
   // Geen oversteek aan een gemene muur (links bij halfopen, links en rechts bij een
   // rijwoning): daar stopt het dak op de as van de muur, net als het dak van de buur in
@@ -787,9 +790,18 @@ function mengFocus(k: Kader, f: Focus, assen: Assen): Kader {
  */
 export interface HuisInfo {
   woning: Woning; w: number; l: number; lagen: number; act: number; yf: number; hoek: Hoek;
+  /** Height of the outside walls on the active storey: a knee wall on an attic (maten.muurHoogte). */
+  muurH: number;
   open: { readonly current: number };
   /** Where the camera moves in on, set by a layer (the damp, the works); null = the whole storey. */
   brandpunt: { current: Brandpunt | null };
+  /**
+   * Where the lid splits, set by a layer (world x); null = the whole lid lifts. With a split only
+   * the part on the camera's side of it (towards the near side facade) opens: there the roof
+   * lifts and fades and the facades are cut, while beyond it the roof and the facades stay
+   * standing, whole. The storeys above the active one go with the opening part only.
+   */
+  splijt: { current: number | null };
   assen: Assen;
   kamers: Kamer[]; openingen: Opening[]; ramen: Raam[]; trappen: Trap[];
   /** The furniture on the active storey (empty until the interior has loaded). */
@@ -837,9 +849,11 @@ function Scene(props: SceneProps) {
   const lagen = Math.max(1, verdiepingen);
   const act = Math.max(props.kelder ? KELDER : 0, Math.min(actief, lagen - 1));
   const yfAct = act * FH + SLAB;
-  const daktop = lagen * FH;
+  const daktop = dakVoet(lagen, dak);
   const periode = periodeVan(props.periode);
   const nok = nokHoogte(dak, l, periode);
+  // On an attic the furniture must fit under the sloping roof.
+  const dakHoogteAct = useMemo(() => (isZolder(act, lagen, dak) ? zolderHoogte(dak, l, periode) : undefined), [act, lagen, dak, l, periode]);
   const { gl, scene, camera, size } = useThree();
 
   const tex = useLoader(TextureLoader, URLS);
@@ -856,21 +870,28 @@ function Scene(props: SceneProps) {
     snij.boven.constant = -(yfAct + HC);
   }, [snij, yfAct]);
 
+  // The split (HuisInfo.splijt): `weg` keeps the opening part, `blijf` the part that stays standing.
+  // Without a split `weg` lies far away and keeps everything.
+  const splijtVlak = useMemo(() => ({ weg: new Plane(new Vector3(1, 0, 0), 1e5), blijf: new Plane(new Vector3(-1, 0, 0), 0) }), []);
+
   // Vier materiaalsets: vast, vervagend, onder de snede, boven de snede.
   const nat = useMemo(maakNat, []);
   const sets = useMemo(() => {
     const vast = maakMaterialen(texturen, STANDAARD_MATERIAAL);
     const uit = {
       vast,
-      vaag: afgeleid(vast, (m) => { m.transparent = true; }),
+      vaag: afgeleid(vast, (m) => { m.clippingPlanes = [splijtVlak.weg]; m.clipShadows = true; m.transparent = true; }),
       onder: afgeleid(vast, (m) => { m.clippingPlanes = [snij.onder]; m.clipShadows = true; }),
-      boven: afgeleid(vast, (m) => { m.clippingPlanes = [snij.boven]; m.clipShadows = true; m.transparent = true; }),
+      boven: afgeleid(vast, (m) => { m.clippingPlanes = [snij.boven, splijtVlak.weg]; m.clipShadows = true; m.transparent = true; }),
+      // Beyond a split: the roof, and the facades above the cut, standing as they are.
+      dakBlijf: afgeleid(vast, (m) => { m.clippingPlanes = [splijtVlak.blijf]; m.clipShadows = true; }),
+      gevelBlijf: afgeleid(vast, (m) => { m.clippingPlanes = [snij.boven, splijtVlak.blijf]; m.clipShadows = true; }),
       // The live street: faded in only while the street picture is away (a turn, or not loaded yet).
       omgeving: afgeleid(vast, (m) => { m.transparent = true; m.opacity = 0; }),
     };
     for (const set of Object.values(uit)) natPatchSet(set, nat);
     return uit;
-  }, [texturen, snij, nat]);
+  }, [texturen, snij, splijtVlak, nat]);
   useEffect(() => () => {
     for (const s of Object.values(sets)) for (const m of s.values()) m.dispose();
   }, [sets]);
@@ -1099,6 +1120,8 @@ function Scene(props: SceneProps) {
     });
   }, [plaatsingen, meubelsIn, meubelVakken, laagKamersAct]);
   const dakRef = useRef<Group>(null);
+  const dakBlijfRef = useRef<Group>(null);
+  const gevelBlijfRef = useRef<Group>(null);
   const binnenRef = useRef<Group>(null);
   const bladenRef = useRef<Group>(null);
   const actKamers = laagKamersAct;
@@ -1240,9 +1263,11 @@ function Scene(props: SceneProps) {
     let bezig = false, op = false;
     for (const s of straten) {
       if (s.weg < 0) continue;
-      // Ongeveer zo lang als de veer van de woning, en zacht aan beide kanten
-      // (smoothstep): een uitloop alleen liet het oude beeld eerst weg-flitsen.
-      const k = Math.min(1, (performance.now() - s.weg) / 700);
+      // Kort, en zacht aan beide kanten (smoothstep): een uitloop alleen liet het oude beeld
+      // eerst weg-flitsen. Eerst 700 ms, zo lang als de veer van de woning, maar elke breedte
+      // heeft de auto en de lantaarnpaal op een andere plek: zo lang over elkaar las als een
+      // botsing van auto's en palen (Brent 01-12-2026). 250 ms leest als één wissel.
+      const k = Math.min(1, (performance.now() - s.weg) / 250);
       s.zicht.current = 1 - k * k * (3 - 2 * k);
       if (s.zicht.current > 0) bezig = true;
       else op = true;
@@ -1253,9 +1278,11 @@ function Scene(props: SceneProps) {
   // Hoe ver de woning opengewerkt is (0..1), voor de voorgrond van de straat.
   const openStand = useMemo(() => ({ get current() { return anim.current.o.nu; } }), [anim]);
   const brandpunt = useRef<Brandpunt | null>(null);
+  const splijt = useRef<number | null>(null);
   const focus = useRef<Focus>({ t: 0, c: new Vector3(), ex: 1, ey: 1 });
-  const huisInfo = useMemo<HuisInfo>(() => ({ woning, w, l, lagen, act, yf: yfAct, hoek, open: openStand, brandpunt, assen, kamers, openingen, ramen, trappen, meubels }),
-    [woning, w, l, lagen, act, yfAct, hoek, openStand, assen, kamers, openingen, ramen, trappen, meubels]);
+  const muurH = muurHoogte(act, lagen, dak);
+  const huisInfo = useMemo<HuisInfo>(() => ({ woning, w, l, lagen, act, yf: yfAct, muurH, hoek, open: openStand, brandpunt, splijt, assen, kamers, openingen, ramen, trappen, meubels }),
+    [woning, w, l, lagen, act, yfAct, muurH, hoek, openStand, assen, kamers, openingen, ramen, trappen, meubels]);
   const v = useMemo(() => new Vector3(), []);
 
   // Bouw-animaties. Een ander dak of meer/minder bouwlagen: de lagen erboven
@@ -1369,7 +1396,9 @@ function Scene(props: SceneProps) {
     G.kaderNu = dk;
     // In the cellar the frame reaches down to the soil under its floor.
     const opn = kader(wNu, l, Math.min(0, camA * (FH + 0.6)), camA * FH + SLAB + H + 0.4, 1.3, 0, 0, assen);
-    const k0 = { cx: dk.cx + (opn.cx - dk.cx) * camT, cy: dk.cy + (opn.cy - dk.cy) * camT, ex: dk.ex + (opn.ex - dk.ex) * camT, ey: dk.ey + (opn.ey - dk.ey) * camT };
+    // A split house keeps its roof standing: the frame stays on the whole house.
+    const camO = splijt.current === null ? camT : 0;
+    const k0 = { cx: dk.cx + (opn.cx - dk.cx) * camO, cy: dk.cy + (opn.cy - dk.cy) * camO, ex: dk.ex + (opn.ex - dk.ex) * camO, ey: dk.ey + (opn.ey - dk.ey) * camO };
     const focusBeweegt = volgFocus(focus.current, brandpunt.current, k0, assen, delta);
     const k = mengFocus(k0, focus.current, assen);
 
@@ -1414,9 +1443,19 @@ function Scene(props: SceneProps) {
     }
     // Dak: rijdt van de oude dakhoogte naar de nieuwe met een sprongetje, of valt
     // er van boven op als het een ander dak is (bij een ander woningtype rijdt het mee).
-    const rit = (G.vanLagen - lagen) * FH * (1 - b);
+    const rit = (dakVoet(G.vanLagen, dak) - dakVoet(lagen, dak)) * (1 - b);
     const sprong = G.nieuwDak ? 6 * Math.pow(1 - b, 2) : Math.sin(Math.PI * b) * 1.4 * (G.vanLagen !== lagen && !G.typeWissel ? 1 : 0);
     if (dakRef.current) { dakRef.current.position.y = lift * 1.3 + rit + sprong; dakRef.current.visible = zicht > 0.01; }
+    // A split: the opening side is the one towards the near side facade.
+    const xs = splijt.current;
+    const naarRechts = hoek.zij === "rechts" ? 1 : -1;
+    if (xs === null) { splijtVlak.weg.normal.set(1, 0, 0); splijtVlak.weg.constant = 1e5; }
+    else {
+      splijtVlak.weg.normal.set(naarRechts, 0, 0); splijtVlak.weg.constant = -naarRechts * xs;
+      splijtVlak.blijf.normal.set(-naarRechts, 0, 0); splijtVlak.blijf.constant = naarRechts * xs;
+    }
+    if (dakBlijfRef.current) { dakBlijfRef.current.position.y = rit + sprong; dakBlijfRef.current.visible = xs !== null; }
+    if (gevelBlijfRef.current) gevelBlijfRef.current.visible = xs !== null;
     const nuTransparant = zicht < 0.999;
     for (const m of vaagMats) {
       m.opacity = zicht;
@@ -1429,11 +1468,10 @@ function Scene(props: SceneProps) {
     spook.vlak.opacity = 0.035 * zicht;
     spook.lijn.opacity = 0.6 * zicht;
 
-    // Binnenwanden zakken tot de snijhoogte, deurbladen met hen mee.
+    // Binnenwanden zakken tot de snijhoogte; deurbladen en kozijnen worden er afgesneden (sets.onder).
     // Nieuwe kamers: wanden, deuren en inrichting groeien uit de vloer.
     const wandH = (HC + (H - HC) * zicht) * Math.max(0.001, wg);
     if (binnenRef.current) binnenRef.current.scale.y = wandH / H;
-    if (bladenRef.current) bladenRef.current.scale.y = Math.min(2.05, wandH) / 2.05;
     if (inrichtingRef.current) {
       const si = Math.max(0.001, wg);
       inrichtingRef.current.scale.y = si;
@@ -1453,7 +1491,9 @@ function Scene(props: SceneProps) {
       v.copy(p).project(cam);
       const x = ((v.x + 1) / 2) * size.width, y = ((1 - v.y) / 2) * size.height;
       el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%)`;
-      el.style.opacity = String(o * wg);
+      // A room under the roof that stays standing at a split is out of sight: so is its name.
+      const onder = xs !== null && naarRechts * (p.x - xs) < 0;
+      el.style.opacity = onder ? "0" : String(o * wg);
     });
 
     const beweegt = focusBeweegt || vervaagStraten() || draait || (straatHoek.current !== 0 && straatHoek.current !== 1) || G.wNu !== w || [A.o, A.cam, A.act, G.bouw, G.wand].some((tw) => tw.start < 0 || tw.nu !== tw.naar);
@@ -1503,7 +1543,7 @@ function Scene(props: SceneProps) {
           <Suspense fallback={null}>
             <Straat3D
               woning={st.woning} w={st.w} l={st.l} lagen={st.lagen} periode={st.periode} doel={straatMaat(budget3D(), GSM)}
-              open={openStand} zicht={{ get current() { return st.zicht.current * straatHoek.current; } }} orde={straten.length - 1 - i} onKlaar={() => straatKlaar(st.sleutel)} onScherp={() => setScherpe(st.sleutel)} hoek={hoek} gaten={gaten}
+              open={openStand} snede={yfAct + HC} zicht={{ get current() { return st.zicht.current * straatHoek.current; } }} orde={straten.length - 1 - i} onKlaar={() => straatKlaar(st.sleutel)} onScherp={() => setScherpe(st.sleutel)} hoek={hoek} gaten={gaten}
             />
           </Suspense>
         </StraatVangnet>
@@ -1535,18 +1575,25 @@ function Scene(props: SceneProps) {
       {/* voor- en zijgevel staan aan de zonkant: hun schaduw valt alleen naar binnen, als een band over de vloer */}
       <Meshes geos={geo.gevel} mats={sets.onder} schaduw={false} />
       <Meshes geos={geo.gevel} mats={sets.boven} schaduw={false} />
+      <group ref={gevelBlijfRef} visible={false}>
+        <Meshes geos={geo.gevel} mats={sets.gevelBlijf} schaduw={false} />
+      </group>
       <group ref={binnenRef} position={[0, yfAct, 0]}>
         {/* binnenwanden en deuren werpen geen schaduw: in een opengewerkte laag lazen die als vlekken op de vloer */}
         <Meshes geos={geo.binnen} mats={sets.vast} schaduw={false} />
       </group>
+      {/* Door leaves are cut at the cut height like the walls (sets.onder), not squashed with them. */}
       <group ref={bladenRef} position={[0, yfAct, 0]}>
-        <Meshes geos={geo.bladen} mats={sets.vast} schaduw={false} />
+        <Meshes geos={geo.bladen} mats={sets.onder} schaduw={false} />
       </group>
       <group ref={bovenRef}>
         <Meshes geos={geo.boven} mats={sets.vaag} />
       </group>
       <group ref={dakRef}>
         <Meshes geos={geo.dak} mats={sets.vaag} />
+      </group>
+      <group ref={dakBlijfRef} visible={false}>
+        <Meshes geos={geo.dak} mats={sets.dakBlijf} />
       </group>
 
       {actKamers.length > 0 && (
@@ -1560,6 +1607,7 @@ function Scene(props: SceneProps) {
                 laag={actKamers} kamers={kamers} openingen={laagOpeningen} ramen={laagRamen} trappen={laagTrappen}
                 w={w} l={l} act={act} binnenRef={binnenRef} inrichtingRef={inrichtingRef}
                 snij={snij} zicht={zichtRef} nat={nat} onVakken={setMeubelVakken} onMeubels={setMeubels} wijk={props.wijk}
+                gevelHoogte={muurHoogte(act, lagen, dak)} dakHoogte={dakHoogteAct}
               />
             </Suspense>
           )}
