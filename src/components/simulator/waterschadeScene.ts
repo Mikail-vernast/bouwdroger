@@ -68,3 +68,17 @@ export function wsScene(oorzaak: Oorzaak | null, plekken: readonly Plek[], stand
   const laatste = ok[ok.length - 1];
   return { verdieping: laatste ? verdiepingVan(laatste, lagen) : Math.min(standaard, lagen - 1), lagen, kelder };
 }
+
+/** The m² slider of "how much is wet": a square-root scale, so the small sizes get room. */
+export const M2 = { min: 4, max: 150 } as const;
+export const naarPos = (v: number) => Math.sqrt((Math.min(M2.max, Math.max(M2.min, v)) - M2.min) / (M2.max - M2.min));
+export const vanPos = (p: number) => Math.round(M2.min + p * p * (M2.max - M2.min));
+
+/**
+ * The facade width the house is drawn at for a wet surface: the slider walks the same fixed
+ * widths as the site simulator's floor-area slider (BREEDTES, one pre-rendered street each), so
+ * more m² makes the house, and with it the wet rooms, visibly bigger.
+ */
+export function wsBreedte(m2: number, stappen: readonly number[]): number {
+  return stappen[Math.round(naarPos(m2) * (stappen.length - 1))];
+}

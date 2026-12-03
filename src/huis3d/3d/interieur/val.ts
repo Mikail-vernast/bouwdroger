@@ -31,10 +31,21 @@ const LAATSTE = 0.6;
 /** Seconden tot alles stilligt. */
 export const valEinde = (laatste: number) => laatste + VAL + 0.05;
 
-/** Herkent hetzelfde meubel op dezelfde plek over twee indelingen heen. */
-export function valSleutel(s: Stuk): string {
-  const r = (v: number) => Math.round(v * 100);
-  return `${s.naam}|${r(s.x)}|${r(s.y)}|${r(s.z)}|${Math.round(s.rot * 100)}`;
+/**
+ * Herkent hetzelfde meubel over twee indelingen heen: dezelfde soort in dezelfde kamer (de
+ * n-de van die soort), niet op zijn plek. Wordt het huis breder of smaller (de schuif), dan
+ * schuift een meubel gewoon mee en valt het niet opnieuw; alleen wat er echt bij komt, valt.
+ */
+export function valSleutels(stukken: readonly Stuk[]): Map<Stuk, string> {
+  const tel = new Map<string, number>();
+  const uit = new Map<Stuk, string>();
+  for (const s of stukken) {
+    const soort = `${s.naam}|${s.kamer}`;
+    const i = tel.get(soort) ?? 0;
+    tel.set(soort, i + 1);
+    uit.set(s, `${soort}|${i}`);
+  }
+  return uit;
 }
 
 /**
@@ -59,7 +70,8 @@ export function valVolgorde(stukken: Stuk[], vorig: ReadonlySet<string>): Map<St
     const sleutel = blokVan(s) ?? s;
     eenheden.set(sleutel, [...(eenheden.get(sleutel) ?? []), s]);
   }
-  const nieuw = [...eenheden.values()].filter((st) => st.some((s) => !vorig.has(valSleutel(s))));
+  const sleutel = valSleutels(stukken);
+  const nieuw = [...eenheden.values()].filter((st) => st.some((s) => !vorig.has(sleutel.get(s)!)));
   const grootte = (s: Stuk) => s.top * (s.vak ? Math.abs((s.vak.x1 - s.vak.x0) * (s.vak.z1 - s.vak.z0)) : 0.1);
   const laagste = (st: Stuk[]) => Math.min(...st.map((s) => s.y));
   const som = (st: Stuk[]) => st.reduce((t, s) => t + grootte(s), 0);

@@ -11,6 +11,9 @@ export const TOESTEL_MODEL: Record<DeviceKey, string> = {
   kachel: "/simulator/3d/kachel.glb",
 };
 
+/** The gzipped copy next to a model (see glb.ts): Cloudflare does not compress .glb itself. */
+export const gzVan = (url: string) => `${url}.gz`;
+
 type Verbinding = { saveData?: boolean; effectiveType?: string };
 const al = new Set<string>();
 
@@ -28,6 +31,8 @@ export function voorlaadToestellen(toestellen: DeviceKey[]): void {
     const url = TOESTEL_MODEL[k];
     if (al.has(url)) continue;
     al.add(url);
-    fetch(url, { priority: "low" } as RequestInit).catch(() => al.delete(url));
+    // The copy glb.ts loads: the gzipped one, where the browser can unpack it.
+    const haal = typeof DecompressionStream === "undefined" ? url : gzVan(url);
+    fetch(haal, { priority: "low" } as RequestInit).catch(() => al.delete(url));
   }
 }

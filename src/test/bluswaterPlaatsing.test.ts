@@ -46,7 +46,7 @@ describe("blusTijdlijn", () => {
   });
 
   it("the engine stands still at the house while the jet runs", () => {
-    for (const t of [5.6, 7, 8.8]) {
+    for (const t of [2.9, 4.5, 5.9]) {
       const T = blusTijdlijn(t);
       expect(T.straal).toBeGreaterThan(0);
       expect(T.wagen).toBe(0);

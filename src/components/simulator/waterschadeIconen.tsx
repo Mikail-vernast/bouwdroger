@@ -145,6 +145,41 @@ export function HerstelIcoon({ staat }: { staat: Keuze["jaNeeWeet"] }) {
   );
 }
 
+/**
+  How long it has been wet (screen 4, design A 01-12-2026): a fresh drop, then a stain soaking in
+  with its tide ring and the drop going, then an old stain with rings and mould spots. Shows why
+  we ask: time is what turns water into mould.
+*/
+export function SindsIcoon({ sinds }: { sinds: Keuze["sinds"] }) {
+  if (sinds === "48u")
+    return (
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <path {...lijn} strokeWidth={1.1} opacity={0.5} d="M5 31 H35" />
+        <path className="w" d="M20 8 C20 8 13.5 16.5 13.5 21 A6.5 6.5 0 0 0 26.5 21 C26.5 16.5 20 8 20 8 Z" />
+      </svg>
+    );
+  return (
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <ellipse className="ds-ws-vlek" cx="20" cy="25" rx="14" ry="7" />
+      <ellipse className="ds-ws-rand" cx="20" cy="25" rx="14" ry="7" />
+      <ellipse className="ds-ws-rand" cx="20" cy="25" rx="9.5" ry="4.6" opacity={0.6} />
+      {sinds === "week" ? (
+        <path className="w" opacity={0.8} d="M20 7 C20 7 16.5 11.5 16.5 14 A3.5 3.5 0 0 0 23.5 14 C23.5 11.5 20 7 20 7 Z" />
+      ) : (
+        <>
+          <ellipse className="ds-ws-rand" cx="20" cy="25" rx="5" ry="2.4" opacity={0.4} />
+          <g className="ds-ws-schimmel">
+            <circle cx="12" cy="23" r="1.6" />
+            <circle cx="27.5" cy="27" r="1.3" />
+            <circle cx="24" cy="21.5" r="1" />
+            <circle cx="15" cy="28" r="1.1" />
+          </g>
+        </>
+      )}
+    </svg>
+  );
+}
+
 /** Mould: a few spots of growing size. */
 export function SchimmelIcoon() {
   return (
@@ -157,6 +192,96 @@ export function SchimmelIcoon() {
         <circle cx="25" cy="23.5" r="1.2" />
         <circle cx="13" cy="19.5" r="1" />
       </g>
+    </svg>
+  );
+}
+
+/*
+  Step 2 as rows (design B1, 01-12-2026): each storey is an object the visitor recognises
+  instead of a slice of a house, "how much" is a number of drops, and the size a piece of
+  furniture to compare with. Ink lines, the water in solid blue (class `wd`).
+*/
+const rij = { fill: "none", stroke: "currentColor", strokeWidth: 2.2, strokeLinecap: "round", strokeLinejoin: "round" } as const;
+const golf = (x: number, y: number, w: number, h: number) => {
+  const stap = w / 4;
+  let d = `M${x} ${y}`;
+  for (let i = 0; i < 4; i++) d += ` c${stap * 0.37} -1.6 ${stap * 0.64} 1.6 ${stap} 0`;
+  return `${d} V${y + h} H${x} Z`;
+};
+
+/** Cellar: stairs down below ground level; Ground floor: the front door; Upper floor: a bed; Attic: a roof window. */
+export function PlekIcoon({ plek }: { plek: Keuze["plek"] }) {
+  return (
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      {plek === "kelder" && (
+        <>
+          <path {...rij} d="M4 15h40" />
+          <path {...rij} strokeWidth={1.6} d="M8 15l2-3M16 15l2-3M30 15l2-3M38 15l2-3" />
+          <path className="wd" d={golf(10, 36.5, 28, 5.5)} />
+          <path {...rij} d="M10 15v27h28V15" />
+          <path {...rij} d="M14 19h6v5h6v5h6v5h3" />
+        </>
+      )}
+      {plek === "gelijkvloers" && (
+        <>
+          <path {...rij} d="M7 22L24 8l17 14" />
+          <path {...rij} d="M11 19v23h26V19" />
+          <rect {...rij} x="19.5" y="27" width="9" height="15" rx="1.2" />
+          <circle cx="26" cy="35" r="1.1" fill="currentColor" />
+          <path className="wd" d={golf(11, 37.5, 26, 4.5)} />
+        </>
+      )}
+      {plek === "verdieping" && (
+        <>
+          <path className="wd" d="M31 4c-2.6 3.7-3.8 5.5-3.8 7a3.8 3.8 0 0 0 7.6 0c0-1.5-1.2-3.3-3.8-7z" />
+          <path {...rij} d="M6 16v24M6 32h36v8M42 32v-4a5 5 0 0 0-5-5H20v9" />
+          <rect {...rij} x="9.5" y="24.5" width="8" height="6" rx="2" />
+          <path className="w" d="M21 31.5h20v-2.5c0-2.5-2-4.5-4.5-4.5H21z" />
+        </>
+      )}
+      {plek === "zolder" && (
+        <>
+          <path {...rij} className="wl" strokeWidth={2} d="M14 3l-2 4M22 2l-2 4M33 3l-2 4" />
+          <path {...rij} d="M4 38L24 11l20 27M8 38h32M20 24h8l2 7H18zM24 24v7" />
+          <path className="wd" d="M24 33c-1.8 2.5-2.6 3.7-2.6 4.7a2.6 2.6 0 0 0 5.2 0c0-1-.8-2.2-2.6-4.7z" />
+        </>
+      )}
+    </svg>
+  );
+}
+
+const DRUP = "M0-9c-3.7 5.1-5.2 7.6-5.2 9.6a5.2 5.2 0 0 0 10.4 0C5.2-1.4 3.7-3.9 0-9z";
+const drup = (x: number, y: number, s: number) => <path className="wd" transform={`translate(${x} ${y}) scale(${s})`} d={DRUP} />;
+
+/** How much: one, two or three drops, and a wave for the whole floor. */
+export function HoeveelIcoon({ omvang }: { omvang: Keuze["omvang"] }) {
+  return (
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      {omvang === "verdieping" && (
+        <>
+          <path className="w" d="M4 22c3.3-3 6.7 3 10 0s6.7 3 10 0 6.7 3 10 0 6.7 3 10 0v20H4z" />
+          <path className="wd" d="M4 30c3.3-3 6.7 3 10 0s6.7 3 10 0 6.7 3 10 0 6.7 3 10 0v12H4z" />
+          <path {...rij} d="M4 42h40" />
+        </>
+      )}
+      {omvang === "een" && drup(24, 29, 2)}
+      {omvang === "twee" && <>{drup(14, 31, 1.65)}{drup(34, 26, 1.65)}</>}
+      {omvang === "meer" && <>{drup(9, 32, 1.3)}{drup(24, 22, 1.3)}{drup(39, 32, 1.3)}</>}
+    </svg>
+  );
+}
+
+/** Size: a piece of furniture to compare with — a bath, a bed, a sofa, two sofas. */
+export function MeubelIcoon({ grootte }: { grootte: Keuze["grootte"] | "dubbel" }) {
+  const d: Record<Keuze["grootte"] | "dubbel", string> = {
+    klein: "M5 20h38v6a9 9 0 0 1-9 9H14a9 9 0 0 1-9-9zM10 20V9a4 4 0 0 1 8 0M13 35l-2 4M35 35l2 4",
+    middel: "M5 8v28M5 28h38v8M43 28v-4a5 5 0 0 0-5-5H20v9M10.5 20h4a2 2 0 0 1 2 2v1.5a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V22a2 2 0 0 1 2-2z",
+    groot: "M10 24V15a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4v9M5 22a3.2 3.2 0 0 1 6.4 0v6h25.2v-6a3.2 3.2 0 0 1 6.4 0v11H5zM9 33v4M39 33v4",
+    dubbel: "M3 26v-7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v7M27 26v-7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v7M2 24h20v8H2zM26 24h20v8H26zM4 32v3M20 32v3M28 32v3M44 32v3",
+  };
+  return (
+    <svg viewBox="0 0 48 40" aria-hidden="true">
+      <path {...rij} d={d[grootte]} />
     </svg>
   );
 }

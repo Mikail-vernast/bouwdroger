@@ -43,3 +43,17 @@ export function nokHoogte(dak: Dak, l: number, periode: Periode = "1950-1990"): 
   if (dak !== "zadeldak") return dak === "lessenaar" ? 2.4 : 0.4;
   return periode === "voor1950" ? Math.min(l * 0.5, 5.2) : periode === "na1990" ? Math.min(l * 0.42, 4.6) : Math.min(l * 0.38, 4.2);
 }
+
+/**
+ * Hoeveel ruimte er op een zolder onder het dak is, boven de zoldervloer, op diepte z: vanaf
+ * het knieschot loopt het dak op tot de nok (zadeldak: in het midden; lessenaar: achteraan).
+ * Min een dikte voor kepers, latten en pannen. Een kleerkast van 2,2 m tegen het knieschot
+ * stak anders door de pannen.
+ */
+export function zolderHoogte(dak: Dak, l: number, periode: Periode = "1950-1990"): (z: number) => number {
+  const nok = nokHoogte(dak, l, periode);
+  const dikte = 0.25;
+  if (dak === "plat") return () => H;
+  if (dak === "lessenaar") return (z) => KNIE + nok * (1 - Math.min(1, Math.max(0, z / l))) - dikte;
+  return (z) => KNIE + nok * (1 - Math.min(1, Math.abs(z - l / 2) / (l / 2))) - dikte;
+}

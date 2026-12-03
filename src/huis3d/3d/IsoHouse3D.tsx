@@ -23,7 +23,7 @@ import {
   MathUtils,
 } from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { BREEDTES, WONING, kamerNaam, woningTekst, type Dak, type Kamer, type Opening, type Raam, type Trap, type Woning } from "../woning";
+import { BREEDTES, WONING, isZolder, kamerNaam, woningTekst, type Dak, type Kamer, type Opening, type Raam, type Trap, type Woning } from "../woning";
 import type { Hoek, IsoHouseProps } from "../types";
 import type { Materiaal } from "../materiaal";
 import { Bouwer, type Gat, muurMinGaten, type UvFn, type V3 } from "./geo";
@@ -34,7 +34,7 @@ import { INGERICHTE_KAMERS, vrijePlek } from "./interieur/plaatsing";
 import type { Vak } from "../woning";
 import { Druppels3D, FilmStart, FilmWacht, Luchtstroom3D, Toestel3D, ToestelVangnet, type Geplaatst } from "./onderdelen";
 import { GEEN_PLAN, aankomst, aanVoortgang, droogStand, type Film } from "../film";
-import { FH, H, HC, SLAB, T, TI, VENSTER_OP, dakVoet, muurHoogte, nokHoogte } from "../maten";
+import { FH, H, HC, SLAB, T, TI, VENSTER_OP, dakVoet, muurHoogte, nokHoogte, zolderHoogte } from "../maten";
 import { KELDER, kelderGaten, kelderKamer } from "../kelder";
 import Kelder3D from "./Kelder3D";
 import { bouwOmgeving } from "./omgeving";
@@ -852,6 +852,8 @@ function Scene(props: SceneProps) {
   const daktop = dakVoet(lagen, dak);
   const periode = periodeVan(props.periode);
   const nok = nokHoogte(dak, l, periode);
+  // On an attic the furniture must fit under the sloping roof.
+  const dakHoogteAct = useMemo(() => (isZolder(act, lagen, dak) ? zolderHoogte(dak, l, periode) : undefined), [act, lagen, dak, l, periode]);
   const { gl, scene, camera, size } = useThree();
 
   const tex = useLoader(TextureLoader, URLS);
@@ -1261,9 +1263,11 @@ function Scene(props: SceneProps) {
     let bezig = false, op = false;
     for (const s of straten) {
       if (s.weg < 0) continue;
-      // Ongeveer zo lang als de veer van de woning, en zacht aan beide kanten
-      // (smoothstep): een uitloop alleen liet het oude beeld eerst weg-flitsen.
-      const k = Math.min(1, (performance.now() - s.weg) / 700);
+      // Kort, en zacht aan beide kanten (smoothstep): een uitloop alleen liet het oude beeld
+      // eerst weg-flitsen. Eerst 700 ms, zo lang als de veer van de woning, maar elke breedte
+      // heeft de auto en de lantaarnpaal op een andere plek: zo lang over elkaar las als een
+      // botsing van auto's en palen (Brent 01-12-2026). 250 ms leest als één wissel.
+      const k = Math.min(1, (performance.now() - s.weg) / 250);
       s.zicht.current = 1 - k * k * (3 - 2 * k);
       if (s.zicht.current > 0) bezig = true;
       else op = true;
@@ -1603,7 +1607,7 @@ function Scene(props: SceneProps) {
                 laag={actKamers} kamers={kamers} openingen={laagOpeningen} ramen={laagRamen} trappen={laagTrappen}
                 w={w} l={l} act={act} binnenRef={binnenRef} inrichtingRef={inrichtingRef}
                 snij={snij} zicht={zichtRef} nat={nat} onVakken={setMeubelVakken} onMeubels={setMeubels} wijk={props.wijk}
-                gevelHoogte={muurHoogte(act, lagen, dak)}
+                gevelHoogte={muurHoogte(act, lagen, dak)} dakHoogte={dakHoogteAct}
               />
             </Suspense>
           )}

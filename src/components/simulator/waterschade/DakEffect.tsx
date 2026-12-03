@@ -14,6 +14,7 @@ import { BED_TOP, type BedNat, DAK_EIND, DAK_HERSTEL, DAK_HERSTEL_DUUR, DAK_OPEN
 import { VLAK_VERT } from "./shaders";
 import { BED_NAT_FRAG, DAK_FRAG, DAK_MUUR_FRAG, DAK_VLOER_FRAG, VAL_FRAG } from "./dakShaders";
 import { maakRegen, maakStroom } from "./deeltjes";
+import { useZwareFase } from "./zwareFase";
 
 /*
   "Dak of regen": a storm tears a hole in the roof, and the rain comes in.
@@ -41,6 +42,17 @@ interface Props {
   hersteld: boolean;
   /** The walls are wet (or nothing answered yet): the room's walls soak. */
   muren: boolean;
+  /**
+   * The visitor said how much is wet: the storey's water (NatSchade) takes this puddle over and
+   * walks on from where the stream lands. Its own puddle fades, so there are not two on top.
+   */
+  overgenomen?: boolean;
+  /**
+   * A converted attic: no split beside the hole. The whole roof lifts off, hole and all, so every
+   * room of the attic is in view, and the rain falls through the open top straight into the room
+   * (Brent 03-12-2026: with more rooms, more of the attic stayed under the standing half).
+   */
+  heelOpen?: boolean;
 }
 
 const WANDEN: Wand[] = ["achter", "voor", "links", "rechts"];
@@ -69,11 +81,9 @@ const maakVal = (hoog: number) => new ShaderMaterial({
   uniforms: { uTijd: { value: 0 }, uSterk: { value: 0 }, uReik: { value: 0 }, uZicht: { value: 0 }, uMaat: { value: new Vector2(0.32, hoog) } },
 });
 
-export default function DakEffect({ reduced, dak, droog, hersteld, muren: murenNat }: Props) {
+export default function DakEffect({ reduced, dak, droog, hersteld, muren: murenNat, overgenomen = false, heelOpen = false }: Props) {
   const huis = useHuis();
   const { invalidate, scene, gl } = useThree();
-  const setDpr = useThree((st) => st.setDpr);
-  const dpr = useThree((st) => st.viewport.dpr);
   const { w, l, lagen, yf } = huis;
   const top = lagen - 1;
 
@@ -109,10 +119,21 @@ export default function DakEffect({ reduced, dak, droog, hersteld, muren: murenN
     return { val: vrij, bodem: 0, plas: vrij, bed: null };
   }, [gat, inval, meubels, huis.hoek]);
   const [vast, setVast] = useState<Doel | null>(null);
+  /*
+    The furniture the spot was fixed on. When the attic is laid out anew (the visitor picks how
+    many rooms it has), the beds move: the spot is picked again, or the wet duvet and its edge
+    hung in the air where a bed used to stand (Brent 03-12-2026, "er zweeft altijd iets").
+  */
+  const vastOp = useRef<Meubel[] | null>(null);
+  useEffect(() => {
+    if (vast && meubels.length > 0 && vastOp.current !== meubels) { setVast(null); invalidate(); }
+  }, [meubels, vast, invalidate]);
   const doel = vast ?? keuze;
   const plek = doel.plas;
 
   /* ── the rain, the drops into the hole, the splashes where it lands ── */
+  /** Seconds a rain drop (7.5 m/s) takes from height y down to where the water lands. */
+  const vlNaar = (y: number) => Math.max(0.3, (y - yf - doel.bodem) / 7.5);
   const regen = useMemo(() => maakRegen(laag ? 600 : 1400, w, l, lagen * FH + 6), [laag, w, l, lagen]);
   useEffect(() => () => { regen.geo.dispose(); regen.mat.dispose(); }, [regen]);
   const gatPunt = useMemo(() => new Vector3(...opDak(vlak, gat.x, gat.s, 0)), [vlak, gat]);
@@ -123,11 +144,19 @@ export default function DakEffect({ reduced, dak, droog, hersteld, muren: murenN
       uMaat: new Vector2(0.04, 0.02),
     }),
     // Once the house is open the street's rain is folded away over it: these drops keep falling into the hole.
-    inregen: maakStroom(laag ? 30 : 50, 2, {
-      uBron: gatPunt.clone().add(new Vector3(0, 2.6, 0)), uSpreid: new Vector3(0.45, 0.5, 0.4), uSnel: new Vector3(0.25, -7.5, 0.12),
-      uDuur: 0.36, uMaat: new Vector2(0.03, 0.07),
-    }),
-  }), [laag, gatPunt, normaal, cos]);
+    // With the whole roof off they fall on through the open top, down to where the water lands.
+    inregen: heelOpen
+      ? maakStroom(laag ? 60 : 110, 2, {
+        uBron: new Vector3(doel.val[0] - 0.25 * vlNaar(gatPunt.y + 2.6), gatPunt.y + 2.6, doel.val[1] - 0.12 * vlNaar(gatPunt.y + 2.6)),
+        uSpreid: new Vector3(0.7, 0.5, 0.6), uSnel: new Vector3(0.25, -7.5, 0.12),
+        uDuur: vlNaar(gatPunt.y + 2.6), uMaat: new Vector2(0.03, 0.08),
+      })
+      : maakStroom(laag ? 30 : 50, 2, {
+        uBron: gatPunt.clone().add(new Vector3(0, 2.6, 0)), uSpreid: new Vector3(0.45, 0.5, 0.4), uSnel: new Vector3(0.25, -7.5, 0.12),
+        uDuur: 0.36, uMaat: new Vector2(0.03, 0.07),
+      }),
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }), [laag, gatPunt, normaal, cos, heelOpen, heelOpen ? doel : null, yf]);
   useEffect(() => () => Object.values(buiten).forEach((s) => { s.geo.dispose(); s.mat.dispose(); }), [buiten]);
 
   /* ── the roof: wet, with the hole; one half stays standing, the other lifts with the roof ── */
@@ -142,13 +171,13 @@ export default function DakEffect({ reduced, dak, droog, hersteld, muren: murenN
       polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
       uniforms: {
         uTijd: { value: 0 }, uNat: { value: 0 }, uInloop: { value: 0 }, uZicht: { value: 1 }, uSoort: { value: vlak.dak === "zadeldak" ? 0 : 1 },
-        uKnip: { value: new Vector2(gat.splijt, zijde * kant) }, uHerstel: { value: 0 },
+        uKnip: { value: new Vector2(gat.splijt, heelOpen ? 0 : zijde * kant) }, uHerstel: { value: 0 }, uRegen: { value: 0 },
         uX0: { value: vlak.x0 }, uMaat: { value: new Vector2(vlak.x1 - vlak.x0, vlak.lengte) }, uCel: { value: new Vector2(...vlak.cel) },
         uMidden: { value: new Vector2(gat.x, gat.s) }, uWeg: { value: weg },
       },
     });
     return { blijf: maak(1), weg: maak(-1) };
-  }, [vlak, gat, huis.hoek.zij]);
+  }, [vlak, gat, huis.hoek.zij, heelOpen]);
   useEffect(() => () => { dakMats.blijf.dispose(); dakMats.weg.dispose(); }, [dakMats]);
   const dakPos = useMemo(() => opDak(vlak, (vlak.x0 + vlak.x1) / 2, vlak.lengte / 2, 0.012), [vlak]);
 
@@ -258,6 +287,9 @@ export default function DakEffect({ reduced, dak, droog, hersteld, muren: murenN
     };
   }, [gat, plek]);
   useEffect(() => () => vloer?.mat.dispose(), [vloer]);
+  /** How far NatSchade has taken the puddle over (0..1). */
+  const over = useRef(0);
+  useEffect(() => { invalidate(); }, [overgenomen, invalidate]);
 
   /*
     The bed: a wet patch on the duvet (a plane over it, from the pillows to the foot) and the
@@ -340,7 +372,7 @@ export default function DakEffect({ reduced, dak, droog, hersteld, muren: murenN
 
   const refs = {
     regen: useRef<Mesh>(null), dakSpat: useRef<Mesh>(null), inregen: useRef<Mesh>(null), pannen: useRef<InstancedMesh>(null), nieuw: useRef<InstancedMesh>(null),
-    dakWeg: useRef<Mesh>(null), snede: useRef<Mesh>(null), val: useRef<Mesh>(null),
+    dakWeg: useRef<Mesh>(null), dakBlijf: useRef<Mesh>(null), snede: useRef<Mesh>(null), val: useRef<Mesh>(null),
     drup: useRef<Mesh>(null), spat: useRef<Mesh>(null), vloer: useRef<Mesh>(null),
     afloop: useRef<Mesh>(null), randDrup: useRef<Mesh>(null), vloerSpat: useRef<Mesh>(null), bedVlak: useRef<Mesh>(null), bedRand: useRef<Mesh>(null),
   };
@@ -354,17 +386,21 @@ export default function DakEffect({ reduced, dak, droog, hersteld, muren: murenN
 
   /* The split: from the start, so the roof is already in two halves (seamless) when it opens. */
   useEffect(() => {
+    if (heelOpen) return;
     huis.splijt.current = gat.splijt;
     return () => { if (huis.splijt.current === gat.splijt) huis.splijt.current = null; };
-  }, [huis.splijt, gat.splijt]);
+  }, [huis.splijt, gat.splijt, heelOpen]);
 
   /* ── the storm on the lights and the whole picture (CSS variables), cleaned up after ── */
   const doek = useMemo(() => gl.domElement.closest<HTMLElement>(".ds-canvas"), [gl]);
   useEffect(() => () => {
     scene.traverse((o) => {
       const li = o as Light;
-      if (li.isLight && li.userData.dakI !== undefined) { li.intensity = li.userData.dakI; delete li.userData.dakI; }
+      if (li.isLight && li.userData.dakI !== undefined) { if (Number.isFinite(li.userData.dakI)) li.intensity = li.userData.dakI; delete li.userData.dakI; }
     });
+    // A frame after this must not dim with the stash just wiped: undefined × x = NaN, and one
+    // NaN light turns everything it lights black (and the next scan would keep NaN as original).
+    lampen.current = [];
     doek?.style.removeProperty("--storm");
     doek?.style.removeProperty("--flits");
   }, [scene, doek]);
@@ -390,26 +426,24 @@ export default function DakEffect({ reduced, dak, droog, hersteld, muren: murenN
       ],
       schaal: 0.5, passend: true,
     };
-    return [null, dakPunt, gespleten];
-  }, [vlak, gat, plek, yf, huis.hoek.zij]);
+    // The whole roof off: the whole attic floor, so every room is in the picture.
+    const heel: Brandpunt = {
+      pts: [0, 1.2].flatMap((dy) => [new Vector3(0, yf + dy, 0), new Vector3(w, yf + dy, 0), new Vector3(0, yf + dy, l), new Vector3(w, yf + dy, l)]),
+      schaal: 0.3, passend: true,
+    };
+    return [null, dakPunt, heelOpen ? heel : gespleten];
+  }, [vlak, gat, plek, yf, huis.hoek.zij, heelOpen, w, l]);
   const focusFase = useRef(-1);
   const eigenPunt = useRef<Brandpunt | null>(null);
   useEffect(() => () => {
     if (eigenPunt.current && huis.brandpunt.current === eigenPunt.current) huis.brandpunt.current = null;
   }, [huis.brandpunt]);
 
-  const dprVoor = useRef(dpr);
-  useEffect(() => {
-    const voor = dprVoor.current;
-    if (voor > 1) setDpr(1);
-    return () => { setDpr(voor); gl.shadowMap.autoUpdate = true; gl.shadowMap.needsUpdate = true; };
-  }, [setDpr, gl]);
+  const zwaar = useZwareFase(DAK_EIND);
 
   const t0 = useRef(performance.now());
   const frame = useRef(0);
   const lampen = useRef<Light[]>([]);
-  const meting = useRef({ vorige: 0, ms: 16, terug: false });
-  const schaduw = useRef({ beweegt: false, stil: 0 });
   const d = useMemo(() => new Object3D(), []);
   const v = useMemo(() => ({ a: new Vector3(), b: new Vector3() }), []);
 
@@ -429,16 +463,11 @@ export default function DakEffect({ reduced, dak, droog, hersteld, muren: murenN
     const wegDoel = droog && t >= DAK_DROOG ? 1 : 0;
     weg.current = afvoerStap(weg.current, wegDoel, delta, reduced);
     // Fix where the water lands before it starts coming: with the furniture in, or without it if it is late.
-    if (!vast && t > DAK_OPEN + 0.3 && (meubels.length > 0 || t > DAK_STRAAL - 0.3)) setVast(keuze);
+    if (!vast && t > DAK_OPEN + 0.3 && (meubels.length > 0 || t > DAK_STRAAL - 0.3)) { vastOp.current = meubels; setVast(keuze); }
 
     // Too slow: half the rain and the streams, fewer pixels, once.
-    const mt = meting.current;
-    if (mt.vorige) mt.ms += (Math.min(nu - mt.vorige, 100) - mt.ms) * 0.05;
-    mt.vorige = nu;
-    if (!mt.terug && t > 1.5 && mt.ms > 33) {
-      mt.terug = true;
+    if (zwaar(t, nu, open)) {
       for (const s of [regen, ...Object.values(buiten), ...Object.values(binnen)]) s.geo.setDrawRange(0, Math.floor((s.geo.index?.count ?? 0) / 12) * 6);
-      setDpr(0.75);
     }
 
     // The camera: the roof while it breaks, the split house once it opens.
@@ -456,14 +485,14 @@ export default function DakEffect({ reduced, dak, droog, hersteld, muren: murenN
       scene.traverse((o) => {
         const li = o as Light;
         if (li.isLight && !li.userData.eigen) {
-          if (li.userData.dakI === undefined) li.userData.dakI = li.intensity;
+          if (!Number.isFinite(li.userData.dakI) && Number.isFinite(li.intensity)) li.userData.dakI = li.intensity;
           gevonden.push(li);
         }
       });
       lampen.current = gevonden;
     }
     const flits = reduced ? 0 : T.flits;
-    for (const li of lampen.current) li.intensity = li.userData.dakI * (1 - T.donker * 0.3 + flits * 1.4);
+    for (const li of lampen.current) if (Number.isFinite(li.userData.dakI)) li.intensity = li.userData.dakI * (1 - T.donker * 0.3 + flits * 1.4);
     doek?.style.setProperty("--storm", T.donker.toFixed(3));
     doek?.style.setProperty("--flits", flits.toFixed(3));
 
@@ -490,10 +519,17 @@ export default function DakEffect({ reduced, dak, droog, hersteld, muren: murenN
       du.uTijd.value = t;
       du.uNat.value = T.dakNat;
       du.uInloop.value = T.inloop;
+      du.uRegen.value = reduced ? 0 : T.regen;
     }
     dakMats.weg.uniforms.uZicht.value = 1 - open;
-    if (refs.dakWeg.current) refs.dakWeg.current.position.y = dakPos[1] + (H + 3) * open * 1.3;
-    if (refs.snede.current) refs.snede.current.visible = open > 0.02;
+    if (refs.dakWeg.current) {
+      refs.dakWeg.current.position.y = dakPos[1] + (H + 3) * open * 1.3;
+      refs.dakWeg.current.visible = !heelOpen;
+    }
+    // The whole roof off: the plane with the hole lifts and fades with the real roof.
+    dakMats.blijf.uniforms.uZicht.value = heelOpen ? 1 - open : 1;
+    if (refs.dakBlijf.current) refs.dakBlijf.current.position.y = dakPos[1] + (heelOpen ? (H + 3) * open * 1.3 : 0);
+    if (refs.snede.current) refs.snede.current.visible = !heelOpen && open > 0.02;
 
     // The tiles: rattling on their battens, then off and tumbling into the garden.
     const im = refs.pannen.current;
@@ -516,7 +552,7 @@ export default function DakEffect({ reduced, dak, droog, hersteld, muren: murenN
           // A lifted tile beside the hole is pressed back down by the repair.
           const alfa = (p.rust ? p.rust * T.rammel + rammel * 0.06 : rammel * (0.05 + 0.14 * Math.min(1, (t - 0.7) / Math.max(0.3, tL - 0.7)))) * (1 - herstel.onderdak);
           pose(alfa);
-          if (alfa < 0.004 || (open > 0.01 && kant * (x - gat.splijt) > 0)) d.scale.setScalar(0);
+          if (alfa < 0.004 || (open > 0.01 && (heelOpen || kant * (x - gat.splijt) > 0))) d.scale.setScalar(0);
         } else {
           // Gone: the flight starts where the tile stood, lifted.
           pose(0.45);
@@ -551,7 +587,7 @@ export default function DakEffect({ reduced, dak, droog, hersteld, muren: murenN
       nieuw.lijst.forEach((c, n) => {
         const k = dakHerstel(fix.current, n, nieuw.lijst.length).pan;
         const x = (c.i + 0.5) * b;
-        const zichtbaar = k > 0 && !(open > 0.01 && kant * (x - gat.splijt) > 0);
+        const zichtbaar = k > 0 && !(open > 0.01 && (heelOpen || kant * (x - gat.splijt) > 0));
         // In place, the shader stops drawing the hole there: the new tile covers it.
         if (wegLijst[c.k]) wegLijst[c.k].w = k >= 1 ? 1 : 0;
         if (!zichtbaar) d.scale.setScalar(0);
@@ -612,13 +648,14 @@ export default function DakEffect({ reduced, dak, droog, hersteld, muren: murenN
       if (refs.bedRand.current) refs.bedRand.current.visible = binnenZicht > 0 && t > DAK_STRAAL + 0.9;
     }
 
+    over.current = stapNaar(over.current, overgenomen ? 1 : 0, delta, 1.2, reduced);
     if (vloer) {
       const u = vloer.mat.uniforms;
       u.uGroei.value = T.plas;
       u.uWeg.value = weg.current;
       u.uTijd.value = t;
       u.uStraal.value = reduced ? 0 : T.straal;
-      u.uZicht.value = zicht;
+      u.uZicht.value = zicht * (1 - 0.85 * over.current);
       if (refs.vloer.current) refs.vloer.current.visible = zicht > 0 && T.plas > 0.01;
     }
 
@@ -633,12 +670,6 @@ export default function DakEffect({ reduced, dak, droog, hersteld, muren: murenN
       m.visible = murenNat && zicht > 0 && T.muur > 0.01;
     }
 
-    // Shadows only while the house moves; one more update when it comes to rest (see the flood).
-    const beweegt = open > 0.001 && open < 0.999;
-    gl.shadowMap.autoUpdate = false;
-    if (beweegt || beweegt !== schaduw.current.beweegt || schaduw.current.stil < 3) gl.shadowMap.needsUpdate = true;
-    schaduw.current.stil = beweegt ? 0 : schaduw.current.stil + 1;
-    schaduw.current.beweegt = beweegt;
 
     const fixDoel = hersteld && t >= DAK_HERSTEL ? 1 : 0;
     if ((!reduced && t < DAK_EIND) || weg.current !== wegDoel || fix.current !== fixDoel) invalidate();
@@ -656,7 +687,7 @@ export default function DakEffect({ reduced, dak, droog, hersteld, muren: murenN
       <mesh ref={refs.inregen} geometry={buiten.inregen.geo} material={buiten.inregen.mat} frustumCulled={false} renderOrder={10} visible={false} />
 
       {/* The roof plane in two halves (below the plate: what stands in front of the roof covers it too), and the cut. */}
-      <mesh position={dakPos} rotation={[vlak.hoek - Math.PI / 2, 0, 0]} material={dakMats.blijf} renderOrder={2}>
+      <mesh ref={refs.dakBlijf} position={dakPos} rotation={[vlak.hoek - Math.PI / 2, 0, 0]} material={dakMats.blijf} renderOrder={2}>
         <planeGeometry args={dakVlakArgs} />
       </mesh>
       <mesh ref={refs.dakWeg} position={dakPos} rotation={[vlak.hoek - Math.PI / 2, 0, 0]} material={dakMats.weg} renderOrder={2}>

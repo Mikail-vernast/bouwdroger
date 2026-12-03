@@ -8,6 +8,7 @@
 # controlebeeld per object plus <uitmap>/contactsheet.png. Daarna (zie README in de map):
 #   npx @gltf-transform/cli quantize interieur.glb interieur.glb   # KHR_mesh_quantization
 #   cp interieur.glb interieur.json public/simulator/3d/interieur/
+#   node scripts/simulator-3d/glb-gz.mjs   # de gzip-kopie die de site laadt (src/huis3d/3d/glb.ts)
 #
 # Herkomst: alles in dit bestand is zelf gemodelleerd uit primitieven (blokken,
 # cilinders, eigen bladvormen). Er wordt geen enkel extern model, scan of textuur

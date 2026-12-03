@@ -35,7 +35,8 @@ describe("waterschadeScene", () => {
   });
 });
 
-import { grenzen, grootteVan, hoofdKamer, lekKamerVoor, natteKamers } from "@/components/simulator/waterschade/plaatsing";
+import { STROOM, deurTussen, route, waterKaart, grenzen, grootteVan, hoofdKamer, lekKamerVoor, natteKamers, stroomPad } from "@/components/simulator/waterschade/plaatsing";
+import type { Opening } from "@/huis3d/woning";
 import type { Kamer } from "@/huis3d/woning";
 
 describe("natteKamers", () => {
@@ -85,5 +86,69 @@ describe("natteKamers", () => {
     expect(lekKamerVoor(beneden, "klein")?.naam).toBe("Keuken");
     // Two rooms: the kitchen joins the living room, even with the hall in between.
     expect(natteKamers(leef, beneden, "twee").map((x) => x.naam)).toEqual(["Leefruimte", "Keuken"]);
+  });
+
+  it("lets the water flow from the source through the doors into the next wet rooms", () => {
+    const deur = (as: "x" | "z", vast: number, van: number, tot: number): Opening => ({ verdieping: 1, as, vast, van, tot, soort: "deur", kant: 1 });
+    // bad | s1 share the wall x = 3 (a door at z 1..2); s1 above s2 share z = 3 (a door at x 4..5)
+    const openingen = [deur("z", 3, 1, 2), deur("x", 3, 4, 5)];
+    expect(deurTussen(bad, s1, openingen)).toEqual([3, 1.5, 0.5]);
+    expect(deurTussen(bad, s2, openingen)).toBeNull();
+    const pad = stroomPad([bad, s1, s2], openingen);
+    expect(pad.map((p) => [p.kamer.id, p.van?.id ?? null, p.start])).toEqual([["bad", null, 0], ["s1", "bad", STROOM.volgende], ["s2", "s1", 2 * STROOM.volgende]]);
+    // s2 comes in through the door from s1; s1 has doors to both the bathroom and s2.
+    expect(pad[2].in).toEqual([4.5, 3]);
+    expect(pad[1].deuren).toHaveLength(2);
+  });
+
+  it("only floods rooms the water can walk to, across the hall if needed", () => {
+    const deur = (as: "x" | "z", vast: number, van: number, tot: number): Opening => ({ verdieping: 1, as, vast, van, tot, soort: "deur", kant: 1 });
+    // bad opens onto the hall (z = 3), the hall onto s2 (x = 3); s1 borders bad but has no door to it.
+    const openingen = [deur("x", 3, 1, 2), deur("z", 3, 3.5, 4.5)];
+    const op = [bad, s1, gang, s2];
+    expect(natteKamers(bad, op, "twee", null, null, openingen).map((x) => x.id)).toEqual(["bad", "s2"]);
+    expect(route(bad, s2, op, openingen)?.map((x) => x.kamer.id)).toEqual(["gang"]);
+    expect(route(bad, s1, op, openingen)).toBeNull();
+    const pad = stroomPad([bad, s2], openingen, op);
+    expect(pad[1].gangen.map((g) => g.kamer.id)).toEqual(["gang"]);
+    expect(pad[1].in).toEqual([3, 4]);
+  });
+
+  it("lets one body of water walk through the doors, never through a wall", () => {
+    const deur = (as: "x" | "z", vast: number, van: number, tot: number): Opening => ({ verdieping: 1, as, vast, van, tot, soort: "deur", kant: 1 });
+    const openingen = [deur("x", 3, 1, 2), deur("z", 3, 3.5, 4.5)];
+    const op = [bad, s1, gang, s2];
+    const kaart = waterKaart({ alle: op, natte: [bad, s2], openingen, w: 7, l: 7, bron: [1.5, 1.5], sporen: [{ van: [1.5, 3], naar: [3, 4] }] });
+    const at = (x: number, z: number) => kaart.afstand[Math.floor(z / kaart.cel) * kaart.nx + Math.floor(x / kaart.cel)];
+    // s1 borders the bathroom but stays dry; s2 is wet, reached round by the hall.
+    expect(at(5, 1.5)).toBe(Infinity);
+    expect(at(5, 5)).toBeGreaterThan(Math.hypot(5 - 1.5, 5 - 1.5));
+    expect(Number.isFinite(at(5, 5))).toBe(true);
+    // Only a trickle across the hall: its far corner stays dry.
+    expect(at(0.2, 4.8)).toBe(Infinity);
+    expect(kaart.perKamer.get("s2")![0]).toBeGreaterThan(kaart.perKamer.get("bad")![1] - 1);
+  });
+
+  it("takes the room nearest the m² per room once the visitor sets the slider", () => {
+    const v = (naam: string, x: number, w: number, l: number): Kamer => ({ id: naam, naam, verdieping: 0, x, z: 0, w, l });
+    const keuken = v("Keuken", 0, 4, 4), leef = v("Leefruimte", 4, 5, 6), slaap = v("Bureau", 9, 3, 3);
+    const beneden = [keuken, leef, slaap];
+    // 16 m² (keuken) vs 30 m² (leefruimte): sliding past the middle moves the damage.
+    expect(hoofdKamer(beneden, 15)?.naam).toBe("Keuken");
+    expect(hoofdKamer(beneden, 28)?.naam).toBe("Leefruimte");
+    expect(hoofdKamer(beneden, 8)?.naam).toBe("Bureau");
+  });
+});
+
+describe("natteKamers with a source room from an earlier plan", () => {
+  it("counts the source room once, also when it is an equal copy", () => {
+    const kamers = [
+      { id: "1-0", naam: "Badkamer", verdieping: 1, x: 0, z: 0, w: 3, l: 4, soort: "kamer" as const },
+      { id: "1-1", naam: "Slaapkamer", verdieping: 1, x: 3, z: 0, w: 4, l: 4, soort: "kamer" as const },
+    ];
+    const kopie = { ...kamers[0] };
+    const uit = natteKamers(kopie, kamers, "meer", null, 2);
+    expect(uit.map((k) => k.id)).toEqual(["1-0", "1-1"]);
+    expect(natteKamers(kopie, kamers, "verdieping").map((k) => k.id)).toEqual(["1-0", "1-1"]);
   });
 });

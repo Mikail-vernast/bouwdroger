@@ -2074,6 +2074,17 @@
 .ds-ws .cb{display:grid;place-items:center;flex:none;width:18px;height:18px;border-radius:6px;border:2px solid #d9c9c6;font-size:11px;line-height:1;color:transparent}
 .ds-sim .ds-ws-vink button.on,.ds-sim .ds-ws-check.on{background:#fbe9ec;color:var(--red)}
 .ds-ws-vink button.on .cb,.ds-ws-check.on .cb{background:var(--red);border-color:var(--red);color:#fff}
+.ds-wsaanpak ul{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:6px;font-size:13.5px}
+.ds-wsaanpak li{display:flex;align-items:center;gap:9px}
+.ds-wsaanpak li i{flex:none;display:inline-block;width:11px;height:11px;border-radius:3px}
+.ds-wsaanpak p{margin:10px 0 0;font-size:12px;line-height:1.4;color:var(--mid)}
+.ds-wsaanpak-opnieuw{display:inline-flex;align-items:center;gap:5px;border:0;background:none;padding:2px 0;font:inherit;font-size:12.5px;font-weight:600;color:var(--mid);cursor:pointer}
+.ds-wsaanpak-opnieuw:hover{color:inherit}
+/* The heading and the replay link on one line, also in a narrow panel (they wrapped to 2+2 lines on a phone). */
+.ds-wsaanpak .ds-kaart-kop--rij{align-items:center}
+.ds-sim .ds-wsaanpak-opnieuw{flex:none;white-space:nowrap;font-size:12.5px;font-weight:600}
+.ds-l-schimmel{display:inline-block;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#3e4636 0 30%,#14180f 31%)}
+.ds-l-pomp{display:inline-block;width:10px;height:10px;border-radius:50%;background:#c62828;box-shadow:inset 0 0 0 2px #b9bec3}
 .ds-ws-tip{margin:-2px 0 0;padding:9px 12px;border-radius:12px;background:#fff4e5;color:#6b3a00;font-size:12.5px;line-height:1.4}
 .ds-ws-tip--in{margin-top:10px}
 .ds-ws-noot{margin:8px 0 0;font-size:12px;color:var(--mid);line-height:1.4}
@@ -2089,7 +2100,7 @@
 .ds-ws-upload input{position:absolute;width:1px;height:1px;opacity:0}
 .ds-ws-upload:focus-within{border-color:var(--red)}
 .ds-ws-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.ds-ws-fout{margin:0;padding:10px 12px;border-radius:12px;background:#fff;color:var(--red);font-size:13px;font-weight:700}
+.ds-ws-fout{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:#fdecee;color:var(--red);font-size:13px;font-weight:700;line-height:1.35}
 .ds-ws-klaar{display:flex;flex-direction:column;gap:12px}
 .ds-ws-klaar b{font-size:15px}
 .ds-ws-bel{display:flex;align-items:center;justify-content:center;height:50px;border-radius:99px;background:var(--red);color:#fff!important;font-weight:800;font-size:16px;text-decoration:none}
@@ -2392,6 +2403,39 @@
 .ds-ws-check.on .ds-ws-schimmel{opacity:1}
 .ds-wst--twee .ds-wst-ico{width:60px;height:46px}
 .ds-wst--vier .ds-wst-t b{font-size:12.5px}
+/* "What is wet" (design A): two by two, the pictogram beside the words, room for the tick. */
+.ds-wst--rij{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ds-sim .ds-wst--rij button{flex-direction:row;align-items:center;text-align:left;gap:10px;padding:12px 24px 12px 10px}
+.ds-wst--rij .ds-wst-ico{width:40px;height:40px}
+.ds-wst--rij .ds-wst-t b{font-size:13.5px}
+/* "Since when": a stain soaking in, its tide rings, mould spots once chosen. */
+.ds-ws-vlek{fill:rgba(138,106,67,.2)}
+.ds-ws-rand{fill:none;stroke:#8a6a43;stroke-width:1.4}
+.ds-wst button.on .ds-ws-vlek{fill:rgba(138,106,67,.32)}
+.ds-wst button.on .ds-ws-schimmel{opacity:1}
+/* "I see mould" as a switch row. */
+.ds-sim .ds-ws-schakel{display:flex;align-items:center;gap:12px;width:100%;margin-top:8px;padding:10px 12px;border:0;border-radius:14px;background:#fff;color:var(--ink);text-align:left;cursor:pointer;box-shadow:0 1px 0 var(--wl)}
+.ds-ws-schakel .ds-wst-ico{width:34px;height:34px}
+.ds-ws-schakel .ds-wst-t b{font-size:13.5px}
+.ds-ws-schakel .knop{margin-left:auto;flex:none;position:relative;width:40px;height:24px;border-radius:99px;background:#d9d4d3;transition:background .2s}
+.ds-ws-schakel .knop::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.ds-ws-schakel.on .knop{background:var(--ok)}
+.ds-ws-schakel.on .knop::after{transform:translateX(16px)}
+.ds-ws-schakel.on .ds-ws-schimmel{opacity:1}
+.ds-ws-schakel:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.ds-ws-schakel .knop,.ds-ws-schakel .knop::after{transition:none}}
+/* A tall panel (desktop): the tiles take the room instead of leaving a white field under them. */
+@media (min-width:900px) and (min-height:820px){
+  .ds-sim .ds-wst--rij button{padding:16px 26px 16px 14px;gap:12px}
+  .ds-wst--rij .ds-wst-ico{width:48px;height:48px}
+  .ds-wst--rij .ds-wst-t b{font-size:14.5px}
+  .ds-wst--rij .ds-wst-t small{font-size:12px}
+  .ds-sim .ds-wst--drie button{padding:18px 6px 14px;gap:8px}
+  .ds-wst--drie .ds-wst-ico{width:58px;height:58px}
+  .ds-wst--drie .ds-wst-t b{font-size:14px}
+  .ds-sim .ds-ws-schakel{padding:14px}
+  .ds-ws-schakel .ds-wst-ico{width:40px;height:40px}
+}
 .ds-wst--vier .ds-wst-t small{font-size:10.5px}
 .ds-ws .ds-kaart-kop{font-size:14.5px;font-weight:800}
 /* the water surface rocks while "yes" is chosen; a drip falls on hover and when chosen */
@@ -2448,6 +2492,8 @@
 .ds-legend div{display:grid;grid-template-columns:repeat(2,auto);gap:3px 12px;margin-top:4px}
 /* het merkteken: een signatuur op de tekening, geen tweede kop */
 .ds-sfoot .ds-vlag{margin-right:auto;align-self:flex-end;line-height:0}
+/* The wet storeys of a water damage, centred: the call button sits bottom right. */
+.ds-tabs-ws{margin:0 auto}
 .ds-vlag img{display:block;width:26px;height:auto;filter:drop-shadow(0 1px 3px rgba(0,0,0,.35))}
 .ds-sfoot:has(.ds-tabs button:nth-child(4)) .ds-vlag{display:none}
 @media (max-width:899px){.ds-vlag img{width:20px}}
@@ -2500,4 +2546,111 @@
   .ds-wsfoto span{padding:7px 10px 9px}
   .ds-wsfoto b{font-size:13.5px;line-height:1.15}
   .ds-wsfoto.on::after{top:8px;right:8px;width:19px;height:19px}
+}
+
+/* ═════ Waar is het nat? — rijen met een pictogram (ontwerp B1, 01-12-2026) ═════
+   Eén vraag per scherm. Elke keuze is een witte rij zoals de woningkaart: een pictogram
+   zonder vlak erachter (een blauw of groen tegeltje kleurde mee en was "niet zo mooi"),
+   naam en een regel uitleg, en rechts een vakje dat zegt dat je kunt kiezen. Gekozen =
+   de groene rand en het groene vinkje van de rest van de simulator. Verdiepingen die bij
+   de oorzaak niet kunnen staan er niet: één regel zegt waarom. */
+.ds-wsrij-kop{display:flex;flex-direction:column;gap:6px}
+.ds-wsrij-kop p{margin:0;font-size:13.5px;line-height:1.4;color:var(--mid)}
+.ds-wsrijen{display:flex;flex-direction:column;gap:10px}
+.ds-sim .ds-wsrij{position:relative;display:flex;align-items:center;gap:14px;width:100%;padding:12px 16px 12px 12px;border:0;border-radius:18px;background:#fff;color:var(--ink);text-align:left;cursor:pointer;
+  box-shadow:0 0 0 1px #ece3e1,0 10px 24px -20px rgba(60,0,10,.6);transition:box-shadow .15s,transform .15s}
+.ds-sim .ds-wsrij:hover{transform:translateY(-1px);box-shadow:0 0 0 1px #e0d2cf,0 14px 28px -18px rgba(60,0,10,.5)}
+.ds-sim .ds-wsrij.on{box-shadow:0 0 0 2px var(--ok),0 8px 20px -14px rgba(19,143,85,.55)}
+/* De rij met een maatkeuze erin is zelf geen knop: de knop is de bovenste regel. */
+.ds-sim .ds-wsrij--radio{flex-wrap:wrap;padding:0;cursor:default}
+.ds-sim .ds-wsrij--radio:hover{transform:none}
+.ds-sim .ds-wsrij-knop{display:flex;align-items:center;gap:14px;flex:1 1 100%;padding:12px 16px 12px 12px;border:0;border-radius:18px;background:none;color:inherit;text-align:left;cursor:pointer}
+.ds-wsrij-ico{flex:none;width:46px;height:44px;color:var(--ink)}
+.ds-wsrij-ico svg{display:block;width:100%;height:100%;overflow:visible}
+.ds-wsrij.on .ds-wsrij-ico svg{animation:ds-wip .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes ds-wip{0%{transform:scale(.82) rotate(-6deg)}100%{transform:none}}
+.ds-wsrij-t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.ds-wsrij-t b{font-size:16px;font-weight:800;letter-spacing:-.01em}
+.ds-wsrij-t small{margin-top:2px;font-size:12.5px;color:var(--mid)}
+.ds-wsrij-box{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:8px;border:2px solid var(--wl2);transition:background .15s,border-color .15s}
+.ds-wsrij--radio .ds-wsrij-box{border-radius:50%}
+.ds-wsrij.on .ds-wsrij-box{border-color:var(--ok);background:var(--ok)}
+.ds-wsrij.on .ds-wsrij-box::after{content:"";width:10px;height:6px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+/* water in de pictogrammen: diep blauw (wd), licht (w), regen als lijn (wl) */
+.ds-ws .wd{fill:var(--ws-w);stroke:none}
+.ds-ws .wl{stroke:var(--ws-w)}
+.ds-ws .vol{fill:currentColor;stroke:none}
+/* waarom een verdieping ontbreekt */
+.ds-wsrij-noot{display:flex;gap:10px;align-items:flex-start;margin:0;padding:11px 13px;border-radius:14px;background:var(--p-vlak);font-size:12.5px;line-height:1.4;color:var(--mid)}
+.ds-wsrij-noot svg{flex:none;width:18px;height:18px;margin-top:1px;fill:none;stroke:var(--ws-w);stroke-width:1.8;stroke-linecap:round}
+.ds-wsrij-noot svg .vol{fill:var(--ws-w)}
+@media (max-width:899px){
+  .ds-wsrijen{gap:7px}
+  .ds-sim .ds-wsrij,.ds-sim .ds-wsrij-knop{gap:12px;padding:9px 12px 9px 10px}
+  .ds-sim .ds-wsrij--radio{padding:0}
+  .ds-wsrij-ico{width:38px;height:36px}
+  .ds-wsrij-t b{font-size:15px}
+  .ds-wsrij-t small{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){.ds-wsrij.on .ds-wsrij-ico svg{animation:none}}
+
+/* ═════ Hoeveel is er nat? — eerst het aantal kamers, dan de m² (01-12-2026) ═════
+   "Eén kamer, twee kamers, drie of meer en dan klein/middel/groot" was niet logisch: twee
+   maten door elkaar. Nu eerst een aantal (vier blokjes met evenveel kamertjes erboven, of
+   de hele verdieping), dan één getal op een schuif. De schuif begint op een schatting —
+   rood, "geschat" — en wordt groen zodra de bezoeker hem zelf zet: dezelfde taal als de
+   oppervlakteschuif van de droogsimulator. */
+.ds-wsaantal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ds-sim .ds-wsaantal button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 4px 10px;border:0;border-radius:14px;background:#fff;color:var(--ink);cursor:pointer;
+  box-shadow:0 0 0 1px #ece3e1;transition:box-shadow .15s,transform .15s}
+.ds-sim .ds-wsaantal button:hover{transform:translateY(-1px)}
+.ds-sim .ds-wsaantal button.on{box-shadow:0 0 0 2px var(--ok),0 8px 18px -12px rgba(19,143,85,.6)}
+.ds-wsaantal b{font-size:24px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.ds-wsaantal small{font-size:11.5px;font-weight:600;color:var(--mid)}
+.ds-wsaantal-kam{display:flex;gap:2px;height:12px;margin-bottom:6px}
+.ds-wsaantal-kam i{width:9px;height:12px;border-radius:2.5px;background:var(--ws-w2);transition:background .2s}
+.on > .ds-wsaantal-kam i{background:var(--ws-w)}
+.ds-sim .ds-wshel{margin-top:8px;padding:9px 14px 9px 12px;border-radius:14px;box-shadow:0 0 0 1px #ece3e1}
+.ds-wshel .ds-wsrij-ico{width:38px;height:34px}
+.ds-wshel .ds-wsrij-t b{font-size:14.5px}
+.ds-wsrij-box--rond{border-radius:50%}
+
+.ds-wsm2{animation:ds-in .35s cubic-bezier(.2,.8,.2,1) both}
+.ds-wsm2 .ds-kaart-kop--rij > span{font-size:12px;font-weight:600;color:var(--mid)}
+.ds-wsm2-waarde{display:flex;align-items:baseline;gap:5px;margin:0 2px 2px}
+.ds-wsm2-waarde .pm{font-size:22px;font-weight:800}
+.ds-wsm2-waarde b{font-size:38px;font-weight:800;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.ds-wsm2-waarde > span:not(.pm){font-size:15px;font-weight:700;color:var(--mid)}
+.ds-wsm2-waarde em{margin-left:auto;align-self:center;padding:4px 8px;border-radius:99px;background:#fff;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mid)}
+.ds-wsm2-waarde em.gezet{background:#e6f4ec;color:var(--ok)}
+.ds-wsm2-vgl{margin:0 2px 14px;min-height:17px;font-size:12.5px;color:var(--mid)}
+/* The slider (redone 01-12-2026): a thick track with the reference points as stops on it, a
+   white knob ringed in the state colour (red estimated, green set), the furniture under its stop. */
+.ds-wsm2-schuif{--kl:var(--red);--kl2:#FF8A93;position:relative;height:40px;margin:0 13px}
+.ds-wsm2-schuif.gezet{--kl:var(--ok);--kl2:#5FD08C}
+.ds-wsm2-baan{position:absolute;left:-13px;right:-13px;top:14px;height:12px;border-radius:99px;background:#e6e1e1;box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}
+.ds-wsm2-baan i{position:absolute;inset:0 auto 0 0;width:calc(var(--pos) + 13px);border-radius:99px;background:linear-gradient(90deg,var(--kl2),var(--kl));transition:background .25s}
+.ds-wsm2-stip{position:absolute;top:20px;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#c9c2c2;pointer-events:none;transition:background .2s,transform .2s}
+.ds-wsm2-stip.voorbij{background:#fff;transform:scale(1.15)}
+.ds-wsm2-bol{position:absolute;top:20px;left:var(--pos);width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#fff;
+  box-shadow:0 0 0 3px var(--kl),0 4px 12px rgba(0,0,0,.22);pointer-events:none;display:grid;place-items:center;transition:transform .15s,box-shadow .25s}
+.ds-wsm2-bol i{width:10px;height:10px;border-radius:50%;background:var(--kl);transition:background .25s}
+.ds-wsm2-schuif:active .ds-wsm2-bol{transform:scale(1.12)}
+/* The native thumb is ~16px: widening the input by half a thumb each side lines its travel up with the knob's. */
+.ds-wsm2-schuif input{position:absolute;top:0;left:-8px;width:calc(100% + 16px);height:100%;margin:0;opacity:0;cursor:grab}
+.ds-wsm2-schuif input:active{cursor:grabbing}
+.ds-wsm2-schuif:has(input:focus-visible) .ds-wsm2-bol{box-shadow:0 0 0 3px var(--kl),0 0 0 8px rgba(20,20,20,.14),0 4px 12px rgba(0,0,0,.22)}
+.ds-wsm2-ijk{position:relative;height:46px;margin:2px 13px 0}
+.ds-sim .ds-wsm2-ijk button{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 6px;border:0;border-radius:10px;background:none;
+  color:#a39b9b;font-size:10.5px;font-weight:700;line-height:1.1;white-space:nowrap;cursor:pointer;transition:color .2s,background .2s}
+.ds-sim .ds-wsm2-ijk button.voorbij{color:var(--mid)}
+.ds-sim .ds-wsm2-ijk button:hover{background:#fff;color:var(--ink)}
+.ds-sim .ds-wsm2-ijk button.dicht{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.ds-wsm2-ijk svg{width:24px;height:20px}
+.ds-wsm2 .ds-wsanders{margin-top:8px}
+@media (max-width:899px){
+  .ds-sim .ds-wsaantal button{padding:9px 4px 8px}
+  .ds-wsaantal b{font-size:21px}
+  .ds-wsm2-waarde b{font-size:32px}
+  .ds-wsm2-vgl{margin-bottom:10px}
 }

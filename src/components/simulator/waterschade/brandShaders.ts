@@ -150,11 +150,18 @@ void main() {
   if (uZicht <= 0.0) discard;
   float n = fbm(p * vec2(0.9, 1.3));
   float fijn = ruis(p * 11.0);
-  // The smoke layer, from the ceiling down: a smooth gradient, a little darker into the corners,
-  // where the smoke rolled along the walls. Soot is a film, not blotches.
-  float laag = mix(1.9, 0.25, uRoet) + (n - 0.5) * 0.3;
-  float roet = smoothstep(laag - 0.35, laag + 0.8, p.y) * mix(0.18, 0.85, uRoet) * (0.88 + 0.18 * n);
-  roet = min(1.0, roet * (1.0 + ssOm(0.0, 0.6, min(p.x, uMaat.x - p.x)) * 0.3));
+  // The smoke layer stood under the ceiling and left its bottom edge on the wall: dense black
+  // above a ragged line, a brown-grey fringe just under it, little below. (A smooth gradient from
+  // the ceiling read as grey fog over the whole wall, Brent 01-12-2026.) In the rooms that did
+  // not burn the layer stayed high, above the cut: only a full-height wall shows it.
+  // In the room that burned the layer came down to about 0.7 m: below the cut (1.1 m), so it shows.
+  float kracht = smoothstep(0.1, 0.55, uRoet);
+  float laag = mix(2.15, 0.7, kracht) + (n - 0.5) * 0.35 + (ruis(vec2(p.x * 3.2, 4.0)) - 0.5) * 0.14;
+  float dicht = smoothstep(laag - 0.06, laag + 0.22, p.y);
+  float franje = smoothstep(laag - 0.55, laag, p.y) * (1.0 - dicht);
+  // The rooms around it got a thinner film: soot, not a black band on every high wall.
+  float roet = (dicht * mix(0.28, 0.94, kracht) + franje * 0.22 * uRoet) * (0.9 + 0.15 * n);
+  roet = min(1.0, roet * (1.0 + ssOm(0.0, 0.6, min(p.x, uMaat.x - p.x)) * 0.25));
   // The V above the seat of the fire.
   float dx = abs(p.x - uVu);
   float breed = 0.3 + p.y * 0.55 + (n - 0.5) * 0.35;
@@ -168,8 +175,8 @@ void main() {
   float tot = 0.9 + hash(vec2(kol, 2.0)) * 1.6;
   float streep = step(0.7, hash(vec2(kol, 1.0))) * smoothstep(0.6, 1.0, uRoet) * ssOm(0.006, 0.016, dik)
     * ssOm(tot - 0.4, tot, p.y);
-  vec3 kleur = vec3(0.05, 0.045, 0.04);
-  float a = max(roet, v * 0.7) * (0.92 + 0.12 * fijn);
+  vec3 kleur = mix(vec3(0.2, 0.15, 0.1), vec3(0.045, 0.04, 0.035), dicht);
+  float a = max(roet, v * 0.75) * (0.92 + 0.12 * fijn);
   kleur = mix(kleur, vec3(0.34, 0.2, 0.09), zengrand * (1.0 - v));
   a = max(a, zengrand * 0.35);
   a *= 1.0 - streep * 0.5;
@@ -199,10 +206,12 @@ export const BRAND_VLOER_FRAG = /* glsl */ `
 uniform float uStraal, uWater, uGloed, uTijd, uZicht, uWeg;
 uniform vec2 uBron;
 uniform vec4 uKamer;
+uniform vec4 uGat;
 varying vec2 vXZ;
 ${RUIS}
 void main() {
   vec2 p = vXZ;
+  if (p.x > uGat.x && p.x < uGat.z && p.y > uGat.y && p.y < uGat.w) discard;
   float n = fbm(p * 1.3);
   vec2 ik = min(p - uKamer.xy, uKamer.zw - p);
   float inKamer = smoothstep(-0.02, 0.12, min(ik.x, ik.y));
@@ -215,7 +224,9 @@ void main() {
     * inKamer * uGloed * (0.7 + 0.3 * sin(uTijd * 6.0 + n * 20.0));
   // Water: all over the burnt room, less the further from it.
   vec2 buiten = max(max(uKamer.xy - p, p - uKamer.zw), 0.0);
-  float nat = ssOm(1.0, 5.5, length(buiten) + (n - 0.5) * 1.6) * uWater;
+  // ... and within a few metres of where the jet went in: a whole attic is one room, and puddles
+  // over all of it read as camouflage.
+  float nat = ssOm(1.0, 5.5, length(buiten) + (n - 0.5) * 1.6) * ssOm(2.2, 4.4, length(p - uBron) + (n - 0.5) * 1.2) * uWater;
   float f = fbm(p * 0.9 + 3.0) + nat * 0.3 - (1.0 - uWater) * 0.35;
   float weg = smoothstep(0.0, 1.0, uWeg);
   float plas = smoothstep(0.36 + weg * 0.25, 0.5 + weg * 0.25, f) * nat * (1.0 - weg);
@@ -252,29 +263,6 @@ void main() {
   a = max(a, gloei);
   if (a < 0.01) discard;
   gl_FragColor = vec4(kleur, a * uZicht);
-}
-`;
-
-/** A box that knows its world position (furniture soot). */
-export const DOOS_VERT = /* glsl */ `
-varying vec3 vW;
-void main() {
-  vec4 w = modelMatrix * instanceMatrix * vec4(position, 1.0);
-  vW = w.xyz;
-  gl_Position = projectionMatrix * viewMatrix * w;
-}
-`;
-
-/** Furniture in the room that burned: a film of soot, darkest at the top where the smoke was. Not charred: the fire was put out early. */
-export const MEUBEL_ROET_FRAG = /* glsl */ `
-uniform float uVloer, uZicht;
-varying vec3 vW;
-${RUIS}
-void main() {
-  float h = clamp((vW.y - uVloer) / 1.1, 0.0, 1.0);
-  float n = fbm(vW.xz * 3.0 + vW.y * 2.0);
-  float a = mix(0.12, 0.4, h) * (0.8 + 0.3 * n);
-  gl_FragColor = vec4(vec3(0.045, 0.04, 0.035) + vec3(0.2, 0.1, 0.03) * ssOm(0.2, 0.5, n) * 0.4, a * uZicht);
 }
 `;
 

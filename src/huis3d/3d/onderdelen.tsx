@@ -1,6 +1,6 @@
 import { Component, useEffect, useLayoutEffect, useMemo, useRef, type MutableRefObject, type ReactNode } from "react";
 import { useFrame, useLoader } from "@react-three/fiber";
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { GlbLoader } from "./glb";
 import {
   type Group,
   type InstancedMesh,
@@ -53,7 +53,7 @@ export function Toestel3D({ k, x, y, z, aankomst, werkend, film }: {
   k: DeviceKey; x: number; y: number; z: number; aankomst: number; werkend: boolean;
   film: MutableRefObject<Film>;
 }) {
-  const gltf = useLoader(GLTFLoader, MODEL[k]);
+  const gltf = useLoader(GlbLoader, MODEL[k]);
   // Eigen kopie per toestel, met eigen led- en gloedmateriaal (die gaan apart aan).
   const model = useMemo(() => {
     const obj = gltf.scene.clone(true);

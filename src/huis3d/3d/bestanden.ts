@@ -36,8 +36,8 @@ export const GRAS_TEXTUUR = "/simulator/3d/gras.webp";
 /*
   De interieurkit (scripts/simulator-3d/interieur.py en texturen.py): meubels als
   één GLB met een manifest, en de vloer- en wandtegels per kamersoort. Alleen
-  geladen als de woning afgewerkt (bewoond) getoond wordt; samen ± 520 kB, de
-  GLB ± 120 kB gzip. Los van de droogsimulator, zodat andere simulators hem
+  geladen als de woning afgewerkt (bewoond) getoond wordt. De GLB komt als gzip-kopie
+  (183 kB i.p.v. 670 kB, zie glb.ts): Cloudflare comprimeert .glb zelf niet. Los van de droogsimulator, zodat andere simulators hem
   kunnen hergebruiken.
 */
 export const INTERIEUR = {

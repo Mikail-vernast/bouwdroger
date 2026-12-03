@@ -7,9 +7,11 @@ import { muurVan } from "@/huis3d/3d/interieur/plaatsing";
 import { vrijeGevels, type Wand } from "@/huis3d/woning";
 import { FH } from "@/huis3d/maten";
 import { KELDER, kelderGaten, kelderRaam, kelderTrap } from "@/huis3d/kelder";
-import { OVERSTROMING_EIND, OVERSTROMING_OPEN, afvoerStap, natteKamers, overstromingTijdlijn, raamMidden, vloedBron, type Grootte, type Omvang } from "./plaatsing";
+import { OVERSTROMING_EIND, OVERSTROMING_OPEN, afvoerStap, natteKamers, overstromingTijdlijn, raamMidden, vloedBron, type Maat, type Omvang } from "./plaatsing";
+import { kamerSleutel, useZelfde } from "./useZelfde";
 import { MUUR_NAT_FRAG, VAL_FRAG, VLAK_VERT, VLOED_FRAG, WERELD_VERT } from "./shaders";
 import { maakRegen } from "./deeltjes";
+import { useZwareFase } from "./zwareFase";
 
 /*
   "Overstroming": a storm, the water comes, the water goes.
@@ -36,7 +38,9 @@ interface Props {
   muren: boolean;
   /** How much of the storey floods (unanswered: all of it) and how big the rooms are. */
   omvang: Omvang | null;
-  grootte: Grootte | null;
+  grootte: Maat | null;
+  /** The number of wet rooms from the panel (1–4); null = by `omvang`. */
+  aantal?: number | null;
 }
 
 const WANDEN: Wand[] = ["achter", "voor", "links", "rechts"];
@@ -56,11 +60,9 @@ const MUUR_H = 0.8;
  */
 const KELDER_DIEP = 2.2;
 
-export default function OverstromingEffect({ reduced, droog, muren: murenNat, omvang, grootte }: Props) {
+export default function OverstromingEffect({ reduced, droog, muren: murenNat, omvang, grootte, aantal = null }: Props) {
   const huis = useHuis();
   const { invalidate, scene, gl } = useThree();
-  const setDpr = useThree((st) => st.setDpr);
-  const dpr = useThree((st) => st.viewport.dpr);
   const { w, l, lagen } = huis;
   /** The car on the drive (footprint x0, x1, z0, z1), or null: only seen from the front right. */
   const auto = useMemo(() => {
@@ -111,10 +113,10 @@ export default function OverstromingEffect({ reduced, droog, muren: murenNat, om
   const valRef = useRef<Mesh>(null);
 
   /** The rooms the water stands in: from where it comes in, as far as the visitor said. */
-  const natKamers = useMemo(() => {
+  const natKamers = useZelfde(useMemo(() => {
     const bron = vloedBron(huis.kamers, verd, grootte);
-    return natteKamers(bron, huis.kamers.filter((k) => k.verdieping === verd), omvang ?? "verdieping", grootte);
-  }, [huis.kamers, verd, omvang, grootte]);
+    return natteKamers(bron, huis.kamers.filter((k) => k.verdieping === verd), omvang ?? "verdieping", grootte, omvang === "verdieping" ? null : aantal, huis.openingen.filter((o) => o.verdieping === verd));
+  }, [huis.kamers, huis.openingen, verd, omvang, grootte, aantal]), (ks) => ks.map(kamerSleutel).join("|"));
 
   /*
     How much the device can take. A phone or a slow line gets less rain from the start; any
@@ -261,8 +263,11 @@ export default function OverstromingEffect({ reduced, droog, muren: murenNat, om
   useEffect(() => () => {
     scene.traverse((o) => {
       const li = o as Light;
-      if (li.isLight && li.userData.stormI !== undefined) { li.intensity = li.userData.stormI; delete li.userData.stormI; }
+      if (li.isLight && li.userData.stormI !== undefined) { if (Number.isFinite(li.userData.stormI)) li.intensity = li.userData.stormI; delete li.userData.stormI; }
     });
+    // A frame after this must not dim with the stash just wiped: undefined × x = NaN, and one
+    // NaN light turns everything it lights black (and the next scan would keep NaN as original).
+    lampen.current = [];
     doek?.style.removeProperty("--storm");
     doek?.style.removeProperty("--flits");
   }, [scene, doek]);
@@ -273,20 +278,11 @@ export default function OverstromingEffect({ reduced, droog, muren: murenNat, om
     CSS pixel (a retina or phone screen would draw four to nine times the pixels), and the
     shadow map only redraws while the house is opening (sun and walls stand still otherwise).
   */
-  const dprVoor = useRef(dpr);
-  useEffect(() => {
-    const voor = dprVoor.current;
-    if (voor > 1) setDpr(1);
-    return () => { setDpr(voor); gl.shadowMap.autoUpdate = true; gl.shadowMap.needsUpdate = true; };
-  }, [setDpr, gl]);
+  const zwaar = useZwareFase(OVERSTROMING_EIND);
 
   const t0 = useRef(performance.now());
   const frame = useRef(0);
   const lampen = useRef<Light[]>([]);
-  /** Frame time, smoothed, and whether we already stepped down for a slow device. */
-  const meting = useRef({ vorige: 0, ms: 16, terug: false });
-  /** Whether the house was moving last frame, and for how many frames it has stood still. */
-  const schaduw = useRef({ beweegt: false, stil: 0 });
 
   /** The water round the foot of the car, and the car above the water as depth only. */
   const huidRef = useRef<Mesh>(null);
@@ -317,15 +313,10 @@ export default function OverstromingEffect({ reduced, droog, muren: murenNat, om
 
     // Too slow (under ~30 fps for a while, not counting the first second while things load):
     // half the rain, simpler water, fewer pixels. Once, so it never flips back and forth.
-    const mt = meting.current;
-    if (mt.vorige) mt.ms += (Math.min(nu - mt.vorige, 100) - mt.ms) * 0.05;
-    mt.vorige = nu;
-    if (!mt.terug && t > 1.5 && mt.ms > 33) {
-      mt.terug = true;
+    if (zwaar(t, nu, open)) {
       regen.geo.setDrawRange(0, Math.floor(regen.aantal / 2) * 6);
       vloed.buiten.uniforms.uLaag.value = 1;
       vloed.binnen.uniforms.uLaag.value = 1;
-      setDpr(0.75);
     }
 
     // Lights: found again now and then (the hemisphere light is recreated when the interior loads).
@@ -334,14 +325,14 @@ export default function OverstromingEffect({ reduced, droog, muren: murenNat, om
       scene.traverse((o) => {
         const li = o as Light;
         if (li.isLight) {
-          if (li.userData.stormI === undefined) li.userData.stormI = li.intensity;
+          if (!Number.isFinite(li.userData.stormI) && Number.isFinite(li.intensity)) li.userData.stormI = li.intensity;
           gevonden.push(li);
         }
       });
       lampen.current = gevonden;
     }
     const flits = reduced ? 0 : T.flits;
-    for (const li of lampen.current) li.intensity = li.userData.stormI * (1 - T.donker * 0.3 + flits * 1.4);
+    for (const li of lampen.current) if (Number.isFinite(li.userData.stormI)) li.intensity = li.userData.stormI * (1 - T.donker * 0.3 + flits * 1.4);
     doek?.style.setProperty("--storm", T.donker.toFixed(3));
     doek?.style.setProperty("--flits", flits.toFixed(3));
 
@@ -426,14 +417,6 @@ export default function OverstromingEffect({ reduced, droog, muren: murenNat, om
       mu.uWater.value = T.binnenWater * diep;
     }
 
-    // Shadows only while the house moves (opening); otherwise the last shadow map stands. When
-    // it comes to rest, one more update: without it the shadow of the storeys that were just
-    // lifted away stayed on the ground, a big dark band over the neighbour.
-    const beweegt = open > 0.001 && open < 0.999;
-    gl.shadowMap.autoUpdate = false;
-    if (beweegt || beweegt !== schaduw.current.beweegt || schaduw.current.stil < 3) gl.shadowMap.needsUpdate = true;
-    schaduw.current.stil = beweegt ? 0 : schaduw.current.stil + 1;
-    schaduw.current.beweegt = beweegt;
 
     if ((!reduced && t < OVERSTROMING_EIND) || weg.current !== wegDoel) invalidate();
   });

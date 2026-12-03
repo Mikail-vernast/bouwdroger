@@ -1,20 +1,22 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import {
-  BoxGeometry, type Group, type InstancedMesh,
-  type Light, type Mesh, type PointLight, Object3D, ShaderMaterial, Vector2, Vector3, Vector4,
+  type Group, type Light, Matrix4, type Mesh, type PointLight, ShaderMaterial, Vector2, Vector3, Vector4,
 } from "three";
 import { useHuis } from "@/huis3d/3d/IsoHouse3D";
 import { budget3D } from "@/huis3d/3d/bestanden";
 import { muurVan } from "@/huis3d/3d/interieur/plaatsing";
 import type { Gevel, Raam, Wand } from "@/huis3d/woning";
 import { H, HC, T } from "@/huis3d/maten";
-import { BLUS_DROOG, BLUS_EIND, afvoerStap, blusTijdlijn, brandPlekVoor, raamMidden, type Grootte, rijstrookZ } from "./plaatsing";
+import { BLUS_DROOG, BLUS_EIND, afvoerStap, blusTijdlijn, brandAnker, brandPlekBij, bronVrijVanTrap, brandPlekVoor, type BrandAnker, raamMidden, type Maat, rijstrookZ } from "./plaatsing";
+import { kamerSleutel, useZelfde } from "./useZelfde";
 import { VLAK_VERT, WERELD_VERT } from "./shaders";
 import { maakStroom } from "./deeltjes";
+import { useZwareFase } from "./zwareFase";
+import { roetBij, roetWeg, type Geroet, type RoetUniforms } from "./roetOpMeubels";
 import { bouwWagen, KANON } from "./brandweerwagen";
 import {
-  BRAND_VLOER_FRAG, DOOS_VERT, GEVEL_ROET_FRAG, MEUBEL_ROET_FRAG, RAAM_FRAG, ROET_MUUR_FRAG, SCHADUW_FRAG,
+  BRAND_VLOER_FRAG, GEVEL_ROET_FRAG, RAAM_FRAG, ROET_MUUR_FRAG, SCHADUW_FRAG,
 } from "./brandShaders";
 
 /*
@@ -37,7 +39,7 @@ interface Props {
   /** No water standing any more: once the fire is out, the extinguishing water is taken away; the damage stays. */
   droog: boolean;
   /** How big the wet room is: the fire burns in a room of that size. */
-  grootte: Grootte | null;
+  grootte: Maat | null;
 }
 
 const WANDEN: Wand[] = ["achter", "voor", "links", "rechts"];
@@ -46,13 +48,24 @@ const GEVEL_VAN: Record<Wand, Gevel> = { achter: "achter", voor: "voor", links: 
 export default function BluswaterEffect({ reduced, droog, grootte }: Props) {
   const huis = useHuis();
   const { invalidate, scene, gl } = useThree();
-  const setDpr = useThree((st) => st.setDpr);
-  const dpr = useThree((st) => st.viewport.dpr);
   const { w, l, yf } = huis;
 
   // The fire burns on the storey the house shows: the one the visitor ticked (waterschadeScene.ts).
   const verd = huis.act;
-  const plek = useMemo(() => brandPlekVoor(huis.kamers, huis.ramen, w, l, verd, grootte), [huis.kamers, huis.ramen, w, l, verd, grootte]);
+  // The same fire place stays the same object while the slider moves: the water doesn't restart.
+  // The fire happened once: where it burned is fixed then. A wider house (the m² slider) or a
+  // size asked afterwards must not move the soot to another room (brandPlekBij).
+  const brandVast = useRef<{ verd: number; a: BrandAnker } | null>(null);
+  const plek = useZelfde(useMemo(() => {
+    const vast = brandVast.current?.verd === verd ? brandVast.current.a : null;
+    const p = vast ? brandPlekBij(huis.kamers, huis.ramen, w, l, verd, vast) : brandPlekVoor(huis.kamers, huis.ramen, w, l, verd, grootte);
+    if (!p) return null;
+    if (!vast) brandVast.current = { verd, a: brandAnker(p, w, l) };
+    // Not over the stair opening (an attic without a window in view put it right there).
+    const gaten = huis.trappen.filter((t) => t.verdieping === verd && !t.op).map((t) => ({ x0: t.x, x1: t.x + t.w, z0: t.z, z1: t.z + t.l }));
+    // Clear by more than the charred patch's radius (up to 1 m, see the floor below).
+    return { ...p, bron: bronVrijVanTrap(p.bron, p.kamer, gaten, 1.5), gat: gaten[0] ?? null };
+  }, [huis.kamers, huis.ramen, huis.trappen, w, l, verd, grootte]), (p) => JSON.stringify(p));
   const laag = useMemo(() => budget3D() !== "meteen" || gl.domElement.clientWidth < 700, [gl]);
 
   /*
@@ -136,7 +149,7 @@ export default function BluswaterEffect({ reduced, droog, grootte }: Props) {
         b: r.tot - r.van - 0.13, h: r.boven - r.onder - 0.13, kracht: hoofd ? 1 : brand ? 0.8 : 0.22, roet: brand ? 1 : 0, mat,
       };
     });
-  }, [huis.ramen, plek, w, l, yf]);
+  }, [huis.ramen, plek, w, l, yf, verd]);
   useEffect(() => () => ramen.forEach((r) => r.mat.dispose()), [ramen]);
 
   const gevelRoet = useMemo(() => {
@@ -149,7 +162,7 @@ export default function BluswaterEffect({ reduced, droog, grootte }: Props) {
     });
     const p = new Vector3(raam.x, yf + raam.boven + h / 2 - 0.05, raam.z).addScaledVector(raam.nrm, 0.012);
     return { mat, b, h, p, rot: raam.gevel === "zij" ? Math.PI / 2 : 0 };
-  }, [raam, huis.lagen, yf]);
+  }, [raam, huis.lagen, yf, verd]);
   useEffect(() => () => gevelRoet.mat.dispose(), [gevelRoet]);
 
   /* ── inside: the walls of the ground floor ── */
@@ -175,7 +188,8 @@ export default function BluswaterEffect({ reduced, droog, grootte }: Props) {
       // Where along this wall the fire stood, and how close: that wall shows its V.
       const [u, afst] = wand === "achter" ? [bx - k.x, bz - k.z] : wand === "voor" ? [k.x + k.w - bx, k.z + k.l - bz]
         : wand === "links" ? [k.z + k.l - bz, bx - k.x] : [bz - k.z, k.x + k.w - bx];
-      const hoog = m.hoog ? H : HC;
+      // On an attic the walls are knee walls: soot on a full-height plane hung in the air above them.
+      const hoog = m.hoog && huis.muurH >= H ? H : Math.min(HC, huis.muurH);
       const mat = new ShaderMaterial({
         vertexShader: VLAK_VERT, fragmentShader: ROET_MUUR_FRAG, transparent: true, depthWrite: false,
         polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
@@ -187,7 +201,7 @@ export default function BluswaterEffect({ reduced, droog, grootte }: Props) {
       const [x, z] = m.p(m.L / 2, m.n0);
       return { key: `${k.id}-${wand}`, x, z, rot: m.rot, L: m.L, hoog, mat };
     }));
-  }, [plek, huis.kamers, huis.openingen, huis.ramen, w, l]);
+  }, [plek, huis.kamers, huis.openingen, huis.ramen, huis.muurH, w, l, verd]);
   useEffect(() => () => muren.forEach((m) => m.mat.dispose()), [muren]);
 
   /* ── inside: the floor, and the furniture of the burnt room ── */
@@ -200,39 +214,25 @@ export default function BluswaterEffect({ reduced, droog, grootte }: Props) {
       uniforms: {
         uStraal: { value: k ? Math.min(1.0, Math.min(k.w, k.l) * 0.22) : 0.8 }, uWater: { value: 1 }, uGloed: { value: 1 }, uTijd: { value: 0 }, uZicht: { value: 0 }, uWeg: { value: 0 },
         uBron: { value: new Vector2(bx, bz) }, uKamer: { value: k ? new Vector4(k.x, k.z, k.x + k.w, k.z + k.l) : new Vector4(0, 0, 0, 0) },
+        // The stair opening: the plane covers the whole storey, the hole must stay a hole.
+        uGat: { value: plek?.gat ? new Vector4(plek.gat.x0, plek.gat.z0, plek.gat.x1, plek.gat.z1) : new Vector4(1, 1, -1, -1) },
       },
     });
   }, [plek, w, l]);
   useEffect(() => () => vloer.dispose(), [vloer]);
 
-  const meubelRoet = useMemo(() => {
-    const k = plek?.kamer;
-    const stuks = k ? huis.meubels.filter((m) => m.onder < HC - 0.1
-      && m.vak.x1 > k.x && m.vak.x0 < k.x + k.w && m.vak.z1 > k.z && m.vak.z0 < k.z + k.l) : [];
-    const geo = new BoxGeometry(1, 1, 1).translate(0, 0.5, 0);
-    const mat = new ShaderMaterial({
-      vertexShader: DOOS_VERT, fragmentShader: MEUBEL_ROET_FRAG, transparent: true, depthWrite: false,
-      polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
-      uniforms: { uVloer: { value: yf }, uZicht: { value: 0 } },
-    });
-    return { stuks, geo, mat };
-  }, [plek, huis.meubels, yf]);
-  useEffect(() => () => { meubelRoet.geo.dispose(); meubelRoet.mat.dispose(); }, [meubelRoet]);
-  const meubelRef = useRef<InstancedMesh>(null);
+  // Soot on the furniture itself (roetOpMeubels): a box round each piece read as grey glass.
+  const roetU = useMemo<RoetUniforms>(() => ({ kamer: { value: new Vector4() }, y: { value: new Vector2() }, zicht: { value: 0 }, huis: { value: new Matrix4() } }), []);
+  /** Sits in the house's own frame, like everything this effect draws: its world matrix maps house to world. */
+  const anker = useRef<Group>(null);
   useEffect(() => {
-    const im = meubelRef.current;
-    if (!im) return;
-    const d = new Object3D();
-    meubelRoet.stuks.forEach((m, i) => {
-      const top = Math.min(m.top, HC - 0.02);
-      d.position.set((m.vak.x0 + m.vak.x1) / 2, yf + m.onder - 0.005, (m.vak.z0 + m.vak.z1) / 2);
-      d.scale.set(m.vak.x1 - m.vak.x0 + 0.03, Math.max(0.02, top - m.onder + 0.01), m.vak.z1 - m.vak.z0 + 0.03);
-      d.updateMatrix();
-      im.setMatrixAt(i, d.matrix);
-    });
-    im.count = meubelRoet.stuks.length;
-    im.instanceMatrix.needsUpdate = true;
-  }, [meubelRoet, yf]);
+    const k = plek?.kamer;
+    roetU.kamer.value.set(k ? k.x : 0, k ? k.z : 0, k ? k.x + k.w : 0, k ? k.z + k.l : 0);
+    roetU.y.value.set(yf, yf + H);
+  }, [plek, yf, roetU]);
+  const geroet = useRef<Geroet>(new Map());
+  const roetGezocht = useRef(0);
+  useEffect(() => () => roetWeg(geroet.current), []);
 
   /* ── the fire engine ── */
   // The lettering in the visitor's language: a French page gets the Walloon "POMPIERS".
@@ -271,23 +271,19 @@ export default function BluswaterEffect({ reduced, droog, grootte }: Props) {
   useEffect(() => () => {
     scene.traverse((o) => {
       const li = o as Light;
-      if (li.isLight && li.userData.brandI !== undefined) { li.intensity = li.userData.brandI; delete li.userData.brandI; }
+      if (li.isLight && li.userData.brandI !== undefined) { if (Number.isFinite(li.userData.brandI)) li.intensity = li.userData.brandI; delete li.userData.brandI; }
     });
+    // A frame after this must not dim with the stash just wiped: undefined × x = NaN, and one
+    // NaN light turns everything it lights black (and the next scan would keep NaN as original).
+    lampen.current = [];
     for (const v of ["--rook", "--gloed", "--zwaai"]) doek?.style.removeProperty(v);
   }, [scene, doek]);
 
-  const dprVoor = useRef(dpr);
-  useEffect(() => {
-    const voor = dprVoor.current;
-    if (voor > 1) setDpr(1);
-    return () => { setDpr(voor); gl.shadowMap.autoUpdate = true; gl.shadowMap.needsUpdate = true; };
-  }, [setDpr, gl]);
+  const zwaar = useZwareFase(BLUS_EIND);
 
   const t0 = useRef(performance.now());
   const frame = useRef(0);
   const lampen = useRef<Light[]>([]);
-  const meting = useRef({ vorige: 0, ms: 16, terug: false });
-  const schaduw = useRef({ beweegt: false, stil: 0 });
 
   /** How far the standing water has been taken away (0..1), see afvoerStap. */
   const weg = useRef(0);
@@ -302,13 +298,8 @@ export default function BluswaterEffect({ reduced, droog, grootte }: Props) {
     const open = huis.open.current;
 
     // Too slow: half of every stream and fewer pixels, once.
-    const mt = meting.current;
-    if (mt.vorige) mt.ms += (Math.min(nu - mt.vorige, 100) - mt.ms) * 0.05;
-    mt.vorige = nu;
-    if (!mt.terug && t > 1.5 && mt.ms > 33) {
-      mt.terug = true;
+    if (zwaar(t, nu, open)) {
       for (const s of [...Object.values(stromen), ...vuren.flatMap((v) => [v.vlam, v.rook])]) s.geo.setDrawRange(0, Math.floor((s.geo.index?.count ?? 0) / 12) * 6);
-      setDpr(0.75);
     }
 
     // The scene's own lights dim under the smoke; ours (fire, blue lights) are left alone.
@@ -317,13 +308,13 @@ export default function BluswaterEffect({ reduced, droog, grootte }: Props) {
       scene.traverse((o) => {
         const li = o as Light;
         if (li.isLight && !li.userData.eigen) {
-          if (li.userData.brandI === undefined) li.userData.brandI = li.intensity;
+          if (!Number.isFinite(li.userData.brandI) && Number.isFinite(li.intensity)) li.userData.brandI = li.intensity;
           gevonden.push(li);
         }
       });
       lampen.current = gevonden;
     }
-    for (const li of lampen.current) li.intensity = li.userData.brandI * (1 - B.donker * 0.22);
+    for (const li of lampen.current) if (Number.isFinite(li.userData.brandI)) li.intensity = li.userData.brandI * (1 - B.donker * 0.22);
     const flak = 0.75 + 0.25 * Math.sin(t * 17) * Math.sin(t * 7.3 + 1);
     // Two halves of the light bar in turn, each a double flash.
     const puls = (f: number) => (Math.sin(f) > 0.55 ? 1 : 0);
@@ -386,15 +377,16 @@ export default function BluswaterEffect({ reduced, droog, grootte }: Props) {
       muren[i].mat.uniforms.uZicht.value = zicht;
       m.visible = zicht > 0;
     }
-    meubelRoet.mat.uniforms.uZicht.value = zicht;
-    if (meubelRef.current) meubelRef.current.visible = zicht > 0 && meubelRoet.stuks.length > 0;
+    roetU.zicht.value = zicht;
+    if (anker.current) roetU.huis.value.copy(anker.current.matrixWorld).invert();
+    // The interior mounts and changes with the storey: pick up its furniture now and then.
+    // By time, not by frame count: after the film the house only renders now and then, and a
+    // material made then (the attic clutter is rebuilt as the answers change) was never caught.
+    if (zicht > 0 && nu - roetGezocht.current > 400) {
+      roetGezocht.current = nu;
+      if (roetBij(scene, roetU, geroet.current) > 0) invalidate();
+    }
 
-    // Shadows only while the house moves; one more update when it comes to rest (see the flood).
-    const beweegt = open > 0.001 && open < 0.999;
-    gl.shadowMap.autoUpdate = false;
-    if (beweegt || beweegt !== schaduw.current.beweegt || schaduw.current.stil < 3) gl.shadowMap.needsUpdate = true;
-    schaduw.current.stil = beweegt ? 0 : schaduw.current.stil + 1;
-    schaduw.current.beweegt = beweegt;
 
     if ((!reduced && t < BLUS_EIND) || weg.current !== wegDoel) invalidate();
   });
@@ -402,6 +394,7 @@ export default function BluswaterEffect({ reduced, droog, grootte }: Props) {
   const vuurPos = raam.midden.clone().addScaledVector(raam.nrm, 0.9);
   return (
     <>
+      <group ref={anker} />
       <pointLight ref={vuurRef} position={vuurPos} color="#ff7a2e" intensity={0} distance={9} decay={1.6} userData={{ eigen: true }} />
       {/* Streams above the street's foreground plate (renderOrder 8, no depth test), like the rain. */}
       {vuren.map((v, i) => [
@@ -431,7 +424,6 @@ export default function BluswaterEffect({ reduced, droog, grootte }: Props) {
           </mesh>
         </group>
       ))}
-      <instancedMesh ref={meubelRef} args={[meubelRoet.geo, meubelRoet.mat, Math.max(1, meubelRoet.stuks.length)]} frustumCulled={false} visible={false} renderOrder={3} />
 
       <group ref={wagenRef} visible={false} renderOrder={9}>
         {Object.entries(wagen.geos).map(([k, geo]) => <mesh key={k} geometry={geo} material={wagen.mats[k]} renderOrder={9} />)}

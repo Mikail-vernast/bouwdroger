@@ -8,6 +8,8 @@ export interface Keuze {
   plek: "kelder" | "gelijkvloers" | "verdieping" | "zolder";
   /** How much of the storey is wet: all of it, or one, two or more rooms. */
   omvang: "verdieping" | "een" | "twee" | "meer";
+  /** An open attic is one storage room; a converted one has rooms with walls. */
+  zolder: "open" | "ingericht";
   /** How big the wet rooms are (not asked when the whole storey is wet). */
   grootte: "klein" | "middel" | "groot";
   nat: "vloer" | "muren" | "plafond" | "isolatie";
@@ -26,6 +28,18 @@ export interface Antwoorden {
   waterStaat: Keuze["jaNee"] | null;
   hersteld: Keuze["jaNeeWeet"] | null;
   plekken: Keuze["plek"][];
+  /**
+   * How much is wet, as the panel asks it: a number of rooms (1–4, 4 = "4 or more"; null with the
+   * whole storey) and a surface in m², estimated until the visitor moves the slider (m2Gezet).
+   * `omvang` and `grootte` follow from these (see metM2) for the 3D scene and the old message.
+   */
+  kamers: number | null;
+  m2: number | null;
+  m2Gezet: boolean;
+  /** Asked only when the attic is wet: an open attic has no rooms to count. */
+  zolder: Keuze["zolder"] | null;
+  /** A converted attic: how many rooms it has (storage room counted, the landing not). */
+  zolderKamers: number | null;
   omvang: Keuze["omvang"] | null;
   grootte: Keuze["grootte"] | null;
   nat: Keuze["nat"][];
@@ -66,6 +80,50 @@ export interface WaterschadeCopy {
   /** Screen 3: standing water and whether the cause is fixed. */
   toestandKop: string;
   waarVraag: string;
+  /** Step 2a as its own screen (design B1): heading, hint and a line under each storey. */
+  waarKop: string;
+  waarHint: string;
+  plekSub: Record<Keuze["plek"], string>;
+  /** A line under "whole floor" and "three or more", and the m² under each size. */
+  omvangSub: Partial<Record<Keuze["omvang"], string>>;
+  grootteM2: Record<Keuze["grootte"], string>;
+  /** Joins the last two of a list: "kelder en gelijkvloers". */
+  en: string;
+  /** "How much": first a number of rooms, then a slider in m² with furniture as reference points. */
+  kamersVraag: string;
+  /** The attic: open (one room, no count) or converted (rooms with walls, counted). */
+  zolderVraag: string;
+  zolderSoort: Record<Keuze["zolder"], string>;
+  zolderSub: Record<Keuze["zolder"], string>;
+  /** An open attic: part of it or all of it. */
+  zolderDeel: string;
+  zolderDeelSub: string;
+  heleZolder: string;
+  heleZolderSub: string;
+  /** With a converted attic only: the rooms are counted. */
+  natteKamersVraag: string;
+  zolderKamersVraag: string;
+  zolderKamersNoot: string;
+  /** Screen 5, while the drying film plays: what goes in, and replay. */
+  aanpakKop: string;
+  aanpakDrogers: (n: number) => string;
+  aanpakVentilatoren: (n: number) => string;
+  aanpakPomp: string;
+  aanpakSchimmel: string;
+  aanpakNoot: string;
+  aanpakOpnieuw: string;
+  kamerWoord: (n: number) => string;
+  m2Vraag: string;
+  m2Samen: string;
+  m2Geschat: string;
+  m2Gezet: string;
+  m2Label: string;
+  ijk: { bad: string; bed: string; zetel: string; dubbel: string };
+  zoGroot: (wat: string) => string;
+  kleiner: (wat: string) => string;
+  groter: (wat: string) => string;
+  heleVerdiepingZin: string;
+  weetNiet: string;
   plekken: Record<Keuze["plek"], string>;
   /** Why some storeys are greyed out for this cause. */
   plekNoot: Partial<Record<Keuze["oorzaak"], string>>;
@@ -80,9 +138,16 @@ export interface WaterschadeCopy {
   /** Short labels for the tiles; the rest of the long label goes in `natSub`. */
   natKort: Record<Keuze["nat"], string>;
   natSub: Partial<Record<Keuze["nat"], string>>;
+  /** Under the screen title: why we ask. */
+  natLead: string;
+  natWaar: string;
+  meerdere: string;
   sindsVraag: string;
   sindsOpties: Record<Keuze["sinds"], string>;
+  /** What the time does: under each "since when" tile. */
+  sindsSub: Record<Keuze["sinds"], string>;
   schimmel: string;
+  schimmelSub: string;
   snelTip: string;
   s2Kop: string;
   straat: string;
@@ -139,20 +204,61 @@ export const COPY: Copy<WaterschadeCopy> = {
     s1Kop: "Waar is het nat?",
     toestandKop: "Hoe staat het er nu voor?",
     waarVraag: "Op welke verdieping?",
+    waarKop: "Op welke verdieping is het nat?",
+    waarHint: "Vink alles aan wat nat is.",
+    plekSub: { kelder: "onder de grond", gelijkvloers: "waar u binnenkomt", verdieping: "waar u slaapt", zolder: "onder het dak" },
+    omvangSub: { verdieping: "elke kamer is nat", meer: "maar niet alles" },
+    grootteM2: { klein: "tot 10 m²", middel: "10–20 m²", groot: "20+ m²" },
+    en: "en",
+    kamersVraag: "Hoeveel kamers?",
+    zolderVraag: "Wat voor zolder?",
+    zolderSoort: { open: "Open zolder", ingericht: "Ingerichte zolder" },
+    zolderSub: { open: "bergruimte, één ruimte", ingericht: "met kamers en muren" },
+    zolderDeel: "Een deel",
+    zolderDeelSub: "rond waar het binnenkomt",
+    heleZolder: "Hele zolder",
+    heleZolderSub: "overal nat",
+    natteKamersVraag: "Hoeveel daarvan zijn nat?",
+    zolderKamersVraag: "Hoeveel kamers heeft de zolder?",
+    zolderKamersNoot: "Bergruimte en badkamer tellen mee, de overloop niet.",
+    aanpakKop: "Zo pakken wij het aan",
+    aanpakDrogers: (n) => `${n} ${n === 1 ? "bouwdroger" : "bouwdrogers"}`,
+    aanpakVentilatoren: (n) => `${n} ${n === 1 ? "ventilator" : "ventilatoren"}`,
+    aanpakPomp: "eerst een waterzuiger voor het staande water",
+    aanpakSchimmel: "daarna ontschimmeling: drogen alleen haalt schimmel niet weg",
+    aanpakNoot: "Ter illustratie: de technieker bepaalt ter plaatse hoeveel toestellen er nodig zijn.",
+    aanpakOpnieuw: "Opnieuw afspelen",
+    kamerWoord: (n) => (n === 1 ? "kamer" : "kamers"),
+    m2Vraag: "Hoe groot ongeveer?",
+    m2Samen: "alle natte kamers samen",
+    m2Geschat: "geschat",
+    m2Gezet: "door u gezet",
+    m2Label: "Oppervlakte in m²",
+    ijk: { bad: "een badkamer", bed: "een slaapkamer", zetel: "een woonkamer", dubbel: "twee woonkamers" },
+    zoGroot: (wat) => `Ongeveer zo groot als ${wat}.`,
+    kleiner: (wat) => `Iets kleiner dan ${wat}.`,
+    groter: (wat) => `Iets groter dan ${wat}.`,
+    heleVerdiepingZin: "Geschat voor een hele verdieping — pas aan als het groter of kleiner is.",
+    weetNiet: "Weet ik niet precies — we meten het ter plaatse",
     plekken: { kelder: "Kelder", gelijkvloers: "Gelijkvloers", verdieping: "Verdieping", zolder: "Zolder" },
     plekNoot: { overstroming: "Bij een overstroming komt het water van onderen binnen.", dak: "Bij een daklek komt het water binnen onder het dak.", bluswater: "Bluswater komt via de ramen binnen, niet in de kelder." },
     omvangVraag: "Hoeveel is er nat?",
-    omvang: { verdieping: "Hele verdieping", een: "Eén kamer", twee: "Twee kamers", meer: "Meer kamers" },
+    omvang: { verdieping: "Hele verdieping", een: "Eén kamer", twee: "Twee kamers", meer: "Drie of meer" },
     grootteVraag: { een: "Hoe groot is die kamer?", meer: "Hoe groot zijn die kamers?" },
     grootte: { klein: "Klein", middel: "Middel", groot: "Groot" },
     grootteSub: { klein: "tot 10 m² · badkamer", middel: "10–20 m² · slaapkamer", groot: "20+ m² · woonkamer" },
     natVraag: "Wat is er nat?",
     natOpties: { vloer: "Vloer", muren: "Muren", plafond: "Plafond", isolatie: "Onder de vloer of vloerverwarming" },
     natKort: { vloer: "Vloer", muren: "Muren", plafond: "Plafond", isolatie: "Onder de vloer" },
-    natSub: { isolatie: "of vloerverwarming" },
-    sindsVraag: "Sinds wanneer?",
+    natSub: { vloer: "tegels, parket, chape", muren: "pleister, behang", plafond: "vlekken of druppels", isolatie: "isolatie, vloerverwarming" },
+    natLead: "Zo weten we welke toestellen u nodig hebt.",
+    natWaar: "Waar ziet u vocht?",
+    meerdere: "meerdere mogelijk",
+    sindsVraag: "Sinds wanneer is het nat?",
     sindsOpties: { "48u": "< 2 dagen", week: "2–7 dagen", langer: "Langer" },
+    sindsSub: { "48u": "nog vers", week: "trekt in", langer: "schimmelkans" },
     schimmel: "Ik zie al schimmel",
+    schimmelSub: "zwarte of groene vlekken",
     snelTip: "Goed dat u er snel bij bent: wie binnen 48 uur droogt, voorkomt meestal schimmel.",
     s2Kop: "Waar en wanneer leveren?",
     straat: "Straat",
@@ -207,20 +313,61 @@ export const COPY: Copy<WaterschadeCopy> = {
     s1Kop: "Où est-ce humide ?",
     toestandKop: "Où en est-on maintenant ?",
     waarVraag: "À quel niveau ?",
+    waarKop: "À quel niveau est-ce mouillé ?",
+    waarHint: "Cochez tout ce qui est mouillé.",
+    plekSub: { kelder: "sous le sol", gelijkvloers: "là où vous entrez", verdieping: "là où vous dormez", zolder: "sous le toit" },
+    omvangSub: { verdieping: "chaque pièce est mouillée", meer: "mais pas tout" },
+    grootteM2: { klein: "jusqu'à 10 m²", middel: "10–20 m²", groot: "20+ m²" },
+    en: "et",
+    kamersVraag: "Combien de pièces ?",
+    zolderVraag: "Quel type de grenier ?",
+    zolderSoort: { open: "Grenier ouvert", ingericht: "Grenier aménagé" },
+    zolderSub: { open: "rangement, un seul espace", ingericht: "avec pièces et murs" },
+    zolderDeel: "Une partie",
+    zolderDeelSub: "autour de l'infiltration",
+    heleZolder: "Tout le grenier",
+    heleZolderSub: "mouillé partout",
+    natteKamersVraag: "Combien sont mouillées ?",
+    zolderKamersVraag: "Combien de pièces compte le grenier ?",
+    zolderKamersNoot: "Débarras et salle de bain comptent, le palier non.",
+    aanpakKop: "Voici notre approche",
+    aanpakDrogers: (n) => `${n} ${n === 1 ? "déshumidificateur" : "déshumidificateurs"}`,
+    aanpakVentilatoren: (n) => `${n} ${n === 1 ? "ventilateur" : "ventilateurs"}`,
+    aanpakPomp: "d'abord un aspirateur à eau pour l'eau stagnante",
+    aanpakSchimmel: "ensuite un traitement anti-moisissures : sécher ne suffit pas à les éliminer",
+    aanpakNoot: "À titre indicatif : le technicien détermine sur place le nombre d'appareils.",
+    aanpakOpnieuw: "Rejouer",
+    kamerWoord: (n) => (n === 1 ? "pièce" : "pièces"),
+    m2Vraag: "Quelle surface environ ?",
+    m2Samen: "toutes les pièces mouillées ensemble",
+    m2Geschat: "estimé",
+    m2Gezet: "indiqué par vous",
+    m2Label: "Surface en m²",
+    ijk: { bad: "une salle de bain", bed: "une chambre", zetel: "un séjour", dubbel: "deux séjours" },
+    zoGroot: (wat) => `Environ la taille ${wat.startsWith("deux") ? "de " : "d'"}${wat}.`,
+    kleiner: (wat) => `Un peu plus petit ${wat.startsWith("deux") ? "que " : "qu'"}${wat}.`,
+    groter: (wat) => `Un peu plus grand ${wat.startsWith("deux") ? "que " : "qu'"}${wat}.`,
+    heleVerdiepingZin: "Estimé pour un étage entier — ajustez si c'est plus grand ou plus petit.",
+    weetNiet: "Je ne sais pas exactement — nous mesurerons sur place",
     plekken: { kelder: "Cave", gelijkvloers: "Rez-de-chaussée", verdieping: "Étage", zolder: "Grenier" },
     plekNoot: { overstroming: "Lors d'une inondation, l'eau entre par le bas.", dak: "Avec une fuite de toiture, l'eau entre sous le toit.", bluswater: "L'eau d'extinction entre par les fenêtres, pas dans la cave." },
     omvangVraag: "Quelle surface est mouillée ?",
-    omvang: { verdieping: "Tout l'étage", een: "Une pièce", twee: "Deux pièces", meer: "Plus de pièces" },
+    omvang: { verdieping: "Tout l'étage", een: "Une pièce", twee: "Deux pièces", meer: "Trois ou plus" },
     grootteVraag: { een: "Quelle taille fait cette pièce ?", meer: "Quelle taille font ces pièces ?" },
     grootte: { klein: "Petite", middel: "Moyenne", groot: "Grande" },
     grootteSub: { klein: "jusqu'à 10 m² · salle de bain", middel: "10–20 m² · chambre", groot: "20+ m² · séjour" },
     natVraag: "Qu'est-ce qui est mouillé ?",
     natOpties: { vloer: "Sol", muren: "Murs", plafond: "Plafond", isolatie: "Sous le sol ou chauffage par le sol" },
     natKort: { vloer: "Sol", muren: "Murs", plafond: "Plafond", isolatie: "Sous le sol" },
-    natSub: { isolatie: "ou chauffage par le sol" },
-    sindsVraag: "Depuis quand ?",
+    natSub: { vloer: "carrelage, parquet, chape", muren: "plâtre, papier peint", plafond: "taches ou gouttes", isolatie: "isolation, chauffage par le sol" },
+    natLead: "Ainsi, nous savons de quels appareils vous avez besoin.",
+    natWaar: "Où voyez-vous de l'humidité ?",
+    meerdere: "plusieurs choix possibles",
+    sindsVraag: "Depuis quand est-ce mouillé ?",
     sindsOpties: { "48u": "< 2 jours", week: "2–7 jours", langer: "Plus longtemps" },
+    sindsSub: { "48u": "encore frais", week: "pénètre", langer: "risque de moisissure" },
     schimmel: "Je vois déjà de la moisissure",
+    schimmelSub: "taches noires ou vertes",
     snelTip: "Bien d'agir vite : sécher dans les 48 heures évite généralement la moisissure.",
     s2Kop: "Où et quand livrer ?",
     straat: "Rue",
@@ -275,20 +422,61 @@ export const COPY: Copy<WaterschadeCopy> = {
     s1Kop: "Where is it wet?",
     toestandKop: "How do things stand now?",
     waarVraag: "On which floor?",
+    waarKop: "Which floor is wet?",
+    waarHint: "Tick everything that is wet.",
+    plekSub: { kelder: "below ground", gelijkvloers: "where you come in", verdieping: "where you sleep", zolder: "under the roof" },
+    omvangSub: { verdieping: "every room is wet", meer: "but not all" },
+    grootteM2: { klein: "up to 10 m²", middel: "10–20 m²", groot: "20+ m²" },
+    en: "and",
+    kamersVraag: "How many rooms?",
+    zolderVraag: "What kind of attic?",
+    zolderSoort: { open: "Open attic", ingericht: "Converted attic" },
+    zolderSub: { open: "storage, one space", ingericht: "with rooms and walls" },
+    zolderDeel: "Part of it",
+    zolderDeelSub: "around where it comes in",
+    heleZolder: "Whole attic",
+    heleZolderSub: "wet everywhere",
+    natteKamersVraag: "How many of them are wet?",
+    zolderKamersVraag: "How many rooms does the attic have?",
+    zolderKamersNoot: "Storage and bathroom count, the landing doesn't.",
+    aanpakKop: "This is how we tackle it",
+    aanpakDrogers: (n) => `${n} ${n === 1 ? "dehumidifier" : "dehumidifiers"}`,
+    aanpakVentilatoren: (n) => `${n} ${n === 1 ? "fan" : "fans"}`,
+    aanpakPomp: "first a water vacuum for the standing water",
+    aanpakSchimmel: "then mould treatment: drying alone does not remove mould",
+    aanpakNoot: "For illustration: the technician decides on site how many devices are needed.",
+    aanpakOpnieuw: "Play again",
+    kamerWoord: (n) => (n === 1 ? "room" : "rooms"),
+    m2Vraag: "Roughly how big?",
+    m2Samen: "all wet rooms together",
+    m2Geschat: "estimate",
+    m2Gezet: "set by you",
+    m2Label: "Area in m²",
+    ijk: { bad: "a bathroom", bed: "a bedroom", zetel: "a living room", dubbel: "two living rooms" },
+    zoGroot: (wat) => `About the size of ${wat}.`,
+    kleiner: (wat) => `A little smaller than ${wat}.`,
+    groter: (wat) => `A little bigger than ${wat}.`,
+    heleVerdiepingZin: "Estimated for a whole floor — adjust if it is bigger or smaller.",
+    weetNiet: "Not sure — we measure it on site",
     plekken: { kelder: "Basement", gelijkvloers: "Ground floor", verdieping: "Upper floor", zolder: "Attic" },
     plekNoot: { overstroming: "In a flood, the water comes in from below.", dak: "With a roof leak, the water comes in under the roof.", bluswater: "Firefighting water comes in through the windows, not in the cellar." },
     omvangVraag: "How much is wet?",
-    omvang: { verdieping: "Whole floor", een: "One room", twee: "Two rooms", meer: "More rooms" },
+    omvang: { verdieping: "Whole floor", een: "One room", twee: "Two rooms", meer: "Three or more" },
     grootteVraag: { een: "How big is that room?", meer: "How big are those rooms?" },
     grootte: { klein: "Small", middel: "Medium", groot: "Large" },
     grootteSub: { klein: "up to 10 m² · bathroom", middel: "10–20 m² · bedroom", groot: "20+ m² · living room" },
     natVraag: "What is wet?",
     natOpties: { vloer: "Floor", muren: "Walls", plafond: "Ceiling", isolatie: "Under the floor or underfloor heating" },
     natKort: { vloer: "Floor", muren: "Walls", plafond: "Ceiling", isolatie: "Under the floor" },
-    natSub: { isolatie: "or underfloor heating" },
-    sindsVraag: "Since when?",
+    natSub: { vloer: "tiles, parquet, screed", muren: "plaster, wallpaper", plafond: "stains or drips", isolatie: "insulation, underfloor heating" },
+    natLead: "So we know which machines you need.",
+    natWaar: "Where do you see damp?",
+    meerdere: "choose all that apply",
+    sindsVraag: "How long has it been wet?",
     sindsOpties: { "48u": "< 2 days", week: "2–7 days", langer: "Longer" },
+    sindsSub: { "48u": "still fresh", week: "soaking in", langer: "mould risk" },
     schimmel: "I can already see mould",
+    schimmelSub: "black or green spots",
     snelTip: "Good that you're quick: drying within 48 hours usually prevents mould.",
     s2Kop: "Where and when to deliver?",
     straat: "Street",

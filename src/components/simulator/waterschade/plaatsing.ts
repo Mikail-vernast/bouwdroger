@@ -1,4 +1,4 @@
-import type { Dak, Kamer, Raam, Vak, Wand, Woning } from "@/huis3d/woning";
+import type { Dak, Kamer, Opening, Raam, Vak, Wand, Woning } from "@/huis3d/woning";
 import type { Meubel } from "@/huis3d/types";
 import { FH, T, dakVoet, nokHoogte } from "@/huis3d/maten";
 import { muurVan, type Muur } from "@/huis3d/3d/interieur/plaatsing";
@@ -206,6 +206,24 @@ export function brandPlek(kamers: Kamer[], ramen: Raam[], w: number, l: number, 
 }
 
 /**
+ * The seat of the fire clear of the stair opening (Brent 01-12-2026): with no window in view it
+ * sat in the middle of the room, and on an attic that is the stairwell — the charred patch hung
+ * over the hole. Moved to the nearest free floor at least `marge` from every opening.
+ */
+export function bronVrijVanTrap(bron: [number, number], kamer: Kamer, gaten: Vak[], marge = 0.9): [number, number] {
+  const vrij = (x: number, z: number) => !gaten.some((g) => x > g.x0 - marge && x < g.x1 + marge && z > g.z0 - marge && z < g.z1 + marge);
+  if (vrij(bron[0], bron[1])) return bron;
+  let beste = bron, bd = Infinity;
+  for (let x = kamer.x + 0.8; x <= kamer.x + kamer.w - 0.8; x += 0.2) {
+    for (let z = kamer.z + 0.8; z <= kamer.z + kamer.l - 0.8; z += 0.2) {
+      const d = Math.hypot(x - bron[0], z - bron[1]);
+      if (d < bd && vrij(x, z)) { bd = d; beste = [x, z]; }
+    }
+  }
+  return beste;
+}
+
+/**
  * The near lane of the street in front of the house (z of its middle), from the street
  * profile in scripts/simulator-3d/straat.py (front garden, pavement, kerb, parking, cycle
  * lane, then the road): the fire engine drives there, over the rendered asphalt.
@@ -219,9 +237,9 @@ export function rijstrookZ(woning: Woning, l: number): number {
 }
 
 /** When the page opens the house after the fire (seconds after the cause is picked). */
-export const BLUS_OPEN = 9.2;
+export const BLUS_OPEN = 6.4;
 /** When it is all over: the fire out, the engine gone, the damage stays. */
-export const BLUS_EIND = 16;
+export const BLUS_EIND = 11;
 /** When the fire is out and the water lies on the floor: from then on "no standing water" takes it away. */
 export const BLUS_DROOG = BLUS_OPEN + 3;
 
@@ -235,33 +253,35 @@ const ease = (k: number) => k * k * (3 - 2 * k);
  * charred floor and the extinguishing water everywhere. The engine drives off.
  */
 export function blusTijdlijn(t: number) {
-  const straal = ss(4.4, 4.8, t) * (1 - ss(8.7, 9.3, t));
-  const uit = ss(5.0, 8.6, t);
+  // Faster since 01-12-2026 (Brent: the engine took too long): it is on its way almost at once
+  // and stands at the house after 2.3 s instead of 3.7; the rest follows, the house opens at 6.4 s.
+  const straal = ss(2.6, 2.9, t) * (1 - ss(5.9, 6.4, t));
+  const uit = ss(3.0, 5.8, t);
   const vuur = ss(0, 0.9, t) * (1 - uit);
   // Arrives from far up the street, brakes to a stop; drives on after the fire is out.
-  const aankomst = ease(Math.min(1, Math.max(0, (t - 1.2) / 2.5)));
-  const vertrek = Math.pow(Math.min(1, Math.max(0, (t - 12.4) / 2.4)), 2);
+  const aankomst = ease(Math.min(1, Math.max(0, (t - 0.4) / 1.9)));
+  const vertrek = Math.pow(Math.min(1, Math.max(0, (t - 8.4) / 2.0)), 2);
   return {
     vuur,
     /** Flames out of the window: once the glass breaks. */
-    uitslaan: ss(0.7, 1.4, t) * (1 - ss(5.0, 8.0, t)),
-    rook: ss(0.2, 1.6, t) * (1 - ss(7.5, 11.5, t)),
+    uitslaan: ss(0.7, 1.4, t) * (1 - ss(3.0, 5.4, t)),
+    rook: ss(0.2, 1.2, t) * (1 - ss(5.0, 8.0, t)),
     /** How much of the smoke is steam (white) instead of soot (black). */
-    stoom: ss(5.0, 6.4, t),
+    stoom: ss(3.0, 4.2, t),
     straal,
     /** The engine along the street: -1 far up the street, 0 at the house, +1 gone down it. */
     wagen: aankomst - 1 + vertrek,
-    rijdt: t < 3.7 || t > 12.4,
-    zwaai: t > 1.2 && t < 14.6 ? 1 : 0,
+    rijdt: t < 2.3 || t > 8.4,
+    zwaai: t > 0.4 && t < 10.4 ? 1 : 0,
     /** How sooted the facade above the window is (grows while it burns). */
-    gevelRoet: ss(1, 7, t),
+    gevelRoet: ss(0.8, 4.8, t),
     /** The embers in the charred floor, dying out after the house opens. */
     gloed: 1 - ss(BLUS_OPEN, BLUS_OPEN + 4, t),
     /** Extinguishing water on the floor inside: everywhere at first, then a little drains away. */
     water: 1 - ss(BLUS_OPEN + 2, BLUS_EIND, t) * 0.35,
     /** Steam still rising inside, right after it opens. */
     damp: ss(BLUS_OPEN - 0.5, BLUS_OPEN + 0.5, t) * (1 - ss(BLUS_OPEN + 1, BLUS_OPEN + 5, t)),
-    donker: ss(0.5, 2.5, t) * (1 - ss(7, 11, t)),
+    donker: ss(0.4, 1.8, t) * (1 - ss(5, 8, t)),
   };
 }
 
@@ -353,6 +373,15 @@ export function dakGat(v: DakVlak, kamers: Kamer[], w: number, l: number, lagen:
   let x = hoek.zij === "rechts" ? zx0 + rand : zx1 - rand;
   const z0 = (Math.min(zicht.z0, zicht.z1) + Math.max(zicht.z0, zicht.z1)) / 2;
   let s = klem((v.zE - z0) / cos, 0.8, v.lengte - 1.0);
+  // An open attic is one room the whole width, straight under the roof: at its far edge the hole
+  // sat against the gable, only a strip of roof stayed standing and the attic read as a flat roof
+  // terrace (Brent, 01-12-2026). There: 45 % across, so half the roof stands with its cut open,
+  // and halfway up the slope, so the water lands well behind the low front wall, in view.
+  const zolder = kamer?.naam === "Zolder";
+  if (zolder && kamer) {
+    x = hoek.zij === "rechts" ? kamer.x + kamer.w * 0.45 : kamer.x + kamer.w * 0.55;
+    s = klem(v.lengte * 0.55, 0.8, v.lengte - 1.0);
+  }
   // Clear of the two roof windows (a gable roof longer than 3,2 m has them, at a quarter and
   // three quarters of the width, from 38 % up the slope for 1,1 m).
   if (v.dak === "zadeldak" && v.lengte > 3.2) {
@@ -601,6 +630,8 @@ export function grenzen(a: Kamer, b: Kamer, min = 0.6): boolean {
 
 export type Omvang = "verdieping" | "een" | "twee" | "meer";
 export type Grootte = "klein" | "middel" | "groot";
+/** A size bucket, or the surface per room in m² once the visitor set one with the slider. */
+export type Maat = Grootte | number;
 
 /** A room's size class, as the form asks it: up to 10 m², 10 to 20, more than 20. */
 export function grootteVan(k: Kamer): Grootte {
@@ -621,16 +652,18 @@ const rangToon = (k: Kamer) => (toonbaar(k) ? TOON_KAMERS.indexOf(k.naam) : TOON
  * Rooms ranked for a size: rooms worth showing first, then the right size class, then the
  * nearest in m²; without a size, the living room, the kitchen, then the other rooms.
  */
-export function opGrootte(kamers: Kamer[], grootte: Grootte | null): Kamer[] {
-  const doel = grootte === "klein" ? 6 : grootte === "middel" ? 15 : 28;
+export function opGrootte(kamers: Kamer[], grootte: Maat | null): Kamer[] {
+  const doel = typeof grootte === "number" ? grootte : grootte === "klein" ? 6 : grootte === "middel" ? 15 : 28;
+  // A bucket keeps to rooms of that bucket; an exact surface just takes the nearest room.
+  const emmer = (k: Kamer) => (typeof grootte === "string" && grootteVan(k) !== grootte ? 100 : 0);
   const kost = (k: Kamer) =>
     (k.soort === "circulatie" ? 2000 : toonbaar(k) ? 0 : 1000)
-    + (grootte ? (grootteVan(k) === grootte ? 0 : 100) + Math.abs(k.w * k.l - doel) : rangToon(k) * 10 - k.w * k.l * 0.01);
+    + (grootte ? emmer(k) + Math.abs(k.w * k.l - doel) : rangToon(k) * 10 - k.w * k.l * 0.01);
   return [...kamers].sort((a, b) => kost(a) - kost(b));
 }
 
 /** The room the damage centres on: the living room or kitchen downstairs, a bedroom upstairs (see TOON_KAMERS). */
-export function hoofdKamer(kamers: Kamer[], grootte: Grootte | null): Kamer | null {
+export function hoofdKamer(kamers: Kamer[], grootte: Maat | null): Kamer | null {
   return opGrootte(kamers, grootte)[0] ?? null;
 }
 
@@ -638,7 +671,7 @@ export function hoofdKamer(kamers: Kamer[], grootte: Grootte | null): Kamer | nu
  * The room a leak starts in: a wet room worth showing (bathroom, kitchen, laundry), the one
  * nearest the size asked; a storey without one gets its main room (a pipe runs through every wall).
  */
-export function lekKamerVoor(kamers: Kamer[], grootte: Grootte | null): Kamer | null {
+export function lekKamerVoor(kamers: Kamer[], grootte: Maat | null): Kamer | null {
   const nat = kamers.filter((k) => toonbaar(k) && NATTE_KAMERS.includes(k.naam));
   if (nat.length) {
     if (!grootte) return [...nat].sort((a, b) => NATTE_KAMERS.indexOf(a.naam) - NATTE_KAMERS.indexOf(b.naam))[0];
@@ -652,33 +685,172 @@ export function lekKamerVoor(kamers: Kamer[], grootte: Grootte | null): Kamer | 
  * one, two or more rooms (three). The water spreads to the rooms next door, preferring rooms of
  * the size the visitor gave, rooms before hall and landing; the storey's rooms only.
  */
-export function natteKamers(bron: Kamer | null, kamers: Kamer[], omvang: Omvang | null, grootte: Grootte | null = null): Kamer[] {
+/** `aantal` overrides the count of `omvang` (the panel asks 1, 2, 3 or 4+ rooms; "meer" alone means 3). */
+export function natteKamers(bron: Kamer | null, kamers: Kamer[], omvang: Omvang | null, grootte: Maat | null = null, aantal: number | null = null, openingen?: readonly Opening[]): Kamer[] {
   const op = bron ? kamers.filter((k) => k.verdieping === bron.verdieping) : kamers;
   if (!op.length) return [];
-  const start = bron ?? opGrootte(op, grootte)[0];
-  if (omvang === "verdieping") return [start, ...op.filter((k) => k !== start)];
-  const n = omvang === "meer" ? 3 : omvang === "twee" ? 2 : 1;
+  // By id: the caller may hold the source room from an earlier plan (useZelfde keeps it stable
+  // across rebuilds), an equal but different object, and it was then counted twice.
+  const start = (bron && op.find((k) => k.id === bron.id)) ?? bron ?? opGrootte(op, grootte)[0];
+  if (omvang === "verdieping") return [start, ...op.filter((k) => k.id !== start.id)];
+  const n = aantal ?? (omvang === "meer" ? 3 : omvang === "twee" ? 2 : 1);
   const uit: Kamer[] = [start];
   const midden = (k: Kamer) => [k.x + k.w / 2, k.z + k.l / 2];
   const afstand = (k: Kamer) => Math.min(...uit.map((u) => Math.hypot(midden(u)[0] - midden(k)[0], midden(u)[1] - midden(k)[1])));
   while (uit.length < n) {
-    const over = op.filter((k) => !uit.includes(k));
-    if (!over.length) break;
+    const alleOver = op.filter((k) => !uit.some((u) => u.id === k.id));
+    if (!alleOver.length) break;
+    // With the doors known: only rooms the water can walk to (a door from a wet room, or across
+    // the halls). A bedroom whose only door is on the other side stays dry (Brent 01-12-2026).
+    const bereikbaar = openingen ? alleOver.filter((k) => uit.some((u) => route(u, k, op, openingen) !== null)) : alleOver;
+    const kamersOver = bereikbaar.filter((k) => k.soort !== "circulatie");
+    // A hall is never the wet room the visitor counted while a real room can still be reached.
+    const over = kamersOver.length ? kamersOver : bereikbaar.length ? bereikbaar : alleOver;
     // Rooms worth showing first: next door if one is, else the nearest (the water crossed the hall
     // to get there). Only then the small rooms and the hall, next door.
     const toon = over.filter(toonbaar);
-    const buren = toon.filter((k) => uit.some((u) => grenzen(u, k)));
+    const buren = toon.filter((k) => uit.some((u) => (openingen ? deurTussen(u, k, openingen) !== null : grenzen(u, k))));
     const volgende = buren.length ? opGrootte(buren, grootte)[0]
       : toon.length ? [...toon].sort((a, b) => afstand(a) - afstand(b))[0]
-      : opGrootte(over.filter((k) => uit.some((u) => grenzen(u, k))), grootte)[0];
+      : opGrootte(over.filter((k) => uit.some((u) => grenzen(u, k))), grootte)[0]
+        // With the doors known every room left is reachable: the nearest.
+        ?? (openingen ? [...over].sort((a, b) => afstand(a) - afstand(b))[0] : undefined);
     if (!volgende) break;
     uit.push(volgende);
   }
   return uit;
 }
 
+/** A doorway between two rooms: its middle (world x, z) and half its width. */
+export type Deur = [number, number, number];
+
+/** The opening in the wall the two rooms share, if there is one. */
+export function deurTussen(a: Kamer, b: Kamer, openingen: readonly Opening[]): Deur | null {
+  const e = 0.15;
+  for (const o of openingen) {
+    if (o.verdieping !== a.verdieping || o.soort === "voordeur") continue;
+    const m = (o.van + o.tot) / 2;
+    const raakt = (k: Kamer) => o.as === "x"
+      ? (Math.abs(k.z - o.vast) < e || Math.abs(k.z + k.l - o.vast) < e) && m > k.x && m < k.x + k.w
+      : (Math.abs(k.x - o.vast) < e || Math.abs(k.x + k.w - o.vast) < e) && m > k.z && m < k.z + k.l;
+    if (raakt(a) && raakt(b)) return o.as === "x" ? [m, o.vast, (o.tot - o.van) / 2] : [o.vast, m, (o.tot - o.van) / 2];
+  }
+  return null;
+}
+
+/** Where two halls that lie against each other open into one another: the middle of the shared edge. */
+function naad(a: Kamer, b: Kamer): Deur | null {
+  if (!grenzen(a, b)) return null;
+  const e = 0.12;
+  if (Math.abs(a.z + a.l - b.z) < e || Math.abs(b.z + b.l - a.z) < e) {
+    const x0 = Math.max(a.x, b.x), x1 = Math.min(a.x + a.w, b.x + b.w);
+    return [(x0 + x1) / 2, Math.abs(a.z + a.l - b.z) < e ? b.z : a.z, (x1 - x0) / 2];
+  }
+  const z0 = Math.max(a.z, b.z), z1 = Math.min(a.z + a.l, b.z + b.l);
+  return [Math.abs(a.x + a.w - b.x) < e ? b.x : a.x, (z0 + z1) / 2, (z1 - z0) / 2];
+}
+
+/** How water gets from room to room: through a door, or between two halls open to each other. */
+export function doorgang(a: Kamer, b: Kamer, openingen: readonly Opening[]): Deur | null {
+  return deurTussen(a, b, openingen) ?? (a.soort === "circulatie" && b.soort === "circulatie" ? naad(a, b) : null);
+}
+
+/**
+ * The way water walks from wet room `van` to room `naar`: straight through a door, or across
+ * halls and landings (only circulation in between; water doesn't cross a dry bedroom).
+ * Each step: the room it crosses and where it goes in and out. Null when there is no way.
+ */
+export function route(van: Kamer, naar: Kamer, alle: readonly Kamer[], openingen: readonly Opening[]): { kamer: Kamer; in: Deur; uit: Deur }[] | null {
+  const direct = doorgang(van, naar, openingen);
+  if (direct) return [];
+  const gangen = alle.filter((k) => k.soort === "circulatie" && k !== van && k !== naar);
+  // Breadth first over the halls, from the halls `van` opens into.
+  const vorige = new Map<Kamer, { kamer: Kamer | null; deur: Deur }>();
+  const rij: Kamer[] = [];
+  for (const g of gangen) { const d = doorgang(van, g, openingen); if (d) { vorige.set(g, { kamer: null, deur: d }); rij.push(g); } }
+  while (rij.length) {
+    const g = rij.shift()!;
+    const eind = doorgang(g, naar, openingen);
+    if (eind) {
+      const stappen: { kamer: Kamer; in: Deur; uit: Deur }[] = [];
+      let k: Kamer | null = g, uit: Deur = eind;
+      while (k) { const v = vorige.get(k)!; stappen.unshift({ kamer: k, in: v.deur, uit }); uit = v.deur; k = v.kamer; }
+      return stappen;
+    }
+    for (const h of gangen) {
+      if (vorige.has(h)) continue;
+      const d = doorgang(g, h, openingen);
+      if (d) { vorige.set(h, { kamer: g, deur: d }); rij.push(h); }
+    }
+  }
+  return null;
+}
+
+/** One wet room in the water's path: where the water comes in, from which room, and when. */
+export interface Stroom {
+  kamer: Kamer;
+  /** The wet room it flows in from (null: the source, or a room reached across the hall). */
+  van: Kamer | null;
+  /** Where it comes in (world x, z): the door from `van`, else the room's own low point. */
+  in: [number, number];
+  /** Doors to the other wet rooms: the water stands up to them, not a dry rim. */
+  deuren: Deur[];
+  /** Seconds after the first room starts that the water reaches this one. */
+  start: number;
+  /**
+   * Reached across halls or a landing (not themselves wet): the trickle across each, from where
+   * it comes in to where it goes on, and when it sets off there.
+   */
+  gangen: { kamer: Kamer; van: Deur; naar: Deur; start: number }[];
+}
+
+/** How long a room takes to fill, and how far behind the room before it the next one starts. */
+// vul/volgende/perMeter: the order and spacing in stroomPad. The front walks at inhaal × the distance
+// it still has to go, never slower than snelheid (m/s): a gush that slows as it spreads, and a room
+// 10 m away is reached in about 3 s instead of 8 (Brent, 01-12-2026: "duurt te lang").
+export const STROOM = { vul: 3.4, volgende: 2.4, perMeter: 0.32, snelheid: 1.8, inhaal: 0.45 } as const;
+
+/**
+ * The path of the water through the wet rooms (natteKamers' order): the source fills first,
+ * then each room fills from the door to the wet room it borders, once the water there is far
+ * enough along. A room with no door to a wet room (reached across the hall) starts from its own
+ * middle, after the one before it. Pure: rooms and openings in, a path out.
+ */
+export function stroomPad(kamers: readonly Kamer[], openingen: readonly Opening[], alle: readonly Kamer[] = []): Stroom[] {
+  const uit: Stroom[] = [];
+  kamers.forEach((k, i) => {
+    const deuren = kamers.filter((x) => x !== k).map((x) => deurTussen(k, x, openingen)).filter((d): d is Deur => !!d).slice(0, 3);
+    const midden: [number, number] = [k.x + k.w / 2, k.z + k.l / 2];
+    if (i === 0) { uit.push({ kamer: k, van: null, in: midden, deuren, start: 0, gangen: [] }); return; }
+    // The nearest way from a room that is already wet: straight through a door, else across halls.
+    let beste: { vorige: Stroom; stappen: { kamer: Kamer; in: Deur; uit: Deur }[] } | null = null;
+    for (const vorige of uit) {
+      const stappen = route(vorige.kamer, k, alle, openingen);
+      if (stappen && (!beste || stappen.length < beste.stappen.length)) beste = { vorige, stappen };
+    }
+    if (!beste) { uit.push({ kamer: k, van: null, in: midden, deuren, start: (uit[uit.length - 1]?.start ?? 0) + STROOM.volgende, gangen: [] }); return; }
+    const { vorige, stappen } = beste;
+    if (!stappen.length) {
+      const d = deurTussen(k, vorige.kamer, openingen)!;
+      uit.push({ kamer: k, van: vorige.kamer, in: [d[0], d[1]], deuren, start: vorige.start + STROOM.volgende, gangen: [] });
+      return;
+    }
+    // The room it leaves by gets that door too: its water must reach it.
+    const eerste = stappen[0].in, laatste = stappen[stappen.length - 1].uit;
+    if (vorige.deuren.length < 3 && !vorige.deuren.some((d) => d[0] === eerste[0] && d[1] === eerste[1])) vorige.deuren.push(eerste);
+    let t = vorige.start + STROOM.volgende * 0.6;
+    const gangen = stappen.map((st) => {
+      const g = { kamer: st.kamer, van: st.in, naar: st.uit, start: t };
+      t += Math.hypot(st.uit[0] - st.in[0], st.uit[1] - st.in[1]) * STROOM.perMeter;
+      return g;
+    });
+    uit.push({ kamer: k, van: vorige.kamer, in: [laatste[0], laatste[1]], deuren: [...deuren, laatste].slice(0, 3), start: t, gangen });
+  });
+  return uit;
+}
+
 /** Where the fire burns for a size: a room of that size on the storey if there is one. */
-export function brandPlekVoor(kamers: Kamer[], ramen: Raam[], w: number, l: number, verdieping: number, grootte: Grootte | null): BrandPlek | null {
+export function brandPlekVoor(kamers: Kamer[], ramen: Raam[], w: number, l: number, verdieping: number, grootte: Maat | null): BrandPlek | null {
   // Only in a room worth showing, and with a size, in the one nearest that size.
   const op = kamers.filter((k) => k.verdieping === verdieping);
   const doel = grootte ? hoofdKamer(op, grootte) : null;
@@ -687,12 +859,214 @@ export function brandPlekVoor(kamers: Kamer[], ramen: Raam[], w: number, l: numb
   return brandPlek(kamers, ramen, w, l, verdieping);
 }
 
+/** Where the fire burned, as a share of the house (0..1 across and deep) and the room's name. */
+export interface BrandAnker { fx: number; fz: number; naam: string }
+
+export const brandAnker = (p: BrandPlek, w: number, l: number): BrandAnker => ({ fx: p.bron[0] / w, fz: p.bron[1] / l, naam: p.kamer.naam });
+
+/**
+ * The fire for a house that changed after it burned (Brent 01-12-2026): the m² slider widens the
+ * house and re-plans its rooms, and the room choice by size then put the soot in another room.
+ * The fire already happened, so it stays where it was: the room that now lies at the same spot
+ * of the house (a front-left room stays front-left), the same name breaking a near tie.
+ */
+export function brandPlekBij(kamers: Kamer[], ramen: Raam[], w: number, l: number, verdieping: number, anker: BrandAnker): BrandPlek | null {
+  const x = anker.fx * w, z = anker.fz * l;
+  const buiten = (k: Kamer) => Math.hypot(Math.max(k.x - x, 0, x - k.x - k.w), Math.max(k.z - z, 0, z - k.z - k.l));
+  const op = kamers.filter((k) => k.verdieping === verdieping && k.soort !== "circulatie");
+  const score = (k: Kamer) => buiten(k) + (k.naam === anker.naam ? 0 : 0.5);
+  const kamer = [...op].sort((a, b) => score(a) - score(b))[0];
+  if (!kamer) return null;
+  return brandPlek(kamers.filter((k) => k.verdieping !== verdieping || k === kamer), ramen, w, l, verdieping);
+}
+
 /**
  * Where a flood's water stands on storey `verdieping` when it doesn't fill the whole storey: the
  * main room (living room, kitchen) of the size asked. The cellar is one room.
  */
-export function vloedBron(kamers: Kamer[], verdieping: number, grootte: Grootte | null): Kamer | null {
+export function vloedBron(kamers: Kamer[], verdieping: number, grootte: Maat | null): Kamer | null {
   const op = kamers.filter((k) => k.verdieping === verdieping);
   if (op.length <= 1) return op[0] ?? null;
   return hoofdKamer(op, grootte);
+}
+
+/**
+ * The water of one storey as one body (Brent 01-12-2026: separate pools per room read as a second
+ * layer laid on top, not as water running on). A grid of `cel` m over the storey; per cell how far
+ * the water walks from where it starts (through doors, around walls, along the trickle across a
+ * hall) and how far that cell is from the edge of the floor it may cover. The shader floods every
+ * cell whose walking distance is below the front, so the water leaves a room through its door,
+ * crosses the landing and spreads into the next room as one front.
+ */
+export interface WaterKaart {
+  nx: number; nz: number; cel: number;
+  /** Walking distance in m from the source; Infinity = the water doesn't come there. */
+  afstand: Float32Array;
+  /** Distance in m to the edge of the floor the water may cover (walls, a dry room, the stairwell). */
+  rand: Float32Array;
+  /** The farthest reachable cell. */
+  verst: number;
+  /** Per wet room: the nearest and farthest walking distance in it (the walls' damp follows). */
+  perKamer: Map<string, [number, number]>;
+  /** Per cell the index in `alle` of the room it lies in (-1: none). */
+  kamerVan: Int16Array;
+}
+
+/**
+ * A trickle across a hall goes round the stair opening (Brent 01-12-2026): straight from door to
+ * door it crossed the hole, the cells over the hole carry no water, and the room behind it (the
+ * storage room of a converted attic) never got wet. Tries an L, then a detour along each side of
+ * the hole, and keeps the shortest path that stays clear of it and on the hall's floor.
+ */
+export function omHetGat(a: [number, number], b: [number, number], gat: Vak, alle: readonly Kamer[], m = 0.35): { van: [number, number]; naar: [number, number] }[] {
+  const g = { x0: gat.x0 - m, x1: gat.x1 + m, z0: gat.z0 - m, z1: gat.z1 + m };
+  // On the hall's own floor: a detour through the rooms beside it is no trickle across the hall
+  // (with the hole against the front wall it went through the bedroom and the bathroom).
+  const gangen = alle.filter((k) => k.soort === "circulatie");
+  const opVloer = (x: number, z: number) => gangen.some((k) => x >= k.x - 0.01 && x <= k.x + k.w + 0.01 && z >= k.z - 0.01 && z <= k.z + k.l + 0.01);
+  const vrij = (p: [number, number], q: [number, number]) => {
+    const n = Math.max(2, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / 0.05));
+    for (let i = 0; i <= n; i++) {
+      const x = p[0] + ((q[0] - p[0]) * i) / n, z = p[1] + ((q[1] - p[1]) * i) / n;
+      if ((x > g.x0 && x < g.x1 && z > g.z0 && z < g.z1) || !opVloer(x, z)) return false;
+    }
+    return true;
+  };
+  const pad = (...pts: [number, number][]) => pts.slice(1).map((q, i) => ({ van: pts[i], naar: q }));
+  if (vrij(a, b)) return pad(a, b);
+  const kandidaten: [number, number][][] = [
+    [a, [a[0], b[1]], b], [a, [b[0], a[1]], b],
+    ...[g.x0, g.x1].map((x): [number, number][] => [a, [x, a[1]], [x, b[1]], b]),
+    ...[g.z0, g.z1].map((z): [number, number][] => [a, [a[0], z], [b[0], z], b]),
+  ];
+  const goed = kandidaten.filter((k) => k.slice(1).every((q, i) => vrij(k[i], q)));
+  if (!goed.length) return pad(a, b);
+  const lengte = (k: [number, number][]) => k.slice(1).reduce((s, q, i) => s + Math.hypot(q[0] - k[i][0], q[1] - k[i][1]), 0);
+  return pad(...goed.sort((x, y) => lengte(x) - lengte(y))[0]);
+}
+
+export function waterKaart(o: {
+  alle: readonly Kamer[]; natte: readonly Kamer[]; openingen: readonly Opening[];
+  w: number; l: number; bron: [number, number];
+  /** Trickles across halls: segments from door to door, and how wide. */
+  sporen: { van: [number, number]; naar: [number, number] }[];
+  gat?: Vak | null; cel?: number;
+}): WaterKaart {
+  const cel = o.cel ?? 0.1;
+  const nx = Math.max(1, Math.ceil(o.w / cel)), nz = Math.max(1, Math.ceil(o.l / cel));
+  const N = nx * nz;
+  const kamerVan = new Int16Array(N).fill(-1);
+  const mag = new Uint8Array(N);
+  const natIdx = new Set(o.natte.map((k) => o.alle.indexOf(k)));
+  const sporen = o.gat ? o.sporen.flatMap((sp) => omHetGat(sp.van, sp.naar, o.gat!, o.alle)) : o.sporen;
+  const spoorAfst = (x: number, z: number) => Math.min(Infinity, ...sporen.map(({ van: a, naar: b }) => {
+    const ab = [b[0] - a[0], b[1] - a[1]], len2 = ab[0] * ab[0] + ab[1] * ab[1] || 1e-6;
+    const t = Math.max(0, Math.min(1, ((x - a[0]) * ab[0] + (z - a[1]) * ab[1]) / len2));
+    return Math.hypot(x - a[0] - ab[0] * t, z - a[1] - ab[1] * t);
+  }));
+  for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
+    const x = (i + 0.5) * cel, z = (j + 0.5) * cel, c = j * nx + i;
+    const ki = o.alle.findIndex((k) => x >= k.x && x < k.x + k.w && z >= k.z && z < k.z + k.l);
+    kamerVan[c] = ki;
+    if (ki < 0) continue;
+    if (o.gat && x > o.gat.x0 && x < o.gat.x1 && z > o.gat.z0 && z < o.gat.z1) continue;
+    if (natIdx.has(ki) || (o.alle[ki].soort === "circulatie" && spoorAfst(x, z) < 0.3)) mag[c] = 1;
+  }
+  // Can the water step from cell a to cell b? Same room, or across a doorway at that spot.
+  const doorgangen = new Map<string, Deur | null>();
+  const kanStap = (a: number, b: number) => {
+    if (!mag[a] || !mag[b]) return false;
+    const ka = kamerVan[a], kb = kamerVan[b];
+    if (ka === kb) return true;
+    const sleutel = ka < kb ? `${ka}|${kb}` : `${kb}|${ka}`;
+    if (!doorgangen.has(sleutel)) doorgangen.set(sleutel, doorgang(o.alle[ka], o.alle[kb], o.openingen));
+    const d = doorgangen.get(sleutel);
+    if (!d) return false;
+    const mx = ((a % nx) + (b % nx) + 1) / 2 * cel, mz = (Math.floor(a / nx) + Math.floor(b / nx) + 1) / 2 * cel;
+    return Math.hypot(mx - d[0], mz - d[1]) < d[2] + cel * 0.6;
+  };
+  // Walking distance: Dijkstra over 8 neighbours (no corner cutting through a wall).
+  const afstand = new Float32Array(N).fill(Infinity);
+  const [bx, bz] = o.bron;
+  let start = Math.min(nz - 1, Math.max(0, Math.floor(bz / cel))) * nx + Math.min(nx - 1, Math.max(0, Math.floor(bx / cel)));
+  if (!mag[start]) {
+    let beste = -1, bd = Infinity;
+    for (let c = 0; c < N; c++) if (mag[c]) { const d = Math.hypot(((c % nx) + 0.5) * cel - bx, (Math.floor(c / nx) + 0.5) * cel - bz); if (d < bd) { bd = d; beste = c; } }
+    start = beste;
+  }
+  const buren: [number, number, number][] = [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, Math.SQRT2], [1, -1, Math.SQRT2], [-1, 1, Math.SQRT2], [-1, -1, Math.SQRT2]];
+  if (start >= 0) {
+    afstand[start] = 0;
+    // A small binary heap of [distance, cell].
+    const hd: number[] = [0], hc: number[] = [start];
+    const duw = (d: number, c: number) => {
+      let i = hd.length; hd.push(d); hc.push(c);
+      while (i > 0) { const p = (i - 1) >> 1; if (hd[p] <= hd[i]) break; [hd[p], hd[i]] = [hd[i], hd[p]]; [hc[p], hc[i]] = [hc[i], hc[p]]; i = p; }
+    };
+    const pak = () => {
+      const d = hd[0], c = hc[0], ld = hd.pop()!, lc = hc.pop()!;
+      if (hd.length) {
+        hd[0] = ld; hc[0] = lc;
+        let i = 0;
+        for (;;) {
+          const a = 2 * i + 1, b = a + 1; let m = i;
+          if (a < hd.length && hd[a] < hd[m]) m = a;
+          if (b < hd.length && hd[b] < hd[m]) m = b;
+          if (m === i) break;
+          [hd[m], hd[i]] = [hd[i], hd[m]]; [hc[m], hc[i]] = [hc[i], hc[m]]; i = m;
+        }
+      }
+      return [d, c] as const;
+    };
+    while (hd.length) {
+      const [d, c] = pak();
+      // Float32 storage rounds: compare with a margin, or a cell is skipped as "already shorter".
+      if (d > afstand[c] + 1e-4) continue;
+      const ci = c % nx, cj = Math.floor(c / nx);
+      for (const [di, dj, kost] of buren) {
+        const ni = ci + di, nj = cj + dj;
+        if (ni < 0 || nj < 0 || ni >= nx || nj >= nz) continue;
+        const n = nj * nx + ni;
+        if (!kanStap(c, n)) continue;
+        if (di && dj && (!kanStap(c, cj * nx + ni) || !kanStap(c, nj * nx + ci))) continue;
+        const nd = d + kost * cel;
+        if (nd < afstand[n] - 1e-5) { afstand[n] = nd; duw(afstand[n], n); }
+      }
+    }
+  }
+  // Distance to the edge: from every reachable cell that touches a wall, a dry cell or the outside.
+  const rand = new Float32Array(N).fill(Infinity);
+  const rij: number[] = [];
+  for (let c = 0; c < N; c++) {
+    if (!Number.isFinite(afstand[c])) continue;
+    const ci = c % nx, cj = Math.floor(c / nx);
+    let randCel = ci === 0 || cj === 0 || ci === nx - 1 || cj === nz - 1;
+    for (const [di, dj] of buren.slice(0, 4)) {
+      const ni = ci + di, nj = cj + dj;
+      if (ni >= 0 && nj >= 0 && ni < nx && nj < nz && !kanStap(c, nj * nx + ni)) randCel = true;
+    }
+    if (randCel) { rand[c] = cel * 0.5; rij.push(c); }
+  }
+  for (let k = 0; k < rij.length; k++) {
+    const c = rij[k], ci = c % nx, cj = Math.floor(c / nx);
+    for (const [di, dj, kost] of buren) {
+      const ni = ci + di, nj = cj + dj;
+      if (ni < 0 || nj < 0 || ni >= nx || nj >= nz) continue;
+      const n = nj * nx + ni;
+      if (!Number.isFinite(afstand[n]) || !kanStap(c, n)) continue;
+      const nd = rand[c] + kost * cel;
+      if (nd < rand[n] - 1e-6) { rand[n] = nd; rij.push(n); }
+    }
+  }
+  let verst = 0;
+  const perKamer = new Map<string, [number, number]>();
+  for (let c = 0; c < N; c++) {
+    const d = afstand[c];
+    if (!Number.isFinite(d)) continue;
+    verst = Math.max(verst, d);
+    const k = o.alle[kamerVan[c]];
+    const m = perKamer.get(k.id);
+    perKamer.set(k.id, m ? [Math.min(m[0], d), Math.max(m[1], d)] : [d, d]);
+  }
+  return { nx, nz, cel, afstand, rand, verst, perKamer, kamerVan };
 }

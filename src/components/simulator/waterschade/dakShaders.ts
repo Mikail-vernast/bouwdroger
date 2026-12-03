@@ -17,10 +17,11 @@ import { RUIS } from "./shaders";
  * 0..1 closes the tear in the underlay first, as the roofer does before laying new tiles.
  * When the house splits open, `uKnip` (x, side) keeps only one side of the split: side 1 the part
  * at x < knip (it stays standing), -1 the part beyond it (it lifts away with the roof), 0 all of it.
- * `uSoort` 1 (zinc, a flat roof) shows a plywood deck instead of battens.
+ * `uSoort` 1 (zinc, a flat roof) shows a plywood deck instead of battens. `uRegen` (0..1) is how
+ * hard it rains now: the water running down the roof stops with it.
  */
 export const DAK_FRAG = /* glsl */ `
-uniform float uTijd, uNat, uInloop, uZicht, uSoort, uX0, uHerstel;
+uniform float uTijd, uNat, uInloop, uZicht, uSoort, uX0, uHerstel, uRegen;
 uniform vec2 uMaat, uCel, uMidden, uKnip;
 uniform vec4 uWeg[24];
 varying vec2 vUv;
@@ -75,7 +76,9 @@ void main() {
     gl_FragColor = vec4(k, uZicht);
     return;
   }
-  // Over the real roof: darker and glossy, with water running down it in streaks.
+  // Over the real roof: darker and glossy, with water running down it in streaks. The streaks
+  // only run while it rains (uRegen); once the rain stops the roof stays dark, but nothing runs.
+  streep *= uRegen;
   float onder = bij ? weg(c - vec2(0.0, 1.0)) : 0.0;
   float rand = onder * ssOm(0.0, 0.09, f.y);
   float aOver = uNat * (0.26 + streep * 0.2);
@@ -200,7 +203,8 @@ void main() {
   float ringLijn = smoothstep(0.92, 0.995, ringRuw) * exp(-afst * 3.0) * uStraal;
   plas *= step(0.02, rp);
   rand_lijn *= step(0.02, rp);
-  float licht = clamp((weerkaats * 0.5 + ringLijn) * plas + rand_lijn * 0.9, 0.0, 1.0);
+  // The edge catches a little light, no more: at 0.9 it read as a white line drawn round the puddle.
+  float licht = clamp((weerkaats * 0.5 + ringLijn) * plas + rand_lijn * 0.3, 0.0, 1.0);
   vec3 kleur = mix(hout, vec3(0.1, 0.12, 0.14), plas * 0.6);
   kleur = mix(kleur, vec3(0.93, 0.97, 1.0), licht);
   a = max(a, plas * 0.42) + licht * 0.45;

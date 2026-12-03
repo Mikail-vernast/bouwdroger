@@ -7,7 +7,7 @@ import { useHuis } from "@/huis3d/3d/IsoHouse3D";
 import { budget3D } from "@/huis3d/3d/bestanden";
 import { KELDER } from "@/huis3d/kelder";
 import { kelderBezet } from "@/huis3d/3d/Kelder3D";
-import { BARST, LEK_DROOG, LEK_HERSTEL, LEK_HERSTEL_DUUR, afvoerStap, lekKamerVoor, lekPlek, lekTijdlijn, stapNaar, type Grootte } from "./plaatsing";
+import { BARST, LEK_DROOG, LEK_HERSTEL, LEK_HERSTEL_DUUR, afvoerStap, lekKamerVoor, lekPlek, lekTijdlijn, stapNaar, type Maat } from "./plaatsing";
 import { GAT_FRAG, PLAS_FRAG, STRAAL_FRAG, STRAAL_VERT, STROOM_FRAG, VLAK_VERT, VLEK_FRAG } from "./shaders";
 
 /*
@@ -81,10 +81,15 @@ interface Props {
   droog: boolean;
   reduced: boolean;
   /** How big the wet room is: the leak plays in a (wet) room of that size. */
-  grootte: Grootte | null;
+  grootte: Maat | null;
+  /**
+   * The visitor said how much is wet: the storey's water (NatSchade) takes this puddle over and
+   * spreads it on, so the puddle fades into it instead of lying twice.
+   */
+  overgenomen?: boolean;
 }
 
-export default function LekEffect({ hersteld, droog, reduced, grootte }: Props) {
+export default function LekEffect({ hersteld, droog, reduced, grootte, overgenomen = false }: Props) {
   const huis = useHuis();
   const invalidate = useThree((s) => s.invalidate);
   const kamer = useMemo(() => lekKamerVoor(huis.kamers.filter((k) => k.verdieping === huis.act), grootte), [huis.kamers, huis.act, grootte]);
@@ -216,6 +221,7 @@ export default function LekEffect({ hersteld, droog, reduced, grootte }: Props) 
     return () => { if (huis.brandpunt.current === punt) huis.brandpunt.current = null; };
   }, [g, huis.brandpunt, invalidate]);
 
+  const over = useRef(0);
   const t0 = useRef<number | null>(null);
   const kapot = useRef<Group>(null);
   const vlekRef = useRef<Group>(null);
@@ -239,11 +245,14 @@ export default function LekEffect({ hersteld, droog, reduced, grootte }: Props) 
     // The damage follows the unrepaired leak; the repair only takes the pressure away.
     const { straal: straalLos, loop, plas, muur } = lekTijdlijn(t, false);
     const open = zicht > 0 && t >= BARST;
+    weg.current = afvoerStap(weg.current, droog && t >= LEK_DROOG ? 1 : 0, delta, reduced);
     fix.current = stapNaar(fix.current, hersteld && open && t >= LEK_HERSTEL ? 1 : 0, delta, LEK_HERSTEL_DUUR, reduced);
     // Beats: the clamp comes in (0 → 0.45), closes and is tightened (0.45 → 0.7); the pressure
     // drops as it closes, the last water runs off the wall after (to 1).
     const aan = ss(0, 0.45, fix.current), dicht = ss(0.4, 0.7, fix.current);
-    const straal = straalLos * (1 - dicht);
+    // "No water standing": the jets die down to a seep, so no new water lands (Brent, 01-12-2026:
+    // "geen water meer wil ik geen water meer zien"). Unrepaired, it still runs down the wall.
+    const straal = straalLos * (1 - dicht) * (1 - weg.current);
     const nastroom = 1 - ss(0.55, 1, fix.current);
     if (klemVoor.current) {
       klemVoor.current.visible = fix.current > 0.001;
@@ -254,14 +263,14 @@ export default function LekEffect({ hersteld, droog, reduced, grootte }: Props) 
     }
     if (klemAchter.current) klemAchter.current.visible = aan > 0.6;
 
-    weg.current = afvoerStap(weg.current, droog && t >= LEK_DROOG ? 1 : 0, delta, reduced);
     mats.plas.uniforms.uGroei.value = plas;
     mats.plas.uniforms.uWeg.value = weg.current;
     // Still leaking after the water was taken away: a small wet patch stays where the jet lands.
-    mats.plas.uniforms.uRest.value = Math.min(1, straal * 2.5) * 0.32;
+    mats.plas.uniforms.uRest.value = Math.min(1, straal * 2.5) * 0.32 * (1 - weg.current);
     mats.plas.uniforms.uTijd.value = t;
     mats.plas.uniforms.uStraal.value = reduced ? 0 : straal;
-    mats.plas.uniforms.uZicht.value = zicht;
+    over.current = stapNaar(over.current, overgenomen ? 1 : 0, delta, 1.2, reduced);
+    mats.plas.uniforms.uZicht.value = zicht * (1 - 0.85 * over.current);
     mats.vlek.uniforms.uGroei.value = muur;
     mats.vlek.uniforms.uZicht.value = open ? zicht : 0;
     mats.stroom.uniforms.uTijd.value = reduced ? 3 : t;
@@ -304,6 +313,7 @@ export default function LekEffect({ hersteld, droog, reduced, grootte }: Props) 
     }
 
     const dm = druppels.current;
+    let inLucht = 0;
     if (dm) {
       const dt = Math.min(delta, 1 / 30);
       const actief = open && !reduced;
@@ -332,6 +342,7 @@ export default function LekEffect({ hersteld, droog, reduced, grootte }: Props) 
           d.p.addScaledVector(d.v, dt);
           if (d.p.y <= 0.01) { d.uit = true; d.wacht = Math.random() * 0.2; }
         }
+        if (!d.uit) inLucht++;
         if (d.uit) {
           dummy.position.copy(bron);
           dummy.rotation.set(0, 0, 0);
@@ -348,8 +359,13 @@ export default function LekEffect({ hersteld, droog, reduced, grootte }: Props) 
       }
       dm.instanceMatrix.needsUpdate = true;
     }
-    // The canvas draws on demand: keep asking for frames while anything moves.
-    if (zicht > 0 && !reduced) invalidate();
+    // The canvas draws on demand: keep asking for frames while anything moves. A repaired leak
+    // comes to rest (no jet, the last water off the wall, every drop landed, the stain grown):
+    // then it stops. Before, it redrew 60 times a second for as long as the house stood open,
+    // through the whole form and the drying film (review 01-12-2026). An unrepaired leak keeps
+    // running: that is the story it tells.
+    const rust = t > 10 && straal < 0.001 && nastroom < 0.001 && inLucht === 0;
+    if (zicht > 0 && !reduced && !rust) invalidate();
   });
 
   if (!g || !mats) return null;
