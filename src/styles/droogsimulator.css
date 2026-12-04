@@ -2444,12 +2444,22 @@
 .ds-wsnat-t{min-width:0;display:flex;flex-direction:column;line-height:1.2}
 .ds-wsnat-t b{font-size:14px;font-weight:800;white-space:nowrap}
 .ds-wsnat-t small{margin-top:2px;font-size:11.5px;line-height:1.25;color:var(--mid)}
-.ds-wsnat-sinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.ds-sim .ds-wsnat-sinds button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:10px 6px;border:0;border-radius:14px;background:#fff;color:var(--ink);cursor:pointer;
-  box-shadow:0 0 0 1px #ece3e1,0 6px 16px -14px rgba(60,0,10,.6);transition:box-shadow .15s,background .15s}
-.ds-wsnat-sinds b{font-size:14px;font-weight:800;white-space:nowrap}
+/* Sinds wanneer: één doorlopende balk, een tijdlijn van vers naar oud (04-12-2026). Het bolletje
+   kleurt met de toestand — blauw nog vers, amber trekt in, bruin schimmelkans — en de gekozen
+   stap komt er als wit plaatje met groene rand uit. */
+.ds-wsnat-sinds{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:4px;border-radius:16px;background:#f3eeed}
+.ds-sim .ds-wsnat-sinds button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:10px 6px 9px;border:0;border-radius:12px;background:none;color:var(--ink);cursor:pointer;transition:background .18s,box-shadow .18s}
+.ds-sim .ds-wsnat-sinds button:hover{background:rgba(255,255,255,.55)}
+/* dunne scheidingslijn tussen twee niet-gekozen stappen */
+.ds-sim .ds-wsnat-sinds button + button::before{content:"";position:absolute;left:-2px;top:28%;bottom:28%;width:1px;background:#e2d9d7;transition:opacity .15s}
+.ds-sim .ds-wsnat-sinds button.on::before,.ds-sim .ds-wsnat-sinds button.on + button::before{opacity:0}
+.ds-wsnat-sinds b{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:800;white-space:nowrap}
 .ds-wsnat-sinds small{font-size:11.5px;color:var(--mid)}
-.ds-sim .ds-wsnat-sinds button.on{background:#f0f8f3;box-shadow:0 0 0 2px var(--ok)}
+.ds-wsnat-dot{flex:none;width:8px;height:8px;border-radius:50%}
+.ds-wsnat-dot--48u{background:#3d8fd6}
+.ds-wsnat-dot--week{background:#e0a23a}
+.ds-wsnat-dot--langer{background:#8a6a43}
+.ds-sim .ds-wsnat-sinds button.on{background:#fff;box-shadow:0 0 0 2px var(--ok),0 6px 14px -8px rgba(19,143,85,.5)}
 .ds-sim .ds-wsnat-sinds button.on small{color:#1f6e43}
 .ds-sim .ds-wsnat-sinds button:focus-visible,.ds-sim .ds-wsnat-tegel:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
 .ds-sim .ds-ws-schakel.ds-wsnat-schimmel{margin-top:2px;border-radius:14px;box-shadow:0 0 0 1px #ece3e1}

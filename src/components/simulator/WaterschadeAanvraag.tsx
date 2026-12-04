@@ -571,7 +571,7 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
               <div className="ds-wsnat-sinds" role="radiogroup" aria-label={t.sindsVraag}>
                 {(Object.keys(t.sindsOpties) as Keuze["sinds"][]).map((k) => (
                   <button key={k} type="button" role="radio" aria-checked={a.sinds === k} className={a.sinds === k ? "on" : undefined} onClick={() => zet("sinds", k)}>
-                    <b>{t.sindsOpties[k]}</b>
+                    <b><i className={`ds-wsnat-dot ds-wsnat-dot--${k}`} aria-hidden="true" />{t.sindsOpties[k]}</b>
                     <small>{t.sindsSub[k]}</small>
                   </button>
                 ))}
