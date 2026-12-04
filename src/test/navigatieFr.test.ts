@@ -29,7 +29,7 @@ describe("navigatie in het Frans", () => {
   it("linkt naar de Franse pagina waar die bestaat", () => {
     expect(fr.SERVICE.find((l) => l.path === "/fr/prix")).toBeTruthy();
     expect(fr.FOOTER_SITEMAP[0]).toEqual({ label: "Accueil", path: "/fr" });
-    expect(fr.TOESTELLEN.every((l) => l.path.startsWith("/fr/location/appareil/"))).toBe(true);
+    expect(fr.TOESTELLEN.every((l) => /^\/fr\/location\/(deshumidificateur|ventilateur|chauffage)\//.test(l.path))).toBe(true);
   });
 
   it("laat de Nederlandse lijsten ongemoeid", () => {

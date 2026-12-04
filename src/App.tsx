@@ -4,7 +4,7 @@ import ErrorPage from "./pages/ErrorPage";
 import { REGIO_ROUTES } from "./data/regio-slugs";
 import { GEMEENTE_ROUTES } from "./data/gemeente-slugs";
 import { ACTIEVE_TALEN, type Taal } from "./i18n/taal";
-import { MAPPEN, vertaalPad } from "./i18n/paden";
+import { MAPPEN, TOESTEL_MATEN, vertaalPad } from "./i18n/paden";
 
 /**
  * De routes als data-array in plaats van als <Routes>-JSX. Dat is wat
@@ -348,22 +348,30 @@ const NL_ROUTES: RouteRecord[] = [
           Component: (await import("./pages/verhuur/VerhuurVerlengenPage")).default,
         }),
       },
-      {
-        path: "verhuur/toestel/:toestel",
-        lazy: async () => ({
-          Component: (await import("./pages/verhuur/VerhuurToestelPage")).default,
-        }),
-        getStaticPaths: async () => {
-          const { PRODUCT_ORDER, toestelPad } = await import("./data/verhuur");
-          return PRODUCT_ORDER.map(toestelPad);
-        },
-      },
+      /*
+        Eén route per soort (/verhuur/bouwdroger/70-liter), elk met alleen haar
+        eigen toestellen. De soorten staan als sleutels van `TOESTEL_MATEN` in
+        i18n/paden.ts, dat al in de entry-chunk zit; de toestellen zelf komen
+        pas bij de build binnen.
+      */
+      ...Object.keys(TOESTEL_MATEN).map(
+        (soort): RouteRecord => ({
+          path: `verhuur/${soort}/:toestel`,
+          lazy: async () => ({
+            Component: (await import("./pages/verhuur/VerhuurToestelPage")).default,
+          }),
+          getStaticPaths: async () => {
+            const { PRODUCT_ORDER, TOESTEL_SOORT, toestelPad } = await import("./data/verhuur");
+            return PRODUCT_ORDER.filter((key) => TOESTEL_SOORT[key] === soort).map(toestelPad);
+          },
+        })
+      ),
       {
         /*
           Toebehoren staan náást de toestellen en niet eronder: de condenspomp
           komt niet uit `TARIEVEN.products` maar hangt aan de dagprijs die het
           portaal bij de pakketopties publiceert. Daarom een eigen pad en geen
-          negende slug onder /verhuur/toestel.
+          negende slug onder /verhuur/bouwdroger.
         */
         path: "verhuur/toebehoren/condenspomp",
         lazy: async () => ({
@@ -433,7 +441,7 @@ const NL_ROUTES: RouteRecord[] = [
  *   gemeente- en provinciepaden; zonder vertaling valt hij weg. Heeft de route
  *   een eigen pagina voor die taal (`handle.perTaal`), dan laadt het vertaalde
  *   pad die in plaats van de Nederlandse;
- * - een pad met parameter (`verhuur/toestel/:toestel`) volgt `MAPPEN`, en zijn
+ * - een pad met parameter (`verhuur/bouwdroger/:toestel`) volgt `MAPPEN`, en zijn
  *   `getStaticPaths` wordt pad voor pad mee vertaald;
  * - `404`, `*` en de ontwikkelroutes bestaan maar één keer.
  */

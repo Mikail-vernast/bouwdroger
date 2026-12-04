@@ -41,7 +41,7 @@ const DRYER_KEYS = ["ttk170", "ttk350", "ttk650"].filter((key) => PRODUCTS[key])
 export const RENTAL_WEEKS = [1, 2, 4] as const;
 
 export interface Tarief {
-  /** Sleutel in `PRODUCTS`, tevens de slug van /verhuur/toestel/<key>. */
+  /** Sleutel in `PRODUCTS`; de URL komt uit `toestelPad(key)`. */
   key: string;
   /** Volledige naam, zoals op de detailpagina. */
   name: string;

@@ -22,7 +22,7 @@ const COPY = { nl: { kicker: "Verder lezen" }, fr: { kicker: "Pour aller plus lo
  * dus aan `.v3c`: zet je het buiten die schil, dan staat het kaal.
  *
  * Een toestellink valt stil weg zodra het portaal dat toestel niet meer
- * verhuurt (`PRODUCTS[key]` bestaat dan niet): de pagina /verhuur/toestel/<key>
+ * verhuurt (`PRODUCTS[key]` bestaat dan niet): de toestelpagina
  * wordt in dat geval ook niet meer geprerenderd, en een link ernaartoe zou een
  * 404 opleveren.
  */
