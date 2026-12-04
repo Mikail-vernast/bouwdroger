@@ -368,7 +368,7 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
         {/*
           Where and how much, one per screen (design B1, 01-12-2026): rows with a pictogram that
           reads at a glance, a box that says it is a choice, and storeys that cannot fit the
-          cause are left out — one line says why, instead of grey tiles that look broken.
+          cause are simply left out, without a note (removed 04-12-2026).
         */}
         {scherm === 1 && (
           <>
@@ -385,12 +385,6 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
                 </button>
               ))}
             </div>
-            {a.oorzaak && t.plekNoot[a.oorzaak] && (
-              <p className="ds-wsrij-noot">
-                <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" /><path d="M10 9v5" /><circle cx="10" cy="6.2" r="1.15" className="vol" /></svg>
-                {t.plekNoot[a.oorzaak]}
-              </p>
-            )}
           </>
         )}
 

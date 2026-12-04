@@ -125,7 +125,6 @@ export interface WaterschadeCopy {
   weetNiet: string;
   plekken: Record<Keuze["plek"], string>;
   /** Why some storeys are greyed out for this cause. */
-  plekNoot: Partial<Record<Keuze["oorzaak"], string>>;
   omvangVraag: string;
   omvang: Record<Keuze["omvang"], string>;
   /** "How big is that room" (one room) or "those rooms" (more). */
@@ -239,7 +238,6 @@ export const COPY: Copy<WaterschadeCopy> = {
     heleVerdiepingZin: "Geschat voor een hele verdieping — pas aan als het groter of kleiner is.",
     weetNiet: "Weet ik niet precies — we meten het ter plaatse",
     plekken: { kelder: "Kelder", gelijkvloers: "Gelijkvloers", verdieping: "Verdieping", zolder: "Zolder" },
-    plekNoot: { overstroming: "Bij een overstroming komt het water van onderen binnen.", dak: "Bij een daklek komt het water binnen onder het dak.", bluswater: "Bluswater komt via de ramen binnen, niet in de kelder." },
     omvangVraag: "Hoeveel is er nat?",
     omvang: { verdieping: "Hele verdieping", een: "Eén kamer", twee: "Twee kamers", meer: "Drie of meer" },
     grootteVraag: { een: "Hoe groot is die kamer?", meer: "Hoe groot zijn die kamers?" },
@@ -347,7 +345,6 @@ export const COPY: Copy<WaterschadeCopy> = {
     heleVerdiepingZin: "Estimé pour un étage entier — ajustez si c'est plus grand ou plus petit.",
     weetNiet: "Je ne sais pas exactement — nous mesurerons sur place",
     plekken: { kelder: "Cave", gelijkvloers: "Rez-de-chaussée", verdieping: "Étage", zolder: "Grenier" },
-    plekNoot: { overstroming: "Lors d'une inondation, l'eau entre par le bas.", dak: "Avec une fuite de toiture, l'eau entre sous le toit.", bluswater: "L'eau d'extinction entre par les fenêtres, pas dans la cave." },
     omvangVraag: "Quelle surface est mouillée ?",
     omvang: { verdieping: "Tout l'étage", een: "Une pièce", twee: "Deux pièces", meer: "Trois ou plus" },
     grootteVraag: { een: "Quelle taille fait cette pièce ?", meer: "Quelle taille font ces pièces ?" },
@@ -455,7 +452,6 @@ export const COPY: Copy<WaterschadeCopy> = {
     heleVerdiepingZin: "Estimated for a whole floor — adjust if it is bigger or smaller.",
     weetNiet: "Not sure — we measure it on site",
     plekken: { kelder: "Basement", gelijkvloers: "Ground floor", verdieping: "Upper floor", zolder: "Attic" },
-    plekNoot: { overstroming: "In a flood, the water comes in from below.", dak: "With a roof leak, the water comes in under the roof.", bluswater: "Firefighting water comes in through the windows, not in the cellar." },
     omvangVraag: "How much is wet?",
     omvang: { verdieping: "Whole floor", een: "One room", twee: "Two rooms", meer: "Three or more" },
     grootteVraag: { een: "How big is that room?", meer: "How big are those rooms?" },

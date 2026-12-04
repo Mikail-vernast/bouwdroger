@@ -2616,9 +2616,6 @@
 .ds-ws .wl{stroke:var(--ws-w)}
 .ds-ws .vol{fill:currentColor;stroke:none}
 /* waarom een verdieping ontbreekt */
-.ds-wsrij-noot{display:flex;gap:10px;align-items:flex-start;margin:0;padding:11px 13px;border-radius:14px;background:var(--p-vlak);font-size:12.5px;line-height:1.4;color:var(--mid)}
-.ds-wsrij-noot svg{flex:none;width:18px;height:18px;margin-top:1px;fill:none;stroke:var(--ws-w);stroke-width:1.8;stroke-linecap:round}
-.ds-wsrij-noot svg .vol{fill:var(--ws-w)}
 @media (max-width:899px){
   .ds-wsrijen{gap:7px}
   .ds-sim .ds-wsrij,.ds-sim .ds-wsrij-knop{gap:12px;padding:9px 12px 9px 10px}
