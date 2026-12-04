@@ -156,6 +156,20 @@ export function naRust(fn: () => void, wacht = 1200): () => void {
   };
 }
 
+const gewarmd = new Set<string>();
+/**
+ * Fetch pictures into the HTTP cache in the background, at low priority and without a preload
+ * link (Chrome warns about a preload left unused for a while). The street decodes them itself,
+ * off the main thread (straat.tsx, laadScherp).
+ */
+export function warm(urls: readonly string[]): void {
+  for (const src of urls) {
+    if (gewarmd.has(src)) continue;
+    gewarmd.add(src);
+    fetch(src, { priority: "low" } as RequestInit).catch(() => gewarmd.delete(src));
+  }
+}
+
 export function voorlaad(urls: readonly string[], als: "image" | "fetch" = "fetch"): void {
   for (const href of urls) {
     if (gevraagd.has(href)) continue;

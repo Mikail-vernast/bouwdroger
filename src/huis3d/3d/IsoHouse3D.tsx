@@ -21,6 +21,7 @@ import {
   TextureLoader,
   Vector3,
   MathUtils,
+  Color,
 } from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { BREEDTES, WONING, isZolder, kamerNaam, woningTekst, type Dak, type Kamer, type Opening, type Raam, type Trap, type Woning } from "../woning";
@@ -41,7 +42,7 @@ import { bouwOmgeving } from "./omgeving";
 import { PERIODE_STIJL, periodeVan, type Periode } from "../periode";
 import { useReducedMotion } from "../useReducedMotion";
 import { useTaal } from "../taal";
-import { TEXTUUR, budget3D, heeftStraat, meld, naRust, straatBeelden, straatMaat, voorlaad, type StraatWoning, GRAS_TEXTUUR } from "./bestanden";
+import { TEXTUUR, budget3D, heeftStraat, meld, naRust, straatBeelden, straatMaat, voorlaad, warm, type StraatWoning, GRAS_TEXTUUR } from "./bestanden";
 import Straat3D, { StraatVangnet } from "./straat";
 
 /*
@@ -75,6 +76,8 @@ const STRAAT_WACHT = 4000;
 const REV = 0.09; // hoe diep het schrijnwerk in de muur staat
 const OV = 0.35; // dakoversteek
 const DUUR = 900; // ms, zoals de SVG
+/** Blend of the street, and of the house's colours, when the type or the period changes (ms). */
+const STRAAT_WISSEL = 450;
 
 /* ─────────────────────────── materialen ─────────────────────────── */
 
@@ -96,6 +99,9 @@ type TegelNaam = keyof typeof TEGELS;
 const TEGEL_NAMEN = Object.keys(TEGELS) as TegelNaam[];
 
 type MatSet = Map<string, MeshStandardMaterial>;
+/** The materials the building period colours (periode.ts). */
+const KLEUR_DELEN = ["baksteen", "pannen", "nok", "kader", "deur"] as const;
+type KleurDeel = (typeof KLEUR_DELEN)[number];
 
 /*
   Gsm of tablet: minder pixels en een kleinere schaduwmap. Een gsm met een
@@ -829,7 +835,9 @@ export function useHuis(): HuisInfo {
 interface SceneProps extends IsoHouseProps {
   anim: MutableRefObject<Anim>; labels: MutableRefObject<(HTMLDivElement | null)[]>; reduced: boolean; onKlaar?: () => void;
   /** Het gekozen type en zijn breedte: de straat volgt die meteen, de woning pas na onStraat (zie useTypeNaStraat). */
-  straatWoning?: Woning; straatBreedte?: number; onStraat?: (woning: string) => void;
+  straatWoning?: Woning; straatBreedte?: number; onStraat?: (woning: string, periode: Periode) => void;
+  /** The chosen period: like the type, the street follows it at once and the house after onStraat. */
+  straatPeriodeKeuze?: Periode;
 }
 
 function Scene(props: SceneProps) {
@@ -951,8 +959,20 @@ function Scene(props: SceneProps) {
   // The building period dresses the outside (periode.ts): brick or white render, the
   // tiles, the joinery and the front door. In place, as above: new materials made a
   // phone compile every shader again, a visible hitch on each click.
+  // Another period blends the colours over STRAAT_WISSEL, together with its street; they jumped
+  // in one frame before (Brent 04-12-2026). Brick and render swap their texture at once.
+  const kleur = useRef<{ periode: Periode | null; van: Record<KleurDeel, Color> | null; naar: Record<KleurDeel, Color> | null; start: number }>({ periode: null, van: null, naar: null, start: 0 });
   useEffect(() => {
     const st = PERIODE_STIJL[periode];
+    const naar: Record<KleurDeel, Color> = {
+      baksteen: new Color(st.gevel), pannen: new Color(st.pannen).multiplyScalar(st.pannenLicht ?? 1), nok: new Color(st.nok), kader: new Color(st.kader), deur: new Color(st.deur),
+    };
+    const K = kleur.current, eerste = Object.values(sets)[0];
+    const overvloei = !reduced && K.periode !== null && K.periode !== periode && !!eerste;
+    K.van = overvloei ? Object.fromEntries(KLEUR_DELEN.map((d) => [d, eerste.get(d)!.color.clone()])) as Record<KleurDeel, Color> : null;
+    K.naar = naar;
+    K.periode = periode;
+    K.start = -1;
     let crepi: Texture | null = null;
     if (st.crepi) {
       crepi = texturen.pleister.clone();
@@ -962,20 +982,26 @@ function Scene(props: SceneProps) {
     for (const s of Object.values(sets)) {
       const b = s.get("baksteen")!;
       if (!b.userData.steen) b.userData.steen = b.map;
-      b.color.set(st.gevel);
       b.map = crepi ?? b.userData.steen;
       b.bumpMap = b.map;
       b.bumpScale = crepi ? 0.25 : 1.2;
       b.roughness = crepi ? 0.97 : 0.92;
       b.needsUpdate = true;
-      s.get("pannen")!.color.set(st.pannen).multiplyScalar(st.pannenLicht ?? 1);
-      s.get("nok")!.color.set(st.nok);
-      s.get("kader")!.color.set(st.kader);
-      s.get("deur")!.color.set(st.deur);
+      if (!K.van) for (const d of KLEUR_DELEN) s.get(d)!.color.copy(naar[d]);
     }
     // A new frame follows by itself: the scene asks for one after every render (see `invalidate` below).
     return () => { crepi?.dispose(); };
-  }, [sets, texturen, periode]);
+  }, [sets, texturen, periode, reduced]);
+  /** One step of the colour blend; true while it runs. */
+  const kleurStap = () => {
+    const K = kleur.current;
+    if (!K.van || !K.naar) return false;
+    if (K.start < 0) K.start = performance.now();
+    const k = Math.min(1, (performance.now() - K.start) / STRAAT_WISSEL), e = k * k * (3 - 2 * k);
+    for (const s of Object.values(sets)) for (const d of KLEUR_DELEN) s.get(d)!.color.copy(K.van[d]).lerp(K.naar[d], e);
+    if (k >= 1) K.van = null;
+    return true;
+  };
 
   // Omgevingslicht voor glas en zink: een neutrale studio, één keer berekend.
   useEffect(() => {
@@ -1180,7 +1206,7 @@ function Scene(props: SceneProps) {
   const sL = WONING[sWoning].l;
   const straatLagen = 1;
   // Another period has its own street (neighbours of that time): it cross-fades like another width.
-  const straatPeriode: Periode = sWoning === "appartement" ? "1950-1990" : periode;
+  const straatPeriode: Periode = sWoning === "appartement" ? "1950-1990" : periodeVan(props.straatPeriodeKeuze ?? periode);
   const straatSleutel = `${sWoning}-${sW}-${straatLagen}-${straatPeriode}`;
   const [straten, setStraten] = useState<StraatLaag[]>(() =>
     heeftStraat(sWoning) ? [{ sleutel: straatSleutel, woning: sWoning, w: sW, l: sL, lagen: straatLagen, periode: straatPeriode, zicht: { current: 1 }, weg: -1, geladen: false }] : [],
@@ -1252,22 +1278,48 @@ function Scene(props: SceneProps) {
     const t = window.setTimeout(meldKlaar, STRAAT_WACHT);
     return () => window.clearTimeout(t);
   }, [getekend, scherpe, straatSleutel, sWoning, onKlaar]);
+  // Once the street in view is sharp, the ones the visitor may pick next are decoded in the
+  // background: the other periods of this street, and the streets the caller names (other types).
+  // Without them a switch waited ~0.4 s for its picture while the house had already changed.
+  const straatVooraf = props.straatVooraf;
+  const doelMaat = straatMaat(budget3D(), GSM);
+  useEffect(() => {
+    if (scherpe !== straatSleutel || doelMaat === "mini" || reduced) return;
+    const t = window.setTimeout(() => {
+      const periodes: Periode[] = sWoning === "appartement" ? [] : (["voor1950", "1950-1990", "na1990"] as const).filter((p) => p !== straatPeriode);
+      const urls = [
+        ...periodes.flatMap((p) => [...straatBeelden(sWoning, sW, "mini", straatLagen, p), ...straatBeelden(sWoning, sW, doelMaat, straatLagen, p)]),
+        ...(straatVooraf ?? []).filter((s) => heeftStraat(s.woning) && !(s.woning === sWoning && s.breedte === sW)).flatMap((s) => [
+          ...straatBeelden(s.woning, s.breedte, "mini", straatLagen, s.woning === "appartement" ? "1950-1990" : straatPeriode),
+          ...straatBeelden(s.woning, s.breedte, doelMaat, straatLagen, s.woning === "appartement" ? "1950-1990" : straatPeriode),
+        ]),
+      ];
+      warm(urls);
+    }, 600);
+    return () => window.clearTimeout(t);
+  }, [scherpe, straatSleutel, doelMaat, reduced, sWoning, sW, straatLagen, straatPeriode, straatVooraf]);
+
   // Staat de nieuwste straat er, dan mag de woning van type wisselen (useTypeNaStraat).
   const onStraat = props.onStraat;
   const bovenste = straten[straten.length - 1];
   useEffect(() => {
-    if (bovenste?.geladen) onStraat?.(bovenste.woning);
+    if (bovenste?.geladen) onStraat?.(bovenste.woning, bovenste.periode);
   }, [bovenste, onStraat]);
   /** Laat oude straatbeelden wegvloeien; true zolang er nog een bezig is. */
   const vervaagStraten = () => {
     let bezig = false, op = false;
+    const top = straten[straten.length - 1];
     for (const s of straten) {
       if (s.weg < 0) continue;
+      // Another type or period: the whole street changes and the house with it, in one move with
+      // the camera, so a longer, softer blend (Brent 04-12-2026: "smoother"). Another width keeps
+      // the short one: there the cars and the lamp post only move over (see below).
+      const duur = top && (top.woning !== s.woning || top.periode !== s.periode) ? STRAAT_WISSEL : 250;
       // Kort, en zacht aan beide kanten (smoothstep): een uitloop alleen liet het oude beeld
       // eerst weg-flitsen. Eerst 700 ms, zo lang als de veer van de woning, maar elke breedte
       // heeft de auto en de lantaarnpaal op een andere plek: zo lang over elkaar las als een
       // botsing van auto's en palen (Brent 01-12-2026). 250 ms leest als één wissel.
-      const k = Math.min(1, (performance.now() - s.weg) / 250);
+      const k = Math.min(1, (performance.now() - s.weg) / duur);
       s.zicht.current = 1 - k * k * (3 - 2 * k);
       if (s.zicht.current > 0) bezig = true;
       else op = true;
@@ -1496,7 +1548,8 @@ function Scene(props: SceneProps) {
       el.style.opacity = onder ? "0" : String(o * wg);
     });
 
-    const beweegt = focusBeweegt || vervaagStraten() || draait || (straatHoek.current !== 0 && straatHoek.current !== 1) || G.wNu !== w || [A.o, A.cam, A.act, G.bouw, G.wand].some((tw) => tw.start < 0 || tw.nu !== tw.naar);
+    const kleurt = kleurStap();
+    const beweegt = focusBeweegt || vervaagStraten() || kleurt || draait || (straatHoek.current !== 0 && straatHoek.current !== 1) || G.wNu !== w || [A.o, A.cam, A.act, G.bouw, G.wand].some((tw) => tw.start < 0 || tw.nu !== tw.naar);
     if (beweegt || frames.current < 3) volgende();
   });
 
@@ -1543,7 +1596,7 @@ function Scene(props: SceneProps) {
           <Suspense fallback={null}>
             <Straat3D
               woning={st.woning} w={st.w} l={st.l} lagen={st.lagen} periode={st.periode} doel={straatMaat(budget3D(), GSM)}
-              open={openStand} snede={yfAct + HC} zicht={{ get current() { return st.zicht.current * straatHoek.current; } }} orde={straten.length - 1 - i} onKlaar={() => straatKlaar(st.sleutel)} onScherp={() => setScherpe(st.sleutel)} hoek={hoek} gaten={gaten}
+              open={openStand} snede={yfAct + HC} plafond={Math.max(yfAct, SLAB) + H} vloer={yfAct} zicht={{ get current() { return st.zicht.current * straatHoek.current; } }} orde={straten.length - 1 - i} onKlaar={() => straatKlaar(st.sleutel)} onScherp={() => setScherpe(st.sleutel)} hoek={hoek} gaten={gaten}
             />
           </Suspense>
         </StraatVangnet>
@@ -1653,20 +1706,23 @@ type IsoHouse3DProps = IsoHouseProps & { onKlaar?: () => void; onFout?: () => vo
  */
 const WACHT_TYPE = 2500;
 function useTypeNaStraat(props: IsoHouse3DProps, reduced: boolean) {
-  const [klaarType, setKlaarType] = useState(props.woning);
+  // The period waits for its street too: its neighbours wear that period, and the house took its
+  // new colours ~0.4 s before them (Brent 04-12-2026). The key is the street's own period.
+  const sleutelVan = (woning: string, p: Periode | undefined) => `${woning}|${woning === "appartement" ? "1950-1990" : periodeVan(p)}`;
+  const doel = sleutelVan(props.woning, props.periode);
+  const [klaar, setKlaar] = useState(doel);
   const vast = useRef(props);
-  if (props.woning === klaarType) vast.current = props;
-  const doel = props.woning;
+  if (doel === klaar) vast.current = props;
   useEffect(() => {
-    if (doel === klaarType) return;
-    if (reduced || !heeftStraat(doel) || budget3D() === "geen") return setKlaarType(doel);
-    const t = window.setTimeout(() => setKlaarType(doel), WACHT_TYPE);
+    if (doel === klaar) return;
+    if (reduced || !heeftStraat(props.woning) || budget3D() === "geen") return setKlaar(doel);
+    const t = window.setTimeout(() => setKlaar(doel), WACHT_TYPE);
     return () => window.clearTimeout(t);
-  }, [doel, klaarType, reduced]);
-  const onStraat = useCallback((w: string) => {
-    if (w === doel) setKlaarType(doel);
+  }, [doel, klaar, reduced, props.woning]);
+  const onStraat = useCallback((w: string, p: Periode) => {
+    if (sleutelVan(w, p) === doel) setKlaar(doel);
   }, [doel]);
-  return { getoond: props.woning === klaarType ? props : vast.current, onStraat };
+  return { getoond: doel === klaar ? props : vast.current, onStraat };
 }
 
 export default function IsoHouse3D(alleProps: IsoHouse3DProps) {
@@ -1732,7 +1788,7 @@ export default function IsoHouse3D(alleProps: IsoHouse3DProps) {
         aria-hidden="true"
       >
         <Suspense fallback={null}>
-          <Scene {...props} kamers={kamers} straatWoning={alleProps.woning} straatBreedte={alleProps.breedte} onStraat={onStraat} anim={anim} labels={labels} reduced={reduced} onKlaar={onKlaar} />
+          <Scene {...props} kamers={kamers} straatWoning={alleProps.woning} straatBreedte={alleProps.breedte} straatPeriodeKeuze={alleProps.periode} straatVooraf={alleProps.straatVooraf} onStraat={onStraat} anim={anim} labels={labels} reduced={reduced} onKlaar={onKlaar} />
         </Suspense>
       </Canvas>
       <div className="ds-labels3d" aria-hidden="true">
