@@ -392,8 +392,6 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
             <>
               <div className="ds-wsrij-kop">
                 <h2>{t.omvangVraag}</h2>
-                <p>{t.omvangContext(lijstMet(a.plekken.map((k) => `${t.plekVoorzetsel[k]}${t.plekVoorzetsel[k].endsWith("’") ? "" : " "}${t.plekken[k].toLocaleLowerCase()}`), t.en))}</p>
-                <p>{t.omvangHint}</p>
               </div>
               {/* The attic first: open (one room) or converted (rooms with walls). */}
               {metZolder && (
@@ -445,7 +443,7 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
               {/* Else a number of rooms: tiles with as many little rooms above the figure. */}
               {!openZolder && !alleenKelder && (!alleenZolder || (a.zolder === "ingericht" && !!a.zolderKamers)) && (
               <div className="ds-kaart" role="radiogroup" aria-label={alleenZolder ? t.natteKamersVraag : t.kamersVraag}>
-                <div className="ds-kaart-kop">{alleenZolder ? t.natteKamersVraag : t.kamersVraag}</div>
+                {alleenZolder && <div className="ds-kaart-kop">{t.natteKamersVraag}</div>}
                 <div className="ds-wsaantal">
                   {aantallen.map((n) => (
                     <button key={n} type="button" role="radio" aria-checked={a.kamers === n} className={a.kamers === n ? "on" : undefined} onClick={() => kiesAantal(n)}>
@@ -458,7 +456,7 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
                 <div className="ds-wsomvang-of">{t.of}</div>
                 <button type="button" role="radio" aria-checked={a.omvang === "verdieping"} className={`ds-wsrij ds-wshel${a.omvang === "verdieping" ? " on" : ""}`} onClick={() => kiesAantal(null)}>
                   <span className="ds-wsrij-ico"><HoeveelIcoon omvang="verdieping" /></span>
-                  <span className="ds-wsrij-t"><b>{alleenZolder ? t.heleZolder : t.heleVerdieping}</b><small>{alleenZolder ? t.heleZolderSub : t.heleVerdiepingSub}</small></span>
+                  <span className="ds-wsrij-t"><b>{alleenZolder ? t.heleZolder : t.heleVerdieping}</b>{alleenZolder && <small>{t.heleZolderSub}</small>}</span>
                   <span className="ds-wsrij-box ds-wsrij-box--rond" aria-hidden="true" />
                 </button>
               </div>
@@ -467,10 +465,9 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
               {a.omvang && m2 !== null && (!metZolder || a.zolder === "open" || !!a.zolderKamers) && (
                 <div className="ds-kaart ds-wsm2">
                   <div className="ds-kaart-kop">{t.m2Vraag}</div>
-                  <p className="ds-wsm2-uitleg">{(a.kamers ?? 0) > 1 ? `${t.m2Samen} ` : ""}{t.m2Uitleg}</p>
                   <div className="ds-wsm2-waarde">
                     <span className="ds-wsm2-ca">±</span><b>{m2}</b><span>m²</span>
-                    <em className={a.m2Gezet ? "gezet" : undefined}>{a.m2Gezet ? t.m2Gezet : t.m2Geschat}</em>
+                    {!a.m2Gezet && <em>{t.m2Geschat}</em>}
                   </div>
                   <p className="ds-wsm2-vgl">{vergelijk}</p>
                   <div className={`ds-wsm2-schuif${a.m2Gezet ? " gezet" : ""}`} style={{ "--pos": `${(naarPos(m2) * 100).toFixed(2)}%` } as CSSProperties}>

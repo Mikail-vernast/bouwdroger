@@ -2651,11 +2651,10 @@
 .ds-wsomvang-of::before,.ds-wsomvang-of::after{content:"";flex:1;height:1px;background:var(--wl2)}
 .ds-sim .ds-wshel.on{box-shadow:0 0 0 2px var(--red)}
 .ds-wshel.on .ds-wsrij-box{border-color:var(--red);background:var(--red)}
-.ds-wsm2-uitleg{margin:0 0 14px;font-size:13.5px;line-height:1.5;color:var(--mid)}
 .ds-wsm2-waarde{flex-wrap:wrap}
 .ds-sim .ds-wsm2-ijk button{min-width:44px;min-height:44px;font-size:12px}
-.ds-sim .ds-wsm2 .ds-wsanders{display:block;width:100%;min-height:44px;margin-top:12px;padding:10px 12px;border:1px solid var(--wl2);border-radius:12px;text-align:left;text-decoration:none;line-height:1.5}
-.ds-sim .ds-wsm2 .ds-wsanders:hover{background:#fff;color:var(--ink)}
+.ds-sim .ds-wsm2 .ds-wsanders{display:block;min-height:44px;margin:6px auto 0;padding:10px 12px;border:0;background:none;font-size:13px;color:var(--mid);text-decoration:underline;text-underline-offset:3px}
+.ds-sim .ds-wsm2 .ds-wsanders:hover{color:var(--ink)}
 @media (max-width:899px){
   .ds-sim .ds-wsaantal button{padding:9px 4px 8px}
   .ds-wsaantal b{font-size:21px}
