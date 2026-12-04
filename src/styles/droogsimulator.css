@@ -2553,7 +2553,15 @@
 /* Gsm: 2x2 zoals voorheen. De kaart is smal, dus de waas komt van onder in plaats van links,
    de naam staat onderaan over de volle breedte en het bolletje rechtsboven. */
 @media (max-width:899px){
-  .ds-wsfotos{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(110px,1fr);gap:8px}
+  /* Het paneel is op gsm elke stap even hoog (--ds-panel-h). Op deze stap vulden de foto's die
+     hoogte op en werd het wit te hoog: hier krimpt het paneel tot de kaarten, en krijgt het huis
+     de rest.
+     Het paneel is een size-container (de andere stappen krimpen via zijn hoogte), dus 'auto'
+     geeft 0: de hoogte is twee kaartrijen + 8px tussenruimte + 117px voor de vraag en de
+     knoppen (gemeten 04-12-2026). */
+  .ds-sim{--ws-kaart:clamp(88px,12.5dvh,108px)}
+  .ds-main:has(.ds-wsfotos),.ds-sim[data-stap] .ds-main:has(.ds-wsfotos){grid-template-rows:minmax(0,1fr) calc(2 * var(--ws-kaart) + 125px)}
+  .ds-wsfotos{flex:none;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:var(--ws-kaart);gap:8px}
   .ds-sim .ds-wsfoto{border-radius:16px}
   .ds-wsfoto::before{background:linear-gradient(0deg,rgba(18,8,6,.78) 0%,rgba(18,8,6,.42) 38%,rgba(18,8,6,0) 68%)}
   .ds-wsfoto-t{left:11px;right:11px;bottom:10px;gap:2px}
