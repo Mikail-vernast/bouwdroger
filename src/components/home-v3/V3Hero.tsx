@@ -54,10 +54,10 @@ const COPY = {
       { title: "100% droog-garantie*", sub: "Of kosteloos verlengen" },
     ],
     reviews: "Google reviews",
-    h1: "100% droog. Of kosteloos verder huren.",
+    h1: "100% droog. Anders huurt u gratis verder.*",
     intro:
-      "Bouwdroger huren als compleet pakket: wij berekenen wat uw woning nodig heeft, installeren het op de werf en halen het weer op. Eén vaste all-in prijs, zonder meerkosten achteraf.",
-    introKort: "Bouwdroger huren als compleet pakket, berekend op uw woning. Eén vaste all-in prijs.",
+      "Bouwdroger huren als compleet pakket op maat van uw woning. Eén vaste prijs, levering en installatie inbegrepen. Het risico ligt bij ons, niet bij u.",
+    introKort: "Bouwdroger huren als compleet pakket. Eén vaste prijs, het risico ligt bij ons.",
     cta: "Bereken uw bouwdroging",
     afhalen: "Bouwdrogers afhalen",
     alt: "Het Vernast-team met het volledige toestellengamma",
@@ -69,11 +69,10 @@ const COPY = {
       { title: "Garantie de séchage 100 %*", sub: "Ou prolongation sans frais" },
     ],
     reviews: "avis Google",
-    h1: "100 % sec. Ou continuer à louer sans frais.",
+    h1: "100 % sec. Sinon, la suite de la location est gratuite.*",
     intro:
-      "Louez un déshumidificateur de chantier en pack complet : nous calculons ce dont votre habitation a besoin, nous l'installons sur le chantier et venons le reprendre. Un prix fixe tout compris, sans supplément après coup.",
-    introKort:
-      "Déshumidificateur de chantier en pack complet, calculé pour votre habitation. Un prix fixe tout compris.",
+      "Location de déshumidificateur de chantier en pack complet, sur mesure pour votre habitation. Un prix fixe, livraison et installation comprises. Le risque est pour nous, pas pour vous.",
+    introKort: "Location de déshumidificateur en pack complet. Un prix fixe, le risque est pour nous.",
     cta: "Calculez votre séchage",
     afhalen: "Enlever des déshumidificateurs",
     alt: "L'équipe Vernast avec toute la gamme d'appareils",
@@ -85,11 +84,10 @@ const COPY = {
       { title: "100% drying guarantee*", sub: "Or extended at no cost" },
     ],
     reviews: "Google reviews",
-    h1: "100% dry. Or keep renting at no cost.",
+    h1: "100% dry. Or keep hiring for free.*",
     intro:
-      "Hire a construction dehumidifier as a complete package: we work out what your home needs, install it on site and collect it again. One fixed all-in price, with nothing added afterwards.",
-    introKort:
-      "Dehumidifier hire as a complete package, sized for your home. One fixed all-in price.",
+      "Construction dehumidifier hire as a complete package tailored to your home. One fixed price, delivery and installation included. The risk is ours, not yours.",
+    introKort: "Dehumidifier hire as a complete package. One fixed price, the risk is ours.",
     cta: "Calculate your building drying",
     afhalen: "Collect dehumidifiers",
     alt: "The Vernast team with the full range of units",
@@ -131,12 +129,10 @@ const V3Hero = () => {
             </span>
           </div>
         )}
-        {/* "Bouwdroger huren" is de zoekvraag waarop deze pagina moet landen (Search
-            Console, sep 2026: pos. 45-68) — en sinds de H1 de belofte doet in
-            plaats van het product te noemen, staat die zoekvraag vooraan in de
-            intro, in beide versies. Beide staan in de HTML, want wat
-            geprerenderd wordt moet zichtbaar zijn; de CSS kiest per
-            schermbreedte (.intro-lang/.intro-kort). */}
+        {/* De H1 draagt de belofte; "Bouwdroger huren" — de zoekvraag waarop deze
+            pagina moet landen (Search Console, sep 2026: pos. 45-68) — staat
+            daarom vooraan in de intro, in beide versies. Beide versies staan in
+            de HTML; de CSS kiest per schermbreedte (.intro-lang/.intro-kort). */}
         <h1>{t.h1}</h1>
         <p>
           <span className="intro-lang">{t.intro}</span>

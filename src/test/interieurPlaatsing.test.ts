@@ -16,6 +16,7 @@ import {
 } from "../lib/droogSimulator";
 import { richLaagIn, INGERICHTE_KAMERS, type Manifest } from "../huis3d/3d/interieur/plaatsing";
 import { afwerkingVoor } from "../huis3d/3d/interieur/palet";
+import { zolderHoogte } from "../huis3d/maten";
 
 const kit = JSON.parse(readFileSync(new URL("../../public/simulator/3d/interieur/interieur.json", import.meta.url), "utf8")) as Manifest;
 const meta = new Map(kit.objecten.map((o) => [o.naam, o]));
@@ -105,5 +106,34 @@ describe("interieur: plaatsing", () => {
     expect(tel.wcPot / tel.wc, `toilet in ${tel.wcPot}/${tel.wc} toiletten`).toBeGreaterThan(0.95);
     expect(tel.bureaublad / tel.bureau, `bureau in ${tel.bureaublad}/${tel.bureau} bureaus`).toBeGreaterThan(0.9);
     expect(tel.blok / tel.keuken, `keukenblok in ${tel.blok}/${tel.keuken} keukens`).toBeGreaterThan(0.9);
+  });
+});
+
+describe("interieur: op een zolder", () => {
+  it("staat niets hoger dan het schuine dak erboven, en er komen nog bedden", { timeout: 120_000 }, () => {
+    let slaap = 0, bed = 0;
+    const te = new Set<string>();
+    for (const { woning, b: w, dak, lagen, plan } of plannen()) {
+      const v = lagen - 1;
+      if (laagSoort(woning, v, lagen, dak) !== "zolder") continue;
+      const { l } = WONING[woning];
+      const dakHoogte = zolderHoogte(dak, l);
+      const afw = afwerkingVoor(plan.kamers);
+      const laag = plan.kamers.filter((k) => k.verdieping === v);
+      const ins = richLaagIn({
+        laag, openingen: plan.openingen.filter((o) => o.verdieping === v), ramen: plan.ramen.filter((r) => r.verdieping === v),
+        trappen: plan.trappen.filter((t) => t.verdieping === v), w, l, kit, palet: (k) => afw.get(k.id)!.palet, dakHoogte,
+      });
+      for (const s of ins.stukken) {
+        if (s.vak && s.top > Math.min(dakHoogte(s.vak.z0), dakHoogte(s.vak.z1)) + E) te.add(`${s.naam} (${woning} ${w} m, ${dak})`);
+      }
+      for (const k of laag.filter((kk) => kk.naam === "Slaapkamer")) {
+        slaap++;
+        if (ins.stukken.some((s) => s.kamer === k.id && s.naam.startsWith("slaapkamer_bed"))) bed++;
+      }
+    }
+    expect([...te]).toEqual([]);
+    expect(slaap).toBeGreaterThan(0);
+    expect(bed / slaap).toBeGreaterThan(0.8);
   });
 });

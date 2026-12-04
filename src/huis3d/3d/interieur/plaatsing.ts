@@ -127,11 +127,13 @@ class Kaart {
   vrij: Vak[] = [];
   /** vloerplekken van geplaatste meubels */
   bezet: Vak[] = [];
-  constructor(public kamer: Kamer, public vloer: Vak) {}
+  constructor(public kamer: Kamer, public vloer: Vak, public dakHoogte?: (z: number) => number) {}
 
   /** Mag een meubel met deze vloerplek, hoogte en vrije ruimte hier staan? */
   kan(vak: Vak, top: number, vrij: Vak[] = [], plat = false): boolean {
     if (!binnenIn(vak, this.vloer)) return false;
+    // Under a sloping roof: not taller than the roof above any part of it.
+    if (this.dakHoogte && top > Math.min(this.dakHoogte(vak.z0), this.dakHoogte(vak.z1)) - 0.05) return false;
     if (this.hard.some((h) => top > h.max && overlapt(vak, h.vak, 1e-3))) return false;
     if (plat) return true;
     if (this.bezet.some((b) => overlapt(vak, b, 1e-3))) return false;
@@ -162,6 +164,8 @@ export interface LaagContext {
   l: number;
   kit: Manifest;
   palet: (k: Kamer) => KamerPalet;
+  /** On an attic: the free height under the roof at depth z (maten.zolderHoogte). Nothing stands taller. */
+  dakHoogte?: (z: number) => number;
 }
 
 /** Kleuren van één kamer (palet.ts). */
@@ -172,7 +176,7 @@ export interface KamerPalet {
 }
 
 function kaartVoor(k: Kamer, ctx: LaagContext): Kaart {
-  const kaart = new Kaart(k, { x0: k.x, x1: k.x + k.w, z0: k.z, z1: k.z + k.l });
+  const kaart = new Kaart(k, { x0: k.x, x1: k.x + k.w, z0: k.z, z1: k.z + k.l }, ctx.dakHoogte);
   const rand = kaart.vloer;
   // In een toilet van 1 × 1,5 m is er na de draaicirkel geen 30 cm over: daar alleen de deur zelf.
   const ruim = k.w * k.l > 3;
