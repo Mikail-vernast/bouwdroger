@@ -27,7 +27,7 @@ function metM2(p: Antwoorden, kamers: number | null, m2: number, gezet: boolean)
 const lijstMet = (namen: string[], en: string) => (namen.length < 2 ? namen.join("") : `${namen.slice(0, -1).join(", ")} ${en} ${namen[namen.length - 1]}`);
 import { berichtVoorPortaal } from "./waterschadeBericht";
 import { kanOp, naarPos, passend, vanPos } from "./waterschadeScene";
-import { HerstelIcoon, HoeveelIcoon, MeubelIcoon, NatIcoon, PlekIcoon, SchimmelIcoon, SindsIcoon, WaterStaatIcoon } from "./waterschadeIconen";
+import { HerstelIcoon, HoeveelIcoon, MeubelIcoon, NatIcoon, PlekIcoon, SchimmelIcoon, WaterStaatIcoon } from "./waterschadeIconen";
 
 /**
  * De aanvraag bij waterschade, in het paneel van de droogsimulator.
@@ -548,20 +548,41 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
               <h2>{t.natVraag}</h2>
               <p>{t.natLead}</p>
             </div>
-            <div className="ds-kaart">
-              <div className="ds-kaart-kop ds-kaart-kop--rij">{t.natWaar}<span>{t.meerdere}</span></div>
-              {tegels(t.natKort, (k) => a.nat.includes(k), (k) => wissel("nat", k), t.natWaar, (k) => <NatIcoon wat={k} />, "rij", true, t.natSub)}
-            </div>
-            <div className="ds-kaart">
-              <div className="ds-kaart-kop">{t.sindsVraag}</div>
-              {tegels(t.sindsOpties, (k) => a.sinds === k, (k) => zet("sinds", k), t.sindsVraag, (k) => <SindsIcoon sinds={k} />, "drie", false, t.sindsSub)}
-              <button type="button" role="switch" aria-checked={a.schimmel} className={`ds-ws-schakel${a.schimmel ? " on" : ""}`} onClick={() => zet("schimmel", !a.schimmel)}>
+            {/*
+              Cleaner (Brent 04-12-2026): no grey cards. Each question is a small heading on the
+              white with its choices under it, in the style of the storey rows: white tiles with a
+              hairline and a box top right for "where" (more than one), and three plain text
+              buttons for "since when" — the pictures there added nothing.
+            */}
+            <section className="ds-wsnat">
+              <div className="ds-wsnat-kop"><b>{t.natWaar}</b><span>{t.meerdere}</span></div>
+              <div className="ds-wsnat-raster" role="group" aria-label={t.natWaar}>
+                {(Object.keys(t.natKort) as Keuze["nat"][]).map((k) => (
+                  <button key={k} type="button" role="checkbox" aria-checked={a.nat.includes(k)} className={`ds-wsnat-tegel${a.nat.includes(k) ? " on" : ""}`} onClick={() => wissel("nat", k)}>
+                    <span className="ds-wsnat-ico"><NatIcoon wat={k} /></span>
+                    <span className="ds-wsnat-t"><b>{t.natKort[k]}</b>{t.natSub[k] && <small>{t.natSub[k]}</small>}</span>
+                    <span className="ds-wsrij-box" aria-hidden="true" />
+                  </button>
+                ))}
+              </div>
+            </section>
+            <section className="ds-wsnat">
+              <div className="ds-wsnat-kop"><b>{t.sindsVraag}</b></div>
+              <div className="ds-wsnat-sinds" role="radiogroup" aria-label={t.sindsVraag}>
+                {(Object.keys(t.sindsOpties) as Keuze["sinds"][]).map((k) => (
+                  <button key={k} type="button" role="radio" aria-checked={a.sinds === k} className={a.sinds === k ? "on" : undefined} onClick={() => zet("sinds", k)}>
+                    <b>{t.sindsOpties[k]}</b>
+                    <small>{t.sindsSub[k]}</small>
+                  </button>
+                ))}
+              </div>
+              <button type="button" role="switch" aria-checked={a.schimmel} className={`ds-ws-schakel ds-wsnat-schimmel${a.schimmel ? " on" : ""}`} onClick={() => zet("schimmel", !a.schimmel)}>
                 <span className="ds-wst-ico"><SchimmelIcoon /></span>
                 <span className="ds-wst-t"><b>{t.schimmel}</b><small>{t.schimmelSub}</small></span>
                 <i className="knop" aria-hidden="true" />
               </button>
-              {a.sinds === "48u" && <p className="ds-ws-tip ds-ws-tip--in">{t.snelTip}</p>}
-            </div>
+              {a.sinds === "48u" && <p className="ds-ws-tip">{t.snelTip}</p>}
+            </section>
           </>
         )}
 
