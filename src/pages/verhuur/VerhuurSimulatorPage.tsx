@@ -46,6 +46,9 @@ import {
   type Woning,
 } from "@/lib/droogSimulator";
 import { CD_VALUES, DEFAULT_CD, DEFAULT_PD, PD_VALUES, SIZE_VALUES, configToQuery } from "@/lib/verhuur";
+import { leverzoneNaarQuery, transportTarief, zoneVoor, type Leverzone } from "@/lib/levering";
+import LeverplaatsZoeker from "@/components/verhuur/LeverplaatsZoeker";
+import type { Plaats } from "@/lib/plaatsZoeker";
 import { CAT } from "@/data/verhuur";
 import { catInTaal } from "@/data/verhuur.fr";
 import { CONTACT } from "@/lib/site";
@@ -182,6 +185,24 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   // aanvraag, niet op een boeking, en telt hier niet mee.
   useFunnelMeting({ step: stap, stepKey: FUNNEL_STAPPEN[stap], flow: "simulator", enabled: soort === "werf" });
   const [actief, setActief] = useState(0);
+  /*
+    De postcode van de werf, vóór elke andere vraag. Ze verandert het pakket
+    niet — dat hangt aan de woning — maar ze bepaalt de transportvergoeding, en
+    die hoort in de prijs te staan die de bezoeker als eerste ziet. Stond ze pas
+    in de boeking, dan sprong er daar een bedrag bij dat op de pakketpagina nog
+    niet bestond, en dat las als een meerprijs. `zone` is null tot er een
+    geldige postcode staat; zolang toont de simulator alleen dat ene veld.
+  */
+  const [zone, setZone] = useState<Leverzone | null>(null);
+  /*
+    Hetzelfde veld als in de boeking (`LeverplaatsZoeker`): wie zijn werf kent
+    als "Hemiksem" hoeft geen postcode op te zoeken, en wie "28" typt krijgt de
+    gemeenten die daarmee beginnen. Hier zonder landkeuze (`landKeuze={false}`):
+    één vraag op dit scherm, en de gekozen gemeente draagt haar land al mee —
+    de suggestie toont de postcode, dus wie "4000" typt wijst zelf Luik of Tiel
+    aan. In de boeking blijft die keuze wél staan, zie LeverplaatsZoeker.
+  */
+  const [plaats, setPlaats] = useState<Plaats | null>(null);
   const [handmatig, setHandmatig] = useState(false);
   /** where the drying film is: an index into `droogfilm(...)` */
   const [seg, setSeg] = useState(0);
@@ -266,18 +287,25 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   useEffect(() => {
     // Alleen de werf kiest een woningtype; de waterschade toont altijd dezelfde halfopen woning.
     if (soort !== "werf" || stap !== 0) return;
-    // Op een aanraakscherm niet allemaal vooraf: wie een tegel aanraakt, haalt die ene straat al
-    // binnen vóór de tik verwerkt is (onPointerDown). Dat scheelt een gsm ± 180 kB bij het openen.
-    if (window.matchMedia("(pointer: coarse)").matches) return;
     const b = budget3D();
     if (b === "geen" || b === "zuinig") return;
+    /*
+      Zolang de postcodevraag openstaat, halen we de straten al binnen — ook op
+      een aanraakscherm. Die seconden staat de bezoeker toch te typen, en het is
+      precies de tijd die we nodig hebben: wie daarna doorging zag eerst een
+      halve gevel en dan de rest inklappen. Pas als de vraag beantwoord is geldt
+      de oude afweging weer (op touch niet alles vooraf, dat scheelt ± 180 kB),
+      want dan is het beeld al in beeld en kost voorladen alleen nog data.
+    */
+    const wacht = zone ? 2500 : 300;
+    if (zone && window.matchMedia("(pointer: coarse)").matches) return;
     const haal = () => (Object.keys(WONING) as Woning[]).forEach(laadStraatVan);
     let t = 0;
-    const na = () => { t = window.setTimeout(haal, 2500); };
+    const na = () => { t = window.setTimeout(haal, wacht); };
     if (document.readyState === "complete") na();
     else window.addEventListener("load", na, { once: true });
     return () => { window.removeEventListener("load", na); window.clearTimeout(t); };
-  }, [soort, stap, laadStraatVan]);
+  }, [soort, stap, zone, laadStraatVan]);
   // Wat de bezoeker koos, maar nooit meer kamers dan er op die bouwlaag passen: naast
   // elkaar langs de gevel (bv. na een wissel van open bebouwing naar rijwoning), en
   // binnen de gekozen oppervlakte (40 m² over twee lagen heeft geen acht kamers).
@@ -339,6 +367,68 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   const segmenten = useMemo(() => (resultaat ? droogfilm(lagen, resultaat.dagen, perLaag) : []), [resultaat, lagen, perLaag]);
   useEffect(() => setSeg(0), [segmenten]);
   const segment = segmenten[Math.min(seg, segmenten.length - 1)];
+
+  /*
+    Het droogplan loopt mee met de film in plaats van met een eigen klokje:
+    `geplaatstNu` is het aantal toestellen dat in de tekening al geland is, en
+    `dagNu` de dag waar de droging op staat. Een chip verschijnt dus precies
+    wanneer dát toestel in huis gezet wordt, en het grote getal telt op van 1
+    naar de volle termijn. Vaste vertragingen deden alsof ze meeliepen; zodra de
+    3D op zijn modellen wachtte (FILM_WACHT) stonden de twee los van elkaar.
+  */
+  const [geplaatstNu, setGeplaatstNu] = useState(0);
+  const [dagNu, setDagNu] = useState(0);
+  useEffect(() => {
+    if (stap !== 4 || !resultaat || !segmenten.length) {
+      setGeplaatstNu(0);
+      setDagNu(0);
+      return;
+    }
+    if (filmKlaar || handmatig || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setGeplaatstNu(aantalToestellen);
+      setDagNu(resultaat.dagen);
+      return;
+    }
+    // Alles wat vóór dit segment al stond, telt gewoon mee.
+    const voor = segmenten.slice(0, seg).reduce((n, sg) => n + (sg.toestellen ?? 0), 0);
+    if (!segment) return;
+    // Zelfde klok als de 3D (zie DagTeller): wacht die op zijn modellen, dan staan wij ook stil.
+    let start = filmStatus.wacht ? Infinity : performance.now();
+    const opStart = (e: Event) => { start = (e as CustomEvent<number>).detail; };
+    const opWacht = () => { start = Infinity; };
+    window.addEventListener(FILM_START, opStart);
+    window.addEventListener(FILM_WACHT, opWacht);
+    const tik = () => {
+      const k = voortgangNa(segment, Math.max(0, (performance.now() - start) / 1000));
+      setGeplaatstNu(voor + (segment.modus === "plaatsen" ? Math.floor(k * (segment.toestellen ?? 0) + 1e-6) : 0));
+      setDagNu(Math.max(0, Math.floor(segment.dagVan + (segment.dagTot - segment.dagVan) * k + 1e-6)));
+    };
+    tik();
+    const id = window.setInterval(tik, 120);
+    return () => {
+      window.clearInterval(id);
+      window.removeEventListener(FILM_START, opStart);
+      window.removeEventListener(FILM_WACHT, opWacht);
+    };
+  }, [stap, resultaat, segmenten, seg, segment, filmKlaar, handmatig, aantalToestellen]);
+
+  /*
+    De chips: per toesteltype het aantal dat er nú staat. De volgorde is die van
+    de film — verdieping voor verdieping, van onder naar boven — zodat de chip
+    van een ventilator op de eerste verdieping pas opkomt als de film daar is.
+  */
+  const planToestellen = useMemo(() => {
+    if (!resultaat) return [];
+    const verdiepVan = new Map(kamers.map((k) => [k.id, k.verdieping]));
+    const volgorde = [...plaatsingen].sort(
+      (a, b) => (verdiepVan.get(a.kamer) ?? 0) - (verdiepVan.get(b.kamer) ?? 0),
+    );
+    const tot = new Map<string, number>();
+    for (const pl of volgorde.slice(0, geplaatstNu)) tot.set(pl.k, (tot.get(pl.k) ?? 0) + 1);
+    return resultaat.items
+      .filter((it) => it.q > 0)
+      .map((it) => ({ k: it.k, nu: tot.get(it.k) ?? 0, totaal: it.q }));
+  }, [resultaat, plaatsingen, kamers, geplaatstNu]);
   useEffect(() => {
     if (stap !== 4 || handmatig || filmKlaar || !segment) return;
     let id = 0;
@@ -571,9 +661,38 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
       dat de bezoeker dat nóg eens bevestigt gaf een uitgeschakelde knop naast
       een kaart die groen stond — wie niets doet, heeft hier het juiste antwoord.
     */
-    : stap === 2 ? { ok: samen ? !!drogen && !!wat : !!drogen, label: t.volgende }
+    /*
+      Op desktop staat de diktevraag ónder "wat wilt u drogen" — op hetzelfde
+      scherm, zie `samen`. De eis dat elke natte laag een dikte draagt hoort
+      daarom hier, niet pas bij stap 3: die is op desktop de verwarmingsvraag.
+      Stond ze alleen daar, dan kon je op een groot scherm doorklikken naar het
+      droogplan met onze schatting in plaats van jouw maat.
+    */
+    : stap === 2 ? (() => {
+        const diktesGezet = !samen || faseLagen.every((l) => laagGezet.includes(l));
+        return {
+          ok: samen ? !!drogen && !!wat && diktesGezet : !!drogen,
+          label: t.volgende,
+          melding: samen && !!drogen && !!wat && !diktesGezet ? t.kiesDikte : undefined,
+        };
+      })()
     /* Op gsm heeft stap 4 deelschermen: pas op het laatste staat "toon mijn droogplan". */
-    : stap === 3 ? { ok: !!wat, label: gsm && deel3 < faseLagen.length + 1 ? t.volgende : t.toonPlan, melding: wat ? undefined : faseLagen.length > 1 ? t.minstensEen : t.nietsNat }
+    : stap === 3 ? (() => {
+        /*
+          De dikte moet gezegd zijn, ook als ze "ik weet het nog niet" is. Elke
+          laag opent op een gangbare maat, dus zag de bezoeker een ingevuld
+          scherm en klikte hij door op ónze schatting — en die maat bepaalt mee
+          hoeveel toestellen er komen. `laagGezet` houdt bij wat hij zelf
+          aanraakte; de uitweg eronder telt daarvoor mee.
+        */
+        const teTonen = samen ? faseLagen : faseLagen.slice(deel3, deel3 + 1);
+        const diktesGezet = teTonen.every((l) => laagGezet.includes(l));
+        return {
+          ok: !!wat && diktesGezet,
+          label: gsm && deel3 < faseLagen.length + 1 ? t.volgende : t.toonPlan,
+          melding: !wat ? (faseLagen.length > 1 ? t.minstensEen : t.nietsNat) : diktesGezet ? undefined : t.kiesDikte,
+        };
+      })()
     : { ok: true, label: t.volgende };
 
   // Weergave volgens de klant (TVAC/HTVA); de prijs zelf blijft die van de catalogus.
@@ -588,6 +707,114 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
       <b>{prijs?.tekst}</b>
     </div>
   );
+
+  /*
+    De postcodevraag staat vóór de simulator, niet als stap 0 erin: de hele
+    opmaak hangt aan `data-stap="0"` t/m `"4"`, en een stap ertussen schuiven
+    zou elke selector verzetten. Het is ook een ander soort scherm — één veld,
+    gecentreerd, zonder de tekening ernaast — dus het hoort niet in het raster
+    van vraag-links-tekening-rechts. De waterschadesimulator slaat hem over:
+    die vraagt het adres in haar eigen formulier.
+  */
+  const pcProef = plaats ? zoneVoor(plaats.land, plaats.postcode) : null;
+  const pcTarief = pcProef ? transportTarief(pcProef.zone) : null;
+  if (soort === "werf" && !zone) {
+    return (
+      <div className="vh-calc ds-sim ds-sim--pc" ref={root}>
+        <PageMeta {...seo} />
+        <div className="ds-pc">
+          {/* Alleen op desktop zichtbaar (zie .ds-pc-zij): daar staat de kaart
+              in de rechterhelft en blijft links ruimte om te overtuigen. De h1
+              staat hier en niet verborgen bovenaan — één kop per pagina. */}
+          <div className="ds-pc-zij">
+            <h1>{t.pcH1}</h1>
+            <p>{t.pcH1Sub}</p>
+            <dl className="ds-pc-cijfers">
+              {t.pcCijfers.map(([groot, klein]) => (
+                <div key={klein}>
+                  <dt>{groot}</dt>
+                  <dd>{klein}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div className="ds-pc-kaart">
+            {/*
+              De vertrouwensbalk staat bóven de vraag en niet eronder: dit is het
+              eerste wat iemand van ons ziet, en een postcode geef je pas als je
+              weet aan wie. Het model is /gratis-vochtinspectie op vernast.be.
+            */}
+            <div className="ds-pc-balk">
+              {/* Hetzelfde schild als op /gratis-vochtinspectie, met zijn eigen
+                  reliëf en transparante rand — geen nagetekende SVG ernaast. */}
+              <img className="ds-pc-schild" src="/vernast/golden-shield.webp" alt="" width={52} height={52} decoding="async" />
+              <span className="ds-pc-balk-t">
+                <b>{t.pcBalkKop}</b>
+                <small>{t.pcBalkSub}</small>
+              </span>
+              <img className="ds-pc-mannen" src="/vernast/drie-vakmannen-500.webp" alt="" width={500} height={333} decoding="async" />
+            </div>
+
+            <div className="ds-pc-mid">
+              <h2>{t.pcKop}</h2>
+              <p>{t.pcSub}</p>
+              {/*
+                Geen knop: vier geldige cijfers zijn het hele antwoord, en de
+                simulator gaat zelf door — net als de woningkaart in stap 1. De
+                pauze zit in het effect hierboven, zodat de uitslag ("gratis" of
+                een bedrag) nog te lezen is vóór het scherm wisselt. Enter werkt
+                ook, voor wie het veld met het toetsenbord afsluit.
+              */}
+              <div className="ds-pc-veld">
+                <LeverplaatsZoeker
+                  waarde={plaats}
+                  land={plaats?.land ?? "BE"}
+                  onLand={() => {}}
+                  onKies={setPlaats}
+                  landKeuze={false}
+                  /* Een gemeente aanklikken is het antwoord: dan hoeft de knop
+                     er niet meer bij. Typen alleen gaat niet door — "2830"
+                     herkent al vóór iemand klaar is met kijken. */
+                  onGekozen={(p) => {
+                    const z = zoneVoor(p.land, p.postcode);
+                    if (z) setZone(z);
+                  }}
+                />
+              </div>
+              {/*
+                Geen "levering zit in de prijs" meer: dat maakte van het
+                transport een eigen post in het hoofd van de bezoeker, terwijl
+                het juist in het ene all-in bedrag hoort op te gaan. Wat blijft
+                is het voorbehoud voor de zones waar we géén vaste prijs voor
+                hebben — anders beloven we een totaal dat we niet kunnen geven.
+              */}
+              <p className="ds-pc-uitslag" role="status">
+                {pcProef && pcTarief === null ? t.pcOpMaat : " "}
+              </p>
+              {/*
+                Wel een knop. Het ging even vanzelf door zodra het veld een
+                gemeente herkende, maar dat herkent al bij "28": het scherm
+                sprong dan weg terwijl de bezoeker nog aan het typen was.
+              */}
+              <button className={`ds-pc-knop${pcProef ? " klaar" : ""}`} type="button" disabled={!pcProef}
+                onClick={() => { if (pcProef) setZone(pcProef); }}>
+                {t.pcKnop} <span aria-hidden="true">→</span>
+              </button>
+            </div>
+
+            <ul className="ds-pc-voet">
+              {t.pcVoet.map((belofte) => (
+                <li key={belofte}>
+                  <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3.5 10.5l4 4 9-9" /></svg>
+                  {belofte}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="vh-calc ds-sim" data-stap={stap} data-soort={soort} ref={root}>
@@ -889,19 +1116,32 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                   {(samen || deel3 === faseLagen.length) && (
                   <div className="ds-kaart ds-stroom">
                     <div className="ds-dikte-kop">{t.warmKop}</div>
+                    {/*
+                      Het i-knopje staat náást de keuzeknop, niet erin: een knop
+                      in een knop vuurt bij elke tik ook de keuze af, en dan kiest
+                      iemand "geen verwarming" terwijl hij alleen wilde lezen
+                      waarom dat uitmaakt. De wikkel is `presentation`, zodat de
+                      radiogroep zijn twee radio's blijft zien.
+                    */}
                     <div className="ds-stroomset" role="radiogroup" aria-label={t.warmKop}>
-                      <button type="button" role="radio" aria-checked={s.verwarmt === true}
-                        className={`ds-stroomk${s.verwarmt === true ? " on" : ""}`} onClick={() => setS((p) => ({ ...p, verwarmt: true }))}>
-                        <span className="ds-stroom-beeld ds-stroom-beeld--warm" aria-hidden="true"><Vlam /></span>
-                        <span className="ds-stroom-t"><b>{t.warmJa[0]}</b><small>{t.warmJa[1]}</small></span>
-                        <i className="ds-stroom-v" aria-hidden="true"><Vink grootte={13} /></i>
-                      </button>
-                      <button type="button" role="radio" aria-checked={s.verwarmt === false}
-                        className={`ds-stroomk${s.verwarmt === false ? " on" : ""}`} onClick={() => setS((p) => ({ ...p, verwarmt: false }))}>
-                        <span className="ds-stroom-beeld ds-stroom-beeld--warm" aria-hidden="true"><IJsblok /></span>
-                        <span className="ds-stroom-t"><b>{t.warmNee[0]}</b><small>{t.warmNee[1]}</small></span>
-                        <i className="ds-stroom-v" aria-hidden="true"><Vink grootte={13} /></i>
-                      </button>
+                      <span className="ds-keuze" role="presentation">
+                        <button type="button" role="radio" aria-checked={s.verwarmt === true}
+                          className={`ds-stroomk${s.verwarmt === true ? " on" : ""}`} onClick={() => setS((p) => ({ ...p, verwarmt: true }))}>
+                          <span className="ds-stroom-beeld ds-stroom-beeld--warm" aria-hidden="true"><Vlam /></span>
+                          <span className="ds-stroom-t"><b>{t.warmJa[0]}</b><small>{t.warmJa[1]}</small></span>
+                          <i className="ds-stroom-v" aria-hidden="true"><Vink grootte={13} /></i>
+                        </button>
+                        <InfoKnop gangbaar={t.warmUitleg[0]} titel={t.warmJa[0]} />
+                      </span>
+                      <span className="ds-keuze" role="presentation">
+                        <button type="button" role="radio" aria-checked={s.verwarmt === false}
+                          className={`ds-stroomk${s.verwarmt === false ? " on" : ""}`} onClick={() => setS((p) => ({ ...p, verwarmt: false }))}>
+                          <span className="ds-stroom-beeld ds-stroom-beeld--warm" aria-hidden="true"><IJsblok /></span>
+                          <span className="ds-stroom-t"><b>{t.warmNee[0]}</b><small>{t.warmNee[1]}</small></span>
+                          <i className="ds-stroom-v" aria-hidden="true"><Vink grootte={13} /></i>
+                        </button>
+                        <InfoKnop gangbaar={t.warmUitleg[1]} titel={t.warmNee[0]} />
+                      </span>
                     </div>
                   </div>
                   )}
@@ -933,7 +1173,6 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                         </button>
                       ))}
                     </div>
-                    {stroom === "geen" && <p className="ds-stroom-let">{t.stroomWaarschuwing}</p>}
                   </div>
                   )}
                 </>
@@ -954,35 +1193,48 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                   uitlenen is ons probleem.
                 */
                 <div className="ds-plan">
-                  <b className="ds-plan-titel">{t.planKop}</b>
-                  <small className="ds-plan-sub">
-                    {woningTekst(woning, taal).label} · {woningLagen(lagen, dak, t).toLowerCase()} · {t.kamers(totaalKamers)} · {maat}
-                  </small>
-                  <ul className="ds-plan-lijst">
-                    {resultaat.items
-                      .filter((it) => it.q > 0)
-                      .map((it) => (
-                        <li key={it.k}>
-                          <img src={CAT[it.k].img.replace(/\.png$/, ".webp")} alt="" loading="lazy" decoding="async" />
-                          <span>{t.toestelKort[it.k]}</span>
-                          <b>{it.q} ×</b>
-                        </li>
-                      ))}
-                    <li>
-                      <span className="ds-plan-geenbeeld" />
-                      <span>{t.planDroogIn}</span>
-                      <b>{t.weekOfWeken(resultaat.weken)}</b>
-                    </li>
-                    <li>
-                      <span className="ds-plan-geenbeeld" />
-                      <span>{t.planLevering}</span>
-                      <b className="ds-plan-ok">{t.planInbegrepen}</b>
-                    </li>
-                  </ul>
-                  <Link className="ds-plan-knop" to={lp(`/verhuur/pakket?${configToQuery(resultaat.config)}`)}>
-                    {t.planKnop} <span aria-hidden="true">→</span>
-                  </Link>
-                  <small className="ds-plan-knopsub">{t.planKnopSub}</small>
+                  {/*
+                    Ontwerp 2 (keuze Brent, 04-12-2026): het getal waar het om
+                    draait staat bovenaan en groot, in dagen. Niet meer "± 3
+                    weken" — dat is vager dan de berekening werkelijk is, en
+                    "wanneer kan ik verder" is de enige vraag die hier leeft.
+                    De toestellen staan eronder als chips, en ze komen één voor
+                    één op, in het tempo waarin de film ze in huis zet.
+                  */}
+                  <div className="ds-plan-teller">
+                    <b>{Math.max(1, dagNu)}</b>
+                    <small>{t.planDagen}</small>
+                    <ul className="ds-plan-chips">
+                      {planToestellen
+                        .filter((it) => it.nu > 0)
+                        .map((it) => (
+                          <li key={it.k}>
+                            <i>{it.nu}×</i> {t.toestelKort[it.k]}
+                          </li>
+                        ))}
+                    </ul>
+                  </div>
+                  <div className="ds-plan-onder">
+                    <b className="ds-plan-titel">{t.planToestellenKop(geplaatstNu || aantalToestellen)}</b>
+                    <small className="ds-plan-sub">{t.planToestellenSub}</small>
+                  </div>
+                  {/*
+                    Zolang de film loopt staat er "uw pakket wordt gecalculeerd"
+                    met een balk; is hij uit, dan komt daar de knop. Het scherm
+                    springt niet zelf door: wie de droging wil terugkijken of
+                    een verdieping aanklikt wordt niet weggestuurd, en de stap
+                    naar de prijs blijft een eigen beslissing.
+                  */}
+                  {filmKlaar ? (
+                    <Link className="ds-plan-knop" to={lp(`/verhuur/pakket?${configToQuery(resultaat.config)}${leverzoneNaarQuery(zone?.land ?? null, zone?.postcode ?? null)}`)}>
+                      {t.planKnop} <span aria-hidden="true">→</span>
+                    </Link>
+                  ) : (
+                    <div className="ds-plan-auto" role="status">
+                      {t.planOpenen}
+                      <span className="ds-plan-balk" aria-hidden="true"><i /></span>
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -1047,9 +1299,6 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                    alleen "opnieuw". Op een gsm past hij daar niet onder de lijst: dan
                    staat hij hier, tussen Terug en Opnieuw (CSS toont er telkens één). */
                 <>
-                <Link className="ds-plan-knop ds-plan-knop--voet" to={lp(`/verhuur/pakket?${configToQuery(resultaat.config)}`)}>
-                  {t.planKnop} <span aria-hidden="true">→</span>
-                </Link>
                 <button className="ds-rond ds-rond--rechts" type="button" aria-label={t.opnieuwBeginnen} title={t.opnieuw} onClick={() => { setS(START); setDrogen(null); setLaagGezet([]); naar(0); }}>
                   <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5M4 3v3.5h3.5" /></svg>
                 </button>
@@ -1075,22 +1324,13 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
 
           {/* ───────────── tekening ───────────── */}
           <section className="ds-stage" aria-label={t.tekening}>
-            <div className="ds-shead">
-              {/* De legende in de rechterbovenhoek. De badge "Halfopen · 2 lagen · ± 140 m²"
-                  stond hier boven, maar herhaalde alleen de antwoorden die links in het
-                  paneel al staan — en die tekening toont ze zelf. */}
-              <div className="ds-shead-rechts">
-                <div className="ds-legend">
-                  <p>{t.legende}</p>
-                  <div>
-                    <span><i className="ds-l-droger" />{t.droger}</span>
-                    <span><i className="ds-l-fan" />{t.ventilator}</span>
-                    <span><i className="ds-l-kachel" />{t.kachel}</span>
-                    <span><i className="ds-l-nat" />{t.vocht}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+            {/*
+              Geen legende meer in de rechterbovenhoek (04-12-2026). Vier
+              kleurvakjes met "Droger, Ventilator, Kachel, Vocht" stonden er op
+              elke stap, ook op de vragen waar nog geen enkel toestel in beeld
+              was — en wie de tekening ziet, herkent een ventilator zonder
+              bijschrift. De badge erboven was om dezelfde reden al verdwenen.
+            */}
 
             <div className="ds-canvas">
               <IsoHouseAuto
@@ -1162,16 +1402,14 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                   })}
                 </div>
               )}
-              {/* De prijs pas in het droogplan: tijdens de vragen leidt hij af van het antwoorden.
-                  Zonder prijs ook geen leeg kader: de legende woont nu bovenaan. */}
-              {stap === 4 && (
-                <div className="ds-cart">
-                  <div className="ds-cart-prijs">
-                    <p>{t.uwPakket}</p>
-                    {prijs ? <b>{prijs.tekst}</b> : <b className="dim">{t.kop.maatwerk}</b>}
-                  </div>
-                </div>
-              )}
+              {/*
+                Geen bedrag op het droogplan (keuze Brent, 04-12-2026). Het plan
+                zegt wat er komt en hoe lang het duurt; de prijs hoort op de
+                pakketpagina, waar de huurduur, de korting en de btw erbij
+                staan. Eén bedrag zonder die context nodigt uit tot vergelijken
+                met iets anders dan wat er geleverd wordt — en het scherm gaat
+                daar toch vanzelf naartoe.
+              */}
             </div>
           </section>
         </main>
@@ -1233,14 +1471,14 @@ function StroomIcoon({ wat }: { wat: Stroom }) {
 const VerhuurSimulatorPage = () => <DroogSimulator soort="werf" />;
 
 function Foto({ sleutel, children }: { sleutel: FotoSleutel; children: ReactNode }) {
-  const src = fotoVoor(sleutel);
-  const desktopSrc = sleutel.startsWith("woning-") ? `/simulator/${sleutel}-foto-v1.webp` : null;
+  const src = sleutel.startsWith("woning-") ? `/simulator/${sleutel}-foto-v2.webp` : fotoVoor(sleutel);
+  const desktopSrc = sleutel.startsWith("woning-") ? `/simulator/${sleutel}-panorama-v1.webp` : null;
   // De woningkaarten zijn het eerste wat je ziet: niet lazy (dat stelt ze uit tot na de
   // layout, met lage prioriteit) maar meteen en met voorrang. React 18 kent
   // fetchPriority nog niet als prop, vandaar de attribuutnaam in kleine letters.
   return src ? (
     <picture>
-      {desktopSrc && <source media="(min-width: 900px)" srcSet={`${desktopSrc.replace(/\.webp$/, "-640.webp")} 640w, ${desktopSrc} 1448w`} sizes="22vw" />}
+      {desktopSrc && <source media="(min-width: 900px)" srcSet={fotoSrcSet(desktopSrc)} sizes="22vw" />}
       <img className="ds-foto" src={src.replace(/\.webp$/, "-640.webp")} srcSet={fotoSrcSet(src)} sizes="(max-width: 899px) 45vw, 22vw" alt="" decoding="async" {...{ fetchpriority: "high" }} />
     </picture>
   ) : <>{children}</>;
@@ -1446,6 +1684,7 @@ function LaagKaart({ laag, gekozen, onKies, solo = false, gezet = false }: { laa
         {solo ? (
           <figcaption className="ds-laagk-band">
             <span><h3>{L.titel}</h3>{L.onderschrift}</span>
+            <InfoKnop gangbaar={L.gangbaar} tip={L.tip} titel={L.titel} />
             <output>{dikte}</output>
           </figcaption>
         ) : null}
@@ -1454,6 +1693,7 @@ function LaagKaart({ laag, gekozen, onKies, solo = false, gezet = false }: { laa
         {!solo && (
           <div className="ds-laagk-kop">
             <h3>{L.titel}</h3>
+            <InfoKnop gangbaar={L.gangbaar} tip={L.tip} titel={L.titel} />
             <output>{dikte}</output>
           </div>
         )}
@@ -1476,18 +1716,57 @@ function LaagKaart({ laag, gekozen, onKies, solo = false, gezet = false }: { laa
           ))}
         </div>
         {/*
-          Wie de dikte niet weet hoeft niet te gokken: één regel onder de knoppen,
-          niet als vierde knop ertussen — daar las "weet niet" als een lege maat.
+          Wie de dikte niet weet hoeft niet te gokken: een eigen knop onder de
+          maten, niet als vierde knop ertussen — daar las "weet niet" als een
+          lege maat. Hij telt wél als antwoord: de knop "volgende" gaat er mee
+          aan, want "ik weet het nog niet" is iets zeggen, niets doen niet.
         */}
         <button type="button" className={`ds-dk-niet${onbekend ? " on" : ""}`} aria-pressed={onbekend} onClick={() => onKies("onbekend")}>
           <span className="vink"><Vink grootte={12} /></span>
           {t.weetNietLang}
         </button>
-        <div className="ds-laagk-info" aria-live="polite">
-          <span className="tip">{L.tip}</span>
-        </div>
+
       </div>
     </section>
+  );
+}
+
+/**
+ * Het i-knopje naast de naam van een laag: wat gangbaar is, en waar je het kunt
+ * aflezen. Stond eerst als twee zinnen onder de diktekeuze, maar dat maakte de
+ * kaart een regel of drie te lang — en wie de dikte wél weet, leest het nooit.
+ * Nu is het een knop die je indrukt: dicht standaard, open op verzoek.
+ */
+function InfoKnop({ gangbaar, tip, titel }: { gangbaar: string; tip?: string; titel: string }) {
+  const t = useCopy(COPY);
+  const [open, setOpen] = useState(false);
+  const wrap = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const dicht = (e: MouseEvent) => {
+      if (wrap.current && !wrap.current.contains(e.target as Node)) setOpen(false);
+    };
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("mousedown", dicht);
+    document.addEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("mousedown", dicht);
+      document.removeEventListener("keydown", esc);
+    };
+  }, [open]);
+  return (
+    <span className="ds-info" ref={wrap}>
+      <button type="button" className={`ds-info-k${open ? " on" : ""}`} aria-expanded={open}
+        aria-label={t.dikteUitleg(titel)} onClick={() => setOpen((o) => !o)}>
+        i
+      </button>
+      {open && (
+        <span className="ds-info-pop" role="dialog" aria-label={t.dikteUitleg(titel)}>
+          <b>{gangbaar}</b>
+          {tip ? <span>{tip}</span> : null}
+        </span>
+      )}
+    </span>
   );
 }
 

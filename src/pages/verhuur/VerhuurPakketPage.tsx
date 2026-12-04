@@ -20,6 +20,9 @@ import { extraNaarQuery, extraUitQuery } from "@/lib/booking";
 import {
   GRATIS_TOT_KM,
   LAAGSTE_TARIEF,
+  leverzoneNaarQuery,
+  leverzoneUitQuery,
+  transportTarief,
 } from "@/lib/levering";
 import {
   allItems,
@@ -53,8 +56,21 @@ interface PakketCopy {
   usps: Usp[];
   noot: string;
   avail: string;
+  /*
+    In dagen, niet in weken: "voor 3 weken" leest als een afronding terwijl de
+    termijn exact is, en het droogplan ervoor telt ook in dagen. Zelfde getal,
+    dezelfde taal door de hele funnel.
+  */
   voor: (weeks: number) => string;
   inbegrepen: string;
+  /*
+    Eén all-in bedrag, en het label zegt niet dát er transport in zit (keuze
+    Brent, 04-12-2026). "Incl. transport" stond het juist uit te lichten als
+    eigen post, en dan gaat de bezoeker zich afvragen hoeveel dat dan wel is —
+    terwijl de rit gewoon in de prijs verwerkt is en hij niets bijbetaalt.
+    Alleen waar we géén vast tarief hebben, staat er een voorbehoud.
+  */
+  transportOpMaat: string;
   doorgaan: string;
   boek: string;
   uwPakket: string;
@@ -104,8 +120,9 @@ const COPY = {
       hangt aan de postcode.
     */
     avail: "Direct beschikbaar · u kiest zelf uw leverdag",
-    voor: (weeks) => `voor ${weeks} ${weeks === 1 ? "week" : "weken"}`,
+    voor: (weeks) => `voor ${weeks * 7} dagen`,
     inbegrepen: "alles inbegrepen",
+    transportOpMaat: "alles inbegrepen · transport op maat",
     doorgaan: "Boek dit pakket",
     boek: "Boeken",
     uwPakket: "Uw pakket",
@@ -131,7 +148,7 @@ const COPY = {
       ],
       [
         "Levering, plaatsing en ophaling, op de dag die u kiest",
-        `Wij brengen alle toestellen naar de werf in het gekozen tijdslot en halen ze weer op zodra de droging klaar is. Binnen ${GRATIS_TOT_KM} km van ons magazijn in Aartselaar zit dat in de pakketprijs; daarbuiten komt er een transportvergoeding bij vanaf € ${LAAGSTE_TARIEF} excl. btw voor de heenrit en de ophaling samen. U vult uw postcode in bij de eerste stap van de boeking en ziet het exacte bedrag dan meteen staan.`,
+        `Wij brengen alle toestellen naar de werf in het gekozen tijdslot en halen ze weer op zodra de droging klaar is. Binnen ${GRATIS_TOT_KM} km van ons magazijn in Aartselaar zit dat in de pakketprijs; daarbuiten komt er een transportvergoeding bij vanaf € ${LAAGSTE_TARIEF} excl. btw voor de heenrit en de ophaling samen. U geeft uw postcode op bij de eerste vraag van de simulator, en ziet het exacte bedrag vanaf dan overal meegerekend.`,
       ],
       [
         "Plaatsing, aansluiting en afstelling",
@@ -189,8 +206,9 @@ const COPY = {
     ],
     noot: `* Dans un rayon de ${GRATIS_TOT_KM} km d'Aartselaar. Au-delà, à partir de ${LAAGSTE_TARIEF} € HTVA, montant exact dans la réservation.`,
     avail: "Disponible immédiatement · vous choisissez le jour",
-    voor: (weeks) => `pour ${weeks} ${weeks === 1 ? "semaine" : "semaines"}`,
+    voor: (weeks) => `pour ${weeks * 7} jours`,
     inbegrepen: "tout compris",
+    transportOpMaat: "tout compris · transport sur mesure",
     doorgaan: "Réserver ce pack",
     boek: "Réserver",
     uwPakket: "Votre pack",
@@ -216,7 +234,7 @@ const COPY = {
       ],
       [
         "Livraison, placement et reprise, le jour que vous choisissez",
-        `Nous apportons tous les appareils sur le chantier dans le créneau choisi et les reprenons dès que le séchage est terminé. Dans un rayon de ${GRATIS_TOT_KM} km de notre entrepôt à Aartselaar, c'est compris dans le prix du pack ; au-delà s'ajoute une indemnité de transport à partir de ${LAAGSTE_TARIEF} € HTVA pour l'aller et la reprise ensemble. Vous indiquez votre code postal à la première étape de la réservation et voyez le montant exact immédiatement.`,
+        `Nous apportons tous les appareils sur le chantier dans le créneau choisi et les reprenons dès que le séchage est terminé. Dans un rayon de ${GRATIS_TOT_KM} km de notre entrepôt à Aartselaar, c'est compris dans le prix du pack ; au-delà s'ajoute une indemnité de transport à partir de ${LAAGSTE_TARIEF} € HTVA pour l'aller et la reprise ensemble. Vous indiquez votre code postal à la première question du simulateur et voyez dès lors le montant exact partout inclus.`,
       ],
       [
         "Placement, raccordement et réglage",
@@ -274,8 +292,9 @@ const COPY = {
     ],
     noot: `* Within ${GRATIS_TOT_KM} km of Aartselaar. Beyond that from €${LAAGSTE_TARIEF} excl. VAT, shown in the booking.`,
     avail: "Available now · you choose the delivery day",
-    voor: (weeks) => `for ${weeks} ${weeks === 1 ? "week" : "weeks"}`,
+    voor: (weeks) => `for ${weeks * 7} days`,
     inbegrepen: "all included",
+    transportOpMaat: "all included · transport quoted separately",
     doorgaan: "Book this package",
     boek: "Book",
     uwPakket: "Your package",
@@ -301,7 +320,7 @@ const COPY = {
       ],
       [
         "Delivery, placement and collection, on the day you choose",
-        `We bring all the units to the site in the time slot you choose and collect them again as soon as the drying is done. Within ${GRATIS_TOT_KM} km of our warehouse in Aartselaar that is included in the package price; beyond it a transport charge applies from €${LAAGSTE_TARIEF} excl. VAT for the outbound trip and the collection together. You enter your postcode at the first step of the booking and see the exact amount straight away.`,
+        `We bring all the units to the site in the time slot you choose and collect them again as soon as the drying is done. Within ${GRATIS_TOT_KM} km of our warehouse in Aartselaar that is included in the package price; beyond it a transport charge applies from €${LAAGSTE_TARIEF} excl. VAT for the outbound trip and the collection together. You give your postcode at the simulator's first question and see the exact amount included everywhere from then on.`,
       ],
       [
         "Positioning, connection and adjustment",
@@ -363,22 +382,28 @@ const VerhuurPakketPage = () => {
   const extra = useMemo(() => extraUitQuery(searchParams), [searchParams]);
   const items = useMemo(() => allItems(config, extra), [config, extra]);
   const productSleutels = { small: "ttk170", medium: "ttk350", axiaal: "ttv4500", kachel: "teddh30" };
-  // Eén foto per toestelsoort: een tweede droger verdringt de ventilator of kachel niet.
+  // Dezelfde actuele productfoto in de galerij en beide toestellijsten.
+  const toestelBeeld = (key: keyof typeof productSleutels) => {
+    const toestel = productInTaal(productSleutels[key], taal);
+    return { src: toestel?.img[0] ?? CAT[key].img, alt: toestel?.imgAlt[0] ?? CAT[key].name };
+  };
   const gekozen = items.filter(item => item.q > 0);
-  const droger = gekozen.find(item => item.k === "medium") ?? gekozen.find(item => item.k === "small");
-  const overzicht = [droger, gekozen.find(item => item.k === "axiaal"), gekozen.find(item => item.k === "kachel")].filter((item): item is typeof gekozen[number] => !!item);
-  const toestelFotos = overzicht.map(item => {
-    const toestel = productInTaal(productSleutels[item.k], taal);
-    return {src: toestel?.img[0] ?? CAT[item.k].img, alt: toestel?.imgAlt[0] ?? CAT[item.k].name};
-  });
+  const toestelFotos = gekozen.map(item => toestelBeeld(item.k));
+  const drogers = gekozen.filter(item => item.k === "small" || item.k === "medium");
+  // Eerst een werfsituatie per inbegrepen droger, daarna een extra vooraanzicht.
+  const extraFotos = [/werf-keuken/, /vooraanzicht/].flatMap(patroon =>
+    drogers.flatMap(item => {
+      const toestel = productInTaal(productSleutels[item.k], taal);
+      const index = toestel?.img.findIndex(src => patroon.test(src)) ?? -1;
+      return index >= 0 ? [{ src: toestel.img[index], alt: toestel.imgAlt[index] ?? CAT[item.k].name }] : [];
+    }),
+  );
   const pakketBeeld = packageImage(config, items);
   const pakketAlt = packageGalleryAltsInTaal(config, items, [pakketBeeld], taal)[0];
-  /*
-    De pakketfoto en één foto per toestelsoort, vier in totaal. Zes miniaturen
-    met werffoto's erbij maakten elk beeld te klein om te lezen; de werffoto's
-    staan verderop in `DienstVoorbeelden`.
-  */
-  const productFotos = [{ src: pakketBeeld, alt: pakketAlt }, ...toestelFotos].slice(0, 4);
+  // Maximaal acht foto's; de miniaturen blijven vier per rij en behouden hun formaat.
+  const productFotos = [{ src: pakketBeeld, alt: pakketAlt }, ...toestelFotos, ...extraFotos]
+    .filter((foto, index, fotos) => fotos.findIndex(ander => ander.src === foto.src) === index)
+    .slice(0, 8);
   const gallery = productFotos.map((foto) => foto.src);
   const galleryAlts = productFotos.map((foto) => foto.alt);
   const lead = gallery[0];
@@ -408,8 +433,23 @@ const VerhuurPakketPage = () => {
     nog `config.weeks`, dan toonde een pakket van vier weken de prijs van twee.
   */
   const weeks = configWeeks(config);
-  const total = configPrice(config, items);
-  const bookingHref = `${lp("/verhuur/boeking")}?${configToQuery(config)}${extraNaarQuery(extra)}`;
+  /*
+    De werf is al bekend: de simulator vraagt de postcode vóór alle andere
+    vragen en geeft hem door als `&land=&pc=`. Daarmee hoort de rit hier in het
+    bedrag te staan — stond hij er niet, dan sprong er in de boeking een
+    transportvergoeding bij die op deze pagina nog niet bestond, en dat las als
+    een meerprijs achteraf. Komt iemand hier zonder postcode (een gedeelde link,
+    een zoekresultaat), dan blijft het bedrag wat het was.
+
+    `transportTarief` is dezelfde functie die `booking.ts` gebruikt, dus het
+    bedrag hier en het bedrag bij Stripe komen uit één bron. Een `null` betekent
+    "prijs op maat": die telt niet mee, want we weten hem nog niet.
+  */
+  const leverzone = useMemo(() => leverzoneUitQuery(searchParams), [searchParams]);
+  const transport = leverzone ? transportTarief(leverzone.zone) : null;
+  const total = configPrice(config, items) + (transport ?? 0);
+  const prijsLabel = leverzone && transport === null ? t.transportOpMaat : t.inbegrepen;
+  const bookingHref = `${lp("/verhuur/boeking")}?${configToQuery(config)}${extraNaarQuery(extra)}${leverzoneNaarQuery(leverzone?.land ?? null, leverzone?.postcode ?? null)}`;
 
   return (
     <div className="vh-pkg">
@@ -470,15 +510,17 @@ const VerhuurPakketPage = () => {
               <h1>{t.h1}</h1>
               <p className="psub">{packageSpecLineInTaal(config, taal)}</p>
               {/*
-                Geen transport op deze pagina: de bezoeker ziet hier de prijs
-                van zijn pakket, en geeft pas in de boeking ("Waar wilt u de
-                bouwdrogers geleverd?") zijn werf op. Een transportberekening
-                hier liet hem twee keer zijn adres aanwijzen.
+                Transport zit sinds 04-12-2026 wél in dit bedrag, zolang er een
+                postcode in de adresbalk staat. Hier stond eerder dat het er
+                juist niet in hoorde, "anders wijst hij twee keer zijn adres
+                aan" — dat argument verviel toen de simulator de postcode als
+                eerste vraag kreeg: hij geeft hem nu één keer, vooraan, en ziet
+                de rit overal daarna meegerekend in plaats van pas in de boeking.
               */}
               <div className="pprice">
                 <div className="pv">{toon(total).tekst}</div>
                 <div className="pl">
-                  {t.voor(weeks)} · {t.inbegrepen} · {toon(total).label}
+                  {t.voor(weeks)} · {prijsLabel} · {toon(total).label}
                 </div>
               </div>
               <div className="jump" ref={jumpRef}>
@@ -529,7 +571,7 @@ const VerhuurPakketPage = () => {
                   {items.map((it) => (
                     <div className="dev" key={it.k}>
                       <span className="dq">{it.q}×</span>
-                      <img src={CAT[it.k].img} alt={CAT[it.k].name} loading="lazy" decoding="async" />
+                      <img src={toestelBeeld(it.k).src} alt={toestelBeeld(it.k).alt} loading="lazy" decoding="async" />
                       <span className="dn">
                         <b>{CAT[it.k].name}</b>
                         <small>{CAT[it.k].sub}</small>
@@ -573,7 +615,7 @@ const VerhuurPakketPage = () => {
                   {items.map((it) => (
                     <div className="rrow" key={it.k}>
                       <span className="ri">
-                        <img src={CAT[it.k].img} alt={CAT[it.k].name} loading="lazy" decoding="async" />
+                        <img src={toestelBeeld(it.k).src} alt={toestelBeeld(it.k).alt} loading="lazy" decoding="async" />
                       </span>
                       <span className="rc2">
                         <span className="rtag">

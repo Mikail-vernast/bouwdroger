@@ -66,6 +66,23 @@ interface Props {
   onLand: (land: Land) => void;
   /** Bij elke herkende of gekozen plaats, en met `null` zodra de invoer niets meer aanwijst. */
   onKies: (plaats: Plaats | null) => void;
+  /*
+    Zonder landkeuze zoekt het veld in beide lijsten tegelijk en draagt de
+    gekozen plaats zelf haar land. Dat kan omdat de suggestie de postcode
+    toont: wie "4000" typt ziet Luik én Tiel staan en wijst zelf aan. Alleen
+    waar niets aangewezen wordt (de stille herkenning) beslist `herkenPlaats`,
+    en die kiest het land met de meeste postcodes, anders België.
+    De simulator gebruikt dit; de boeking houdt de expliciete keuze, want daar
+    hangt er een transportvergoeding en een factuuradres aan.
+  */
+  landKeuze?: boolean;
+  /*
+    Vuurt alleen bij een bewuste keuze — een klik op een suggestie of Enter —
+    en niet bij de stille herkenning tijdens het typen. De simulator gaat daarop
+    meteen door naar de volgende vraag; op `onKies` zou dat al gebeuren zodra
+    "2830" herkend wordt, en dan springt het scherm weg onder je vingers.
+  */
+  onGekozen?: (plaats: Plaats) => void;
 }
 
 /**
@@ -77,7 +94,7 @@ interface Props {
  * plaatsen als Mechelen en Hasselt bestaan in België én Nederland, en een
  * verkeerde gok rekent een verkeerd transporttarief aan.
  */
-const LeverplaatsZoeker = ({ waarde, land, onLand, onKies }: Props) => {
+const LeverplaatsZoeker = ({ waarde, land, onLand, onKies, landKeuze = true, onGekozen }: Props) => {
   const t = useCopy(COPY);
   const id = useId();
   const [tekst, setTekst] = useState(() => (waarde ? plaatsLabel(waarde) : ""));
@@ -86,7 +103,7 @@ const LeverplaatsZoeker = ({ waarde, land, onLand, onKies }: Props) => {
   const [actief, setActief] = useState(0);
   const wrap = useRef<HTMLDivElement>(null);
 
-  const deel = useMemo(() => (lijst ? inLand(lijst, land) : null), [lijst, land]);
+  const deel = useMemo(() => (lijst ? (landKeuze ? inLand(lijst, land) : lijst) : null), [lijst, land, landKeuze]);
 
   // Een postcode die al bekend is (uit sessionStorage of een link) maar nog
   // geen gemeente draagt, krijgt die zodra de lijst er is.
@@ -117,16 +134,18 @@ const LeverplaatsZoeker = ({ waarde, land, onLand, onKies }: Props) => {
     setTekst(plaatsLabel(p));
     setOpen(false);
     onKies(p);
+    onGekozen?.(p);
   };
 
   const herken = (invoer: string, l: Land) => {
+    const kijk = (geladen: PlaatsLijst) => (landKeuze ? inLand(geladen, l) : geladen);
     if (lijst) {
-      onKies(herkenPlaats(inLand(lijst, l), invoer));
+      onKies(herkenPlaats(kijk(lijst), invoer));
       return;
     }
     laadLijst().then((geladen) => {
       setLijst(geladen);
-      onKies(herkenPlaats(inLand(geladen, l), invoer));
+      onKies(herkenPlaats(kijk(geladen), invoer));
     });
   };
 
@@ -173,14 +192,16 @@ const LeverplaatsZoeker = ({ waarde, land, onLand, onKies }: Props) => {
   const toonLijst = open && tekst.trim().length > 0 && !(waarde && tekst === plaatsLabel(waarde));
 
   return (
-    <div className="lpz" ref={wrap}>
-      <div className="lpz-land">
-        <label htmlFor={`${id}-land`}>{t.landLabel}</label>
-        <select id={`${id}-land`} value={land} onChange={(e) => wisselLand(e.target.value as Land)}>
-          <option value="BE">{t.land.BE}</option>
-          <option value="NL">{t.land.NL}</option>
-        </select>
-      </div>
+    <div className={`lpz${landKeuze ? "" : " lpz--enkel"}`} ref={wrap}>
+      {landKeuze && (
+        <div className="lpz-land">
+          <label htmlFor={`${id}-land`}>{t.landLabel}</label>
+          <select id={`${id}-land`} value={land} onChange={(e) => wisselLand(e.target.value as Land)}>
+            <option value="BE">{t.land.BE}</option>
+            <option value="NL">{t.land.NL}</option>
+          </select>
+        </div>
+      )}
       <div className="lpz-veld">
         <label htmlFor={id}>{t.label}</label>
         <input

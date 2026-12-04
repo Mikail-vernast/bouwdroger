@@ -81,6 +81,24 @@ describe("zoekPlaatsen", () => {
     expect(zoekPlaatsen(PLAATSEN, "2970").map((p) => p.naam)).toContain("Schilde");
   });
 
+  it("laat één Nederlandse plaats de lijst niet vullen op een half getypte postcode", () => {
+    /*
+      Gouda beslaat 2801 t/m 2804. Zoekt het veld in beide landen tegelijk — de
+      simulator vraagt de postcode zonder landkeuze — dan stond Gouda vier keer
+      tussen de Antwerpse gemeenten en viel de helft daarvan buiten de zeven.
+    */
+    const uit = zoekPlaatsen(PLAATSEN, "28");
+    // Geen enkele naam twee keer, en op "28" blijft er voor Gouda geen plek:
+    // de Belgische 28xx-gemeenten vullen de zeven regels zelf al.
+    const sleutels = uit.map((p) => `${p.land}|${p.naam}`);
+    expect(new Set(sleutels).size).toBe(sleutels.length);
+    expect(uit.every((p) => p.land === "BE")).toBe(true);
+
+    // Waar wél plaats is voor allebei, staat België nog steeds eerst.
+    const landen = zoekPlaatsen(PLAATSEN, "9051").map((p) => p.land);
+    expect(landen.lastIndexOf("BE")).toBeLessThan(landen.indexOf("NL"));
+  });
+
   it("laat de Nederlandse naamgenoot van een Belgische stad in de lijst staan", () => {
     const mechelen = zoekPlaatsen(PLAATSEN, "Mechelen").filter((p) => p.naam === "Mechelen");
     expect(mechelen.map((p) => p.land)).toEqual(["BE", "NL"]);

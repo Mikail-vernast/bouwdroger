@@ -51,6 +51,40 @@ export interface SimCopy {
   stapVan: (nr: number, totaal: number, naam: string) => string;
   vraagVan: (nr: number, totaal: number) => string;
   droogplan: string;
+  /*
+    De postcode staat vóór alle andere vragen (keuze Brent, 04-12-2026). Niet
+    omdat de berekening hem nodig heeft — het pakket hangt aan de woning — maar
+    omdat de prijs op de pakketpagina anders zonder transport stond en de
+    boeking er later een bedrag bij optelde. Dat las als een meerprijs achteraf.
+    Nu rekent de pakketpagina de rit meteen mee en staat er "incl. transport".
+  */
+  pcKop: string;
+  pcSub: string;
+  /** De vertrouwensbalk boven de vraag, naar het model van /gratis-vochtinspectie. */
+  pcBalkKop: string;
+  pcBalkSub: string;
+  /** Drie korte beloftes onder de vraag. */
+  pcVoet: [string, string, string];
+  /*
+    De kolom naast de kaart, alleen op desktop: daar is de ruimte en daar valt
+    nog iets te overtuigen vóór iemand zijn postcode afstaat. Op een gsm staat
+    de kaart alleen — die tekst eronder zou de vraag onder de vouw duwen.
+    Geen sterren of reviewcijfer: `REVIEWS` in src/lib/site.ts staat op null,
+    en een cijfer dat nergens vandaan komt hoort hier niet.
+  */
+  /** De knop onder het veld. Stond even op automatisch doorgaan — te snel. */
+  pcKnop: string;
+  pcH1: string;
+  pcH1Sub: string;
+  pcCijfers: [groot: string, klein: string][];
+  /*
+    Geen bedrag op dit scherm (keuze Brent, 04-12-2026). Een transportkost van
+    € 139 vlak nadat iemand zijn gemeente intypt, nog vóór hij één pakket heeft
+    gezien, leest als een drempel in plaats van als een service. Hij zit in de
+    pakketprijs verrekend en staat daar als "incl. transport".
+  */
+  pcGratis: string;
+  pcOpMaat: string;
   /* stap 1 */
   s1Kop: string;
   s1Sub: string;
@@ -60,6 +94,15 @@ export interface SimCopy {
   /** Eigen scherm op gsm: de ruimtes per verdieping. */
   s2RuimtesKop: string;
   s2DakKop: string;
+  /*
+    De drie vragen van stap 2 hebben alle drie een startwaarde, dus zag de
+    bezoeker een ingevuld scherm en klikte hij door op onze schatting. Daarom
+    laat de knop pas door als hij ze zelf heeft bevestigd, en zegt de melding
+    welke van de drie nog open staat.
+  */
+  nogOpp: string;
+  nogLagen: string;
+  nogKamers: string;
   keuzeKop: string;
   keuzeSub: string;
   keuzeTag: string;
@@ -131,6 +174,16 @@ export interface SimCopy {
   planInbegrepen: string;
   planKnop: string;
   planKnopSub: string;
+  /*
+    Het droogplan beantwoordt één vraag: wanneer kan ik verder? Dat getal staat
+    daarom bovenaan en groot, in dagen — "± 3 weken" is vager dan de berekening
+    is. De toestellen komen eronder als chips, één voor één, in de maat waarin
+    de film ze plaatst (ontwerp 2, keuze Brent, 04-12-2026).
+  */
+  planDagen: string;
+  planToestellenKop: (n: number) => string;
+  planToestellenSub: string;
+  planOpenen: string;
   /* stap 4 */
   s4Kop: string;
   /** Kop boven de laagkaarten als ze onder de keuze staan (desktop). */
@@ -177,9 +230,16 @@ export interface SimCopy {
   plusVerdiep: (n: number) => string;
   plusZolder: string;
   laag: {
-    pd: { titel: string; wat: string; onderschrift: string; tip: string };
-    cd: { titel: string; wat: string; onderschrift: string; tip: string };
+    /** `gangbaar`: wat de meeste werven hebben — het antwoord voor wie moet gokken. */
+    pd: { titel: string; wat: string; onderschrift: string; tip: string; gangbaar: string };
+    cd: { titel: string; wat: string; onderschrift: string; tip: string; gangbaar: string };
   };
+  /** Melding bij een onbeantwoorde dikte; "ik weet het nog niet" telt als antwoord. */
+  kiesDikte: string;
+  /** Aria-label van het i-knopje naast een laag of een keuze. */
+  dikteUitleg: (titel: string) => string;
+  /** Wat er achter de i bij de verwarmingsvraag staat. */
+  warmUitleg: [ja: string, nee: string];
   geen: string;
   droogKlein: string;
   nietNat: string;
@@ -240,6 +300,12 @@ export const COPY: Copy<SimCopy> = {
     },
     volgende: "Volgende →",
     toonPlan: "Toon mijn droogplan →",
+    kiesDikte: "Kies een dikte, of zeg dat u het nog niet weet.",
+    dikteUitleg: (titel) => `Meer uitleg over ${titel.toLowerCase()}`,
+    warmUitleg: [
+      "Staat de verwarming aan, dan neemt de lucht al vocht op en volstaan drogers en ventilatoren. Reken op een ruimte van minstens 15 °C.",
+      "Onder 15 °C neemt lucht nauwelijks vocht op: de droging stopt zo goed als. Daarom zetten wij kachels bij — die staan mee in uw pakket, u hoeft niets te regelen.",
+    ],
     minstensEen: "Kies minstens één laag die nat is.",
     nietsNat: "Niets nat? Dan hoeft er niets te drogen.",
     totaal: "Totaal, alles inbegrepen",
@@ -266,11 +332,25 @@ export const COPY: Copy<SimCopy> = {
     vraagVan: (nr, totaal) => `Vraag ${nr} van ${totaal}`,
     droogplan: "Droogplan",
     s1Kop: "Welk type woning heeft u?",
+    pcKop: "Wat is de postcode van uw werf?",
+    pcSub: "Zo staat de levering meteen in uw prijs, zonder verrassing achteraf.",
+    pcBalkKop: "Gecertificeerde droogexperts",
+    pcBalkSub: "100% drooggarantie",
+    pcVoet: ["Incl. levering & ophaling", "Vaste prijs", "Drooggarantie"],
+    pcKnop: "Volgende",
+    pcH1: "Uw droogplan in één minuut",
+    pcH1Sub: "Een paar vragen over uw woning en u weet welke toestellen u nodig hebt, hoeveel dagen het duurt en wat het kost. Eén vaste prijs, incl. levering & ophaling.",
+    pcCijfers: [["2.500+", "Gebouwen gedroogd"], ["100%", "Drooggarantie"], ["24 uur", "Tot aan de levering"]],
+    pcGratis: "Levering en ophaling zitten in uw prijs.",
+    pcOpMaat: "Voor deze postcode maken wij een prijs op maat.",
     s1Sub: "Zo weten we hoe de ruimtes liggen en waar de toestellen komen.",
     typeWoning: "Type woning",
     s2Kop: "Selecteer uw vloeroppervlakte",
     s2RuimtesKop: "Hoeveel ruimtes per verdieping?",
     s2DakKop: "Welk dak heeft uw woning?",
+    nogOpp: "Zet eerst uw vloeroppervlakte",
+    nogLagen: "Kies daarna het aantal verdiepingen",
+    nogKamers: "Vul tot slot het aantal ruimtes in",
     keuzeKop: "Wat moet er drogen?",
     keuzeSub: "Zo sturen we u meteen de juiste kant op.",
     keuzeTag: "Levering binnen 24 uur",
@@ -311,7 +391,7 @@ export const COPY: Copy<SimCopy> = {
     drogen: { chape: ["Chape", "vloer"], pleister: ["Pleister", "muren"], beide: ["Allebei", "vloer én muren"] },
     kiesFase: "Kies uw fase",
     verwarming: "Is er verwarming?",
-    warmKop: "Heeft u verwarming in het gebouw?",
+    warmKop: "Is er verwarming in uw woning?",
     stroomKop: "Welke elektrische voorziening is er?",
     stroom: {
       stopcontact: ["Stopcontact", "gewoon 230 V"],
@@ -320,8 +400,8 @@ export const COPY: Copy<SimCopy> = {
       geen: ["Geen stroom", "nog niets aanwezig"],
     },
     stroomWaarschuwing: "Zonder stroom kunnen de toestellen niet draaien. We bekijken samen met u wat er mogelijk is.",
-    warmJa: ["Ja, er is verwarming", "Dan volstaan drogers en ventilatoren."],
-    warmNee: ["Nee, nog geen verwarming", "Dan zetten we kachels bij: drogen lukt niet in de kou."],
+    warmJa: ["Ja, de verwarming werkt", "Drogers en ventilatoren doen de rest"],
+    warmNee: ["Nee, nog niet", "Wij nemen kachels mee, in uw pakket inbegrepen"],
     ja: "Ja",
     nee: "Nee",
     kachelsErbij: ["Kachels", " erbij in uw pakket."],
@@ -335,6 +415,10 @@ export const COPY: Copy<SimCopy> = {
     planInbegrepen: "Inbegrepen",
     planKnop: "Bekijk uw pakket",
     planKnopSub: "Daar ziet u de prijs, de huurduur en de leverdatum.",
+    planDagen: "dagen tot droog",
+    planToestellenKop: (n) => `${n} toestellen voor uw werf`,
+    planToestellenSub: "Geleverd, geplaatst en afgesteld — ophaling inbegrepen",
+    planOpenen: "Uw pakket wordt gecalculeerd…",
     s4Kop: "Hoe dik is het nat?",
     diktesKop: "Selecteer de dikte van het materiaal",
     perLaag: "Kies per laag de dikte.",
@@ -381,13 +465,15 @@ export const COPY: Copy<SimCopy> = {
         titel: "Pleisterwerk",
         wat: "De gladde laag gips op uw muren en plafonds. Vers aangebracht zit ze vol water.",
         onderschrift: "Gips op de muur, nog vochtig",
-        tip: "Waar zie ik dat? In een inbouwdoos of naast een deurlijst.",
+        tip: "Zelf nameten? Kijk in een inbouwdoos of naast een deurlijst.",
+        gangbaar: "Een binnenmuur wordt meestal 1 à 2 cm gepleisterd.",
       },
       cd: {
         titel: "Chape",
         wat: "De dekvloer van zand en cement onder uw tegels of parket.",
         onderschrift: "Zandcement op de isolatie",
-        tip: "Waar zie ik dat? Aan de dorpel, of vraag het aan uw chapeur.",
+        tip: "Zelf nameten? Kijk aan de dorpel, of vraag het aan uw chapeur.",
+        gangbaar: "Een chape ligt meestal 6 cm dik, soms 5 of 7.",
       },
     },
     geen: "Geen",
@@ -395,7 +481,7 @@ export const COPY: Copy<SimCopy> = {
     nietNat: "niet nat",
     meest: "meest",
     weetNietKlein: "weet niet",
-    weetNietLang: "Geen idee",
+    weetNietLang: "Ik weet het nog niet",
     dikkerKnop: "8 cm+",
     dikkerSub: "op maat",
     droog: "Droog",
@@ -447,6 +533,12 @@ export const COPY: Copy<SimCopy> = {
     },
     volgende: "Suivant →",
     toonPlan: "Voir mon plan de séchage →",
+    kiesDikte: "Choisissez une épaisseur, ou dites que vous ne le savez pas encore.",
+    dikteUitleg: (titel) => `Plus d'infos sur ${titel.toLowerCase()}`,
+    warmUitleg: [
+      "Si le chauffage fonctionne, l'air absorbe déjà l'humidité et les déshumidificateurs et ventilateurs suffisent. Comptez sur une pièce d'au moins 15 °C.",
+      "En dessous de 15 °C, l'air n'absorbe presque plus d'humidité : le séchage s'arrête. Nous ajoutons donc des chauffages — ils sont compris dans votre pack.",
+    ],
     minstensEen: "Choisissez au moins une couche humide.",
     nietsNat: "Rien d'humide ? Alors il n'y a rien à sécher.",
     totaal: "Total, tout compris",
@@ -473,11 +565,25 @@ export const COPY: Copy<SimCopy> = {
     vraagVan: (nr, totaal) => `Question ${nr} sur ${totaal}`,
     droogplan: "Plan de séchage",
     s1Kop: "Quel type de logement avez-vous ?",
+    pcKop: "Quel est le code postal de votre chantier ?",
+    pcSub: "Ainsi la livraison est directement dans votre prix, sans surprise.",
+    pcBalkKop: "Experts en séchage certifiés",
+    pcBalkSub: "Garantie de séchage 100 %",
+    pcVoet: ["Livraison et reprise incluses", "Prix fixe", "Garantie de séchage"],
+    pcKnop: "Suivant",
+    pcH1: "Votre plan de séchage en une minute",
+    pcH1Sub: "Quelques questions sur votre logement et vous savez quels appareils il vous faut, combien de jours cela prend et ce que cela coûte. Un prix fixe, livraison et reprise comprises.",
+    pcCijfers: [["2.500+", "Bâtiments séchés"], ["100 %", "Garantie de séchage"], ["24 h", "Jusqu'à la livraison"]],
+    pcGratis: "La livraison et la reprise sont comprises dans votre prix.",
+    pcOpMaat: "Pour ce code postal, nous établissons un prix sur mesure.",
     s1Sub: "Nous savons ainsi comment les pièces sont disposées et où placer les appareils.",
     typeWoning: "Type de logement",
     s2Kop: "Sélectionnez votre surface au sol",
     s2RuimtesKop: "Combien de pièces par étage ?",
     s2DakKop: "Quel toit a votre logement ?",
+    nogOpp: "Indiquez d'abord votre surface au sol",
+    nogLagen: "Choisissez ensuite le nombre d'étages",
+    nogKamers: "Indiquez enfin le nombre de pièces",
     keuzeKop: "Que faut-il sécher ?",
     keuzeSub: "Nous vous orientons ainsi directement dans la bonne direction.",
     keuzeTag: "Livraison dans les 24 heures",
@@ -518,7 +624,7 @@ export const COPY: Copy<SimCopy> = {
     drogen: { chape: ["Chape", "sol"], pleister: ["Enduit", "murs"], beide: ["Les deux", "sol et murs"] },
     kiesFase: "Choisissez votre phase",
     verwarming: "Y a-t-il du chauffage ?",
-    warmKop: "Y a-t-il du chauffage dans le bâtiment ?",
+    warmKop: "Y a-t-il du chauffage dans votre logement ?",
     stroomKop: "Quelle alimentation électrique y a-t-il ?",
     stroom: {
       stopcontact: ["Prise", "230 V ordinaire"],
@@ -527,8 +633,8 @@ export const COPY: Copy<SimCopy> = {
       geen: ["Pas de courant", "rien sur place"],
     },
     stroomWaarschuwing: "Sans courant, les appareils ne tournent pas. Nous examinons avec vous ce qui est possible.",
-    warmJa: ["Oui, il y a du chauffage", "Des déshumidificateurs et des ventilateurs suffisent."],
-    warmNee: ["Non, pas encore de chauffage", "Nous ajoutons des chauffages : rien ne sèche dans le froid."],
+    warmJa: ["Oui, le chauffage fonctionne", "Déshumidificateurs et ventilateurs font le reste"],
+    warmNee: ["Non, pas encore", "Nous apportons des chauffages, compris dans votre pack"],
     ja: "Oui",
     nee: "Non",
     kachelsErbij: ["Chauffages", " ajoutés à votre pack."],
@@ -542,6 +648,10 @@ export const COPY: Copy<SimCopy> = {
     planInbegrepen: "Inclus",
     planKnop: "Voir votre formule",
     planKnopSub: "Vous y trouvez le prix, la durée de location et la date de livraison.",
+    planDagen: "jours jusqu'au séchage",
+    planToestellenKop: (n) => `${n} appareils pour votre chantier`,
+    planToestellenSub: "Livrés, placés et réglés — enlèvement compris",
+    planOpenen: "Votre pack est calculé…",
     s4Kop: "Quelle épaisseur est humide ?",
     diktesKop: "Sélectionnez l'épaisseur du matériau",
     perLaag: "Choisissez l'épaisseur de chaque couche.",
@@ -588,13 +698,15 @@ export const COPY: Copy<SimCopy> = {
         titel: "Plafonnage",
         wat: "La couche lisse de plâtre sur vos murs et plafonds. Fraîchement appliquée, elle est pleine d'eau.",
         onderschrift: "Plâtre sur le mur, encore humide",
-        tip: "Où le voir ? Dans une boîte d'encastrement ou à côté d'un chambranle.",
+        tip: "Mesurer vous-même ? Regardez dans une boîte d'encastrement ou à côté d'un chambranle.",
+        gangbaar: "Un mur intérieur reçoit généralement 1 à 2 cm d'enduit.",
       },
       cd: {
         titel: "Chape",
         wat: "La chape de sable et de ciment sous votre carrelage ou votre parquet.",
         onderschrift: "Mortier sable-ciment sur l'isolation",
-        tip: "Où le voir ? Au seuil de porte, ou demandez à votre chapiste.",
+        tip: "Mesurer vous-même ? Regardez au seuil de porte, ou demandez à votre chapiste.",
+        gangbaar: "Une chape fait généralement 6 cm, parfois 5 ou 7.",
       },
     },
     geen: "Aucune",
@@ -602,7 +714,7 @@ export const COPY: Copy<SimCopy> = {
     nietNat: "pas humide",
     meest: "courant",
     weetNietKlein: "je ne sais pas",
-    weetNietLang: "Aucune idée",
+    weetNietLang: "Je ne le sais pas encore",
     dikkerKnop: "8 cm+",
     dikkerSub: "sur mesure",
     droog: "Sèche",
@@ -653,6 +765,12 @@ export const COPY: Copy<SimCopy> = {
     },
     volgende: "Next →",
     toonPlan: "Show my drying plan →",
+    kiesDikte: "Choose a thickness, or say you don't know yet.",
+    dikteUitleg: (titel) => `More about ${titel.toLowerCase()}`,
+    warmUitleg: [
+      "With the heating on, the air already takes up moisture and dehumidifiers and fans are enough. Count on a room of at least 15 °C.",
+      "Below 15 °C air barely absorbs moisture, so drying all but stops. That is why we add heaters — they are part of your package.",
+    ],
     minstensEen: "Choose at least one layer that is wet.",
     nietsNat: "Nothing wet? Then there is nothing to dry.",
     totaal: "Total, all inclusive",
@@ -679,11 +797,25 @@ export const COPY: Copy<SimCopy> = {
     vraagVan: (nr, totaal) => `Question ${nr} of ${totaal}`,
     droogplan: "Drying plan",
     s1Kop: "What type of property do you have?",
+    pcKop: "What is the postcode of your site?",
+    pcSub: "That way delivery is in your price straight away, with no surprise later.",
+    pcBalkKop: "Certified drying experts",
+    pcBalkSub: "100% drying guarantee",
+    pcVoet: ["Delivery & collection included", "Fixed price", "Drying guarantee"],
+    pcKnop: "Next",
+    pcH1: "Your drying plan in one minute",
+    pcH1Sub: "A few questions about your home and you know which units you need, how many days it takes and what it costs. One fixed price, delivery and collection included.",
+    pcCijfers: [["2,500+", "Buildings dried"], ["100%", "Drying guarantee"], ["24 hours", "Until delivery"]],
+    pcGratis: "Delivery and collection are included in your price.",
+    pcOpMaat: "For this postcode we draw up a tailored price.",
     s1Sub: "That tells us how the rooms are laid out and where the units will go.",
     typeWoning: "Type of property",
     s2Kop: "Select your floor area",
     s2RuimtesKop: "How many rooms per floor?",
     s2DakKop: "What roof does your home have?",
+    nogOpp: "First set your floor area",
+    nogLagen: "Then choose the number of floors",
+    nogKamers: "Finally, enter the number of rooms",
     keuzeKop: "What needs drying?",
     keuzeSub: "That way we send you the right way straight away.",
     keuzeTag: "Delivery within 24 hours",
@@ -724,7 +856,7 @@ export const COPY: Copy<SimCopy> = {
     drogen: { chape: ["Screed", "floor"], pleister: ["Plaster", "walls"], beide: ["Both", "floor and walls"] },
     kiesFase: "Choose your stage",
     verwarming: "Is there heating?",
-    warmKop: "Is there heating in the building?",
+    warmKop: "Is there heating in your home?",
     stroomKop: "What power supply is available?",
     stroom: {
       stopcontact: ["Wall socket", "ordinary 230 V"],
@@ -733,8 +865,8 @@ export const COPY: Copy<SimCopy> = {
       geen: ["No power", "nothing on site yet"],
     },
     stroomWaarschuwing: "Without power the units cannot run. We will look at the options with you.",
-    warmJa: ["Yes, there is heating", "Then dehumidifiers and fans are enough."],
-    warmNee: ["No, no heating yet", "Then we add heaters: nothing dries in the cold."],
+    warmJa: ["Yes, the heating works", "Dehumidifiers and fans do the rest"],
+    warmNee: ["No, not yet", "We bring heaters, included in your package"],
     ja: "Yes",
     nee: "No",
     kachelsErbij: ["Heaters", " added to your package."],
@@ -748,6 +880,10 @@ export const COPY: Copy<SimCopy> = {
     planInbegrepen: "Included",
     planKnop: "View your package",
     planKnopSub: "There you will find the price, the rental period and the delivery date.",
+    planDagen: "days until dry",
+    planToestellenKop: (n) => `${n} units for your site`,
+    planToestellenSub: "Delivered, placed and set up — collection included",
+    planOpenen: "Calculating your package…",
     s4Kop: "How thick is the wet layer?",
     diktesKop: "Select the material thickness",
     perLaag: "Choose the thickness of each layer.",
@@ -794,13 +930,15 @@ export const COPY: Copy<SimCopy> = {
         titel: "Plasterwork",
         wat: "The smooth layer of plaster on your walls and ceilings. Freshly applied, it is full of water.",
         onderschrift: "Plaster on the wall, still damp",
-        tip: "Where can I see it? In a flush-mounted box or next to a door frame.",
+        tip: "Measuring yourself? Look in a flush-mounted box or next to a door frame.",
+        gangbaar: "An interior wall usually gets 1 to 2 cm of plaster.",
       },
       cd: {
         titel: "Screed",
         wat: "The sand and cement floor screed under your tiles or parquet.",
         onderschrift: "Sand-cement on the insulation",
-        tip: "Where can I see it? At the threshold, or ask your screed layer.",
+        tip: "Measuring yourself? Look at the threshold, or ask your screed layer.",
+        gangbaar: "A screed is usually 6 cm thick, sometimes 5 or 7.",
       },
     },
     geen: "None",
@@ -808,7 +946,7 @@ export const COPY: Copy<SimCopy> = {
     nietNat: "not wet",
     meest: "most common",
     weetNietKlein: "don't know",
-    weetNietLang: "No idea",
+    weetNietLang: "I don't know yet",
     dikkerKnop: "8 cm+",
     dikkerSub: "tailored",
     droog: "Dry",
