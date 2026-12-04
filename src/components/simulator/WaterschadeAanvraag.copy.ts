@@ -66,11 +66,9 @@ export interface WaterschadeCopy {
   s0Kop: string;
   oorzaken: Record<Keuze["oorzaak"], string>;
   oorzaakSub: Record<Keuze["oorzaak"], string>;
-  andersLink: string;
   waterStaatVraag: string;
   waterStaatTip: string;
   /** One line under Ja/Nee on the standing-water cards. */
-  waterStaatSub: Record<Keuze["jaNee"], string>;
   /** Only for a cause that can be repaired: a flood or a fire has nothing to fix. */
   hersteldVraag: Record<HerstelOorzaak, string>;
   hersteldTip: string;
@@ -123,10 +121,8 @@ export interface WaterschadeCopy {
   kleiner: (wat: string) => string;
   groter: (wat: string) => string;
   heleVerdiepingZin: string;
-  weetNiet: string;
   plekken: Record<Keuze["plek"], string>;
   /** Why some storeys are greyed out for this cause. */
-  plekNoot: Partial<Record<Keuze["oorzaak"], string>>;
   omvangVraag: string;
   omvang: Record<Keuze["omvang"], string>;
   /** "How big is that room" (one room) or "those rooms" (more). */
@@ -193,9 +189,7 @@ export const COPY: Copy<WaterschadeCopy> = {
     s0Kop: "Wat is er gebeurd?",
     oorzaken: { lek: "Lek of leiding", overstroming: "Overstroming", dak: "Dak of regen", bluswater: "Bluswater", anders: "Iets anders" },
     oorzaakSub: { lek: "Badkamer, buis, boiler", overstroming: "Kelder of grondwater", dak: "Via dak of gevel", bluswater: "Na een brand", anders: "Vertel het ons straks" },
-    andersLink: "Iets anders gebeurd? →",
     waterStaatVraag: "Staat er nog water?",
-    waterStaatSub: { ja: "Een plas of een laag water", nee: "Weggezogen of opgedroogd" },
     waterStaatTip: "Dan brengen we ook een waterzuiger of pomp mee: eerst het water weg, dan drogen.",
     hersteldVraag: { lek: "Is het lek hersteld?", dak: "Is het dak al hersteld?", anders: "Is de oorzaak hersteld?" },
     hersteldTip: "Drogen heeft pas zin als het water niet meer bijkomt. We helpen u graag met wie u daarvoor belt.",
@@ -239,9 +233,7 @@ export const COPY: Copy<WaterschadeCopy> = {
     kleiner: (wat) => `Iets kleiner dan ${wat}.`,
     groter: (wat) => `Iets groter dan ${wat}.`,
     heleVerdiepingZin: "Geschat voor een hele verdieping — pas aan als het groter of kleiner is.",
-    weetNiet: "Weet ik niet precies — we meten het ter plaatse",
     plekken: { kelder: "Kelder", gelijkvloers: "Gelijkvloers", verdieping: "Verdieping", zolder: "Zolder" },
-    plekNoot: { overstroming: "Bij een overstroming komt het water van onderen binnen.", dak: "Bij een daklek komt het water binnen onder het dak.", bluswater: "Bluswater komt via de ramen binnen, niet in de kelder." },
     omvangVraag: "Hoeveel is er nat?",
     omvang: { verdieping: "Hele verdieping", een: "Eén kamer", twee: "Twee kamers", meer: "Drie of meer" },
     grootteVraag: { een: "Hoe groot is die kamer?", meer: "Hoe groot zijn die kamers?" },
@@ -302,9 +294,7 @@ export const COPY: Copy<WaterschadeCopy> = {
     s0Kop: "Que s'est-il passé ?",
     oorzaken: { lek: "Fuite ou conduite", overstroming: "Inondation", dak: "Toit ou pluie", bluswater: "Eau d'extinction", anders: "Autre chose" },
     oorzaakSub: { lek: "Salle de bain, tuyau, boiler", overstroming: "Cave ou nappe phréatique", dak: "Par le toit ou la façade", bluswater: "Après un incendie", anders: "Expliquez-le-nous ensuite" },
-    andersLink: "Autre chose ? →",
     waterStaatVraag: "Y a-t-il encore de l'eau ?",
-    waterStaatSub: { ja: "Une flaque ou une couche d'eau", nee: "Aspirée ou séchée" },
     waterStaatTip: "Nous apportons alors aussi un aspirateur à eau ou une pompe : d'abord évacuer l'eau, ensuite sécher.",
     hersteldVraag: { lek: "La fuite est-elle réparée ?", dak: "Le toit est-il déjà réparé ?", anders: "La cause est-elle réparée ?" },
     hersteldTip: "Sécher n'a de sens que si l'eau n'arrive plus. Nous vous aidons volontiers à trouver qui appeler.",
@@ -348,9 +338,7 @@ export const COPY: Copy<WaterschadeCopy> = {
     kleiner: (wat) => `Un peu plus petit ${wat.startsWith("deux") ? "que " : "qu'"}${wat}.`,
     groter: (wat) => `Un peu plus grand ${wat.startsWith("deux") ? "que " : "qu'"}${wat}.`,
     heleVerdiepingZin: "Estimé pour un étage entier — ajustez si c'est plus grand ou plus petit.",
-    weetNiet: "Je ne sais pas exactement — nous mesurerons sur place",
     plekken: { kelder: "Cave", gelijkvloers: "Rez-de-chaussée", verdieping: "Étage", zolder: "Grenier" },
-    plekNoot: { overstroming: "Lors d'une inondation, l'eau entre par le bas.", dak: "Avec une fuite de toiture, l'eau entre sous le toit.", bluswater: "L'eau d'extinction entre par les fenêtres, pas dans la cave." },
     omvangVraag: "Quelle surface est mouillée ?",
     omvang: { verdieping: "Tout l'étage", een: "Une pièce", twee: "Deux pièces", meer: "Trois ou plus" },
     grootteVraag: { een: "Quelle taille fait cette pièce ?", meer: "Quelle taille font ces pièces ?" },
@@ -411,9 +399,7 @@ export const COPY: Copy<WaterschadeCopy> = {
     s0Kop: "What happened?",
     oorzaken: { lek: "Leak or pipe", overstroming: "Flooding", dak: "Roof or rain", bluswater: "Firefighting water", anders: "Something else" },
     oorzaakSub: { lek: "Bathroom, pipe, boiler", overstroming: "Basement or groundwater", dak: "Through roof or wall", bluswater: "After a fire", anders: "Tell us later on" },
-    andersLink: "Something else? →",
     waterStaatVraag: "Is there still standing water?",
-    waterStaatSub: { ja: "A puddle or a layer of water", nee: "Vacuumed up or dried" },
     waterStaatTip: "Then we also bring a water vacuum or pump: first the water out, then drying.",
     hersteldVraag: { lek: "Has the leak been fixed?", dak: "Has the roof been repaired?", anders: "Has the cause been fixed?" },
     hersteldTip: "Drying only makes sense once no more water comes in. We're happy to tell you who to call.",
@@ -457,9 +443,7 @@ export const COPY: Copy<WaterschadeCopy> = {
     kleiner: (wat) => `A little smaller than ${wat}.`,
     groter: (wat) => `A little bigger than ${wat}.`,
     heleVerdiepingZin: "Estimated for a whole floor — adjust if it is bigger or smaller.",
-    weetNiet: "Not sure — we measure it on site",
     plekken: { kelder: "Basement", gelijkvloers: "Ground floor", verdieping: "Upper floor", zolder: "Attic" },
-    plekNoot: { overstroming: "In a flood, the water comes in from below.", dak: "With a roof leak, the water comes in under the roof.", bluswater: "Firefighting water comes in through the windows, not in the cellar." },
     omvangVraag: "How much is wet?",
     omvang: { verdieping: "Whole floor", een: "One room", twee: "Two rooms", meer: "Three or more" },
     grootteVraag: { een: "How big is that room?", meer: "How big are those rooms?" },

@@ -2054,6 +2054,13 @@
    de ruimte nodig voor foto-antwoorden en een formulier. */
 @media (max-width:899px){
   .ds-sim[data-soort="water"] .ds-main,.ds-sim[data-soort="keuze"] .ds-main{grid-template-rows:minmax(0,30dvh) minmax(0,1fr)}
+  /* Waterschade: het paneel is zo hoog als de vraag nodig heeft (--ws-inhoud-h, gemeten in
+     WaterschadeAanvraag), het huis krijgt de rest, maar nooit minder dan 30dvh (een lang
+     formulier scrollt dan in het paneel). 32px = padding + gap van .ds-main. Vanaf de tweede
+     vraag zoomt de 3D in op een kamer, die vult elk formaat. Op de eerste vraag staat de straat
+     in beeld, en die is maar ~1,25x zo hoog als breed (--ws-huis-max, regel bij .ds-wsfotos). */
+  .ds-sim[data-soort="water"]{--ws-huis-max:calc(1.25 * (100vw - 24px))}
+  .ds-sim[data-soort="water"] .ds-main{grid-template-rows:minmax(0,1fr) min(var(--ws-inhoud-h,70dvh),calc(70dvh - 32px))}
 }
 .ds-ws{overflow-y:auto;padding-bottom:12px;scrollbar-width:thin}
 .ds-ws .ds-kaart-kop.ds-ws-sub{margin-top:12px}
@@ -2414,6 +2421,57 @@
 .ds-wst button.on .ds-ws-vlek{fill:rgba(138,106,67,.32)}
 .ds-wst button.on .ds-ws-schimmel{opacity:1}
 /* "I see mould" as a switch row. */
+/* ═════ Wat is er nat? — cleaner (04-12-2026) ═════
+   Geen grijze kaarten: een kleine kop op het wit en de keuzes eronder, in de stijl van de
+   verdiepingsrijen (wit, haarlijn, groen als gekozen). */
+.ds-wsnat{display:flex;flex-direction:column;gap:8px}
+.ds-wsnat-kop{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ds-wsnat-kop b{font-size:14.5px;font-weight:800;letter-spacing:-.01em}
+.ds-wsnat-kop span{font-size:12px;color:var(--mid)}
+.ds-wsnat-raster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ds-sim .ds-wsnat-tegel{position:relative;display:flex;align-items:center;gap:10px;min-width:0;padding:10px 12px 10px 10px;border:0;border-radius:14px;background:#fff;color:var(--ink);text-align:left;cursor:pointer;
+  box-shadow:0 0 0 1px #ece3e1,0 6px 16px -14px rgba(60,0,10,.6);transition:box-shadow .15s,transform .15s}
+.ds-sim .ds-wsnat-tegel:hover{transform:translateY(-1px);box-shadow:0 0 0 1px #e0d2cf,0 10px 22px -16px rgba(60,0,10,.55)}
+.ds-sim .ds-wsnat-tegel.on{box-shadow:0 0 0 2px var(--ok),0 8px 20px -14px rgba(19,143,85,.55)}
+/* Het vinkje verschijnt pas als de tegel gekozen is: een leeg vakje kostte de uitleg zijn breedte. */
+.ds-wsnat-tegel .ds-wsrij-box{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;border:2px solid #fff;opacity:0;transform:scale(.6);transition:opacity .15s,transform .2s cubic-bezier(.2,1.5,.4,1)}
+.ds-wsnat-tegel.on .ds-wsrij-box{opacity:1;transform:none}
+.ds-wsnat-tegel.on .ds-wsrij-box{border-color:#fff;background:var(--ok)}
+.ds-wsnat-tegel.on .ds-wsrij-box::after{content:"";width:9px;height:5px;border-left:2.2px solid #fff;border-bottom:2.2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.ds-wsnat-ico{flex:none;width:32px;height:32px;color:var(--ink)}
+.ds-wsnat-ico svg{display:block;width:100%;height:100%}
+.ds-wsnat-tegel.on .w,.ds-wsnat-tegel:hover .w{fill:var(--ws-w)}
+.ds-wsnat-t{min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.ds-wsnat-t b{font-size:14px;font-weight:800;white-space:nowrap}
+.ds-wsnat-t small{margin-top:2px;font-size:11.5px;line-height:1.25;color:var(--mid)}
+/* Sinds wanneer: drie tegels, de gekozen wordt helemaal groen (mockup B, gekozen door Brent
+   04-12-2026). Een balk las als één knop, rondjes en kleurbolletjes waren niet duidelijk. */
+.ds-wsnat-sinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ds-sim .ds-wsnat-sinds button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:62px;padding:10px 6px;border:0;border-radius:14px;background:#fff;color:var(--ink);cursor:pointer;
+  box-shadow:0 0 0 1px #ece3e1,0 6px 16px -14px rgba(60,0,10,.6);transition:background .15s,box-shadow .15s,color .15s,transform .15s}
+.ds-sim .ds-wsnat-sinds button:hover{transform:translateY(-1px);box-shadow:0 0 0 1px #e0d2cf,0 10px 22px -16px rgba(60,0,10,.55)}
+.ds-wsnat-sinds b{font-size:14.5px;font-weight:800;white-space:nowrap}
+.ds-wsnat-sinds small{font-size:11.5px;color:var(--mid);transition:color .15s}
+.ds-sim .ds-wsnat-sinds button.on{background:var(--ok);color:#fff;box-shadow:0 8px 18px -10px rgba(19,143,85,.8)}
+.ds-sim .ds-wsnat-sinds button.on small{color:rgba(255,255,255,.88)}
+.ds-sim .ds-wsnat-sinds button:focus-visible,.ds-sim .ds-wsnat-tegel:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
+.ds-sim .ds-ws-schakel.ds-wsnat-schimmel{margin-top:2px;border-radius:14px;box-shadow:0 0 0 1px #ece3e1}
+.ds-wsnat + .ds-wsnat{margin-top:6px}
+/* ═════ Hoe staat het er nu voor? — één rij per vraag met een schakelaar (mockup B, 04-12-2026) ═════ */
+.ds-wstoe{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:16px;background:#fff;color:var(--ink);
+  box-shadow:0 0 0 1px #ece3e1,0 6px 16px -14px rgba(60,0,10,.6);transition:box-shadow .15s}
+.ds-wstoe.on{box-shadow:0 0 0 2px var(--ok),0 8px 20px -14px rgba(19,143,85,.55)}
+.ds-wstoe-ico{flex:none;width:34px;height:30px;color:var(--ink)}
+.ds-wstoe-ico svg{display:block;width:100%;height:100%;overflow:hidden}
+.ds-wstoe-ico .w{fill:var(--ws-w)}
+.ds-wstoe-q{flex:1;min-width:0;font-size:14.5px;font-weight:800;line-height:1.2;text-wrap:balance}
+.ds-wstoe-sw{flex:none;display:flex;gap:2px;padding:3px;border-radius:999px;background:#f3eeed}
+.ds-sim .ds-wstoe-sw button{padding:7px 11px;border:0;border-radius:999px;background:none;color:var(--mid);font-size:13px;font-weight:700;line-height:1;white-space:nowrap;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+.ds-sim .ds-wstoe-sw button:hover{color:var(--ink)}
+.ds-sim .ds-wstoe-sw button.on{background:var(--ok);color:#fff;box-shadow:0 4px 10px -6px rgba(19,143,85,.8)}
+.ds-sim .ds-wstoe-sw button:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
+.ds-ws-tip.ds-wstoe-tip{margin:-2px 0 0;padding:8px 11px;font-size:12px}
+@media (max-width:420px){.ds-sim .ds-wstoe-sw button{padding:7px 9px}.ds-wstoe-ico{width:30px;height:26px}}
 .ds-sim .ds-ws-schakel{display:flex;align-items:center;gap:12px;width:100%;margin-top:8px;padding:10px 12px;border:0;border-radius:14px;background:#fff;color:var(--ink);text-align:left;cursor:pointer;box-shadow:0 1px 0 var(--wl)}
 .ds-ws-schakel .ds-wst-ico{width:34px;height:34px}
 .ds-ws-schakel .ds-wst-t b{font-size:13.5px}
@@ -2523,30 +2581,58 @@
 .ds-foot .ds-next,.ds-foot:has(.ds-bar) .ds-next{padding:10px 18px;font-size:14px}
 @media (max-width:899px){.ds-foot .ds-next,.ds-foot:has(.ds-bar) .ds-next{padding:9px 15px;font-size:13.5px}}
 
-/* Wat is er gebeurd? — exact de woningkaart van het herontwerp: foto boven, een voetje in
-   gebroken wit met de naam, het vinkje pas als er gekozen is. Desktop onder elkaar en
-   samen de hoogte van het paneel; gsm 2x2, zodat de hele foto erop staat. */
-.ds-wskeuze{flex:1;min-height:0;display:flex;flex-direction:column}
-.ds-wsfotos{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(4,minmax(0,1fr));gap:10px}
-.ds-sim .ds-wsfoto{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;overflow:hidden;padding:0;border:0;border-radius:16px;background:#fff;color:var(--ink);text-align:left;cursor:pointer;
-  box-shadow:0 0 0 1px #ece3e1,0 10px 24px -20px rgba(60,0,10,.6);transition:box-shadow .15s,transform .15s}
-.ds-sim .ds-wsfoto:hover{box-shadow:0 0 0 1px #e0d2cf,0 14px 28px -18px rgba(60,0,10,.5)}
-.ds-wsfoto img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center 50%}
-.ds-wsfoto span{display:block;padding:10px 13px 12px;background:var(--p-vlak)}
-.ds-wsfoto b{display:block;font-size:15px;font-weight:800;color:var(--ink)}
-/* Alleen de naam, zoals de woningkaart: het bijschrift staat in de markup maar niet in beeld. */
-.ds-wsfoto small{display:none}
+/* Wat is er gebeurd? — zoals de woningkaarten (04-12-2026): de foto vult de hele kaart,
+   de naam staat er in wit op, met een donkere waas links zodat hij leesbaar blijft op elke
+   foto. Rechtsonder een open bolletje dat zegt "kies mij"; gekozen wordt het groen met een
+   vinkje en krijgt de kaart een groene rand. Desktop en gsm: onder elkaar, samen de hoogte
+   van het paneel, met een ondergrens zodat een kaart nooit een strookje wordt. */
+.ds-wsfotos{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(96px,1fr);gap:10px}
+.ds-sim .ds-wsfoto{position:relative;display:block;min-height:0;overflow:hidden;isolation:isolate;padding:0;border:0;border-radius:18px;background:#2a1a17;color:#fff;text-align:left;cursor:pointer;
+  box-shadow:0 10px 24px -18px rgba(40,0,8,.7);transition:box-shadow .18s,transform .18s}
+.ds-wsfoto img{position:absolute;inset:0;z-index:-2;display:block;width:100%;height:100%;object-fit:cover;object-position:center 55%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.ds-wsfoto::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(18,8,6,.72) 0%,rgba(18,8,6,.38) 42%,rgba(18,8,6,0) 70%),linear-gradient(0deg,rgba(18,8,6,.35),rgba(18,8,6,0) 45%)}
+.ds-wsfoto-t{position:absolute;left:clamp(14px,2.2vw,22px);bottom:clamp(12px,2vw,18px);right:64px;display:flex;flex-direction:column;gap:3px;text-shadow:0 1px 12px rgba(0,0,0,.45)}
+.ds-wsfoto-t b{font-size:clamp(19px,2.1vw,24px);font-weight:800;line-height:1.05;letter-spacing:-.01em;color:#fff}
+.ds-wsfoto-t small{display:block;font-size:13.5px;font-weight:500;line-height:1.25;color:rgba(255,255,255,.88)}
+.ds-wsfoto-bol{position:absolute;right:clamp(12px,1.8vw,18px);bottom:clamp(12px,1.8vw,18px);width:30px;height:30px;border-radius:50%;box-sizing:border-box;
+  border:2.5px solid rgba(255,255,255,.92);background:rgba(255,255,255,.08) center/14px no-repeat;box-shadow:0 2px 10px rgba(0,0,0,.25);transition:background-color .18s,border-color .18s,transform .18s}
+@media (hover:hover){
+  .ds-sim .ds-wsfoto:hover{box-shadow:0 14px 30px -16px rgba(40,0,8,.75)}
+  .ds-wsfoto:hover img{transform:scale(1.035)}
+  .ds-wsfoto:hover .ds-wsfoto-bol{background-color:rgba(255,255,255,.22)}
+}
+.ds-sim .ds-wsfoto:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+.ds-sim .ds-wsfoto.on{box-shadow:0 0 0 3px var(--ok),0 12px 26px -14px rgba(19,143,85,.6)}
+.ds-wsfoto.on .ds-wsfoto-bol{border-color:#fff;transform:scale(1.06);
+  background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5'/%3E%3C/svg%3E") center/14px no-repeat}
 /* De eerste vraag begint wat lager, zoals stap 1 van de droogsimulator. */
 @media (min-width:900px){.ds-body.ds-ws:has(.ds-wsfotos){padding-top:clamp(8px,3.5dvh,40px)}}
-.ds-sim .ds-wsfoto.on{box-shadow:0 0 0 2px var(--ok),0 8px 20px -14px rgba(19,143,85,.55)}
-.ds-wsfoto.on::after{content:"";position:absolute;z-index:2;top:10px;right:10px;width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-sizing:border-box;box-shadow:none;
-  background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5'/%3E%3C/svg%3E") center/12px no-repeat}
+/* Gsm: 2x2 zoals voorheen. De kaart is smal, dus de waas komt van onder in plaats van links,
+   de naam staat onderaan over de volle breedte en het bolletje rechtsboven. */
 @media (max-width:899px){
-  .ds-wsfotos{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:8px}
-  .ds-wsfoto span{padding:7px 10px 9px}
-  .ds-wsfoto b{font-size:13.5px;line-height:1.15}
-  .ds-wsfoto.on::after{top:8px;right:8px;width:19px;height:19px}
+  /* Het paneel is op gsm elke stap even hoog (--ds-panel-h). Op deze stap vulden de foto's die
+     hoogte op en werd het wit te hoog: hier krimpt het paneel tot de kaarten, en krijgt het huis
+     de rest.
+     Het paneel is een size-container (de andere stappen krimpen via zijn hoogte), dus 'auto'
+     geeft 0: de hoogte is twee kaartrijen + 8px tussenruimte + 117px voor de vraag en de
+     knoppen (gemeten 04-12-2026).
+     Maar het huis mag niet hoger worden dan zijn scène (op gsm ~1,25x de breedte, zie --ws-huis-max): op een lang scherm gaf dat grijze stroken boven en onder het huis. Dan
+     gaat de extra hoogte naar het paneel en worden de kaarten groter. 32px = padding + gap
+     van .ds-main, 24px = zijn zijpadding. */
+  .ds-sim{--ws-kaart:clamp(88px,12.5dvh,108px)}
+  .ds-main:has(.ds-wsfotos),.ds-sim[data-stap] .ds-main:has(.ds-wsfotos){
+    grid-template-rows:minmax(0,1fr) max(calc(2 * var(--ws-kaart) + 125px),calc(100dvh - 32px - var(--ws-huis-max,calc(1.25 * (100vw - 24px)))))}
+  .ds-wsfotos{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(var(--ws-kaart),1fr);gap:8px}
+  .ds-sim .ds-wsfoto{border-radius:16px}
+  .ds-wsfoto::before{background:linear-gradient(0deg,rgba(18,8,6,.78) 0%,rgba(18,8,6,.42) 38%,rgba(18,8,6,0) 68%)}
+  .ds-wsfoto-t{left:11px;right:11px;bottom:10px;gap:2px}
+  .ds-wsfoto-t b{font-size:16.5px;line-height:1.1}
+  .ds-wsfoto-t small{font-size:11.5px;line-height:1.2}
+  .ds-wsfoto-bol{top:9px;right:9px;bottom:auto;width:24px;height:24px;border-width:2px}
+  .ds-wsfoto.on .ds-wsfoto-bol{background-size:12px}
 }
+@media (prefers-reduced-motion:reduce){.ds-wsfoto img,.ds-wsfoto-bol{transition:none}.ds-wsfoto:hover img{transform:none}}
 
 /* ═════ Waar is het nat? — rijen met een pictogram (ontwerp B1, 01-12-2026) ═════
    Eén vraag per scherm. Elke keuze is een witte rij zoals de woningkaart: een pictogram
@@ -2581,9 +2667,6 @@
 .ds-ws .wl{stroke:var(--ws-w)}
 .ds-ws .vol{fill:currentColor;stroke:none}
 /* waarom een verdieping ontbreekt */
-.ds-wsrij-noot{display:flex;gap:10px;align-items:flex-start;margin:0;padding:11px 13px;border-radius:14px;background:var(--p-vlak);font-size:12.5px;line-height:1.4;color:var(--mid)}
-.ds-wsrij-noot svg{flex:none;width:18px;height:18px;margin-top:1px;fill:none;stroke:var(--ws-w);stroke-width:1.8;stroke-linecap:round}
-.ds-wsrij-noot svg .vol{fill:var(--ws-w)}
 @media (max-width:899px){
   .ds-wsrijen{gap:7px}
   .ds-sim .ds-wsrij,.ds-sim .ds-wsrij-knop{gap:12px;padding:9px 12px 9px 10px}
@@ -2640,17 +2723,21 @@
 .ds-wsm2-schuif input{position:absolute;top:0;left:-8px;width:calc(100% + 16px);height:100%;margin:0;opacity:0;cursor:grab}
 .ds-wsm2-schuif input:active{cursor:grabbing}
 .ds-wsm2-schuif:has(input:focus-visible) .ds-wsm2-bol{box-shadow:0 0 0 3px var(--kl),0 0 0 8px rgba(20,20,20,.14),0 4px 12px rgba(0,0,0,.22)}
-.ds-wsm2-ijk{position:relative;height:46px;margin:2px 13px 0}
-.ds-sim .ds-wsm2-ijk button{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 6px;border:0;border-radius:10px;background:none;
-  color:#a39b9b;font-size:10.5px;font-weight:700;line-height:1.1;white-space:nowrap;cursor:pointer;transition:color .2s,background .2s}
-.ds-sim .ds-wsm2-ijk button.voorbij{color:var(--mid)}
-.ds-sim .ds-wsm2-ijk button:hover{background:#fff;color:var(--ink)}
-.ds-sim .ds-wsm2-ijk button.dicht{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.ds-wsm2-ijk svg{width:24px;height:20px}
-.ds-wsm2 .ds-wsanders{margin-top:8px}
+/* Gsm: "Hoeveel is er nat?" moet zonder scrollen passen (Brent 04-12-2026). De vraag en het
+   getal staan naast elkaar, de kamertegels en de rij "Hele verdieping" zijn lager. */
 @media (max-width:899px){
-  .ds-sim .ds-wsaantal button{padding:9px 4px 8px}
-  .ds-wsaantal b{font-size:21px}
-  .ds-wsm2-waarde b{font-size:32px}
-  .ds-wsm2-vgl{margin-bottom:10px}
+  .ds-sim .ds-wsaantal button{padding:7px 4px 6px;gap:1px}
+  .ds-wsaantal-kam{height:10px;margin-bottom:3px}
+  .ds-wsaantal b{font-size:19px;line-height:1.1}
+  .ds-sim .ds-wshel{margin-top:6px;padding:6px 12px 6px 10px}
+  .ds-wshel .ds-wsrij-ico{width:32px;height:28px}
+  .ds-wsm2{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px}
+  .ds-wsm2 > .ds-kaart-kop{margin-bottom:0}
+  .ds-wsm2-waarde{margin:0;gap:4px}
+  .ds-wsm2-waarde .pm{font-size:17px}
+  .ds-wsm2-waarde b{font-size:26px}
+  .ds-wsm2-waarde > span:not(.pm){font-size:13px}
+  .ds-wsm2-waarde em{margin-left:4px;padding:3px 7px;font-size:10px}
+  .ds-wsm2-vgl,.ds-wsm2-schuif{grid-column:1 / -1}
+  .ds-wsm2-vgl{margin:4px 2px 6px;min-height:0}
 }
