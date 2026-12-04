@@ -48,12 +48,15 @@ import { HerstelIcoon, HoeveelIcoon, MeubelIcoon, NatIcoon, PlekIcoon, SchimmelI
 
 /*
   One question per screen: the cause, which storey, how much, how it stands now (water,
-  repair), what is wet, then address and contact. Screen 7 is the thank-you.
+  repair), what is wet, then the drying plan with a short request form. Screen 6 is the thank-you.
+  The last screen used to be two (address + delivery + insurance + power + photos, then contact):
+  now only what we need to call back is asked; the rest sits behind "Nog iets toevoegen?"
+  (Brent 04-12-2026: show the solution, then a simple request).
 */
-type Scherm = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
-const AANTAL_SCHERMEN = 7;
-const LAATSTE_VRAAG = 6;
-const KLAAR = 7;
+type Scherm = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+const AANTAL_SCHERMEN = 6;
+const LAATSTE_VRAAG = 5;
+const KLAAR = 6;
 
 const LEEG: Antwoorden = {
   oorzaak: null,
@@ -168,16 +171,16 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
     (e: ChangeEvent<HTMLInputElement>) => zet(k, masker ? masker(e.target.value) : e.target.value);
 
   /* Per scherm wat minstens nodig is om verder te mogen. */
-  const klaar: Record<Exclude<Scherm, 7>, boolean> = {
+  const klaar: Record<Exclude<Scherm, 6>, boolean> = {
     0: !!a.oorzaak,
     1: a.plekken.length > 0,
     // With the attic wet, first what kind of attic: that decides whether rooms can be counted.
     2: !!a.omvang && a.m2 !== null && (!a.plekken.includes("zolder") || a.zolder === "open" || (a.zolder === "ingericht" && !!a.zolderKamers)),
     3: !!a.waterStaat && (!heeftHerstel(a.oorzaak) || !!a.hersteld),
     4: a.nat.length > 0 && !!a.sinds,
-    5: a.postcode.trim().length > 3 && a.gemeente.trim().length > 1 && !!a.levering && !!a.verzekering && !!a.stroom,
     // Telefoon is hier verplicht: bij waterschade bellen we terug. Mail eist het portaal.
-    6: a.voornaam.trim().length > 1 && a.achternaam.trim().length > 1 && a.telefoon.replace(/\D/g, "").length >= 9 && isValidEmail(a.email),
+    5: a.postcode.trim().length > 3 && a.gemeente.trim().length > 1
+      && a.voornaam.trim().length > 1 && a.achternaam.trim().length > 1 && a.telefoon.replace(/\D/g, "").length >= 9 && isValidEmail(a.email),
   };
 
   const fotosErbij = (e: ChangeEvent<HTMLInputElement>) => {
@@ -549,78 +552,67 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
 
         {scherm === 5 && (
           <>
-            {/* While the house shows the drying: what goes in, and play it again. */}
-            {droogplan && (
-              <div className="ds-kaart ds-wsaanpak">
-                <div className="ds-kaart-kop ds-kaart-kop--rij">
-                  {t.aanpakKop}
-                  {onFilmOpnieuw && (
-                    <button type="button" className="ds-wsaanpak-opnieuw" onClick={onFilmOpnieuw}>
-                      <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4M2.5 2.5v3h3" /></svg>
-                      {t.aanpakOpnieuw}
-                    </button>
-                  )}
-                </div>
-                <ul>
-                  {droogplan.pomp && <li><i className="ds-l-pomp" />{t.aanpakPomp}</li>}
-                  {droogplan.drogers > 0 && <li><i className="ds-l-droger" />{t.aanpakDrogers(droogplan.drogers)}</li>}
-                  {droogplan.ventilatoren > 0 && <li><i className="ds-l-fan" />{t.aanpakVentilatoren(droogplan.ventilatoren)}</li>}
-                  {a.schimmel && <li><i className="ds-l-schimmel" />{t.aanpakSchimmel}</li>}
-                </ul>
-                <p>{t.aanpakNoot}</p>
+            {/* The solution first: what the film just put in the house, as a plan the visitor gets. */}
+            <div className="ds-kaart ds-wsplan">
+              <div className="ds-wsplan-kop">
+                <b>{t.planKop}</b>
+                {onFilmOpnieuw && (
+                  <button type="button" className="ds-wsaanpak-opnieuw" onClick={onFilmOpnieuw}>
+                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4M2.5 2.5v3h3" /></svg>
+                    {t.aanpakOpnieuw}
+                  </button>
+                )}
               </div>
-            )}
-            <h2>{t.s2Kop}</h2>
-            <div className="ds-kaart ds-ws-velden">
-              {veld(t.straat, <input value={a.straat} onChange={tekst("straat")} autoComplete="address-line1" />, true)}
-              {veld(t.nr, <input value={a.nr} onChange={tekst("nr")} inputMode="text" />)}
+              {droogplan && (
+                <ul className="ds-wsplan-lijst">
+                  {droogplan.pomp && <li><i className="ds-l-pomp" />{t.planPomp}</li>}
+                  {droogplan.drogers > 0 && <li><i className="ds-l-droger" /><b>{droogplan.drogers}</b>{t.aanpakDrogers(droogplan.drogers).replace(/^\d+\s*/, "")}</li>}
+                  {droogplan.ventilatoren > 0 && <li><i className="ds-l-fan" /><b>{droogplan.ventilatoren}</b>{t.aanpakVentilatoren(droogplan.ventilatoren).replace(/^\d+\s*/, "")}</li>}
+                  {a.schimmel && <li><i className="ds-l-schimmel" />{t.planSchimmel}</li>}
+                </ul>
+              )}
+              <p>{t.planNoot}</p>
+            </div>
+
+            <h2>{t.aanvraagKop}</h2>
+            <p className="ds-sub">{t.s3Sub}</p>
+            <div className="ds-ws-velden ds-ws-velden--kort">
+              {veld(t.voornaam, <input value={a.voornaam} onChange={tekst("voornaam")} autoComplete="given-name" />)}
+              {veld(t.achternaam, <input value={a.achternaam} onChange={tekst("achternaam")} autoComplete="family-name" />)}
+              {veld(t.telefoon, <input value={a.telefoon} onChange={tekst("telefoon", maskPhone)} inputMode="tel" autoComplete="tel" />, true)}
+              {veld(t.email, <input value={a.email} onChange={tekst("email", maskEmail)} inputMode="email" autoComplete="email" />, true)}
               {veld(t.postcode, <input value={a.postcode} onChange={tekst("postcode")} inputMode="numeric" autoComplete="postal-code" />)}
-              {veld(t.gemeente, <input value={a.gemeente} onChange={tekst("gemeente")} autoComplete="address-level2" />, true)}
+              {veld(t.gemeente, <input value={a.gemeente} onChange={tekst("gemeente")} autoComplete="address-level2" />)}
             </div>
-            <div className="ds-kaart">
-              <div className="ds-kaart-kop">{t.leveringVraag}</div>
+
+            {/* Everything the team can also ask on the phone: there, not in the way. */}
+            <details className="ds-ws-meer">
+              <summary>{t.meerToevoegen}</summary>
+              <div className="ds-ws-velden">
+                {veld(t.straat, <input value={a.straat} onChange={tekst("straat")} autoComplete="address-line1" />)}
+                {veld(t.nr, <input value={a.nr} onChange={tekst("nr")} inputMode="text" />)}
+              </div>
+              <div className="ds-kaart-kop ds-ws-sub">{t.wanneerKort}</div>
               {keuzes(t.leveringOpties, a.levering, (k) => zet("levering", k), t.leveringVraag)}
-            </div>
-            <div className="ds-kaart">
-              <div className="ds-kaart-kop">{t.verzekeringVraag}</div>
+              <div className="ds-kaart-kop ds-ws-sub">{t.verzekeringVraag}</div>
               {keuzes(t.verzekeringOpties, a.verzekering, (k) => zet("verzekering", k), t.verzekeringVraag)}
               {a.verzekering === "ja" && (
                 <div className="ds-ws-velden ds-ws-velden--los">{veld(t.dossier, <input value={a.dossier} onChange={tekst("dossier")} />, true)}</div>
               )}
-              <p className="ds-ws-noot">{t.rapportNoot}</p>
-            </div>
-            <div className="ds-kaart ds-ws-rij ds-ws-rij--stapel">
-              <b>{t.stroomVraag}</b>
-              {keuzes(t.jaNeeWeet, a.stroom, (k) => zet("stroom", k), t.stroomVraag)}
-            </div>
-            <div className="ds-kaart">
-              <div className="ds-kaart-kop ds-kaart-kop--rij">{t.fotosVraag}<span>{t.optioneel}</span></div>
+              <div className="ds-kaart-kop ds-ws-sub">{t.fotosVraag}</div>
               <label className="ds-ws-upload">
                 <input type="file" accept="image/*,application/pdf" multiple onChange={fotosErbij} />
                 {fotos.length ? t.fotosGekozen(fotos.length) : t.fotosKies}
               </label>
               {geweigerd.length > 0 && <p className="ds-ws-noot">{t.fotosGeweigerd(geweigerd.join(", "))}</p>}
-            </div>
-          </>
-        )}
-
-        {scherm === 6 && (
-          <>
-            <h2>{t.s3Kop}</h2>
-            <p className="ds-sub">{t.s3Sub}</p>
-            <div className="ds-kaart ds-ws-velden">
-              {veld(t.voornaam, <input value={a.voornaam} onChange={tekst("voornaam")} autoComplete="given-name" />)}
-              {veld(t.achternaam, <input value={a.achternaam} onChange={tekst("achternaam")} autoComplete="family-name" />)}
-              {veld(t.telefoon, <input value={a.telefoon} onChange={tekst("telefoon", maskPhone)} inputMode="tel" autoComplete="tel" />, true)}
-              {veld(t.email, <input value={a.email} onChange={tekst("email", maskEmail)} inputMode="email" autoComplete="email" />, true)}
-            </div>
-            <div className="ds-kaart">
-              {keuzes(t.klantOpties, a.klant, (k) => zet("klant", k), t.klantOpties.particulier)}
+              <button type="button" role="checkbox" aria-checked={a.klant === "bedrijf"} className={`ds-ws-check${a.klant === "bedrijf" ? " on" : ""}`} onClick={() => zet("klant", a.klant === "bedrijf" ? "particulier" : "bedrijf")}>
+                <span className="cb" aria-hidden="true">✓</span>{t.klantOpties.bedrijf}
+              </button>
               {a.klant === "bedrijf" && <div className="ds-ws-velden ds-ws-velden--los">{veld(t.btw, <input value={a.btw} onChange={tekst("btw")} />, true)}</div>}
-            </div>
-            <div className="ds-kaart ds-ws-velden">
-              {veld(t.opmerking, <textarea rows={2} value={a.opmerking} onChange={(e) => zet("opmerking", e.target.value)} />, true)}
-            </div>
+              <div className="ds-ws-velden ds-ws-velden--los">
+                {veld(t.opmerking, <textarea rows={2} value={a.opmerking} onChange={(e) => zet("opmerking", e.target.value)} />, true)}
+              </div>
+            </details>
             {/* Honeypot: mensen zien dit veld niet, bots vullen het in (zie api/contact.ts). */}
             <input className="ds-ws-hp" tabIndex={-1} autoComplete="off" aria-hidden="true" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
           </>

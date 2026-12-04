@@ -2662,3 +2662,21 @@
   .ds-wsm2-waarde b{font-size:32px}
   .ds-wsm2-vgl{margin-bottom:10px}
 }
+
+/* The last screen (04-12-2026): the drying plan as the answer, then a short request form. */
+.ds-wsplan{background:#fff;box-shadow:0 0 0 1px #ece3e1}
+.ds-wsplan-kop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.ds-wsplan-kop b{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.ds-wsplan-lijst{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ds-wsplan-lijst li{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:99px;background:var(--p-vlak);font-size:14px;font-weight:600;color:var(--ink)}
+.ds-wsplan-lijst li b{font-size:16px;font-weight:800;margin-right:-3px}
+.ds-wsplan-lijst li i{flex:none;display:inline-block;width:11px;height:11px;border-radius:3px}
+.ds-wsplan p{margin:10px 0 0;font-size:12.5px;line-height:1.4;color:var(--mid)}
+.ds-ws-velden--kort{margin-bottom:4px}
+.ds-ws-meer{margin-top:10px;border-top:1px solid #efe4e1;padding-top:6px}
+.ds-ws-meer summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-size:13.5px;font-weight:600;color:var(--mid)}
+.ds-ws-meer summary::-webkit-details-marker{display:none}
+.ds-ws-meer summary::before{content:"+";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--p-vlak);font-weight:800;color:var(--ink)}
+.ds-ws-meer[open] summary::before{content:"−"}
+.ds-ws-meer[open] summary{color:var(--ink)}
+.ds-ws-meer .ds-ws-upload{margin-top:2px}

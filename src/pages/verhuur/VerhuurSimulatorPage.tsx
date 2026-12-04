@@ -213,7 +213,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   const [ws, setWs] = useState<Pick<WsAntwoorden, "plekken" | "nat" | "oorzaak" | "hersteld" | "waterStaat" | "omvang" | "grootte" | "kamers" | "m2" | "m2Gezet" | "zolder" | "zolderKamers" | "schimmel" | "sinds"> | null>(null);
   /** Telt op bij "naar het begin" na een verstuurde aanvraag: de aanvraag begint dan opnieuw. */
   const [wsRonde, setWsRonde] = useState(0);
-  /** Het scherm van de aanvraag: vanaf het adres (5) speelt de droogfilm in het huis. */
+  /** Het scherm van de aanvraag: vanaf het droogplan (5) speelt de droogfilm in het huis. */
   const [wsScherm, setWsScherm] = useState(0);
   /** De ronde van de droogfilm: "opnieuw afspelen" telt op, en de film begint van voren. */
   const [wsFilm, setWsFilm] = useState(1);

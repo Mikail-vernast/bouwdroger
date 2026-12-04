@@ -170,6 +170,14 @@ export interface WaterschadeCopy {
   fotosGeweigerd: (namen: string) => string;
   s3Kop: string;
   s3Sub: string;
+  /** The last screen: the drying plan from the film, then a short request form. */
+  planKop: string;
+  planPomp: string;
+  planSchimmel: string;
+  planNoot: string;
+  aanvraagKop: string;
+  meerToevoegen: string;
+  wanneerKort: string;
   voornaam: string;
   achternaam: string;
   telefoon: string;
@@ -283,6 +291,13 @@ export const COPY: Copy<WaterschadeCopy> = {
     fotosGeweigerd: (namen) => `Niet toegevoegd (te groot of geen foto): ${namen}`,
     s3Kop: "Hoe bereiken we u?",
     s3Sub: "We bellen u terug om de levering af te spreken.",
+    planKop: "Uw droogplan",
+    planPomp: "Waterzuiger",
+    planSchimmel: "Ontschimmeling",
+    planNoot: "Geleverd en geplaatst binnen 24 uur. De technieker stelt het ter plaatse bij.",
+    aanvraagKop: "Vraag het aan",
+    meerToevoegen: "Nog iets toevoegen? Adres, foto's, verzekering",
+    wanneerKort: "Wanneer?",
     voornaam: "Voornaam",
     achternaam: "Achternaam",
     telefoon: "Telefoon",
@@ -394,6 +409,13 @@ export const COPY: Copy<WaterschadeCopy> = {
     fotosGeweigerd: (namen) => `Non ajouté (trop lourd ou pas une photo) : ${namen}`,
     s3Kop: "Comment vous joindre ?",
     s3Sub: "Nous vous rappelons pour convenir de la livraison.",
+    planKop: "Votre plan de séchage",
+    planPomp: "Aspirateur à eau",
+    planSchimmel: "Traitement anti-moisissure",
+    planNoot: "Livré et installé sous 24 heures. Le technicien l’ajuste sur place.",
+    aanvraagKop: "Faites votre demande",
+    meerToevoegen: "Autre chose ? Adresse, photos, assurance",
+    wanneerKort: "Quand ?",
     voornaam: "Prénom",
     achternaam: "Nom",
     telefoon: "Téléphone",
@@ -505,6 +527,13 @@ export const COPY: Copy<WaterschadeCopy> = {
     fotosGeweigerd: (namen) => `Not added (too large or not a photo): ${namen}`,
     s3Kop: "How can we reach you?",
     s3Sub: "We'll call you back to arrange the delivery.",
+    planKop: "Your drying plan",
+    planPomp: "Water vacuum",
+    planSchimmel: "Mould treatment",
+    planNoot: "Delivered and installed within 24 hours. The technician fine-tunes it on site.",
+    aanvraagKop: "Request it",
+    meerToevoegen: "Anything else? Address, photos, insurance",
+    wanneerKort: "When?",
     voornaam: "First name",
     achternaam: "Last name",
     telefoon: "Phone",
