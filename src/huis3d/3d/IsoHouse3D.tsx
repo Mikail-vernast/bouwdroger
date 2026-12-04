@@ -1596,7 +1596,7 @@ function Scene(props: SceneProps) {
           <Suspense fallback={null}>
             <Straat3D
               woning={st.woning} w={st.w} l={st.l} lagen={st.lagen} periode={st.periode} doel={straatMaat(budget3D(), GSM)}
-              open={openStand} snede={yfAct + HC} plafond={Math.max(yfAct, SLAB) + H} vloer={yfAct} zicht={{ get current() { return st.zicht.current * straatHoek.current; } }} orde={straten.length - 1 - i} onKlaar={() => straatKlaar(st.sleutel)} onScherp={() => setScherpe(st.sleutel)} hoek={hoek} gaten={gaten}
+              open={openStand} snede={yfAct + HC} plafond={Math.max(yfAct, SLAB) + H} vloer={yfAct} doorsnede={act <= 0 ? 1 : act === 1 && act < lagen ? 2 : 0} doorsnedeNodig={open} zicht={{ get current() { return st.zicht.current * straatHoek.current; } }} orde={straten.length - 1 - i} onKlaar={() => straatKlaar(st.sleutel)} onScherp={() => setScherpe(st.sleutel)} hoek={hoek} gaten={gaten}
             />
           </Suspense>
         </StraatVangnet>

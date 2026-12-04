@@ -52,6 +52,13 @@ interface Props {
   plafond?: number;
   /** Floor of the open storey. */
   vloer?: number;
+  /**
+   * The cut street for the open storey (1 = ground floor, 2 = first floor, 0 = none): the
+   * neighbours cut flat at its ceiling, blended in as the house opens. Loaded once the house
+   * opens (`doorsnedeNodig`); without the picture the whole street stays.
+   */
+  doorsnede?: number;
+  doorsnedeNodig?: boolean;
   /** 1 .. 0 while an older street picture fades out over its successor (another width). */
   zicht?: { current: number };
   /** 0 = the newest street; an older one is drawn over it while it fades. */
@@ -250,7 +257,7 @@ export default function Straat3D(props: Props) {
   return <StraatBeeld {...props} mini={mini.tex} />;
 }
 
-function StraatBeeld({ woning, w, l, lagen, periode, doel, open, snede = 0, plafond = snede + 1.5, vloer = snede - 1.1, zicht = HEEL, orde = 0, onKlaar, onScherp, hoek, gaten, mini }: Props & { mini: [Texture, Texture] }) {
+function StraatBeeld({ woning, w, l, lagen, periode, doel, open, snede = 0, plafond = snede + 1.5, vloer = snede - 1.1, zicht = HEEL, orde = 0, onKlaar, onScherp, hoek, gaten, mini, doorsnede = 0, doorsnedeNodig = false }: Props & { mini: [Texture, Texture] }) {
   const [scherp, setScherp] = useState<[Texture, Texture] | null>(null);
   const klaar = useRef(onKlaar);
   klaar.current = onKlaar;
@@ -303,6 +310,28 @@ function StraatBeeld({ woning, w, l, lagen, periode, doel, open, snede = 0, plaf
 
   const [achterTex, voorTex] = scherp ?? mini;
 
+  // The cut street (see `doorsnede`): fetched the first time the house opens on that storey, kept
+  // while the street stays. A missing picture (not rendered yet for this street) just leaves it out.
+  const [cut, setCut] = useState<{ n: number; tex: [Texture, Texture] } | null>(null);
+  const cutWil = doorsnede > 0 && doorsnedeNodig && woning !== "appartement";
+  useEffect(() => {
+    if (!cutWil || cut?.n === doorsnede) return;
+    let weg = false;
+    const maat = doel === "mini" ? "klein" : doel;
+    Promise.all(straatBeelden(woning, w, maat, lagen, periode, doorsnede).map(laadScherp)).then(
+      (t) => {
+        if (weg) return t.forEach((x) => x.dispose());
+        t.forEach(zetKleur);
+        t.forEach((x) => gl.initTexture(x));
+        setCut({ n: doorsnede, tex: [t[0], t[1]] });
+      },
+      () => meld("straat", `doorsnede ${doorsnede} ontbreekt`),
+    );
+    return () => { weg = true; };
+  }, [cutWil, cut, doorsnede, woning, w, lagen, periode, doel, gl]);
+  useEffect(() => () => cut?.tex.forEach((t) => t.dispose()), [cut]);
+  const cutRef = useRef<{ achter: Mesh | null; voor: Mesh | null }>({ achter: null, voor: null });
+
   // The render is centred on this ground point (straat.py: DOEL).
   const midden = useMemo(() => new Vector3(w / 2, 0, l / 2 + 3), [w, l]);
   const achter = useMemo(() => spiegel(midden.clone().addScaledVector(KIJK, -40), hoek, w, l), [midden, hoek, w, l]);
@@ -334,8 +363,16 @@ function StraatBeeld({ woning, w, l, lagen, periode, doel, open, snede = 0, plaf
   }, [voorU, snede, plafond, vloer, woning, w, l, hoek, invalidate]);
 
   useFrame(() => {
+    // How far the cut street is blended in: with the house's lid, so the neighbours lose their
+    // upper floors and roofs together with it. Only for the storey it was cut for.
+    const k = cut && cut.n === doorsnede ? open.current : 0;
     const m = voorRef.current?.material as MeshBasicMaterial | undefined;
-    if (m) m.opacity = zicht.current;
+    if (m) m.opacity = zicht.current * (1 - k);
+    const ca = cutRef.current.achter, cv = cutRef.current.voor;
+    if (ca) { (ca.material as MeshBasicMaterial).opacity = zicht.current * k; ca.visible = k > 0.002; }
+    if (cv) { (cv.material as MeshBasicMaterial).opacity = zicht.current * k; cv.visible = k > 0.002; }
+    const gm = grondRef.current?.material as MeshBasicMaterial | undefined;
+    if (gm) { const t = k > 0.5 && cut ? cut.tex[0] : achterTex; if (gm.map !== t) { gm.map = t; gm.needsUpdate = true; } }
     // Over the opened cellar the cut test stays off: the pit is the cellar itself, so all it
     // holds (the car, the shrubs, the lamp post) stands in front of it. The ceiling tests stay on:
     // they fade only what rises above the ground floor's ceiling, or a neighbour in the way.
@@ -354,6 +391,12 @@ function StraatBeeld({ woning, w, l, lagen, periode, doel, open, snede = 0, plaf
         <planeGeometry args={[BREED, HOOG]} />
         <meshBasicMaterial map={achterTex} transparent depthWrite={false} toneMapped={false} side={DoubleSide} />
       </mesh>
+      {cut && (
+        <mesh ref={(o) => { cutRef.current.achter = o; }} position={achter.pos} quaternion={achter.stand} scale={[achter.gespiegeld ? -1 : 1, 1, 1]} renderOrder={-11 + orde} visible={false}>
+          <planeGeometry args={[BREED, HOOG]} />
+          <meshBasicMaterial map={cut.tex[0]} transparent opacity={0} depthWrite={false} toneMapped={false} side={DoubleSide} />
+        </mesh>
+      )}
       {grond && (
         // It casts the sun's shadow into the pit: the edge of the ground over the cellar is what makes it read as below ground.
         <mesh ref={grondRef} geometry={grond} visible={false} castShadow>
@@ -365,6 +408,12 @@ function StraatBeeld({ woning, w, l, lagen, periode, doel, open, snede = 0, plaf
         <planeGeometry args={[BREED, HOOG]} />
         <meshBasicMaterial map={voorTex} transparent depthTest={false} depthWrite={false} toneMapped={false} side={DoubleSide} onBeforeCompile={voorCompile} />
       </mesh>
+      {cut && (
+        <mesh ref={(o) => { cutRef.current.voor = o; }} position={voor.pos} quaternion={voor.stand} scale={[voor.gespiegeld ? -1 : 1, 1, 1]} renderOrder={9 + orde} visible={false}>
+          <planeGeometry args={[BREED, HOOG]} />
+          <meshBasicMaterial map={cut.tex[1]} transparent opacity={0} depthTest={false} depthWrite={false} toneMapped={false} side={DoubleSide} onBeforeCompile={voorCompile} />
+        </mesh>
+      )}
     </>
   );
 }

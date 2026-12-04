@@ -6,6 +6,9 @@
 #   scripts/simulator-3d/render-straat.sh rijwoning 7.5            # 1950–1990
 #   scripts/simulator-3d/render-straat.sh rijwoning 7.5 voor1950   # with neighbours of that period
 #   scripts/simulator-3d/render-straat.sh alles                    # every type, width and period
+#   scripts/simulator-3d/render-straat.sh rijwoning 7.5 na1990 1   # neighbours cut at the ground floor's ceiling
+#   scripts/simulator-3d/render-straat.sh doorsnede                # every cut street the simulators use
+# (periode "" = 1950–1990, e.g. `render-straat.sh halfopen 8 "" 2`)
 #
 # Needs Blender (/Applications/Blender.app) and ImageMagick (magick). Poly Haven assets and
 # the PNG output live outside the repo, in ~/Blender/huis3d (see ~/Blender/LEESMIJ.md).
@@ -18,11 +21,11 @@ PNG=${PNG:-$HOME/Blender/huis3d/renders}
 WEBP=$REPO/public/simulator/straat
 mkdir -p $PNG/logs
 
-render() { # woning breedte [periode]
-  local woning=$1 breedte=$2 periode=${3:-}
-  local naam=$woning-b$(python3 -c "print(round($breedte*10))")${periode:+-$periode}
+render() { # woning breedte [periode] [snede]
+  local woning=$1 breedte=$2 periode=${3:-} snede=${4:-}
+  local naam=$woning-b$(python3 -c "print(round($breedte*10))")${periode:+-$periode}${snede:+-snede$snede}
   local t0=$(date +%s)
-  ASSETS=$ASSETS OUT=$PNG WONING=$woning BREEDTE=$breedte PERIODE=$periode RESX=2800 RESY=2000 SAMPLES=40 \
+  ASSETS=$ASSETS OUT=$PNG WONING=$woning BREEDTE=$breedte PERIODE=$periode SNEDE=$snede RESX=2800 RESY=2000 SAMPLES=40 \
     $BLENDER -b -P $REPO/scripts/simulator-3d/straat.py > $PNG/logs/$naam.log 2>&1
   if ! grep -q "KLAAR" $PNG/logs/$naam.log; then echo "FOUT $naam (zie $PNG/logs/$naam.log)"; return 1; fi
   for laag in achter voor; do
@@ -42,6 +45,14 @@ if [[ ${1:-} == alles ]]; then
   for b in 8 8.5 9 9.5 10 10.5 11 11.5 12; do render open $b; done
   for p in voor1950 na1990; do render rijwoning 7.5 $p; render rijwoning 6 $p; render halfopen 8 $p; render open 10 $p; done
   echo "ALLES KLAAR (appartementen: WONING=appartement BOUWLAGEN=1|2, zie straat.py)"
+elif [[ ${1:-} == doorsnede ]]; then
+  # The cut streets (SNEDE in straat.py) the simulator blends to while the house opens: per
+  # storey (1 = ground floor, 2 = first floor) and period, at the widths the damp simulator draws.
+  # Without one, the simulator keeps the whole street (fallback), so a batch can come in parts.
+  for s in 1 2; do
+    for p in "" voor1950 na1990; do render rijwoning 7.5 "$p" $s; render rijwoning 6 "$p" $s; render halfopen 8 "$p" $s; render open 10 "$p" $s; done
+  done
+  echo "DOORSNEDE KLAAR"
 else
   render "$@"
 fi

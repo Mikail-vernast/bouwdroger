@@ -81,7 +81,14 @@ CONTROLE = bool(os.environ.get("CONTROLE"))
 BOUWLAGEN = int(os.environ.get("BOUWLAGEN", "1"))
 PERIODE = os.environ.get("PERIODE", "")
 assert PERIODE in ("", "voor1950", "na1990"), PERIODE
-NAAM = f"{WONING}-b{round(W * 10)}" + (f"-l{BOUWLAGEN}" if APP else "") + (f"-{PERIODE}" if PERIODE else "")
+# SNEDE=1|2: the same street with every neighbour's house cut flat at the ceiling of the open
+# storey of the live house (1 = ground floor, 2 = first floor), like an architect's section of
+# the whole row. The simulator blends to it while the live house opens (straat.tsx): before,
+# the neighbours stood at full height beside the opened house and their roofs hid its rooms
+# (Brent 04-12-2026). Trees, cars and hedges stay as they are.
+SNEDE = int(os.environ.get("SNEDE", "0") or 0)
+assert SNEDE in (0, 1, 2), SNEDE
+NAAM = f"{WONING}-b{round(W * 10)}" + (f"-l{BOUWLAGEN}" if APP else "") + (f"-{PERIODE}" if PERIODE else "") + (f"-snede{SNEDE}" if SNEDE else "")
 T, FH = 0.24, 2.9
 # Vloer van de live unit boven de straat: twee bouwlagen eronder (IsoHouse3D: het spook-blok).
 YU = 2 * FH if APP else 0.0
@@ -611,10 +618,14 @@ def periode_ramen(bw, van, tot, v, variant=0):
     return gaten
 
 
+BUURHUIZEN = []  # (x0, x1, z0, z1) per neighbour's house, for SNEDE
+
+
 def huis(naam, x0, x1, kant, vrij_l, vrij_r, steen, deur_rechts, schouw, variant=0):
     """Een buurhuis van twee bouwlagen met zadeldak, in de bouwstijl van de live woning.
     Geeft het midden van de voordeur terug (langs x)."""
     z0, z1 = zr(kant, TUIN, TUIN + D)
+    BUURHUIZEN.append((x0, x1, min(z0, z1), max(z0, z1)))
     h = LAGEN * FH
     zm = (z0 + z1) / 2
     mat = M[steen]
@@ -1961,6 +1972,54 @@ def sorteer_voor():
         n += 1
     print("voor:", n, "objecten")
 
+
+def doorsnijden():
+    """SNEDE: cut every neighbour's house flat at the ceiling of the live house's open storey.
+
+    Selected by place, not by name: a house's windows and doors are called "glas", "kader" and
+    so on without the house in it. Whatever stands over a neighbour's footprint (with its
+    gutters, sills and doorstep) and rises above the cut loses the part above it; what is left
+    over the footprint gets a lid like the live house's cut: a light floor with dark wall tops."""
+    import bmesh
+    hs = SNEDE * FH  # ceiling of storey SNEDE (yf + H = (n-1)·FH + SLAB + H = n·FH)
+    rand = 0.7
+    zones = [(x0 - rand, x1 + rand, z0 - rand, z1 + rand) for (x0, x1, z0, z1) in BUURHUIZEN]
+    weg, n = [], 0
+    for o in list(col_achter.objects):
+        if o.type != "MESH" or o.hide_render:
+            continue
+        pts = [o.matrix_world @ Vector(c) for c in o.bound_box]
+        if max(p.z for p in pts) <= hs + 1e-3:
+            continue
+        cx = sum(p.x for p in pts) / 8
+        cz = -sum(p.y for p in pts) / 8
+        if not any(a <= cx <= b and c <= cz <= d for a, b, c, d in zones):
+            continue
+        if o.data.users > 1:
+            o.data = o.data.copy()
+        o.data.transform(o.matrix_world)
+        o.matrix_world.identity()
+        bm = bmesh.new()
+        bm.from_mesh(o.data)
+        bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, hs), plane_no=(0, 0, 1), clear_outer=True)
+        bm.to_mesh(o.data)
+        bm.free()
+        if len(o.data.polygons) == 0:
+            weg.append(o)
+        n += 1
+    for o in weg:
+        bpy.data.objects.remove(o, do_unlink=True)
+    M["deksel"] = kleur("deksel", srgb("#d9d3c9"), 0.95)
+    M["snede"] = kleur("snede", srgb("#2a2422"), 0.95)  # IsoHouse3D "snede"
+    for i, (x0, x1, z0, z1) in enumerate(BUURHUIZEN):
+        blok(f"deksel{i}", x0, x1, hs - 0.02, hs, z0, z1, M["deksel"])
+        for j, (a0, a1, b0, b1) in enumerate(((x0, x1, z0, z0 + T), (x0, x1, z1 - T, z1), (x0, x0 + T, z0, z1), (x1 - T, x1, z0, z1))):
+            blok(f"deksel{i}-rand{j}", a0, a1, hs - 0.015, hs + 0.006, b0, b1, M["snede"])
+    print("snede", SNEDE, "op", hs, "m:", n, "objecten gesneden,", len(weg), "weg,", len(BUURHUIZEN), "huizen")
+
+
+if SNEDE:
+    doorsnijden()
 
 sorteer_voor()
 
