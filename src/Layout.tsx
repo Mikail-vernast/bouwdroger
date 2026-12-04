@@ -17,8 +17,17 @@ const KeuzePopup = lazy(() => import("@/components/KeuzePopup"));
   Wie daar komt, heeft al geboekt — en een technieker staat ernaast te wachten.
   Ook niet in de droogsimulator: daar schoof hij over het 3D-huis heen voor de
   eerste vraag; de taal volgt er de URL, de prijzen tonen incl. btw.
+
+  Sinds 04-12-2026 geldt dat voor de hele verhuurfunnel — calculator,
+  simulator, pakket, afhalen en boeking. Wie daar binnenkomt is bezig met een
+  prijs, en een venster dat eerst om taal, klanttype en land vraagt zet zich
+  dwars voor precies die handeling. De taal volgt er de URL. Het klanttype
+  valt dan terug op particulier (`useKlant`), dus incl. btw — wat voor een
+  consument hoort; een bedrijf ziet zijn excl.-prijs in de boeking, waar het
+  btw-nummer gevraagd wordt.
 */
-const ZONDER_POPUP = /\/(saldo|solde|balance|verlengen|prolonger|extend|success|confirmation|simulator|simulateur)(\/|$)/;
+const ZONDER_POPUP =
+  /\/(saldo|solde|balance|verlengen|prolonger|extend|success|confirmation|simulator|simulateur|simulateur-degats-des-eaux|water-damage-simulator|calculator|calculateur|pakket|pack|package|afhalen|enlevement|collection|boeking|reservation|booking)(\/|$)/;
 
 /**
  * Applicatieschil rond elke route. Staat los van de router zelf omdat de
