@@ -434,6 +434,12 @@ export async function POST(request: Request): Promise<Response> {
         werf_gemeente: trim(customer.city, 100),
         leverdatum: trim(delivery.date, 20),
         tijdslot: trim(delivery.slot, 30),
+        /*
+          De ophaling heeft een eigen tijdslot sinds 04-12-2026; daarvoor kreeg
+          ze altijd dat van de levering. Oudere sessies dragen het veld niet,
+          vandaar de terugval — het portaal leest liever het leverslot dan niets.
+        */
+        tijdslot_ophaling: trim(delivery.endSlot, 30) || trim(delivery.slot, 30),
         huur_start: period.start,
         huur_eind: period.end,
         huurdagen: String(summary.days),

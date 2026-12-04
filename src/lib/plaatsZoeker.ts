@@ -73,21 +73,35 @@ export function zoekPlaatsen(lijst: PlaatsLijst, invoer: string, max = 7): Plaat
 
   if (/^\d+$/.test(q)) {
     if (q.length > 4) return [];
-    // Elke plaats op de postcode, niet alleen de bekendste: op 2500 liggen Lier
-    // én Koningshooikt, en wie in Lier bouwt, moet Lier kunnen kiezen.
-    const uit: (Plaats & { gewicht: number })[] = [];
+    /*
+      Elke plaats op de postcode, niet alleen de bekendste: op 2500 liggen Lier
+      én Koningshooikt, en wie in Lier bouwt, moet Lier kunnen kiezen. Wel één
+      regel per naam per land: Gouda beslaat 2801 t/m 2804 en vulde op "28" de
+      halve lijst met zichzelf, waardoor de Belgische gemeenten eruit vielen.
+    */
+    const perNaam = new Map<string, Plaats & { gewicht: number }>();
     for (const land of LANDEN) {
       for (const [naam, p] of lijst[land]) {
-        if (p.startsWith(q)) uit.push({ land, postcode: p, naam, gewicht: gewicht(lijst[land], naam) });
+        if (!p.startsWith(q)) continue;
+        const sleutel = `${land}|${naam}`;
+        const bestaand = perNaam.get(sleutel);
+        if (!bestaand || p < bestaand.postcode) {
+          perNaam.set(sleutel, { land, postcode: p, naam, gewicht: gewicht(lijst[land], naam) });
+        }
       }
     }
-    // Per postcode België eerst (daar liggen de meeste werven), dan de naam met
-    // de meeste postcodes: Liège vóór Glain op 4000.
-    return uit
+    /*
+      België eerst, dan pas Nederland — en niet per postcode afgewisseld. Zoekt
+      het veld in beide landen tegelijk (de simulator, zonder landkeuze), dan
+      schoven 2801 Gouda en 2802 Gouda anders tussen de Antwerpse gemeenten
+      door. Hier liggen de meeste werven; wie in Nederland bouwt vindt zijn
+      plaats nog altijd, een paar regels lager.
+    */
+    return [...perNaam.values()]
       .sort(
         (a, b) =>
-          a.postcode.localeCompare(b.postcode) ||
           a.land.localeCompare(b.land) ||
+          a.postcode.localeCompare(b.postcode) ||
           b.gewicht - a.gewicht ||
           a.naam.localeCompare(b.naam, "nl"),
       )

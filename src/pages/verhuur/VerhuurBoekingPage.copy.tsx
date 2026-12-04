@@ -6,16 +6,13 @@
  * niets uit, ze zet alleen woorden rond wat de pagina al berekende.
  */
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
 import type { Copy } from "@/i18n/useTaal";
 import { vertaalPortaal } from "@/data/verhuur.fr";
 import type { Taal } from "@/i18n/taal";
 
 export interface BoekingTeksten {
-  volgende: Record<number, string>;
   verder: string;
   beschikbaarheidLaden: string;
-  datesError: string;
   geannuleerd: string;
   nietTeruggevonden: string;
   statusNietOpgehaald: string;
@@ -31,7 +28,6 @@ export interface BoekingTeksten {
   gekozen: string;
   selecteer: string;
   terugNaarPakket: string;
-  verderExtras: string;
   /* Stap 2 */
   extrasKop: string;
   extrasSub: ReactNode;
@@ -61,31 +57,28 @@ export interface BoekingTeksten {
   /** Aria-label van het i'tje naast een optie. */
   infoKnop: (optie: string) => string;
   /** Uitleg in de popup achter het i'tje, per optie. */
-  optieInfo: Record<"vochtmeting" | "rapport" | "stroom" | "monitoring", { titel: string; alt: string; tekst: ReactNode }>;
+  optieInfo: Record<"vochtmeting" | "rapport" | "stroom" | "monitoring" | "verdieping", { titel: string; alt: string; tekst: ReactNode }>;
   verdiepingKop: string;
-  verdiepingSub: (ladderFee: string) => ReactNode;
+  verdiepingSub: (ladderFee: string, voorzienFee: string) => ReactNode;
   verdiepingenKop: string;
   verdiepingenSub: string;
   verdiepingMinder: string;
   verdiepingMeer: string;
   hoeBoven: string;
+  verdiepingenUitSimulator: (n: number) => string;
+  toegangKeuzes: Record<"trap" | "lift" | "ladder" | "geen", { label: string; sub: string; alt: string }>;
   viaTrap: string;
   viaLadder: string;
   ladderEenmalig: (ladderFee: string) => string;
-  extraToestellenKop: string;
-  extraToestellenSub: string;
-  per2Weken: string;
-  eenMinder: string;
-  eenMeer: string;
   terug: string;
   verderDatum: string;
   /* Stap 3 */
-  leveringKop: string;
-  leveringSub: (lp: (pad: string) => string) => ReactNode;
   leverdatumKop: string;
   leverdatumSub: string;
   leverdatum: string;
   tijdslotLevering: string;
+  tijdslotLaatOptie: (slot: string) => string;
+  tijdslotLaatNoot: string;
   huurperiodeVast: string;
   huurperiodeDagen: (dagen: number) => string;
   huurperiodeInbegrepen: string;
@@ -166,16 +159,8 @@ export interface BoekingTeksten {
 }
 
 const nl: BoekingTeksten = {
-  volgende: {
-    1: "Verder naar extra's",
-    2: "Verder naar datum",
-    3: "Verder naar gegevens",
-    4: "Boeking bevestigen",
-  },
   verder: "Verder",
   beschikbaarheidLaden: "Beschikbaarheid nakijken…",
-  datesError:
-    "We kunnen op dit moment niet nakijken welke datums nog vrij zijn. U kunt gewoon verder, wij bevestigen uw leverdatum, of bel ons op 03 689 90 65.",
   geannuleerd: "De betaling is geannuleerd. Uw keuzes staan nog klaar.",
   nietTeruggevonden:
     "We konden deze betaling niet terugvinden bij Stripe. Uw keuzes staan nog klaar, probeer gerust opnieuw af te rekenen, of bel ons op 03 689 90 65.",
@@ -193,7 +178,6 @@ const nl: BoekingTeksten = {
   gekozen: "Gekozen",
   selecteer: "Selecteer",
   terugNaarPakket: "Terug naar het pakket",
-  verderExtras: "Verder naar extra's",
 
   extrasKop: "Standaard inbegrepen & extra zekerheid",
   extrasSub: (
@@ -278,7 +262,7 @@ const nl: BoekingTeksten = {
     },
     rapport: {
       titel: "Wanneer heeft u een officieel vochtrapport nodig?",
-      alt: "Technieker van Vernast vult een meetrapport in",
+      alt: "Technieker van Vernast registreert de meetwaarden op een iPad",
       tekst: (
         <>
           <p>
@@ -294,7 +278,7 @@ const nl: BoekingTeksten = {
     },
     stroom: {
       titel: "Wat is een werfstroomkast?",
-      alt: "Technieker van Vernast met stroomkabels voor de werf",
+      alt: "Zwarte werfstroomkast op een stalen onderstel, met blauwe stopcontacten en rode hoofdschakelaar",
       tekst: (
         <>
           <p>
@@ -311,7 +295,7 @@ const nl: BoekingTeksten = {
     },
     monitoring: {
       titel: "Wat is digitale monitoring?",
-      alt: "Klant volgt de droging van de werf op een laptop",
+      alt: "Smartphone in een hand met luchtvochtigheid, temperatuur en droogverloop",
       tekst: (
         <>
           <p>
@@ -325,13 +309,16 @@ const nl: BoekingTeksten = {
         </>
       ),
     },
+    verdieping: {
+      titel: "Hoe leveren we op een verdieping?",
+      alt: "Betonnen trap op een werf naar de bovenverdieping",
+      tekst: <p>Het aantal verdiepingen nemen we over uit uw simulator. Geef hier aan of er een trap, lift of ladder beschikbaar is. Is er niets voorzien? Kies dan die optie, zodat Vernast de toegang kan voorzien.</p>,
+    },
   },
-  verdiepingKop: "Op welke verdieping werken we?",
-  verdiepingSub: (ladderFee) => (
+  verdiepingKop: "Hoe bereiken we de verdiepingen?",
+  verdiepingSub: (ladderFee, voorzienFee) => (
     <>
-      Plaatsing op een verdieping is <b>inbegrepen in de prijs</b> zolang er een trap aanwezig is.
-      Moeten de toestellen via een ladder naar boven gedragen worden, dan rekenen wij eenmalig{" "}
-      {ladderFee} extra draagwerk aan.
+      Via de trap of lift is <b>inbegrepen</b>. Via een aanwezige ladder betaalt u eenmalig {ladderFee} voor het dragen. Is er niets voorzien? Dan brengen wij een ladder mee en dragen we de toestellen naar boven voor eenmalig {voorzienFee}.
     </>
   ),
   verdiepingenKop: "Aantal verdiepingen",
@@ -339,35 +326,26 @@ const nl: BoekingTeksten = {
     "Gelijkvloers = 0. Wij dragen en plaatsen alle toestellen op de juiste verdieping.",
   verdiepingMinder: "Eén verdieping minder",
   verdiepingMeer: "Eén verdieping meer",
-  hoeBoven: "Hoe geraken we boven?",
+  hoeBoven: "Hoe bereiken we de verdiepingen?",
+  verdiepingenUitSimulator: (n) => n === 0 ? "Gelijkvloers · overgenomen uit de simulator" : `Gelijkvloers + ${n} ${n === 1 ? "verdieping" : "verdiepingen"} · overgenomen uit de simulator`,
+  toegangKeuzes: {
+    trap: { label: "Trap", sub: "Trap aanwezig op de werf", alt: "Betonnen trap op een werf" },
+    lift: { label: "Lift", sub: "Lift beschikbaar voor de toestellen", alt: "Open lift in een gebouw in afwerking" },
+    ladder: { label: "Ladder", sub: "Ladder aanwezig op de werf", alt: "Aluminium ladder naar de bovenverdieping" },
+    geen: { label: "Niets voorzien", sub: "Wij brengen een ladder mee en dragen de toestellen", alt: "Technieker brengt een ladder mee naar de werf" },
+  },
   viaTrap: "Via de trap",
   viaLadder: "Via een ladder",
   ladderEenmalig: (ladderFee) => `+ ${ladderFee} eenmalig`,
-  extraToestellenKop: "Extra toestellen",
-  extraToestellenSub:
-    "Meer capaciteit betekent kortere droogtijd. Onze technicus bekijkt het bij levering en u betaalt enkel wat u gebruikt.",
-  per2Weken: "per 2 weken",
-  eenMinder: "Eén minder",
-  eenMeer: "Eén meer",
   terug: "Terug",
   verderDatum: "Verder naar datum",
-
-  leveringKop: "Levering & installatie",
-  leveringSub: (lp) => (
-    <>
-      Pakketten worden altijd door ons geleverd, geplaatst en afgesteld, alleen zo kunnen wij de 100%
-      droog-garantie waarmaken. Zelf afhalen kan enkel bij{" "}
-      <Link to={lp("/verhuur/afhalen")} style={{ color: "var(--red)", fontWeight: 600 }}>
-        losse toestellen
-      </Link>
-      , tegen een lagere afhaalprijs.
-    </>
-  ),
   leverdatumKop: "Kies uw leverdatum",
   leverdatumSub:
     "Kies een dag in onze agenda. Op basis van de droogtijd van dit pakket plannen wij de ophaling automatisch mee in, u hoeft daar niets voor te doen.",
   leverdatum: "Leverdatum",
   tijdslotLevering: "Tijdslot levering",
+  tijdslotLaatOptie: (slot) => `${slot} · op aanvraag`,
+  tijdslotLaatNoot: "Een avonduur plannen we per rit in; wij bevestigen het uur bij het telefoontje na uw order.",
   huurperiodeVast: "Huurperiode (vast per pakket)",
   huurperiodeDagen: (dagen) => `${dagen} dagen`,
   huurperiodeInbegrepen: "inbegrepen in de pakketprijs",
@@ -386,11 +364,11 @@ const nl: BoekingTeksten = {
       hierboven.
     </>
   ),
-  planning: ({ start, slot, dagen, einde, droogtijd }) => (
+  planning: ({ start, slot, dagen, einde }) => (
     <>
-      Wij leveren en installeren op <b>{start}</b> tussen <b>{slot}</b>. Uw vaste huurperiode van{" "}
-      <b>{dagen} dagen</b> loopt tot <b>{einde}</b>, de ophaling staat automatisch ingepland op die
-      dag, tussen <b>{slot}</b>. Verwachte droogtijd van dit pakket: <b>{droogtijd} dagen</b>.
+      Wij brengen alles mee, plaatsen het en stellen het af op <b>{start}</b> tussen <b>{slot}</b>,
+      en halen het na <b>{dagen} dagen</b> weer op, op <b>{einde}</b>. Na uw order bellen wij u op
+      om alles praktisch af te stemmen.
     </>
   ),
   teKort: "Korter dan de verwachte droogtijd, verlengen kan later met één klik.",
@@ -481,16 +459,8 @@ const nl: BoekingTeksten = {
 };
 
 const fr: BoekingTeksten = {
-  volgende: {
-    1: "Continuer vers les extras",
-    2: "Continuer vers la date",
-    3: "Continuer vers vos coordonnées",
-    4: "Confirmer la réservation",
-  },
   verder: "Continuer",
   beschikbaarheidLaden: "Vérification des disponibilités…",
-  datesError:
-    "Nous ne pouvons pas vérifier pour le moment quelles dates sont encore libres. Vous pouvez simplement continuer, nous confirmerons votre date de livraison, ou appelez-nous au 03 689 90 65.",
   geannuleerd: "Le paiement a été annulé. Vos choix sont toujours enregistrés.",
   nietTeruggevonden:
     "Nous n'avons pas retrouvé ce paiement chez Stripe. Vos choix sont toujours enregistrés : vous pouvez réessayer de payer, ou appelez-nous au 03 689 90 65.",
@@ -508,7 +478,6 @@ const fr: BoekingTeksten = {
   gekozen: "Choisi",
   selecteer: "Choisir",
   terugNaarPakket: "Retour au pack",
-  verderExtras: "Continuer vers les extras",
 
   extrasKop: "Inclus d'office & sécurité supplémentaire",
   extrasSub: (
@@ -592,7 +561,7 @@ const fr: BoekingTeksten = {
     },
     rapport: {
       titel: "Quand avez-vous besoin d'un rapport d'humidité officiel ?",
-      alt: "Technicien Vernast remplissant un rapport de mesure",
+      alt: "Technicien Vernast enregistrant les mesures sur un iPad",
       tekst: (
         <>
           <p>
@@ -608,7 +577,7 @@ const fr: BoekingTeksten = {
     },
     stroom: {
       titel: "Qu'est-ce qu'un coffret de chantier ?",
-      alt: "Technicien Vernast avec des câbles électriques pour le chantier",
+      alt: "Coffret de chantier noir sur un support en acier, avec prises bleues et interrupteur principal rouge",
       tekst: (
         <>
           <p>
@@ -625,7 +594,7 @@ const fr: BoekingTeksten = {
     },
     monitoring: {
       titel: "Qu'est-ce que le suivi numérique ?",
-      alt: "Client suivant le séchage du chantier sur un ordinateur portable",
+      alt: "Smartphone en main affichant l’humidité, la température et le suivi du séchage",
       tekst: (
         <>
           <p>
@@ -639,13 +608,16 @@ const fr: BoekingTeksten = {
         </>
       ),
     },
+    verdieping: {
+      titel: "Comment livrons-nous à l’étage ?",
+      alt: "Escalier en béton sur un chantier vers l’étage",
+      tekst: <p>Le nombre d’étages est repris du simulateur. Indiquez si un escalier, un ascenseur ou une échelle est disponible. Si rien n’est prévu, choisissez cette option pour que Vernast prévoie l’accès.</p>,
+    },
   },
-  verdiepingKop: "À quel étage travaillons-nous ?",
-  verdiepingSub: (ladderFee) => (
+  verdiepingKop: "Comment accédons-nous aux étages ?",
+  verdiepingSub: (ladderFee, voorzienFee) => (
     <>
-      L'installation à l'étage est <b>comprise dans le prix</b> tant qu'il y a un escalier. Si les
-      appareils doivent être montés par une échelle, nous facturons une seule fois {ladderFee} de
-      portage supplémentaire.
+      L’accès par un escalier ou un ascenseur est <b>compris</b>. Avec une échelle déjà sur place, le portage coûte {ladderFee} une seule fois. Si rien n’est prévu, nous apportons une échelle et portons les appareils pour {voorzienFee} une seule fois.
     </>
   ),
   verdiepingenKop: "Nombre d'étages",
@@ -653,35 +625,26 @@ const fr: BoekingTeksten = {
     "Rez-de-chaussée = 0. Nous portons et installons tous les appareils au bon étage.",
   verdiepingMinder: "Un étage de moins",
   verdiepingMeer: "Un étage de plus",
-  hoeBoven: "Comment monte-t-on ?",
+  hoeBoven: "Comment accédons-nous aux étages ?",
+  verdiepingenUitSimulator: (n) => n === 0 ? "Rez-de-chaussée · repris du simulateur" : `Rez-de-chaussée + ${n} ${n === 1 ? "étage" : "étages"} · repris du simulateur`,
+  toegangKeuzes: {
+    trap: { label: "Escalier", sub: "Escalier présent sur le chantier", alt: "Escalier en béton sur un chantier" },
+    lift: { label: "Ascenseur", sub: "Ascenseur disponible pour les appareils", alt: "Ascenseur ouvert dans un bâtiment en finition" },
+    ladder: { label: "Échelle", sub: "Échelle présente sur le chantier", alt: "Échelle en aluminium vers l’étage" },
+    geen: { label: "Rien de prévu", sub: "Nous apportons une échelle et portons les appareils", alt: "Technicien apportant une échelle sur le chantier" },
+  },
   viaTrap: "Par l'escalier",
   viaLadder: "Par une échelle",
   ladderEenmalig: (ladderFee) => `+ ${ladderFee} une seule fois`,
-  extraToestellenKop: "Appareils supplémentaires",
-  extraToestellenSub:
-    "Plus de capacité, c'est un séchage plus court. Notre technicien évalue la situation à la livraison et vous ne payez que ce que vous utilisez.",
-  per2Weken: "par 2 semaines",
-  eenMinder: "Un de moins",
-  eenMeer: "Un de plus",
   terug: "Retour",
   verderDatum: "Continuer vers la date",
-
-  leveringKop: "Livraison & installation",
-  leveringSub: (lp) => (
-    <>
-      Les packs sont toujours livrés, installés et réglés par nos soins : c'est la seule façon de tenir
-      notre garantie 100 % sec. L'enlèvement par vos soins n'est possible que pour les{" "}
-      <Link to={lp("/verhuur/afhalen")} style={{ color: "var(--red)", fontWeight: 600 }}>
-        appareils à l'unité
-      </Link>
-      , à un tarif d'enlèvement plus bas.
-    </>
-  ),
   leverdatumKop: "Choisissez votre date de livraison",
   leverdatumSub:
     "Choisissez un jour dans notre agenda. Sur la base du temps de séchage de ce pack, nous planifions automatiquement l'enlèvement : vous n'avez rien à faire.",
   leverdatum: "Date de livraison",
   tijdslotLevering: "Créneau de livraison",
+  tijdslotLaatOptie: (slot) => `${slot} · sur demande`,
+  tijdslotLaatNoot: "Un créneau en soirée se planifie par tournée ; nous confirmons l’heure lors de l’appel après votre commande.",
   huurperiodeVast: "Période de location (fixe par pack)",
   huurperiodeDagen: (dagen) => `${dagen} jours`,
   huurperiodeInbegrepen: "compris dans le prix du pack",
@@ -701,12 +664,11 @@ const fr: BoekingTeksten = {
       ci-dessus.
     </>
   ),
-  planning: ({ start, slot, dagen, einde, droogtijd }) => (
+  planning: ({ start, slot, dagen, einde }) => (
     <>
-      Nous livrons et installons le <b>{start}</b> entre <b>{slot}</b>. Votre période de location
-      fixe de <b>{dagen} jours</b> court jusqu'au <b>{einde}</b> ; l'enlèvement est automatiquement
-      planifié ce jour-là, entre <b>{slot}</b>. Temps de séchage prévu pour ce pack :{" "}
-      <b>{droogtijd} jours</b>.
+      Nous apportons tout, l'installons et le réglons le <b>{start}</b> entre <b>{slot}</b>, et nous
+      reprenons tout après <b>{dagen} jours</b>, le <b>{einde}</b>. Après votre commande, nous vous
+      appelons pour régler les détails pratiques.
     </>
   ),
   teKort: "Plus court que le temps de séchage prévu : vous pourrez prolonger plus tard en un clic.",
@@ -797,16 +759,8 @@ const fr: BoekingTeksten = {
 };
 
 const en: BoekingTeksten = {
-  volgende: {
-    1: "Continue to extras",
-    2: "Continue to date",
-    3: "Continue to your details",
-    4: "Confirm booking",
-  },
   verder: "Continue",
   beschikbaarheidLaden: "Checking availability…",
-  datesError:
-    "We can't check which dates are still free right now. You can simply continue and we will confirm your delivery date, or call us on 03 689 90 65.",
   geannuleerd: "The payment was cancelled. Your choices are still saved.",
   nietTeruggevonden:
     "We couldn't find this payment at Stripe. Your choices are still saved, so feel free to try paying again, or call us on 03 689 90 65.",
@@ -824,7 +778,6 @@ const en: BoekingTeksten = {
   gekozen: "Selected",
   selecteer: "Select",
   terugNaarPakket: "Back to the package",
-  verderExtras: "Continue to extras",
 
   extrasKop: "Included as standard & extra peace of mind",
   extrasSub: (
@@ -908,7 +861,7 @@ const en: BoekingTeksten = {
     },
     rapport: {
       titel: "When do you need an official moisture report?",
-      alt: "Vernast technician filling in a measurement report",
+      alt: "Vernast technician recording moisture measurements on an iPad",
       tekst: (
         <>
           <p>
@@ -924,7 +877,7 @@ const en: BoekingTeksten = {
     },
     stroom: {
       titel: "What is a site power box?",
-      alt: "Vernast technician with power cables for the site",
+      alt: "Black site power cabinet on a steel stand, with blue sockets and a red main switch",
       tekst: (
         <>
           <p>
@@ -941,7 +894,7 @@ const en: BoekingTeksten = {
     },
     monitoring: {
       titel: "What is digital monitoring?",
-      alt: "Customer following the drying of the site on a laptop",
+      alt: "Hand holding a smartphone displaying humidity, temperature and drying progress",
       tekst: (
         <>
           <p>
@@ -955,13 +908,16 @@ const en: BoekingTeksten = {
         </>
       ),
     },
+    verdieping: {
+      titel: "How do we deliver upstairs?",
+      alt: "Concrete staircase leading to the upper floor on a construction site",
+      tekst: <p>We take the number of floors from your simulator. Select whether stairs, a lift or a ladder are available. If nothing is available, select that option so Vernast can arrange access.</p>,
+    },
   },
-  verdiepingKop: "Which floor are we working on?",
-  verdiepingSub: (ladderFee) => (
+  verdiepingKop: "How do we reach the upper floors?",
+  verdiepingSub: (ladderFee, voorzienFee) => (
     <>
-      Installation on an upper floor is <b>included in the price</b> as long as there is a staircase.
-      If the units have to be carried up by ladder, we charge a one-off {ladderFee} for the extra
-      carrying.
+      Access by stairs or lift is <b>included</b>. Carrying via a ladder already on site costs a one-off {ladderFee}. If nothing is available, we bring a ladder and carry the equipment upstairs for a one-off {voorzienFee}.
     </>
   ),
   verdiepingenKop: "Number of floors",
@@ -969,35 +925,26 @@ const en: BoekingTeksten = {
     "Ground floor = 0. We carry and install all units on the right floor.",
   verdiepingMinder: "One floor fewer",
   verdiepingMeer: "One floor more",
-  hoeBoven: "How do we get upstairs?",
+  hoeBoven: "How do we reach the upper floors?",
+  verdiepingenUitSimulator: (n) => n === 0 ? "Ground floor · taken from the simulator" : `Ground floor + ${n} ${n === 1 ? "floor" : "floors"} · taken from the simulator`,
+  toegangKeuzes: {
+    trap: { label: "Stairs", sub: "Staircase available on site", alt: "Concrete staircase on a construction site" },
+    lift: { label: "Lift", sub: "Lift available for the equipment", alt: "Open lift in a building under construction" },
+    ladder: { label: "Ladder", sub: "Ladder available on site", alt: "Aluminium ladder leading upstairs" },
+    geen: { label: "Nothing available", sub: "We bring a ladder and carry the equipment", alt: "Technician bringing a ladder to the site" },
+  },
   viaTrap: "By the stairs",
   viaLadder: "By ladder",
   ladderEenmalig: (ladderFee) => `+ ${ladderFee} one-off`,
-  extraToestellenKop: "Extra units",
-  extraToestellenSub:
-    "More capacity means a shorter drying time. Our technician assesses it at delivery and you only pay for what you use.",
-  per2Weken: "per 2 weeks",
-  eenMinder: "One fewer",
-  eenMeer: "One more",
   terug: "Back",
   verderDatum: "Continue to date",
-
-  leveringKop: "Delivery & installation",
-  leveringSub: (lp) => (
-    <>
-      Packages are always delivered, installed and set up by us; that is the only way we can honour
-      the 100% drying guarantee. Collecting it yourself is only possible for{" "}
-      <Link to={lp("/verhuur/afhalen")} style={{ color: "var(--red)", fontWeight: 600 }}>
-        individual units
-      </Link>
-      , at a lower collection price.
-    </>
-  ),
   leverdatumKop: "Choose your delivery date",
   leverdatumSub:
     "Choose a day in our diary. Based on the drying time of this package, we automatically schedule the collection too; you don't need to do anything.",
   leverdatum: "Delivery date",
   tijdslotLevering: "Delivery time slot",
+  tijdslotLaatOptie: (slot) => `${slot} · on request`,
+  tijdslotLaatNoot: "An evening slot is planned per round; we confirm the time in the call after your order.",
   huurperiodeVast: "Hire period (fixed per package)",
   huurperiodeDagen: (dagen) => `${dagen} days`,
   huurperiodeInbegrepen: "included in the package price",
@@ -1015,11 +962,11 @@ const en: BoekingTeksten = {
       delivery date to the next free day: <b>{naar}</b>. You can still choose another day above.
     </>
   ),
-  planning: ({ start, slot, dagen, einde, droogtijd }) => (
+  planning: ({ start, slot, dagen, einde }) => (
     <>
-      We deliver and install on <b>{start}</b> between <b>{slot}</b>. Your fixed hire period of{" "}
-      <b>{dagen} days</b> runs until <b>{einde}</b>; the collection is automatically scheduled for
-      that day, between <b>{slot}</b>. Expected drying time of this package: <b>{droogtijd} days</b>.
+      We bring everything, install it and set it up on <b>{start}</b> between <b>{slot}</b>, and
+      collect it again after <b>{dagen} days</b>, on <b>{einde}</b>. After your order we call you to
+      arrange the practical details.
     </>
   ),
   teKort: "Shorter than the expected drying time; you can extend later with one click.",
@@ -1134,6 +1081,8 @@ const REGEL_WOORDEN: Record<
       "Vochtmeting bij start & oplevering": "Mesure d'humidité au début & à la fin",
       "Plaatsing verdieping via ladder": "Installation à l'étage par une échelle",
       "Plaatsing op verdieping (trap)": "Installation à l'étage (escalier)",
+      "Plaatsing op verdieping (lift)": "Installation à l’étage (ascenseur)",
+      "Toegang voorzien door Vernast": "Accès prévu par Vernast",
       "Zelf afhalen": "Enlèvement par vos soins",
     },
     dekking: (naam) => `Couverture ${naam}`,
@@ -1146,6 +1095,8 @@ const REGEL_WOORDEN: Record<
       "Vochtmeting bij start & oplevering": "Moisture reading at start & handover",
       "Plaatsing verdieping via ladder": "Upper-floor installation by ladder",
       "Plaatsing op verdieping (trap)": "Upper-floor installation (stairs)",
+      "Plaatsing op verdieping (lift)": "Upper-floor installation (lift)",
+      "Toegang voorzien door Vernast": "Access arranged by Vernast",
       "Zelf afhalen": "Self-collection",
     },
     dekking: (naam) => `${naam} cover`,
@@ -1158,6 +1109,8 @@ export function regelInTaal(regel: string, taal: Taal): string {
   if (taal === "nl") return regel;
   const w = REGEL_WOORDEN[taal];
   if (w.vast[regel]) return w.vast[regel];
+  const verdieping = /^Plaatsing tot verdieping (\d+)$/.exec(regel);
+  if (verdieping) return taal === "fr" ? `Installation jusqu’à l’étage ${verdieping[1]}` : `Installation up to floor ${verdieping[1]}`;
   const dekking = /^Dekking (.+)$/.exec(regel);
   if (dekking) return w.dekking(vertaalPortaal(dekking[1], taal));
   const pomp = /^(\d+)× condenspomp · (\d+) dagen$/.exec(regel);

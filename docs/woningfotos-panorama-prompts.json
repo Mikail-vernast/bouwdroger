@@ -1,0 +1,12 @@
+{
+  "mode": "built-in image_gen",
+  "date": "2026-12-04",
+  "shared": "Use case: precise-object-edit. Edit target: supplied housing photograph. Create an expanded panoramic 3:1 aspect ratio photograph (wide 3072 x 1024 composition). The user needs the ENTIRE photograph filled edge to edge with real scenery for a wide shallow website card. Reframe camera further back and extend real residential environment left and right: gardens, trees, hedges, street and neighboring context. Keep the same central building design, sunny daylight, vivid natural green foliage, warm red brick, photographic realism and street-level viewpoint. The central main building INCLUDING full roof and chimney, ground floor, front garden and driveway must be visible comfortably inside the central 65% width and central 75% height, with sky margin above roof and sidewalk margin below front garden. Fill the entire panoramic canvas with coherent real scenery, no blank borders, padding, blurred strips, letterboxing, duplicated image panels, text or watermark. Single real-looking photograph. Crucial: produce 3:1 panoramic image, do not produce 3:2.",
+  "details": {
+    "rijwoning": "Preserve the exact central terraced home with white window frames and brown door, visibly attached neighbors on BOTH sides. Extend row of attached houses at edges. Central three homes roofline and front gardens entirely visible.",
+    "halfopen": "Preserve same two attached homes and right-side charcoal-door garage with driveway. Both homes and whole garage fully visible. Extend grass, hedge and tree context on right. Must read as semi-detached.",
+    "open": "Preserve same elegant Flemish brick villa, central ornamental gable, stone entrance, hipped charcoal roof, white windows and right garage. Detached with landscaped gardens on both sides. Entire villa and garage visible.",
+    "appartement": "Preserve exact three-storey brick apartment building, flat roof, glass front balconies, tall dark stairwell and white window frames. Entire building with full rooftop and ground entrance visible."
+  },
+  "outputs": "public/simulator/woning-{rijwoning,halfopen,open,appartement}-panorama-v1{,-640}.webp"
+}

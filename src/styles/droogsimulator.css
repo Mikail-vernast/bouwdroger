@@ -14,7 +14,17 @@
   draagt de pagina het rood en houdt het paneel de rust van /verhuur/boeking.
 */
 
-.ds-sim{
+/*
+  Twee keer dezelfde klasse, met opzet. De simulator draagt ook `.vh-calc`
+  (verhuur.css), en dat blok zet dezelfde eigenschappen: `background`, `color`,
+  `font-family` en de haarlijnen `--wl`/`--wl2`. Even specifiek dus, en dan
+  wint wie het laatst in de bundel staat. In `vite dev` is dat dit bestand, in
+  de gebouwde bundel `verhuur.css` — gevolg: lokaal stond de simulator op
+  bordeaux, live op `--page` (#F1EFEF), met witte tekst op bijna-wit. Een
+  tweede klasse maakt de uitkomst onafhankelijk van die volgorde zonder iets
+  anders te raken: `.ds-sim.ds-sim` selecteert precies dezelfde elementen.
+*/
+.ds-sim.ds-sim{
   --red:#C8102E;--red-br:#D91F26;--maroon:#6B0F13;--maroon-d:#5A0C10;--maroon-dd:#4A0A0D;
   --ink:#141414;--mid:rgba(20,20,20,.62);--paper:#F1EFEF;--line:#1a1a1a;
   /*
@@ -219,14 +229,17 @@
 .ds-book:hover{background:#a80d26}
 
 /* ───── tekening op bouwplanpapier ───── */
-.ds-stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;min-height:0;border-radius:24px;padding:20px 24px;overflow:hidden;color:#1a1a1a;
+/* Twee rijen sinds de legende weg is (04-12-2026): de tekening en de voet.
+   Stond hier nog `auto minmax(0,1fr) auto` van toen er een kop boven zat, dan
+   belandt het canvas in die eerste auto-rij en krimpt het tot zijn inhoud — het
+   merk sprong daardoor van linksonder naar linksboven. */
+.ds-stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;min-height:0;border-radius:24px;padding:20px 24px;overflow:hidden;color:#1a1a1a;
   background:
     radial-gradient(70% 65% at 50% 50%,transparent 45%,#F1EFEFd9 100%),
     linear-gradient(#1a1a1a14 1px,transparent 1px) 0 0/120px 120px,
     linear-gradient(90deg,#1a1a1a14 1px,transparent 1px) 0 0/120px 120px,
     var(--paper);
   box-shadow:inset 0 0 0 1px #e1dede}
-.ds-shead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 /*
   "STAP 1 · WONING" en de titel stonden los op het ruitjespapier: bij een donker
   dak liep de tekst door de tekening heen. Nu op een vol wit plaatje.
@@ -650,23 +663,10 @@
   met asfalt terwijl de gevel — waar het over gaat — klein bleef. Hoger
   uitsnijden zet het huis in beeld.
 
-  De renders hebben bovendien een felblauwe hemel die naast het bordeaux en het
-  crème van de tekening schreeuwt. Niet-gekozen kaarten staan daarom iets
-  ingehouden; de gekozen kaart krijgt haar volle kleur. Zo is de keuze ook
-  zichtbaar zonder de rand te lezen.
+  De woningfoto's behouden hun natuurlijke kleuren in elke keuzestand.
+  De rand en het vinkje geven aan welke woning geselecteerd is.
 */
-.ds-art--foto .ds-foto{object-position:50% 46%;filter:saturate(.6) contrast(1.06) brightness(1.02);transition:filter .3s}
-.ds-card:hover .ds-foto{filter:saturate(.85) contrast(1.06)}
-.ds-card.sel .ds-foto{filter:saturate(1.04) contrast(1.05)}
-/*
-  Twee sluiers over de foto: bovenaan bordeaux, zodat de felblauwe hemel niet
-  uit het paneel springt, onderaan donker zodat de foto niet hard tegen het
-  witte labelstrookje stopt. Ze zitten op de wikkel, niet op de <img>, en
-  blijven dus staan los van de filter.
-*/
-.ds-art--foto::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(rgba(94,13,22,.3) 0,rgba(94,13,22,.06) 32%,transparent 55%,rgba(32,12,14,.3) 100%)}
-.ds-card.sel .ds-art--foto::after{background:linear-gradient(rgba(94,13,22,.1) 0,transparent 40%,rgba(32,12,14,.22) 100%)}
+.ds-art--foto .ds-foto{object-position:50% 46%}
 .ds-tegel-art--foto{position:relative;overflow:hidden;border-radius:7px;background:#d9d2c6}
 .ds-rijkeuze .ds-tegel-art--foto{width:62px;height:44px}
 .ds-rijkeuze .ds-tegel:has(.ds-tegel-art--foto){padding:4px 10px 4px 4px}
@@ -1163,8 +1163,49 @@
 .ds-laagk-info .ok-bol{flex:none;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--groen);color:#fff}
 /* Zodra de laag droog staat is de tijd geen wachttijd meer maar een geruststelling: groen. */
 .ds-laagk.uit .ds-laagk-info .tijd{background:rgba(47,158,91,.14);box-shadow:inset 0 0 0 1px rgba(47,158,91,.4)}
-.ds-laagk-info .tip{display:flex;gap:7px;padding-left:1px;opacity:.72;font-size:11.5px}
-.ds-laagk-info .tip::before{content:"?";flex:none;display:grid;place-items:center;width:15px;height:15px;border-radius:50%;background:var(--p-goot);font-size:10px;font-weight:800;line-height:1}
+/* ───── het i-knopje (04-12-2026) ─────
+   De uitleg stond als twee zinnen onder de diktekeuze en maakte de kaart drie
+   regels langer, terwijl wie de maat wél weet ze nooit leest. Nu een knop die
+   je indrukt. Bij een keuzeknop staat hij ernaast, niet erin: genest zou elke
+   tik ook de keuze afvuren. */
+.ds-info{position:relative;display:inline-flex;flex:none}
+.ds-sim .ds-info-k{display:grid;place-items:center;width:21px;height:21px;padding:0;border:0;border-radius:50%;
+  background:var(--p-goot);color:var(--ink);font:inherit;font-size:11px;font-weight:800;font-style:normal;
+  line-height:1;cursor:pointer;transition:background .15s,color .15s}
+.ds-sim .ds-info-k:hover{background:var(--ink);color:#fff}
+.ds-sim .ds-info-k.on{background:var(--ink);color:#fff}
+/* Een tooltip, geen venster: donker, smal, met een punt naar de knop toe. De
+   witte kaart die hier eerst stond dekte de diktekeuzes af en las als een
+   dialoog die je moest wegklikken — terwijl dit een terzijde is dat je in één
+   oogopslag leest en weer vergeet. */
+.ds-info-pop{position:absolute;z-index:40;right:-6px;top:calc(100% + 9px);width:max-content;max-width:min(232px,62vw);
+  display:flex;flex-direction:column;gap:3px;padding:9px 11px;border-radius:11px;
+  background:#1c1c1c;color:#fff;
+  box-shadow:0 10px 24px -10px rgba(0,0,0,.6);
+  font-size:11.5px;line-height:1.42;text-align:left;font-weight:500;
+  animation:ds-pop-in .16s cubic-bezier(.2,.9,.3,1) both}
+.ds-info-pop::after{content:"";position:absolute;right:10px;top:-5px;width:10px;height:10px;
+  background:#1c1c1c;transform:rotate(45deg);border-radius:2px}
+.ds-info-pop b{font-weight:700;color:#fff}
+.ds-info-pop span{color:rgba(255,255,255,.62)}
+@keyframes ds-pop-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ds-info-pop{animation:none}}
+
+/* De keuzeknop en zijn i staan naast elkaar; de knop neemt de breedte, de i
+   zweeft rechtsboven mee zodat de kaart niet smaller wordt. */
+/* De i hoort bij het beeldje, niet in de rechterbovenhoek: daar stond hij
+   recht boven het vinkje en las het als twee knoppen onder elkaar. Nu zit hij
+   als een klein merkje op de hoek van de vlam of het ijsblok — dicht bij waar
+   de vraag over gaat, en ver van de keuzeknop zelf. */
+.ds-keuze{position:relative;display:block}
+.ds-keuze .ds-stroomk{width:100%}
+.ds-keuze .ds-info{position:absolute;left:66px;top:calc(50% - 25px);z-index:3}
+.ds-sim .ds-keuze .ds-info-k{width:19px;height:19px;font-size:10px;
+  background:var(--ink);color:#fff;box-shadow:0 0 0 2px #fff}
+.ds-sim .ds-keuze .ds-info-k:hover,.ds-sim .ds-keuze .ds-info-k.on{background:var(--red)}
+/* Het popje hangt hier aan de linkerkant, dus wijst de punt ook daarheen. */
+.ds-keuze .ds-info-pop{right:auto;left:-8px}
+.ds-keuze .ds-info-pop::after{right:auto;left:12px}
 .ds-melding{flex:1;margin:0;font-size:12.5px;text-align:center;opacity:.8}
 
 /* Een smal of laag paneel (gsm, kleine laptop): kleinere foto, minder tekst. */
@@ -1174,7 +1215,7 @@
   .ds-laagk-badge{top:6px;left:6px;padding:3px 6px;font-size:9px}
   .ds-laagk-inh{padding:9px 10px;gap:6px}
   .ds-laagk-kop h3{font-size:15px}.ds-laagk-kop output{font-size:19px}
-  .ds-laagk-wat,.ds-laagk-info .tip,.ds-ware em{display:none}
+  .ds-laagk-wat,.ds-ware em{display:none}
   .ds-ware{--s:.62;padding:7px 8px 4px;gap:3px}
   .ds-ware-lat{height:14px}
   .ds-ware-schaal{font-size:8.5px}
@@ -1185,10 +1226,10 @@
 /* Lager paneel (laptop, 900 px en minder): eerst de uitleg weg, de lat en knoppen compacter. */
 /* Laptop (paneel tot ~960 px hoog) met twee kaarten: eerst de tip weg, anders wordt ze onderaan afgeknipt. */
 @container paneel (max-height:960px) and (min-width:521px){
-  .ds-laagk:not(.ds-laagk--solo) .ds-laagk-info .tip{display:none}
+  .ds-laagk:not(.ds-laagk--solo) .ds-laagk-info .tip{font-size:10.5px}
 }
 @container paneel (max-height:820px) and (min-width:521px){
-  .ds-laagk-wat,.ds-laagk-info .tip{display:none}
+  .ds-laagk-wat{display:none}
   .ds-laagk-inh{gap:7px;padding:12px 14px 10px}
   .ds-laagk-kop h3{font-size:19px}.ds-laagk-kop output{font-size:26px}
   .ds-ware{padding:18px 10px 5px;gap:3px}.ds-ware em{top:4px;left:10px}
@@ -2054,6 +2095,13 @@
    de ruimte nodig voor foto-antwoorden en een formulier. */
 @media (max-width:899px){
   .ds-sim[data-soort="water"] .ds-main,.ds-sim[data-soort="keuze"] .ds-main{grid-template-rows:minmax(0,30dvh) minmax(0,1fr)}
+  /* Waterschade: het paneel is zo hoog als de vraag nodig heeft (--ws-inhoud-h, gemeten in
+     WaterschadeAanvraag), het huis krijgt de rest, maar nooit minder dan 30dvh (een lang
+     formulier scrollt dan in het paneel). 32px = padding + gap van .ds-main. Vanaf de tweede
+     vraag zoomt de 3D in op een kamer, die vult elk formaat. Op de eerste vraag staat de straat
+     in beeld, en die is maar ~1,25x zo hoog als breed (--ws-huis-max, regel bij .ds-wsfotos). */
+  .ds-sim[data-soort="water"]{--ws-huis-max:calc(1.25 * (100vw - 24px))}
+  .ds-sim[data-soort="water"] .ds-main{grid-template-rows:minmax(0,1fr) min(var(--ws-inhoud-h,70dvh),calc(70dvh - 32px))}
 }
 .ds-ws{overflow-y:auto;padding-bottom:12px;scrollbar-width:thin}
 .ds-ws .ds-kaart-kop.ds-ws-sub{margin-top:12px}
@@ -2256,49 +2304,65 @@
   herkent het van de bestelpagina. Geen prijs: die hoort op de pakketpagina,
   waar de huurduur, de korting en de btw erbij staan.
 */
-.ds-plan{flex:1;min-height:0;display:flex;flex-direction:column;padding:20px 20px 18px;border-radius:18px;background:#141414;color:#fff}
-.ds-plan-titel{font-size:clamp(21px,3dvh,26px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
-.ds-plan-sub{margin-top:4px;font-size:12.5px;color:#8f8a86}
-.ds-plan-lijst{list-style:none;margin:16px 0 0;padding:0}
-.ds-plan-lijst li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12)}
-/* De toestelfoto's zijn studiobeelden op wit: op zwart vallen ze weg. Een licht
-   schijfje eronder geeft ze hun achtergrond terug. */
-.ds-plan-lijst img{width:34px;height:34px;padding:3px;object-fit:contain;flex:none;border-radius:9px;background:rgba(255,255,255,.92)}
-/* De twee tekstregels onderaan lijnen uit met de toestellen erboven. */
-.ds-plan-geenbeeld{width:34px;flex:none}
-.ds-plan-lijst span:not(.ds-plan-geenbeeld){flex:1;min-width:0;font-size:14.5px;font-weight:600}
-.ds-plan-lijst b{font-size:16.5px;font-weight:800;white-space:nowrap}
-.ds-plan-ok{font-size:13.5px!important;color:#49C77F}
-.ds-plan-knop{margin:auto auto 0;display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:15px;border-radius:99px;background:#fff;color:#141414!important;font-size:15px;font-weight:800;text-decoration:none;transition:transform .15s}
-.ds-plan-knop:hover{transform:translateY(-1px);color:#141414}
-.ds-plan-knopsub{margin-top:9px;text-align:center;font-size:11.5px;color:#8f8a86}
-.ds-rond--rechts{margin-left:auto}
-@media (max-width:899px){
-  .ds-plan{padding:14px 14px 13px;border-radius:15px}
-  .ds-plan-lijst{margin-top:10px}
-  .ds-plan-lijst li{padding:7px 0;gap:9px}
-  .ds-plan-lijst img,.ds-plan-geenbeeld{width:26px}
-  .ds-plan-lijst img{height:26px;padding:2px;border-radius:7px}
-  .ds-plan-lijst span:not(.ds-plan-geenbeeld){font-size:13px}
-  .ds-plan-lijst b{font-size:15px}
-  .ds-plan-knop{padding:12px;font-size:14px}
-  /* Op een gsm is het paneel onder de tekening laag: de knop onderaan het plan liep
-     over Terug en Opnieuw heen. Daar staat hij nu tussen die twee, in de voet; het
-     plan zelf toont alleen de lijst. Past ook die niet, dan schuift ze binnen haar
-     eigen vak in plaats van over de knoppen. */
-  .ds-plan .ds-plan-knop,.ds-plan .ds-plan-knopsub{display:none}
-  .ds-sim[data-stap="4"] .ds-body{overflow-y:auto;overscroll-behavior:contain}
-  .ds-plan-knop--voet{display:flex;flex:1;min-width:0;margin:0;padding:13px 14px;background:#141414;color:#fff!important}
-  .ds-plan-knop--voet:hover{color:#fff}
+/* ───── het droogplan, ontwerp 2 (04-12-2026) ─────
+   Was een zwart blok met een lijst: het beantwoordde "wat krijg ik" terwijl de
+   vraag "wanneer kan ik verder" is. Nu staat dat getal bovenaan en groot, in
+   dagen, op hetzelfde groen als de vertrouwensbalk van de eerste vraag. De
+   toestellen zijn chips die opkomen in het tempo waarin de film ze plaatst, en
+   er is geen knop meer — het scherm gaat zelf naar het pakket. */
+.ds-plan{flex:1;min-height:0;display:flex;flex-direction:column;border-radius:18px;background:#fff;color:var(--ink);overflow:hidden;
+  box-shadow:0 2px 6px -1px rgba(60,0,10,.26),0 20px 40px -22px rgba(60,0,10,.7)}
+.ds-plan-teller{padding:clamp(14px,2.4dvh,22px) 16px clamp(12px,2dvh,18px);text-align:center;
+  background:linear-gradient(170deg,#EDF8F1,#DCEFE4)}
+.ds-sim .ds-plan-teller>b{display:block;font-size:clamp(40px,7.4dvh,62px);font-weight:800;line-height:.95;letter-spacing:-.04em;color:#12522F}
+.ds-plan-teller>small{display:block;margin-top:3px;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#2F7A52}
+/* De chips komen één voor één op; de vertraging staat per chip in de JSX, zodat
+   ze het tempo van de plaatsing volgen in plaats van een vaste rij te zijn. */
+.ds-plan-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:clamp(10px,1.6dvh,14px) 0 0;padding:0;list-style:none}
+.ds-plan-chips li{display:flex;align-items:center;gap:5px;padding:5px 11px;border-radius:99px;background:#fff;
+  box-shadow:inset 0 0 0 1px rgba(18,82,47,.18);font-size:11.5px;font-weight:700;color:#12522F;
+  animation:ds-chip .34s cubic-bezier(.2,1.4,.4,1) both}
+.ds-plan-chips i{font-style:normal;font-weight:800;color:var(--ok)}
+@keyframes ds-chip{from{opacity:0;transform:translateY(7px) scale(.92)}to{opacity:1;transform:none}}
+.ds-plan-onder{padding:clamp(12px,2dvh,18px) 18px 0;text-align:center}
+.ds-plan-titel{display:block;font-size:clamp(16px,2.3dvh,20px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.ds-plan-sub{display:block;margin-top:4px;font-size:12px;color:var(--mid)}
+/* De balk zegt dat het scherm zo doorgaat: die sprong mag niet uit het niets
+   komen. Hij loopt in dezelfde tijd vol als de pauze in het effect (2,2 s). */
+.ds-plan-auto{margin-top:auto;padding:12px 18px 14px;text-align:center;font-size:11px;color:var(--mid)}
+/* De knop neemt de plaats van de balk zodra de film uit is: zelfde hoek van de
+   kaart, zodat het oog er al was. Groen, want hier is alles beantwoord. */
+.ds-sim .ds-plan-knop{display:flex;align-items:center;justify-content:center;gap:9px;
+  margin:auto 16px 16px;padding:14px;border-radius:99px;background:var(--ok);color:#fff!important;
+  font-size:14.5px;font-weight:800;text-decoration:none;transition:transform .15s;
+  animation:ds-chip .3s cubic-bezier(.2,1.3,.4,1) both}
+.ds-sim .ds-plan-knop:hover{transform:translateY(-1px);color:#fff}
+.ds-plan-balk{display:block;width:140px;height:3px;margin:7px auto 0;border-radius:9px;background:var(--p-goot);overflow:hidden}
+.ds-plan-balk i{display:block;height:100%;border-radius:9px;background:var(--ok);animation:ds-plan-vol 2.2s linear both}
+@keyframes ds-plan-vol{from{width:4%}to{width:100%}}
+@media (prefers-reduced-motion:reduce){
+  .ds-plan-chips li,.ds-plan-balk i{animation:none}
+  .ds-plan-balk i{width:100%}
 }
-.ds-plan-knop--voet{display:none}
-@media (max-width:899px){ .ds-plan-knop--voet{display:flex} }
-/* Een laag paneel (iPhone SE en kleiner): de lijst compacter, zodat ze nog in één keer past. */
+.ds-rond--rechts{margin-left:auto}
+/* Gsm: hetzelfde plan, alles een maat kleiner. De knop die hier vroeger in de
+   voet stond is weg — het scherm gaat zelf door, dus er valt niets te drukken. */
+@media (max-width:899px){
+  .ds-plan{border-radius:15px}
+  .ds-plan-teller{padding:14px 14px 12px}
+  .ds-plan-chips li{padding:4px 9px;font-size:11px}
+  .ds-plan-onder{padding:12px 14px 0}
+  .ds-sim[data-stap="4"] .ds-body{overflow-y:auto;overscroll-behavior:contain}
+}
+/* Een laag paneel (iPhone SE en kleiner): de chips mogen krimpen, het getal niet
+   — dat is het hele antwoord van dit scherm. */
 @media (max-width:899px){ @container paneel (max-height:420px){
-  .ds-plan{padding-block:10px 8px}
+  .ds-plan-teller{padding:10px 12px 9px}
+  .ds-plan-chips{gap:4px;margin-top:8px}
+  .ds-plan-chips li{padding:3px 8px;font-size:10.5px}
+  .ds-plan-onder{padding-top:9px}
   .ds-plan-sub{display:none}
-  .ds-plan-lijst{margin-top:6px}
-  .ds-plan-lijst li{padding:4px 0}
+  .ds-plan-auto{padding:8px 14px 10px}
 } }
 
 /* ───── stap 2: het dak als drie grote kaarten ─────────────────────────
@@ -2355,6 +2419,28 @@
 .ds-sim .ds-laagtegel.on{background:#141414;color:#fff}
 .ds-laagtegel.on .ds-hk-ico{color:#fff}
 
+/* ═════ vier hoeken op het bouwplanpapier (30-11-2026) ═════
+   De tekening had alles onderaan staan: legende en prijs in één kader rechtsonder,
+   met de zwevende belknop er bovenop — op de waterschadesimulator las je "LEGENDE"
+   met een telefoonbalk door de kleurvakjes heen. Nu heeft elke hoek één ding:
+   titel linksboven, legende rechtsboven, merk linksonder, bellen rechtsonder. */
+/* Zelfde plaatje als de kop ernaast: vol wit mag hier niet, want de legende ligt
+   over de straatrender — melkglas houdt de kleurvakjes leesbaar zonder vlak. */
+.ds-legend{padding:8px 13px 9px;border-radius:14px;background:#fbf8f2e6;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 2px #0000001a}
+.ds-legend p{margin:0;font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8a8680}
+/* Onder elkaar: rechtsboven is de tekening smal, vier vakjes op een rij duwen de titel weg. */
+.ds-legend div{display:grid;grid-template-columns:repeat(2,auto);gap:3px 12px;margin-top:4px}
+
+/* Alleen het merkteken linksonder, klein en zonder plaatje eronder: het is een
+   signatuur op de tekening, geen tweede kop. Een schaduw houdt het rood los van
+   donker asfalt. */
+.ds-sfoot .ds-vlag{margin-right:auto;align-self:flex-end;line-height:0}
+.ds-vlag img{display:block;width:26px;height:auto;filter:drop-shadow(0 1px 3px rgba(0,0,0,.35))}
+/* vier verdiepingstabs: dan wijkt het merk, net als de legende */
+.ds-sfoot:has(.ds-tabs button:nth-child(4)) .ds-vlag{display:none}
+
+/* "Liever bellen?" als ronde knop: het nummer rolt pas open bij hover of focus,
+   zodat de knop in rust niets van de tekening afdekt. */
 /* Waterschade › overstroming: the storm darkens and lights up the whole picture, the
    pre-rendered street included. OverstromingEffect drives --storm (0..1) and --flits (0..1). */
 .ds-storm{position:absolute;inset:0;pointer-events:none;z-index:1;
@@ -2414,6 +2500,57 @@
 .ds-wst button.on .ds-ws-vlek{fill:rgba(138,106,67,.32)}
 .ds-wst button.on .ds-ws-schimmel{opacity:1}
 /* "I see mould" as a switch row. */
+/* ═════ Wat is er nat? — cleaner (04-12-2026) ═════
+   Geen grijze kaarten: een kleine kop op het wit en de keuzes eronder, in de stijl van de
+   verdiepingsrijen (wit, haarlijn, groen als gekozen). */
+.ds-wsnat{display:flex;flex-direction:column;gap:8px}
+.ds-wsnat-kop{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ds-wsnat-kop b{font-size:14.5px;font-weight:800;letter-spacing:-.01em}
+.ds-wsnat-kop span{font-size:12px;color:var(--mid)}
+.ds-wsnat-raster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ds-sim .ds-wsnat-tegel{position:relative;display:flex;align-items:center;gap:10px;min-width:0;padding:10px 12px 10px 10px;border:0;border-radius:14px;background:#fff;color:var(--ink);text-align:left;cursor:pointer;
+  box-shadow:0 0 0 1px #ece3e1,0 6px 16px -14px rgba(60,0,10,.6);transition:box-shadow .15s,transform .15s}
+.ds-sim .ds-wsnat-tegel:hover{transform:translateY(-1px);box-shadow:0 0 0 1px #e0d2cf,0 10px 22px -16px rgba(60,0,10,.55)}
+.ds-sim .ds-wsnat-tegel.on{box-shadow:0 0 0 2px var(--ok),0 8px 20px -14px rgba(19,143,85,.55)}
+/* Het vinkje verschijnt pas als de tegel gekozen is: een leeg vakje kostte de uitleg zijn breedte. */
+.ds-wsnat-tegel .ds-wsrij-box{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;border:2px solid #fff;opacity:0;transform:scale(.6);transition:opacity .15s,transform .2s cubic-bezier(.2,1.5,.4,1)}
+.ds-wsnat-tegel.on .ds-wsrij-box{opacity:1;transform:none}
+.ds-wsnat-tegel.on .ds-wsrij-box{border-color:#fff;background:var(--ok)}
+.ds-wsnat-tegel.on .ds-wsrij-box::after{content:"";width:9px;height:5px;border-left:2.2px solid #fff;border-bottom:2.2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.ds-wsnat-ico{flex:none;width:32px;height:32px;color:var(--ink)}
+.ds-wsnat-ico svg{display:block;width:100%;height:100%}
+.ds-wsnat-tegel.on .w,.ds-wsnat-tegel:hover .w{fill:var(--ws-w)}
+.ds-wsnat-t{min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.ds-wsnat-t b{font-size:14px;font-weight:800;white-space:nowrap}
+.ds-wsnat-t small{margin-top:2px;font-size:11.5px;line-height:1.25;color:var(--mid)}
+/* Sinds wanneer: drie tegels, de gekozen wordt helemaal groen (mockup B, gekozen door Brent
+   04-12-2026). Een balk las als één knop, rondjes en kleurbolletjes waren niet duidelijk. */
+.ds-wsnat-sinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ds-sim .ds-wsnat-sinds button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:62px;padding:10px 6px;border:0;border-radius:14px;background:#fff;color:var(--ink);cursor:pointer;
+  box-shadow:0 0 0 1px #ece3e1,0 6px 16px -14px rgba(60,0,10,.6);transition:background .15s,box-shadow .15s,color .15s,transform .15s}
+.ds-sim .ds-wsnat-sinds button:hover{transform:translateY(-1px);box-shadow:0 0 0 1px #e0d2cf,0 10px 22px -16px rgba(60,0,10,.55)}
+.ds-wsnat-sinds b{font-size:14.5px;font-weight:800;white-space:nowrap}
+.ds-wsnat-sinds small{font-size:11.5px;color:var(--mid);transition:color .15s}
+.ds-sim .ds-wsnat-sinds button.on{background:var(--ok);color:#fff;box-shadow:0 8px 18px -10px rgba(19,143,85,.8)}
+.ds-sim .ds-wsnat-sinds button.on small{color:rgba(255,255,255,.88)}
+.ds-sim .ds-wsnat-sinds button:focus-visible,.ds-sim .ds-wsnat-tegel:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
+.ds-sim .ds-ws-schakel.ds-wsnat-schimmel{margin-top:2px;border-radius:14px;box-shadow:0 0 0 1px #ece3e1}
+.ds-wsnat + .ds-wsnat{margin-top:6px}
+/* ═════ Hoe staat het er nu voor? — één rij per vraag met een schakelaar (mockup B, 04-12-2026) ═════ */
+.ds-wstoe{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:16px;background:#fff;color:var(--ink);
+  box-shadow:0 0 0 1px #ece3e1,0 6px 16px -14px rgba(60,0,10,.6);transition:box-shadow .15s}
+.ds-wstoe.on{box-shadow:0 0 0 2px var(--ok),0 8px 20px -14px rgba(19,143,85,.55)}
+.ds-wstoe-ico{flex:none;width:34px;height:30px;color:var(--ink)}
+.ds-wstoe-ico svg{display:block;width:100%;height:100%;overflow:hidden}
+.ds-wstoe-ico .w{fill:var(--ws-w)}
+.ds-wstoe-q{flex:1;min-width:0;font-size:14.5px;font-weight:800;line-height:1.2;text-wrap:balance}
+.ds-wstoe-sw{flex:none;display:flex;gap:2px;padding:3px;border-radius:999px;background:#f3eeed}
+.ds-sim .ds-wstoe-sw button{padding:7px 11px;border:0;border-radius:999px;background:none;color:var(--mid);font-size:13px;font-weight:700;line-height:1;white-space:nowrap;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+.ds-sim .ds-wstoe-sw button:hover{color:var(--ink)}
+.ds-sim .ds-wstoe-sw button.on{background:var(--ok);color:#fff;box-shadow:0 4px 10px -6px rgba(19,143,85,.8)}
+.ds-sim .ds-wstoe-sw button:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
+.ds-ws-tip.ds-wstoe-tip{margin:-2px 0 0;padding:8px 11px;font-size:12px}
+@media (max-width:420px){.ds-sim .ds-wstoe-sw button{padding:7px 9px}.ds-wstoe-ico{width:30px;height:26px}}
 .ds-sim .ds-ws-schakel{display:flex;align-items:center;gap:12px;width:100%;margin-top:8px;padding:10px 12px;border:0;border-radius:14px;background:#fff;color:var(--ink);text-align:left;cursor:pointer;box-shadow:0 1px 0 var(--wl)}
 .ds-ws-schakel .ds-wst-ico{width:34px;height:34px}
 .ds-ws-schakel .ds-wst-t b{font-size:13.5px}
@@ -2506,6 +2643,232 @@
   .ds-bellen:hover .ds-bellen-t,.ds-bellen:focus-visible .ds-bellen-t{grid-template-columns:1fr;opacity:1;margin:0 4px 0 9px}
 }
 @media (prefers-reduced-motion:reduce){.ds-bellen-t{transition:none}}
+
+/* ───── gsm: de kop van het paneel vervalt ─────
+   Merk én "Stap 1 van 4" aten de bovenste 50 px van een paneel van 400 px, terwijl
+   de bolletjes onderaan dezelfde stap al tonen en het merk nu in de tekening staat. */
+@media (max-width:899px){
+  .ds-vlag img{width:20px}
+}
+
+/* ───── gsm stap 1: vier tegels in plaats van vier stroken ─────
+   De stroken waren ~60 px hoog: van de gevelfoto bleef een band baksteen over en
+   vier keer dezelfde band zegt niets. Als tegel van 2×2 staat het hele huis erop. */
+@media (max-width:899px){
+  .ds-sim .ds-cards{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:8px}
+  .ds-sim .ds-card .ds-t{left:11px;right:11px;bottom:9px;top:auto;transform:none}
+  .ds-sim .ds-card .ds-t b{font-size:14px;line-height:1.15}
+  /* verloop van onder i.p.v. van links: de naam staat onderaan op de tegel */
+  .ds-card::after,.ds-card.sel::after{background:linear-gradient(0deg,rgba(20,4,6,.85),rgba(20,4,6,.05) 62%)}
+  /* het bolletje naar de bovenhoek: onderaan botst het met een naam van twee regels */
+  .ds-card::before,.ds-card.sel::before{top:9px;right:9px;bottom:auto;width:20px;height:20px;transform:none}
+  .ds-card .ds-art img{object-position:center 60%}
+}
+
+/* ───── de tekening draagt geen tekst meer (30-11-2026) ─────
+   De titelplaat ("STAP 1 · WONING / Welke woning droogt u?") en de stapteller boven
+   de vraag zeiden alles een tweede keer: de vraag staat links in het paneel en de
+   bolletjes onderaan tellen de stappen al. Weg uit de markup; wat hier staat ruimt
+   de regels op die van die twee uitgingen. */
+/* .ds-shead>div:first-child gaf de titelplaat haar melkglas — nu is dat de legende,
+   en die draagt haar eigen plaatje. */
+.ds-shead>div:first-child{padding:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.ds-legend{padding:8px 13px 9px;border-radius:14px;background:#fbf8f2e6;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 2px #0000001a}
+/* Het paneel is nog twee rijen: de vraag (1fr) en de voet. */
+.ds-panel{grid-template-rows:minmax(0,1fr) auto}
+
+/* ───── gsm: de vraag mag de tegels niet opeten (30-11-2026) ─────
+   De kop stond op clamp(22px,3.4dvh,34px): op een gsm van 844 px is dat 29 px en
+   twee regels, plus twee regels link naar de waterschadesimulator. Samen de helft
+   van het paneel, terwijl de vier woningtegels eronder het antwoord zijn.
+   De containerregels verderop (max-height:520px → 19 px) raakten dit niet: die
+   staan op `.ds-body h2` en verliezen van `.ds-sim .ds-body h2` hierboven. */
+@media (max-width:899px){
+  .ds-sim .ds-body h2{font-size:clamp(19px,5vw,23px);line-height:1.15}
+}
+
+/* ═════ woningkaart: foto boven, naam eronder (30-11-2026) ═════
+   De kaart was één fotovlak met de naam er wit overheen en een verloop eronder.
+   Op een strook van 60 px werkte dat, maar naast elkaar las het als vier donkere
+   vlakken. Dit is de vorm van de offertefunnels van Vernast: foto bovenaan, een
+   wit voetje met de naam en het bijschrift eronder, het bolletje rechtsboven op
+   de foto. Desktop houdt ze onder elkaar, gsm in een raster van twee. */
+/* Witte kaarten op een wit paneel: met een schaduw van -20 px spreiding bleef
+   daar niets van over en zag je vier foto's, geen vier blokken. Een dubbele
+   schaduw — kort en scherp tegen de rand, diep eronder — tilt ze van het paneel,
+   op gsm zowel als op desktop (keuze Brent, 04-12-2026). */
+.ds-sim .ds-card{display:grid;grid-template-rows:minmax(0,1fr) auto;background:#fff;
+  box-shadow:0 0 0 1px #e3d7d4,0 2px 4px -1px rgba(60,0,10,.28),0 14px 28px -14px rgba(60,0,10,.55)}
+.ds-sim .ds-card:hover{box-shadow:0 0 0 1px #d6c5c1,0 3px 6px -1px rgba(60,0,10,.32),0 20px 36px -14px rgba(60,0,10,.6)}
+.ds-card .ds-art{position:relative;inset:auto;min-height:0;overflow:hidden}
+.ds-card .ds-art img{width:100%;height:100%;object-fit:cover;object-position:center 58%}
+/* De desktopfoto's hebben extra omgeving en passen als panorama in de brede kaarten. */
+@media (min-width:900px){
+  .ds-card .ds-art img{object-position:center}
+}
+/* geen verloop meer: de naam staat niet langer op de foto */
+.ds-card::after,.ds-card.sel::after{content:none}
+/* Het voetje in het gebroken wit van de site, met inkt erop — zoals de kaarten van
+   /verhuur/boeking. Zwart-op-foto gaf vier zware balken onder elkaar.
+   Niet --p-vlak (#F1EFEF): dat staat 6% van het wit van de kaart af en las als
+   een vuiltje in plaats van als een voetje. Een tint dieper, met een lijn tegen
+   de foto aan, maakt er een eigen vlak van. */
+.ds-sim .ds-card .ds-t{position:static;inset:auto;transform:none;padding:10px 13px 12px;background:#E9E2E0;color:var(--ink);
+  box-shadow:inset 0 1px 0 rgba(20,20,20,.1)}
+.ds-sim .ds-card .ds-t b{color:var(--ink);font-size:15px}
+.ds-sim .ds-card .ds-t small{color:var(--mid)}
+/* Niets tonen tot er gekozen is: het lege bolletje rechtsboven stond als een
+   vlek op elke gevel, en vier lege bolletjes zeggen niet meer dan geen enkel. */
+.ds-sim .ds-card::before{content:none}
+/* Gekozen: enkel dán het groene vinkje, met een witte ring zodat het op elke gevel leest. */
+.ds-sim .ds-card.sel::before{content:"";position:absolute;z-index:2;top:10px;right:10px;bottom:auto;left:auto;width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-sizing:border-box;transform:none;
+  background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5'/%3E%3C/svg%3E") center/12px no-repeat}
+/* De naam blijft zwart: de rand en het vinkje zeggen al dat deze gekozen is. */
+.ds-sim .ds-card.sel .ds-t b{color:var(--ink)}
+
+@media (max-width:899px){
+  /* twee kolommen blijven; alleen de naam eronder, het bijschrift kost een regel te veel */
+  .ds-sim .ds-card .ds-t{padding:7px 10px 9px}
+  .ds-sim .ds-card .ds-t b{font-size:13.5px;line-height:1.15}
+  .ds-sim .ds-card .ds-t small{display:none}
+  .ds-sim .ds-card.sel::before{top:8px;right:8px;width:19px;height:19px}
+}
+/* Gekozen: een groene rand die naar buiten uitdooft (ring + zachte gloed), een
+   groen vinkje bovenaan en de naam in het groen. De kaart blijft verder zoals ze
+   was: het scherm wisselt toch meteen, zie kiesWoning. */
+/* Eén strakke ring, geen wolk: de gloed van 7 px plus 26 px liep tot tegen de
+   buurkaart aan, zodat "Rijwoning" mee leek op te lichten met "Halfopen". */
+.ds-sim .ds-card.sel{box-shadow:0 0 0 2px var(--ok),0 8px 20px -14px rgba(19,143,85,.55)}
+/* De naam blijft zwart op gebroken wit: de rand en het vinkje zeggen al wat gekozen is. */
+/* De vraag plakte op de bovenste tegels nu het bijschrift eronder weg is. */
+@media (max-width:899px){
+  .ds-sim[data-stap="0"] .ds-body{gap:16px}
+}
+/* Stap 1 heeft geen knop meer: de keuze stuurt zelf door (kiesWoning). */
+.ds-sim[data-stap="0"] .ds-foot{justify-content:center}
+
+/* ───── de oppervlakte invullen of schuiven (30-11-2026) ─────
+   Het getal rechtsboven in de kaart was een leesvlak: wie zijn oppervlakte kent,
+   moest ze op de balk gaan zoeken. Hetzelfde getal is nu het veld — zelfde maat
+   en gewicht, maar met een kader dat zegt dat je erin mag typen. Wat je typt gaat
+   pas bij blur of Enter naar de dichtstbijzijnde pakketmaat (legVast). */
+.ds-opp-invul{display:inline-flex;align-items:baseline;gap:3px;padding:4px 10px 6px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--wl2);cursor:text;transition:box-shadow .15s}
+.ds-opp-invul:hover{box-shadow:inset 0 0 0 1.5px #d9c9c6}
+.ds-opp-invul:focus-within{box-shadow:inset 0 0 0 2px var(--red)}
+.ds-opp-invul input{width:4ch;min-width:0;padding:0;border:0;background:none;font:inherit;font-size:30px;font-weight:800;line-height:1;letter-spacing:-.03em;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ds-opp-invul input:focus{outline:none}
+.ds-opp-invul > span{font-size:14px;font-weight:600;color:var(--mid)}
+@media (max-width:899px){
+  .ds-opp-invul{padding:3px 8px 5px}
+  .ds-opp-invul input{font-size:24px}
+}
+
+/* ───── gsm: de ruimtes krijgen een eigen scherm (30-11-2026) ─────
+   Oppervlakte, verdiepingen én ruimtes pasten niet onder elkaar op een paneel van
+   400 px: de ruimtelijst stond er als een naamloze strook onderaan. Ze heeft nu
+   haar eigen scherm binnen stap 2 (zie `deel` in de pagina), en daar is wél plaats
+   voor de kop met het totaal en voor de uitleg eronder. */
+@media (max-width:899px){
+  .ds-ruimtes .ds-kaart-kop{display:flex}
+  .ds-ruimtes-uitleg{display:block;margin:-2px 0 8px}
+  .ds-kaart.ds-ruimtes{padding:12px;align-content:flex-start}
+  .ds-laagrijen{gap:6px}
+  .ds-laagrij{padding:6px 5px 6px 12px;border-radius:12px}
+  .ds-laagrij-naam b{font-size:13.5px}
+  .ds-laagrij-naam small{font-size:11.5px}
+}
+/* De trap mag klein: het getal op de tegel zegt hoeveel, het plaatje zegt waarover. */
+.ds-laagtegel .ds-hk-ico{width:26px;height:23px}
+@media (max-width:899px){.ds-laagtegel .ds-hk-ico{width:23px;height:20px}}
+
+/* ───── de oppervlakte als meetlat (30-11-2026) ─────
+   De schuif was een gewone balk met een bol: op een gsm een rode streep met een
+   focusring eromheen, en niets dat zei hoe groot een stap was. Nu een duimstok:
+   een streepje per 10 m², een langer streepje per 50, en de maten eronder. */
+.ds-opp-kop b{font-size:13px;font-weight:800;letter-spacing:.02em}
+/* `.ds-kaart .ds-opp-schuif` verderop zet een eigen padding: die moet hier wijken. */
+.ds-kaart .ds-opp-schuif{padding:8px 0 32px}
+.ds-opp-schuif input::-webkit-slider-runnable-track{height:8px;background:linear-gradient(90deg,var(--red) 0,var(--red) var(--pos),#ece1df var(--pos))}
+.ds-opp-schuif input::-moz-range-track{height:8px;background:linear-gradient(90deg,var(--red) 0,var(--red) var(--pos),#ece1df var(--pos))}
+.ds-opp-schuif input::-webkit-slider-thumb{width:24px;height:24px;margin-top:-8px;border-width:5px;box-shadow:0 2px 6px rgba(60,0,10,.35)}
+/* De focusring lag als een rode lus om de hele balk. Hij hoort bij de bol. */
+.ds-opp-schuif input:focus-visible{outline:none}
+.ds-opp-schuif input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(200,16,46,.25),0 2px 6px rgba(60,0,10,.35)}
+.ds-opp-schuif input:focus-visible::-moz-range-thumb{box-shadow:0 0 0 4px rgba(200,16,46,.25)}
+/* De maten staan ónder de duimstok, niet over de balk. */
+.ds-kaart .ds-opp-schaal{bottom:2px;font-size:10.5px;opacity:.8}
+/* Het streepje van de schatting moet boven de duimstok uitkomen, niet erin verdwijnen. */
+.ds-kaart .ds-opp-tick{top:2px;height:11px;background:var(--ink);opacity:.4}
+.ds-kaart > .ds-opp-terug{display:inline-block;margin-top:2px;font-size:11.5px;color:var(--mid)}
+/* De selectie in het veld was een blok vol rood zodra je het aanraakte. */
+.ds-opp-invul input::selection{background:rgba(200,16,46,.16);color:inherit}
+
+@media (max-width:899px){
+  /* Zelfde taal als de verdiepingstegels eronder: een wit blokje op de grijze kaart. */
+  .ds-kaart.ds-opp{padding:10px}
+  .ds-opp-kop{padding:9px 10px 10px;border-radius:12px;background:#fff}
+  .ds-kaart .ds-opp-schuif{padding:10px 2px 32px}
+}
+
+/* ───── verdiepingen: twee op twee, gekozen krijgt een groene rand (30-11-2026) ─────
+   Vier tegels op een rij werden op een gsm vier smalle kolommen; naast elkaar als
+   2×2 zijn het dezelfde blokken als de woningkeuze ervoor. Het zwarte vlak van de
+   gekozen tegel is een groene rand geworden — dezelfde taal als de woningkaart. */
+.ds-lagenkeuze{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ds-sim .ds-laagtegel{background:#fff;box-shadow:0 0 0 1px #ece3e1}
+.ds-sim .ds-laagtegel.on{background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--ok)}
+.ds-laagtegel.on .ds-hk-ico,.ds-laagtegel .ds-hk-ico{color:var(--red)}
+.ds-laagtegel b{font-size:14px}
+@media (max-width:899px){
+  .ds-sim .ds-laagtegel{min-height:58px}
+  .ds-laagtegel b{font-size:13.5px}
+}
+
+/* ───── de duimstok leeft mee (30-11-2026) ─────
+   Streepjes die alleen stilstaan zijn een plaatje. Sleep je de bol, dan rekken ze
+   uit en kleurt alles links ervan rood: je ziet de maat oplopen in plaats van ze
+   alleen te lezen. */
+.ds-opp-schuif::before,.ds-opp-schuif::after{content:"";position:absolute;left:12px;right:12px;top:25px;height:9px;pointer-events:none;
+  background:
+    repeating-linear-gradient(90deg,currentColor 0 1.2px,transparent 1.2px calc((100% - 1.2px) / 5.2)),
+    repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px calc((100% - 1px) / 26));
+  background-size:100% 100%,100% 60%;background-repeat:no-repeat;
+  transition:top .22s cubic-bezier(.2,.8,.3,1),height .22s cubic-bezier(.2,.8,.3,1)}
+.ds-opp-schuif::after{color:rgba(20,20,20,.3)}
+/* De rode helft: dezelfde streepjes, afgeknipt op de stand van de bol. */
+.ds-opp-schuif::before{z-index:1;color:var(--red);clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ds-opp-schuif:has(input:active)::before,.ds-opp-schuif:has(input:active)::after,
+.ds-opp-schuif:has(input:focus-visible)::before,.ds-opp-schuif:has(input:focus-visible)::after{top:21px;height:14px}
+@media (prefers-reduced-motion:reduce){.ds-opp-schuif::before,.ds-opp-schuif::after{transition:none}}
+
+/* ───── de twee vragen van stap 2 staan er allebei boven (30-11-2026) ─────
+   "Selecteer uw vloeroppervlakte" is de kop van het scherm; de verdiepingen
+   krijgen hun eigen regel erboven — ook op gsm, waar die regel verborgen stond
+   omdat de tegels "voor zich spraken". Met vier tegels van enkel een getal doen
+   ze dat niet meer. */
+@media (max-width:899px){
+  .ds-kaart-kop--lagen{display:block}
+  .ds-kaart .ds-opp-schaal{display:flex}
+}
+
+/* ───── de schuif zelf (30-11-2026) ─────
+   De balk was één vlakke rode streep. Nu loopt ze van licht naar diep rood mee met
+   de stand, en de bol — wit met een diepe rode ring — zwelt onder je vinger met een
+   zachte gloed eromheen. Je ziet dat je aan iets draait, niet dat je iets instelt. */
+.ds-opp-schuif input::-webkit-slider-runnable-track{height:9px;border-radius:99px;
+  background:linear-gradient(90deg,#FF8A93 0,#F0454F 30%,var(--red) var(--pos),#ece1df var(--pos))}
+.ds-opp-schuif input::-moz-range-track{height:9px;border-radius:99px;
+  background:linear-gradient(90deg,#FF8A93 0,#F0454F 30%,var(--red) var(--pos),#ece1df var(--pos))}
+.ds-opp-schuif input::-webkit-slider-thumb{width:25px;height:25px;margin-top:-8px;border:5px solid var(--red-br,#D91F26);background:#fff;
+  box-shadow:0 2px 8px rgba(200,16,46,.4);transition:transform .14s cubic-bezier(.2,.8,.3,1),box-shadow .2s,border-color .2s}
+.ds-opp-schuif input::-moz-range-thumb{width:15px;height:15px;border:5px solid var(--red-br,#D91F26);background:#fff;box-shadow:0 2px 8px rgba(200,16,46,.4)}
+.ds-opp-schuif input:active::-webkit-slider-thumb{transform:scale(1.18);border-color:#8f0c1d;box-shadow:0 0 0 8px rgba(200,16,46,.14),0 3px 12px rgba(200,16,46,.45)}
+.ds-opp-schuif input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 6px rgba(20,20,20,.18),0 2px 10px rgba(0,0,0,.35)}
+@media (prefers-reduced-motion:reduce){.ds-opp-schuif input::-webkit-slider-thumb{transition:none}}
+
+/* ───── de stappen als één lijn (30-11-2026) ─────
+   Vijf losse blokjes lazen als vijf knopjes waar je op kon duwen. Het is een
+   vordering, geen keuze: één lijn van knop tot knop, die volloopt. */
 /* Het paneel is nog twee rijen: de vraag en de voet (de kop met het merk is weg). */
 .ds-panel{grid-template-rows:minmax(0,1fr) auto}
 /* Kamernamen in het huis beweren een indeling die de simulator niet kent. */
@@ -2518,35 +2881,863 @@
 .ds-foot .ds-bar li{width:auto;flex:1;height:100%;border-radius:0;background:transparent;box-shadow:none;transition:background .35s}
 .ds-foot .ds-bar li.done,.ds-foot .ds-bar li.on{width:auto;background:linear-gradient(90deg,#F0454F,var(--red-br,#D91F26));box-shadow:none}
 .ds-foot .ds-bar li.on{border-radius:0 99px 99px 0}
+
+/* Op desktop begint de eerste vraag wat lager: de kop stond tegen de bovenrand
+   van het paneel, terwijl de foto's eronder alle aandacht trekken. */
+@media (min-width:900px){
+  .ds-sim[data-stap="0"] .ds-body{padding-top:clamp(8px,3.5dvh,40px)}
+}
+
+/* ───── bijschaven na de eerste ronde ontwerp (30-11-2026) ─────
+   Streepjes: allemaal even hoog. Twee lagen (per 10 en per 50) vielen niet op
+   elkaar — 260 m² is geen veelvoud van 50 — en dat las als een slordige kam. */
+.ds-opp-schuif::before,.ds-opp-schuif::after{
+  background:repeating-linear-gradient(90deg,currentColor 0 1.2px,transparent 1.2px calc((100% - 1.2px) / 26));
+  background-size:100% 100%;background-repeat:no-repeat}
+/* Het getal is waar het om gaat: groter dan de rest van de kaart. */
+.ds-opp-invul input{font-size:34px}
+@media (max-width:899px){.ds-opp-invul input{font-size:28px}}
+/* De stapteller in de eerste stap: geen plaats houden voor een knop die er niet is. */
+.ds-sim[data-stap="0"] .ds-foot .ds-back{display:none}
+/* Terug is een uitweg, geen aanbod: kleiner dan de knop die vooruit gaat. */
+.ds-foot .ds-back,.ds-foot:has(.ds-bar) .ds-back{padding:7px 12px;font-size:12.5px}
+/* De koppen op desktop waren op maat van een scherm zonder foto's eronder. */
+@media (min-width:900px){
+  .ds-sim .ds-body h2{font-size:clamp(20px,2.5dvh,26px)}
+}
+
+/* ───── de lat in vakken van 50 m², met een greep (30-11-2026) ─────
+   Gekozen uit acht varianten: de balk verdeeld in vakken van 50 m² met de maat
+   eronder, de fijne kam van 10 m² eronder. De bol was een rode ring om wit —
+   mooi, maar niets zei dat je eraan kon trekken. Het is nu een greep: een wit
+   blokje met drie rode streepjes, zoals de handgreep van een schuifdeur. */
+/* Let op: één onbekende selector gooit in CSS de hele regel weg — Chrome kent
+   ::-moz-range-track niet. Daarom staan de twee uit elkaar. */
+.ds-kaart .ds-opp-schuif input::-webkit-slider-runnable-track{height:13px;border-radius:99px;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 calc((100% - 1.5px) / 5.2),rgba(255,255,255,.8) calc((100% - 1.5px) / 5.2) calc((100% - 1.5px) / 5.2 + 1.5px)),
+    linear-gradient(90deg,var(--red-licht,#FF8A93) 0,#F0454F 22%,var(--red) var(--pos),#efe4e2 var(--pos))}
+.ds-kaart .ds-opp-schuif input::-moz-range-track{height:13px;border-radius:99px;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 calc((100% - 1.5px) / 5.2),rgba(255,255,255,.8) calc((100% - 1.5px) / 5.2) calc((100% - 1.5px) / 5.2 + 1.5px)),
+    linear-gradient(90deg,var(--red-licht,#FF8A93) 0,#F0454F 22%,var(--red) var(--pos),#efe4e2 var(--pos))}
+/* Een zwarte bol met een witte ring: zwart is het enige dat niet meekleurt met
+   de rode balk. 24 px breed, want de streepjes eronder staan op 12 px van de
+   rand — precies de halve bol. Loopt dat uiteen, dan wijst de bol naast de maat. */
+.ds-kaart .ds-opp-schuif input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-5.5px;border-radius:50%;border:3.5px solid #fff;background:var(--ink);
+  box-shadow:0 2px 8px rgba(0,0,0,.35);transition:transform .14s cubic-bezier(.2,.8,.3,1),box-shadow .2s}
+.ds-opp-schuif input::-moz-range-thumb{width:17px;height:17px;border-radius:50%;border:3.5px solid #fff;background:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.ds-kaart .ds-opp-schuif input:active::-webkit-slider-thumb{transform:scale(1.15);box-shadow:0 0 0 7px rgba(20,20,20,.12),0 3px 12px rgba(0,0,0,.4)}
+/* De kam zakt onder de dikkere balk, en de maten staan daar weer onder. */
+.ds-opp-schuif::before,.ds-opp-schuif::after{top:30px;height:7px}
+.ds-opp-schuif:has(input:active)::before,.ds-opp-schuif:has(input:active)::after,
+.ds-opp-schuif:has(input:focus-visible)::before,.ds-opp-schuif:has(input:focus-visible)::after{top:28px;height:11px}
+.ds-kaart .ds-opp-schuif{padding:10px 0 34px}
+/* De maten hangen op hun eigen plek op de lat, niet gelijk verdeeld. */
+.ds-kaart .ds-opp-schaal{display:block;left:12px;right:12px;bottom:4px;height:14px}
+.ds-opp-schaal span{position:absolute;transform:translateX(-50%);font-size:10.5px;color:var(--mid);font-family:var(--fm)}
+.ds-opp-schaal span:first-child{transform:none}
+.ds-opp-schaal span:nth-last-child(2){transform:translateX(-100%)}
+.ds-opp-schaal small{position:absolute;right:-10px;bottom:-13px;font-size:9.5px;color:var(--mid);font-family:var(--fm)}
+.ds-kaart .ds-opp-tick{display:none}
+
+/* ───── elke kaart draagt zijn eigen opdracht (30-11-2026) ─────
+   Boven het scherm stond "Selecteer uw vloeroppervlakte" en in de kaart eronder
+   nog eens "Vloeroppervlakte". De kop van het scherm is weg: de drie kaarten
+   zeggen elk wat er te doen valt, genummerd, zodat de volgorde zichtbaar is
+   zonder iets te vergrendelen — wie wil, past stap 1 na stap 3 nog aan. */
+.ds-opp-kop b{font-size:14px}
+.ds-kaart-kop--rij{align-items:center}
+
+/* ───── de bol kleurt groen zolang je hem vasthebt (30-11-2026) ─────
+   Zwart zegt "dit is een knop", groen zegt "je bent ermee bezig" — dezelfde taal
+   als de gekozen kaart en de gekozen verdieping. Geen vlakke kleur: een verloop
+   van licht naar diep groen dat traag doorschuift, zodat de bol onder je vinger
+   leeft. */
+@keyframes ds-greep{to{background-position:200% 0}}
+.ds-kaart .ds-opp-schuif input:active::-webkit-slider-thumb,
+.ds-kaart .ds-opp-schuif input:focus-visible::-webkit-slider-thumb{
+  background:linear-gradient(110deg,#5FD08C 0,#2F9E5B 35%,#166E3E 60%,#2F9E5B 85%,#5FD08C 100%);
+  background-size:200% 100%;animation:ds-greep 1.8s linear infinite;
+  box-shadow:0 0 0 7px rgba(47,158,91,.18),0 3px 12px rgba(12,70,38,.45)}
+.ds-kaart .ds-opp-schuif input:active::-moz-range-thumb{background:#2F9E5B}
+@media (prefers-reduced-motion:reduce){
+  .ds-kaart .ds-opp-schuif input:active::-webkit-slider-thumb{animation:none}
+}
+
+/* ───── de baan stroomt, en kleurt groen zodra de maat gezet is (30-11-2026) ─────
+   De balk was de achtergrond van de schuif zelf. Een verloop dat beweegt kan daar
+   niet: elke verschuiving zou ook de grens tussen vol en leeg meenemen. De baan is
+   nu een eigen element onder de schuif; de balk van de input is doorzichtig.
+
+   Rood zolang de maat nog van de schatting komt, groen zodra de bezoeker ze zelf
+   zet of typt — dezelfde taal als de gekozen kaart. Beide verlopen schuiven traag
+   door, zodat de balk leeft zonder te knipperen. */
+@keyframes ds-stroom{to{background-position:-200% 0}}
+.ds-kaart .ds-opp-schuif input{height:30px}
+.ds-kaart .ds-opp-schuif input::-webkit-slider-runnable-track{height:13px;border-radius:99px;background:none}
+.ds-kaart .ds-opp-schuif input::-moz-range-track{height:13px;border-radius:99px;background:none}
+.ds-opp-baan{position:absolute;left:0;right:0;top:18.5px;height:13px;border-radius:99px;background:#efe4e2;overflow:hidden;pointer-events:none}
+/* De scheidingen van 50 m² liggen over de hele baan, ook over het lege deel. */
+.ds-opp-baan::after{content:"";position:absolute;inset:0;border-radius:inherit;
+  background:repeating-linear-gradient(90deg,transparent 0 calc((100% - 1.5px) / 5.2),rgba(255,255,255,.85) calc((100% - 1.5px) / 5.2) calc((100% - 1.5px) / 5.2 + 1.5px))}
+.ds-opp-baan > i{display:block;width:var(--pos);height:100%;border-radius:99px;
+  background:linear-gradient(110deg,#FF8A93 0,#C8102E 25%,#8f0c1d 50%,#C8102E 75%,#FF8A93 100%);
+  background-size:200% 100%;animation:ds-stroom 4s linear infinite;transition:width .1s linear}
+.ds-opp--gezet .ds-opp-baan > i{background-image:linear-gradient(110deg,#5FD08C 0,#2F9E5B 25%,#166E3E 50%,#2F9E5B 75%,#5FD08C 100%)}
+/* De streepjes gaan onder de bol door, niet erdoorheen: de bol is 24 px hoog en
+   komt 11 px onder de baan uit. */
+.ds-opp-schuif::before,.ds-opp-schuif::after{top:40px;height:8px}
+.ds-opp-schuif:has(input:active)::before,.ds-opp-schuif:has(input:active)::after,
+.ds-opp-schuif:has(input:focus-visible)::before,.ds-opp-schuif:has(input:focus-visible)::after{top:39px;height:12px}
+.ds-opp--gezet .ds-opp-schuif::before{color:var(--ok)}
+.ds-kaart .ds-opp-schuif{padding:10px 0 40px}
+.ds-kaart .ds-opp-schaal{bottom:2px}
+@media (prefers-reduced-motion:reduce){.ds-opp-baan > i{animation:none}}
+
+/* De tekening draagt geen tekst: "TOILET", "BUREAU" en "LEEFRUIMTE" in het huis
+   beweerden een indeling die de simulator niet kent — hij telt ruimtes, hij weet
+   niet wat erin staat. (Alleen hier verborgen; het huis zelf is gedeeld met de
+   vochtsimulator van Vernast, zie src/huis3d/README.md.) */
+.ds-sim .ds-kamerlabel3d,.ds-sim .ds-kamerlabel{display:none}
+
+/* ───── de bol als eigen element (30-11-2026) ─────
+   `::-webkit-slider-thumb` wordt door Chrome afgeknipt op de hoogte van de input:
+   een bol van 24 px op een balk van 13 px werd een zwarte band. De native bol is
+   nu doorzichtig (hij blijft wél even groot, anders verspringt het slepen) en de
+   zichtbare bol is een span die op `--pos` staat — dezelfde 12 px inspringing als
+   de streepjes, dus hij wijst exact op de maat. */
+.ds-kaart .ds-opp-schuif input::-webkit-slider-thumb{opacity:0;background:none;border:0;box-shadow:none;animation:none}
+.ds-kaart .ds-opp-schuif input:active::-webkit-slider-thumb,
+.ds-kaart .ds-opp-schuif input:focus-visible::-webkit-slider-thumb{opacity:0;background:none;box-shadow:none;animation:none}
+.ds-opp-bolbaan{position:absolute;left:12px;right:12px;top:25px;height:0;z-index:3;pointer-events:none}
+.ds-opp-bolbaan > i{position:absolute;left:var(--pos);top:0;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;
+  background:var(--ink);border:3.5px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);
+  transition:transform .14s cubic-bezier(.2,.8,.3,1),box-shadow .2s}
+.ds-opp-schuif:has(input:active) .ds-opp-bolbaan > i,
+.ds-opp-schuif:has(input:focus-visible) .ds-opp-bolbaan > i{
+  transform:translate(-50%,-50%) scale(1.15);
+  background:linear-gradient(110deg,#5FD08C 0,#2F9E5B 25%,#166E3E 50%,#2F9E5B 75%,#5FD08C 100%);
+  background-size:200% 100%;animation:ds-greep 1.8s linear infinite;
+  box-shadow:0 0 0 7px rgba(47,158,91,.18),0 3px 12px rgba(12,70,38,.45)}
+@media (prefers-reduced-motion:reduce){.ds-opp-schuif:has(input:active) .ds-opp-bolbaan > i{animation:none}}
+
+/* ───── kamers per verdieping: blokjes op desktop, tegels op gsm (30-11-2026) ─────
+   Gekozen uit zes voorbeelden. Desktop houdt de rijen met − en +, met blokjes die
+   tonen hoeveel kamers het zijn; op een gsm past die rij niet en wordt elke
+   verdieping een tegel met het getal groot. De blokjes zijn zwart — rood is hier
+   de kleur van de knoppen — en worden groen zodra de bezoeker het aantal zelf zet. */
+.ds-kamergetal{width:46px;padding:2px 0;border:0;border-radius:9px;background:transparent;font:inherit;font-size:20px;font-weight:800;
+  letter-spacing:-.02em;text-align:center;font-variant-numeric:tabular-nums;color:inherit}
+.ds-kamergetal:focus{outline:2px solid var(--red);background:#fff}
+.ds-kamervakjes{display:none}
+
+@media (min-width:900px){
+  /* Eén rij: naam · blokjes · teller. De blokjes mogen niet omslaan — twee rijtjes
+     van drie las als een plattegrond in plaats van als een aantal. */
+  .ds-laagrij{align-items:center;gap:10px;padding:5px 7px 5px 12px}
+  .ds-sim .ds-laagrij-naam{flex:none;min-width:96px}
+  .ds-laagrij-naam b{font-size:13px}
+  .ds-kamervakjes{display:flex;flex-wrap:nowrap;gap:3px;flex:1;min-width:0;overflow:hidden}
+  .ds-kamervakjes i{flex:none;width:11px;height:11px;border-radius:3px;background:var(--ink);transition:background .2s}
+  .ds-kamervakjes i.leeg{background:#e4d9d6}
+  .ds-laagrij.gezet .ds-kamervakjes i:not(.leeg){background:var(--ok)}
+  /* Kleinere knoppen: ze staan vier keer onder elkaar, dat telt op. */
+  .ds-sim .ds-laagrij .ds-kteller button{width:26px;height:26px;font-size:16px}
+  .ds-laagrij .ds-kamergetal{width:34px;font-size:17px}
+}
+/* Het getal is een veld: dat moet je kunnen zien vóór je het probeert. */
+.ds-kamergetal:hover{background:#fff;box-shadow:inset 0 0 0 1px #e4d9d6}
+
+@media (max-width:899px){
+  /*
+    Niet in tegels maar in volle rijen, die samen de hoogte van de kaart vullen.
+    Zo past het ontwerp zich aan het aantal bouwlagen aan: twee lagen worden twee
+    hoge rijen, vier lagen vier lagere — in plaats van een raster dat bij drie
+    lagen een leeg vak overhield en bij twee het halve scherm.
+  */
+  /* `.ds-ruimtes` staat hierboven op flex-wrap:wrap; in een kolom betekent dat
+     wrappen in kolommen, en dan krimpt de lijst tot haar inhoud — de rijen stonden
+     half zo breed als de kaart. */
+  .ds-kaart.ds-ruimtes{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch}
+  .ds-laagrijen{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0}
+  .ds-laagrij{flex:1 1 0;min-height:50px;display:grid;grid-template-columns:1fr auto;grid-template-areas:"naam tel" "vak tel";
+    align-items:center;align-content:center;gap:5px 10px;padding:8px 8px 8px 13px;border-radius:13px;background:#fff;box-shadow:0 0 0 1px #ece3e1;text-align:left}
+  .ds-laagrij.gezet{box-shadow:0 0 0 2px var(--ok)}
+  .ds-laagrij.on{box-shadow:0 0 0 2px var(--red)}
+  .ds-sim .ds-laagrij-naam{grid-area:naam;display:block;text-align:left}
+  .ds-laagrij-naam b{font-size:13px}
+  .ds-kamervakjes{grid-area:vak;display:flex;flex-wrap:nowrap;gap:4px;min-width:0;overflow:hidden}
+  .ds-kamervakjes i{flex:none;width:13px;height:13px;border-radius:4px;background:var(--ink)}
+  .ds-kamervakjes i.leeg{background:#e4d9d6}
+  .ds-laagrij.gezet .ds-kamervakjes i:not(.leeg){background:var(--ok)}
+  .ds-laagrij .ds-kteller{grid-area:tel;display:flex;flex-wrap:nowrap;align-items:center;gap:5px}
+  .ds-laagrij .ds-kamergetal{width:32px;font-size:20px}
+  .ds-sim .ds-laagrij .ds-kteller button{width:32px;height:32px;background:var(--p-vlak);font-size:18px}
+}
+
+/* ───── de kamerrij: naam boven, blokjes eronder (30-11-2026) ─────
+   De blokjes stonden náást de naam en knepen samen; onder de naam hebben ze de
+   hele breedte. De knoppen zijn zwart: rood is in dit paneel de kleur van wat
+   telt (de balk, het pakket), niet van een plus. Het rondje eromheen is een
+   afgerond vierkant geworden — een cirkel van 26 px met een min erin stond altijd
+   een haartje uit het midden. */
+.ds-sim .ds-laagrij .ds-kteller button{display:grid;place-items:center;padding:0;border-radius:10px;background:var(--p-vlak);color:var(--ink);line-height:1}
+.ds-sim .ds-laagrij .ds-kteller button:hover:not(:disabled){background:#e9dedb}
+.ds-sim .ds-laagrij .ds-kteller button:disabled{color:#c9c0bc;opacity:1}
+.ds-sim .ds-laagrij.on .ds-kteller button{background:var(--p-vlak)}
+
+@media (min-width:900px){
+  .ds-laagrij{display:grid;grid-template-columns:1fr auto;grid-template-areas:"naam tel" "vak tel";align-items:center;gap:5px 14px;padding:9px 10px 10px 14px}
+  .ds-sim .ds-laagrij-naam{grid-area:naam;min-width:0}
+  .ds-laagrij-naam b{font-size:13.5px}
+  .ds-kamervakjes{grid-area:vak;display:flex;flex-wrap:nowrap;gap:5px;min-width:0;overflow:hidden}
+  .ds-kamervakjes i{flex:none;width:15px;height:15px;border-radius:5px}
+  .ds-laagrij .ds-kteller{grid-area:tel;gap:5px}
+  .ds-sim .ds-laagrij .ds-kteller button{width:30px;height:30px;font-size:18px}
+  .ds-laagrij .ds-kamergetal{width:36px;font-size:18px}
+}
+@media (max-width:899px){
+  .ds-sim .ds-laagrij .ds-kteller button{width:32px;height:32px;font-size:18px}
+}
+
+/* De kop van de kamerkaart is een titel, geen bijschrift. */
+.ds-ruimtes .ds-kaart-kop{color:var(--ink);font-size:14px;font-weight:800;gap:12px}
+/* De titel zat in een <span>, en regel 1723 maakt elke span in deze kop grijs. */
+.ds-ruimtes .ds-kaart-kop > span:first-child{min-width:0;font-size:14px;font-weight:800;color:var(--ink)}
+.ds-kaart-kop--rij span:last-child{flex:none;white-space:nowrap;font-size:12px;font-weight:600;color:var(--mid)}
+
+
+
+/* ───── de verdiepingen mogen groter op desktop (30-11-2026) ─────
+   Het paneel heeft daar plaats zat; vier tegels van 58 px zwommen in hun kaart.
+   En de trap kleurt groen zodra die verdieping gekozen is — hetzelfde teken als
+   de groene rand eromheen, zodat ook het plaatje meezegt wat vastligt. */
+.ds-laagtegel.on .ds-hk-ico{color:var(--ok)}
+@media (min-width:900px){
+  .ds-sim .ds-laagtegel{min-height:88px;padding:14px 8px;gap:7px;border-radius:14px}
+  .ds-laagtegel .ds-hk-ico{width:38px;height:33px}
+  .ds-laagtegel b{font-size:16px}
+  .ds-lagenkeuze{gap:10px}
+}
+
+/* De rij die in de tekening getoond wordt kreeg een rode ring — maar rood las als
+   "fout" op het moment dat je net iets gekozen had. Een rustige inktring zegt
+   hetzelfde; groen blijft voorbehouden aan wat je zelf gezet hebt. */
+.ds-sim .ds-laagrij.on{box-shadow:0 0 0 2px rgba(20,20,20,.22)}
+.ds-sim .ds-laagrij.on.gezet,.ds-sim .ds-laagrij.gezet{box-shadow:0 0 0 2px var(--ok)}
+
+/* ───── de kamerkaart in één kleur (30-11-2026) ─────
+   Groen stond hier naast zwart naast rood: drie signalen in één kaartje. Alles is
+   zwart — de blokjes zeggen het aantal, meer hoeft die kaart niet te zeggen. */
+.ds-laagrij.gezet .ds-kamervakjes i:not(.leeg),
+.ds-kamervakjes i{background:var(--ink)}
+.ds-kamervakjes i.leeg{background:#e4d9d6}
+.ds-sim .ds-laagrij.gezet,.ds-sim .ds-laagrij.on.gezet{box-shadow:0 0 0 1px #ece3e1}
+.ds-sim .ds-laagrij.on,.ds-sim .ds-laagrij.on.gezet{box-shadow:0 0 0 2px rgba(20,20,20,.22)}
+/* Het totaal onder de titel in plaats van ernaast: naast een titel van twee
+   regels botste het, en "samen 10 kamers" leest als een zin, niet als een cijfer. */
+.ds-ruimtes .ds-kaart-kop{display:block}
+.ds-kaart-kop--rij span:last-child{display:block;margin-top:2px;font-size:12px;font-weight:600;color:var(--mid)}
+
+/* "Gelijkvloers" is het langste woord van de vier tegels: op 16 px brak het over
+   twee regels en stond het scheef naast "+1". */
+@media (min-width:900px){
+  .ds-laagtegel b{font-size:14px}
+  .ds-sim .ds-laagtegel{min-height:82px;padding:12px 6px}
+}
+
+/* De knop vooruit was op maat van een scherm zonder stapbalk ernaast: 14/26 px
+   met letters van 15 px nam een derde van de voet. Kleiner mag — hij staat toch
+   alleen rechts, en de keuze zelf stuurt meestal al door. */
+.ds-foot .ds-next,.ds-foot:has(.ds-bar) .ds-next{padding:10px 18px;font-size:14px}
+@media (max-width:899px){
+  .ds-foot .ds-next,.ds-foot:has(.ds-bar) .ds-next{padding:9px 15px;font-size:13.5px}
+}
+
+/* ───── één maat voor de drie koppen (30-11-2026) ─────
+   "Selecteer uw vloeroppervlakte" stond op 14 px, "Selecteer uw aantal
+   verdiepingen" op 17 en "Selecteer het aantal kamers" weer op 14: drie vragen
+   die even zwaar wegen horen ook even groot te staan. */
+.ds-opp-kop b,
+.ds-kaart-kop--lagen,
+.ds-ruimtes .ds-kaart-kop > span:first-child{font-size:15px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+@media (max-width:899px){
+  .ds-opp-kop b,
+  .ds-kaart-kop--lagen,
+  .ds-ruimtes .ds-kaart-kop > span:first-child{font-size:14px}
+}
+
+/* "+1" mag groot blijven; alleen "Gelijkvloers" is te lang voor de tegel. */
+.ds-laagtegel b{font-size:16px}
+.ds-laagtegel--gv b{font-size:13.5px}
+@media (max-width:899px){
+  .ds-laagtegel b{font-size:15px}
+  .ds-laagtegel--gv b{font-size:12.5px}
+}
+
+/* De kamerrijen mochten iets ruimer: ze hebben de hoogte van de kaart toch. */
+@media (min-width:900px){
+  .ds-laagrij{padding:11px 10px 12px 15px;gap:6px 14px}
+  .ds-laagrij-naam b{font-size:14px}
+  .ds-kamervakjes i{width:16px;height:16px;border-radius:5px}
+  .ds-sim .ds-laagrij .ds-kteller button{width:32px;height:32px;font-size:19px}
+  .ds-laagrij .ds-kamergetal{width:38px;font-size:19px}
+}
+/* De blokjes van een verdieping die je zelf zet worden groen — de rand eromheen
+   blijft rustig, zodat het één signaal is en geen twee. */
+.ds-laagrij.gezet .ds-kamervakjes i:not(.leeg){background:var(--ok)}
+
+/* ───── de fase-gegevens onder de foto (30-11-2026) ─────
+   Ze lagen als witte tekst over het beeld. Nu een eigen strook in het gebroken
+   wit van het paneel, met de keuzeknoppen eronder: foto — wat je ziet — keuze. */
+.ds-bf-cap{position:static;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-top:8px;padding:10px 14px;border-radius:14px;background:var(--p-vlak);color:var(--ink);pointer-events:none}
+.ds-bf-cap > div > span{display:block;font:700 10px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--mid);opacity:1;margin-bottom:2px}
+.ds-bf-cap > div > b{display:block;font-size:18px;font-weight:800;line-height:1.1;color:var(--ink)}
+.ds-bf-meter{display:flex;align-items:center;gap:7px;flex:none}
+.ds-bf-meter small{font:700 10px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--mid)}
+.ds-bf-meter b{font-size:12.5px;font-weight:700;color:var(--ink)}
+@media (max-width:899px){
+  .ds-bf-cap{margin-top:6px;padding:8px 11px;border-radius:12px;gap:8px}
+  .ds-bf-cap > div > b{font-size:15px}
+  .ds-bf-meter b{font-size:11.5px}
+}
+/* De vochtmeter stond op een zwarte pil omdat ze over de foto lag; op het
+   gebroken wit hoort ze wit met een haarlijn, en de lege druppels donker. */
+.ds-bf-meter{padding:6px 11px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px #ece3e1;-webkit-backdrop-filter:none;backdrop-filter:none}
+.ds-bf-drup path{fill:#ded2cf}
+.ds-bf-drup .vol path{fill:var(--nat)}
+.ds-bf-cap-pin{color:var(--mid)}
+@media (max-width:899px){
+  .ds-bf-meter{padding:5px 9px;gap:5px}
+  .ds-bf-meter small{display:none}
+}
+
+/* ───── de fasekeuze als lijst op desktop, twee kolommen op gsm (30-11-2026) ─────
+   Gekozen uit zes voorbeelden: op desktop variant 6 — één kolom met nummer, naam
+   en een vinkje rechts. Zes pictogramtegels naast elkaar lazen als zes iconen
+   waarvan je er geen herkende, en de bouw is een volgorde die je van boven naar
+   onder leest. Op gsm variant 1 in twee kolommen: één kolom van zes is daar te
+   hoog, drie naast elkaar te smal.
+
+   De basisregels hierboven zetten het nummer en het vinkje absoluut op de tegel;
+   hier staan ze gewoon in de rij, dus alles wat met die plaatsing te maken heeft
+   moet expliciet terug. */
+@media (min-width:900px){
+  .ds-fk-rij{grid-template-columns:minmax(0,1fr);gap:6px}
+  /* `.ds-sim .ds-fk-rij` ervoor: de containerregels verderop staan op
+     `.ds-sim[data-stap="2"] .ds-fk` en wonnen anders van deze opmaak. */
+  .ds-sim .ds-fk-rij .ds-fk{flex-direction:row;align-items:center;gap:11px;padding:9px 12px;border:0;border-radius:12px;
+    min-height:0;background:#fff;box-shadow:0 0 0 1px var(--lijn);transform:none;animation:none}
+  .ds-sim .ds-fk-rij .ds-fk:hover{transform:none;box-shadow:0 0 0 1px #d9cbc8}
+  .ds-sim .ds-fk-rij .ds-fk-tegel{display:none}
+  .ds-sim .ds-fk-rij .ds-fk-nr{display:grid;position:static;order:1;width:26px;height:26px;border-radius:9px;background:var(--p-vlak);color:var(--mid);font-size:12px;box-shadow:none}
+  .ds-sim .ds-fk-rij .ds-fk b{order:2;margin-right:auto;font-size:13.5px;text-align:left}
+  .ds-sim .ds-fk-rij .ds-fk-vk{display:grid;position:static;order:3;width:24px;height:24px;background:var(--p-vlak);color:#cdbfbb;opacity:1;transform:none;box-shadow:none}
+  .ds-sim .ds-fk-rij .ds-fk.on{box-shadow:0 0 0 2px var(--ok);transform:none}
+  .ds-sim .ds-fk-rij .ds-fk.on .ds-fk-nr{background:var(--ink);color:#fff}
+  .ds-sim .ds-fk-rij .ds-fk.on .ds-fk-vk{background:var(--ok);color:#fff;opacity:1;transform:none}
+  .ds-fk-rij.gekozen .ds-fk:not(.on){opacity:1}
+  .ds-fk-rij.uitnodig .ds-fk{animation:none}
+}
+@media (max-width:899px){
+  .ds-fk-rij{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .ds-sim .ds-fk-rij .ds-fk{flex-direction:row;align-items:center;gap:8px;padding:7px 9px;border:0;border-radius:12px;min-height:44px;background:#fff;box-shadow:0 0 0 1px var(--lijn);animation:none}
+  .ds-sim .ds-fk-rij .ds-fk-tegel{display:grid;width:34px;height:34px;aspect-ratio:auto;border-radius:10px;flex:none}
+  .ds-sim .ds-fk-rij .ds-fk-ic{width:22px;height:22px}
+  .ds-sim .ds-fk-rij .ds-fk b{text-align:left;font-size:12.5px}
+  .ds-sim .ds-fk-rij .ds-fk-nr{display:none}
+  .ds-sim .ds-fk-rij .ds-fk.on{box-shadow:0 0 0 2px var(--ok)}
+  .ds-sim .ds-fk-rij .ds-fk.on .ds-fk-tegel{background:var(--ok);color:#fff}
+}
+
+/* ───── "Wat wilt u drogen?" — één foto, de keuze eronder (30-11-2026) ─────
+   De bouwfases zijn vervangen door de enige vraag die de klant zelf kan
+   beantwoorden. Eén groot beeld boven, drie knoppen eronder: drie kleine foto's
+   naast elkaar toonden juist niet waar het over gaat. "Allebei" zet de twee
+   foto's in helften naast elkaar, tot er één foto is waar beide op staan. */
+/* De foto is een illustratie, geen beslissing: vaste, bescheiden hoogte. Zo
+   blijft er plaats voor de vraag, de drie knoppen en later de verwarmingsvraag. */
+.ds-drogen-beeld{position:relative;display:flex;flex:none;height:clamp(160px,26dvh,260px);gap:2px;border-radius:16px;overflow:hidden;background:#2a1a17}
+/* Lucht tussen het beeld en de vraag: zonder die ruimte las de kop als een
+   bijschrift bij de foto in plaats van als de vraag bij de knoppen eronder. */
+.ds-drogen-vraag{margin-top:clamp(6px,1.8dvh,18px)}
+/* En lucht aan de andere kant ook: de vraag moet van het beeld én van de knoppen
+   losstaan, anders hangt ze aan allebei vast. */
+.ds-drogen-vraag h2{margin-bottom:clamp(4px,1.4dvh,14px)}
+.ds-drogen-beeld img{display:block;flex:1;min-width:0;width:100%;height:100%;object-fit:cover}
+.ds-drogen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;flex:none}
+.ds-sim .ds-drogen-k{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:11px 8px 12px;border:0;border-radius:14px;
+  background:var(--p-vlak);box-shadow:0 0 0 1px transparent;color:var(--ink);text-align:center;cursor:pointer;transition:box-shadow .15s,background .15s}
+.ds-sim .ds-drogen-k:hover{background:#fff;box-shadow:0 0 0 1px #e0d2cf}
+.ds-drogen-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#fff;color:var(--ink);box-shadow:0 0 0 1px #ece3e1}
+.ds-drogen-k b{font-size:14px;font-weight:800;line-height:1.15}
+.ds-drogen-k small{font-size:11.5px;color:var(--mid);line-height:1.2}
+.ds-sim .ds-drogen-k.on{background:#fff;box-shadow:0 0 0 2px var(--ok)}
+.ds-drogen-k.on .ds-drogen-ic{background:var(--ok);color:#fff;box-shadow:none}
+.ds-drogen-k.on small{color:var(--ok)}
+@media (max-width:899px){
+  /* De foto mag hooguit de helft van het paneel: daaronder moeten drie knoppen
+     én de voet nog passen. */
+  .ds-drogen-beeld{min-height:90px;max-height:50%;border-radius:13px}
+  .ds-drogen{gap:6px}
+  .ds-sim .ds-drogen-k{padding:10px 6px 11px;border-radius:13px;gap:5px}
+  .ds-drogen-ic{width:40px;height:40px;border-radius:12px}
+  .ds-drogen-ic svg{width:22px;height:22px}
+  .ds-drogen-k b{font-size:12.5px}
+  .ds-drogen-k small{display:none}
+}
+
+/* De dikte als veld: zelfde maat en gewicht als het cijfer dat er stond, met een
+   kader dat zegt dat je erin mag typen. */
+.ds-laagk-veld{display:inline-flex;align-items:baseline;gap:3px;padding:2px 8px 3px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1.5px #ece3e1;cursor:text}
+.ds-laagk-veld:hover{box-shadow:inset 0 0 0 1.5px #d9c9c6}
+.ds-laagk-veld:focus-within{box-shadow:inset 0 0 0 2px var(--red)}
+.ds-laagk-veld input{width:2.2ch;padding:0;border:0;background:none;font:inherit;font-size:22px;font-weight:800;letter-spacing:-.02em;text-align:right;color:inherit;font-variant-numeric:tabular-nums}
+.ds-laagk-veld input:focus{outline:none}
+.ds-laagk-veld > span{font-size:12px;font-weight:700;color:var(--mid)}
+.ds-laagk-veld.uit input{color:var(--mid)}
+@media (max-width:899px){
+  .ds-laagk-veld input{font-size:18px}
+}
+
+/* Het diktepaneel onder de keuze (desktop): zelfde ritme als de kaarten erboven.
+   De laagkaarten staan in hun eigen stap op `flex:1` om de hoogte te vullen; hier
+   hangen ze onder een keuze en moeten ze hun eigen hoogte nemen — anders perst de
+   kolom ze tot 2 px samen. */
+.ds-drogen-dikte{display:flex;flex-direction:column;gap:10px;margin-top:clamp(6px,1.6dvh,16px)}
+.ds-drogen-dikte .ds-laagk{flex:none}
+.ds-drogen-dikte .ds-laagk-foto{flex:none;width:clamp(90px,22%,140px)}
+
+/* ───── de laagkaart opgeruimd (30-11-2026) ─────
+   De keuzerij stond op vijf vaste kolommen; met "niet nat" en "weet niet" eruit
+   bleven er vier knoppen over die de rij half lieten. Nu evenveel kolommen als
+   er knoppen zijn. En het rode verloop over de foto mocht weg: het hoorde bij
+   het bijschrift dat erop stond, en dat herhaalde de titel ernaast. */
+.ds-dk{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.ds-laagk-foto::after{content:none}
+.ds-laagk-info{border-top:0;padding-top:0}
+.ds-sim .ds-laagk-kop h3{font-size:17px}
+.ds-laagk-kop{align-items:center}
+.ds-laagk-kop .ds-info,.ds-laagk-band .ds-info{margin-left:auto}
+/* Rood tot de bezoeker de dikte zelf zet, dan groen — dezelfde taal als de
+   kamers en de woningkaart: groen zegt "dit heb jij gezegd", niet "dit staat er".
+   Zwart zei dat niet: het las als een gewone, afgewerkte balk, en dus liep de
+   helft hier voorbij zonder de dikte ook maar aan te raken. Rood is de kleur
+   die om een antwoord vraagt (keuze Brent, 04-12-2026). De gekozen knop kleurt
+   mee — balk en knop zeggen hetzelfde, dus horen ze niet uiteen te lopen. */
+.ds-dk button.on{border-color:var(--red);box-shadow:0 0 0 3px rgba(200,16,46,.14)}
+.ds-laagk.gezet .ds-dk button.on{border-color:var(--ok);box-shadow:0 0 0 4px rgba(47,158,91,.22),0 0 22px var(--ok-glow)}
+.ds-ware-lat i{background:linear-gradient(180deg,#E8495A,#C8102E);box-shadow:0 0 16px -3px rgba(200,16,46,.5),0 6px 18px -10px rgba(0,0,0,.4)}
+.ds-laagk.gezet .ds-ware-lat i{background:linear-gradient(180deg,#3FB872,#1F8A4C);box-shadow:0 0 16px -3px rgba(47,158,91,.7),0 6px 18px -10px rgba(0,0,0,.4)}
+.ds-dk-onb{font-size:12.5px;font-weight:700;line-height:1.1}
+/* De uitweg onder de diktes: één regel, rustig, met een vinkje als ze aan staat. */
+.ds-dk-niet{display:flex;align-items:center;gap:8px;width:100%;margin-top:-2px;padding:8px 11px;border:0;border-radius:11px;
+  background:var(--p-vlak);color:var(--mid);font:inherit;font-size:12.5px;line-height:1.3;text-align:left;cursor:pointer;transition:background .15s,color .15s}
+.ds-dk-niet:hover{background:#ece1df;color:var(--ink)}
+.ds-dk-niet .vink{display:grid;place-items:center;flex:none;width:18px;height:18px;border-radius:50%;background:#fff;color:transparent;box-shadow:inset 0 0 0 1.5px #ded2cf}
+.ds-dk-niet.on{background:#eaf6ef;color:var(--ink)}
+.ds-dk-niet.on .vink{background:var(--ok);color:#fff;box-shadow:none}
+/* Dunnere diktevakken: met drie knoppen en de regel eronder was er veel wit. */
+.ds-dk button{padding:7px 2px}
+.ds-dk button b{font-size:17px}
+.ds-dikte-kop{font-size:15px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+/* De diktevakken mochten fijner: ze staan onder een keuze, niet op hun eigen scherm. */
+.ds-dk{gap:6px}
+.ds-dk button{padding:6px 2px;border-radius:11px;border-width:1.5px}
+.ds-dk button b{font-size:15.5px}
+.ds-dk button b small{font-size:10.5px}
+.ds-dk button i{display:none}
+.ds-dk-niet{font-size:12px;padding:7px 10px}
+/* Eén regel, een echt blokje: wit vlak met een haarlijn, net als de diktevakken. */
+.ds-dk-niet{gap:7px;padding:6px 9px;border-radius:10px;background:#fff;box-shadow:0 0 0 1.5px var(--wl);font-size:11.5px;line-height:1.25}
+.ds-dk-niet:hover{background:var(--p-vlak);box-shadow:0 0 0 1.5px #ded2cf}
+.ds-dk-niet .vink{width:16px;height:16px}
+.ds-dk-niet.on{background:#eaf6ef;box-shadow:0 0 0 2px var(--ok)}
+
+/* ───── de dikte in de kop (30-11-2026) ─────
+   Het getal is het antwoord van deze kaart: groter dan de titel ernaast, en
+   groen zodra de bezoeker het zelf zet — zwart zolang het de gangbare maat is. */
+.ds-laagk-veld input{font-size:26px}
+.ds-laagk-veld{padding:3px 10px 4px}
+.ds-laagk.gezet .ds-laagk-veld{box-shadow:inset 0 0 0 2px var(--ok)}
+.ds-laagk.gezet .ds-laagk-veld input,.ds-laagk.gezet .ds-laagk-veld > span{color:var(--ok)}
+/* "Weet u het niet?" is een korte vraag, geen alinea. */
+.ds-dk-niet{font-size:11.5px;padding:5px 9px;width:auto;align-self:flex-start}
+/* De twee vakken van dit scherm: zelfde gebroken wit als de kaarten van stap 2. */
+.ds-drogen-vak,.ds-kaart.ds-drogen-dikte{padding:13px 14px 14px;border-radius:16px}
+.ds-drogen-vak .ds-drogen-vraag{margin-top:0}
+.ds-drogen-vak h2{font-size:15px;font-weight:800;letter-spacing:-.01em;margin-bottom:10px}
+.ds-kaart.ds-drogen-dikte{gap:9px;margin-top:10px}
+.ds-drogen-dikte .ds-laagk{background:#fff;border-color:#ece3e1}
+/* "Geen idee" is een keuze naast de maten, geen zin: even klein als het bijschrift
+   van de knoppen, en het getal in de kop mag groter zijn dan dat op de knoppen —
+   het is het antwoord van de kaart. */
+.ds-dk-niet{font-size:12px;font-weight:700;color:var(--ink);padding:6px 11px}
+.ds-laagk-veld input{font-size:30px}
+.ds-laagk-veld > span{font-size:13px}
+
+/* ───── de drie keuzes als échte knoppen (30-11-2026) ─────
+   Gebroken wit op een gebroken wit vak las als één grijs blok: je zag niet dat
+   er drie knoppen stonden. Ze zijn wit met een haarlijn, en groen zodra er één
+   gekozen is. */
+.ds-sim .ds-drogen-k{background:#fff;box-shadow:0 0 0 1.5px var(--wl)}
+.ds-sim .ds-drogen-k:hover{background:#fff;box-shadow:0 0 0 1.5px #ded2cf}
+.ds-sim .ds-drogen-k.on{background:#fff;box-shadow:0 0 0 2px var(--ok)}
+.ds-drogen-ic{background:var(--p-vlak);box-shadow:none}
+.ds-drogen-k.on .ds-drogen-ic{background:var(--ok);color:#fff}
+/* ruimte: vraag los van de knoppen, vak los van de foto */
+.ds-drogen-vak{margin-top:clamp(8px,1.6dvh,16px)}
+.ds-drogen-vak h2{margin-bottom:clamp(8px,1.2dvh,12px)}
+.ds-drogen{gap:8px}
+/* "Geen idee" blijft een kleine uitweg naast de maten, niet een knop die roept. */
+.ds-dk-niet{font-size:11px;font-weight:700;padding:4px 9px 4px 5px;gap:5px;border-radius:9px}
+.ds-dk-niet .vink{width:14px;height:14px}
+.ds-dk-niet .vink svg{width:9px;height:9px}
+
+/* De foto en het vraagvak horen bij elkaar: minder lucht ertussen dan tussen
+   het vak en wat erna komt. */
+.ds-drogen-vak{margin-top:8px}
+
+/* De vraag mag niet aan de knoppen plakken, en de foto mag lager: onder dit
+   scherm moeten de diktes nog passen. */
+.ds-drogen-vak h2{margin-bottom:14px}
+.ds-drogen-beeld{height:clamp(110px,16dvh,170px)}
+/* Nog kleiner: het is een uitweg, geen aanbod. */
+.ds-dk-niet{font-size:10.5px;padding:3px 8px 3px 4px;gap:4px;border-radius:8px}
+.ds-dk-niet .vink{width:12px;height:12px}
+.ds-dk-niet .vink svg{width:8px;height:8px}
+/* `.ds-sim button{font:inherit}` (regel 45) is specifieker dan `.ds-dk-niet` en
+   zette de tekst terug op 16 px — vandaar het grote "Geen idee". */
+.ds-sim .ds-dk-niet{font-size:10.5px;font-weight:700;line-height:1.2}
+
+/* "Wat wilt u drogen?" was een pagina-kop op een plek waar nu een vakkop hoort:
+   even groot als "Selecteer de dikte van het materiaal", met dezelfde lucht. */
+.ds-sim .ds-drogen-vak h2{font-size:15px;font-weight:800;letter-spacing:-.01em;line-height:1.2;margin:0 0 12px}
+.ds-drogen-vak{padding:13px 14px 14px}
+/* De vierde chape-maat ("8 cm+ · op maat") staat naast de andere, met een eigen
+   bijschrift zodat niemand denkt dat er een pakket van 8 cm bestaat. */
+.ds-dk button i{display:block;font-style:normal;font-size:10px;font-weight:700;color:var(--mid);line-height:1.1;margin-top:1px}
+.ds-dk button.on i{color:inherit}
+.ds-dk button b{white-space:nowrap}
+.ds-dk button:last-child b{font-size:14px}
+
+/* ───── het getal in de kop (30-11-2026) ─────
+   Dat is het antwoord van de kaart: zwart en groot, groter dan de maten op de
+   knoppen eronder. De groene ring eromheen verdween in het groen van de lat;
+   de lat zelf zegt al dat het gezet is. */
+.ds-laagk-veld input{font-size:34px}
+.ds-laagk-veld > span{font-size:14px}
+.ds-laagk.gezet .ds-laagk-veld{box-shadow:inset 0 0 0 1.5px var(--lijn)}
+.ds-laagk.gezet .ds-laagk-veld input,.ds-laagk.gezet .ds-laagk-veld > span{color:var(--ink)}
+.ds-laagk.gezet .ds-laagk-veld > span{color:var(--mid)}
+.ds-dk button b{font-size:14px}
+.ds-dk button b small{font-size:10px}
+/* De lat stroomt zoals de duimstok van de oppervlakte: zelfde taal, zelfde ritme. */
+.ds-laagk.gezet .ds-ware-lat i{background:linear-gradient(110deg,#5FD08C 0,#2F9E5B 25%,#166E3E 50%,#2F9E5B 75%,#5FD08C 100%);
+  background-size:200% 100%;animation:ds-stroom 4s linear infinite}
+@media (prefers-reduced-motion:reduce){.ds-laagk.gezet .ds-ware-lat i{animation:none}}
+/* Op gsm hoort het totaal rechts naast de titel, niet eronder: daar is breedte zat. */
+@media (max-width:899px){
+  .ds-ruimtes .ds-kaart-kop{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .ds-kaart-kop--rij span:last-child{display:inline;margin-top:0}
+}
+
+/* ───── stroom op de werf (30-11-2026) ─────
+   Vier keuzes onder de verwarmingsvraag: zelfde vorm als de drogen-knoppen, maar
+   in twee kolommen — de namen zijn langer dan "chape". */
+.ds-kaart.ds-stroom{display:flex;flex-direction:column;gap:9px;margin-top:10px;padding:13px 14px 14px;border-radius:16px}
+/* Vier rijen onder elkaar met een beeld links: het verschil tussen een werfkast
+   en een paddenstoel zie je, je leest het niet. */
+.ds-stroomset{display:flex;flex-direction:column;gap:8px}
+.ds-sim .ds-stroomk{display:flex;align-items:center;gap:11px;padding:8px 12px 8px 8px;border:0;border-radius:14px;background:#fff;
+  box-shadow:0 0 0 1.5px var(--wl);color:var(--ink);text-align:left;cursor:pointer;transition:box-shadow .15s}
+.ds-sim .ds-stroomk:hover{box-shadow:0 0 0 1.5px #ded2cf}
+.ds-stroom-beeld{position:relative;display:grid;place-items:center;flex:none;width:74px;height:58px;border-radius:11px;background:var(--p-vlak);overflow:hidden}
+.ds-stroom-beeld img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ds-stroom-ic{display:grid;place-items:center;color:var(--mid)}
+.ds-stroom-t{flex:1;min-width:0}
+.ds-stroomk b{display:block;font-size:14px;font-weight:800;line-height:1.2}
+.ds-stroomk small{display:block;font-size:12px;color:var(--mid);line-height:1.3}
+.ds-stroom-v{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:var(--p-vlak);color:transparent}
+.ds-sim .ds-stroomk.on{box-shadow:0 0 0 2px var(--ok)}
+.ds-stroomk.on .ds-stroom-v{background:var(--ok);color:#fff}
+.ds-stroom-let{margin:0;padding:8px 11px;border-radius:11px;background:#fff4e5;color:#6b3a00;font-size:12px;line-height:1.35}
+@media (max-width:899px){
+  .ds-stroomset{gap:6px}
+  .ds-sim .ds-stroomk{padding:6px 10px 6px 6px;gap:9px;border-radius:12px}
+  .ds-stroom-beeld{width:56px;height:44px;border-radius:9px}
+  .ds-stroom-ic svg{width:19px;height:19px}
+  .ds-stroomk b{font-size:12.5px}
+  .ds-stroomk small{font-size:11px}
+}
+/* De vlam en het ijsblokje houden hun animatie, maar in hetzelfde kader als de
+   stroomrijen — zo zijn het twee keer dezelfde vraag in plaats van twee stijlen. */
+.ds-stroom-beeld--warm{background:var(--p-vlak)}
+.ds-stroom-beeld--warm svg,.ds-stroom-beeld--warm > *{width:34px;height:34px}
+.ds-kaart.ds-stroom + .ds-kaart.ds-stroom{margin-top:10px}
+/* Aangevinkt kleurt alleen het bolletje groen: het hele vlak groen maakte van een
+   uitweg het zwaarste element van de kaart. */
+.ds-dk-niet.on{background:#fff;box-shadow:inset 0 0 0 1.5px var(--wl);color:var(--ink)}
+.ds-dk-niet.on .vink{background:var(--ok);color:#fff;box-shadow:none}
+/* De vraag van dit scherm stond in een containerregel voor stap 3 op display:none
+   (die hoorde bij de oude fasevraag): op een gsm zag je geen titel meer. Die regel
+   staat op `.ds-sim[data-stap="2"] .ds-body h2`, dus dit moet even zwaar wegen. */
+.ds-sim[data-stap="2"] .ds-drogen-vak h2{display:block}
+/* Gsm, één laag per scherm: de inhoud begint bovenaan in plaats van in het midden
+   van een kaart die het hele scherm vult. */
+@media (max-width:899px){
+  .ds-sim[data-stap="3"] .ds-laagk-inh{justify-content:flex-start;gap:10px;padding:14px 14px 16px}
+  .ds-sim[data-stap="3"] .ds-laagk{align-items:stretch}
+  .ds-sim[data-stap="3"] .ds-kaart .ds-opp-schaal,.ds-sim[data-stap="3"] .ds-ware-schaal{display:flex}
+}
+
+/* ───── de postcodevraag vóór de simulator (04-12-2026) ─────
+   Eén vraag op het volle scherm, zonder de tekening ernaast: de bezoeker is hier
+   nog niets aan het samenstellen, hij zegt alleen waar de werf ligt. Vorm naar
+   /gratis-vochtinspectie op vernast.be — een groene vertrouwensbalk boven, de
+   vraag in het wit, drie beloftes onder. Waarom ze vooraan staat en niet in de
+   boeking: zie de toelichting bij `zone` in VerhuurSimulatorPage.tsx. */
+.ds-sim--pc{min-height:100vh;min-height:100dvh;display:grid}
+.ds-pc{display:grid;place-items:center;padding:20px;min-height:0}
+/* Desktop: overtuigen links, de vraag rechts — zoals /gratis-vochtinspectie.
+   De kolommen zijn niet gelijk: de kaart heeft een vaste maat nodig, de tekst
+   mag de rest nemen. */
+@media (min-width:900px){
+  .ds-pc{grid-template-columns:minmax(0,1fr) minmax(0,520px);align-items:center;gap:clamp(30px,6vw,90px);
+    padding:40px clamp(28px,6vw,80px);max-width:1340px;margin:0 auto;width:100%}
+}
+.ds-pc-zij{color:#fff}
+.ds-pc-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 11px;border-radius:99px;
+  background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);
+  font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.ds-pc-badge i{width:7px;height:7px;border-radius:50%;background:#49C77F;box-shadow:0 0 10px #49C77F}
+.ds-sim .ds-pc-zij h1{margin:18px 0 0;font-size:clamp(34px,4.4vw,52px);font-weight:800;letter-spacing:-.025em;line-height:1.05;color:#fff}
+.ds-pc-zij p{margin:16px 0 0;max-width:30em;font-size:15.5px;line-height:1.5;color:rgba(255,255,255,.72)}
+/* De cijfers als rij, met een scheidingslijn ertussen in plaats van een kader:
+   het zijn bewijsstukken, geen kaarten. */
+.ds-pc-cijfers{display:flex;flex-wrap:wrap;gap:12px 34px;margin:30px 0 0}
+.ds-pc-cijfers dt{font-size:clamp(22px,2.4vw,30px);font-weight:800;letter-spacing:-.02em;color:#fff}
+.ds-pc-cijfers dd{margin:2px 0 0;font-size:12.5px;line-height:1.3;color:rgba(255,255,255,.62)}
+/* Gsm: de kop staat bóven de kaart, net als op /gratis-vochtinspectie — hij
+   verkoopt de vraag die eronder komt. Alleen de drie cijfers vallen weg: die
+   duwen op een telefoon het invoerveld onder de vouw, en dan moet je scrollen
+   naar het enige wat er te doen valt. */
+@media (max-width:899px){
+  .ds-pc{grid-template-columns:minmax(0,1fr);align-content:center;gap:18px;padding:18px 16px 22px}
+  /* Op een telefoon staat alleen de kaart: kop, zin en cijfers duwden het
+     invoerveld onder de vouw, en dan moet je scrollen naar het enige wat er te
+     doen valt. De kolom blijft wel in de DOM — een pagina zonder h1 leest voor
+     een schermlezer als een formulier zonder onderwerp, en een crawler ziet er
+     geen kop meer. Op desktop staat alles gewoon zichtbaar. */
+  .ds-pc-zij{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .ds-pc-kaart{justify-self:center}
+}
+.ds-pc-kaart{width:min(520px,100%);border-radius:22px;background:#fff;
+  box-shadow:0 2px 6px -1px rgba(60,0,10,.3),0 26px 50px -22px rgba(60,0,10,.75)}
+
+/* De balk: schild en tekst links, de vakmannen rechts half uit beeld. Die foto
+   staat op wit, dus het groen loopt eronder door in plaats van ertegenaan. */
+/* Laag en rustig, zoals op /gratis-vochtinspectie. Hij stond op 106 px met een
+   schild van 52 en een vrije baan van 150 px voor de vakmannen — daardoor bleef
+   er nog geen 210 px over voor de tekst en brak zowel de kop als de regel
+   eronder. Minder reservering, kleiner schild, en beide passen op één regel. */
+.ds-pc-balk{position:relative;display:flex;align-items:center;gap:11px;min-height:86px;
+  padding:12px 126px 12px 16px;background:linear-gradient(180deg,#EDF8F1,#E3F3EA);overflow:hidden;border-radius:22px 22px 0 0}
+/* Het schild draagt zijn eigen reliëf en schaduw in de afbeelding: geen vlak,
+   geen rand en geen box-shadow eromheen, anders staat het in een doosje. */
+.ds-pc-schild{flex:none;width:42px;height:42px;object-fit:contain}
+.ds-pc-balk-t{display:block;min-width:0}
+.ds-sim .ds-pc-balk-t b{display:block;font-size:15px;font-weight:800;letter-spacing:-.015em;line-height:1.25;color:#124C33;white-space:nowrap}
+.ds-sim .ds-pc-balk-t small{display:block;margin-top:1px;font-size:12px;line-height:1.3;color:#3C7A5C;white-space:nowrap}
+/* Op de hoogte van de balk schalen, niet op een vaste breedte: bij een kop die
+   over twee regels valt werd de foto anders mee opgerekt en stonden de hoofden
+   boven de balk uit. `bottom:0` houdt ze met de voeten op de rand staan. */
+.ds-pc-mannen{position:absolute;right:-2px;bottom:0;height:98%;width:auto;object-fit:contain;object-position:bottom right;pointer-events:none}
+
+.ds-pc-mid{display:flex;flex-direction:column;align-items:center;
+  padding:clamp(20px,3.4dvh,30px) clamp(18px,4vw,30px) clamp(14px,2dvh,20px);text-align:center}
+.ds-pc-mid>*{width:100%}
+.ds-sim .ds-pc-mid h2{margin:0;font-size:clamp(21px,3.2dvh,27px);font-weight:800;letter-spacing:-.02em;line-height:1.15;color:var(--ink)}
+.ds-pc-mid p{margin:7px 0 0;font-size:13.5px;line-height:1.45;color:var(--mid)}
+/* Het veld is de LeverplaatsZoeker uit de boeking, maar hier zonder landkeuze
+   en smaller: een gemeente is kort, en een balk over de volle kaartbreedte gaf
+   een invoervak waar je een zin in verwacht. Het label erboven blijft bestaan
+   voor schermlezers; de kop zegt het al voor wie kijkt. */
+.ds-pc-veld{margin-top:clamp(14px,2.2dvh,20px)}
+.ds-pc-veld .lpz{grid-template-columns:minmax(0,1fr);gap:0;max-width:320px;margin:0 auto}
+.ds-pc-veld .lpz label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ds-pc-veld .lpz input{padding:13px 16px;border:0;border-radius:14px;background:var(--p-vlak);
+  box-shadow:inset 0 0 0 1.5px var(--wl2);font:inherit;font-size:19px;font-weight:700;
+  text-align:center;color:var(--ink);transition:box-shadow .15s}
+.ds-pc-veld .lpz input::placeholder{font-size:15px;font-weight:600;color:#a8a19e}
+.ds-pc-veld .lpz input:focus{outline:0;border:0;box-shadow:inset 0 0 0 2px var(--ok)}
+/* De suggesties hangen in een kaart die zelf overflow:hidden heeft; daarom
+   links uitgelijnd en met een eigen schaduw, niet in het vak gevangen. */
+.ds-pc-veld .lpz-lijst{text-align:left;border-radius:14px}
+.ds-pc-veld .lpz-lijst li{font-size:14px}
+/* Alleen nog een voorbehoud ("prijs op maat"), geen bevestiging dat de levering
+   in de prijs zit: die regel maakte van het transport een eigen post in het
+   hoofd van de bezoeker, terwijl het juist in het ene bedrag hoort op te gaan.
+   Hoogte blijft gereserveerd, anders springt de knop op bij het typen. */
+.ds-pc-uitslag{min-height:1.6em;margin-top:8px!important;font-size:12.5px;font-weight:600;color:#8f6b2a!important}
+
+/* Rood zolang er geen gemeente staat, groen zodra ze er is — dezelfde taal als
+   de diktebalk en de kamerblokjes: groen zegt "dit heb jij gezegd". Een grijze
+   uitgeschakelde knop zei alleen "hier valt niets te doen", en dat is precies
+   het tegenovergestelde van wat er moet gebeuren (keuze Brent, 04-12-2026).
+   `.ds-sim` ervoor: zonder dat weegt `.ds-sim button{color:inherit}` (zie boven)
+   zwaarder en erft het label de inktkleur — een knop met onzichtbare tekst. */
+/* Smaller dan het invoervak, niet even breed: twee pillen van dezelfde maat
+   onder elkaar lazen als twee velden in plaats van als veld-en-knop. */
+.ds-sim .ds-pc-knop{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:auto;
+  margin:2px auto 0;padding:10px 22px;border:0;border-radius:99px;background:var(--red);color:#fff!important;
+  font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;transition:transform .15s,background .25s,box-shadow .25s}
+.ds-sim .ds-pc-knop.klaar{background:var(--ok);box-shadow:0 0 0 4px rgba(47,158,91,.18)}
+.ds-sim .ds-pc-knop:hover:not(:disabled){transform:translateY(-1px)}
+.ds-sim .ds-pc-knop:disabled{cursor:not-allowed;transform:none}
+
+.ds-pc-voet{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin:0;padding:13px 16px;
+  list-style:none;background:linear-gradient(180deg,#E3F3EA,#EDF8F1);border-radius:0 0 22px 22px}
+.ds-pc-voet li{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#124C33}
+.ds-pc-voet svg{flex:none;color:var(--ok)}
+
+/* Kleiner op een telefoon: de vraag is kort genoeg om niet te schreeuwen, en de
+   balk erboven is een geruststelling, geen kop. Dit blok staat ná de algemene
+   regels — in een media query van dezelfde specificiteit wint de laatste, en
+   eerder stonden ze erbóven en haalde `clamp(21px,3.2dvh,27px)` het gewoon. */
+@media (max-width:899px){
+  .ds-sim .ds-pc-mid h2{font-size:clamp(15.5px,4vw,17.5px)}
+  .ds-pc-mid p{font-size:12px;margin-top:5px}
+  .ds-pc-mid{padding-top:16px}
+  .ds-sim .ds-pc-balk-t b{font-size:13px}
+  .ds-sim .ds-pc-balk-t small{font-size:11px}
+}
+
+/* De drie beloftes op één regel houden, ook nu "Incl. levering & ophaling" de
+   langste is: krimpen mag, afbreken niet — twee regels waarvan de onderste één
+   item draagt oogt als een vergeten regel. */
+@media (max-width:899px){
+  .ds-pc-voet{flex-wrap:nowrap;gap:0 10px;padding:12px 10px}
+  .ds-pc-voet li{font-size:11px;gap:4px;white-space:nowrap}
+  .ds-pc-voet svg{width:12px;height:12px}
+}
+@media (max-width:420px){
+  .ds-pc-balk{min-height:78px;padding:10px 104px 10px 13px;gap:9px}
+  .ds-pc-schild{width:36px;height:36px}
+  .ds-sim .ds-pc-balk-t b{font-size:12px}
+  .ds-sim .ds-pc-balk-t small{font-size:10.5px}
+  .ds-pc-voet{gap:0 7px;padding:11px 8px}
+  .ds-pc-voet li{font-size:10px;gap:3px}
+}
+
+/* ───── de overgang van de postcodevraag naar de simulator ─────
+   Zonder dit klapte het scherm om: de kaart verdween, en de tekening eronder
+   stond er in de staat waarin ze op dat moment geladen was — een halve gevel
+   die zich daarna volmaakte. De straten worden nu al tijdens de postcodevraag
+   opgehaald (zie het voorlaad-effect in VerhuurSimulatorPage.tsx); deze
+   animatie overbrugt wat er dan nog rest. Het paneel komt van rechts
+   binnenschuiven, de tekening eronder licht op. */
+@keyframes ds-intro-vlak{from{opacity:0}to{opacity:1}}
+@keyframes ds-intro-paneel{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+.ds-sim .ds-app{animation:ds-intro-vlak .42s ease both}
+.ds-sim .ds-panel{animation:ds-intro-paneel .5s .08s cubic-bezier(.2,.75,.3,1) both}
+
+/* De vier woningkaarten komen daarna één voor één van links binnen, in plaats
+   van met het paneel in één klap te verschijnen. Dat geeft het oog de kans de
+   straat erboven te zien staan vóór er iets te kiezen valt — en het maakt van
+   vier gelijke blokken een rijtje dat zich opbouwt. Alleen op de eerste vraag:
+   bij elke volgende stap zou het ritme van de funnel eronder lijden. */
+@keyframes ds-kaart-in{from{opacity:0;transform:translateX(-20px) scale(.97)}to{opacity:1;transform:none}}
+.ds-sim[data-stap="0"] .ds-cards .ds-card{animation:ds-kaart-in .44s cubic-bezier(.2,.8,.25,1) both}
+.ds-sim[data-stap="0"] .ds-cards .ds-card:nth-child(1){animation-delay:.20s}
+.ds-sim[data-stap="0"] .ds-cards .ds-card:nth-child(2){animation-delay:.29s}
+.ds-sim[data-stap="0"] .ds-cards .ds-card:nth-child(3){animation-delay:.38s}
+.ds-sim[data-stap="0"] .ds-cards .ds-card:nth-child(4){animation-delay:.47s}
+/* De kop erboven gaat voorop, anders staan de kaarten er eerder dan de vraag. */
+.ds-sim[data-stap="0"] .ds-body>h2{animation:ds-kaart-in .4s .1s cubic-bezier(.2,.8,.25,1) both}
+
+@media (prefers-reduced-motion:reduce){
+  .ds-sim .ds-app,.ds-sim .ds-panel,
+  .ds-sim[data-stap="0"] .ds-cards .ds-card,
+  .ds-sim[data-stap="0"] .ds-body>h2{animation:none}
+}
+
+/* ───── "Ik weet het nog niet" (04-12-2026) ─────
+   Was een smalle grijze regel onder de maten en las daardoor als een voetnoot,
+   terwijl het een volwaardig antwoord is — sinds de dikte verplicht werd is het
+   zelfs de enige uitweg voor wie het niet weet. Dus: zelfde hoogte als een
+   diktevak, gecentreerd, met een rand in plaats van een vlakje. Er is plaats
+   genoeg; de kaart stond onderaan toch leeg. */
+.ds-sim .ds-dk-niet{justify-content:center;width:100%;margin-top:8px;padding:12px 14px;border-radius:13px;
+  background:#fff;box-shadow:inset 0 0 0 1.5px var(--wl2);color:var(--ink);font-size:13.5px;font-weight:700;text-align:center}
+.ds-sim .ds-dk-niet:hover{background:var(--p-vlak);box-shadow:inset 0 0 0 1.5px var(--wl2)}
+.ds-sim .ds-dk-niet.on{background:#eaf6ef;box-shadow:inset 0 0 0 2px var(--ok)}
+.ds-sim .ds-dk-niet .vink{width:20px;height:20px}
+/* Desktop: de uitweg hoort niet tegen de maten aan te plakken — daar leest ze
+   als een vierde maat. Een stuk lucht ertussen maakt er een eigen antwoord van. */
+@media (min-width:900px){
+  .ds-sim .ds-dk-niet{margin-top:14px}
+}
+
 /* Terug is een uitweg, geen aanbod; Volgende hoeft geen derde van de voet. */
 .ds-foot .ds-back,.ds-foot:has(.ds-bar) .ds-back{padding:7px 12px;font-size:12.5px}
 .ds-foot .ds-next,.ds-foot:has(.ds-bar) .ds-next{padding:10px 18px;font-size:14px}
 @media (max-width:899px){.ds-foot .ds-next,.ds-foot:has(.ds-bar) .ds-next{padding:9px 15px;font-size:13.5px}}
 
-/* Wat is er gebeurd? — exact de woningkaart van het herontwerp: foto boven, een voetje in
-   gebroken wit met de naam, het vinkje pas als er gekozen is. Desktop onder elkaar en
-   samen de hoogte van het paneel; gsm 2x2, zodat de hele foto erop staat. */
-.ds-wskeuze{flex:1;min-height:0;display:flex;flex-direction:column}
-.ds-wsfotos{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(4,minmax(0,1fr));gap:10px}
-.ds-sim .ds-wsfoto{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;overflow:hidden;padding:0;border:0;border-radius:16px;background:#fff;color:var(--ink);text-align:left;cursor:pointer;
-  box-shadow:0 0 0 1px #ece3e1,0 10px 24px -20px rgba(60,0,10,.6);transition:box-shadow .15s,transform .15s}
-.ds-sim .ds-wsfoto:hover{box-shadow:0 0 0 1px #e0d2cf,0 14px 28px -18px rgba(60,0,10,.5)}
-.ds-wsfoto img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center 50%}
-.ds-wsfoto span{display:block;padding:10px 13px 12px;background:var(--p-vlak)}
-.ds-wsfoto b{display:block;font-size:15px;font-weight:800;color:var(--ink)}
-/* Alleen de naam, zoals de woningkaart: het bijschrift staat in de markup maar niet in beeld. */
-.ds-wsfoto small{display:none}
+/* Wat is er gebeurd? — zoals de woningkaarten (04-12-2026): de foto vult de hele kaart,
+   de naam staat er in wit op, met een donkere waas links zodat hij leesbaar blijft op elke
+   foto. Rechtsonder een open bolletje dat zegt "kies mij"; gekozen wordt het groen met een
+   vinkje en krijgt de kaart een groene rand. Desktop en gsm: onder elkaar, samen de hoogte
+   van het paneel, met een ondergrens zodat een kaart nooit een strookje wordt. */
+.ds-wsfotos{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(96px,1fr);gap:10px}
+.ds-sim .ds-wsfoto{position:relative;display:block;min-height:0;overflow:hidden;isolation:isolate;padding:0;border:0;border-radius:18px;background:#2a1a17;color:#fff;text-align:left;cursor:pointer;
+  box-shadow:0 10px 24px -18px rgba(40,0,8,.7);transition:box-shadow .18s,transform .18s}
+.ds-wsfoto img{position:absolute;inset:0;z-index:-2;display:block;width:100%;height:100%;object-fit:cover;object-position:center 55%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.ds-wsfoto::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(18,8,6,.72) 0%,rgba(18,8,6,.38) 42%,rgba(18,8,6,0) 70%),linear-gradient(0deg,rgba(18,8,6,.35),rgba(18,8,6,0) 45%)}
+.ds-wsfoto-t{position:absolute;left:clamp(14px,2.2vw,22px);bottom:clamp(12px,2vw,18px);right:64px;display:flex;flex-direction:column;gap:3px;text-shadow:0 1px 12px rgba(0,0,0,.45)}
+.ds-wsfoto-t b{font-size:clamp(19px,2.1vw,24px);font-weight:800;line-height:1.05;letter-spacing:-.01em;color:#fff}
+.ds-wsfoto-t small{display:block;font-size:13.5px;font-weight:500;line-height:1.25;color:rgba(255,255,255,.88)}
+.ds-wsfoto-bol{position:absolute;right:clamp(12px,1.8vw,18px);bottom:clamp(12px,1.8vw,18px);width:30px;height:30px;border-radius:50%;box-sizing:border-box;
+  border:2.5px solid rgba(255,255,255,.92);background:rgba(255,255,255,.08) center/14px no-repeat;box-shadow:0 2px 10px rgba(0,0,0,.25);transition:background-color .18s,border-color .18s,transform .18s}
+@media (hover:hover){
+  .ds-sim .ds-wsfoto:hover{box-shadow:0 14px 30px -16px rgba(40,0,8,.75)}
+  .ds-wsfoto:hover img{transform:scale(1.035)}
+  .ds-wsfoto:hover .ds-wsfoto-bol{background-color:rgba(255,255,255,.22)}
+}
+.ds-sim .ds-wsfoto:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+.ds-sim .ds-wsfoto.on{box-shadow:0 0 0 3px var(--ok),0 12px 26px -14px rgba(19,143,85,.6)}
+.ds-wsfoto.on .ds-wsfoto-bol{border-color:#fff;transform:scale(1.06);
+  background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5'/%3E%3C/svg%3E") center/14px no-repeat}
 /* De eerste vraag begint wat lager, zoals stap 1 van de droogsimulator. */
 @media (min-width:900px){.ds-body.ds-ws:has(.ds-wsfotos){padding-top:clamp(8px,3.5dvh,40px)}}
-.ds-sim .ds-wsfoto.on{box-shadow:0 0 0 2px var(--ok),0 8px 20px -14px rgba(19,143,85,.55)}
-.ds-wsfoto.on::after{content:"";position:absolute;z-index:2;top:10px;right:10px;width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-sizing:border-box;box-shadow:none;
-  background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5'/%3E%3C/svg%3E") center/12px no-repeat}
+/* Gsm: 2x2 zoals voorheen. De kaart is smal, dus de waas komt van onder in plaats van links,
+   de naam staat onderaan over de volle breedte en het bolletje rechtsboven. */
 @media (max-width:899px){
-  .ds-wsfotos{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:8px}
-  .ds-wsfoto span{padding:7px 10px 9px}
-  .ds-wsfoto b{font-size:13.5px;line-height:1.15}
-  .ds-wsfoto.on::after{top:8px;right:8px;width:19px;height:19px}
+  /* Het paneel is op gsm elke stap even hoog (--ds-panel-h). Op deze stap vulden de foto's die
+     hoogte op en werd het wit te hoog: hier krimpt het paneel tot de kaarten, en krijgt het huis
+     de rest.
+     Het paneel is een size-container (de andere stappen krimpen via zijn hoogte), dus 'auto'
+     geeft 0: de hoogte is twee kaartrijen + 8px tussenruimte + 117px voor de vraag en de
+     knoppen (gemeten 04-12-2026).
+     Maar het huis mag niet hoger worden dan zijn scène (op gsm ~1,25x de breedte, zie --ws-huis-max): op een lang scherm gaf dat grijze stroken boven en onder het huis. Dan
+     gaat de extra hoogte naar het paneel en worden de kaarten groter. 32px = padding + gap
+     van .ds-main, 24px = zijn zijpadding. */
+  .ds-sim{--ws-kaart:clamp(88px,12.5dvh,108px)}
+  .ds-main:has(.ds-wsfotos),.ds-sim[data-stap] .ds-main:has(.ds-wsfotos){
+    grid-template-rows:minmax(0,1fr) max(calc(2 * var(--ws-kaart) + 125px),calc(100dvh - 32px - var(--ws-huis-max,calc(1.25 * (100vw - 24px)))))}
+  .ds-wsfotos{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(var(--ws-kaart),1fr);gap:8px}
+  .ds-sim .ds-wsfoto{border-radius:16px}
+  .ds-wsfoto::before{background:linear-gradient(0deg,rgba(18,8,6,.78) 0%,rgba(18,8,6,.42) 38%,rgba(18,8,6,0) 68%)}
+  .ds-wsfoto-t{left:11px;right:11px;bottom:10px;gap:2px}
+  .ds-wsfoto-t b{font-size:16.5px;line-height:1.1}
+  .ds-wsfoto-t small{font-size:11.5px;line-height:1.2}
+  .ds-wsfoto-bol{top:9px;right:9px;bottom:auto;width:24px;height:24px;border-width:2px}
+  .ds-wsfoto.on .ds-wsfoto-bol{background-size:12px}
 }
+@media (prefers-reduced-motion:reduce){.ds-wsfoto img,.ds-wsfoto-bol{transition:none}.ds-wsfoto:hover img{transform:none}}
 
 /* ═════ Waar is het nat? — rijen met een pictogram (ontwerp B1, 01-12-2026) ═════
    Eén vraag per scherm. Elke keuze is een witte rij zoals de woningkaart: een pictogram
@@ -2581,9 +3772,6 @@
 .ds-ws .wl{stroke:var(--ws-w)}
 .ds-ws .vol{fill:currentColor;stroke:none}
 /* waarom een verdieping ontbreekt */
-.ds-wsrij-noot{display:flex;gap:10px;align-items:flex-start;margin:0;padding:11px 13px;border-radius:14px;background:var(--p-vlak);font-size:12.5px;line-height:1.4;color:var(--mid)}
-.ds-wsrij-noot svg{flex:none;width:18px;height:18px;margin-top:1px;fill:none;stroke:var(--ws-w);stroke-width:1.8;stroke-linecap:round}
-.ds-wsrij-noot svg .vol{fill:var(--ws-w)}
 @media (max-width:899px){
   .ds-wsrijen{gap:7px}
   .ds-sim .ds-wsrij,.ds-sim .ds-wsrij-knop{gap:12px;padding:9px 12px 9px 10px}
@@ -2640,17 +3828,21 @@
 .ds-wsm2-schuif input{position:absolute;top:0;left:-8px;width:calc(100% + 16px);height:100%;margin:0;opacity:0;cursor:grab}
 .ds-wsm2-schuif input:active{cursor:grabbing}
 .ds-wsm2-schuif:has(input:focus-visible) .ds-wsm2-bol{box-shadow:0 0 0 3px var(--kl),0 0 0 8px rgba(20,20,20,.14),0 4px 12px rgba(0,0,0,.22)}
-.ds-wsm2-ijk{position:relative;height:46px;margin:2px 13px 0}
-.ds-sim .ds-wsm2-ijk button{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 6px;border:0;border-radius:10px;background:none;
-  color:#a39b9b;font-size:10.5px;font-weight:700;line-height:1.1;white-space:nowrap;cursor:pointer;transition:color .2s,background .2s}
-.ds-sim .ds-wsm2-ijk button.voorbij{color:var(--mid)}
-.ds-sim .ds-wsm2-ijk button:hover{background:#fff;color:var(--ink)}
-.ds-sim .ds-wsm2-ijk button.dicht{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.ds-wsm2-ijk svg{width:24px;height:20px}
-.ds-wsm2 .ds-wsanders{margin-top:8px}
+/* Gsm: "Hoeveel is er nat?" moet zonder scrollen passen (Brent 04-12-2026). De vraag en het
+   getal staan naast elkaar, de kamertegels en de rij "Hele verdieping" zijn lager. */
 @media (max-width:899px){
-  .ds-sim .ds-wsaantal button{padding:9px 4px 8px}
-  .ds-wsaantal b{font-size:21px}
-  .ds-wsm2-waarde b{font-size:32px}
-  .ds-wsm2-vgl{margin-bottom:10px}
+  .ds-sim .ds-wsaantal button{padding:7px 4px 6px;gap:1px}
+  .ds-wsaantal-kam{height:10px;margin-bottom:3px}
+  .ds-wsaantal b{font-size:19px;line-height:1.1}
+  .ds-sim .ds-wshel{margin-top:6px;padding:6px 12px 6px 10px}
+  .ds-wshel .ds-wsrij-ico{width:32px;height:28px}
+  .ds-wsm2{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px}
+  .ds-wsm2 > .ds-kaart-kop{margin-bottom:0}
+  .ds-wsm2-waarde{margin:0;gap:4px}
+  .ds-wsm2-waarde .pm{font-size:17px}
+  .ds-wsm2-waarde b{font-size:26px}
+  .ds-wsm2-waarde > span:not(.pm){font-size:13px}
+  .ds-wsm2-waarde em{margin-left:4px;padding:3px 7px;font-size:10px}
+  .ds-wsm2-vgl,.ds-wsm2-schuif{grid-column:1 / -1}
+  .ds-wsm2-vgl{margin:4px 2px 6px;min-height:0}
 }

@@ -6,13 +6,21 @@ import { ArrowRightIcon, GoogleIcon } from "./icons";
 
 /**
  * De drie zwevende trust-kaartjes over de team-banner. In het design staan ze
- * absoluut gepositioneerd in de hoeken van de hero (`.h-note > span`), elk met
- * een icoonvakje (`.hni`) en een titel + ondertitel (`.hnt`). Onder 1080px
+ * absoluut gepositioneerd in de hoeken van de hero (`.hn`), elk met een
+ * icoonvakje (`.hni`) en een titel + ondertitel (`.hnt`). Elk kaartje is een
+ * link naar de pagina die zijn belofte waarmaakt (`pad` in `ICONS`): de
+ * drooggarantie verloor zijn knop in de hero en hangt nu aan het derde kaartje. Onder 1080px
  * verbergt het design ze — vandaar dat de HTML géén begintoestand mag dragen
  * die de prerender onzichtbaar maakt; deze markup is altijd zichtbaar.
+ *
+ * Twee lagen per kaartje: `.hn` zweeft, `.hn-glas` is de glasplaat die op de
+ * muis reageert. Beide bewegingen zijn een `transform`, en op één element wint
+ * de doorlopende animatie altijd van de hover-regel — dan gebeurde er bij het
+ * aanwijzen letterlijk niets.
  */
 const ICONS = [
   {
+    pad: "/verhuur/calculator",
     icon: (
       <>
         <rect x="4" y="3" width="16" height="18" rx="2" />
@@ -22,8 +30,8 @@ const ICONS = [
       </>
     ),
   },
-  { icon: <path d="M20 6 9 17l-5-5" /> },
-  { icon: <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" /> },
+  { pad: "/prijzen", icon: <path d="M20 6 9 17l-5-5" /> },
+  { pad: "/drooggarantie", icon: <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" /> },
 ];
 
 type HeroCopy = {
@@ -31,8 +39,10 @@ type HeroCopy = {
   reviews: string;
   h1: string;
   intro: string;
+  /** Kortere versie voor gsm: daar duwt de lange intro de knop onder de vouw. */
+  introKort: string;
   cta: string;
-  garantie: string;
+  afhalen: string;
   alt: string;
 };
 
@@ -44,11 +54,12 @@ const COPY = {
       { title: "100% droog-garantie*", sub: "Of kosteloos verlengen" },
     ],
     reviews: "Google reviews",
-    h1: "Bouwdroger huren op maat. Drooggarantie inbegrepen.",
+    h1: "100% droog. Anders huurt u gratis verder.*",
     intro:
-      "Geen standaard bouwdroger, maar een compleet droogpakket op maat van uw woning. Digitaal geboekt, energiezuinig gedimensioneerd, professioneel geïnstalleerd en één vaste all-in prijs. Niet droog binnen de berekende periode? Kosteloos verder huren.",
+      "Bouwdroger huren als compleet pakket op maat van uw woning. Eén vaste prijs, levering en installatie inbegrepen. Het risico ligt bij ons, niet bij u.",
+    introKort: "Bouwdroger huren als compleet pakket. Eén vaste prijs, het risico ligt bij ons.",
     cta: "Bereken uw bouwdroging",
-    garantie: "Bekijk de drooggarantie",
+    afhalen: "Bouwdrogers afhalen",
     alt: "Het Vernast-team met het volledige toestellengamma",
   },
   fr: {
@@ -58,11 +69,12 @@ const COPY = {
       { title: "Garantie de séchage 100 %*", sub: "Ou prolongation sans frais" },
     ],
     reviews: "avis Google",
-    h1: "Location de déshumidificateur de chantier sur mesure. Garantie de séchage incluse.",
+    h1: "100 % sec. Sinon, la suite de la location est gratuite.*",
     intro:
-      "Pas un simple déshumidificateur de chantier, mais un pack de séchage complet adapté à votre habitation. Réservé en ligne, dimensionné pour consommer peu, installé par des professionnels et un prix fixe tout compris. Pas sec dans la période calculée ? Vous continuez à louer sans frais.",
+      "Location de déshumidificateur de chantier en pack complet, sur mesure pour votre habitation. Un prix fixe, livraison et installation comprises. Le risque est pour nous, pas pour vous.",
+    introKort: "Location de déshumidificateur en pack complet. Un prix fixe, le risque est pour nous.",
     cta: "Calculez votre séchage",
-    garantie: "Voir la garantie de séchage",
+    afhalen: "Enlever des déshumidificateurs",
     alt: "L'équipe Vernast avec toute la gamme d'appareils",
   },
   en: {
@@ -72,11 +84,12 @@ const COPY = {
       { title: "100% drying guarantee*", sub: "Or extended at no cost" },
     ],
     reviews: "Google reviews",
-    h1: "Construction dehumidifier hire, tailored to you. Drying guarantee included.",
+    h1: "100% dry. Or keep hiring for free.*",
     intro:
-      "Not a standard construction dehumidifier, but a complete drying package tailored to your home. Booked online, sized to save energy, professionally installed and one fixed all-in price. Not dry within the calculated period? Keep hiring at no extra cost.",
+      "Construction dehumidifier hire as a complete package tailored to your home. One fixed price, delivery and installation included. The risk is ours, not yours.",
+    introKort: "Dehumidifier hire as a complete package. One fixed price, the risk is ours.",
     cta: "Calculate your building drying",
-    garantie: "View the drying guarantee",
+    afhalen: "Collect dehumidifiers",
     alt: "The Vernast team with the full range of units",
   },
 } satisfies Copy<HeroCopy>;
@@ -116,10 +129,15 @@ const V3Hero = () => {
             </span>
           </div>
         )}
-        {/* "Bouwdroger huren" is de zoekvraag waarop deze pagina moet landen (Search
-            Console, sep 2026: pos. 45-68). Het stond in de titel, niet in de H1. */}
+        {/* De H1 draagt de belofte; "Bouwdroger huren" — de zoekvraag waarop deze
+            pagina moet landen (Search Console, sep 2026: pos. 45-68) — staat
+            daarom vooraan in de intro, in beide versies. Beide versies staan in
+            de HTML; de CSS kiest per schermbreedte (.intro-lang/.intro-kort). */}
         <h1>{t.h1}</h1>
-        <p>{t.intro}</p>
+        <p>
+          <span className="intro-lang">{t.intro}</span>
+          <span className="intro-kort">{t.introKort}</span>
+        </p>
         <div className="h-ctas">
           <Link className="btn btn-white" to={lp("/verhuur/simulator")}>
             {t.cta}
@@ -133,8 +151,8 @@ const V3Hero = () => {
             witte ernaast blijft de eerste. `btn-dark` bestaat al in
             home-v3.css, inclusief hover naar puur zwart.
           */}
-          <Link className="btn btn-dark" to={lp("/drooggarantie")}>
-            {t.garantie}
+          <Link className="btn btn-dark" to={lp("/verhuur/afhalen")}>
+            {t.afhalen}
           </Link>
         </div>
       </div>
@@ -181,26 +199,28 @@ const V3Hero = () => {
     {/* De drie zwevende kaartjes over de banner — zie ICONS/COPY en .h-note in home-v3.css. */}
     <div className="h-note">
       {t.notes.map((note, i) => (
-        <span key={note.title}>
-          <i className="hni">
-            <svg
-              width="17"
-              height="17"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              {ICONS[i].icon}
-            </svg>
-          </i>
-          <span className="hnt">
-            <b>{note.title}</b>
-            <small>{note.sub}</small>
+        <Link className="hn" key={note.title} to={lp(ICONS[i].pad)}>
+          <span className="hn-glas">
+            <i className="hni">
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                {ICONS[i].icon}
+              </svg>
+            </i>
+            <span className="hnt">
+              <b>{note.title}</b>
+              <small>{note.sub}</small>
+            </span>
           </span>
-        </span>
+        </Link>
       ))}
     </div>
   </section>

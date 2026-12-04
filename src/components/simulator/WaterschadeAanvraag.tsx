@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ChangeEvent, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ChangeEvent, type ReactNode } from "react";
 import { isValidEmail, maskEmail, maskPhone } from "@/lib/inputMask";
 import { MAX_FILES, filterAcceptable, uploadFormFiles } from "@/lib/formUploads";
 import { CONTACT } from "@/lib/site";
@@ -27,7 +27,7 @@ function metM2(p: Antwoorden, kamers: number | null, m2: number, gezet: boolean)
 const lijstMet = (namen: string[], en: string) => (namen.length < 2 ? namen.join("") : `${namen.slice(0, -1).join(", ")} ${en} ${namen[namen.length - 1]}`);
 import { berichtVoorPortaal } from "./waterschadeBericht";
 import { kanOp, naarPos, passend, vanPos } from "./waterschadeScene";
-import { HerstelIcoon, HoeveelIcoon, MeubelIcoon, NatIcoon, PlekIcoon, SchimmelIcoon, SindsIcoon, WaterStaatIcoon } from "./waterschadeIconen";
+import { HerstelIcoon, HoeveelIcoon, NatIcoon, PlekIcoon, SchimmelIcoon, WaterStaatIcoon } from "./waterschadeIconen";
 
 /**
  * De aanvraag bij waterschade, in het paneel van de droogsimulator.
@@ -87,7 +87,7 @@ const LEEG: Antwoorden = {
   opmerking: "",
 };
 
-/** Foto's bij de oorzaken; "anders" heeft er geen en staat als link onder de kaarten. */
+/** Foto's bij de oorzaken. "anders" blijft in het type voor oude antwoorden, maar is geen keuze meer. */
 const OORZAAK_FOTO: Record<Exclude<Keuze["oorzaak"], "anders">, string> = {
   lek: "/simulator/ws-lek.webp",
   overstroming: "/simulator/ws-overstroming.webp",
@@ -224,6 +224,38 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
     Step one is only the cause: picking one goes straight on to the next step (after a beat, so
     the tick shows). A flood or a fire has nothing to repair: its repair answer is dropped.
   */
+  /*
+    On a phone the panel is a size container (its height queries shrink the steps), so it cannot
+    grow or shrink with its content: a short question sat on a tall white panel. Measure what the
+    question needs and hand it to the CSS as --ws-inhoud-h; droogsimulator.css decides how much of
+    it the house may take. The first question sizes itself in CSS (its photos stretch, so their
+    measured height would never shrink).
+  */
+  const bodyRef = useRef<HTMLDivElement | null>(null);
+  useLayoutEffect(() => {
+    const body = bodyRef.current;
+    const panel = body?.closest<HTMLElement>(".ds-panel");
+    const main = body?.closest<HTMLElement>(".ds-main");
+    if (!body || !panel || !main) return;
+    // Up to the bottom of the last child, not scrollHeight: that never drops below the box itself,
+    // so a panel that is too tall would measure itself as needed and never shrink.
+    const meet = () => {
+      const top = body.getBoundingClientRect().top - body.scrollTop;
+      const onder = Math.max(0, ...Array.from(body.children).map((c) => c.getBoundingClientRect().bottom - top));
+      const inhoud = onder + parseFloat(getComputedStyle(body).paddingBottom || "0");
+      const rest = panel.getBoundingClientRect().height - body.clientHeight;
+      main.style.setProperty("--ws-inhoud-h", `${Math.ceil(rest + inhoud)}px`);
+    };
+    meet();
+    const ro = new ResizeObserver(meet);
+    ro.observe(body);
+    Array.from(body.children).forEach((c) => ro.observe(c));
+    return () => {
+      ro.disconnect();
+      main.style.removeProperty("--ws-inhoud-h");
+    };
+  }, [scherm]);
+
   const doorTimer = useRef<number | null>(null);
   useEffect(() => () => { if (doorTimer.current) window.clearTimeout(doorTimer.current); }, []);
   const kiesOorzaak = (k: Keuze["oorzaak"]) => {
@@ -238,7 +270,7 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
   if (scherm === KLAAR) {
     return (
       <>
-        <div className="ds-body ds-ws" key="klaar">
+        <div className="ds-body ds-ws" key="klaar" ref={bodyRef}>
           <h2>{t.klaarKop(a.voornaam.trim())}</h2>
           <p className="ds-sub">{t.klaarTekst}</p>
           <div className="ds-kaart ds-ws-klaar">
@@ -273,31 +305,16 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
       ))}
     </div>
   );
-  /*
-    Choice tiles with a pictogram, in the card language of the drying simulator: a white tile,
-    and a green ring with a tick once chosen. `vorm` sets the grid (see .ds-wst-- in the CSS).
-  */
-  const tegels = <K extends string>(
-    opties: Record<K, string>,
-    aan: (k: K) => boolean,
-    klik: (k: K) => void,
-    label: string,
-    icoon: (k: K) => ReactNode,
-    vorm: "vier" | "drie" | "twee" | "rij",
-    meer = false,
-    sub?: Partial<Record<K, string>>,
-    uit?: (k: K) => boolean,
-  ) => (
-    <div className={`ds-wst ds-wst--${vorm}`} role={meer ? "group" : "radiogroup"} aria-label={label}>
-      {(Object.keys(opties) as K[]).map((k) => (
-        <button key={k} type="button" role={meer ? "checkbox" : "radio"} aria-checked={aan(k)} disabled={uit?.(k)} className={aan(k) ? "on" : undefined} onClick={() => klik(k)}>
-          <span className="ds-wst-ico">{icoon(k)}</span>
-          <span className="ds-wst-t">
-            <b>{opties[k]}</b>
-            {sub?.[k] && <small>{sub[k]}</small>}
-          </span>
-        </button>
-      ))}
+  /* One question as one row with a small Ja | Nee (| Weet niet) switch (step 3, mockup B). */
+  const schakelRij = <K extends string>(vraag: string, icoon: ReactNode, opties: Record<K, string>, waarde: K | null, kies: (k: K) => void) => (
+    <div className={`ds-wstoe${waarde ? " on" : ""}`}>
+      <span className="ds-wstoe-ico" aria-hidden="true">{icoon}</span>
+      <span className="ds-wstoe-q">{vraag}</span>
+      <span className="ds-wstoe-sw" role="radiogroup" aria-label={vraag}>
+        {(Object.keys(opties) as K[]).map((k) => (
+          <button key={k} type="button" role="radio" aria-checked={waarde === k} className={waarde === k ? "on" : undefined} onClick={() => kies(k)}>{opties[k]}</button>
+        ))}
+      </span>
     </div>
   );
   const veld = (label: string, input: ReactNode, breed = false) => (
@@ -309,25 +326,26 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
 
   return (
     <>
-      <div className="ds-body ds-ws" key={scherm}>
+      <div className="ds-body ds-ws" key={scherm} ref={bodyRef}>
         {scherm === 0 && (
           <>
             <h2>{t.s0Kop}</h2>
-            <div className="ds-wskeuze">
-              <div className="ds-wsfotos" role="radiogroup" aria-label={t.s0Kop}>
-                {(Object.keys(OORZAAK_FOTO) as (keyof typeof OORZAAK_FOTO)[]).map((k) => (
-                  <button key={k} type="button" role="radio" aria-checked={a.oorzaak === k} className={`ds-wsfoto${a.oorzaak === k ? " on" : ""}`} onClick={() => kiesOorzaak(k)}>
-                    <img src={OORZAAK_FOTO[k]} alt="" loading="lazy" decoding="async" />
-                    <span>
-                      <b>{t.oorzaken[k]}</b>
-                      <small>{t.oorzaakSub[k]}</small>
-                    </span>
-                  </button>
-                ))}
-              </div>
-              <button type="button" role="radio" aria-checked={a.oorzaak === "anders"} className={`ds-wsanders${a.oorzaak === "anders" ? " on" : ""}`} onClick={() => kiesOorzaak("anders")}>
-                {t.andersLink}
-              </button>
+            {/*
+              One full photo per cause with its name on it, and a ring that turns into a green
+              tick when picked — the house-type cards of the drying simulator. "Iets anders"
+              is gone (04-12-2026): it led nowhere, and the four causes cover what we dry.
+            */}
+            <div className="ds-wsfotos" role="radiogroup" aria-label={t.s0Kop}>
+              {(Object.keys(OORZAAK_FOTO) as (keyof typeof OORZAAK_FOTO)[]).map((k) => (
+                <button key={k} type="button" role="radio" aria-checked={a.oorzaak === k} className={`ds-wsfoto${a.oorzaak === k ? " on" : ""}`} onClick={() => kiesOorzaak(k)}>
+                  <img src={OORZAAK_FOTO[k]} alt="" loading="lazy" decoding="async" />
+                  <span className="ds-wsfoto-t">
+                    <b>{t.oorzaken[k]}</b>
+                    <small>{t.oorzaakSub[k]}</small>
+                  </span>
+                  <i className="ds-wsfoto-bol" aria-hidden="true" />
+                </button>
+              ))}
             </div>
           </>
         )}
@@ -335,7 +353,7 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
         {/*
           Where and how much, one per screen (design B1, 01-12-2026): rows with a pictogram that
           reads at a glance, a box that says it is a choice, and storeys that cannot fit the
-          cause are left out — one line says why, instead of grey tiles that look broken.
+          cause are simply left out, without a note (removed 04-12-2026).
         */}
         {scherm === 1 && (
           <>
@@ -352,12 +370,6 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
                 </button>
               ))}
             </div>
-            {a.oorzaak && t.plekNoot[a.oorzaak] && (
-              <p className="ds-wsrij-noot">
-                <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" /><path d="M10 9v5" /><circle cx="10" cy="6.2" r="1.15" className="vol" /></svg>
-                {t.plekNoot[a.oorzaak]}
-              </p>
-            )}
           </>
         )}
 
@@ -480,14 +492,6 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
                     <input type="range" min={0} max={1000} step={1} value={Math.round(naarPos(m2) * 1000)} aria-label={t.m2Label} aria-valuetext={`${m2} m²`}
                       onChange={(e) => zetM2(vanPos(Number(e.target.value) / 1000), true)} />
                   </div>
-                  <div className="ds-wsm2-ijk">
-                    {IJK.map(([v, ico, wat]) => (
-                      <button key={v} type="button" style={{ left: `${(naarPos(v) * 100).toFixed(2)}%` }} className={`${dicht?.[0] === v ? "dicht" : ""}${m2 >= v ? " voorbij" : ""}`.trim() || undefined} aria-label={`${v} m² · ${t.ijk[wat]}`} onClick={() => zetM2(v, true)}>
-                        <MeubelIcoon grootte={ico} />{v} m²
-                      </button>
-                    ))}
-                  </div>
-                  <button type="button" className="ds-wsanders" onClick={() => zetM2(schatM2(a.kamers), false)}>{t.weetNiet}</button>
                 </div>
               )}
             </>
@@ -498,17 +502,18 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
         {scherm === 3 && (
           <>
             <h2>{t.toestandKop}</h2>
-            <div className="ds-kaart">
-              <div className="ds-kaart-kop">{t.waterStaatVraag}</div>
-              {tegels(t.jaNee, (k) => a.waterStaat === k, (k) => zet("waterStaat", k), t.waterStaatVraag, (k) => <WaterStaatIcoon staat={k} />, "twee", false, t.waterStaatSub)}
-              {a.waterStaat === "ja" && <p className="ds-ws-tip ds-ws-tip--in">{t.waterStaatTip}</p>}
-            </div>
+            {/*
+              Mockup B (Brent 04-12-2026): one white row per question — the picture shows the
+              answer, a small switch on the right, a green ring once answered. The tips sit under
+              their row. The repair question only for a cause that can be repaired.
+            */}
+            {schakelRij(t.waterStaatVraag, <WaterStaatIcoon staat={a.waterStaat === "ja" ? "ja" : "nee"} />, t.jaNee, a.waterStaat, (k) => zet("waterStaat", k))}
+            {a.waterStaat === "ja" && <p className="ds-ws-tip ds-wstoe-tip">{t.waterStaatTip}</p>}
             {heeftHerstel(a.oorzaak) && (
-              <div className="ds-kaart">
-                <div className="ds-kaart-kop">{t.hersteldVraag[a.oorzaak]}</div>
-                {tegels(t.jaNeeWeet, (k) => a.hersteld === k, (k) => zet("hersteld", k), t.hersteldVraag[a.oorzaak], (k) => <HerstelIcoon staat={k} />, "drie")}
-                {a.hersteld === "nee" && <p className="ds-ws-tip ds-ws-tip--in">{t.hersteldTip}</p>}
-              </div>
+              <>
+                {schakelRij(t.hersteldVraag[a.oorzaak], <HerstelIcoon staat={a.hersteld ?? "nee"} />, t.jaNeeWeet, a.hersteld, (k) => zet("hersteld", k))}
+                {a.hersteld === "nee" && <p className="ds-ws-tip ds-wstoe-tip">{t.hersteldTip}</p>}
+              </>
             )}
           </>
         )}
@@ -521,20 +526,41 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
               <h2>{t.natVraag}</h2>
               <p>{t.natLead}</p>
             </div>
-            <div className="ds-kaart">
-              <div className="ds-kaart-kop ds-kaart-kop--rij">{t.natWaar}<span>{t.meerdere}</span></div>
-              {tegels(t.natKort, (k) => a.nat.includes(k), (k) => wissel("nat", k), t.natWaar, (k) => <NatIcoon wat={k} />, "rij", true, t.natSub)}
-            </div>
-            <div className="ds-kaart">
-              <div className="ds-kaart-kop">{t.sindsVraag}</div>
-              {tegels(t.sindsOpties, (k) => a.sinds === k, (k) => zet("sinds", k), t.sindsVraag, (k) => <SindsIcoon sinds={k} />, "drie", false, t.sindsSub)}
-              <button type="button" role="switch" aria-checked={a.schimmel} className={`ds-ws-schakel${a.schimmel ? " on" : ""}`} onClick={() => zet("schimmel", !a.schimmel)}>
+            {/*
+              Cleaner (Brent 04-12-2026): no grey cards. Each question is a small heading on the
+              white with its choices under it, in the style of the storey rows: white tiles with a
+              hairline and a box top right for "where" (more than one), and three plain text
+              buttons for "since when" — the pictures there added nothing.
+            */}
+            <section className="ds-wsnat">
+              <div className="ds-wsnat-kop"><b>{t.natWaar}</b><span>{t.meerdere}</span></div>
+              <div className="ds-wsnat-raster" role="group" aria-label={t.natWaar}>
+                {(Object.keys(t.natKort) as Keuze["nat"][]).map((k) => (
+                  <button key={k} type="button" role="checkbox" aria-checked={a.nat.includes(k)} className={`ds-wsnat-tegel${a.nat.includes(k) ? " on" : ""}`} onClick={() => wissel("nat", k)}>
+                    <span className="ds-wsnat-ico"><NatIcoon wat={k} /></span>
+                    <span className="ds-wsnat-t"><b>{t.natKort[k]}</b>{t.natSub[k] && <small>{t.natSub[k]}</small>}</span>
+                    <span className="ds-wsrij-box" aria-hidden="true" />
+                  </button>
+                ))}
+              </div>
+            </section>
+            <section className="ds-wsnat">
+              <div className="ds-wsnat-kop"><b>{t.sindsVraag}</b></div>
+              <div className="ds-wsnat-sinds" role="radiogroup" aria-label={t.sindsVraag}>
+                {(Object.keys(t.sindsOpties) as Keuze["sinds"][]).map((k) => (
+                  <button key={k} type="button" role="radio" aria-checked={a.sinds === k} className={a.sinds === k ? "on" : undefined} onClick={() => zet("sinds", k)}>
+                    <b>{t.sindsOpties[k]}</b>
+                    <small>{t.sindsSub[k]}</small>
+                  </button>
+                ))}
+              </div>
+              <button type="button" role="switch" aria-checked={a.schimmel} className={`ds-ws-schakel ds-wsnat-schimmel${a.schimmel ? " on" : ""}`} onClick={() => zet("schimmel", !a.schimmel)}>
                 <span className="ds-wst-ico"><SchimmelIcoon /></span>
                 <span className="ds-wst-t"><b>{t.schimmel}</b><small>{t.schimmelSub}</small></span>
                 <i className="knop" aria-hidden="true" />
               </button>
-              {a.sinds === "48u" && <p className="ds-ws-tip ds-ws-tip--in">{t.snelTip}</p>}
-            </div>
+              {a.sinds === "48u" && <p className="ds-ws-tip">{t.snelTip}</p>}
+            </section>
           </>
         )}
 

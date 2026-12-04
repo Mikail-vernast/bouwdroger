@@ -74,7 +74,13 @@ export interface GedeeldeCopy {
     feiten: { dt: string; dd: string | ((prijs: string) => string) }[];
     knopPakket: string;
     knopPrijzen: string;
-    beeldAlt: string;
+    /*
+      Alt met de plaatsnaam erin: op 674 gemeentepagina's stond hier drie keer
+      dezelfde zin, en van de dertien beelden op zo'n pagina noemde er één de
+      gemeente. Een alt beschrijft wat er te zien is én in welke context het
+      staat; dat tweede deel mag de plaats zijn.
+    */
+    beeldAlt: (waar: string) => string;
     badge: string;
     badgeKlein: string;
   };
@@ -109,7 +115,7 @@ export interface GedeeldeCopy {
     h3: string;
     p: string;
     knop: string;
-    beeldAlt: string;
+    beeldAlt: (waar: string) => string;
   };
   hero: { kruimelpad: string; home: string; knop: string; bel: (nr: string) => string };
   contact: {
@@ -216,7 +222,7 @@ export const GEDEELD: Copy<GedeeldeCopy> = {
       ],
       knopPakket: "Bereken uw pakketprijs",
       knopPrijzen: "Bekijk alle huurprijzen",
-      beeldAlt: "Zorgeloos huren bij Vernast: één prijs vooraf, geen waarborg",
+      beeldAlt: (waar) => `Bouwdroger huren in ${waar}: één prijs vooraf, levering en ophaling inbegrepen, geen waarborg`,
       badge: "Prijs vooraf bekend",
       badgeKlein: "geen waarborg, geen nacalculatie",
     },
@@ -325,7 +331,7 @@ export const GEDEELD: Copy<GedeeldeCopy> = {
       h3: "Bereken uw droogpakket en kies uw gewenste leverdatum.",
       p: "Geplaatst en ingesteld door onze technieker, met een vochtmeting bij de start en bij de oplevering. Liever eerst even overleggen? Bel ons gerust.",
       knop: "Bereken uw droogpakket",
-      beeldAlt: "Vernast technicus bij de bestelwagen met een bouwdroger",
+      beeldAlt: (waar) => `Vernast-technicus bij de bestelwagen met een bouwdroger, klaar voor een levering in ${waar}`,
     },
     hero: {
       kruimelpad: "Kruimelpad",
@@ -376,7 +382,7 @@ export const GEDEELD: Copy<GedeeldeCopy> = {
       ],
       knopPakket: "Calculez le prix de votre pack",
       knopPrijzen: "Voir tous les prix de location",
-      beeldAlt: "Louer sans souci chez Vernast : un prix connu à l'avance, sans caution",
+      beeldAlt: (waar) => `Location de déshumidificateur à ${waar} : un prix connu à l'avance, livraison et reprise comprises, sans caution`,
       badge: "Prix connu à l'avance",
       badgeKlein: "sans caution, sans supplément après coup",
     },
@@ -486,7 +492,7 @@ export const GEDEELD: Copy<GedeeldeCopy> = {
       h3: "Calculez votre pack de séchage et choisissez votre date de livraison.",
       p: "Installé et réglé par notre technicien, avec une mesure d'humidité au début et à la fin. Vous préférez en parler d'abord ? Appelez-nous sans hésiter.",
       knop: "Calculez votre pack de séchage",
-      beeldAlt: "Technicien Vernast près de la camionnette avec un déshumidificateur de chantier",
+      beeldAlt: (waar) => `Technicien Vernast près de la camionnette avec un déshumidificateur, prêt pour une livraison à ${waar}`,
     },
     hero: {
       kruimelpad: "Fil d'Ariane",
@@ -534,7 +540,7 @@ export const GEDEELD: Copy<GedeeldeCopy> = {
       ],
       knopPakket: "Calculate your package price",
       knopPrijzen: "See all hire prices",
-      beeldAlt: "Worry-free hire with Vernast: one price up front, no deposit",
+      beeldAlt: (waar) => `Dehumidifier hire in ${waar}: one price up front, delivery and collection included, no deposit`,
       badge: "Price known in advance",
       badgeKlein: "no deposit, no extra charges afterwards",
     },
@@ -642,7 +648,7 @@ export const GEDEELD: Copy<GedeeldeCopy> = {
       h3: "Calculate your drying package and choose your delivery date.",
       p: "Installed and set up by our technician, with a moisture reading at the start and at handover. Prefer to talk it through first? Feel free to call us.",
       knop: "Calculate your drying package",
-      beeldAlt: "Vernast technician by the van with a construction dehumidifier",
+      beeldAlt: (waar) => `Vernast technician by the van with a construction dehumidifier, ready for a delivery in ${waar}`,
     },
     hero: {
       kruimelpad: "Breadcrumb",
