@@ -14,7 +14,7 @@ import {
   type DeviceKey,
   type ImageRule,
 } from "../data/verhuur.js";
-import { getPackageById, packageSizes, packageThicknesses } from "../data/packages.js";
+import { findCalcPackage, getPackageById, packageSizes, packageThicknesses, type WorkType } from "../data/packages.js";
 import { altVoorBeeld } from "./altTekst.js";
 import {
   extraFactor,
@@ -205,6 +205,27 @@ export function configVoorCalc(p: NonNullable<ReturnType<typeof getPackageById>>
     weeks: p.rentalWeeks ?? Math.ceil((p.rentalDays ?? 14) / 7),
     pkg: p.id,
   };
+}
+
+/**
+ * Dezelfde configuratie, maar op het calculator-pakket als er voor deze woning
+ * een actief is. Zo niet, dan blijft ze ongewijzigd en krijgt de klant het
+ * vaste pakket, zoals altijd. Waterschade heeft geen calculator-pakketten.
+ *
+ * `verwarmd`: verwarmt de woning zelf? (de vraag aan de bezoeker, niet `heat`).
+ */
+export function metCalcPakket(c: PackageConfig, verwarmd: boolean): PackageConfig {
+  if (c.wat !== "chape" && c.wat !== "pleister" && c.wat !== "beide") return c;
+  const wat = c.wat as WorkType;
+  const p = findCalcPackage(
+    Number(c.size),
+    wat,
+    wat === "pleister" ? null : Number(c.cd),
+    wat === "chape" ? null : Number(c.pd),
+    verwarmd,
+  );
+  if (!p) return c;
+  return { ...configVoorCalc(p), ...(c.floors !== undefined ? { floors: c.floors } : {}) };
 }
 
 export function configToQuery(c: PackageConfig): string {

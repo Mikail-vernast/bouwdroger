@@ -29,7 +29,7 @@ import {
   configToQuery,
   dryingDays,
   configPrice,
-  configWeeks,
+  configDays,
   parseConfig,
   packageImage,
   totalAirflow,
@@ -61,7 +61,8 @@ interface PakketCopy {
     termijn exact is, en het droogplan ervoor telt ook in dagen. Zelfde getal,
     dezelfde taal door de hele funnel.
   */
-  voor: (weeks: number) => string;
+  /** Het aantal huurdagen van het pakket. */
+  voor: (dagen: number) => string;
   inbegrepen: string;
   /*
     Eén all-in bedrag, en het label zegt niet dát er transport in zit (keuze
@@ -120,7 +121,7 @@ const COPY = {
       hangt aan de postcode.
     */
     avail: "Direct beschikbaar · u kiest zelf uw leverdag",
-    voor: (weeks) => `voor ${weeks * 7} dagen`,
+    voor: (dagen) => `voor ${dagen} dagen`,
     inbegrepen: "alles inbegrepen",
     transportOpMaat: "alles inbegrepen · transport op maat",
     doorgaan: "Boek dit pakket",
@@ -206,7 +207,7 @@ const COPY = {
     ],
     noot: `* Dans un rayon de ${GRATIS_TOT_KM} km d'Aartselaar. Au-delà, à partir de ${LAAGSTE_TARIEF} € HTVA, montant exact dans la réservation.`,
     avail: "Disponible immédiatement · vous choisissez le jour",
-    voor: (weeks) => `pour ${weeks * 7} jours`,
+    voor: (dagen) => `pour ${dagen} jours`,
     inbegrepen: "tout compris",
     transportOpMaat: "tout compris · transport sur mesure",
     doorgaan: "Réserver ce pack",
@@ -292,7 +293,7 @@ const COPY = {
     ],
     noot: `* Within ${GRATIS_TOT_KM} km of Aartselaar. Beyond that from €${LAAGSTE_TARIEF} excl. VAT, shown in the booking.`,
     avail: "Available now · you choose the delivery day",
-    voor: (weeks) => `for ${weeks * 7} days`,
+    voor: (dagen) => `for ${dagen} days`,
     inbegrepen: "all included",
     transportOpMaat: "all included · transport quoted separately",
     doorgaan: "Book this package",
@@ -432,7 +433,7 @@ const VerhuurPakketPage = () => {
     elk pakket voor één termijn en leidt die af uit de materiaaldikte. Stond hier
     nog `config.weeks`, dan toonde een pakket van vier weken de prijs van twee.
   */
-  const weeks = configWeeks(config);
+  const huurDagen = configDays(config);
   /*
     De werf is al bekend: de simulator vraagt de postcode vóór alle andere
     vragen en geeft hem door als `&land=&pc=`. Daarmee hoort de rit hier in het
@@ -520,7 +521,7 @@ const VerhuurPakketPage = () => {
               <div className="pprice">
                 <div className="pv">{toon(total).tekst}</div>
                 <div className="pl">
-                  {t.voor(weeks)} · {prijsLabel} · {toon(total).label}
+                  {t.voor(huurDagen)} · {prijsLabel} · {toon(total).label}
                 </div>
               </div>
               <div className="jump" ref={jumpRef}>
@@ -762,7 +763,7 @@ const VerhuurPakketPage = () => {
         <div className="pbar-p">
           <b>{toon(total).tekst}</b>
           <span>
-            {t.voor(weeks)} · {toon(total).label}
+            {t.voor(huurDagen)} · {toon(total).label}
           </span>
         </div>
         <Link className="btn btn-g" to={bookingHref} tabIndex={toonBalk ? undefined : -1}>

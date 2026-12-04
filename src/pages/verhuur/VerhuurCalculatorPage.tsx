@@ -12,6 +12,7 @@ import {
   PD_VALUES,
   SIZE_VALUES,
   configToQuery,
+  metCalcPakket,
   type PackageConfig,
 } from "@/lib/verhuur";
 import { useSeo } from "@/data/seo";
@@ -362,7 +363,7 @@ const VerhuurCalculatorPage = () => {
   useFunnelMeting({ step: index, stepKey: STEP_KEYS[index], flow: "calculator" });
 
   const finish = (next: Answers) => {
-    const config: PackageConfig = {
+    const vast: PackageConfig = {
       size: next.size,
       wat: next.wat ?? "beide",
       pd: next.pd === "onbekend" ? DEFAULT_PD : next.pd,
@@ -371,6 +372,8 @@ const VerhuurCalculatorPage = () => {
       heat: next.heat === "nee",
       weeks: 2,
     };
+    // An active calculator package for this house wins over the fixed one.
+    const config = metCalcPakket(vast, next.heat !== "nee");
     navigate(`${lp("/verhuur/pakket")}?${configToQuery(config)}`);
   };
 

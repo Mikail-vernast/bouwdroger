@@ -88,7 +88,7 @@ export function calcPakketTitel(werk: CalcWerk, sqm: number, cd: number | null, 
   const lagen = werk === "chape" ? `chape ${cmTekst(cd!)} cm`
     : werk === "pleister" ? `pleisterwerk ${cmTekst(pd!)} cm`
     : `chape ${cmTekst(cd!)} cm en pleisterwerk ${cmTekst(pd!)} cm`;
-  return `Woning tot ${sqm} m², ${lagen}, ${verwarmd ? "verwarmd" : "onverwarmd"}`;
+  return `Gebouw tot ${sqm} m², ${lagen}, ${verwarmd ? "verwarmd" : "onverwarmd"}`;
 }
 
 export interface RasterPunt { werk: CalcWerk; sqm: number; cd: number | null; pd: number | null; verwarmd: boolean }

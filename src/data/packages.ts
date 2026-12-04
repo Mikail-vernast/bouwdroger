@@ -240,8 +240,8 @@ const CATEGORIE: Record<string, string> = {
 };
 const BESCHRIJVING: Record<string, string> = {
   chape: "Chape drogen tot een veilige restvochtigheid, klaar voor vloerafwerking.",
-  pleister: "Pleisterwerk drogen tot het klaar is om te schilderen of te behangen.",
-  beide: "Pleisterwerk en chape samen drogen, klaar voor de afwerking.",
+  pleister: "Pleisterwerk drogen zodat schilderwerk en afwerking veilig kunnen starten.",
+  beide: "Muren en vloer in één keer drogen, pleisterwerk en chape samen.",
 };
 
 /** Eén rij uit calcPakketten.data.ts als pakket, in dezelfde vorm als de vaste. */
@@ -270,7 +270,7 @@ export function calcPakketUitRij(rij: CalcRij): Package {
     shortTitle: `${CATEGORIE[workType]?.replace(" drogen", "") ?? "Droogpakket"} ${sqm} m²`,
     description: BESCHRIJVING[workType] ?? "",
     category: CATEGORIE[workType] ?? "Droogpakket",
-    sizeLabel: `Woning tot ${sqm} m²`,
+    sizeLabel: `Gebouw tot ${sqm} m²`,
     pricePerDay: n("pricePerDay"),
     pricePerTwoWeeks: Math.round(n("pricePerDay") * 14 * 100) / 100,
     equipment,

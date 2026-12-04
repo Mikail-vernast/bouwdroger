@@ -794,7 +794,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
     <div className="ds-tot">
       <div>
         <span>{t.totaal}</span>
-        <small>{t.voorHuur(resultaat.weken)} · {prijs?.label}</small>
+        <small>{t.voorHuur(resultaat.dagen)} · {prijs?.label}</small>
       </div>
       <b>{prijs?.tekst}</b>
     </div>

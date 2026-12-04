@@ -96,12 +96,28 @@ function maatLabel(nl: string): string {
   return `${m[1] === "Gebouw" ? "Bâtiment" : "Pièce"} jusqu'à ${m[2]} m²`;
 }
 
+/**
+ * Calculator-pakket: "chape 5,5 cm en pleisterwerk 2 cm, verwarmd" →
+ * "chape de 5,5 cm et plafonnage de 2 cm, chauffé". Null als het patroon niet past.
+ */
+function calcTitel(rest: string): string | null {
+  const m = /^(.+), (verwarmd|onverwarmd)$/.exec(rest);
+  if (!m) return null;
+  const lagen = m[1]
+    .replace(/^chape ([\d,]+) cm en pleisterwerk ([\d,]+) cm$/, "chape de $1 cm et plafonnage de $2 cm")
+    .replace(/^chape ([\d,]+) cm$/, "chape de $1 cm")
+    .replace(/^pleisterwerk ([\d,]+) cm$/, "plafonnage de $1 cm");
+  return `${lagen}, ${m[2] === "verwarmd" ? "chauffé" : "non chauffé"}`;
+}
+
 /** "Gebouw tot 100 m², pleisterdikte 2 cm" → "Bâtiment jusqu'à 100 m², plafonnage de 2 cm". */
 function titel(nl: string): string {
   const m = /^((?:Gebouw|Ruimte) tot \d+ m²), (.+)$/.exec(nl);
   if (!m) return nl;
   const maat = maatLabel(m[1]);
   const rest = m[2];
+  const calc = calcTitel(rest);
+  if (calc) return `${maat}, ${calc}`;
   const chape = /^chape (\d+) cm$/.exec(rest);
   if (chape) return `${maat}, chape de ${chape[1]} cm`;
   const pleister = /^pleisterdikte (\d+) cm$/.exec(rest);

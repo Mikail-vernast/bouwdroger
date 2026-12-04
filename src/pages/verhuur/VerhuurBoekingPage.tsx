@@ -34,7 +34,7 @@ import {
 import {
   addDays,
   configToQuery,
-  configWeeks,
+  configDays,
   dryingDays,
   euro,
   formatLongDate,
@@ -599,8 +599,8 @@ const VerhuurBoekingPage = () => {
     vaste `FIXED_WEEKS`, dan beloofde de boekingspagina veertien dagen terwijl er
     eenentwintig aangerekend werden.
   */
-  const rentalWeeks = configWeeks(config);
-  const rentalDays = rentalWeeks * 7;
+  // Calculator-pakketten lopen een exact aantal dagen, vaste pakketten weken × 7.
+  const rentalDays = configDays(config);
   const start = startDate ? new Date(startDate) : null;
   const end = start ? addDays(start, rentalDays) : null;
   const tooShort = rentalDays < days;
@@ -2066,7 +2066,7 @@ const VerhuurBoekingPage = () => {
                     las alles eronder als meerwerk.
                   */}
                   <div className="sline">
-                    <span>{t.pakketRegel(summary.deviceCount, summary.weeks)}</span>
+                    <span>{t.pakketRegel(summary.deviceCount, summary.days)}</span>
                     <b>{eur(base)}</b>
                   </div>
                   {rows
