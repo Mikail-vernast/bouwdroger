@@ -552,7 +552,9 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
 
         {scherm === 5 && (
           <>
-            {/* No device list here: the package is worked out after the request (Brent 04-12-2026). */}
+            {/* No device list here: the package is worked out after the request (Brent 04-12-2026).
+                The progress sits above the heading on this screen, so the footer holds only the action. */}
+            <div className="ds-ws-voortgang" aria-hidden="true">{Array.from({ length: AANTAL_SCHERMEN }, (_, i) => <i key={i} />)}</div>
             <h2>{t.s3Kop}</h2>
             <p className="ds-sub">{t.s3Sub}</p>
             <div className="ds-ws-velden ds-ws-velden--kort">
@@ -603,8 +605,8 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
       {/* Above the buttons, outside the scrolling questions: at the bottom of a long contact
           screen a failed send stayed out of view on a phone, and the button just came back. */}
       {fout && <p className="ds-ws-fout" role="alert">{fout}</p>}
-      <div className="ds-foot">
-        <button type="button" className="ds-back" onClick={terug}>{t.terug}</button>
+      <div className={`ds-foot${scherm === LAATSTE_VRAAG ? " ds-foot--aanvraag" : ""}`}>
+        <button type="button" className="ds-back" onClick={terug} aria-label={t.terug}>{scherm === LAATSTE_VRAAG ? "←" : t.terug}</button>
         <ol className="ds-bar" aria-label={t.schermVan(scherm + 1, AANTAL_SCHERMEN)}>
           {Array.from({ length: AANTAL_SCHERMEN }, (_, i) => (
             <li key={i} className={i < scherm ? "done" : i === scherm ? "on" : undefined} aria-current={i === scherm ? "step" : undefined} />

@@ -2688,3 +2688,12 @@
 /* The send button is the brand red: it is the one action of the whole flow. */
 .ds-sim .ds-next--aanvraag:not(:disabled){background:var(--red);box-shadow:0 12px 26px -14px rgba(200,16,46,.9)}
 .ds-sim .ds-next--aanvraag:hover:not(:disabled){background:#A50D26}
+/* Request screen footer (mockup 04-12-2026): a round back button and one wide red button; the
+   progress moves above the heading. Disabled stays red but faded, so it still reads as the goal. */
+.ds-ws-voortgang{display:flex;gap:4px;margin:0 0 20px}
+.ds-ws-voortgang i{flex:1;height:4px;border-radius:99px;background:var(--red)}
+.ds-sim .ds-foot--aanvraag .ds-bar{display:none}
+.ds-sim .ds-foot--aanvraag .ds-back{flex:none;display:grid;place-items:center;width:52px;height:52px;padding:0;border-radius:50%;font-size:18px}
+.ds-sim .ds-foot--aanvraag .ds-next{flex:1;height:56px;margin-left:0;padding:0 20px;font-size:16px}
+.ds-sim .ds-foot--aanvraag .ds-next:disabled{background:var(--red);color:#fff!important;opacity:.45}
+@media (max-width:899px){.ds-sim .ds-foot--aanvraag .ds-next{height:52px;font-size:15px}}
