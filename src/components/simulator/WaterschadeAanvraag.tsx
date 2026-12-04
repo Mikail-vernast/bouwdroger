@@ -27,7 +27,7 @@ function metM2(p: Antwoorden, kamers: number | null, m2: number, gezet: boolean)
 const lijstMet = (namen: string[], en: string) => (namen.length < 2 ? namen.join("") : `${namen.slice(0, -1).join(", ")} ${en} ${namen[namen.length - 1]}`);
 import { berichtVoorPortaal } from "./waterschadeBericht";
 import { kanOp, naarPos, passend, vanPos } from "./waterschadeScene";
-import { HerstelIcoon, HoeveelIcoon, MeubelIcoon, NatIcoon, PlekIcoon, SchimmelIcoon, WaterStaatIcoon } from "./waterschadeIconen";
+import { HerstelIcoon, HoeveelIcoon, NatIcoon, PlekIcoon, SchimmelIcoon, WaterStaatIcoon } from "./waterschadeIconen";
 
 /**
  * De aanvraag bij waterschade, in het paneel van de droogsimulator.
@@ -507,14 +507,6 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
                     <input type="range" min={0} max={1000} step={1} value={Math.round(naarPos(m2) * 1000)} aria-label={t.m2Label} aria-valuetext={`${m2} m²`}
                       onChange={(e) => zetM2(vanPos(Number(e.target.value) / 1000), true)} />
                   </div>
-                  <div className="ds-wsm2-ijk">
-                    {IJK.map(([v, ico, wat]) => (
-                      <button key={v} type="button" style={{ left: `${(naarPos(v) * 100).toFixed(2)}%` }} className={`${dicht?.[0] === v ? "dicht" : ""}${m2 >= v ? " voorbij" : ""}`.trim() || undefined} aria-label={`${v} m² · ${t.ijk[wat]}`} onClick={() => zetM2(v, true)}>
-                        <MeubelIcoon grootte={ico} />{v} m²
-                      </button>
-                    ))}
-                  </div>
-                  <button type="button" className="ds-wsanders" onClick={() => zetM2(schatM2(a.kamers), false)}>{t.weetNiet}</button>
                 </div>
               )}
             </>

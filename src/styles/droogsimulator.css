@@ -2708,17 +2708,21 @@
 .ds-wsm2-schuif input{position:absolute;top:0;left:-8px;width:calc(100% + 16px);height:100%;margin:0;opacity:0;cursor:grab}
 .ds-wsm2-schuif input:active{cursor:grabbing}
 .ds-wsm2-schuif:has(input:focus-visible) .ds-wsm2-bol{box-shadow:0 0 0 3px var(--kl),0 0 0 8px rgba(20,20,20,.14),0 4px 12px rgba(0,0,0,.22)}
-.ds-wsm2-ijk{position:relative;height:46px;margin:2px 13px 0}
-.ds-sim .ds-wsm2-ijk button{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 6px;border:0;border-radius:10px;background:none;
-  color:#a39b9b;font-size:10.5px;font-weight:700;line-height:1.1;white-space:nowrap;cursor:pointer;transition:color .2s,background .2s}
-.ds-sim .ds-wsm2-ijk button.voorbij{color:var(--mid)}
-.ds-sim .ds-wsm2-ijk button:hover{background:#fff;color:var(--ink)}
-.ds-sim .ds-wsm2-ijk button.dicht{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.ds-wsm2-ijk svg{width:24px;height:20px}
-.ds-wsm2 .ds-wsanders{margin-top:8px}
+/* Gsm: "Hoeveel is er nat?" moet zonder scrollen passen (Brent 04-12-2026). De vraag en het
+   getal staan naast elkaar, de kamertegels en de rij "Hele verdieping" zijn lager. */
 @media (max-width:899px){
-  .ds-sim .ds-wsaantal button{padding:9px 4px 8px}
-  .ds-wsaantal b{font-size:21px}
-  .ds-wsm2-waarde b{font-size:32px}
-  .ds-wsm2-vgl{margin-bottom:10px}
+  .ds-sim .ds-wsaantal button{padding:7px 4px 6px;gap:1px}
+  .ds-wsaantal-kam{height:10px;margin-bottom:3px}
+  .ds-wsaantal b{font-size:19px;line-height:1.1}
+  .ds-sim .ds-wshel{margin-top:6px;padding:6px 12px 6px 10px}
+  .ds-wshel .ds-wsrij-ico{width:32px;height:28px}
+  .ds-wsm2{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px}
+  .ds-wsm2 > .ds-kaart-kop{margin-bottom:0}
+  .ds-wsm2-waarde{margin:0;gap:4px}
+  .ds-wsm2-waarde .pm{font-size:17px}
+  .ds-wsm2-waarde b{font-size:26px}
+  .ds-wsm2-waarde > span:not(.pm){font-size:13px}
+  .ds-wsm2-waarde em{margin-left:4px;padding:3px 7px;font-size:10px}
+  .ds-wsm2-vgl,.ds-wsm2-schuif{grid-column:1 / -1}
+  .ds-wsm2-vgl{margin:4px 2px 6px;min-height:0}
 }

@@ -122,7 +122,6 @@ export interface WaterschadeCopy {
   kleiner: (wat: string) => string;
   groter: (wat: string) => string;
   heleVerdiepingZin: string;
-  weetNiet: string;
   plekken: Record<Keuze["plek"], string>;
   /** Why some storeys are greyed out for this cause. */
   omvangVraag: string;
@@ -236,7 +235,6 @@ export const COPY: Copy<WaterschadeCopy> = {
     kleiner: (wat) => `Iets kleiner dan ${wat}.`,
     groter: (wat) => `Iets groter dan ${wat}.`,
     heleVerdiepingZin: "Geschat voor een hele verdieping — pas aan als het groter of kleiner is.",
-    weetNiet: "Weet ik niet precies — we meten het ter plaatse",
     plekken: { kelder: "Kelder", gelijkvloers: "Gelijkvloers", verdieping: "Verdieping", zolder: "Zolder" },
     omvangVraag: "Hoeveel is er nat?",
     omvang: { verdieping: "Hele verdieping", een: "Eén kamer", twee: "Twee kamers", meer: "Drie of meer" },
@@ -343,7 +341,6 @@ export const COPY: Copy<WaterschadeCopy> = {
     kleiner: (wat) => `Un peu plus petit ${wat.startsWith("deux") ? "que " : "qu'"}${wat}.`,
     groter: (wat) => `Un peu plus grand ${wat.startsWith("deux") ? "que " : "qu'"}${wat}.`,
     heleVerdiepingZin: "Estimé pour un étage entier — ajustez si c'est plus grand ou plus petit.",
-    weetNiet: "Je ne sais pas exactement — nous mesurerons sur place",
     plekken: { kelder: "Cave", gelijkvloers: "Rez-de-chaussée", verdieping: "Étage", zolder: "Grenier" },
     omvangVraag: "Quelle surface est mouillée ?",
     omvang: { verdieping: "Tout l'étage", een: "Une pièce", twee: "Deux pièces", meer: "Trois ou plus" },
@@ -450,7 +447,6 @@ export const COPY: Copy<WaterschadeCopy> = {
     kleiner: (wat) => `A little smaller than ${wat}.`,
     groter: (wat) => `A little bigger than ${wat}.`,
     heleVerdiepingZin: "Estimated for a whole floor — adjust if it is bigger or smaller.",
-    weetNiet: "Not sure — we measure it on site",
     plekken: { kelder: "Basement", gelijkvloers: "Ground floor", verdieping: "Upper floor", zolder: "Attic" },
     omvangVraag: "How much is wet?",
     omvang: { verdieping: "Whole floor", een: "One room", twee: "Two rooms", meer: "Three or more" },
