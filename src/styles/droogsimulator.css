@@ -2697,3 +2697,5 @@
 .ds-sim .ds-foot--aanvraag .ds-next{flex:1;height:56px;margin-left:0;padding:0 20px;font-size:16px}
 .ds-sim .ds-foot--aanvraag .ds-next:disabled{background:var(--red);color:#fff!important;opacity:.45}
 @media (max-width:899px){.ds-sim .ds-foot--aanvraag .ds-next{height:52px;font-size:15px}}
+.ds-ws-veld.fout input{border-color:var(--red);background:#fff7f8}
+.ds-ws-veld.fout span{color:var(--red)}

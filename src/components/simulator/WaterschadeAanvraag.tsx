@@ -128,6 +128,8 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
   const [geweigerd, setGeweigerd] = useState<string[]>([]);
   const [honeypot, setHoneypot] = useState("");
   const [bezig, setBezig] = useState(false);
+  /** Set after a click on the send button with fields missing: those fields turn red. */
+  const [toonFout, setToonFout] = useState(false);
   const [fout, setFout] = useState<string | null>(null);
   // Alleen bij een nieuw antwoord, niet bij een nieuwe callback van de ouder (die verandert elke render).
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -242,7 +244,28 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
   };
 
   const terug = () => (scherm === 0 ? onTerug() : setScherm((s) => (s - 1) as Scherm));
-  const verder = () => (scherm === LAATSTE_VRAAG ? void verstuur() : setScherm((s) => (s + 1) as Scherm));
+  /*
+    The send button is never disabled (a pale button that does nothing reads as broken, Brent
+    04-12-2026): a click with something missing marks the missing fields and jumps to the first.
+  */
+  const ontbreekt = {
+    voornaam: a.voornaam.trim().length <= 1,
+    achternaam: a.achternaam.trim().length <= 1,
+    telefoon: a.telefoon.replace(/\D/g, "").length < 9,
+    email: !isValidEmail(a.email),
+    postcode: a.postcode.trim().length <= 3,
+    gemeente: a.gemeente.trim().length <= 1,
+  };
+  const verder = () => {
+    if (scherm !== LAATSTE_VRAAG) return setScherm((s) => (s + 1) as Scherm);
+    if (!klaar[LAATSTE_VRAAG]) {
+      setToonFout(true);
+      const eerste = (Object.keys(ontbreekt) as (keyof typeof ontbreekt)[]).find((k) => ontbreekt[k]);
+      if (eerste) document.querySelector<HTMLInputElement>(`[data-veld="${eerste}"]`)?.focus();
+      return;
+    }
+    void verstuur();
+  };
 
   if (scherm === KLAAR) {
     return (
@@ -309,8 +332,8 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
       ))}
     </div>
   );
-  const veld = (label: string, input: ReactNode, breed = false) => (
-    <label className={`ds-ws-veld${breed ? " breed" : ""}`}>
+  const veld = (label: string, input: ReactNode, breed = false, fout = false) => (
+    <label className={`ds-ws-veld${breed ? " breed" : ""}${fout ? " fout" : ""}`}>
       <span>{label}</span>
       {input}
     </label>
@@ -558,14 +581,14 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
             <h2>{t.s3Kop}</h2>
             <p className="ds-sub">{t.s3Sub}</p>
             <div className="ds-ws-velden ds-ws-velden--kort">
-              {veld(t.voornaam, <input value={a.voornaam} onChange={tekst("voornaam")} autoComplete="given-name" />)}
-              {veld(t.achternaam, <input value={a.achternaam} onChange={tekst("achternaam")} autoComplete="family-name" />)}
-              {veld(t.telefoon, <input value={a.telefoon} onChange={tekst("telefoon", maskPhone)} inputMode="tel" autoComplete="tel" placeholder="0470 12 34 56" />, true)}
-              {veld(t.email, <input value={a.email} onChange={tekst("email", maskEmail)} inputMode="email" autoComplete="email" placeholder="naam@voorbeeld.be" />, true)}
+              {veld(t.voornaam, <input data-veld="voornaam" aria-invalid={toonFout && ontbreekt.voornaam} value={a.voornaam} onChange={tekst("voornaam")} autoComplete="given-name" />, false, toonFout && ontbreekt.voornaam)}
+              {veld(t.achternaam, <input data-veld="achternaam" aria-invalid={toonFout && ontbreekt.achternaam} value={a.achternaam} onChange={tekst("achternaam")} autoComplete="family-name" />, false, toonFout && ontbreekt.achternaam)}
+              {veld(t.telefoon, <input data-veld="telefoon" aria-invalid={toonFout && ontbreekt.telefoon} value={a.telefoon} onChange={tekst("telefoon", maskPhone)} inputMode="tel" autoComplete="tel" placeholder="0470 12 34 56" />, true, toonFout && ontbreekt.telefoon)}
+              {veld(t.email, <input data-veld="email" aria-invalid={toonFout && ontbreekt.email} value={a.email} onChange={tekst("email", maskEmail)} inputMode="email" autoComplete="email" placeholder="naam@voorbeeld.be" />, true, toonFout && ontbreekt.email)}
             </div>
             <div className="ds-ws-velden ds-ws-velden--pc">
-              {veld(t.postcode, <input value={a.postcode} onChange={tekst("postcode")} inputMode="numeric" autoComplete="postal-code" placeholder="3270" />)}
-              {veld(t.gemeente, <input value={a.gemeente} onChange={tekst("gemeente")} autoComplete="address-level2" />)}
+              {veld(t.postcode, <input data-veld="postcode" aria-invalid={toonFout && ontbreekt.postcode} value={a.postcode} onChange={tekst("postcode")} inputMode="numeric" autoComplete="postal-code" placeholder="3270" />, false, toonFout && ontbreekt.postcode)}
+              {veld(t.gemeente, <input data-veld="gemeente" aria-invalid={toonFout && ontbreekt.gemeente} value={a.gemeente} onChange={tekst("gemeente")} autoComplete="address-level2" />, false, toonFout && ontbreekt.gemeente)}
             </div>
 
             {/* Everything the team can also ask on the phone: there, not in the way. */}
@@ -612,7 +635,7 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
             <li key={i} className={i < scherm ? "done" : i === scherm ? "on" : undefined} aria-current={i === scherm ? "step" : undefined} />
           ))}
         </ol>
-        <button type="button" className={`ds-next${scherm === LAATSTE_VRAAG ? " ds-next--aanvraag" : ""}`} disabled={!klaar[scherm] || bezig} onClick={verder}>
+        <button type="button" className={`ds-next${scherm === LAATSTE_VRAAG ? " ds-next--aanvraag" : ""}`} disabled={(scherm !== LAATSTE_VRAAG && !klaar[scherm]) || bezig} onClick={verder}>
           {scherm === LAATSTE_VRAAG ? (bezig ? t.bezig : t.verstuur) : t.volgende}
         </button>
       </div>
