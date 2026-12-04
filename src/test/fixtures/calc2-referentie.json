@@ -1,0 +1,2077 @@
+{
+ "bron": "calc2.js sha256 a149ad7e…, artifact XvgTeexMxAGLEdhJJ6B8x4, 04-12-2026",
+ "cases": [
+  {
+   "woning": {
+    "type": "rijwoning",
+    "opp": 40,
+    "verd": 1,
+    "ruim": 2,
+    "hoog": 2.6,
+    "chape": "cement",
+    "cd": 6,
+    "pleister": "geen",
+    "pd": 1.5,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 0,
+    "stroom": "huis40",
+    "vent": "ruim"
+   },
+   "water": 240,
+   "nV": 2,
+   "beste": {
+    "n": [
+     0,
+     1,
+     0
+    ],
+    "h": "k22",
+    "nK": 1,
+    "dagen": 25,
+    "exact": 24.534337416597662,
+    "dagprijs": 16.285714285714285,
+    "totaal": 407.1428571428571,
+    "kw": 5.199999999999999,
+    "rv": 35
+   }
+  },
+  {
+   "woning": {
+    "type": "rijwoning",
+    "opp": 40,
+    "verd": 1,
+    "ruim": 2,
+    "hoog": 2.6,
+    "chape": "cement",
+    "cd": 6,
+    "pleister": "geen",
+    "pd": 1.5,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 1,
+    "stroom": "huis40",
+    "vent": "ruim"
+   },
+   "water": 240,
+   "nV": 2,
+   "beste": {
+    "n": [
+     0,
+     1,
+     0
+    ],
+    "h": "k25",
+    "nK": 1,
+    "dagen": 19,
+    "exact": 18.22894264441154,
+    "dagprijs": 16.285714285714285,
+    "totaal": 309.4285714285714,
+    "kw": 5.199999999999999,
+    "rv": 35
+   }
+  },
+  {
+   "woning": {
+    "type": "rijwoning",
+    "opp": 40,
+    "verd": 1,
+    "ruim": 2,
+    "hoog": 2.6,
+    "chape": "geen",
+    "cd": 6,
+    "pleister": "gips",
+    "pd": 2,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 0,
+    "stroom": "huis40",
+    "vent": "ruim"
+   },
+   "water": 784.8000000000001,
+   "nV": 2,
+   "beste": {
+    "n": [
+     1,
+     2,
+     0
+    ],
+    "h": "k22",
+    "nK": 1,
+    "dagen": 16,
+    "exact": 15.6472856755623,
+    "dagprijs": 29.5,
+    "totaal": 472,
+    "kw": 7.199999999999999,
+    "rv": 47.573312520980835
+   }
+  },
+  {
+   "woning": {
+    "type": "rijwoning",
+    "opp": 40,
+    "verd": 1,
+    "ruim": 2,
+    "hoog": 2.6,
+    "chape": "geen",
+    "cd": 6,
+    "pleister": "gips",
+    "pd": 2,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 1,
+    "stroom": "huis40",
+    "vent": "ruim"
+   },
+   "water": 784.8000000000001,
+   "nV": 2,
+   "beste": {
+    "n": [
+     5,
+     0,
+     0
+    ],
+    "h": "k25",
+    "nK": 1,
+    "dagen": 12,
+    "exact": 11.915132545287992,
+    "dagprijs": 37.35714285714286,
+    "totaal": 448.28571428571433,
+    "kw": 6.8,
+    "rv": 48.845988512039185
+   }
+  },
+  {
+   "woning": {
+    "type": "rijwoning",
+    "opp": 40,
+    "verd": 1,
+    "ruim": 2,
+    "hoog": 2.6,
+    "chape": "cement",
+    "cd": 5,
+    "pleister": "gips",
+    "pd": 1,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 0,
+    "stroom": "huis40",
+    "vent": "ruim"
+   },
+   "water": 592.4000000000001,
+   "nV": 2,
+   "beste": {
+    "n": [
+     3,
+     1,
+     0
+    ],
+    "h": "k22",
+    "nK": 1,
+    "dagen": 19,
+    "exact": 18.95161185094171,
+    "dagprijs": 33.42857142857143,
+    "totaal": 635.1428571428572,
+    "kw": 7,
+    "rv": 50.12643218040466
+   }
+  },
+  {
+   "woning": {
+    "type": "rijwoning",
+    "opp": 40,
+    "verd": 1,
+    "ruim": 2,
+    "hoog": 2.6,
+    "chape": "cement",
+    "cd": 5,
+    "pleister": "gips",
+    "pd": 1,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 1,
+    "stroom": "huis40",
+    "vent": "ruim"
+   },
+   "water": 592.4000000000001,
+   "nV": 2,
+   "beste": {
+    "n": [
+     1,
+     2,
+     0
+    ],
+    "h": "k25",
+    "nK": 1,
+    "dagen": 15,
+    "exact": 14.563759921412032,
+    "dagprijs": 29.5,
+    "totaal": 442.5,
+    "kw": 7.199999999999999,
+    "rv": 53.778220415115356
+   }
+  },
+  {
+   "woning": {
+    "type": "rijwoning",
+    "opp": 100,
+    "verd": 2,
+    "ruim": 6,
+    "hoog": 2.6,
+    "chape": "cement",
+    "cd": 6,
+    "pleister": "geen",
+    "pd": 1.5,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 0,
+    "stroom": "huis40",
+    "vent": "ruim"
+   },
+   "water": 600,
+   "nV": 4,
+   "beste": {
+    "n": [
+     1,
+     1,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 67,
+    "exact": 66.04153891021203,
+    "dagprijs": 25.785714285714285,
+    "totaal": 1727.642857142857,
+    "kw": 3,
+    "rv": 35
+   }
+  },
+  {
+   "woning": {
+    "type": "rijwoning",
+    "opp": 100,
+    "verd": 2,
+    "ruim": 6,
+    "hoog": 2.6,
+    "chape": "cement",
+    "cd": 6,
+    "pleister": "geen",
+    "pd": 1.5,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 1,
+    "stroom": "huis40",
+    "vent": "ruim"
+   },
+   "water": 600,
+   "nV": 4,
+   "beste": {
+    "n": [
+     0,
+     2,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 30,
+    "exact": 29.907692307692304,
+    "dagprijs": 27.57142857142857,
+    "totaal": 827.1428571428571,
+    "kw": 3.8,
+    "rv": 35
+   }
+  },
+  {
+   "woning": {
+    "type": "rijwoning",
+    "opp": 100,
+    "verd": 2,
+    "ruim": 6,
+    "hoog": 2.6,
+    "chape": "geen",
+    "cd": 6,
+    "pleister": "gips",
+    "pd": 2,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 0,
+    "stroom": "huis40",
+    "vent": "ruim"
+   },
+   "water": 2066.4,
+   "nV": 4,
+   "beste": {
+    "n": [
+     8,
+     1,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 41,
+    "exact": 40.19702808216396,
+    "dagprijs": 65.78571428571429,
+    "totaal": 2697.214285714286,
+    "kw": 7.199999999999999,
+    "rv": 45.06611227989197
+   }
+  },
+  {
+   "woning": {
+    "type": "rijwoning",
+    "opp": 100,
+    "verd": 2,
+    "ruim": 6,
+    "hoog": 2.6,
+    "chape": "geen",
+    "cd": 6,
+    "pleister": "gips",
+    "pd": 2,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 1,
+    "stroom": "huis40",
+    "vent": "ruim"
+   },
+   "water": 2066.4,
+   "nV": 4,
+   "beste": {
+    "n": [
+     8,
+     1,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 20,
+    "exact": 19.99244832137214,
+    "dagprijs": 65.78571428571429,
+    "totaal": 1315.7142857142858,
+    "kw": 7.199999999999999,
+    "rv": 49.98111367225647
+   }
+  },
+  {
+   "woning": {
+    "type": "rijwoning",
+    "opp": 100,
+    "verd": 2,
+    "ruim": 6,
+    "hoog": 2.6,
+    "chape": "cement",
+    "cd": 5,
+    "pleister": "gips",
+    "pd": 1,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 0,
+    "stroom": "huis40",
+    "vent": "ruim"
+   },
+   "water": 1533.2,
+   "nV": 4,
+   "beste": {
+    "n": [
+     8,
+     1,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 51,
+    "exact": 50.22919037214275,
+    "dagprijs": 65.78571428571429,
+    "totaal": 3355.071428571429,
+    "kw": 7.199999999999999,
+    "rv": 48.29347848892212
+   }
+  },
+  {
+   "woning": {
+    "type": "rijwoning",
+    "opp": 100,
+    "verd": 2,
+    "ruim": 6,
+    "hoog": 2.6,
+    "chape": "cement",
+    "cd": 5,
+    "pleister": "gips",
+    "pd": 1,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 1,
+    "stroom": "huis40",
+    "vent": "ruim"
+   },
+   "water": 1533.2,
+   "nV": 4,
+   "beste": {
+    "n": [
+     8,
+     1,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 24,
+    "exact": 23.719834713715205,
+    "dagprijs": 65.78571428571429,
+    "totaal": 1578.8571428571431,
+    "kw": 7.199999999999999,
+    "rv": 53.02037477493286
+   }
+  },
+  {
+   "woning": {
+    "type": "rijwoning",
+    "opp": 220,
+    "verd": 2,
+    "ruim": 13,
+    "hoog": 2.6,
+    "chape": "cement",
+    "cd": 6,
+    "pleister": "geen",
+    "pd": 1.5,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 0,
+    "stroom": "huis40",
+    "vent": "ruim"
+   },
+   "water": 1320,
+   "nV": 9,
+   "beste": {
+    "n": [
+     2,
+     2,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 67,
+    "exact": 66.6240002892242,
+    "dagprijs": 54.714285714285715,
+    "totaal": 3665.857142857143,
+    "kw": 6.25,
+    "rv": 35.5682635307312
+   }
+  },
+  {
+   "woning": {
+    "type": "rijwoning",
+    "opp": 220,
+    "verd": 2,
+    "ruim": 13,
+    "hoog": 2.6,
+    "chape": "cement",
+    "cd": 6,
+    "pleister": "geen",
+    "pd": 1.5,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 1,
+    "stroom": "huis40",
+    "vent": "ruim"
+   },
+   "water": 1320,
+   "nV": 9,
+   "beste": {
+    "n": [
+     6,
+     1,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 30,
+    "exact": 29.907692307692304,
+    "dagprijs": 70.07142857142857,
+    "totaal": 2102.142857142857,
+    "kw": 7.25,
+    "rv": 35
+   }
+  },
+  {
+   "woning": {
+    "type": "rijwoning",
+    "opp": 220,
+    "verd": 2,
+    "ruim": 13,
+    "hoog": 2.6,
+    "chape": "geen",
+    "cd": 6,
+    "pleister": "gips",
+    "pd": 2,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 0,
+    "stroom": "huis40",
+    "vent": "ruim"
+   },
+   "water": 4377.6,
+   "nV": 9,
+   "beste": {
+    "n": [
+     8,
+     0,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 61,
+    "exact": 60.41800485528273,
+    "dagprijs": 74,
+    "totaal": 4514,
+    "kw": 7.05,
+    "rv": 63.45163941383362
+   }
+  },
+  {
+   "woning": {
+    "type": "rijwoning",
+    "opp": 220,
+    "verd": 2,
+    "ruim": 13,
+    "hoog": 2.6,
+    "chape": "geen",
+    "cd": 6,
+    "pleister": "gips",
+    "pd": 2,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 1,
+    "stroom": "huis40",
+    "vent": "ruim"
+   },
+   "water": 4377.6,
+   "nV": 9,
+   "beste": {
+    "n": [
+     6,
+     1,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 32,
+    "exact": 31.981795030767476,
+    "dagprijs": 70.07142857142857,
+    "totaal": 2242.285714285714,
+    "kw": 7.25,
+    "rv": 68.73221158981323
+   }
+  },
+  {
+   "woning": {
+    "type": "rijwoning",
+    "opp": 220,
+    "verd": 2,
+    "ruim": 13,
+    "hoog": 2.6,
+    "chape": "cement",
+    "cd": 5,
+    "pleister": "gips",
+    "pd": 1,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 0,
+    "stroom": "huis40",
+    "vent": "ruim"
+   },
+   "water": 3288.8,
+   "nV": 9,
+   "beste": {
+    "n": [
+     6,
+     1,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 63,
+    "exact": 62.59917515174401,
+    "dagprijs": 70.07142857142857,
+    "totaal": 4414.5,
+    "kw": 7.25,
+    "rv": 67.26003289222717
+   }
+  },
+  {
+   "woning": {
+    "type": "rijwoning",
+    "opp": 220,
+    "verd": 2,
+    "ruim": 13,
+    "hoog": 2.6,
+    "chape": "cement",
+    "cd": 5,
+    "pleister": "gips",
+    "pd": 1,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 1,
+    "stroom": "huis40",
+    "vent": "ruim"
+   },
+   "water": 3288.8,
+   "nV": 9,
+   "beste": {
+    "n": [
+     8,
+     0,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 31,
+    "exact": 30.877309012047277,
+    "dagprijs": 74,
+    "totaal": 2294,
+    "kw": 7.05,
+    "rv": 71.36176347732544
+   }
+  },
+  {
+   "woning": {
+    "type": "rijwoning",
+    "opp": 400,
+    "verd": 2,
+    "ruim": 23,
+    "hoog": 2.6,
+    "chape": "cement",
+    "cd": 6,
+    "pleister": "geen",
+    "pd": 1.5,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 0,
+    "stroom": "huis40",
+    "vent": "ruim"
+   },
+   "water": 2400,
+   "nV": 16,
+   "beste": {
+    "n": [
+     5,
+     0,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 83,
+    "exact": 82.75973878246074,
+    "dagprijs": 78.85714285714286,
+    "totaal": 6545.142857142858,
+    "kw": 7,
+    "rv": 48.13057541847229
+   }
+  },
+  {
+   "woning": {
+    "type": "rijwoning",
+    "opp": 400,
+    "verd": 2,
+    "ruim": 23,
+    "hoog": 2.6,
+    "chape": "cement",
+    "cd": 6,
+    "pleister": "geen",
+    "pd": 1.5,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 1,
+    "stroom": "huis40",
+    "vent": "ruim"
+   },
+   "water": 2400,
+   "nV": 16,
+   "beste": {
+    "n": [
+     3,
+     1,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 42,
+    "exact": 41.968722094549214,
+    "dagprijs": 74.92857142857143,
+    "totaal": 3147,
+    "kw": 7.199999999999999,
+    "rv": 53.67979049682617
+   }
+  },
+  {
+   "woning": {
+    "type": "rijwoning",
+    "opp": 400,
+    "verd": 2,
+    "ruim": 23,
+    "hoog": 2.6,
+    "chape": "geen",
+    "cd": 6,
+    "pleister": "gips",
+    "pd": 2,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 0,
+    "stroom": "huis40",
+    "vent": "ruim"
+   },
+   "water": 7653.6,
+   "nV": 16,
+   "beste": {
+    "n": [
+     5,
+     0,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 118,
+    "exact": 117.61333991706738,
+    "dagprijs": 78.85714285714286,
+    "totaal": 9305.142857142857,
+    "kw": 7,
+    "rv": 81.22509717941284
+   }
+  },
+  {
+   "woning": {
+    "type": "rijwoning",
+    "opp": 400,
+    "verd": 2,
+    "ruim": 23,
+    "hoog": 2.6,
+    "chape": "geen",
+    "cd": 6,
+    "pleister": "gips",
+    "pd": 2,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 1,
+    "stroom": "huis40",
+    "vent": "ruim"
+   },
+   "water": 7653.6,
+   "nV": 16,
+   "beste": {
+    "n": [
+     5,
+     0,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 66,
+    "exact": 65.03582874860614,
+    "dagprijs": 78.85714285714286,
+    "totaal": 5204.571428571428,
+    "kw": 7,
+    "rv": 84.62386012077332
+   }
+  },
+  {
+   "woning": {
+    "type": "rijwoning",
+    "opp": 400,
+    "verd": 2,
+    "ruim": 23,
+    "hoog": 2.6,
+    "chape": "cement",
+    "cd": 5,
+    "pleister": "gips",
+    "pd": 1,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 0,
+    "stroom": "huis40",
+    "vent": "ruim"
+   },
+   "water": 5826.8,
+   "nV": 16,
+   "beste": {
+    "n": [
+     5,
+     0,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 107,
+    "exact": 106.53194215852992,
+    "dagprijs": 78.85714285714286,
+    "totaal": 8437.714285714286,
+    "kw": 7,
+    "rv": 83.69715690612793
+   }
+  },
+  {
+   "woning": {
+    "type": "rijwoning",
+    "opp": 400,
+    "verd": 2,
+    "ruim": 23,
+    "hoog": 2.6,
+    "chape": "cement",
+    "cd": 5,
+    "pleister": "gips",
+    "pd": 1,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 1,
+    "stroom": "huis40",
+    "vent": "ruim"
+   },
+   "water": 5826.8,
+   "nV": 16,
+   "beste": {
+    "n": [
+     5,
+     0,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 58,
+    "exact": 57.16370014225534,
+    "dagprijs": 78.85714285714286,
+    "totaal": 4573.714285714286,
+    "kw": 7,
+    "rv": 86.73584222793579
+   }
+  },
+  {
+   "woning": {
+    "type": "appartement",
+    "opp": 375,
+    "verd": 2,
+    "ruim": 6,
+    "hoog": 3.5,
+    "chape": "anhydriet",
+    "cd": 4.5,
+    "pleister": "dik",
+    "pd": 3.5,
+    "pm": null,
+    "plafonds": 0,
+    "cv": 0,
+    "stroom": "werf25",
+    "vent": "ruim"
+   },
+   "water": 5323.2,
+   "nV": 8,
+   "beste": {
+    "n": [
+     8,
+     5,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 67,
+    "exact": 66.68082577160229,
+    "dagprijs": 108.35714285714286,
+    "totaal": 7259.928571428572,
+    "kw": 13.8,
+    "rv": 43.75324606895447
+   }
+  },
+  {
+   "woning": {
+    "type": "rijwoning",
+    "opp": 170,
+    "verd": 3,
+    "ruim": 17,
+    "hoog": 2.3,
+    "chape": "anhydriet",
+    "cd": 5.5,
+    "pleister": "dik",
+    "pd": 3.5,
+    "pm": 775,
+    "plafonds": 0,
+    "cv": 0,
+    "stroom": "werf16",
+    "vent": "ruim"
+   },
+   "water": 7258,
+   "nV": 12,
+   "beste": {
+    "n": [
+     7,
+     1,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 103,
+    "exact": 102.38403241581068,
+    "dagprijs": 85.21428571428572,
+    "totaal": 8777.07142857143,
+    "kw": 8.6,
+    "rv": 60.40935277938843
+   }
+  },
+  {
+   "woning": {
+    "type": "halfopen",
+    "opp": 370,
+    "verd": 4,
+    "ruim": 9,
+    "hoog": 2.8,
+    "chape": "snel",
+    "cd": 4.5,
+    "pleister": "geen",
+    "pd": 1.5,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 0,
+    "stroom": "werf16",
+    "vent": "ruim"
+   },
+   "water": 999,
+   "nV": 8,
+   "beste": {
+    "n": [
+     2,
+     4,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 15,
+    "exact": 14.421639685367323,
+    "dagprijs": 66.57142857142857,
+    "totaal": 998.5714285714286,
+    "kw": 8.8,
+    "rv": 56.59170746803284
+   }
+  },
+  {
+   "woning": {
+    "type": "open",
+    "opp": 355,
+    "verd": 1,
+    "ruim": 7,
+    "hoog": 3.2,
+    "chape": "anhydriet",
+    "cd": 5,
+    "pleister": "geen",
+    "pd": 4,
+    "pm": 560,
+    "plafonds": 1,
+    "cv": 0,
+    "stroom": "werf32",
+    "vent": "ruim"
+   },
+   "water": 1420,
+   "nV": 8,
+   "beste": {
+    "n": [
+     2,
+     3,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 54,
+    "exact": 53.71850463941679,
+    "dagprijs": 59.07142857142857,
+    "totaal": 3189.8571428571427,
+    "kw": 7.3999999999999995,
+    "rv": 35.7711136341095
+   }
+  },
+  {
+   "woning": {
+    "type": "halfopen",
+    "opp": 90,
+    "verd": 2,
+    "ruim": 7,
+    "hoog": 2.9,
+    "chape": "cement",
+    "cd": 4.5,
+    "pleister": "gips",
+    "pd": 2.5,
+    "pm": 1360,
+    "plafonds": 1,
+    "cv": 0,
+    "stroom": "werf16",
+    "vent": "ruim"
+   },
+   "water": 12645,
+   "nV": 5,
+   "beste": {
+    "n": [
+     8,
+     2,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 100,
+    "exact": 99.37229758598009,
+    "dagprijs": 76.42857142857143,
+    "totaal": 7642.857142857143,
+    "kw": 8.85,
+    "rv": 72.30369091033936
+   }
+  },
+  {
+   "woning": {
+    "type": "open",
+    "opp": 220,
+    "verd": 3,
+    "ruim": 17,
+    "hoog": 3.9,
+    "chape": "cement",
+    "cd": 6.5,
+    "pleister": "geen",
+    "pd": 2.5,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 1,
+    "stroom": "werf25",
+    "vent": "ruim"
+   },
+   "water": 1430,
+   "nV": 12,
+   "beste": {
+    "n": [
+     1,
+     3,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 36,
+    "exact": 35.71740609931907,
+    "dagprijs": 65.92857142857143,
+    "totaal": 2373.4285714285716,
+    "kw": 7.799999999999999,
+    "rv": 36.12358093261719
+   }
+  },
+  {
+   "woning": {
+    "type": "loft",
+    "opp": 70,
+    "verd": 4,
+    "ruim": 2,
+    "hoog": 2.9,
+    "chape": "geen",
+    "cd": 3,
+    "pleister": "dik",
+    "pd": 1,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 1,
+    "stroom": "werf16",
+    "vent": "ruim"
+   },
+   "water": 588,
+   "nV": 4,
+   "beste": {
+    "n": [
+     6,
+     3,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 8,
+    "exact": 7.924069265175004,
+    "dagprijs": 69.35714285714286,
+    "totaal": 554.8571428571429,
+    "kw": 8.799999999999999,
+    "rv": 36.90110683441162
+   }
+  },
+  {
+   "woning": {
+    "type": "appartement",
+    "opp": 375,
+    "verd": 4,
+    "ruim": 22,
+    "hoog": 3.8,
+    "chape": "snel",
+    "cd": 7,
+    "pleister": "geen",
+    "pd": 0.5,
+    "pm": 130,
+    "plafonds": 1,
+    "cv": 0,
+    "stroom": "st20",
+    "vent": "ruim"
+   },
+   "water": 1575,
+   "nV": 15,
+   "beste": null
+  },
+  {
+   "woning": {
+    "type": "open",
+    "opp": 210,
+    "verd": 3,
+    "ruim": 6,
+    "hoog": 3.8,
+    "chape": "geen",
+    "cd": 5,
+    "pleister": "dik",
+    "pd": 0.5,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 0,
+    "stroom": "werf16",
+    "vent": "ruim"
+   },
+   "water": 829.1999999999999,
+   "nV": 5,
+   "beste": {
+    "n": [
+     1,
+     5,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 12,
+    "exact": 11.962244632551556,
+    "dagprijs": 58.92857142857143,
+    "totaal": 707.1428571428571,
+    "kw": 8.85,
+    "rv": 53.851072788238525
+   }
+  },
+  {
+   "woning": {
+    "type": "loft",
+    "opp": 35,
+    "verd": 4,
+    "ruim": 5,
+    "hoog": 3.9,
+    "chape": "anhydriet",
+    "cd": 6.5,
+    "pleister": "geen",
+    "pd": 1,
+    "pm": 855,
+    "plafonds": 1,
+    "cv": 0,
+    "stroom": "werf25",
+    "vent": "ruim"
+   },
+   "water": 182,
+   "nV": 4,
+   "beste": {
+    "n": [
+     1,
+     0,
+     0
+    ],
+    "h": "k25",
+    "nK": 2,
+    "dagen": 25,
+    "exact": 24.76121485102841,
+    "dagprijs": 23.285714285714285,
+    "totaal": 582.1428571428571,
+    "kw": 8.2,
+    "rv": 35
+   }
+  },
+  {
+   "woning": {
+    "type": "open",
+    "opp": 215,
+    "verd": 1,
+    "ruim": 3,
+    "hoog": 3.9,
+    "chape": "geen",
+    "cd": 6.5,
+    "pleister": "dik",
+    "pd": 0.5,
+    "pm": null,
+    "plafonds": 0,
+    "cv": 0,
+    "stroom": "werf32",
+    "vent": "ruim"
+   },
+   "water": 408,
+   "nV": 5,
+   "beste": {
+    "n": [
+     1,
+     6,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 9,
+    "exact": 8.855690759692466,
+    "dagprijs": 66.42857142857143,
+    "totaal": 597.8571428571429,
+    "kw": 10.249999999999998,
+    "rv": 37.66214609146118
+   }
+  },
+  {
+   "woning": {
+    "type": "open",
+    "opp": 185,
+    "verd": 1,
+    "ruim": 18,
+    "hoog": 3.8,
+    "chape": "cement",
+    "cd": 4,
+    "pleister": "gips",
+    "pd": 4,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 0,
+    "stroom": "werf25",
+    "vent": "ruim"
+   },
+   "water": 12130.4,
+   "nV": 12,
+   "beste": {
+    "n": [
+     8,
+     4,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 104,
+    "exact": 103.54077813303462,
+    "dagprijs": 113.42857142857144,
+    "totaal": 11796.571428571431,
+    "kw": 13.399999999999999,
+    "rv": 58.84788513183594
+   }
+  },
+  {
+   "woning": {
+    "type": "rijwoning",
+    "opp": 300,
+    "verd": 2,
+    "ruim": 5,
+    "hoog": 2.8,
+    "chape": "snel",
+    "cd": 8,
+    "pleister": "gips",
+    "pd": 3.5,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 0,
+    "stroom": "st16",
+    "vent": "ruim"
+   },
+   "water": 9252,
+   "nV": 6,
+   "beste": null
+  },
+  {
+   "woning": {
+    "type": "halfopen",
+    "opp": 235,
+    "verd": 4,
+    "ruim": 23,
+    "hoog": 3.1,
+    "chape": "geen",
+    "cd": 5,
+    "pleister": "geen",
+    "pd": 3,
+    "pm": null,
+    "plafonds": 0,
+    "cv": 0,
+    "stroom": "werf25",
+    "vent": "ruim"
+   },
+   "water": 0,
+   "nV": 16,
+   "beste": null
+  },
+  {
+   "woning": {
+    "type": "rijwoning",
+    "opp": 310,
+    "verd": 1,
+    "ruim": 8,
+    "hoog": 3.2,
+    "chape": "geen",
+    "cd": 6.5,
+    "pleister": "geen",
+    "pd": 1,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 1,
+    "stroom": "werf25",
+    "vent": "ruim"
+   },
+   "water": 0,
+   "nV": 7,
+   "beste": null
+  },
+  {
+   "woning": {
+    "type": "loft",
+    "opp": 370,
+    "verd": 4,
+    "ruim": 17,
+    "hoog": 3.9,
+    "chape": "geen",
+    "cd": 7,
+    "pleister": "gips",
+    "pd": 3,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 1,
+    "stroom": "st16",
+    "vent": "ruim"
+   },
+   "water": 15012,
+   "nV": 12,
+   "beste": null
+  },
+  {
+   "woning": {
+    "type": "appartement",
+    "opp": 60,
+    "verd": 1,
+    "ruim": 15,
+    "hoog": 3.9,
+    "chape": "geen",
+    "cd": 3.5,
+    "pleister": "geen",
+    "pd": 3,
+    "pm": 695,
+    "plafonds": 0,
+    "cv": 1,
+    "stroom": "werf25",
+    "vent": "ruim"
+   },
+   "water": 0,
+   "nV": 10,
+   "beste": null
+  },
+  {
+   "woning": {
+    "type": "open",
+    "opp": 175,
+    "verd": 2,
+    "ruim": 2,
+    "hoog": 2.6,
+    "chape": "snel",
+    "cd": 8,
+    "pleister": "geen",
+    "pd": 4,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 1,
+    "stroom": "werf16",
+    "vent": "ruim"
+   },
+   "water": 840,
+   "nV": 4,
+   "beste": {
+    "n": [
+     1,
+     5,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 14,
+    "exact": 13.883110803204731,
+    "dagprijs": 55.785714285714285,
+    "totaal": 781,
+    "kw": 8.6,
+    "rv": 35.46115040779114
+   }
+  },
+  {
+   "woning": {
+    "type": "appartement",
+    "opp": 55,
+    "verd": 2,
+    "ruim": 16,
+    "hoog": 3.2,
+    "chape": "cement",
+    "cd": 8,
+    "pleister": "geen",
+    "pd": 2,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 1,
+    "stroom": "huis40",
+    "vent": "ruim"
+   },
+   "water": 440,
+   "nV": 11,
+   "beste": {
+    "n": [
+     0,
+     1,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 54,
+    "exact": 53.169230769230786,
+    "dagprijs": 42.07142857142857,
+    "totaal": 2271.8571428571427,
+    "kw": 4.15,
+    "rv": 35
+   }
+  },
+  {
+   "woning": {
+    "type": "appartement",
+    "opp": 115,
+    "verd": 4,
+    "ruim": 19,
+    "hoog": 3.6,
+    "chape": "cement",
+    "cd": 7.5,
+    "pleister": "dik",
+    "pd": 3.5,
+    "pm": null,
+    "plafonds": 0,
+    "cv": 1,
+    "stroom": "huis40",
+    "vent": "ruim"
+   },
+   "water": 4802.1,
+   "nV": 13,
+   "beste": {
+    "n": [
+     6,
+     0,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 68,
+    "exact": 67.43527478691779,
+    "dagprijs": 75.14285714285714,
+    "totaal": 5109.714285714285,
+    "kw": 6.85,
+    "rv": 63.25658559799194
+   }
+  },
+  {
+   "woning": {
+    "type": "halfopen",
+    "opp": 215,
+    "verd": 3,
+    "ruim": 18,
+    "hoog": 3.4,
+    "chape": "anhydriet",
+    "cd": 7,
+    "pleister": "dik",
+    "pd": 3.5,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 1,
+    "stroom": "werf32",
+    "vent": "ruim"
+   },
+   "water": 8310.4,
+   "nV": 12,
+   "beste": {
+    "n": [
+     8,
+     7,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 56,
+    "exact": 55.53580234840904,
+    "dagprijs": 135.92857142857144,
+    "totaal": 7612.000000000001,
+    "kw": 17.599999999999998,
+    "rv": 50.48593759536743
+   }
+  },
+  {
+   "woning": {
+    "type": "loft",
+    "opp": 160,
+    "verd": 1,
+    "ruim": 9,
+    "hoog": 3.8,
+    "chape": "anhydriet",
+    "cd": 7,
+    "pleister": "dik",
+    "pd": 3.5,
+    "pm": 370,
+    "plafonds": 0,
+    "cv": 1,
+    "stroom": "werf32",
+    "vent": "ruim"
+   },
+   "water": 4004,
+   "nV": 6,
+   "beste": {
+    "n": [
+     6,
+     8,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 48,
+    "exact": 47.81779228645318,
+    "dagprijs": 113.14285714285714,
+    "totaal": 5430.857142857143,
+    "kw": 16.299999999999997,
+    "rv": 36.65269494056702
+   }
+  },
+  {
+   "woning": {
+    "type": "loft",
+    "opp": 265,
+    "verd": 3,
+    "ruim": 13,
+    "hoog": 3,
+    "chape": "snel",
+    "cd": 6,
+    "pleister": "dik",
+    "pd": 1.5,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 1,
+    "stroom": "st20",
+    "vent": "ruim"
+   },
+   "water": 3992.4,
+   "nV": 9,
+   "beste": null
+  },
+  {
+   "woning": {
+    "type": "halfopen",
+    "opp": 115,
+    "verd": 4,
+    "ruim": 20,
+    "hoog": 2.8,
+    "chape": "anhydriet",
+    "cd": 7.5,
+    "pleister": "geen",
+    "pd": 1.5,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 1,
+    "stroom": "huis40",
+    "vent": "ruim"
+   },
+   "water": 690,
+   "nV": 14,
+   "beste": {
+    "n": [
+     2,
+     0,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 55,
+    "exact": 54.99444381052464,
+    "dagprijs": 55.42857142857143,
+    "totaal": 3048.571428571429,
+    "kw": 4.7,
+    "rv": 36.07308745384216
+   }
+  },
+  {
+   "woning": {
+    "type": "appartement",
+    "opp": 285,
+    "verd": 4,
+    "ruim": 5,
+    "hoog": 2.6,
+    "chape": "snel",
+    "cd": 6.5,
+    "pleister": "geen",
+    "pd": 0.5,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 0,
+    "stroom": "werf16",
+    "vent": "ruim"
+   },
+   "water": 1111.5,
+   "nV": 6,
+   "beste": {
+    "n": [
+     5,
+     3,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 23,
+    "exact": 22.606675382193917,
+    "dagprijs": 69.92857142857143,
+    "totaal": 1608.357142857143,
+    "kw": 8.7,
+    "rv": 42.22335338592529
+   }
+  },
+  {
+   "woning": {
+    "type": "open",
+    "opp": 75,
+    "verd": 2,
+    "ruim": 18,
+    "hoog": 3.9,
+    "chape": "anhydriet",
+    "cd": 6,
+    "pleister": "dik",
+    "pd": 3,
+    "pm": null,
+    "plafonds": 0,
+    "cv": 1,
+    "stroom": "st16",
+    "vent": "ruim"
+   },
+   "water": 3456,
+   "nV": 12,
+   "beste": null
+  },
+  {
+   "woning": {
+    "type": "open",
+    "opp": 110,
+    "verd": 3,
+    "ruim": 7,
+    "hoog": 2.6,
+    "chape": "anhydriet",
+    "cd": 6,
+    "pleister": "dik",
+    "pd": 1,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 0,
+    "stroom": "huis40",
+    "vent": "ruim"
+   },
+   "water": 1401.6,
+   "nV": 5,
+   "beste": {
+    "n": [
+     3,
+     3,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 81,
+    "exact": 80.40456966784915,
+    "dagprijs": 55.357142857142854,
+    "totaal": 4483.928571428572,
+    "kw": 7.249999999999999,
+    "rv": 47.30787396430969
+   }
+  },
+  {
+   "woning": {
+    "type": "open",
+    "opp": 275,
+    "verd": 4,
+    "ruim": 3,
+    "hoog": 3.9,
+    "chape": "anhydriet",
+    "cd": 7.5,
+    "pleister": "gips",
+    "pd": 3.5,
+    "pm": null,
+    "plafonds": 0,
+    "cv": 0,
+    "stroom": "werf32",
+    "vent": "ruim"
+   },
+   "water": 7534.2,
+   "nV": 6,
+   "beste": {
+    "n": [
+     8,
+     8,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 126,
+    "exact": 125.76032399144049,
+    "dagprijs": 124.57142857142858,
+    "totaal": 15696.000000000002,
+    "kw": 17.5,
+    "rv": 41.25267267227173
+   }
+  },
+  {
+   "woning": {
+    "type": "appartement",
+    "opp": 295,
+    "verd": 1,
+    "ruim": 4,
+    "hoog": 3.9,
+    "chape": "snel",
+    "cd": 3,
+    "pleister": "geen",
+    "pd": 1.5,
+    "pm": null,
+    "plafonds": 0,
+    "cv": 0,
+    "stroom": "st20",
+    "vent": "ruim"
+   },
+   "water": 531,
+   "nV": 6,
+   "beste": null
+  },
+  {
+   "woning": {
+    "type": "appartement",
+    "opp": 40,
+    "verd": 2,
+    "ruim": 14,
+    "hoog": 2.5,
+    "chape": "cement",
+    "cd": 5.5,
+    "pleister": "geen",
+    "pd": 0.5,
+    "pm": 155,
+    "plafonds": 0,
+    "cv": 1,
+    "stroom": "werf25",
+    "vent": "ruim"
+   },
+   "water": 220,
+   "nV": 10,
+   "beste": {
+    "n": [
+     0,
+     1,
+     0
+    ],
+    "h": "k25",
+    "nK": 1,
+    "dagen": 16,
+    "exact": 15.482644543737326,
+    "dagprijs": 41.42857142857143,
+    "totaal": 662.8571428571429,
+    "kw": 7.199999999999999,
+    "rv": 35.693840980529785
+   }
+  },
+  {
+   "woning": {
+    "type": "open",
+    "opp": 220,
+    "verd": 3,
+    "ruim": 10,
+    "hoog": 3.3,
+    "chape": "snel",
+    "cd": 7,
+    "pleister": "dik",
+    "pd": 3,
+    "pm": null,
+    "plafonds": 0,
+    "cv": 1,
+    "stroom": "st16",
+    "vent": "ruim"
+   },
+   "water": 4704,
+   "nV": 7,
+   "beste": null
+  },
+  {
+   "woning": {
+    "type": "open",
+    "opp": 270,
+    "verd": 2,
+    "ruim": 14,
+    "hoog": 2.9,
+    "chape": "cement",
+    "cd": 3.5,
+    "pleister": "geen",
+    "pd": 0.5,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 1,
+    "stroom": "werf16",
+    "vent": "ruim"
+   },
+   "water": 945,
+   "nV": 10,
+   "beste": {
+    "n": [
+     7,
+     1,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 12,
+    "exact": 11.988335935601018,
+    "dagprijs": 78.92857142857143,
+    "totaal": 947.1428571428571,
+    "kw": 8.1,
+    "rv": 44.82136607170105
+   }
+  },
+  {
+   "woning": {
+    "type": "appartement",
+    "opp": 45,
+    "verd": 1,
+    "ruim": 21,
+    "hoog": 3.8,
+    "chape": "geen",
+    "cd": 7,
+    "pleister": "geen",
+    "pd": 2,
+    "pm": null,
+    "plafonds": 0,
+    "cv": 1,
+    "stroom": "werf32",
+    "vent": "ruim"
+   },
+   "water": 0,
+   "nV": 14,
+   "beste": null
+  },
+  {
+   "woning": {
+    "type": "rijwoning",
+    "opp": 270,
+    "verd": 2,
+    "ruim": 1,
+    "hoog": 2.5,
+    "chape": "snel",
+    "cd": 7,
+    "pleister": "geen",
+    "pd": 3.5,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 1,
+    "stroom": "st20",
+    "vent": "ruim"
+   },
+   "water": 1134,
+   "nV": 6,
+   "beste": {
+    "n": [
+     3,
+     0,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 22,
+    "exact": 21.681212291326833,
+    "dagprijs": 36,
+    "totaal": 792,
+    "kw": 3.3,
+    "rv": 68.35970282554626
+   }
+  },
+  {
+   "woning": {
+    "type": "rijwoning",
+    "opp": 360,
+    "verd": 4,
+    "ruim": 17,
+    "hoog": 3.1,
+    "chape": "snel",
+    "cd": 7.5,
+    "pleister": "dik",
+    "pd": 3.5,
+    "pm": null,
+    "plafonds": 0,
+    "cv": 1,
+    "stroom": "werf25",
+    "vent": "ruim"
+   },
+   "water": 7483.2,
+   "nV": 12,
+   "beste": {
+    "n": [
+     4,
+     6,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 40,
+    "exact": 39.72013560866688,
+    "dagprijs": 105.57142857142858,
+    "totaal": 4222.857142857143,
+    "kw": 13.799999999999999,
+    "rv": 60.50666332244873
+   }
+  },
+  {
+   "woning": {
+    "type": "rijwoning",
+    "opp": 350,
+    "verd": 1,
+    "ruim": 21,
+    "hoog": 3.4,
+    "chape": "snel",
+    "cd": 5.5,
+    "pleister": "dik",
+    "pd": 3.5,
+    "pm": 360,
+    "plafonds": 1,
+    "cv": 1,
+    "stroom": "werf16",
+    "vent": "ruim"
+   },
+   "water": 4179,
+   "nV": 14,
+   "beste": {
+    "n": [
+     6,
+     1,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 41,
+    "exact": 40.69721807242902,
+    "dagprijs": 85.78571428571428,
+    "totaal": 3517.2142857142853,
+    "kw": 8.5,
+    "rv": 69.06176567077637
+   }
+  },
+  {
+   "woning": {
+    "type": "loft",
+    "opp": 265,
+    "verd": 4,
+    "ruim": 21,
+    "hoog": 3.7,
+    "chape": "geen",
+    "cd": 6,
+    "pleister": "gips",
+    "pd": 2,
+    "pm": null,
+    "plafonds": 0,
+    "cv": 0,
+    "stroom": "huis40",
+    "vent": "ruim"
+   },
+   "water": 6386.400000000001,
+   "nV": 14,
+   "beste": {
+    "n": [
+     6,
+     0,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 91,
+    "exact": 90.46588799626261,
+    "dagprijs": 78.28571428571428,
+    "totaal": 7123.999999999999,
+    "kw": 7.1,
+    "rv": 75.5910313129425
+   }
+  },
+  {
+   "woning": {
+    "type": "halfopen",
+    "opp": 120,
+    "verd": 3,
+    "ruim": 19,
+    "hoog": 2.7,
+    "chape": "cement",
+    "cd": 6,
+    "pleister": "gips",
+    "pd": 4,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 0,
+    "stroom": "werf16",
+    "vent": "ruim"
+   },
+   "water": 7948.8,
+   "nV": 13,
+   "beste": {
+    "n": [
+     7,
+     1,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 110,
+    "exact": 109.6596401505497,
+    "dagprijs": 88.35714285714286,
+    "totaal": 9719.285714285716,
+    "kw": 8.85,
+    "rv": 59.77760314941406
+   }
+  },
+  {
+   "woning": {
+    "type": "open",
+    "opp": 240,
+    "verd": 1,
+    "ruim": 6,
+    "hoog": 2.4,
+    "chape": "cement",
+    "cd": 6,
+    "pleister": "dik",
+    "pd": 3,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 1,
+    "stroom": "st16",
+    "vent": "ruim"
+   },
+   "water": 5241.6,
+   "nV": 5,
+   "beste": null
+  },
+  {
+   "woning": {
+    "type": "appartement",
+    "opp": 45,
+    "verd": 2,
+    "ruim": 10,
+    "hoog": 2.4,
+    "chape": "anhydriet",
+    "cd": 5,
+    "pleister": "gips",
+    "pd": 0.5,
+    "pm": null,
+    "plafonds": 1,
+    "cv": 1,
+    "stroom": "st16",
+    "vent": "ruim"
+   },
+   "water": 516.6,
+   "nV": 7,
+   "beste": {
+    "n": [
+     1,
+     0,
+     0
+    ],
+    "h": "eigen",
+    "nK": 0,
+    "dagen": 38,
+    "exact": 37.048769527634065,
+    "dagprijs": 27.714285714285715,
+    "totaal": 1053.142857142857,
+    "kw": 2.35,
+    "rv": 84.03069853782654
+   }
+  }
+ ]
+}

@@ -35,8 +35,8 @@ import {
 } from "@/data/packages.fr";
 import { breadcrumbSchema, productSchema } from "@/lib/schema";
 import { altVoorBeeld } from "@/lib/altTekst";
-import { packageTotal, packageWeeks } from "@/lib/vastPakket";
-import { configToQuery } from "@/lib/verhuur";
+import { pakketDagen, packageTotal, packageWeeks } from "@/lib/vastPakket";
+import { configToQuery, configVoorCalc } from "@/lib/verhuur";
 
 const equipmentImages: Record<string, string> = {
   "Small Bouwdroger": "/products/eco-boost-50.webp",
@@ -81,6 +81,10 @@ type Tekst = {
   levering: string;
   badges: [string, string, string];
   termijn: (w: number, d: number) => string;
+  /** Calculator-pakket: termijn in dagen, exact zo lang als de droging. */
+  termijnCalc: (d: number) => string;
+  /** Calculator-pakket: wat de calculator uitrekende. */
+  calcUitleg: (water: number, rv: number, kw: number) => string;
   pakketprijs: string;
   kachelsOptioneel: string;
   volgendeStap: string;
@@ -92,6 +96,8 @@ type Tekst = {
   specificaties: string;
   opnieuw: string;
   mobielInfo: (w: number, n: number) => string;
+  mobielInfoCalc: (d: number, n: number) => string;
+  metaBeschrijvingCalc: (kort: string, inhoud: string, prijs: string, dagen: number) => string;
   boekNuKort: string;
   metaBeschrijving: (kort: string, inhoud: string, prijs: string) => string;
 };
@@ -105,6 +111,8 @@ const COPY = {
     levering: "Levering",
     badges: ["Inclusief vochtmeting", "Bouwnorm proof", "Altijd inbegrepen"],
     termijn: (w, d) => `Vaste huurtermijn: ${w} ${w === 1 ? "week" : "weken"} (${d} dagen)`,
+    termijnCalc: (d) => `Huurtermijn: ${d} dagen, precies zo lang als de droging duurt`,
+    calcUitleg: (water, rv, kw) => `Berekend voor deze woning: ${water.toLocaleString("nl-BE")} L water, luchtvochtigheid ${rv.toLocaleString("nl-BE")} % bij de start, ${kw.toLocaleString("nl-BE")} kW op een gewone aansluiting (40 A).`,
     pakketprijs: "Pakketprijs voor de volledige termijn",
     kachelsOptioneel: "Verwarmt u zelf niet? Kachels voegt u toe in de volgende stap.",
     volgendeStap: "In de volgende stap kiest u de leverdatum, de plaatsing en eventueel extra toestellen.",
@@ -117,6 +125,9 @@ const COPY = {
     specificaties: "Specificaties",
     opnieuw: "Opnieuw configureren",
     mobielInfo: (w, n) => `${w} weken • ${n} apparaten`,
+    mobielInfoCalc: (d, n) => `${d} dagen • ${n} apparaten`,
+    metaBeschrijvingCalc: (kort, inhoud, prijs, dagen) =>
+      `${kort} droogpakket met ${inhoud}. ${prijs} voor ${dagen} dagen, inclusief levering, installatie en ophaling.`,
     boekNuKort: "Boek nu",
     metaBeschrijving: (kort, inhoud, prijs) =>
       `${kort} droogpakket met ${inhoud}. ${prijs} per 2 weken, inclusief levering, installatie en ophaling.`,
@@ -129,6 +140,8 @@ const COPY = {
     levering: "Livraison",
     badges: ["Mesure d'humidité comprise", "Conforme aux normes de construction", "Toujours inclus"],
     termijn: (w, d) => `Durée de location fixe : ${w} ${w === 1 ? "semaine" : "semaines"} (${d} jours)`,
+    termijnCalc: (d) => `Durée de location : ${d} jours, exactement la durée du séchage`,
+    calcUitleg: (water, rv, kw) => `Calculé pour ce logement : ${water.toLocaleString("fr-BE")} L d'eau, humidité ${rv.toLocaleString("fr-BE")} % au départ, ${kw.toLocaleString("fr-BE")} kW sur un raccordement normal (40 A).`,
     pakketprijs: "Prix du pack pour toute la durée",
     kachelsOptioneel: "Vous ne chauffez pas vous-même ? Ajoutez des chauffages à l'étape suivante.",
     volgendeStap: "À l'étape suivante, vous choisissez la date de livraison, l'installation et d'éventuels appareils supplémentaires.",
@@ -141,6 +154,9 @@ const COPY = {
     specificaties: "Spécifications",
     opnieuw: "Reconfigurer",
     mobielInfo: (w, n) => `${w} sem. • ${n} appareils`,
+    mobielInfoCalc: (d, n) => `${d} jours • ${n} appareils`,
+    metaBeschrijvingCalc: (kort, inhoud, prijs, dagen) =>
+      `Pack de séchage ${kort} avec ${inhoud}. ${prijs} pour ${dagen} jours, livraison, installation et reprise comprises.`,
     boekNuKort: "Réserver",
     metaBeschrijving: (kort, inhoud, prijs) =>
       `Pack de séchage ${kort} avec ${inhoud}. ${prijs} par 2 semaines, livraison, installation et reprise comprises.`,
@@ -153,6 +169,8 @@ const COPY = {
     levering: "Delivery",
     badges: ["Moisture reading included", "Meets building standards", "Always included"],
     termijn: (w, d) => `Fixed rental period: ${w} ${w === 1 ? "week" : "weeks"} (${d} days)`,
+    termijnCalc: (d) => `Rental period: ${d} days, exactly as long as the drying takes`,
+    calcUitleg: (water, rv, kw) => `Calculated for this home: ${water.toLocaleString("en-GB")} L of water, ${rv.toLocaleString("en-GB")} % humidity at the start, ${kw.toLocaleString("en-GB")} kW on a standard connection (40 A).`,
     pakketprijs: "Package price for the full period",
     kachelsOptioneel: "Not heating the site yourself? Add heaters in the next step.",
     volgendeStap: "In the next step you choose the delivery date, the placement and any extra equipment.",
@@ -165,6 +183,9 @@ const COPY = {
     specificaties: "Specifications",
     opnieuw: "Reconfigure",
     mobielInfo: (w, n) => `${w} weeks • ${n} units`,
+    mobielInfoCalc: (d, n) => `${d} days • ${n} units`,
+    metaBeschrijvingCalc: (kort, inhoud, prijs, dagen) =>
+      `${kort} drying package with ${inhoud}. ${prijs} for ${dagen} days, including delivery, installation and collection.`,
     boekNuKort: "Book now",
     metaBeschrijving: (kort, inhoud, prijs) =>
       `${kort} drying package with ${inhoud}. ${prijs} per 2 weeks, including delivery, installation and collection.`,
@@ -205,7 +226,17 @@ const PackageDetailPage = () => {
 
   // Beheerd in het Vernast-portaal; publiceerde nog niemand een galerij voor dit
   // pakket, dan de vaste lijst per werksoort van vroeger.
-  const gallery = [...(pkg.images.length ? pkg.images : categoryImages[pkg.category] || defaultGallery).slice(0, 3), ...procesBeelden(taal).slice(0, 3).map(f => f.src)];
+  /*
+    Een calculator-pakket zonder eigen foto krijgt géén categoriebanner: die
+    banners dragen hun aantallen in het beeld ("1 Bouwdroger") en zouden hier
+    liegen. Dan liever de toestellen zonder cijfers.
+  */
+  const basisBeelden = pkg.images.length
+    ? pkg.images
+    : pkg.source === "calc"
+      ? ["/verhuur/lineup-dryers.webp"]
+      : categoryImages[pkg.category] || defaultGallery;
+  const gallery = [...basisBeelden.slice(0, 3), ...procesBeelden(taal).slice(0, 3).map(f => f.src)];
   // De pakketfoto uit het portaal is de banner met de toestellen en hun
   // aantallen; die beschrijven we vanuit de samenstelling. De rest kent
   // `altVoorBeeld` aan zijn bestandsnaam, met de pakkettitel als terugval.
@@ -231,11 +262,13 @@ const PackageDetailPage = () => {
   // Een vast pakket loopt één termijn en kost dagprijs × die dagen, zonder
   // staffelkorting — precies wat de boekingsflow en api/checkout.ts rekenen.
   const weeks = packageWeeks(pkg);
-  const days = weeks * 7;
+  // Calculator-pakket: een exact aantal dagen; vast pakket: weken × 7.
+  const isCalc = pkg.source === "calc";
+  const days = pakketDagen(pkg);
   const totalPrice = packageTotal(pkg);
   const included = pkg.equipment.filter((item) => !item.optional);
   const hasOptionalHeaters = pkg.equipment.some((item) => item.optional);
-  const boekPad = `${lp("/verhuur/pakket")}?${configToQuery({
+  const boekPad = `${lp("/verhuur/pakket")}?${configToQuery(isCalc ? configVoorCalc(pkg) : {
     size: String(pkg.sqm),
     wat: pkg.workType,
     pd: pkg.workType === "pleister" && pkg.thicknessCm !== null ? String(pkg.thicknessCm) : "2",
@@ -243,6 +276,7 @@ const PackageDetailPage = () => {
     heat: false,
     weeks,
   })}`;
+  const inhoud = taal === "nl" ? equipmentSummary(pkg) : taal === "en" ? equipmentSummaryEn(tp) : equipmentSummaryFr(tp);
 
   return (
     <div className="min-h-screen bg-background">
@@ -256,11 +290,11 @@ const PackageDetailPage = () => {
         title={`${
           taal === "nl" ? packageMetaTitle(pkg) : taal === "en" ? packageMetaTitleEn(tp) : packageMetaTitleFr(tp)
         } | Vernast`}
-        description={t.metaBeschrijving(
-          tp.shortTitle,
-          taal === "nl" ? equipmentSummary(pkg) : taal === "en" ? equipmentSummaryEn(tp) : equipmentSummaryFr(tp),
-          bedrag(pkg.pricePerTwoWeeks),
-        )}
+        description={
+          isCalc
+            ? t.metaBeschrijvingCalc(tp.shortTitle, inhoud, bedrag(totalPrice), days)
+            : t.metaBeschrijving(tp.shortTitle, inhoud, bedrag(pkg.pricePerTwoWeeks))
+        }
         path={pad}
         ogType="product"
         /*
@@ -355,6 +389,11 @@ const PackageDetailPage = () => {
                   {tp.title}
                 </h1>
                 <p className="text-muted-foreground mb-6">{tp.description}</p>
+                {isCalc && pkg.calc && (
+                  <p className="text-sm text-muted-foreground -mt-4 mb-6">
+                    {t.calcUitleg(pkg.calc.waterL, pkg.calc.rhStart, pkg.calc.powerKw)}
+                  </p>
+                )}
 
                 {/* Equipment list with images: what the package price includes */}
                 <div className="border border-border rounded-xl divide-y divide-border mb-3">
@@ -387,7 +426,7 @@ const PackageDetailPage = () => {
                 {/* Fixed rental period */}
                 <div className="flex items-center gap-2 text-sm text-muted-foreground mb-2">
                   <Clock className="h-4 w-4" />
-                  <span>{t.termijn(weeks, days)}</span>
+                  <span>{isCalc ? t.termijnCalc(days) : t.termijn(weeks, days)}</span>
                 </div>
 
                 {/* Price */}
@@ -499,7 +538,9 @@ const PackageDetailPage = () => {
         <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border p-3 flex items-center justify-between lg:hidden z-50">
           <div>
             <div className="text-lg font-black text-foreground">{toon(totalPrice).tekst}</div>
-            <div className="text-xs text-muted-foreground">{t.mobielInfo(weeks, included.reduce((s, e) => s + e.count, 0))}</div>
+            <div className="text-xs text-muted-foreground">{isCalc
+              ? t.mobielInfoCalc(days, included.reduce((s, e) => s + e.count, 0))
+              : t.mobielInfo(weeks, included.reduce((s, e) => s + e.count, 0))}</div>
           </div>
           <Button asChild size="sm" className="rounded-xl font-bold gap-1">
             <Link to={boekPad}>

@@ -20,6 +20,7 @@ import { dirname, resolve } from "node:path";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const target = resolve(here, "../src/data/tarieven.ts");
+const calcTarget = resolve(here, "../src/data/calcPakketten.data.ts");
 
 const TIMEOUT_MS = 10_000;
 
@@ -103,6 +104,36 @@ try {
     /api behandelen JSON-imports elk net anders (import assertions), en dit
     bestand wordt door alle drie gelezen.
   */
+  /*
+    De calculator-pakketten gaan naar een eigen bestand, als compacte rijen.
+    Het zijn er tot ruim duizend; als objecten in tarieven.ts zouden ze die
+    bundel verviervoudigen. De volgorde van de kolommen staat in
+    CALC_KOLOMMEN (src/data/packages.ts) — hou beide gelijk.
+  */
+  const calc = Array.isArray(data.calc) ? data.calc : [];
+  delete data.calc;
+  const KOLOMMEN = ["id", "title", "workType", "sqm", "chapeCm", "pleisterCm", "heated",
+    "boost", "performance", "fans", "heaters", "heaterTemp", "rentalDays", "exactDays",
+    "rhStart", "pricePerDay", "totalPrice", "powerKw", "waterL", "energyKwh"];
+  const getal = (v) => (v === null || v === undefined ? null : typeof v === "string" && v.trim() !== "" && !Number.isNaN(Number(v)) ? Number(v) : v);
+  const rijen = calc.map((p) => KOLOMMEN.map((k) => (k === "id" || k === "title" || k === "workType" || k === "heated" ? p[k] ?? null : getal(p[k]))));
+  writeFileSync(
+    calcTarget,
+    `/**\n` +
+      ` * GEGENEREERD BESTAND — niet met de hand aanpassen.\n` +
+      ` *\n` +
+      ` * Geschreven door \`scripts/fetch-tarieven.mjs\` vóór elke build: de calculator-\n` +
+      ` * pakketten die in het Vernast-portaal op actief staan (sleutel \`calc\` van de\n` +
+      ` * gepubliceerde tarieven). Leeg zolang er geen enkel actief is — dan ziet de\n` +
+      ` * site alleen de vaste pakketten.\n` +
+      ` *\n` +
+      ` * Compact als rijen in plaats van objecten: er kunnen er meer dan duizend zijn,\n` +
+      ` * en dit bestand belandt in de browserbundel van de pakketpagina's.\n` +
+      ` * Kolommen: zie CALC_KOLOMMEN in src/data/packages.ts.\n` +
+      ` */\n` +
+      `export const CALC_PAKKETTEN: readonly (readonly (string | number | boolean | null)[])[] = ${JSON.stringify(rijen)};\n`
+  );
+
   writeFileSync(
     target,
     `/**\n` +
@@ -119,7 +150,7 @@ try {
   );
   console.log(
     `[tarieven] versie ${data.version} opgehaald ` +
-      `(${data.fixed.length} pakketten, ${Object.keys(data.devices).length} toestellen).`
+      `(${data.fixed.length} pakketten, ${calc.length} calculator-pakketten, ${Object.keys(data.devices).length} toestellen).`
   );
 } catch (error) {
   keepExisting(`Ophalen mislukt: ${error instanceof Error ? error.message : "onbekende fout"}`);

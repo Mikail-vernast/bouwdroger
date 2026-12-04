@@ -60,6 +60,7 @@ import {
   type PackageItem,
 } from "../lib/verhuur.js";
 import { altVoorBeeld } from "../lib/altTekst.js";
+import { getPackageById } from "./packages.js";
 import {
   BEKENDE_BEELDEN_EN,
   DELIVERY_EN,
@@ -1107,6 +1108,21 @@ export function deviceLineLabelInTaal(line: DeviceLine, taal: Taal): string {
  * "Habitation jusqu'à 180 m² · chape 6 cm · chauffage compris".
  */
 export function packageSpecLineInTaal(c: PackageConfig, taal: Taal): string {
+  /* Calculator-pakket: beide diktes (ook halve cm), verwarmd of niet, en de dagen. */
+  const calc = c.pkg ? getPackageById(c.pkg) : undefined;
+  if (calc?.source === "calc") {
+    const cm = (n: number | null | undefined) => (taal === "en" ? String(n) : String(n).replace(".", ","));
+    const T = {
+      nl: { maat: "Woning tot", c: "chape", p: "pleister", cd: "chapedikte", pd: "pleisterdikte", ja: "woning verwarmd", nee: "woning onverwarmd", d: "dagen" },
+      en: { maat: "Home up to", c: "screed", p: "plaster", cd: "screed thickness", pd: "plaster thickness", ja: "home heated", nee: "home unheated", d: "days" },
+      fr: { maat: "Habitation jusqu'à", c: "chape", p: "plafonnage", cd: "épaisseur de chape", pd: "épaisseur de plafonnage", ja: "logement chauffé", nee: "logement non chauffé", d: "jours" },
+    }[taal === "en" || taal === "fr" ? taal : "nl"];
+    const lagen =
+      calc.workType === "chape" ? [`${T.cd} ${cm(calc.chapeCm)} cm`]
+      : calc.workType === "pleister" ? [`${T.pd} ${cm(calc.pleisterCm)} cm`]
+      : [`${T.c} ${cm(calc.chapeCm)} cm`, `${T.p} ${cm(calc.pleisterCm)} cm`];
+    return [`${T.maat} ${calc.sqm} m²`, ...lagen, calc.heated ? T.ja : T.nee, `${calc.rentalDays} ${T.d}`].join(" · ");
+  }
   if (taal === "en") {
     const bits = [`Home up to ${c.size} m²`, ...dikteEn(c)];
     bits.push(c.heat ? "heating included" : "heating excluded");

@@ -146,7 +146,8 @@ export interface BoekingTeksten {
   /* Samenvatting */
   uwDroogpakket: string;
   uwPakket: string;
-  pakketRegel: (toestellen: number, weken: number) => string;
+  /** Dagen: een vast pakket loopt hele weken, een calculator-pakket een exact aantal dagen. */
+  pakketRegel: (toestellen: number, dagen: number) => string;
   leveringRegel: string;
   plaatsingRegel: string;
   transportRegel: (band: string) => string;
@@ -446,7 +447,7 @@ const nl: BoekingTeksten = {
 
   uwDroogpakket: "Uw droogpakket",
   uwPakket: "Uw pakket",
-  pakketRegel: (toestellen, weken) => `Pakket · ${toestellen} toestellen · ${weken} weken`,
+  pakketRegel: (toestellen, dagen) => `Pakket · ${toestellen} toestellen · ${dagen % 7 === 0 ? `${dagen / 7} weken` : `${dagen} dagen`}`,
   leveringRegel: "Levering, installatie & ophaling",
   plaatsingRegel: "Plaatsing & afstelling ter plaatse",
   transportRegel: (band) => `Transport ${band}`,
@@ -746,7 +747,7 @@ const fr: BoekingTeksten = {
 
   uwDroogpakket: "Votre pack de séchage",
   uwPakket: "Votre pack",
-  pakketRegel: (toestellen, weken) => `Pack · ${toestellen} appareils · ${weken} semaines`,
+  pakketRegel: (toestellen, dagen) => `Pack · ${toestellen} appareils · ${dagen % 7 === 0 ? `${dagen / 7} semaines` : `${dagen} jours`}`,
   leveringRegel: "Livraison, installation & enlèvement",
   plaatsingRegel: "Placement & réglage sur place",
   transportRegel: (band) => `Transport ${band}`,
@@ -1044,7 +1045,7 @@ const en: BoekingTeksten = {
 
   uwDroogpakket: "Your drying package",
   uwPakket: "Your package",
-  pakketRegel: (toestellen, weken) => `Package · ${toestellen} units · ${weken} weeks`,
+  pakketRegel: (toestellen, dagen) => `Package · ${toestellen} units · ${dagen % 7 === 0 ? `${dagen / 7} weeks` : `${dagen} days`}`,
   leveringRegel: "Delivery, installation & collection",
   plaatsingRegel: "On-site placement & setup",
   transportRegel: (band) => `Transport ${band}`,

@@ -29,6 +29,7 @@ import {
   baseItems,
   configPrice,
   configWeeks,
+  metCalcPakket,
   dryingDays,
   totalAirflow,
   totalCapacity,
@@ -161,6 +162,11 @@ export function isMaatwerk(a: Pick<SimAnswers, "size">): boolean {
 }
 
 export function toPackageConfig(a: SimAnswers): PackageConfig {
+  /* Staat er een calculator-pakket actief voor deze woning, dan krijgt de bezoeker dat. */
+  return metCalcPakket(vastConfig(a), a.verwarmt);
+}
+
+function vastConfig(a: SimAnswers): PackageConfig {
   return {
     size: a.size,
     wat: a.wat,

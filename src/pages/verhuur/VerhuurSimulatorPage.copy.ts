@@ -36,7 +36,8 @@ export interface SimCopy {
   minstensEen: string;
   nietsNat: string;
   totaal: string;
-  voorHuur: (weken: number) => string;
+  /** Huurdagen: hele weken tonen als weken, anders als dagen (calculator-pakketten). */
+  voorHuur: (dagen: number) => string;
   service: { name: string; description: string; serviceType: string };
   kruimelHome: string;
   kruimel: string;
@@ -309,7 +310,7 @@ export const COPY: Copy<SimCopy> = {
     minstensEen: "Kies minstens één laag die nat is.",
     nietsNat: "Niets nat? Dan hoeft er niets te drogen.",
     totaal: "Totaal, alles inbegrepen",
-    voorHuur: (w) => `voor ${w} ${w === 1 ? "week" : "weken"} huur`,
+    voorHuur: (d) => d % 7 === 0 ? `voor ${d / 7} ${d === 7 ? "week" : "weken"} huur` : `voor ${d} dagen huur`,
     service: {
       name: "Droogsimulator",
       description:
@@ -542,7 +543,7 @@ export const COPY: Copy<SimCopy> = {
     minstensEen: "Choisissez au moins une couche humide.",
     nietsNat: "Rien d'humide ? Alors il n'y a rien à sécher.",
     totaal: "Total, tout compris",
-    voorHuur: (w) => `pour ${w} ${w === 1 ? "semaine" : "semaines"} de location`,
+    voorHuur: (d) => d % 7 === 0 ? `pour ${d / 7} ${d === 7 ? "semaine" : "semaines"} de location` : `pour ${d} jours de location`,
     service: {
       name: "Simulateur de séchage",
       description:
@@ -774,7 +775,7 @@ export const COPY: Copy<SimCopy> = {
     minstensEen: "Choose at least one layer that is wet.",
     nietsNat: "Nothing wet? Then there is nothing to dry.",
     totaal: "Total, all inclusive",
-    voorHuur: (w) => `for ${w} ${w === 1 ? "week" : "weeks"} of hire`,
+    voorHuur: (d) => d % 7 === 0 ? `for ${d / 7} ${d === 7 ? "week" : "weeks"} of hire` : `for ${d} days of hire`,
     service: {
       name: "Drying simulator",
       description:
