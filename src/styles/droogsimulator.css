@@ -2050,10 +2050,11 @@
 /* ═════ keuze werf of waterschade, en de waterschade-aanvraag (nov. 2026) ═════ */
 .ds-daken--twee{grid-template-rows:repeat(2,minmax(0,1fr))}
 .ds-dak-tag{position:absolute;left:14px;top:14px;z-index:1;padding:6px 10px;border-radius:99px;background:#fff;color:var(--red);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-/* Op een gsm blijft het 3D-huis bij de keuze en bij waterschade, maar kleiner: het paneel heeft
-   de ruimte nodig voor foto-antwoorden en een formulier. */
+/* Op een gsm blijft het 3D-huis bij de keuze en bij waterschade. 42dvh i.p.v. 30dvh (Brent
+   04-12-2026): het huis is wat de bezoeker vasthoudt; de foto-antwoorden krimpen mee (flex-rijen)
+   en de langere schermen scrollen in het paneel (.ds-ws). */
 @media (max-width:899px){
-  .ds-sim[data-soort="water"] .ds-main,.ds-sim[data-soort="keuze"] .ds-main{grid-template-rows:minmax(0,30dvh) minmax(0,1fr)}
+  .ds-sim[data-soort="water"] .ds-main,.ds-sim[data-soort="keuze"] .ds-main{grid-template-rows:minmax(0,42dvh) minmax(0,1fr)}
 }
 .ds-ws{overflow-y:auto;padding-bottom:12px;scrollbar-width:thin}
 .ds-ws .ds-kaart-kop.ds-ws-sub{margin-top:12px}
