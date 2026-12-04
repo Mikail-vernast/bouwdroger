@@ -16,7 +16,7 @@ export interface RegioFaq {
 }
 
 export interface RegioToestel {
-  /** Sleutel in `PRODUCTS`, tevens de slug van /verhuur/toestel/<key>. */
+  /** Sleutel in `PRODUCTS`; de URL komt uit `toestelPad(key)`. */
   key: string;
   /** Waarom dit toestel hier het vaakst past — één of twee zinnen. */
   waarom: string;

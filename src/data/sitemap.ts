@@ -450,5 +450,5 @@ export function sitemapInhoud(taal: Taal): SitemapInhoud {
 /* De Nederlandse inhoud onder de oude namen, voor wie ze rechtstreeks importeert. */
 export const { BLOKKEN, JURIDISCH, LANDEN, REALISATIE_LINKS } = sitemapInhoud("nl");
 
-/** "/verhuur/toestel/x" → ["verhuur", "toestel", "x"] — voor de pad-weergave. */
+/** "/verhuur/bouwdroger/x" → ["verhuur", "bouwdroger", "x"] — voor de pad-weergave. */
 export const padDelen = (path: string) => path.split("/").filter(Boolean);
