@@ -14,7 +14,17 @@
   draagt de pagina het rood en houdt het paneel de rust van /verhuur/boeking.
 */
 
-.ds-sim{
+/*
+  Twee keer dezelfde klasse, met opzet. De simulator draagt ook `.vh-calc`
+  (verhuur.css), en dat blok zet dezelfde eigenschappen: `background`, `color`,
+  `font-family` en de haarlijnen `--wl`/`--wl2`. Even specifiek dus, en dan
+  wint wie het laatst in de bundel staat. In `vite dev` is dat dit bestand, in
+  de gebouwde bundel `verhuur.css` — gevolg: lokaal stond de simulator op
+  bordeaux, live op `--page` (#F1EFEF), met witte tekst op bijna-wit. Een
+  tweede klasse maakt de uitkomst onafhankelijk van die volgorde zonder iets
+  anders te raken: `.ds-sim.ds-sim` selecteert precies dezelfde elementen.
+*/
+.ds-sim.ds-sim{
   --red:#C8102E;--red-br:#D91F26;--maroon:#6B0F13;--maroon-d:#5A0C10;--maroon-dd:#4A0A0D;
   --ink:#141414;--mid:rgba(20,20,20,.62);--paper:#F1EFEF;--line:#1a1a1a;
   /*
