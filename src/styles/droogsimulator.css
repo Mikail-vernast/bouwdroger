@@ -2604,7 +2604,7 @@
 .ds-sim .ds-wsaantal button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 4px 10px;border:0;border-radius:14px;background:#fff;color:var(--ink);cursor:pointer;
   box-shadow:0 0 0 1px #ece3e1;transition:box-shadow .15s,transform .15s}
 .ds-sim .ds-wsaantal button:hover{transform:translateY(-1px)}
-.ds-sim .ds-wsaantal button.on{box-shadow:0 0 0 2px var(--ok),0 8px 18px -12px rgba(19,143,85,.6)}
+.ds-sim .ds-wsaantal button.on{box-shadow:0 0 0 2px var(--red)}
 .ds-wsaantal b{font-size:24px;font-weight:800;line-height:1;letter-spacing:-.03em}
 .ds-wsaantal small{font-size:11.5px;font-weight:600;color:var(--mid)}
 .ds-wsaantal-kam{display:flex;gap:2px;height:12px;margin-bottom:6px}
@@ -2618,15 +2618,15 @@
 .ds-wsm2{animation:ds-in .35s cubic-bezier(.2,.8,.2,1) both}
 .ds-wsm2 .ds-kaart-kop--rij > span{font-size:12px;font-weight:600;color:var(--mid)}
 .ds-wsm2-waarde{display:flex;align-items:baseline;gap:5px;margin:0 2px 2px}
-.ds-wsm2-waarde .pm{font-size:22px;font-weight:800}
+.ds-wsm2-waarde .ds-wsm2-ca{font-size:22px;font-weight:800}
 .ds-wsm2-waarde b{font-size:38px;font-weight:800;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.ds-wsm2-waarde > span:not(.pm){font-size:15px;font-weight:700;color:var(--mid)}
-.ds-wsm2-waarde em{margin-left:auto;align-self:center;padding:4px 8px;border-radius:99px;background:#fff;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mid)}
+.ds-wsm2-waarde > span:not(.ds-wsm2-ca){font-size:15px;font-weight:700;color:var(--mid)}
+.ds-wsm2-waarde em{margin-left:auto;align-self:center;padding:4px 8px;border-radius:99px;background:#fff;font-style:normal;font-size:11px;font-weight:800;letter-spacing:normal;color:var(--mid)}
 .ds-wsm2-waarde em.gezet{background:#e6f4ec;color:var(--ok)}
 .ds-wsm2-vgl{margin:0 2px 14px;min-height:17px;font-size:12.5px;color:var(--mid)}
 /* The slider (redone 01-12-2026): a thick track with the reference points as stops on it, a
    white knob ringed in the state colour (red estimated, green set), the furniture under its stop. */
-.ds-wsm2-schuif{--kl:var(--red);--kl2:#FF8A93;position:relative;height:40px;margin:0 13px}
+.ds-wsm2-schuif{--kl:var(--red);--kl2:#FF8A93;position:relative;height:44px;margin:0 13px}
 .ds-wsm2-schuif.gezet{--kl:var(--ok);--kl2:#5FD08C}
 .ds-wsm2-baan{position:absolute;left:-13px;right:-13px;top:14px;height:12px;border-radius:99px;background:#e6e1e1;box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}
 .ds-wsm2-baan i{position:absolute;inset:0 auto 0 0;width:calc(var(--pos) + 13px);border-radius:99px;background:linear-gradient(90deg,var(--kl2),var(--kl));transition:background .25s}
@@ -2647,7 +2647,15 @@
 .ds-sim .ds-wsm2-ijk button:hover{background:#fff;color:var(--ink)}
 .ds-sim .ds-wsm2-ijk button.dicht{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .ds-wsm2-ijk svg{width:24px;height:20px}
-.ds-wsm2 .ds-wsanders{margin-top:8px}
+.ds-wsomvang-of{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px;color:var(--mid)}
+.ds-wsomvang-of::before,.ds-wsomvang-of::after{content:"";flex:1;height:1px;background:var(--wl2)}
+.ds-sim .ds-wshel.on{box-shadow:0 0 0 2px var(--red)}
+.ds-wshel.on .ds-wsrij-box{border-color:var(--red);background:var(--red)}
+.ds-wsm2-uitleg{margin:0 0 14px;font-size:13.5px;line-height:1.5;color:var(--mid)}
+.ds-wsm2-waarde{flex-wrap:wrap}
+.ds-sim .ds-wsm2-ijk button{min-width:44px;min-height:44px;font-size:12px}
+.ds-sim .ds-wsm2 .ds-wsanders{display:block;width:100%;min-height:44px;margin-top:12px;padding:10px 12px;border:1px solid var(--wl2);border-radius:12px;text-align:left;text-decoration:none;line-height:1.5}
+.ds-sim .ds-wsm2 .ds-wsanders:hover{background:#fff;color:var(--ink)}
 @media (max-width:899px){
   .ds-sim .ds-wsaantal button{padding:9px 4px 8px}
   .ds-wsaantal b{font-size:21px}

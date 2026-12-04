@@ -392,7 +392,8 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
             <>
               <div className="ds-wsrij-kop">
                 <h2>{t.omvangVraag}</h2>
-                <p>{lijstMet(a.plekken.map((k) => t.plekken[k]), t.en)}</p>
+                <p>{t.omvangContext(lijstMet(a.plekken.map((k) => `${t.plekVoorzetsel[k]}${t.plekVoorzetsel[k].endsWith("’") ? "" : " "}${t.plekken[k].toLocaleLowerCase()}`), t.en))}</p>
+                <p>{t.omvangHint}</p>
               </div>
               {/* The attic first: open (one room) or converted (rooms with walls). */}
               {metZolder && (
@@ -443,9 +444,9 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
               )}
               {/* Else a number of rooms: tiles with as many little rooms above the figure. */}
               {!openZolder && !alleenKelder && (!alleenZolder || (a.zolder === "ingericht" && !!a.zolderKamers)) && (
-              <div className="ds-kaart">
+              <div className="ds-kaart" role="radiogroup" aria-label={alleenZolder ? t.natteKamersVraag : t.kamersVraag}>
                 <div className="ds-kaart-kop">{alleenZolder ? t.natteKamersVraag : t.kamersVraag}</div>
-                <div className="ds-wsaantal" role="radiogroup" aria-label={alleenZolder ? t.natteKamersVraag : t.kamersVraag}>
+                <div className="ds-wsaantal">
                   {aantallen.map((n) => (
                     <button key={n} type="button" role="radio" aria-checked={a.kamers === n} className={a.kamers === n ? "on" : undefined} onClick={() => kiesAantal(n)}>
                       <span className="ds-wsaantal-kam" aria-hidden="true">{Array.from({ length: n }, (_, i) => <i key={i} />)}</span>
@@ -454,9 +455,10 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
                     </button>
                   ))}
                 </div>
+                <div className="ds-wsomvang-of">{t.of}</div>
                 <button type="button" role="radio" aria-checked={a.omvang === "verdieping"} className={`ds-wsrij ds-wshel${a.omvang === "verdieping" ? " on" : ""}`} onClick={() => kiesAantal(null)}>
                   <span className="ds-wsrij-ico"><HoeveelIcoon omvang="verdieping" /></span>
-                  <span className="ds-wsrij-t"><b>{alleenZolder ? t.heleZolder : t.omvang.verdieping}</b><small>{alleenZolder ? t.heleZolderSub : t.omvangSub.verdieping}</small></span>
+                  <span className="ds-wsrij-t"><b>{alleenZolder ? t.heleZolder : t.heleVerdieping}</b><small>{alleenZolder ? t.heleZolderSub : t.heleVerdiepingSub}</small></span>
                   <span className="ds-wsrij-box ds-wsrij-box--rond" aria-hidden="true" />
                 </button>
               </div>
@@ -464,9 +466,10 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
               {/* Then the surface: an estimate first (red, "estimated"), green once the visitor sets it. */}
               {a.omvang && m2 !== null && (!metZolder || a.zolder === "open" || !!a.zolderKamers) && (
                 <div className="ds-kaart ds-wsm2">
-                  <div className="ds-kaart-kop ds-kaart-kop--rij">{t.m2Vraag}{(a.kamers ?? 0) > 1 && <span>{t.m2Samen}</span>}</div>
+                  <div className="ds-kaart-kop">{t.m2Vraag}</div>
+                  <p className="ds-wsm2-uitleg">{(a.kamers ?? 0) > 1 ? `${t.m2Samen} ` : ""}{t.m2Uitleg}</p>
                   <div className="ds-wsm2-waarde">
-                    <span className="pm">±</span><b>{m2}</b><span>m²</span>
+                    <span className="ds-wsm2-ca">±</span><b>{m2}</b><span>m²</span>
                     <em className={a.m2Gezet ? "gezet" : undefined}>{a.m2Gezet ? t.m2Gezet : t.m2Geschat}</em>
                   </div>
                   <p className="ds-wsm2-vgl">{vergelijk}</p>
@@ -482,7 +485,7 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
                   </div>
                   <div className="ds-wsm2-ijk">
                     {IJK.map(([v, ico, wat]) => (
-                      <button key={v} type="button" style={{ left: `${(naarPos(v) * 100).toFixed(2)}%` }} className={`${dicht?.[0] === v ? "dicht" : ""}${m2 >= v ? " voorbij" : ""}`.trim() || undefined} aria-label={`${v} m² · ${t.ijk[wat]}`} onClick={() => zetM2(v, true)}>
+                      <button key={v} type="button" style={{ left: `${(naarPos(v) * 100).toFixed(2)}%` }} className={`${dicht?.[0] === v ? "dicht" : ""}${m2 >= v ? " voorbij" : ""}`.trim() || undefined} title={t.ijk[wat]} aria-label={`${v} m² · ${t.ijk[wat]}`} onClick={() => zetM2(v, true)}>
                         <MeubelIcoon grootte={ico} />{v} m²
                       </button>
                     ))}
