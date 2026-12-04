@@ -39,6 +39,8 @@ type HeroCopy = {
   reviews: string;
   h1: string;
   intro: string;
+  /** Kortere versie voor gsm: daar duwt de lange intro de knop onder de vouw. */
+  introKort: string;
   cta: string;
   afhalen: string;
   alt: string;
@@ -54,7 +56,8 @@ const COPY = {
     reviews: "Google reviews",
     h1: "100% droog. Of kosteloos verder huren.",
     intro:
-      "Geen standaard bouwdroger, maar een compleet droogpakket op maat van uw woning. Digitaal geboekt, energiezuinig gedimensioneerd, professioneel geïnstalleerd en één vaste all-in prijs. Niet droog binnen de berekende periode? Kosteloos verder huren.",
+      "Bouwdroger huren als compleet pakket: wij berekenen wat uw woning nodig heeft, installeren het op de werf en halen het weer op. Eén vaste all-in prijs, zonder meerkosten achteraf.",
+    introKort: "Bouwdroger huren als compleet pakket, berekend op uw woning. Eén vaste all-in prijs.",
     cta: "Bereken uw bouwdroging",
     afhalen: "Bouwdrogers afhalen",
     alt: "Het Vernast-team met het volledige toestellengamma",
@@ -68,7 +71,9 @@ const COPY = {
     reviews: "avis Google",
     h1: "100 % sec. Ou continuer à louer sans frais.",
     intro:
-      "Pas un simple déshumidificateur de chantier, mais un pack de séchage complet adapté à votre habitation. Réservé en ligne, dimensionné pour consommer peu, installé par des professionnels et un prix fixe tout compris. Pas sec dans la période calculée ? Vous continuez à louer sans frais.",
+      "Louez un déshumidificateur de chantier en pack complet : nous calculons ce dont votre habitation a besoin, nous l'installons sur le chantier et venons le reprendre. Un prix fixe tout compris, sans supplément après coup.",
+    introKort:
+      "Déshumidificateur de chantier en pack complet, calculé pour votre habitation. Un prix fixe tout compris.",
     cta: "Calculez votre séchage",
     afhalen: "Enlever des déshumidificateurs",
     alt: "L'équipe Vernast avec toute la gamme d'appareils",
@@ -82,7 +87,9 @@ const COPY = {
     reviews: "Google reviews",
     h1: "100% dry. Or keep renting at no cost.",
     intro:
-      "Not a standard construction dehumidifier, but a complete drying package tailored to your home. Booked online, sized to save energy, professionally installed and one fixed all-in price. Not dry within the calculated period? Keep hiring at no extra cost.",
+      "Hire a construction dehumidifier as a complete package: we work out what your home needs, install it on site and collect it again. One fixed all-in price, with nothing added afterwards.",
+    introKort:
+      "Dehumidifier hire as a complete package, sized for your home. One fixed all-in price.",
     cta: "Calculate your building drying",
     afhalen: "Collect dehumidifiers",
     alt: "The Vernast team with the full range of units",
@@ -125,9 +132,16 @@ const V3Hero = () => {
           </div>
         )}
         {/* "Bouwdroger huren" is de zoekvraag waarop deze pagina moet landen (Search
-            Console, sep 2026: pos. 45-68). Het stond in de titel, niet in de H1. */}
+            Console, sep 2026: pos. 45-68) — en sinds de H1 de belofte doet in
+            plaats van het product te noemen, staat die zoekvraag vooraan in de
+            intro, in beide versies. Beide staan in de HTML, want wat
+            geprerenderd wordt moet zichtbaar zijn; de CSS kiest per
+            schermbreedte (.intro-lang/.intro-kort). */}
         <h1>{t.h1}</h1>
-        <p>{t.intro}</p>
+        <p>
+          <span className="intro-lang">{t.intro}</span>
+          <span className="intro-kort">{t.introKort}</span>
+        </p>
         <div className="h-ctas">
           <Link className="btn btn-white" to={lp("/verhuur/simulator")}>
             {t.cta}

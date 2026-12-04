@@ -1032,3 +1032,15 @@ html { scroll-behavior: smooth; }
 .v3 .cfg-form,
 .v3 .cfg-res{padding:26px 22px}
   }
+
+/* ============ GSM: KORTERE HERO-INTRO ============
+   De lange intro is drie regels op een laptop en zeven op een gsm van 390px --
+   daar duwde ze "Bereken uw bouwdroging" onder de vouw, en dat is de knop
+   waarvoor de hele pagina bestaat. Beide teksten staan in de HTML, want wat
+   geprerenderd wordt moet zichtbaar zijn (zie Reveal.tsx voor dezelfde regel);
+   hier kiest de schermbreedte welke van de twee getoond wordt. */
+.v3 .hero .intro-kort{display:none}
+@media (max-width:660px){
+.v3 .hero .intro-lang{display:none}
+.v3 .hero .intro-kort{display:inline}
+}
