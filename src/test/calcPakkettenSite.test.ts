@@ -22,10 +22,11 @@ vi.mock("../data/calcPakketten.data", async () => {
 });
 
 import {
-  CALC_KOLOMMEN, findCalcPackage, findPackage, getAllPackages, getCalcPackages,
+  CALC_KOLOMMEN, findCalcPackage, packageMetaTitle, findPackage, getAllPackages, getCalcPackages,
   getFixedPackages, getPackageById, packageSizes, packageThicknesses,
 } from "../data/packages";
-import { pakketInTaal } from "../data/packages.fr";
+import { packageMetaTitleFr, pakketInTaal } from "../data/packages.fr";
+import { packageMetaTitleEn } from "../data/packages.en";
 import { bookingSummary, EMPTY_OPTIONS } from "../lib/booking";
 import { simResultaat, type SimAnswers } from "../lib/droogSimulator";
 import { bookingPrice } from "../lib/orderIntake";
@@ -140,5 +141,22 @@ describe("vertaling", () => {
     const q = getPackageById("calc-chape-140m2-c55-onverwarmd")!;
     expect(pakketInTaal(q, "en").title).toBe("Building up to 140 m², 5.5 cm screed, unheated");
     expect(pakketInTaal(q, "en").description).not.toBe(q.description);
+  });
+
+  it("elk calculator-pakket heeft een eigen paginatitel, in elke taal", () => {
+    const calc = getCalcPackages();
+    for (const titel of [
+      (p: (typeof calc)[number]) => packageMetaTitle(p),
+      (p: (typeof calc)[number]) => packageMetaTitleEn(pakketInTaal(p, "en")),
+      (p: (typeof calc)[number]) => packageMetaTitleFr(pakketInTaal(p, "fr")),
+    ]) expect(new Set(calc.map(titel)).size).toBe(calc.length);
+  });
+});
+
+describe("foto's", () => {
+  it("elke foto in CALC_FOTOS bestaat in public/pakketten/calc", async () => {
+    const { existsSync } = await import("node:fs");
+    const { CALC_FOTOS } = await import("../data/calcFotos");
+    for (const f of CALC_FOTOS) expect(existsSync(`public/pakketten/calc/${f}`), f).toBe(true);
   });
 });

@@ -148,6 +148,7 @@ export function pakketInEngels(pkg: Package): Package {
 
 /** Engelse tegenhanger van `packageMetaTitle`. */
 export function packageMetaTitleEn(pkgEn: Package): string {
+  if (pkgEn.source === "calc") return `${pkgEn.shortTitle} · ${pkgEn.title.split(", ").slice(1).join(", ")}, drying package hire`;
   return `${pkgEn.shortTitle} drying package hire`;
 }
 

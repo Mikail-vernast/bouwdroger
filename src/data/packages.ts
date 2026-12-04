@@ -110,6 +110,11 @@ function variantLabel(pkg: Package): string | null {
  * mikken drie pagina's op precies dezelfde zoekopdracht.
  */
 export function packageMetaTitle(pkg: Package): string {
+  /* Calculator-pakket: "Gebouw tot 140 m², chape 6 cm en pleisterwerk 2 cm, verwarmd" — alles na de maat is de variant. */
+  if (pkg.source === "calc") {
+    const variant = pkg.title.split(", ").slice(1).join(", ");
+    return `${pkg.shortTitle} · ${variant}, droogpakket huren`;
+  }
   const variant = variantLabel(pkg);
   return variant
     ? `${pkg.shortTitle} · ${variant.toLowerCase()}, droogpakket huren`

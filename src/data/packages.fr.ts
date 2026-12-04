@@ -164,6 +164,7 @@ export function pakketInTaal(pkg: Package, taal: Taal): Package {
 
 /** Franse tegenhanger van `packageMetaTitle`. */
 export function packageMetaTitleFr(pkgFr: Package): string {
+  if (pkgFr.source === "calc") return `${pkgFr.shortTitle} · ${pkgFr.title.split(", ").slice(1).join(", ")}, location d'un pack de séchage`;
   return `${pkgFr.shortTitle}, location d'un pack de séchage`;
 }
 
