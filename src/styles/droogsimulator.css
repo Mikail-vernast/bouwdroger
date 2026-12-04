@@ -2663,7 +2663,7 @@
   .ds-wsm2-vgl{margin-bottom:10px}
 }
 
-/* The last screen (04-12-2026): the drying plan as the answer, then a short request form. */
+/* The last screen (04-12-2026): a short request form, the package and price follow by phone and mail. */
 .ds-wsplan{background:#fff;box-shadow:0 0 0 1px #ece3e1}
 .ds-wsplan-kop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .ds-wsplan-kop b{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
@@ -2680,3 +2680,8 @@
 .ds-ws-meer[open] summary::before{content:"−"}
 .ds-ws-meer[open] summary{color:var(--ink)}
 .ds-ws-meer .ds-ws-upload{margin-top:2px}
+.ds-ws-velden--pc{grid-template-columns:120px minmax(0,1fr);margin-top:8px}
+.ds-ws-veld input::placeholder{color:#b9b1b0}
+/* The send button is the brand red: it is the one action of the whole flow. */
+.ds-sim .ds-next--aanvraag:not(:disabled){background:var(--red);box-shadow:0 12px 26px -14px rgba(200,16,46,.9)}
+.ds-sim .ds-next--aanvraag:hover:not(:disabled){background:#A50D26}

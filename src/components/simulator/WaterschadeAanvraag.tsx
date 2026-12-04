@@ -552,36 +552,17 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
 
         {scherm === 5 && (
           <>
-            {/* The solution first: what the film just put in the house, as a plan the visitor gets. */}
-            <div className="ds-kaart ds-wsplan">
-              <div className="ds-wsplan-kop">
-                <b>{t.planKop}</b>
-                {onFilmOpnieuw && (
-                  <button type="button" className="ds-wsaanpak-opnieuw" onClick={onFilmOpnieuw}>
-                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4M2.5 2.5v3h3" /></svg>
-                    {t.aanpakOpnieuw}
-                  </button>
-                )}
-              </div>
-              {droogplan && (
-                <ul className="ds-wsplan-lijst">
-                  {droogplan.pomp && <li><i className="ds-l-pomp" />{t.planPomp}</li>}
-                  {droogplan.drogers > 0 && <li><i className="ds-l-droger" /><b>{droogplan.drogers}</b>{t.aanpakDrogers(droogplan.drogers).replace(/^\d+\s*/, "")}</li>}
-                  {droogplan.ventilatoren > 0 && <li><i className="ds-l-fan" /><b>{droogplan.ventilatoren}</b>{t.aanpakVentilatoren(droogplan.ventilatoren).replace(/^\d+\s*/, "")}</li>}
-                  {a.schimmel && <li><i className="ds-l-schimmel" />{t.planSchimmel}</li>}
-                </ul>
-              )}
-              <p>{t.planNoot}</p>
-            </div>
-
-            <h2>{t.aanvraagKop}</h2>
+            {/* No device list here: the package is worked out after the request (Brent 04-12-2026). */}
+            <h2>{t.s3Kop}</h2>
             <p className="ds-sub">{t.s3Sub}</p>
             <div className="ds-ws-velden ds-ws-velden--kort">
               {veld(t.voornaam, <input value={a.voornaam} onChange={tekst("voornaam")} autoComplete="given-name" />)}
               {veld(t.achternaam, <input value={a.achternaam} onChange={tekst("achternaam")} autoComplete="family-name" />)}
-              {veld(t.telefoon, <input value={a.telefoon} onChange={tekst("telefoon", maskPhone)} inputMode="tel" autoComplete="tel" />, true)}
-              {veld(t.email, <input value={a.email} onChange={tekst("email", maskEmail)} inputMode="email" autoComplete="email" />, true)}
-              {veld(t.postcode, <input value={a.postcode} onChange={tekst("postcode")} inputMode="numeric" autoComplete="postal-code" />)}
+              {veld(t.telefoon, <input value={a.telefoon} onChange={tekst("telefoon", maskPhone)} inputMode="tel" autoComplete="tel" placeholder="0470 12 34 56" />, true)}
+              {veld(t.email, <input value={a.email} onChange={tekst("email", maskEmail)} inputMode="email" autoComplete="email" placeholder="naam@voorbeeld.be" />, true)}
+            </div>
+            <div className="ds-ws-velden ds-ws-velden--pc">
+              {veld(t.postcode, <input value={a.postcode} onChange={tekst("postcode")} inputMode="numeric" autoComplete="postal-code" placeholder="3270" />)}
               {veld(t.gemeente, <input value={a.gemeente} onChange={tekst("gemeente")} autoComplete="address-level2" />)}
             </div>
 
@@ -629,7 +610,7 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
             <li key={i} className={i < scherm ? "done" : i === scherm ? "on" : undefined} aria-current={i === scherm ? "step" : undefined} />
           ))}
         </ol>
-        <button type="button" className="ds-next" disabled={!klaar[scherm] || bezig} onClick={verder}>
+        <button type="button" className={`ds-next${scherm === LAATSTE_VRAAG ? " ds-next--aanvraag" : ""}`} disabled={!klaar[scherm] || bezig} onClick={verder}>
           {scherm === LAATSTE_VRAAG ? (bezig ? t.bezig : t.verstuur) : t.volgende}
         </button>
       </div>
