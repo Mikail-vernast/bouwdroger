@@ -2607,6 +2607,20 @@
 .ds-wsrij-t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
 .ds-wsrij-t b{font-size:16px;font-weight:800;letter-spacing:-.01em}
 .ds-wsrij-t small{margin-top:2px;font-size:12.5px;color:var(--mid)}
+/* Staat er nog water? — een rij zoals de verdiepingen, met rechts een schakelaar Ja | Nee
+   (04-12-2026). Iets lucht erboven: het is een andere vraag dan de verdiepingen. */
+.ds-sim .ds-wsrij.ds-wswater{margin-top:4px;gap:10px;cursor:default}
+.ds-sim .ds-wsrij.ds-wswater:hover{transform:none}
+.ds-wswater .ds-wsrij-ico{color:var(--ink)}
+.ds-wswater .ds-wsrij-ico svg{overflow:hidden}
+.ds-wswater .ds-wsrij-t b{font-size:15px;text-wrap:balance}
+.ds-wsjn{flex:none;display:flex;gap:2px;padding:3px;border-radius:999px;background:#f3eeed}
+.ds-sim .ds-wsjn button{min-width:0;padding:7px 11px;border:0;border-radius:999px;background:none;color:var(--mid);font-size:14px;font-weight:700;line-height:1;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+.ds-sim .ds-wsjn button:hover{color:var(--ink)}
+.ds-sim .ds-wsjn button.on{background:var(--ok);color:#fff;box-shadow:0 4px 10px -6px rgba(19,143,85,.8)}
+.ds-sim .ds-wsjn button:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
+.ds-ws-tip.ds-wswater-tip{margin:0;padding:8px 12px;font-size:12px}
+@media (max-width:899px){.ds-sim .ds-wsjn button{font-size:13.5px}}
 .ds-wsrij-box{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:8px;border:2px solid var(--wl2);transition:background .15s,border-color .15s}
 .ds-wsrij--radio .ds-wsrij-box{border-radius:50%}
 .ds-wsrij.on .ds-wsrij-box{border-color:var(--ok);background:var(--ok)}
