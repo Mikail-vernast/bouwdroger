@@ -164,10 +164,10 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
   /* Per scherm wat minstens nodig is om verder te mogen. */
   const klaar: Record<Exclude<Scherm, 7>, boolean> = {
     0: !!a.oorzaak,
-    1: a.plekken.length > 0 && !!a.waterStaat,
+    1: a.plekken.length > 0,
     // With the attic wet, first what kind of attic: that decides whether rooms can be counted.
     2: !!a.omvang && a.m2 !== null && (!a.plekken.includes("zolder") || a.zolder === "open" || (a.zolder === "ingericht" && !!a.zolderKamers)),
-    3: !heeftHerstel(a.oorzaak) || !!a.hersteld,
+    3: !!a.waterStaat && (!heeftHerstel(a.oorzaak) || !!a.hersteld),
     4: a.nat.length > 0 && !!a.sinds,
     5: a.postcode.trim().length > 3 && a.gemeente.trim().length > 1 && !!a.levering && !!a.verzekering && !!a.stroom,
     // Telefoon is hier verplicht: bij waterschade bellen we terug. Mail eist het portaal.
@@ -264,22 +264,8 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
     doorTimer.current = window.setTimeout(() => setScherm(1), 280);
   };
 
-  /*
-    "Is there still water?" sits with the storeys (Brent 04-12-2026), so step 3 only asks about
-    the repair. A flood or firefighting water has nothing to repair: then step 3 is skipped,
-    both ways, instead of showing an empty screen.
-  */
-  const overslaan = (s: number) => s === 3 && !heeftHerstel(a.oorzaak);
-  const terug = () => {
-    if (scherm === 0) return onTerug();
-    const vorige = scherm - 1;
-    setScherm((overslaan(vorige) ? vorige - 1 : vorige) as Scherm);
-  };
-  const verder = () => {
-    if (scherm === LAATSTE_VRAAG) return void verstuur();
-    const volgende = scherm + 1;
-    setScherm((overslaan(volgende) ? volgende + 1 : volgende) as Scherm);
-  };
+  const terug = () => (scherm === 0 ? onTerug() : setScherm((s) => (s - 1) as Scherm));
+  const verder = () => (scherm === LAATSTE_VRAAG ? void verstuur() : setScherm((s) => (s + 1) as Scherm));
 
   if (scherm === KLAAR) {
     return (
@@ -398,11 +384,6 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
                   <span className="ds-wsrij-box" aria-hidden="true" />
                 </button>
               ))}
-            </div>
-            <div className="ds-kaart">
-              <div className="ds-kaart-kop">{t.waterStaatVraag}</div>
-              {tegels(t.jaNee, (k) => a.waterStaat === k, (k) => zet("waterStaat", k), t.waterStaatVraag, (k) => <WaterStaatIcoon staat={k} />, "twee", false, t.waterStaatSub)}
-              {a.waterStaat === "ja" && <p className="ds-ws-tip ds-ws-tip--in">{t.waterStaatTip}</p>}
             </div>
           </>
         )}
@@ -544,6 +525,11 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
         {scherm === 3 && (
           <>
             <h2>{t.toestandKop}</h2>
+            <div className="ds-kaart">
+              <div className="ds-kaart-kop">{t.waterStaatVraag}</div>
+              {tegels(t.jaNee, (k) => a.waterStaat === k, (k) => zet("waterStaat", k), t.waterStaatVraag, (k) => <WaterStaatIcoon staat={k} />, "twee", false, t.waterStaatSub)}
+              {a.waterStaat === "ja" && <p className="ds-ws-tip ds-ws-tip--in">{t.waterStaatTip}</p>}
+            </div>
             {heeftHerstel(a.oorzaak) && (
               <div className="ds-kaart">
                 <div className="ds-kaart-kop">{t.hersteldVraag[a.oorzaak]}</div>
