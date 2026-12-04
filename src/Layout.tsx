@@ -27,7 +27,7 @@ const KeuzePopup = lazy(() => import("@/components/KeuzePopup"));
   btw-nummer gevraagd wordt.
 */
 const ZONDER_POPUP =
-  /\/(saldo|solde|balance|verlengen|prolonger|extend|success|confirmation|simulator|simulateur|simulateur-degats-des-eaux|water-damage-simulator|calculator|calculateur|pakket|pack|package|afhalen|enlevement|collection|boeking|reservation|booking)(\/|$)/;
+  /\/(saldo|solde|balance|verlengen|prolonger|extend|success|confirmation|simulator|simulateur|waterschade-simulator|simulateur-degats-des-eaux|water-damage-simulator|calculator|calculateur|pakket|pack|package|afhalen|enlevement|collection|boeking|reservation|booking)(\/|$)/;
 
 /**
  * Applicatieschil rond elke route. Staat los van de router zelf omdat de
