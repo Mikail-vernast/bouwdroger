@@ -42,11 +42,19 @@ export type FunnelEventType = "view" | "step" | "submit";
  */
 export const FUNNEL_STEP_PAKKET = 10;
 
-/** Boekingsstap 1–5 (dekking … betaling) → 11–15. De bevestiging is de submit. */
-export const BOEKING_STEP_KEYS = ["Dekking", "Extra's", "Datum", "Gegevens", "Betaling"] as const;
+/**
+ * Boekingsstap 1–4 (extra's … betaling) → 12–15. De bevestiging is de submit.
+ *
+ * De dekking had tot 04-12-2026 een eigen eerste stap en droeg index 11. Ze
+ * staat nu boven de extra's in dezelfde stap, maar de indexen schuiven bewust
+ * niet op: 12 blijft in Vernast "Extra's" betekenen, zodat de trechter van
+ * vóór en ná de samenvoeging vergelijkbaar blijft. 11 wordt niet meer
+ * verstuurd.
+ */
+export const BOEKING_STEP_KEYS = ["Extra's", "Datum", "Gegevens", "Betaling"] as const;
 export function boekingStep(step: number): { index: number; key: string } | null {
   const key = BOEKING_STEP_KEYS[step - 1];
-  return key ? { index: 10 + step, key } : null;
+  return key ? { index: 11 + step, key } : null;
 }
 
 export interface FunnelEvent {

@@ -25,7 +25,6 @@ import {
   WarnIcon,
 } from "@/components/verhuur/icons";
 import {
-  CAT,
   DELIVERY,
   LADDER_FEE,
   ACCESS_PROVISION_FEE,
@@ -33,7 +32,6 @@ import {
   type DeviceKey,
 } from "@/data/verhuur";
 import {
-  DEVICE_KEYS,
   addDays,
   configToQuery,
   configWeeks,
@@ -42,13 +40,11 @@ import {
   formatLongDate,
   isoDate,
   allItems,
-  baseItems,
   packageImage,
   packageTitle,
   parseConfig,
 } from "@/lib/verhuur";
 import {
-  MAX_EXTRA_DEVICES,
   normalizeOptions,
   extraNaarQuery,
   extraUitQuery,
@@ -64,12 +60,13 @@ import {
 import {
   GRATIS_LEVERING_VOETNOOT,
   leverzoneUitQuery,
+  zoneVoor,
   type Land,
 } from "@/lib/levering";
 import type { Plaats } from "@/lib/plaatsZoeker";
 import { CONTACT } from "@/lib/site";
 import { useSeo } from "@/data/seo";
-import { catInTaal, coverInTaal, extrasInTaal, packageSpecLineInTaal } from "@/data/verhuur.fr";
+import { coverInTaal, extrasInTaal, packageSpecLineInTaal } from "@/data/verhuur.fr";
 import { formatEuro, useCopy, useLokaalPad, useTaal } from "@/i18n/useTaal";
 import { NUMBER_LOCALE, type Taal } from "@/i18n/taal";
 import { BOEKING_COPY, regelInTaal } from "./VerhuurBoekingPage.copy";
@@ -98,24 +95,26 @@ const ACCESS_PHOTOS: Record<Access, string> = {
   geen: "/vernast/toegang-vernast-v3.webp",
 };
 
-/** Dezelfde werffotografie voor alle extra toestellen. */
-const DEVICE_PHOTOS: Record<DeviceKey, string> = {
-  small: "/vernast/eco-boost.webp",
-  medium: "/vernast/eco-performance.webp",
-  axiaal: "/vernast/vent-axiaal.webp",
-  kachel: "/vernast/kachel-30.webp",
-};
-
 const EXTRA_ICONS: Record<string, (props: { size?: number }) => JSX.Element> = {
   rapport: ReportIcon,
   stroom: BoltIcon,
 };
 
-/** 1 dekking · 2 extra's · 3 datum · 4 gegevens · 5 betaling · 6 bevestiging. */
-const TOTAL_STEPS = 6;
-const STEP_DETAILS = 4;
-const STEP_PAY = 5;
-const STEP_DONE = 6;
+/**
+ * 1 dekking & extra's · 2 datum · 3 gegevens · 4 betaling · 5 bevestiging.
+ *
+ * De dekking had tot 04-12-2026 een eigen eerste stap, samen met de vraag waar
+ * we leveren. Die werf komt sinds de droogsimulator al uit de postcodevraag
+ * vóór het pakket, en wat er dan overbleef was één keuzerij die de bezoeker
+ * tegenhield zonder iets nieuws te vragen. De dekking staat nu boven de
+ * extra's en de stap zelf is weg.
+ */
+const TOTAL_STEPS = 5;
+const STEP_OPTIONS = 1;
+const STEP_DATE = 2;
+const STEP_DETAILS = 3;
+const STEP_PAY = 4;
+const STEP_DONE = 5;
 /**
  * Terug van Stripe, terwijl we bij Stripe navragen of er effectief betaald is.
  *
@@ -157,6 +156,8 @@ interface StoredBooking {
   customerType: CustomerType;
   startDate: string;
   slot: string;
+  /** Het tijdslot van de ophaling; stond eerst vast op dat van de levering. */
+  endSlot?: string;
   /**
    * De Stripe-sessie van de vorige poging, en dus de hold die daarbij hoort.
    *
@@ -305,7 +306,6 @@ const VerhuurBoekingPage = () => {
   const datumLang = (d: Date) => langeDatum(d, taal);
   const cover_ = useMemo(() => coverInTaal(taal), [taal]);
   const extras_ = useMemo(() => extrasInTaal(taal), [taal]);
-  const cat_ = useMemo(() => catInTaal(taal), [taal]);
   const ladderFee = taal === "nl" ? `€ ${LADDER_FEE}` : formatEuro(LADDER_FEE, taal, 0);
   const voorzienFee = taal === "nl" ? `€ ${ACCESS_PROVISION_FEE}` : formatEuro(ACCESS_PROVISION_FEE, taal, 0);
   const config = useMemo(() => parseConfig(searchParams), [searchParams]);
@@ -320,7 +320,7 @@ const VerhuurBoekingPage = () => {
     Bewust in de initializer: één render later is te laat, dan heeft hij de
     dekkingsstap al zien staan.
   */
-  const [step, setStep] = useState(() => (searchParams.get("session_id") ? STEP_VERIFY : 1));
+  const [step, setStep] = useState(() => (searchParams.get("session_id") ? STEP_VERIFY : STEP_OPTIONS));
   const funnelStep = boekingStep(step);
   const { trackSubmit } = useFunnelMeting({ step: funnelStep?.index ?? null, stepKey: funnelStep?.key });
   const [cover, setCover] = useState(stored?.options.cover ?? "comfort");
@@ -330,7 +330,7 @@ const VerhuurBoekingPage = () => {
   );
   // Extra toestellen die de bezoeker op de pakketpagina al zag (uit de
   // droogsimulator) gaan voor; anders wat er na Stripe bewaard was.
-  const [dev, setDev] = useState<Record<DeviceKey, number>>(() => {
+  const [dev] = useState<Record<DeviceKey, number>>(() => {
     const uitLink = extraUitQuery(searchParams);
     const bron = Object.keys(uitLink).length > 0 ? uitLink : (stored?.options.dev ?? {});
     return { small: bron.small ?? 0, medium: bron.medium ?? 0, axiaal: bron.axiaal ?? 0, kachel: bron.kachel ?? 0 };
@@ -356,6 +356,14 @@ const VerhuurBoekingPage = () => {
     setStartDate((current) => current || isoDate(addDays(new Date(), 1)));
   }, []);
   const [slot, setSlot] = useState(stored?.slot ?? SLOTS[1].k);
+  /*
+    De ophaling kreeg altijd het tijdslot van de levering. Dat klopt zelden: wie
+    's ochtends laat leveren omdat de werf dan open is, is bij het ophalen vaak
+    net niet ter plaatse. Eigen keuze dus, met het leverslot als startwaarde —
+    dat blijft het meest voorkomende antwoord. Het raakt de prijs niet: de
+    huurtermijn komt uit het pakket en verandert hier niet.
+  */
+  const [endSlot, setEndSlot] = useState(stored?.endSlot ?? stored?.slot ?? SLOTS[1].k);
   const [customerType, setCustomerType] = useState<CustomerType>(stored?.customerType ?? "part");
   const [payment, setPayment] = useState<PaymentChoice>(stored?.options.payment ?? "online");
   /*
@@ -371,6 +379,17 @@ const VerhuurBoekingPage = () => {
     link het adres dat de bezoeker zelf net getypt heeft.
   */
   const uitQuery = useMemo(() => leverzoneUitQuery(searchParams), [searchParams]);
+  /*
+    Vraagt de wizard nog waar we leveren? Alleen wanneer de bezoeker zonder
+    werf binnenkomt. De droogsimulator vraagt de postcode vóór het pakket en
+    geeft ze door in de adresbalk; wie daar vandaan komt kreeg hier dezelfde
+    vraag een tweede keer. Eén keer vastgelegd bij het openen, niet afgeleid van
+    `leverzone`: anders verdwijnt het veld onder de handen van wie het net
+    invult.
+  */
+  const [werfOnbekend] = useState(
+    () => !leverzoneUitQuery(searchParams) && !zoneVoor(stored?.customer?.land ?? "BE", stored?.customer?.post ?? ""),
+  );
   const [customer, setCustomer] = useState<Customer>(() => ({
     ...EMPTY_CUSTOMER,
     ...(uitQuery ? { post: uitQuery.postcode, land: uitQuery.land } : {}),
@@ -378,7 +397,7 @@ const VerhuurBoekingPage = () => {
   }));
   /*
     De werf zoals de zoeker ze toont. De postcode blijft de waarheid voor het
-    tarief; de gemeente gaat mee naar het leveradres in stap 4, zodat de
+    tarief; de gemeente gaat mee naar het leveradres in stap 3, zodat de
     bezoeker ze daar niet nog eens hoeft te typen.
   */
   const leverplaats = useMemo<Plaats | null>(
@@ -432,7 +451,7 @@ const VerhuurBoekingPage = () => {
   const [offerteVerstuurd, setOfferteVerstuurd] = useState(false);
 
   /*
-    Het betaalformulier van Stripe leeft in stap 5. De sleutel wordt pas
+    Het betaalformulier van Stripe leeft in stap 4. De sleutel wordt pas
     opgehaald wanneer de bezoeker daar aankomt, zodat stripe.js niet meelaadt
     voor wie enkel aan het configureren is.
 
@@ -505,19 +524,21 @@ const VerhuurBoekingPage = () => {
   };
 
   /*
-    Stap 1 laat niemand door zonder werf: zonder werf is er geen transport en
-    dus geen juist totaal. De dekking staat standaard op "Eigen risico € 250"
-    (comfort) — daar rekent de samenvatting al mee, dus een lege keuze zou het
-    totaal tegenspreken. De knop blijft klikbaar maar wijst aan wat ontbreekt;
-    een grijze knop zonder uitleg leest als een kapotte wizard.
+    Zonder werf geen transport en dus geen juist totaal. Alleen wie het veld te
+    zien krijgt wordt hier tegengehouden (zie `werfOnbekend`); wie uit de
+    simulator komt heeft zijn postcode al in de adresbalk. De dekking staat
+    standaard op "Eigen risico € 250" (comfort) — daar rekent de samenvatting al
+    mee, dus een lege keuze zou het totaal tegenspreken. De knop blijft klikbaar
+    maar wijst aan wat ontbreekt; een grijze knop zonder uitleg leest als een
+    kapotte wizard.
   */
-  const naarStap2 = () => {
-    if (!leverzone) {
+  const naarDatum = () => {
+    if (werfOnbekend && !leverzone) {
       setToonStap1Fouten(true);
       document.getElementById("stap1-plaats")?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
-    goTo(2);
+    goTo(STEP_DATE);
   };
 
   /*
@@ -585,24 +606,6 @@ const VerhuurBoekingPage = () => {
   const tooShort = rentalDays < days;
 
   /*
-    Wat het pakket zelf al bevat. De teller onder "Uw pakket" telde alleen de
-    extra's en stond dus op 0 terwijl er vier bouwdrogers in het pakket zaten:
-    het las als een leeg pakket. Hij toont nu het totaal, met het pakketaantal
-    als bodem — minder dan je pakket kan niet, meer wel.
-  */
-  const basisAantallen = useMemo(() => {
-    const per: Record<DeviceKey, number> = { small: 0, medium: 0, axiaal: 0, kachel: 0 };
-    for (const it of baseItems(config)) per[it.k] += it.q;
-    return per;
-  }, [config]);
-
-  const bump = (k: DeviceKey, delta: number) =>
-    setDev((prev) => ({
-      ...prev,
-      [k]: Math.max(0, Math.min(MAX_EXTRA_DEVICES, prev[k] + delta)),
-    }));
-
-  /*
     Volle leverdatums. Wordt opgehaald zodra de bezoeker bij de datumstap komt,
     zodat een dag waarop de toestellen al ingepland staan meteen zichtbaar is in
     plaats van pas bij het afrekenen. De harde controle staat in
@@ -634,7 +637,7 @@ const VerhuurBoekingPage = () => {
   );
 
   useEffect(() => {
-    if (step !== 3) return;
+    if (step !== STEP_DATE) return;
     let active = true;
     setLoadingDates(true);
     setDatesUnknown(false);
@@ -697,7 +700,7 @@ const VerhuurBoekingPage = () => {
    * in de samenvatting rechts álles doorliet, ook een dag die vol stond. Wie de
    * rechtse nam, kwam pas bij het afrekenen tegen een 409 aan.
    */
-  const nextBlocked = step !== 3 ? null : loadingDates ? "laden" : dateBlocked ? "vol" : null;
+  const nextBlocked = step !== STEP_DATE ? null : loadingDates ? "laden" : dateBlocked ? "vol" : null;
 
   /**
    * Ligt de gekozen dag binnen het bereik dat `api/availability` nakijkt? Zo niet,
@@ -735,7 +738,7 @@ const VerhuurBoekingPage = () => {
   const [shiftedDate, setShiftedDate] = useState<{ from: string; to: string } | null>(null);
 
   useEffect(() => {
-    if (step !== 3 || loadingDates || datesUnknown) return;
+    if (step !== STEP_DATE || loadingDates || datesUnknown) return;
     if (!dateBlocked) return;
     if (!nextFreeDate) {
       // Niets vrij binnen de horizon: de stap blijft dicht en de klant moet bellen.
@@ -785,7 +788,7 @@ const VerhuurBoekingPage = () => {
   useEffect(() => {
     if (!sessionId) {
       if (cancelled) {
-        setStep(4);
+        setStep(STEP_DETAILS);
         setPayError(t.geannuleerd);
         clearReturnParams();
       }
@@ -812,14 +815,14 @@ const VerhuurBoekingPage = () => {
             wie een oude boekings-URL uit zijn geschiedenis opent.
           */
           if (data.error) console.warn(`[boeking] betaalstatus: ${data.error}`);
-          setStep(4);
+          setStep(STEP_DETAILS);
           setPayError(t.nietTeruggevonden);
         }
         clearReturnParams();
       })
       .catch(() => {
         if (!active) return;
-        setStep(4);
+        setStep(STEP_DETAILS);
         setPayError(t.statusNietOpgehaald);
         clearReturnParams();
       });
@@ -856,7 +859,7 @@ const VerhuurBoekingPage = () => {
           config: Object.fromEntries(new URLSearchParams(configToQuery(config))),
           options,
           customer: { ...customer, type: customerType },
-          delivery: { date: startDate, slot },
+          delivery: { date: startDate, slot, endSlot },
           page_url: typeof window === "undefined" ? "" : window.location.href,
           website: "",
         }),
@@ -887,6 +890,7 @@ const VerhuurBoekingPage = () => {
       customerType,
       startDate,
       slot,
+      endSlot,
       sessionId: session?.id,
     };
     writeStored(booking);
@@ -895,7 +899,7 @@ const VerhuurBoekingPage = () => {
       config: Object.fromEntries(new URLSearchParams(configToQuery(config))),
       options,
       customer: { ...customer, type: customerType },
-      delivery: { date: startDate, slot },
+      delivery: { date: startDate, slot, endSlot },
     };
     const fingerprint = bookingFingerprint(payload);
 
@@ -950,7 +954,7 @@ const VerhuurBoekingPage = () => {
         setPayError("");
         setPaying(false);
         staleSession();
-        goTo(3);
+        goTo(STEP_DATE);
         return;
       }
       if (!response.ok || !data.clientSecret || !data.publishableKey || !data.sessionId) {
@@ -983,7 +987,7 @@ const VerhuurBoekingPage = () => {
    * wijzigingen terug, dan gebruikt `payAndConfirm` haar opnieuw in plaats van
    * een tweede reservatie op hetzelfde materieel te leggen.
    */
-  const cancelPayment = () => goTo(4);
+  const cancelPayment = () => goTo(STEP_DETAILS);
 
   return (
     <div className="vh-book">
@@ -1004,118 +1008,129 @@ const VerhuurBoekingPage = () => {
       <section className="main">
         <div className="wrap mgrid">
           <div>
-            {/* STAP 1 — waar leveren we, en welke dekking */}
-            <div className={`pane${step === 1 ? " on" : ""}`}>
+            {/* STAP 1 — dekking, extra's en toegang */}
+            <div className={`pane${step === STEP_OPTIONS ? " on" : ""}`}>
               {/*
-                De postcode staat vóór de prijs, en niet pas bij de
-                contactgegevens. Hij bepaalt de transportvergoeding én de dagen
-                waarop we in die richting rijden, dus zonder hem is het totaal
-                rechts onvolledig en de kalender in stap 3 te ruim.
+                Wie uit de droogsimulator komt gaf zijn postcode al vóór het
+                pakket; ze daar nog eens vragen las als een stap terug. Alleen
+                wie rechtstreeks op /verhuur/boeking landt — via de koptekst of
+                een oude link — krijgt het veld nog te zien. Zonder werf is er
+                geen transportvergoeding, is het totaal rechts onvolledig en
+                staat de kalender van de volgende stap te ruim open.
               */}
-              <div className="blk">
-                <div className="blkh">
-                  <h2>Waar wilt u de bouwdrogers geleverd?</h2>
-                </div>
-                <p className="bsub">
-                  De huurprijs is overal dezelfde. Buiten onze eigen regio komt er een
-                  transportvergoeding bij voor de rit heen en de ophaling terug.
-                </p>
-                <div id="stap1-plaats" />
-                <LeverplaatsZoeker
-                  waarde={leverplaats}
-                  land={customer.land}
-                  onLand={kiesLand}
-                  onKies={kiesLeverplaats}
-                />
-                {toonStap1Fouten && !leverzone && (
-                  <p className="stap1fout" role="alert">
-                    {t.mistPlaats}
+              {werfOnbekend && (
+                <div className="blk">
+                  <div className="blkh">
+                    <h2>Waar wilt u de bouwdrogers geleverd?</h2>
+                  </div>
+                  <p className="bsub">
+                    De huurprijs is overal dezelfde. Buiten onze eigen regio komt er een
+                    transportvergoeding bij voor de rit heen en de ophaling terug.
                   </p>
-                )}
+                  <div id="stap1-plaats" />
+                  <LeverplaatsZoeker
+                    waarde={leverplaats}
+                    land={customer.land}
+                    onLand={kiesLand}
+                    onKies={kiesLeverplaats}
+                  />
+                  {toonStap1Fouten && !leverzone && (
+                    <p className="stap1fout" role="alert">
+                      {t.mistPlaats}
+                    </p>
+                  )}
 
-                {customer.post.length === 4 && leverzone && leverbaar && (
-                  <div className="pcz ja">
-                    <span className="pczd" />
-                    <div>
-                      <b>
-                        {leverzone.zone.tarief === 0
-                          ? "Gratis levering*"
-                          : "Levering met transportvergoeding"}
-                      </b>
-                      <small>
-                        {leverzone.zone.tarief === 0
-                          ? "Levering, plaatsing en ophaling zijn inbegrepen. U kiest zelf uw leverdag in de agenda."
-                          : "Plaatsing en ophaling blijven inbegrepen. Voor de rit heen en de ophaling terug komt er één vaste vergoeding bij. U kiest zelf uw leverdag in de agenda."}
-                      </small>
-                      {/*
-                        Het bedrag incl. btw staat vooraan en niet als voetnoot.
-                        De catalogus rekent excl. btw, maar wie hier zijn postcode
-                        intypt wil weten wat hij betaalt — en voor een particulier
-                        scheelt dat 21%.
-                      */}
-                      <span className="pczp">
-                        {leverzone.zone.tarief === 0 ? (
-                          <>
-                            Levering, plaatsing en ophaling <b>inbegrepen</b>
-                            <span className="pcznoot">{GRATIS_LEVERING_VOETNOOT}</span>
-                          </>
-                        ) : (
-                          <>
-                            Transportvergoeding <b>{euro(withVat(leverzone.zone.tarief ?? 0))}</b>{" "}
-                            incl. btw <span className="excl">({euro(leverzone.zone.tarief ?? 0)}{" "}
-                            excl. btw)</span> — levering en ophaling samen
-                          </>
-                        )}
-                      </span>
+                  {customer.post.length === 4 && leverzone && leverbaar && (
+                    <div className="pcz ja">
+                      <span className="pczd" />
+                      <div>
+                        <b>
+                          {leverzone.zone.tarief === 0
+                            ? "Gratis levering*"
+                            : "Levering met transportvergoeding"}
+                        </b>
+                        <small>
+                          {leverzone.zone.tarief === 0
+                            ? "Levering, plaatsing en ophaling zijn inbegrepen. U kiest zelf uw leverdag in de agenda."
+                            : "Plaatsing en ophaling blijven inbegrepen. Voor de rit heen en de ophaling terug komt er één vaste vergoeding bij. U kiest zelf uw leverdag in de agenda."}
+                        </small>
+                        {/*
+                          Het bedrag incl. btw staat vooraan en niet als voetnoot.
+                          De catalogus rekent excl. btw, maar wie hier zijn postcode
+                          intypt wil weten wat hij betaalt — en voor een particulier
+                          scheelt dat 21%.
+                        */}
+                        <span className="pczp">
+                          {leverzone.zone.tarief === 0 ? (
+                            <>
+                              Levering, plaatsing en ophaling <b>inbegrepen</b>
+                              <span className="pcznoot">{GRATIS_LEVERING_VOETNOOT}</span>
+                            </>
+                          ) : (
+                            <>
+                              Transportvergoeding <b>{euro(withVat(leverzone.zone.tarief ?? 0))}</b>{" "}
+                              incl. btw <span className="excl">({euro(leverzone.zone.tarief ?? 0)}{" "}
+                              excl. btw)</span> — levering en ophaling samen
+                            </>
+                          )}
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                )}
+                  )}
 
-                {/*
-                  Boven 200 km rijden we niet zelf: een kostendekkend tarief landt
-                  daar rond € 400 en dat verkoopt niemand. Het afhaalpunt is daar
-                  het eerlijke aanbod, dus dat zegt dit blok ook.
-                */}
-                {customer.post.length === 4 && offerte && leverzone && (
-                  <div className="pcz offerte">
-                    <span className="pczd" />
-                    <div>
-                      <b>Levering met transportprijs op maat</b>
-                      <small>
-                        Plaatsing en ophaling blijven inbegrepen. De vervoerskost naar postcode{" "}
-                        {leverzone.postcode} maken wij per order: zo ver loopt ze te veel uiteen voor
-                        één vast bedrag.
-                      </small>
-                      <span className="pczp">
-                        <b>Stel uw pakket gewoon verder samen.</b> U ziet de volledige huurprijs; het
-                        transport staat er apart bij. Op het einde laat u uw gegevens achter en
-                        bezorgen wij u binnen één werkdag een vaste prijs. Afhalen in Aartselaar kan
-                        ook — <Link to="/verhuur/afhalen">bekijk de afhaalprijzen</Link>.
-                      </span>
+                  {/*
+                    Boven 200 km rijden we niet zelf: een kostendekkend tarief landt
+                    daar rond € 400 en dat verkoopt niemand. Het afhaalpunt is daar
+                    het eerlijke aanbod, dus dat zegt dit blok ook.
+                  */}
+                  {customer.post.length === 4 && offerte && leverzone && (
+                    <div className="pcz offerte">
+                      <span className="pczd" />
+                      <div>
+                        <b>Levering met transportprijs op maat</b>
+                        <small>
+                          Plaatsing en ophaling blijven inbegrepen. De vervoerskost naar postcode{" "}
+                          {leverzone.postcode} maken wij per order: zo ver loopt ze te veel uiteen voor
+                          één vast bedrag.
+                        </small>
+                        <span className="pczp">
+                          <b>Stel uw pakket gewoon verder samen.</b> U ziet de volledige huurprijs; het
+                          transport staat er apart bij. Op het einde laat u uw gegevens achter en
+                          bezorgen wij u binnen één werkdag een vaste prijs. Afhalen in Aartselaar kan
+                          ook — <Link to="/verhuur/afhalen">bekijk de afhaalprijzen</Link>.
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                )}
+                  )}
 
-                {customer.post.length === 4 && !leverzone && (
-                  <div className="pcz nee">
-                    <span className="pczd" />
-                    <div>
-                      <b>Deze postcode kennen wij niet</b>
-                      <small>
-                        Controleer of het land klopt — een Belgische en een Nederlandse postcode van
-                        vier cijfers kunnen op elkaar lijken.
-                      </small>
+                  {customer.post.length === 4 && !leverzone && (
+                    <div className="pcz nee">
+                      <span className="pczd" />
+                      <div>
+                        <b>Deze postcode kennen wij niet</b>
+                        <small>
+                          Controleer of het land klopt — een Belgische en een Nederlandse postcode van
+                          vier cijfers kunnen op elkaar lijken.
+                        </small>
+                      </div>
                     </div>
-                  </div>
-                )}
-              </div>
+                  )}
+                </div>
+              )}
 
-              <div className="blk">
+              {/*
+                De dekking stond tot 04-12-2026 op een eigen eerste stap. Met de
+                werfvraag weg bleef daar één keuzerij over, en een stap die
+                niets anders vraagt leest als een tussenscherm. Ze staat nu
+                boven de extra's, compacter gezet — zie `.dek-klein` in
+                verhuur-fixes.css.
+              */}
+              <div className="blk dek-klein">
                 <div className="blkh">
                   <h2>{t.dekkingKop}</h2>
                 </div>
                 <p className="bsub">{t.dekkingSub}</p>
-                <div className="cvs">
+                <div className="cvs klein">
                   {cover_.map((c) => (
                     <div
                       key={c.k}
@@ -1151,12 +1166,11 @@ const VerhuurBoekingPage = () => {
                         ))}
                       </ul>
                       {/*
-                        De knop koos vroeger alleen de dekking en bleef dan staan
-                        — op mobiel stond "Verder naar extra's" pas ná de drie
-                        kaarten én de samenvatting, dus wie op "Selecteer" duwde
-                        zag "Gekozen" verschijnen en dacht dat de wizard vastzat.
-                        De knop kiest nu én schuift meteen door naar stap 2; het
-                        kaartlichaam blijft louter selecteren, zodat vergelijken kan.
+                        De knop selecteert, meer niet. Hij schoof vroeger meteen
+                        door naar de extra's, maar die staan nu ónder de dekking
+                        in dezelfde stap: doorschuiven zou de halve stap
+                        overslaan. Het kaartlichaam selecteert ook, zodat
+                        vergelijken kan.
                       */}
                       <button
                         className="cvpick"
@@ -1164,7 +1178,6 @@ const VerhuurBoekingPage = () => {
                         onClick={(e) => {
                           e.stopPropagation();
                           setCover(c.k);
-                          naarStap2();
                         }}
                       >
                         {c.k === cover ? t.gekozen : t.selecteer}
@@ -1173,19 +1186,7 @@ const VerhuurBoekingPage = () => {
                   ))}
                 </div>
               </div>
-              <div className="fnav">
-                <Link className="btn btn-o" to={lp(`/verhuur/pakket?${configToQuery(config)}${extraNaarQuery(dev)}`)}>
-                  {t.terugNaarPakket}
-                </Link>
-                <button className="btn btn-d" type="button" onClick={() => naarStap2()}>
-                  {t.verderExtras}
-                  <ArrowRightIcon />
-                </button>
-              </div>
-            </div>
 
-            {/* STAP 2 — extra's */}
-            <div className={`pane${step === 2 ? " on" : ""}`}>
               <div className="blk">
                 <div className="blkh">
                   <h2>{t.extrasKop}</h2>
@@ -1385,49 +1386,11 @@ const VerhuurBoekingPage = () => {
               </div>
               )}
 
-              <div className="blk">
-                <div className="blkh">
-                  <h2>{t.extraToestellenKop}</h2>
-                </div>
-                <p className="bsub">{t.extraToestellenSub}</p>
-                <div>
-                  {DEVICE_KEYS.map((k) => (
-                    <div className="ex" key={k}>
-                      <span className="exi toestel-foto">
-                        <img src={DEVICE_PHOTOS[k]} alt={cat_[k].name} loading="lazy" decoding="async" />
-                      </span>
-                      <span className="ext">
-                        <b>{cat_[k].name}</b>
-                        <small>{cat_[k].sub}</small>
-                      </span>
-                      <span className="exp">
-                        {eur(CAT[k].w2)}
-                        <small>{t.per2Weken}</small>
-                      </span>
-                      <span className="stp">
-                        <button
-                          type="button"
-                          aria-label={t.eenMinder}
-                          onClick={() => bump(k, -1)}
-                          disabled={dev[k] === 0}
-                        >
-                          −
-                        </button>
-                        <span>{basisAantallen[k] + dev[k]}</span>
-                        <button type="button" aria-label={t.eenMeer} onClick={() => bump(k, 1)}>
-                          +
-                        </button>
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
               <div className="fnav">
-                <button className="btn btn-o" type="button" onClick={() => goTo(1)}>
-                  {t.terug}
-                </button>
-                <button className="btn btn-d" type="button" onClick={() => goTo(3)}>
+                <Link className="btn btn-o" to={lp(`/verhuur/pakket?${configToQuery(config)}${extraNaarQuery(dev)}`)}>
+                  {t.terugNaarPakket}
+                </Link>
+                <button className="btn btn-d" type="button" onClick={() => naarDatum()}>
                   {t.verderDatum}
                   <ArrowRightIcon />
                 </button>
@@ -1435,20 +1398,7 @@ const VerhuurBoekingPage = () => {
             </div>
 
             {/* STAP 3 — levering en datum */}
-            <div className={`pane${step === 3 ? " on" : ""}`}>
-              <div className="blk">
-                <div className="blkh">
-                  <h2>{t.leveringKop}</h2>
-                </div>
-                {/*
-                  Geen keuzekaart meer: er staat maar één leverwijze in `DELIVERY`,
-                  en een radioknop die niets te kiezen heeft leest als een vraag die
-                  er geen is. Wat hij vertelde (ophaling inbegrepen, transport buiten
-                  de regio) staat al bij de leverplaats in stap 1.
-                */}
-                <p className="bsub">{t.leveringSub(lp)}</p>
-              </div>
-
+            <div className={`pane${step === STEP_DATE ? " on" : ""}`}>
               <div className="blk">
                 <div className="blkh">
                   <h2>{t.leverdatumKop}</h2>
@@ -1516,23 +1466,19 @@ const VerhuurBoekingPage = () => {
                   </div>
                 )}
 
-                {start && end && !dateBlocked && (
+                {/*
+                  De zin "wij brengen alles mee, plaatsen het en halen het na X
+                  dagen weer op" stond hier het pakket te herhalen: levering,
+                  plaatsing en ophaling staan al als "inbegrepen" in de
+                  samenvatting ernaast. Wat blijft is de waarschuwing die iets
+                  nieuws zegt — dat de gekozen termijn korter is dan de
+                  berekende droogtijd.
+                */}
+                {start && end && !dateBlocked && tooShort && (
                   <div className="plan">
-                    <CalendarCheckIcon />
+                    <WarnIcon />
                     <div className="pt2">
-                      {t.planning({
-                        start: datumLang(start),
-                        slot,
-                        dagen: rentalDays,
-                        einde: datumLang(end),
-                        droogtijd: days,
-                      })}
-                      {tooShort && (
-                        <span className="pw">
-                          <WarnIcon />
-                          {t.teKort}
-                        </span>
-                      )}
+                      <span className="pw">{t.teKort}</span>
                     </div>
                   </div>
                 )}
@@ -1551,24 +1497,28 @@ const VerhuurBoekingPage = () => {
                     </div>
                   </div>
                   <div className="fld">
-                    <span className="fldl" id="dEndSlot">{t.tijdslotOphaling}</span>
-                    <div className="vast" aria-labelledby="dEndSlot">
-                      <b>{slot}</b>
-                      <small>{t.zelfdeSlot}</small>
-                    </div>
+                    <label htmlFor="dEndSlot">{t.tijdslotOphaling}</label>
+                    <select id="dEndSlot" value={endSlot} onChange={(e) => setEndSlot(e.target.value)}>
+                      {SLOTS.map((sl) => (
+                        <option key={sl.k} value={sl.k}>
+                          {sl.laat ? t.tijdslotLaatOptie(sl.k) : sl.k}
+                        </option>
+                      ))}
+                    </select>
+                    {LATE_SLOTS.includes(endSlot) && <small className="fldn">{t.tijdslotLaatNoot}</small>}
                   </div>
                 </div>
               </div>
 
               <div className="fnav">
-                <button className="btn btn-o" type="button" onClick={() => goTo(2)}>
+                <button className="btn btn-o" type="button" onClick={() => goTo(STEP_OPTIONS)}>
                   {t.terug}
                 </button>
                 <button
                   className="btn btn-d"
                   type="button"
                   disabled={nextBlocked !== null}
-                  onClick={() => goTo(4)}
+                  onClick={() => goTo(STEP_DETAILS)}
                 >
                   {nextBlocked === "laden" ? t.beschikbaarheidLaden : t.verderGegevens}
                   <ArrowRightIcon />
@@ -1577,7 +1527,7 @@ const VerhuurBoekingPage = () => {
             </div>
 
             {/* STAP 4 — gegevens, of de bevestiging van een transportofferte */}
-            <div className={`pane${step === 4 ? " on" : ""}`}>
+            <div className={`pane${step === STEP_DETAILS ? " on" : ""}`}>
               {offerteVerstuurd && leverzone ? (
                 /*
                   De aanvraag is binnen. Geen aparte stap hiervoor: die zou langs
@@ -1853,7 +1803,7 @@ const VerhuurBoekingPage = () => {
                 {payError && <p className="perr">{payError}</p>}
               </div>
               <div className="fnav">
-                <button className="btn btn-o" type="button" onClick={() => goTo(3)}>
+                <button className="btn btn-o" type="button" onClick={() => goTo(STEP_DATE)}>
                   {t.terug}
                 </button>
                 {offerte ? (
@@ -2192,20 +2142,12 @@ const VerhuurBoekingPage = () => {
               </div>
               <div className="sf">
                 {/*
-                  Niet tijdens de controle na het betalen: een "Verder"-knop
-                  naast een afgeronde betaling nodigt uit tot een tweede ronde
-                  door de wizard.
+                  Geen tweede "Verder" hier. Elke stap heeft die knop al in zijn
+                  eigen voet, en twee knoppen met dezelfde tekst — één in de
+                  zwarte samenvatting, één onder de vraag — lieten de bezoeker
+                  kiezen welke "de echte" was (keuze Brent, 04-12-2026). De
+                  samenvatting telt op; doorgaan doe je onder de stap.
                 */}
-                {step >= 1 && step < 4 && (
-                  <button
-                    className="btn btn-r"
-                    type="button"
-                    disabled={nextBlocked !== null}
-                    onClick={() => (step === 1 ? naarStap2() : goTo(step + 1))}
-                  >
-                    {nextBlocked === "laden" ? t.beschikbaarheidLaden : t.volgende[step] ?? t.verder}
-                  </button>
-                )}
                 {/* "Geen voorschot" stond hier naast een betaalstap die om
                     precies dat voorschot vraagt. */}
                 <div className="note">{t.noot}</div>

@@ -6,13 +6,11 @@
  * niets uit, ze zet alleen woorden rond wat de pagina al berekende.
  */
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
 import type { Copy } from "@/i18n/useTaal";
 import { vertaalPortaal } from "@/data/verhuur.fr";
 import type { Taal } from "@/i18n/taal";
 
 export interface BoekingTeksten {
-  volgende: Record<number, string>;
   verder: string;
   beschikbaarheidLaden: string;
   geannuleerd: string;
@@ -30,7 +28,6 @@ export interface BoekingTeksten {
   gekozen: string;
   selecteer: string;
   terugNaarPakket: string;
-  verderExtras: string;
   /* Stap 2 */
   extrasKop: string;
   extrasSub: ReactNode;
@@ -73,16 +70,9 @@ export interface BoekingTeksten {
   viaTrap: string;
   viaLadder: string;
   ladderEenmalig: (ladderFee: string) => string;
-  extraToestellenKop: string;
-  extraToestellenSub: string;
-  per2Weken: string;
-  eenMinder: string;
-  eenMeer: string;
   terug: string;
   verderDatum: string;
   /* Stap 3 */
-  leveringKop: string;
-  leveringSub: (lp: (pad: string) => string) => ReactNode;
   leverdatumKop: string;
   leverdatumSub: string;
   leverdatum: string;
@@ -169,12 +159,6 @@ export interface BoekingTeksten {
 }
 
 const nl: BoekingTeksten = {
-  volgende: {
-    1: "Verder naar extra's",
-    2: "Verder naar datum",
-    3: "Verder naar gegevens",
-    4: "Boeking bevestigen",
-  },
   verder: "Verder",
   beschikbaarheidLaden: "Beschikbaarheid nakijken…",
   geannuleerd: "De betaling is geannuleerd. Uw keuzes staan nog klaar.",
@@ -194,7 +178,6 @@ const nl: BoekingTeksten = {
   gekozen: "Gekozen",
   selecteer: "Selecteer",
   terugNaarPakket: "Terug naar het pakket",
-  verderExtras: "Verder naar extra's",
 
   extrasKop: "Standaard inbegrepen & extra zekerheid",
   extrasSub: (
@@ -354,26 +337,8 @@ const nl: BoekingTeksten = {
   viaTrap: "Via de trap",
   viaLadder: "Via een ladder",
   ladderEenmalig: (ladderFee) => `+ ${ladderFee} eenmalig`,
-  extraToestellenKop: "Uw pakket",
-  extraToestellenSub:
-    "Meer capaciteit betekent kortere droogtijd. Onze technicus bekijkt het bij levering en u betaalt enkel wat u gebruikt.",
-  per2Weken: "per 2 weken",
-  eenMinder: "Eén minder",
-  eenMeer: "Eén meer",
   terug: "Terug",
   verderDatum: "Verder naar datum",
-
-  leveringKop: "Levering & installatie",
-  leveringSub: (lp) => (
-    <>
-      Pakketten worden altijd door ons geleverd, geplaatst en afgesteld, alleen zo kunnen wij de 100%
-      droog-garantie waarmaken. Zelf afhalen kan enkel bij{" "}
-      <Link to={lp("/verhuur/afhalen")} style={{ color: "var(--red)", fontWeight: 600 }}>
-        losse toestellen
-      </Link>
-      , tegen een lagere afhaalprijs.
-    </>
-  ),
   leverdatumKop: "Kies uw leverdatum",
   leverdatumSub:
     "Kies een dag in onze agenda. Op basis van de droogtijd van dit pakket plannen wij de ophaling automatisch mee in, u hoeft daar niets voor te doen.",
@@ -494,12 +459,6 @@ const nl: BoekingTeksten = {
 };
 
 const fr: BoekingTeksten = {
-  volgende: {
-    1: "Continuer vers les extras",
-    2: "Continuer vers la date",
-    3: "Continuer vers vos coordonnées",
-    4: "Confirmer la réservation",
-  },
   verder: "Continuer",
   beschikbaarheidLaden: "Vérification des disponibilités…",
   geannuleerd: "Le paiement a été annulé. Vos choix sont toujours enregistrés.",
@@ -519,7 +478,6 @@ const fr: BoekingTeksten = {
   gekozen: "Choisi",
   selecteer: "Choisir",
   terugNaarPakket: "Retour au pack",
-  verderExtras: "Continuer vers les extras",
 
   extrasKop: "Inclus d'office & sécurité supplémentaire",
   extrasSub: (
@@ -678,26 +636,8 @@ const fr: BoekingTeksten = {
   viaTrap: "Par l'escalier",
   viaLadder: "Par une échelle",
   ladderEenmalig: (ladderFee) => `+ ${ladderFee} une seule fois`,
-  extraToestellenKop: "Votre forfait",
-  extraToestellenSub:
-    "Plus de capacité, c'est un séchage plus court. Notre technicien évalue la situation à la livraison et vous ne payez que ce que vous utilisez.",
-  per2Weken: "par 2 semaines",
-  eenMinder: "Un de moins",
-  eenMeer: "Un de plus",
   terug: "Retour",
   verderDatum: "Continuer vers la date",
-
-  leveringKop: "Livraison & installation",
-  leveringSub: (lp) => (
-    <>
-      Les packs sont toujours livrés, installés et réglés par nos soins : c'est la seule façon de tenir
-      notre garantie 100 % sec. L'enlèvement par vos soins n'est possible que pour les{" "}
-      <Link to={lp("/verhuur/afhalen")} style={{ color: "var(--red)", fontWeight: 600 }}>
-        appareils à l'unité
-      </Link>
-      , à un tarif d'enlèvement plus bas.
-    </>
-  ),
   leverdatumKop: "Choisissez votre date de livraison",
   leverdatumSub:
     "Choisissez un jour dans notre agenda. Sur la base du temps de séchage de ce pack, nous planifions automatiquement l'enlèvement : vous n'avez rien à faire.",
@@ -819,12 +759,6 @@ const fr: BoekingTeksten = {
 };
 
 const en: BoekingTeksten = {
-  volgende: {
-    1: "Continue to extras",
-    2: "Continue to date",
-    3: "Continue to your details",
-    4: "Confirm booking",
-  },
   verder: "Continue",
   beschikbaarheidLaden: "Checking availability…",
   geannuleerd: "The payment was cancelled. Your choices are still saved.",
@@ -844,7 +778,6 @@ const en: BoekingTeksten = {
   gekozen: "Selected",
   selecteer: "Select",
   terugNaarPakket: "Back to the package",
-  verderExtras: "Continue to extras",
 
   extrasKop: "Included as standard & extra peace of mind",
   extrasSub: (
@@ -1003,26 +936,8 @@ const en: BoekingTeksten = {
   viaTrap: "By the stairs",
   viaLadder: "By ladder",
   ladderEenmalig: (ladderFee) => `+ ${ladderFee} one-off`,
-  extraToestellenKop: "Your package",
-  extraToestellenSub:
-    "More capacity means a shorter drying time. Our technician assesses it at delivery and you only pay for what you use.",
-  per2Weken: "per 2 weeks",
-  eenMinder: "One fewer",
-  eenMeer: "One more",
   terug: "Back",
   verderDatum: "Continue to date",
-
-  leveringKop: "Delivery & installation",
-  leveringSub: (lp) => (
-    <>
-      Packages are always delivered, installed and set up by us; that is the only way we can honour
-      the 100% drying guarantee. Collecting it yourself is only possible for{" "}
-      <Link to={lp("/verhuur/afhalen")} style={{ color: "var(--red)", fontWeight: 600 }}>
-        individual units
-      </Link>
-      , at a lower collection price.
-    </>
-  ),
   leverdatumKop: "Choose your delivery date",
   leverdatumSub:
     "Choose a day in our diary. Based on the drying time of this package, we automatically schedule the collection too; you don't need to do anything.",

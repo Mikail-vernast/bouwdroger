@@ -50,12 +50,14 @@ describe("funnelArgs", () => {
 
 describe("boekingStep", () => {
   it("nummert de boekingsstappen na de calculator en het pakket", () => {
-    expect(boekingStep(1)).toEqual({ index: 11, key: "Dekking" });
-    expect(boekingStep(5)).toEqual({ index: 15, key: "Betaling" });
+    // Index 11 was de dekkingsstap; die is in de extra's opgegaan, dus de
+    // eerste stap van de wizard begint nu bij 12 en de rest blijft staan.
+    expect(boekingStep(1)).toEqual({ index: 12, key: "Extra's" });
+    expect(boekingStep(4)).toEqual({ index: 15, key: "Betaling" });
   });
 
   it("de bevestiging en de controlestand zijn geen stap", () => {
-    expect(boekingStep(6)).toBeNull();
+    expect(boekingStep(5)).toBeNull();
     expect(boekingStep(0)).toBeNull();
   });
 });
