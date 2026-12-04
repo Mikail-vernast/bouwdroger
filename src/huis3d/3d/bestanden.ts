@@ -75,11 +75,12 @@ export function heeftStraat(woning: string): woning is StraatWoning {
  * building around it follows the top of the unit, appartement-b90-l2-achter.webp.
  */
 /** A building period other than 1950–1990 has its own street, with neighbours of that time: -voor1950, -na1990. */
-export function straatBeelden(woning: StraatWoning, breedte: number, maat: StraatMaat, lagen = 1, periode: Periode = "1950-1990"): [string, string] {
+/** `doorsnede` 1|2: the same street with the neighbours cut at that storey's ceiling (straat.py SNEDE). */
+export function straatBeelden(woning: StraatWoning, breedte: number, maat: StraatMaat, lagen = 1, periode: Periode = "1950-1990", doorsnede = 0): [string, string] {
   const s = maat === "groot" ? "" : `-${maat}`;
   const l = woning === "appartement" ? `-l${Math.min(2, Math.max(1, Math.round(lagen)))}` : "";
   const p = periode === "1950-1990" || woning === "appartement" ? "" : `-${periode}`;
-  const b = `${woning}-b${Math.round(breedte * 10)}${l}${p}`;
+  const b = `${woning}-b${Math.round(breedte * 10)}${l}${p}${doorsnede ? `-snede${doorsnede}` : ""}`;
   // De scherpe maten zijn AVIF: de helft van de bytes van WebP voor dit gras en deze hagen.
   // De mini blijft WebP, die elke browser leest: een browser zonder AVIF (Safari < 16.4)
   // houdt zo de mini-straat, want Straat3D valt erop terug als het scherpe paar mislukt.
@@ -154,6 +155,20 @@ export function naRust(fn: () => void, wacht = 1200): () => void {
     window.clearTimeout(t);
     if (idle && typeof window.cancelIdleCallback === "function") window.cancelIdleCallback(idle);
   };
+}
+
+const gewarmd = new Set<string>();
+/**
+ * Fetch pictures into the HTTP cache in the background, at low priority and without a preload
+ * link (Chrome warns about a preload left unused for a while). The street decodes them itself,
+ * off the main thread (straat.tsx, laadScherp).
+ */
+export function warm(urls: readonly string[]): void {
+  for (const src of urls) {
+    if (gewarmd.has(src)) continue;
+    gewarmd.add(src);
+    fetch(src, { priority: "low" } as RequestInit).catch(() => gewarmd.delete(src));
+  }
 }
 
 export function voorlaad(urls: readonly string[], als: "image" | "fetch" = "fetch"): void {

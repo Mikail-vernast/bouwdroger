@@ -38,6 +38,11 @@ export interface IsoHouseProps {
   breedte?: number;
   /** Building period: roof pitch, facade, joinery, front windows and the street (periode.ts). */
   periode?: Periode;
+  /**
+   * Streets the visitor may pick next (another type or width), decoded ahead in the background so
+   * a switch does not wait for its picture. The other periods of the shown street come by themselves.
+   */
+  straatVooraf?: ReadonlyArray<{ woning: Woning; breedte: number }>;
   verdiepingen: number;
   dak: Dak;
   kamers: Kamer[];
