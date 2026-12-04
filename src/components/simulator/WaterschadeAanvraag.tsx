@@ -87,7 +87,7 @@ const LEEG: Antwoorden = {
   opmerking: "",
 };
 
-/** Foto's bij de oorzaken; "anders" heeft er geen en staat als link onder de kaarten. */
+/** Foto's bij de oorzaken. "anders" blijft in het type voor oude antwoorden, maar is geen keuze meer. */
 const OORZAAK_FOTO: Record<Exclude<Keuze["oorzaak"], "anders">, string> = {
   lek: "/simulator/ws-lek.webp",
   overstroming: "/simulator/ws-overstroming.webp",
@@ -313,21 +313,22 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
         {scherm === 0 && (
           <>
             <h2>{t.s0Kop}</h2>
-            <div className="ds-wskeuze">
-              <div className="ds-wsfotos" role="radiogroup" aria-label={t.s0Kop}>
-                {(Object.keys(OORZAAK_FOTO) as (keyof typeof OORZAAK_FOTO)[]).map((k) => (
-                  <button key={k} type="button" role="radio" aria-checked={a.oorzaak === k} className={`ds-wsfoto${a.oorzaak === k ? " on" : ""}`} onClick={() => kiesOorzaak(k)}>
-                    <img src={OORZAAK_FOTO[k]} alt="" loading="lazy" decoding="async" />
-                    <span>
-                      <b>{t.oorzaken[k]}</b>
-                      <small>{t.oorzaakSub[k]}</small>
-                    </span>
-                  </button>
-                ))}
-              </div>
-              <button type="button" role="radio" aria-checked={a.oorzaak === "anders"} className={`ds-wsanders${a.oorzaak === "anders" ? " on" : ""}`} onClick={() => kiesOorzaak("anders")}>
-                {t.andersLink}
-              </button>
+            {/*
+              One full photo per cause with its name on it, and a ring that turns into a green
+              tick when picked — the house-type cards of the drying simulator. "Iets anders"
+              is gone (04-12-2026): it led nowhere, and the four causes cover what we dry.
+            */}
+            <div className="ds-wsfotos" role="radiogroup" aria-label={t.s0Kop}>
+              {(Object.keys(OORZAAK_FOTO) as (keyof typeof OORZAAK_FOTO)[]).map((k) => (
+                <button key={k} type="button" role="radio" aria-checked={a.oorzaak === k} className={`ds-wsfoto${a.oorzaak === k ? " on" : ""}`} onClick={() => kiesOorzaak(k)}>
+                  <img src={OORZAAK_FOTO[k]} alt="" loading="lazy" decoding="async" />
+                  <span className="ds-wsfoto-t">
+                    <b>{t.oorzaken[k]}</b>
+                    <small>{t.oorzaakSub[k]}</small>
+                  </span>
+                  <i className="ds-wsfoto-bol" aria-hidden="true" />
+                </button>
+              ))}
             </div>
           </>
         )}

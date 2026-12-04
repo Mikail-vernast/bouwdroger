@@ -66,7 +66,6 @@ export interface WaterschadeCopy {
   s0Kop: string;
   oorzaken: Record<Keuze["oorzaak"], string>;
   oorzaakSub: Record<Keuze["oorzaak"], string>;
-  andersLink: string;
   waterStaatVraag: string;
   waterStaatTip: string;
   /** One line under Ja/Nee on the standing-water cards. */
@@ -193,7 +192,6 @@ export const COPY: Copy<WaterschadeCopy> = {
     s0Kop: "Wat is er gebeurd?",
     oorzaken: { lek: "Lek of leiding", overstroming: "Overstroming", dak: "Dak of regen", bluswater: "Bluswater", anders: "Iets anders" },
     oorzaakSub: { lek: "Badkamer, buis, boiler", overstroming: "Kelder of grondwater", dak: "Via dak of gevel", bluswater: "Na een brand", anders: "Vertel het ons straks" },
-    andersLink: "Iets anders gebeurd? →",
     waterStaatVraag: "Staat er nog water?",
     waterStaatSub: { ja: "Een plas of een laag water", nee: "Weggezogen of opgedroogd" },
     waterStaatTip: "Dan brengen we ook een waterzuiger of pomp mee: eerst het water weg, dan drogen.",
@@ -302,7 +300,6 @@ export const COPY: Copy<WaterschadeCopy> = {
     s0Kop: "Que s'est-il passé ?",
     oorzaken: { lek: "Fuite ou conduite", overstroming: "Inondation", dak: "Toit ou pluie", bluswater: "Eau d'extinction", anders: "Autre chose" },
     oorzaakSub: { lek: "Salle de bain, tuyau, boiler", overstroming: "Cave ou nappe phréatique", dak: "Par le toit ou la façade", bluswater: "Après un incendie", anders: "Expliquez-le-nous ensuite" },
-    andersLink: "Autre chose ? →",
     waterStaatVraag: "Y a-t-il encore de l'eau ?",
     waterStaatSub: { ja: "Une flaque ou une couche d'eau", nee: "Aspirée ou séchée" },
     waterStaatTip: "Nous apportons alors aussi un aspirateur à eau ou une pompe : d'abord évacuer l'eau, ensuite sécher.",
@@ -411,7 +408,6 @@ export const COPY: Copy<WaterschadeCopy> = {
     s0Kop: "What happened?",
     oorzaken: { lek: "Leak or pipe", overstroming: "Flooding", dak: "Roof or rain", bluswater: "Firefighting water", anders: "Something else" },
     oorzaakSub: { lek: "Bathroom, pipe, boiler", overstroming: "Basement or groundwater", dak: "Through roof or wall", bluswater: "After a fire", anders: "Tell us later on" },
-    andersLink: "Something else? →",
     waterStaatVraag: "Is there still standing water?",
     waterStaatSub: { ja: "A puddle or a layer of water", nee: "Vacuumed up or dried" },
     waterStaatTip: "Then we also bring a water vacuum or pump: first the water out, then drying.",

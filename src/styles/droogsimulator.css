@@ -2523,30 +2523,42 @@
 .ds-foot .ds-next,.ds-foot:has(.ds-bar) .ds-next{padding:10px 18px;font-size:14px}
 @media (max-width:899px){.ds-foot .ds-next,.ds-foot:has(.ds-bar) .ds-next{padding:9px 15px;font-size:13.5px}}
 
-/* Wat is er gebeurd? — exact de woningkaart van het herontwerp: foto boven, een voetje in
-   gebroken wit met de naam, het vinkje pas als er gekozen is. Desktop onder elkaar en
-   samen de hoogte van het paneel; gsm 2x2, zodat de hele foto erop staat. */
-.ds-wskeuze{flex:1;min-height:0;display:flex;flex-direction:column}
-.ds-wsfotos{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(4,minmax(0,1fr));gap:10px}
-.ds-sim .ds-wsfoto{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;overflow:hidden;padding:0;border:0;border-radius:16px;background:#fff;color:var(--ink);text-align:left;cursor:pointer;
-  box-shadow:0 0 0 1px #ece3e1,0 10px 24px -20px rgba(60,0,10,.6);transition:box-shadow .15s,transform .15s}
-.ds-sim .ds-wsfoto:hover{box-shadow:0 0 0 1px #e0d2cf,0 14px 28px -18px rgba(60,0,10,.5)}
-.ds-wsfoto img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center 50%}
-.ds-wsfoto span{display:block;padding:10px 13px 12px;background:var(--p-vlak)}
-.ds-wsfoto b{display:block;font-size:15px;font-weight:800;color:var(--ink)}
-/* Alleen de naam, zoals de woningkaart: het bijschrift staat in de markup maar niet in beeld. */
-.ds-wsfoto small{display:none}
+/* Wat is er gebeurd? — zoals de woningkaarten (04-12-2026): de foto vult de hele kaart,
+   de naam staat er in wit op, met een donkere waas links zodat hij leesbaar blijft op elke
+   foto. Rechtsonder een open bolletje dat zegt "kies mij"; gekozen wordt het groen met een
+   vinkje en krijgt de kaart een groene rand. Desktop en gsm: onder elkaar, samen de hoogte
+   van het paneel, met een ondergrens zodat een kaart nooit een strookje wordt. */
+.ds-wsfotos{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(96px,1fr);gap:10px}
+.ds-sim .ds-wsfoto{position:relative;display:block;min-height:0;overflow:hidden;isolation:isolate;padding:0;border:0;border-radius:18px;background:#2a1a17;color:#fff;text-align:left;cursor:pointer;
+  box-shadow:0 10px 24px -18px rgba(40,0,8,.7);transition:box-shadow .18s,transform .18s}
+.ds-wsfoto img{position:absolute;inset:0;z-index:-2;display:block;width:100%;height:100%;object-fit:cover;object-position:center 55%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.ds-wsfoto::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(18,8,6,.72) 0%,rgba(18,8,6,.38) 42%,rgba(18,8,6,0) 70%),linear-gradient(0deg,rgba(18,8,6,.35),rgba(18,8,6,0) 45%)}
+.ds-wsfoto-t{position:absolute;left:clamp(14px,2.2vw,22px);bottom:clamp(12px,2vw,18px);right:64px;display:flex;flex-direction:column;gap:3px;text-shadow:0 1px 12px rgba(0,0,0,.45)}
+.ds-wsfoto-t b{font-size:clamp(19px,2.1vw,24px);font-weight:800;line-height:1.05;letter-spacing:-.01em;color:#fff}
+.ds-wsfoto-t small{display:block;font-size:13.5px;font-weight:500;line-height:1.25;color:rgba(255,255,255,.88)}
+.ds-wsfoto-bol{position:absolute;right:clamp(12px,1.8vw,18px);bottom:clamp(12px,1.8vw,18px);width:30px;height:30px;border-radius:50%;box-sizing:border-box;
+  border:2.5px solid rgba(255,255,255,.92);background:rgba(255,255,255,.08) center/14px no-repeat;box-shadow:0 2px 10px rgba(0,0,0,.25);transition:background-color .18s,border-color .18s,transform .18s}
+@media (hover:hover){
+  .ds-sim .ds-wsfoto:hover{box-shadow:0 14px 30px -16px rgba(40,0,8,.75)}
+  .ds-wsfoto:hover img{transform:scale(1.035)}
+  .ds-wsfoto:hover .ds-wsfoto-bol{background-color:rgba(255,255,255,.22)}
+}
+.ds-sim .ds-wsfoto:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+.ds-sim .ds-wsfoto.on{box-shadow:0 0 0 3px var(--ok),0 12px 26px -14px rgba(19,143,85,.6)}
+.ds-wsfoto.on .ds-wsfoto-bol{border-color:#fff;transform:scale(1.06);
+  background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5'/%3E%3C/svg%3E") center/14px no-repeat}
 /* De eerste vraag begint wat lager, zoals stap 1 van de droogsimulator. */
 @media (min-width:900px){.ds-body.ds-ws:has(.ds-wsfotos){padding-top:clamp(8px,3.5dvh,40px)}}
-.ds-sim .ds-wsfoto.on{box-shadow:0 0 0 2px var(--ok),0 8px 20px -14px rgba(19,143,85,.55)}
-.ds-wsfoto.on::after{content:"";position:absolute;z-index:2;top:10px;right:10px;width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-sizing:border-box;box-shadow:none;
-  background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5'/%3E%3C/svg%3E") center/12px no-repeat}
 @media (max-width:899px){
-  .ds-wsfotos{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:8px}
-  .ds-wsfoto span{padding:7px 10px 9px}
-  .ds-wsfoto b{font-size:13.5px;line-height:1.15}
-  .ds-wsfoto.on::after{top:8px;right:8px;width:19px;height:19px}
+  .ds-wsfotos{grid-auto-rows:minmax(72px,1fr);gap:8px}
+  .ds-sim .ds-wsfoto{border-radius:16px}
+  .ds-wsfoto-t{right:52px}
+  .ds-wsfoto-t b{font-size:19px}
+  .ds-wsfoto-t small{font-size:12.5px}
+  .ds-wsfoto-bol{width:26px;height:26px;border-width:2px}
 }
+@media (prefers-reduced-motion:reduce){.ds-wsfoto img,.ds-wsfoto-bol{transition:none}.ds-wsfoto:hover img{transform:none}}
 
 /* ═════ Waar is het nat? — rijen met een pictogram (ontwerp B1, 01-12-2026) ═════
    Eén vraag per scherm. Elke keuze is een witte rij zoals de woningkaart: een pictogram
