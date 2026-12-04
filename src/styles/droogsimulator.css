@@ -2558,10 +2558,15 @@
      de rest.
      Het paneel is een size-container (de andere stappen krimpen via zijn hoogte), dus 'auto'
      geeft 0: de hoogte is twee kaartrijen + 8px tussenruimte + 117px voor de vraag en de
-     knoppen (gemeten 04-12-2026). */
+     knoppen (gemeten 04-12-2026).
+     Maar het huis mag niet hoger worden dan zijn scène (op gsm ~1,35x de breedte, met marge 1,32, gemeten in de
+     3D): op een lang scherm gaf dat grijze stroken boven en onder het huis. Dan
+     gaat de extra hoogte naar het paneel en worden de kaarten groter. 32px = padding + gap
+     van .ds-main, 24px = zijn zijpadding. */
   .ds-sim{--ws-kaart:clamp(88px,12.5dvh,108px)}
-  .ds-main:has(.ds-wsfotos),.ds-sim[data-stap] .ds-main:has(.ds-wsfotos){grid-template-rows:minmax(0,1fr) calc(2 * var(--ws-kaart) + 125px)}
-  .ds-wsfotos{flex:none;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:var(--ws-kaart);gap:8px}
+  .ds-main:has(.ds-wsfotos),.ds-sim[data-stap] .ds-main:has(.ds-wsfotos){
+    grid-template-rows:minmax(0,1fr) max(calc(2 * var(--ws-kaart) + 125px),calc(100dvh - 32px - 1.32 * (100vw - 24px)))}
+  .ds-wsfotos{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(var(--ws-kaart),1fr);gap:8px}
   .ds-sim .ds-wsfoto{border-radius:16px}
   .ds-wsfoto::before{background:linear-gradient(0deg,rgba(18,8,6,.78) 0%,rgba(18,8,6,.42) 38%,rgba(18,8,6,0) 68%)}
   .ds-wsfoto-t{left:11px;right:11px;bottom:10px;gap:2px}
