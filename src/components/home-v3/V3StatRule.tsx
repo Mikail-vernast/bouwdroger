@@ -7,7 +7,8 @@ import { useCopy, type Copy } from "@/i18n/useTaal";
  * it scrolls into view; the design eases that over 1,3 s and staggers the four
  * blocks 90 ms apart.
  */
-type Stat = { count: string; suffix: string; label: string };
+/** `kort` is het label op gsm, waar de band in een raster van 2×2 staat. */
+type Stat = { count: string; suffix: string; label: string; kort: string };
 
 /*
   Zolang er geen te verantwoorden beoordeling is (zie `REVIEWS` in
@@ -17,40 +18,43 @@ type Stat = { count: string; suffix: string; label: string };
 */
 const COPY = {
   nl: [
-    { count: "450", suffix: "+", label: "Woningen en werven ondersteund" },
-    { count: "24", suffix: "u", label: "Levering én installatie aan huis" },
+    { count: "450", suffix: "+", label: "Woningen en werven ondersteund", kort: "Werven gedroogd" },
+    { count: "24", suffix: "u", label: "Levering én installatie aan huis", kort: "Geleverd & geplaatst" },
     REVIEWS
       ? {
           count: REVIEWS.display,
           suffix: `/${REVIEWS.best}`,
           label: `Gemiddeld op ${REVIEWS.reviewCount} beoordelingen`,
+          kort: `${REVIEWS.reviewCount} reviews`,
         }
-      : { count: "100", suffix: "%", label: "Droog, of u huurt kosteloos verder" },
-    { count: "0", suffix: "€", label: "Voorschot · geen verborgen kosten" },
+      : { count: "100", suffix: "%", label: "Droog, of u huurt kosteloos verder", kort: "Droog-garantie" },
+    { count: "0", suffix: "€", label: "Voorschot · geen verborgen kosten", kort: "Voorschot" },
   ],
   fr: [
-    { count: "450", suffix: "+", label: "Habitations et chantiers accompagnés" },
-    { count: "24", suffix: "h", label: "Livraison et installation à domicile" },
+    { count: "450", suffix: "+", label: "Habitations et chantiers accompagnés", kort: "Chantiers asséchés" },
+    { count: "24", suffix: "h", label: "Livraison et installation à domicile", kort: "Livré & installé" },
     REVIEWS
       ? {
           count: REVIEWS.display,
           suffix: `/${REVIEWS.best}`,
           label: `En moyenne sur ${REVIEWS.reviewCount} avis`,
+          kort: `${REVIEWS.reviewCount} avis`,
         }
-      : { count: "100", suffix: "%", label: "Sec, ou vous continuez à louer sans frais" },
-    { count: "0", suffix: "€", label: "Acompte · aucun frais caché" },
+      : { count: "100", suffix: "%", label: "Sec, ou vous continuez à louer sans frais", kort: "Garantie de séchage" },
+    { count: "0", suffix: "€", label: "Acompte · aucun frais caché", kort: "Acompte" },
   ],
   en: [
-    { count: "450", suffix: "+", label: "Homes and sites supported" },
-    { count: "24", suffix: "h", label: "Delivery and installation at your door" },
+    { count: "450", suffix: "+", label: "Homes and sites supported", kort: "Sites dried" },
+    { count: "24", suffix: "h", label: "Delivery and installation at your door", kort: "Delivered & installed" },
     REVIEWS
       ? {
           count: REVIEWS.display,
           suffix: `/${REVIEWS.best}`,
           label: `Average across ${REVIEWS.reviewCount} reviews`,
+          kort: `${REVIEWS.reviewCount} reviews`,
         }
-      : { count: "100", suffix: "%", label: "Dry, or keep hiring at no extra cost" },
-    { count: "0", suffix: "€", label: "Deposit · no hidden costs" },
+      : { count: "100", suffix: "%", label: "Dry, or keep hiring at no extra cost", kort: "Dry guarantee" },
+    { count: "0", suffix: "€", label: "Deposit · no hidden costs", kort: "Deposit" },
   ],
 } satisfies Copy<Stat[]>;
 
@@ -118,7 +122,10 @@ const V3StatRule = () => {
                 <span data-count={stat.count}>0</span>
                 <em>{stat.suffix}</em>
               </div>
-              <div className="l">{stat.label}</div>
+              <div className="l">
+                <span className="l-lang">{stat.label}</span>
+                <span className="l-kort">{stat.kort}</span>
+              </div>
             </div>
           ))}
         </div>

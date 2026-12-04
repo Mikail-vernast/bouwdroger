@@ -31,6 +31,8 @@ type HeroCopy = {
   reviews: string;
   h1: string;
   intro: string;
+  /** Kortere versie voor gsm: daar duwt de lange intro de knop onder de vouw. */
+  introKort: string;
   cta: string;
   garantie: string;
   alt: string;
@@ -44,9 +46,10 @@ const COPY = {
       { title: "100% droog-garantie*", sub: "Of kosteloos verlengen" },
     ],
     reviews: "Google reviews",
-    h1: "Bouwdroger huren op maat. Drooggarantie inbegrepen.",
+    h1: "100% droog. Anders huurt u gratis verder.*",
     intro:
-      "Geen standaard bouwdroger, maar een compleet droogpakket op maat van uw woning. Digitaal geboekt, energiezuinig gedimensioneerd, professioneel geïnstalleerd en één vaste all-in prijs. Niet droog binnen de berekende periode? Kosteloos verder huren.",
+      "Bouwdroger huren als compleet pakket op maat van uw woning. Eén vaste prijs, levering en installatie inbegrepen. Het risico ligt bij ons, niet bij u.",
+    introKort: "Bouwdroger huren als compleet pakket. Eén vaste prijs, het risico ligt bij ons.",
     cta: "Bereken uw bouwdroging",
     garantie: "Bekijk de drooggarantie",
     alt: "Het Vernast-team met het volledige toestellengamma",
@@ -58,9 +61,10 @@ const COPY = {
       { title: "Garantie de séchage 100 %*", sub: "Ou prolongation sans frais" },
     ],
     reviews: "avis Google",
-    h1: "Location de déshumidificateur de chantier sur mesure. Garantie de séchage incluse.",
+    h1: "100 % sec. Sinon, la suite de la location est gratuite.*",
     intro:
-      "Pas un simple déshumidificateur de chantier, mais un pack de séchage complet adapté à votre habitation. Réservé en ligne, dimensionné pour consommer peu, installé par des professionnels et un prix fixe tout compris. Pas sec dans la période calculée ? Vous continuez à louer sans frais.",
+      "Location de déshumidificateur de chantier en pack complet, sur mesure pour votre habitation. Un prix fixe, livraison et installation comprises. Le risque est pour nous, pas pour vous.",
+    introKort: "Location de déshumidificateur en pack complet. Un prix fixe, le risque est pour nous.",
     cta: "Calculez votre séchage",
     garantie: "Voir la garantie de séchage",
     alt: "L'équipe Vernast avec toute la gamme d'appareils",
@@ -72,9 +76,10 @@ const COPY = {
       { title: "100% drying guarantee*", sub: "Or extended at no cost" },
     ],
     reviews: "Google reviews",
-    h1: "Construction dehumidifier hire, tailored to you. Drying guarantee included.",
+    h1: "100% dry. Or keep hiring for free.*",
     intro:
-      "Not a standard construction dehumidifier, but a complete drying package tailored to your home. Booked online, sized to save energy, professionally installed and one fixed all-in price. Not dry within the calculated period? Keep hiring at no extra cost.",
+      "Construction dehumidifier hire as a complete package tailored to your home. One fixed price, delivery and installation included. The risk is ours, not yours.",
+    introKort: "Dehumidifier hire as a complete package. One fixed price, the risk is ours.",
     cta: "Calculate your building drying",
     garantie: "View the drying guarantee",
     alt: "The Vernast team with the full range of units",
@@ -116,10 +121,15 @@ const V3Hero = () => {
             </span>
           </div>
         )}
-        {/* "Bouwdroger huren" is de zoekvraag waarop deze pagina moet landen (Search
-            Console, sep 2026: pos. 45-68). Het stond in de titel, niet in de H1. */}
+        {/* De H1 draagt de belofte; "Bouwdroger huren" — de zoekvraag waarop deze
+            pagina moet landen (Search Console, sep 2026: pos. 45-68) — staat
+            daarom vooraan in de intro, in beide versies. Beide versies staan in
+            de HTML; de CSS kiest per schermbreedte (.intro-lang/.intro-kort). */}
         <h1>{t.h1}</h1>
-        <p>{t.intro}</p>
+        <p>
+          <span className="intro-lang">{t.intro}</span>
+          <span className="intro-kort">{t.introKort}</span>
+        </p>
         <div className="h-ctas">
           <Link className="btn btn-white" to={lp("/verhuur/simulator")}>
             {t.cta}
