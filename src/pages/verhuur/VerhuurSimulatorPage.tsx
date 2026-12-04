@@ -208,6 +208,8 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   const STAPPEN = t.stappen;
   const [s, setS] = useState<State>(START);
   /** Wat de bezoeker bij waterschade aanvinkte: de natte verdiepingen kleuren in het 3D-huis. */
+  /** The m² last let go of on the water-damage slider: the house width follows this, not the drag. */
+  const [wsLosM2, setWsLosM2] = useState<number | null>(null);
   const [ws, setWs] = useState<Pick<WsAntwoorden, "plekken" | "nat" | "oorzaak" | "hersteld" | "waterStaat" | "omvang" | "grootte" | "kamers" | "m2" | "m2Gezet" | "zolder" | "zolderKamers" | "schimmel" | "sinds"> | null>(null);
   /** Telt op bij "naar het begin" na een verstuurde aanvraag: de aanvraag begint dan opnieuw. */
   const [wsRonde, setWsRonde] = useState(0);
@@ -256,9 +258,11 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   // Water damage: the wet m² sets it instead, so the slider grows the house and its rooms. Only
   // once the visitor moved the slider: picking a number of rooms changes the estimate, and the
   // house must not jump with it (Brent 01-12-2026).
+  // And only on release (wsLosM2): every width has its own street render, so following the drag
+  // made the street, driveway and car jump several times in a row (Brent 04-12-2026).
   // The attic is a storey on top, not a reason to draw the house narrower: the width is that of
   // the house without it (woningBreedte spreads the area over the storeys; Brent 01-12-2026).
-  const breedte = soort === "water" && ws?.m2 && ws.m2Gezet ? wsBreedte(ws.m2, BREEDTES[woning]) : woningBreedte(woning, huis.size, soort === "water" ? 2 : lagen);
+  const breedte = soort === "water" && wsLosM2 && ws?.m2Gezet ? wsBreedte(wsLosM2, BREEDTES[woning]) : woningBreedte(woning, huis.size, soort === "water" ? 2 : lagen);
   // Bij de woningvraag de mini-straat van de andere types al ophalen, in de breedte waarop
   // een wissel uitkomt (kiesWoning zet de geschatte oppervlakte van dat type). Zonder dit
   // stond er na een wissel even geen straat, tot het beeld binnen was.
@@ -607,7 +611,8 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
               <WaterschadeAanvraag
                 key={wsRonde}
                 onTerug={() => navigate(lp("/waterschade"))}
-                onOpnieuw={() => { setWs(null); setWsRonde((r) => r + 1); }}
+                onOpnieuw={() => { setWs(null); setWsLosM2(null); setWsRonde((r) => r + 1); }}
+                onM2Los={setWsLosM2}
                 onScherm={setWsScherm}
                 droogplan={wsScherm >= 5 ? wsPlan : null}
                 onFilmOpnieuw={() => setWsFilm((r) => r + 1)}

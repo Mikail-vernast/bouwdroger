@@ -108,9 +108,15 @@ interface Props {
   droogplan?: { drogers: number; ventilatoren: number; pomp: boolean } | null;
   /** Speelt de droogfilm opnieuw af. */
   onFilmOpnieuw?: () => void;
+  /**
+   * The m² the visitor let go of. The house width follows this, not every step of a drag:
+   * each width has its own pre-rendered street, so following the drag made the street, the
+   * driveway and the car jump several times (Brent 04-12-2026).
+   */
+  onM2Los?: (m2: number) => void;
 }
 
-export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onScherm, droogplan, onFilmOpnieuw }: Props) {
+export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onScherm, droogplan, onFilmOpnieuw, onM2Los }: Props) {
   const t = useCopy(COPY);
   const taal = useTaal();
   const [scherm, setScherm] = useState<Scherm>(0);
@@ -478,11 +484,14 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
                     ))}
                     <div className="ds-wsm2-bol" aria-hidden="true"><i /></div>
                     <input type="range" min={0} max={1000} step={1} value={Math.round(naarPos(m2) * 1000)} aria-label={t.m2Label} aria-valuetext={`${m2} m²`}
-                      onChange={(e) => zetM2(vanPos(Number(e.target.value) / 1000), true)} />
+                      onChange={(e) => zetM2(vanPos(Number(e.target.value) / 1000), true)}
+                      onPointerUp={(e) => onM2Los?.(vanPos(Number(e.currentTarget.value) / 1000))}
+                      onTouchEnd={(e) => onM2Los?.(vanPos(Number(e.currentTarget.value) / 1000))}
+                      onKeyUp={(e) => onM2Los?.(vanPos(Number(e.currentTarget.value) / 1000))} />
                   </div>
                   <div className="ds-wsm2-ijk">
                     {IJK.map(([v, ico, wat]) => (
-                      <button key={v} type="button" style={{ left: `${(naarPos(v) * 100).toFixed(2)}%` }} className={`${dicht?.[0] === v ? "dicht" : ""}${m2 >= v ? " voorbij" : ""}`.trim() || undefined} title={t.ijk[wat]} aria-label={`${v} m² · ${t.ijk[wat]}`} onClick={() => zetM2(v, true)}>
+                      <button key={v} type="button" style={{ left: `${(naarPos(v) * 100).toFixed(2)}%` }} className={`${dicht?.[0] === v ? "dicht" : ""}${m2 >= v ? " voorbij" : ""}`.trim() || undefined} title={t.ijk[wat]} aria-label={`${v} m² · ${t.ijk[wat]}`} onClick={() => { zetM2(v, true); onM2Los?.(v); }}>
                         <MeubelIcoon grootte={ico} />{v} m²
                       </button>
                     ))}
