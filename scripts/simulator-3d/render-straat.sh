@@ -47,10 +47,11 @@ if [[ ${1:-} == alles ]]; then
   echo "ALLES KLAAR (appartementen: WONING=appartement BOUWLAGEN=1|2, zie straat.py)"
 elif [[ ${1:-} == doorsnede ]]; then
   # The cut streets (SNEDE in straat.py) the simulator blends to while the house opens: per
-  # storey (1 = ground floor, 2 = first floor) and period, at the widths the damp simulator draws.
-  # Without one, the simulator keeps the whole street (fallback), so a batch can come in parts.
+  # storey (1 = ground floor, 2 = first floor) and period. Only a row house has a neighbour on
+  # the camera side; at the widths the damp simulator draws. Without one, the simulator keeps
+  # the whole street (fallback), so a batch can come in parts.
   for s in 1 2; do
-    for p in "" voor1950 na1990; do render rijwoning 7.5 "$p" $s; render rijwoning 6 "$p" $s; render halfopen 8 "$p" $s; render open 10 "$p" $s; done
+    for p in "" voor1950 na1990; do render rijwoning 7.5 "$p" $s; render rijwoning 6 "$p" $s; done
   done
   echo "DOORSNEDE KLAAR"
 else

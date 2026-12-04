@@ -625,7 +625,7 @@ def huis(naam, x0, x1, kant, vrij_l, vrij_r, steen, deur_rechts, schouw, variant
     """Een buurhuis van twee bouwlagen met zadeldak, in de bouwstijl van de live woning.
     Geeft het midden van de voordeur terug (langs x)."""
     z0, z1 = zr(kant, TUIN, TUIN + D)
-    BUURHUIZEN.append((x0, x1, min(z0, z1), max(z0, z1)))
+    BUURHUIZEN.append((x0, x1, min(z0, z1), max(z0, z1), kant))
     h = LAGEN * FH
     zm = (z0 + z1) / 2
     mat = M[steen]
@@ -1974,16 +1974,22 @@ def sorteer_voor():
 
 
 def doorsnijden():
-    """SNEDE: cut every neighbour's house flat at the ceiling of the live house's open storey.
+    """SNEDE: cut the neighbour on the camera side flat at the ceiling of the open storey.
 
+    Only that one: the camera looks from +x, so only the house against the right side wall can
+    stand between it and the opened house. The one on the left, those further along and across
+    the street stay whole (Brent 04-12-2026: cutting them all made the street look cheap).
     Selected by place, not by name: a house's windows and doors are called "glas", "kader" and
-    so on without the house in it. Whatever stands over a neighbour's footprint (with its
-    gutters, sills and doorstep) and rises above the cut loses the part above it; what is left
-    over the footprint gets a lid like the live house's cut: a light floor with dark wall tops."""
+    so on without the house in it. Whatever stands over its footprint (with gutters, sills and
+    doorstep) and rises above the cut loses the part above it; the cut gets the live house's
+    section colour, filled like a section on a drawing."""
     import bmesh
     hs = SNEDE * FH  # ceiling of storey SNEDE (yf + H = (n-1)·FH + SLAB + H = n·FH)
     rand = 0.7
-    zones = [(x0 - rand, x1 + rand, z0 - rand, z1 + rand) for (x0, x1, z0, z1) in BUURHUIZEN]
+    eigen_rij = [h for h in BUURHUIZEN if h[2] < L and h[3] > 0]
+    rechts = [h for h in eigen_rij if W - 0.01 <= h[0] <= W + T + 0.5]
+    gesneden = rechts[:1]
+    zones = [(x0 - rand, x1 + rand, z0 - rand, z1 + rand) for (x0, x1, z0, z1, _) in gesneden]
     weg, n = [], 0
     for o in list(col_achter.objects):
         if o.type != "MESH" or o.hide_render:
@@ -2009,13 +2015,14 @@ def doorsnijden():
         n += 1
     for o in weg:
         bpy.data.objects.remove(o, do_unlink=True)
-    M["deksel"] = kleur("deksel", srgb("#d9d3c9"), 0.95)
+    M["deksel"] = kleur("deksel", srgb("#4a413c"), 0.95)  # the section's fill, a shade over its edge
     M["snede"] = kleur("snede", srgb("#2a2422"), 0.95)  # IsoHouse3D "snede"
-    for i, (x0, x1, z0, z1) in enumerate(BUURHUIZEN):
+    for i, (x0, x1, z0, z1, _) in enumerate(gesneden):
         blok(f"deksel{i}", x0, x1, hs - 0.02, hs, z0, z1, M["deksel"])
         for j, (a0, a1, b0, b1) in enumerate(((x0, x1, z0, z0 + T), (x0, x1, z1 - T, z1), (x0, x0 + T, z0, z1), (x1 - T, x1, z0, z1))):
             blok(f"deksel{i}-rand{j}", a0, a1, hs - 0.015, hs + 0.006, b0, b1, M["snede"])
-    print("snede", SNEDE, "op", hs, "m:", n, "objecten gesneden,", len(weg), "weg,", len(BUURHUIZEN), "huizen")
+    print("snede", SNEDE, "op", hs, "m:", n, "objecten gesneden,", len(weg), "weg,", len(gesneden), "huis")
+    assert gesneden, "geen buur aan de camerakant: SNEDE is alleen voor een rijwoning"
 
 
 if SNEDE:
