@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ChangeEvent, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ChangeEvent, type ReactNode } from "react";
 import { isValidEmail, maskEmail, maskPhone } from "@/lib/inputMask";
 import { MAX_FILES, filterAcceptable, uploadFormFiles } from "@/lib/formUploads";
 import { CONTACT } from "@/lib/site";
@@ -224,6 +224,38 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
     Step one is only the cause: picking one goes straight on to the next step (after a beat, so
     the tick shows). A flood or a fire has nothing to repair: its repair answer is dropped.
   */
+  /*
+    On a phone the panel is a size container (its height queries shrink the steps), so it cannot
+    grow or shrink with its content: a short question sat on a tall white panel. Measure what the
+    question needs and hand it to the CSS as --ws-inhoud-h; droogsimulator.css decides how much of
+    it the house may take. The first question sizes itself in CSS (its photos stretch, so their
+    measured height would never shrink).
+  */
+  const bodyRef = useRef<HTMLDivElement | null>(null);
+  useLayoutEffect(() => {
+    const body = bodyRef.current;
+    const panel = body?.closest<HTMLElement>(".ds-panel");
+    const main = body?.closest<HTMLElement>(".ds-main");
+    if (!body || !panel || !main) return;
+    // Up to the bottom of the last child, not scrollHeight: that never drops below the box itself,
+    // so a panel that is too tall would measure itself as needed and never shrink.
+    const meet = () => {
+      const top = body.getBoundingClientRect().top - body.scrollTop;
+      const onder = Math.max(0, ...Array.from(body.children).map((c) => c.getBoundingClientRect().bottom - top));
+      const inhoud = onder + parseFloat(getComputedStyle(body).paddingBottom || "0");
+      const rest = panel.getBoundingClientRect().height - body.clientHeight;
+      main.style.setProperty("--ws-inhoud-h", `${Math.ceil(rest + inhoud)}px`);
+    };
+    meet();
+    const ro = new ResizeObserver(meet);
+    ro.observe(body);
+    Array.from(body.children).forEach((c) => ro.observe(c));
+    return () => {
+      ro.disconnect();
+      main.style.removeProperty("--ws-inhoud-h");
+    };
+  }, [scherm]);
+
   const doorTimer = useRef<number | null>(null);
   useEffect(() => () => { if (doorTimer.current) window.clearTimeout(doorTimer.current); }, []);
   const kiesOorzaak = (k: Keuze["oorzaak"]) => {
@@ -238,7 +270,7 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
   if (scherm === KLAAR) {
     return (
       <>
-        <div className="ds-body ds-ws" key="klaar">
+        <div className="ds-body ds-ws" key="klaar" ref={bodyRef}>
           <h2>{t.klaarKop(a.voornaam.trim())}</h2>
           <p className="ds-sub">{t.klaarTekst}</p>
           <div className="ds-kaart ds-ws-klaar">
@@ -309,7 +341,7 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
 
   return (
     <>
-      <div className="ds-body ds-ws" key={scherm}>
+      <div className="ds-body ds-ws" key={scherm} ref={bodyRef}>
         {scherm === 0 && (
           <>
             <h2>{t.s0Kop}</h2>
