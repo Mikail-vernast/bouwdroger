@@ -3669,6 +3669,8 @@
    als een vierde maat. Een stuk lucht ertussen maakt er een eigen antwoord van. */
 @media (min-width:900px){
   .ds-sim .ds-dk-niet{margin-top:14px}
+}
+
 /* Terug is een uitweg, geen aanbod; Volgende hoeft geen derde van de voet. */
 .ds-foot .ds-back,.ds-foot:has(.ds-bar) .ds-back{padding:7px 12px;font-size:12.5px}
 .ds-foot .ds-next,.ds-foot:has(.ds-bar) .ds-next{padding:10px 18px;font-size:14px}
