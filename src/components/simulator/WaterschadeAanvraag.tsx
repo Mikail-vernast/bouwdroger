@@ -399,22 +399,11 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
                 </button>
               ))}
             </div>
-            {/*
-              Still water? One row like the storeys above (Brent 04-12-2026: two big tiles did not
-              fit): the tank shows the answer, a small Ja | Nee switch on the right.
-            */}
-            <div className={`ds-wsrij ds-wswater${a.waterStaat ? " on" : ""}`}>
-              <span className="ds-wsrij-ico"><WaterStaatIcoon staat={a.waterStaat === "ja" ? "ja" : "nee"} /></span>
-              <span className="ds-wsrij-t"><b>{t.waterStaatVraag}</b></span>
-              <span className="ds-wsjn" role="radiogroup" aria-label={t.waterStaatVraag}>
-                {(Object.keys(t.jaNee) as Keuze["jaNee"][]).map((k) => (
-                  <button key={k} type="button" role="radio" aria-checked={a.waterStaat === k} className={a.waterStaat === k ? "on" : undefined} onClick={() => zet("waterStaat", k)}>
-                    {t.jaNee[k]}
-                  </button>
-                ))}
-              </span>
+            <div className="ds-kaart">
+              <div className="ds-kaart-kop">{t.waterStaatVraag}</div>
+              {tegels(t.jaNee, (k) => a.waterStaat === k, (k) => zet("waterStaat", k), t.waterStaatVraag, (k) => <WaterStaatIcoon staat={k} />, "twee", false, t.waterStaatSub)}
+              {a.waterStaat === "ja" && <p className="ds-ws-tip ds-ws-tip--in">{t.waterStaatTip}</p>}
             </div>
-            {a.waterStaat === "ja" && <p className="ds-ws-tip ds-wswater-tip">{t.waterStaatTip}</p>}
           </>
         )}
 

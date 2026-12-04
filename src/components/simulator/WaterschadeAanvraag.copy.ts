@@ -69,6 +69,7 @@ export interface WaterschadeCopy {
   waterStaatVraag: string;
   waterStaatTip: string;
   /** One line under Ja/Nee on the standing-water cards. */
+  waterStaatSub: Record<Keuze["jaNee"], string>;
   /** Only for a cause that can be repaired: a flood or a fire has nothing to fix. */
   hersteldVraag: Record<HerstelOorzaak, string>;
   hersteldTip: string;
@@ -191,6 +192,7 @@ export const COPY: Copy<WaterschadeCopy> = {
     oorzaken: { lek: "Lek of leiding", overstroming: "Overstroming", dak: "Dak of regen", bluswater: "Bluswater", anders: "Iets anders" },
     oorzaakSub: { lek: "Badkamer, buis, boiler", overstroming: "Kelder of grondwater", dak: "Via dak of gevel", bluswater: "Na een brand", anders: "Vertel het ons straks" },
     waterStaatVraag: "Staat er nog water?",
+    waterStaatSub: { ja: "Een plas of een laag water", nee: "Weggezogen of opgedroogd" },
     waterStaatTip: "Dan brengen we ook een waterzuiger of pomp mee: eerst het water weg, dan drogen.",
     hersteldVraag: { lek: "Is het lek hersteld?", dak: "Is het dak al hersteld?", anders: "Is de oorzaak hersteld?" },
     hersteldTip: "Drogen heeft pas zin als het water niet meer bijkomt. We helpen u graag met wie u daarvoor belt.",
@@ -297,6 +299,7 @@ export const COPY: Copy<WaterschadeCopy> = {
     oorzaken: { lek: "Fuite ou conduite", overstroming: "Inondation", dak: "Toit ou pluie", bluswater: "Eau d'extinction", anders: "Autre chose" },
     oorzaakSub: { lek: "Salle de bain, tuyau, boiler", overstroming: "Cave ou nappe phréatique", dak: "Par le toit ou la façade", bluswater: "Après un incendie", anders: "Expliquez-le-nous ensuite" },
     waterStaatVraag: "Y a-t-il encore de l'eau ?",
+    waterStaatSub: { ja: "Une flaque ou une couche d'eau", nee: "Aspirée ou séchée" },
     waterStaatTip: "Nous apportons alors aussi un aspirateur à eau ou une pompe : d'abord évacuer l'eau, ensuite sécher.",
     hersteldVraag: { lek: "La fuite est-elle réparée ?", dak: "Le toit est-il déjà réparé ?", anders: "La cause est-elle réparée ?" },
     hersteldTip: "Sécher n'a de sens que si l'eau n'arrive plus. Nous vous aidons volontiers à trouver qui appeler.",
@@ -403,6 +406,7 @@ export const COPY: Copy<WaterschadeCopy> = {
     oorzaken: { lek: "Leak or pipe", overstroming: "Flooding", dak: "Roof or rain", bluswater: "Firefighting water", anders: "Something else" },
     oorzaakSub: { lek: "Bathroom, pipe, boiler", overstroming: "Basement or groundwater", dak: "Through roof or wall", bluswater: "After a fire", anders: "Tell us later on" },
     waterStaatVraag: "Is there still standing water?",
+    waterStaatSub: { ja: "A puddle or a layer of water", nee: "Vacuumed up or dried" },
     waterStaatTip: "Then we also bring a water vacuum or pump: first the water out, then drying.",
     hersteldVraag: { lek: "Has the leak been fixed?", dak: "Has the roof been repaired?", anders: "Has the cause been fixed?" },
     hersteldTip: "Drying only makes sense once no more water comes in. We're happy to tell you who to call.",
