@@ -108,10 +108,13 @@ const EXTRA_ICONS: Record<string, (props: { size?: number }) => JSX.Element> = {
  * vóór het pakket, en wat er dan overbleef was één keuzerij die de bezoeker
  * tegenhield zonder iets nieuws te vragen. De dekking staat nu boven de
  * extra's en de stap zelf is weg.
+ *
+ * Sinds 04-12-2026 staat ook de leverdatum in stap 1, helemaal bovenaan: de
+ * klant kiest eerst zijn dag en scrolt dan door dekking en extra's. Nummer 2
+ * wordt daarom niet meer gebruikt. De nummers schuiven bewust niet op, want ze
+ * zijn ook de funnelindex in Vernast (zie `boekingStep`).
  */
-const TOTAL_STEPS = 5;
 const STEP_OPTIONS = 1;
-const STEP_DATE = 2;
 const STEP_DETAILS = 3;
 const STEP_PAY = 4;
 const STEP_DONE = 5;
@@ -127,6 +130,8 @@ const STEP_DONE = 5;
  * door is.
  */
 const STEP_VERIFY = 0;
+/** De stappen die de voortgangsbalk bovenaan telt, in volgorde. */
+const RAIL_STEPS = [STEP_OPTIONS, STEP_DETAILS, STEP_PAY, STEP_DONE];
 
 /*
   De avondslots staan erbij omdat werven die overdag dichtzitten anders afhaken,
@@ -532,13 +537,22 @@ const VerhuurBoekingPage = () => {
     maar wijst aan wat ontbreekt; een grijze knop zonder uitleg leest als een
     kapotte wizard.
   */
-  const naarDatum = () => {
+  const naarGegevens = () => {
     if (werfOnbekend && !leverzone) {
       setToonStap1Fouten(true);
       document.getElementById("stap1-plaats")?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
-    goTo(STEP_DATE);
+    /*
+      De kalender staat bovenaan dezelfde stap. Staat de gekozen dag vol, dan
+      ziet de klant dat pas als hij terug naar boven scrolt — dus brengen we
+      hem erheen in plaats van een knop die niets doet.
+    */
+    if (nextBlocked === "vol") {
+      document.getElementById("stap1-datum")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    goTo(STEP_DETAILS);
   };
 
   /*
@@ -637,7 +651,7 @@ const VerhuurBoekingPage = () => {
   );
 
   useEffect(() => {
-    if (step !== STEP_DATE) return;
+    if (step !== STEP_OPTIONS) return;
     let active = true;
     setLoadingDates(true);
     setDatesUnknown(false);
@@ -700,7 +714,7 @@ const VerhuurBoekingPage = () => {
    * in de samenvatting rechts álles doorliet, ook een dag die vol stond. Wie de
    * rechtse nam, kwam pas bij het afrekenen tegen een 409 aan.
    */
-  const nextBlocked = step !== STEP_DATE ? null : loadingDates ? "laden" : dateBlocked ? "vol" : null;
+  const nextBlocked = step !== STEP_OPTIONS ? null : loadingDates ? "laden" : dateBlocked ? "vol" : null;
 
   /**
    * Ligt de gekozen dag binnen het bereik dat `api/availability` nakijkt? Zo niet,
@@ -738,7 +752,7 @@ const VerhuurBoekingPage = () => {
   const [shiftedDate, setShiftedDate] = useState<{ from: string; to: string } | null>(null);
 
   useEffect(() => {
-    if (step !== STEP_DATE || loadingDates || datesUnknown) return;
+    if (step !== STEP_OPTIONS || loadingDates || datesUnknown) return;
     if (!dateBlocked) return;
     if (!nextFreeDate) {
       // Niets vrij binnen de horizon: de stap blijft dicht en de klant moet bellen.
@@ -954,7 +968,7 @@ const VerhuurBoekingPage = () => {
         setPayError("");
         setPaying(false);
         staleSession();
-        goTo(STEP_DATE);
+        goTo(STEP_OPTIONS);
         return;
       }
       if (!response.ok || !data.clientSecret || !data.publishableKey || !data.sessionId) {
@@ -999,7 +1013,11 @@ const VerhuurBoekingPage = () => {
           {/* Tijdens de controle staat de balk vol: er valt niets meer te doen. */}
           <i
             style={{
-              width: `${step === STEP_VERIFY ? 100 : Math.round((step / TOTAL_STEPS) * 100)}%`,
+              width: `${
+                step === STEP_VERIFY
+                  ? 100
+                  : Math.round(((RAIL_STEPS.indexOf(step) + 1) / RAIL_STEPS.length) * 100)
+              }%`,
             }}
           />
         </div>
@@ -1117,6 +1135,122 @@ const VerhuurBoekingPage = () => {
                   )}
                 </div>
               )}
+
+              {/*
+                De leverdatum stond tot 04-12-2026 op een eigen stap ná de dekking en
+                de extra's. Nu komt ze eerst: de dag is wat de klant het meest wil
+                vastleggen, en daarna scrolt hij in dezelfde stap verder.
+              */}
+              <div className="blk" id="stap1-datum">
+                <div className="blkh">
+                  <h2>{t.leverdatumKop}</h2>
+                </div>
+                <p className="bsub">{t.leverdatumSub}</p>
+                <LeverKalender
+                  waarde={startDate}
+                  onKies={setStartDate}
+                  vanaf={today}
+                  huurDagen={rentalDays}
+                  isVol={(iso) => !datumKan(iso)}
+                />
+                <div className="frow two" style={{ marginTop: 18 }}>
+                  <div className="fld">
+                    <label htmlFor="dSlot">{t.tijdslotLevering}</label>
+                    <select id="dSlot" value={slot} onChange={(e) => setSlot(e.target.value)}>
+                      {SLOTS.map((s) => (
+                        <option key={s.k} value={s.k}>
+                          {s.laat ? t.tijdslotLaatOptie(s.k) : s.k}
+                        </option>
+                      ))}
+                    </select>
+                    {LATE_SLOTS.includes(slot) && (
+                      <small className="fldn">{t.tijdslotLaatNoot}</small>
+                    )}
+                  </div>
+                  {/*
+                    Geen invoerveld: de huurtermijn volgt uit het pakket. Een
+                    readonly-input zag eruit als iets wat je kon aanpassen, kreeg
+                    een cursor bij een klik en kapte de tekst af.
+                  */}
+                  <div className="fld">
+                    <span className="fldl" id="dWeeks">{t.huurperiodeVast}</span>
+                    <div className="vast" aria-labelledby="dWeeks">
+                      <b>{t.huurperiodeDagen(rentalDays)}</b>
+                      <small>{t.huurperiodeInbegrepen}</small>
+                    </div>
+                  </div>
+                </div>
+
+                {dateBlocked && (
+                  <div className="plan pw" role="status">
+                    <WarnIcon />
+                    <div className="pt2">
+                      {/*
+                        Alleen zeggen dat er niets vrijkomt wanneer we dat ook echt
+                        nagekeken hebben (`withinHorizon`). Buiten de horizon van
+                        `api/availability` weten we het niet, en dan is "er komt
+                        niets vrij" gewoon onwaar — zeker voor een datum een jaar verderop.
+                      */}
+                      {t.datumVol(start ? datumLang(start) : startDate, withinHorizon, AVAILABILITY_HORIZON_DAYS)}
+                    </div>
+                  </div>
+                )}
+
+                {!dateBlocked && shiftedDate && shiftedDate.to === startDate && (
+                  <div className="plan pw" role="status">
+                    <WarnIcon />
+                    <div className="pt2">
+                      {t.datumVerschoven(
+                        datumLang(new Date(shiftedDate.from)),
+                        datumLang(new Date(shiftedDate.to)),
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                {/*
+                  De zin "wij brengen alles mee, plaatsen het en halen het na X
+                  dagen weer op" stond hier het pakket te herhalen: levering,
+                  plaatsing en ophaling staan al als "inbegrepen" in de
+                  samenvatting ernaast. Wat blijft is de waarschuwing die iets
+                  nieuws zegt — dat de gekozen termijn korter is dan de
+                  berekende droogtijd.
+                */}
+                {start && end && !dateBlocked && tooShort && (
+                  <div className="plan">
+                    <WarnIcon />
+                    <div className="pt2">
+                      <span className="pw">{t.teKort}</span>
+                    </div>
+                  </div>
+                )}
+
+                {/*
+                  De ophaaldag kiest de klant niet: hij volgt uit de leverdag en
+                  de huurtermijn van het pakket. Een vaste weergave, geen
+                  readonly-datumveld dat een kalender opende die niets deed.
+                */}
+                <div className="frow two" style={{ marginTop: 16 }}>
+                  <div className="fld">
+                    <span className="fldl" id="dEnd">{t.ophaaldatum}</span>
+                    <div className="vast" aria-labelledby="dEnd">
+                      <b>{end ? datumLang(end) : "—"}</b>
+                      <small>{t.ophaalNa(rentalDays)}</small>
+                    </div>
+                  </div>
+                  <div className="fld">
+                    <label htmlFor="dEndSlot">{t.tijdslotOphaling}</label>
+                    <select id="dEndSlot" value={endSlot} onChange={(e) => setEndSlot(e.target.value)}>
+                      {SLOTS.map((sl) => (
+                        <option key={sl.k} value={sl.k}>
+                          {sl.laat ? t.tijdslotLaatOptie(sl.k) : sl.k}
+                        </option>
+                      ))}
+                    </select>
+                    {LATE_SLOTS.includes(endSlot) && <small className="fldn">{t.tijdslotLaatNoot}</small>}
+                  </div>
+                </div>
+              </div>
 
               {/*
                 De dekking stond tot 04-12-2026 op een eigen eerste stap. Met de
@@ -1390,135 +1524,11 @@ const VerhuurBoekingPage = () => {
                 <Link className="btn btn-o" to={lp(`/verhuur/pakket?${configToQuery(config)}${extraNaarQuery(dev)}`)}>
                   {t.terugNaarPakket}
                 </Link>
-                <button className="btn btn-d" type="button" onClick={() => naarDatum()}>
-                  {t.verderDatum}
-                  <ArrowRightIcon />
-                </button>
-              </div>
-            </div>
-
-            {/* STAP 3 — levering en datum */}
-            <div className={`pane${step === STEP_DATE ? " on" : ""}`}>
-              <div className="blk">
-                <div className="blkh">
-                  <h2>{t.leverdatumKop}</h2>
-                </div>
-                <p className="bsub">{t.leverdatumSub}</p>
-                <LeverKalender
-                  waarde={startDate}
-                  onKies={setStartDate}
-                  vanaf={today}
-                  huurDagen={rentalDays}
-                  isVol={(iso) => !datumKan(iso)}
-                />
-                <div className="frow two" style={{ marginTop: 18 }}>
-                  <div className="fld">
-                    <label htmlFor="dSlot">{t.tijdslotLevering}</label>
-                    <select id="dSlot" value={slot} onChange={(e) => setSlot(e.target.value)}>
-                      {SLOTS.map((s) => (
-                        <option key={s.k} value={s.k}>
-                          {s.laat ? t.tijdslotLaatOptie(s.k) : s.k}
-                        </option>
-                      ))}
-                    </select>
-                    {LATE_SLOTS.includes(slot) && (
-                      <small className="fldn">{t.tijdslotLaatNoot}</small>
-                    )}
-                  </div>
-                  {/*
-                    Geen invoerveld: de huurtermijn volgt uit het pakket. Een
-                    readonly-input zag eruit als iets wat je kon aanpassen, kreeg
-                    een cursor bij een klik en kapte de tekst af.
-                  */}
-                  <div className="fld">
-                    <span className="fldl" id="dWeeks">{t.huurperiodeVast}</span>
-                    <div className="vast" aria-labelledby="dWeeks">
-                      <b>{t.huurperiodeDagen(rentalDays)}</b>
-                      <small>{t.huurperiodeInbegrepen}</small>
-                    </div>
-                  </div>
-                </div>
-
-                {dateBlocked && (
-                  <div className="plan pw" role="status">
-                    <WarnIcon />
-                    <div className="pt2">
-                      {/*
-                        Alleen zeggen dat er niets vrijkomt wanneer we dat ook echt
-                        nagekeken hebben (`withinHorizon`). Buiten de horizon van
-                        `api/availability` weten we het niet, en dan is "er komt
-                        niets vrij" gewoon onwaar — zeker voor een datum een jaar verderop.
-                      */}
-                      {t.datumVol(start ? datumLang(start) : startDate, withinHorizon, AVAILABILITY_HORIZON_DAYS)}
-                    </div>
-                  </div>
-                )}
-
-                {!dateBlocked && shiftedDate && shiftedDate.to === startDate && (
-                  <div className="plan pw" role="status">
-                    <WarnIcon />
-                    <div className="pt2">
-                      {t.datumVerschoven(
-                        datumLang(new Date(shiftedDate.from)),
-                        datumLang(new Date(shiftedDate.to)),
-                      )}
-                    </div>
-                  </div>
-                )}
-
-                {/*
-                  De zin "wij brengen alles mee, plaatsen het en halen het na X
-                  dagen weer op" stond hier het pakket te herhalen: levering,
-                  plaatsing en ophaling staan al als "inbegrepen" in de
-                  samenvatting ernaast. Wat blijft is de waarschuwing die iets
-                  nieuws zegt — dat de gekozen termijn korter is dan de
-                  berekende droogtijd.
-                */}
-                {start && end && !dateBlocked && tooShort && (
-                  <div className="plan">
-                    <WarnIcon />
-                    <div className="pt2">
-                      <span className="pw">{t.teKort}</span>
-                    </div>
-                  </div>
-                )}
-
-                {/*
-                  De ophaaldag kiest de klant niet: hij volgt uit de leverdag en
-                  de huurtermijn van het pakket. Een vaste weergave, geen
-                  readonly-datumveld dat een kalender opende die niets deed.
-                */}
-                <div className="frow two" style={{ marginTop: 16 }}>
-                  <div className="fld">
-                    <span className="fldl" id="dEnd">{t.ophaaldatum}</span>
-                    <div className="vast" aria-labelledby="dEnd">
-                      <b>{end ? datumLang(end) : "—"}</b>
-                      <small>{t.ophaalNa(rentalDays)}</small>
-                    </div>
-                  </div>
-                  <div className="fld">
-                    <label htmlFor="dEndSlot">{t.tijdslotOphaling}</label>
-                    <select id="dEndSlot" value={endSlot} onChange={(e) => setEndSlot(e.target.value)}>
-                      {SLOTS.map((sl) => (
-                        <option key={sl.k} value={sl.k}>
-                          {sl.laat ? t.tijdslotLaatOptie(sl.k) : sl.k}
-                        </option>
-                      ))}
-                    </select>
-                    {LATE_SLOTS.includes(endSlot) && <small className="fldn">{t.tijdslotLaatNoot}</small>}
-                  </div>
-                </div>
-              </div>
-
-              <div className="fnav">
-                <button className="btn btn-o" type="button" onClick={() => goTo(STEP_OPTIONS)}>
-                  {t.terug}
-                </button>
                 <button
                   className="btn btn-d"
                   type="button"
-                  disabled={nextBlocked !== null}
-                  onClick={() => goTo(STEP_DETAILS)}
+                  disabled={nextBlocked === "laden"}
+                  onClick={() => naarGegevens()}
                 >
                   {nextBlocked === "laden" ? t.beschikbaarheidLaden : t.verderGegevens}
                   <ArrowRightIcon />
@@ -1803,7 +1813,7 @@ const VerhuurBoekingPage = () => {
                 {payError && <p className="perr">{payError}</p>}
               </div>
               <div className="fnav">
-                <button className="btn btn-o" type="button" onClick={() => goTo(STEP_DATE)}>
+                <button className="btn btn-o" type="button" onClick={() => goTo(STEP_OPTIONS)}>
                   {t.terug}
                 </button>
                 {offerte ? (
@@ -2051,8 +2061,14 @@ const VerhuurBoekingPage = () => {
                   ze zijn — de inhoud van het pakket, en de keuzes erbovenop.
                 */}
                 <div>
+                  {/*
+                    Van het inbegrepene blijft alleen de vochtmeting staan, naast
+                    de leveringsregel hierboven. Plaatsing per verdieping, de
+                    standaarddekking en een tweede leveringsregel maakten de lijst
+                    lang zonder dat er één euro bij kwam (04-12-2026).
+                  */}
                   {rows
-                    .filter((r) => r.inc)
+                    .filter((r) => r.inc && r.l === "Vochtmeting bij start & oplevering")
                     .map((r) => (
                       <div className="sline inc" key={r.l}>
                         <span>{regelInTaal(r.l, taal)}</span>

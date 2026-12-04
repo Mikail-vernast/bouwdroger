@@ -50,6 +50,9 @@ export const FUNNEL_STEP_PAKKET = 10;
  * niet op: 12 blijft in Vernast "Extra's" betekenen, zodat de trechter van
  * vóór en ná de samenvoeging vergelijkbaar blijft. 11 wordt niet meer
  * verstuurd.
+ *
+ * Hetzelfde met de datum (13): die staat sinds 04-12-2026 bovenaan de
+ * extra's-stap, dus 13 wordt ook niet meer verstuurd en Gegevens blijft 14.
  */
 export const BOEKING_STEP_KEYS = ["Extra's", "Datum", "Gegevens", "Betaling"] as const;
 export function boekingStep(step: number): { index: number; key: string } | null {
