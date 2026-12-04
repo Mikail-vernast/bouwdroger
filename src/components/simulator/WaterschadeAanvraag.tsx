@@ -305,31 +305,16 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
       ))}
     </div>
   );
-  /*
-    Choice tiles with a pictogram, in the card language of the drying simulator: a white tile,
-    and a green ring with a tick once chosen. `vorm` sets the grid (see .ds-wst-- in the CSS).
-  */
-  const tegels = <K extends string>(
-    opties: Record<K, string>,
-    aan: (k: K) => boolean,
-    klik: (k: K) => void,
-    label: string,
-    icoon: (k: K) => ReactNode,
-    vorm: "vier" | "drie" | "twee" | "rij",
-    meer = false,
-    sub?: Partial<Record<K, string>>,
-    uit?: (k: K) => boolean,
-  ) => (
-    <div className={`ds-wst ds-wst--${vorm}`} role={meer ? "group" : "radiogroup"} aria-label={label}>
-      {(Object.keys(opties) as K[]).map((k) => (
-        <button key={k} type="button" role={meer ? "checkbox" : "radio"} aria-checked={aan(k)} disabled={uit?.(k)} className={aan(k) ? "on" : undefined} onClick={() => klik(k)}>
-          <span className="ds-wst-ico">{icoon(k)}</span>
-          <span className="ds-wst-t">
-            <b>{opties[k]}</b>
-            {sub?.[k] && <small>{sub[k]}</small>}
-          </span>
-        </button>
-      ))}
+  /* One question as one row with a small Ja | Nee (| Weet niet) switch (step 3, mockup B). */
+  const schakelRij = <K extends string>(vraag: string, icoon: ReactNode, opties: Record<K, string>, waarde: K | null, kies: (k: K) => void) => (
+    <div className={`ds-wstoe${waarde ? " on" : ""}`}>
+      <span className="ds-wstoe-ico" aria-hidden="true">{icoon}</span>
+      <span className="ds-wstoe-q">{vraag}</span>
+      <span className="ds-wstoe-sw" role="radiogroup" aria-label={vraag}>
+        {(Object.keys(opties) as K[]).map((k) => (
+          <button key={k} type="button" role="radio" aria-checked={waarde === k} className={waarde === k ? "on" : undefined} onClick={() => kies(k)}>{opties[k]}</button>
+        ))}
+      </span>
     </div>
   );
   const veld = (label: string, input: ReactNode, breed = false) => (
@@ -517,17 +502,18 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
         {scherm === 3 && (
           <>
             <h2>{t.toestandKop}</h2>
-            <div className="ds-kaart">
-              <div className="ds-kaart-kop">{t.waterStaatVraag}</div>
-              {tegels(t.jaNee, (k) => a.waterStaat === k, (k) => zet("waterStaat", k), t.waterStaatVraag, (k) => <WaterStaatIcoon staat={k} />, "twee", false, t.waterStaatSub)}
-              {a.waterStaat === "ja" && <p className="ds-ws-tip ds-ws-tip--in">{t.waterStaatTip}</p>}
-            </div>
+            {/*
+              Mockup B (Brent 04-12-2026): one white row per question — the picture shows the
+              answer, a small switch on the right, a green ring once answered. The tips sit under
+              their row. The repair question only for a cause that can be repaired.
+            */}
+            {schakelRij(t.waterStaatVraag, <WaterStaatIcoon staat={a.waterStaat === "ja" ? "ja" : "nee"} />, t.jaNee, a.waterStaat, (k) => zet("waterStaat", k))}
+            {a.waterStaat === "ja" && <p className="ds-ws-tip ds-wstoe-tip">{t.waterStaatTip}</p>}
             {heeftHerstel(a.oorzaak) && (
-              <div className="ds-kaart">
-                <div className="ds-kaart-kop">{t.hersteldVraag[a.oorzaak]}</div>
-                {tegels(t.jaNeeWeet, (k) => a.hersteld === k, (k) => zet("hersteld", k), t.hersteldVraag[a.oorzaak], (k) => <HerstelIcoon staat={k} />, "drie")}
-                {a.hersteld === "nee" && <p className="ds-ws-tip ds-ws-tip--in">{t.hersteldTip}</p>}
-              </div>
+              <>
+                {schakelRij(t.hersteldVraag[a.oorzaak], <HerstelIcoon staat={a.hersteld ?? "nee"} />, t.jaNeeWeet, a.hersteld, (k) => zet("hersteld", k))}
+                {a.hersteld === "nee" && <p className="ds-ws-tip ds-wstoe-tip">{t.hersteldTip}</p>}
+              </>
             )}
           </>
         )}

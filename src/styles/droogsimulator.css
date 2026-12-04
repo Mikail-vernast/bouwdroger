@@ -2457,6 +2457,21 @@
 .ds-sim .ds-wsnat-sinds button:focus-visible,.ds-sim .ds-wsnat-tegel:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
 .ds-sim .ds-ws-schakel.ds-wsnat-schimmel{margin-top:2px;border-radius:14px;box-shadow:0 0 0 1px #ece3e1}
 .ds-wsnat + .ds-wsnat{margin-top:6px}
+/* ═════ Hoe staat het er nu voor? — één rij per vraag met een schakelaar (mockup B, 04-12-2026) ═════ */
+.ds-wstoe{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:16px;background:#fff;color:var(--ink);
+  box-shadow:0 0 0 1px #ece3e1,0 6px 16px -14px rgba(60,0,10,.6);transition:box-shadow .15s}
+.ds-wstoe.on{box-shadow:0 0 0 2px var(--ok),0 8px 20px -14px rgba(19,143,85,.55)}
+.ds-wstoe-ico{flex:none;width:34px;height:30px;color:var(--ink)}
+.ds-wstoe-ico svg{display:block;width:100%;height:100%;overflow:hidden}
+.ds-wstoe-ico .w{fill:var(--ws-w)}
+.ds-wstoe-q{flex:1;min-width:0;font-size:14.5px;font-weight:800;line-height:1.2;text-wrap:balance}
+.ds-wstoe-sw{flex:none;display:flex;gap:2px;padding:3px;border-radius:999px;background:#f3eeed}
+.ds-sim .ds-wstoe-sw button{padding:7px 11px;border:0;border-radius:999px;background:none;color:var(--mid);font-size:13px;font-weight:700;line-height:1;white-space:nowrap;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+.ds-sim .ds-wstoe-sw button:hover{color:var(--ink)}
+.ds-sim .ds-wstoe-sw button.on{background:var(--ok);color:#fff;box-shadow:0 4px 10px -6px rgba(19,143,85,.8)}
+.ds-sim .ds-wstoe-sw button:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
+.ds-ws-tip.ds-wstoe-tip{margin:-2px 0 0;padding:8px 11px;font-size:12px}
+@media (max-width:420px){.ds-sim .ds-wstoe-sw button{padding:7px 9px}.ds-wstoe-ico{width:30px;height:26px}}
 .ds-sim .ds-ws-schakel{display:flex;align-items:center;gap:12px;width:100%;margin-top:8px;padding:10px 12px;border:0;border-radius:14px;background:#fff;color:var(--ink);text-align:left;cursor:pointer;box-shadow:0 1px 0 var(--wl)}
 .ds-ws-schakel .ds-wst-ico{width:34px;height:34px}
 .ds-ws-schakel .ds-wst-t b{font-size:13.5px}
