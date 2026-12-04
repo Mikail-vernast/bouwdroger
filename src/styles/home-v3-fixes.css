@@ -525,3 +525,46 @@
    Deze schil heeft geen tweede knop met een rand. */
 .v3 .btn-white{color:#17171A}
 .v3 .btn-white:hover{color:#000}
+
+
+/* 23. De drie glaskaartjes stonden onder 1080px op `display:none`
+      (`home-v3.css`, bij de hero). Dat kon zolang ze alleen een belofte
+      herhaalden, maar ze zijn links geworden — en op een gsm is dat precies
+      het scherm waar de weg naar /verhuur/calculator, /prijzen en
+      /drooggarantie het kortst mag zijn.
+
+      Ze kunnen daar niet zweven zoals op een laptop: `.hn` staat absoluut in
+      de hoeken van de hero, en drie kaartjes van 300px passen niet naast een
+      foto van 390px breed. Dus static, onder de foto, als een kolom die de
+      hero afsluit. Het glas blijft; de zweefanimatie gaat uit, want drie
+      bewegende kaartjes onder elkaar lezen als een lijst die trilt. */
+@media (max-width: 1080px) {
+  /* De container is zelf ook absoluut (`top:0;bottom:0;left:50%` + translate):
+     een laag over de hele hero waar de kaartjes in zweven. Zonder dat terug te
+     zetten vallen ze over de h1. `pointer-events` mag niet meer op `none`,
+     want nu zijn het de links zelf. */
+  .v3 .hero .h-note {
+    position: static;
+    transform: none;
+    width: auto;
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 26px 20px 30px;
+  }
+  .v3 .hero .hn {
+    position: static;
+    animation: none;
+    width: 100%;
+    max-width: 340px;
+  }
+  /* `nowrap` hoort bij een kaartje dat naast de foto zweeft; hier mag een
+     ondertitel over twee regels, anders duwt hij het kaartje buiten beeld. */
+  .v3 .hero .hn-glas {
+    display: flex;
+    width: 100%;
+    white-space: normal;
+  }
+}
