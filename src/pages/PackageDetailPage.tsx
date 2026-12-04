@@ -226,7 +226,17 @@ const PackageDetailPage = () => {
 
   // Beheerd in het Vernast-portaal; publiceerde nog niemand een galerij voor dit
   // pakket, dan de vaste lijst per werksoort van vroeger.
-  const gallery = [...(pkg.images.length ? pkg.images : categoryImages[pkg.category] || defaultGallery).slice(0, 3), ...procesBeelden(taal).slice(0, 3).map(f => f.src)];
+  /*
+    Een calculator-pakket zonder eigen foto krijgt géén categoriebanner: die
+    banners dragen hun aantallen in het beeld ("1 Bouwdroger") en zouden hier
+    liegen. Dan liever de toestellen zonder cijfers.
+  */
+  const basisBeelden = pkg.images.length
+    ? pkg.images
+    : pkg.source === "calc"
+      ? ["/verhuur/lineup-dryers.webp"]
+      : categoryImages[pkg.category] || defaultGallery;
+  const gallery = [...basisBeelden.slice(0, 3), ...procesBeelden(taal).slice(0, 3).map(f => f.src)];
   // De pakketfoto uit het portaal is de banner met de toestellen en hun
   // aantallen; die beschrijven we vanuit de samenstelling. De rest kent
   // `altVoorBeeld` aan zijn bestandsnaam, met de pakkettitel als terugval.

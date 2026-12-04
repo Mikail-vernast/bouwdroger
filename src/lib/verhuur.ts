@@ -582,6 +582,8 @@ function beeldbron(c: PackageConfig): { basis: string; regels: ImageRule[]; gale
   // over. Beter dan een lege plek, maar het hoort in het portaal ingevuld te
   // worden — daar staat de galerij per pakket.
   const regels = vast?.imgRules ?? [];
+  /* WET_IMG is zelf een banner met aantallen erin; voor een calculator-pakket zou die liegen. */
+  if (vast?.source === "calc") return { basis: "/verhuur/lineup-dryers.webp", regels: [], galerij: [] };
   return { basis: WET_IMG, regels, galerij: [] };
 }
 
