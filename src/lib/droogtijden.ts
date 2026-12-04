@@ -8,7 +8,7 @@
  * pakket dat er vier aanrekent. Daarom wordt ze hier uit dezelfde pakketten
  * gelezen als waarmee de calculator en de checkout rekenen.
  */
-import { getAllPackages, packageThicknesses, type WorkType } from "../data/packages.js";
+import { getFixedPackages, packageThicknesses, type WorkType } from "../data/packages.js";
 import { packageWeeks } from "./vastPakket.js";
 
 export interface DroogtermijnRij {
@@ -26,7 +26,7 @@ export interface DroogtermijnRij {
  * dan geeft de rij het bereik in plaats van één oppervlakte stil voor te trekken.
  */
 export function droogtermijnen(soort: WorkType): DroogtermijnRij[] {
-  const pakketten = getAllPackages();
+  const pakketten = getFixedPackages();
   return packageThicknesses(soort).map((dikte) => {
     const weken = pakketten
       .filter((p) => p.workType === soort && p.thicknessCm === dikte)
@@ -45,7 +45,7 @@ export function termijnLabel(rij: Pick<DroogtermijnRij, "min" | "max">): string 
 
 /** De huurtermijn van één waterschade- of combipakket, dat geen dikte kent. */
 export function termijnZonderDikte(soort: WorkType): DroogtermijnRij | null {
-  const weken = getAllPackages()
+  const weken = getFixedPackages()
     .filter((p) => p.workType === soort)
     .map(packageWeeks);
   if (weken.length === 0) return null;

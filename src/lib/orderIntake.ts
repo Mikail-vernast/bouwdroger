@@ -19,8 +19,8 @@
  */
 import { getPackageById } from "../data/packages.js";
 import { products } from "../data/products.js";
-import { CAT, WEEKS } from "../data/verhuur.js";
-import { packageTotal, packageWeeks } from "./vastPakket.js";
+import { CAT } from "../data/verhuur.js";
+import { extraFactor, pakketDagen, packageTotal } from "./vastPakket.js";
 import {
   earliestPickupDate,
   isPickupDay,
@@ -125,7 +125,7 @@ const EXTRA_DEVICE = { bouwdroger: "small", ventilator: "axiaal", kachel: "kache
 /** De huurduur in dagen van een vast pakket, of `null` als het pakket niet bestaat. */
 export function packageDays(packageId: string): number | null {
   const pkg = getPackageById(packageId);
-  return pkg ? packageWeeks(pkg) * 7 : null;
+  return pkg ? pakketDagen(pkg) : null;
 }
 
 /**
@@ -141,7 +141,7 @@ export function bookingPrice(row: Row): number | null {
   if (tier) {
     const pkg = getPackageById(tier);
     if (pkg) {
-      const factor = WEEKS[packageWeeks(pkg)] ?? 1;
+      const factor = extraFactor(pkg);
       const extra = (type: keyof typeof EXTRA_DEVICE, field: string) =>
         Math.max(0, toInt(row[field]) - baseCount(tier, type)) * CAT[EXTRA_DEVICE[type]].w2 * factor;
       const total =
