@@ -956,9 +956,11 @@ html { scroll-behavior: smooth; }
 .v3 .nav-menu,
 .v3 .tl-left{display:none}
 .v3 .tl-right{margin:0 auto}
-.v3 .statrule .band{grid-template-columns:1fr}
-.v3 .statrule .st{padding:16px 20px}
+.v3 .statrule .band{grid-template-columns:1fr 1fr;padding:6px 4px;border-radius:16px}
+.v3 .statrule .st{padding:10px 12px}
 .v3 .statrule .st::before{display:none}
+.v3 .statrule .st .n{font-size:24px}
+.v3 .statrule .st .l{font-size:12px;margin-top:4px}
 .v3 .tflow,
 .v3 .incl-grid,
 .v3 .pgrid,
@@ -967,3 +969,19 @@ html { scroll-behavior: smooth; }
 .v3 .cfg-form,
 .v3 .cfg-res{padding:26px 22px}
   }
+
+/* ============ GSM: KORTERE HERO EN STATBAND ============
+   Op gsm duwde de lange intro de knop onder de vouw, en stond de rode band als
+   vier volle rijen onder elkaar. Beide teksten staan in de HTML (prerender);
+   hier kiest de schermbreedte welke zichtbaar is. */
+.v3 .hero .intro-kort,
+.v3 .statrule .l-kort{display:none}
+@media (max-width:660px){
+.v3 .hero .wrap{padding-top:120px}
+.v3 .hero h1{margin:10px 0 12px}
+.v3 .hero p{margin-bottom:20px}
+.v3 .hero .intro-lang,
+.v3 .statrule .l-lang{display:none}
+.v3 .hero .intro-kort,
+.v3 .statrule .l-kort{display:inline}
+}
