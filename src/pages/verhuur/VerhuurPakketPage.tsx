@@ -3,20 +3,23 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Head } from "vite-react-ssg";
 import PageMeta from "@/components/PageMeta";
+import { GOOGLE_SCORE_PAKKETPAGINA, REVIEWS } from "@/lib/site";
 import V3Header from "@/components/home-v3/V3Header";
 import V3Footer from "@/components/home-v3/V3Footer";
 import {
+  ArrowLeftIcon,
   ArrowRightIcon,
   ChatIcon,
   CheckIcon,
+  CrossIcon,
   DropletPinIcon,
   FileCheckIcon,
   RefreshIcon,
   TruckIcon,
 } from "@/components/verhuur/icons";
-import { catInTaal, productInTaal, packageGalleryAltsInTaal, packageSpecLineInTaal, roleInTaal, specsInTaal } from "@/data/verhuur.fr";
-import { useCopy, useLokaalPad, useTaal, useToonBedrag, type Copy } from "@/i18n/useTaal";
-import { extraNaarQuery, extraUitQuery } from "@/lib/booking";
+import { catInTaal, productInTaal, packageGalleryAltsInTaal, roleInTaal, specsInTaal } from "@/data/verhuur.fr";
+import { formatEuro, useCopy, useKlant, useLokaalPad, useTaal, useToonBedrag, type Copy } from "@/i18n/useTaal";
+import { DEPOSIT_GROSS, extraNaarQuery, extraUitQuery, onlineKorting } from "@/lib/booking";
 import {
   GRATIS_TOT_KM,
   LAAGSTE_TARIEF,
@@ -52,9 +55,25 @@ interface PakketCopy {
   crumbPakket: string;
   chip: string;
   h1: string;
+  kop: (dagen: number) => string;
+  opGoogle: (aantal: number) => string;
+  googleRating: string;
+  opBron: (bron: string) => string;
   afbeelding: (n: number) => string;
+  vorige: string;
+  volgende: string;
+  vergroot: string;
+  sluit: string;
+  nuOnline: string;
+  bespaar: (bedrag: string) => string;
+  bijInstallatie: string;
+  voorschot: (bedrag: string) => string;
+  verder: string;
+  voordeligst: string;
+  kiesBetaal: string;
+  boekOnline: string;
+  reserveer: (voorschot: string) => string;
   usps: Usp[];
-  noot: string;
   avail: string;
   /*
     In dagen, niet in weken: "voor 3 weken" leest als een afronding terwijl de
@@ -107,13 +126,31 @@ const COPY = {
     crumbPakket: "Uw droogpakket",
     chip: "Alles in één Droogservice",
     h1: "Volledig droogpakket",
+    kop: (d) => `Uw woning droog in ${d} dagen`,
+    opGoogle: (n) => `op Google · ${n} reviews`,
+    googleRating: "Google-beoordeling",
+    opBron: (b) => `op ${b}`,
     afbeelding: (n) => `Afbeelding ${n}`,
+    vorige: "Vorige foto",
+    volgende: "Volgende foto",
+    vergroot: "Foto vergroten",
+    sluit: "Sluiten",
+    nuOnline: "Nu online betalen",
+    bespaar: (b) => `Bespaar ${b}`,
+    bijInstallatie: "Betalen bij installatie",
+    voorschot: (b) => `Reserveer voor ${b}`,
+    verder: "Doorgaan",
+    voordeligst: "Voordeligst",
+    kiesBetaal: "Kies hoe u betaalt",
+    boekOnline: "Boek nu",
+    reserveer: (v) => `Reserveer nu ${v}`,
     usps: [
-      ["Gratis levering en plaatsing*", " door onze technicus"],
+      ["Gratis levering en plaatsing", ` binnen ${GRATIS_TOT_KM} km van Aartselaar`],
+      // Dezelfde garantie als op /drooggarantie, daar staan de voorwaarden.
+      ["100% drooggarantie", ""],
       ["Vochtmeting vóór en na", ", zwart op wit"],
       ["Verlengen of vroeger stoppen", " met één klik"],
     ],
-    noot: `* Binnen ${GRATIS_TOT_KM} km van Aartselaar. Daarbuiten vanaf € ${LAAGSTE_TARIEF} excl. btw, u ziet het bedrag in de boeking.`,
     /*
       "Levering binnen 24 uur" stond hier voor elk adres, van Boom tot Aarlen.
       Direct beschikbaar gaat over voorraad en klopt overal; wanneer wij rijden
@@ -198,13 +235,30 @@ const COPY = {
     crumbPakket: "Votre pack de séchage",
     chip: "Service de séchage tout compris",
     h1: "Pack de séchage complet",
+    kop: (d) => `Votre habitation sèche en ${d} jours`,
+    opGoogle: (n) => `sur Google · ${n} avis`,
+    googleRating: "Note Google",
+    opBron: (b) => `sur ${b}`,
     afbeelding: (n) => `Image ${n}`,
+    vorige: "Photo précédente",
+    volgende: "Photo suivante",
+    vergroot: "Agrandir la photo",
+    sluit: "Fermer",
+    nuOnline: "Payer en ligne maintenant",
+    bespaar: (b) => `Économisez ${b}`,
+    bijInstallatie: "Payer à l'installation",
+    voorschot: (b) => `Réservez pour ${b}`,
+    verder: "Continuer",
+    voordeligst: "Le plus avantageux",
+    kiesBetaal: "Choisissez comment payer",
+    boekOnline: "Réserver maintenant",
+    reserveer: (v) => `Réserver maintenant ${v}`,
     usps: [
-      ["Livraison et installation gratuites*", " par notre technicien"],
+      ["Livraison et installation gratuites", ` dans un rayon de ${GRATIS_TOT_KM} km d'Aartselaar`],
+      ["100 % sec garanti", ""],
       ["Mesure d'humidité avant et après", ", noir sur blanc"],
       ["Prolonger ou arrêter plus tôt", " en un clic"],
     ],
-    noot: `* Dans un rayon de ${GRATIS_TOT_KM} km d'Aartselaar. Au-delà, à partir de ${LAAGSTE_TARIEF} € HTVA, montant exact dans la réservation.`,
     avail: "Disponible immédiatement · vous choisissez le jour",
     voor: (weeks) => `pour ${weeks * 7} jours`,
     inbegrepen: "tout compris",
@@ -284,13 +338,30 @@ const COPY = {
     crumbPakket: "Your drying package",
     chip: "All-in-one drying service",
     h1: "Complete drying package",
+    kop: (d) => `Your home dry in ${d} days`,
+    opGoogle: (n) => `on Google · ${n} reviews`,
+    googleRating: "Google Rating",
+    opBron: (b) => `on ${b}`,
     afbeelding: (n) => `Image ${n}`,
+    vorige: "Previous photo",
+    volgende: "Next photo",
+    vergroot: "Enlarge photo",
+    sluit: "Close",
+    nuOnline: "Pay online now",
+    bespaar: (b) => `Save ${b}`,
+    bijInstallatie: "Pay at installation",
+    voorschot: (b) => `Reserve for ${b}`,
+    verder: "Continue",
+    voordeligst: "Best value",
+    kiesBetaal: "Choose how to pay",
+    boekOnline: "Book now",
+    reserveer: (v) => `Reserve now ${v}`,
     usps: [
-      ["Free delivery and setup*", " by our technician"],
+      ["Free delivery and setup", ` within ${GRATIS_TOT_KM} km of Aartselaar`],
+      ["100% dry guaranteed", ""],
       ["Moisture reading before and after", ", in black and white"],
       ["Extend or stop early", " with one click"],
     ],
-    noot: `* Within ${GRATIS_TOT_KM} km of Aartselaar. Beyond that from €${LAAGSTE_TARIEF} excl. VAT, shown in the booking.`,
     avail: "Available now · you choose the delivery day",
     voor: (weeks) => `for ${weeks * 7} days`,
     inbegrepen: "all included",
@@ -371,6 +442,7 @@ const VerhuurPakketPage = () => {
   const taal = useTaal();
   const lp = useLokaalPad();
   const toon = useToonBedrag();
+  const klant = useKlant();
   const CAT = catInTaal(taal);
   const ROLE = roleInTaal(taal);
   const SPECS = specsInTaal(taal);
@@ -409,6 +481,37 @@ const VerhuurPakketPage = () => {
   const lead = gallery[0];
 
   const [shot, setShot] = useState(0);
+  // Rondlopend: na de laatste foto weer de eerste, zodat "verder" nooit doodloopt.
+  const blader = (stap: number) => setShot((nu) => (nu + stap + gallery.length) % gallery.length);
+  const veegStart = useRef<number | null>(null);
+  // Na een veeg vuurt de browser nog een klik af; die mag de popup niet openen.
+  const geveegd = useRef(false);
+  const [groot, setGroot] = useState(false);
+  // Op gsm past niet elke miniatuur op de rij: wie met de pijltjes bladert,
+  // ziet de gekozen foto anders uit de strook verdwijnen.
+  const miniRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const strook = miniRef.current;
+    const gekozen = strook?.children[shot] as HTMLElement | undefined;
+    if (!strook || !gekozen) return;
+    strook.scrollTo({ left: gekozen.offsetLeft - strook.clientWidth / 2 + gekozen.clientWidth / 2, behavior: "smooth" });
+  }, [shot]);
+  useEffect(() => {
+    if (!groot) return;
+    const toets = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setGroot(false);
+      else if (e.key === "ArrowLeft") blader(-1);
+      else if (e.key === "ArrowRight") blader(1);
+    };
+    const vorigeOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", toets);
+    return () => {
+      document.body.style.overflow = vorigeOverflow;
+      window.removeEventListener("keydown", toets);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- blader leest alleen gallery.length
+  }, [groot]);
   const jumpRef = useRef<HTMLDivElement>(null);
   const [toonBalk, setToonBalk] = useState(false);
   useEffect(() => {
@@ -448,8 +551,37 @@ const VerhuurPakketPage = () => {
   const leverzone = useMemo(() => leverzoneUitQuery(searchParams), [searchParams]);
   const transport = leverzone ? transportTarief(leverzone.zone) : null;
   const total = configPrice(config, items) + (transport ?? 0);
-  const prijsLabel = leverzone && transport === null ? t.transportOpMaat : t.inbegrepen;
+  const transportOpMaat = Boolean(leverzone) && transport === null;
   const bookingHref = `${lp("/verhuur/boeking")}?${configToQuery(config)}${extraNaarQuery(extra)}${leverzoneNaarQuery(leverzone?.land ?? null, leverzone?.postcode ?? null)}`;
+  /*
+    Twee prijzen, zoals de boeking ze ook aanbiedt: volledig online met korting,
+    of een vast voorschot nu en de rest bij de installatie. Stond hier alleen de
+    volle prijs, dan zag de klant de korting pas in de checkout — en wie ze niet
+    zag, koos ze ook niet. De korting komt uit `onlineKorting`, dezelfde functie
+    die het bedrag voor Stripe uitrekent. De besparing is het verschil van de
+    twee getoonde bedragen, zodat ze op het scherm altijd op de cent sluit.
+  */
+  const volPrijs = toon(total);
+  const onlinePrijs = toon(total - onlineKorting(total, transport ?? 0));
+  /*
+    Afgerond op hele euro's: "€ 1.131" leest sneller dan "€ 1.131,34" en
+    twee prijzen naast elkaar vragen om een snelle vergelijking. Het exacte
+    bedrag staat in de boeking en bij Stripe. De besparing is het verschil van
+    de twee afgeronde bedragen, anders klopt de rekensom op het scherm niet.
+  */
+  const rond = (bedrag: number) => formatEuro(Math.round(bedrag), taal, 0);
+  const besparing = Math.round(volPrijs.bedrag) - Math.round(onlinePrijs.bedrag);
+  const scoreTekst = REVIEWS ? REVIEWS.display : GOOGLE_SCORE_PAKKETPAGINA;
+  const score = scoreTekst ? Number(scoreTekst.replace(",", ".")) : null;
+  /*
+    Eerst kiezen, dan één knop — zoals Sixt. Gekozen uit vijf voorstellen
+    (05-12-2026): rijen onder elkaar lezen als een lijst met de prijs rechts,
+    en dat vergelijkt sneller dan twee kaarten naast elkaar met elk een knop.
+    Online staat voorgeselecteerd, net als in de boeking zelf.
+  */
+  const [betaal, setBetaal] = useState<"online" | "levering">("online");
+  const doorHref = `${bookingHref}&betaal=${betaal}`;
+  const gekozenPrijs = betaal === "online" ? onlinePrijs : volPrijs;
 
   return (
     <div className="vh-pkg">
@@ -471,7 +603,7 @@ const VerhuurPakketPage = () => {
 
       <section className="phero">
         <div className="shell">
-          <span className="pchip">{t.chip}</span>
+          {/* Het label "Alles in één Droogservice" stond hier boven de foto, maar de pakketfoto draagt dezelfde kop al. */}
           <div className="pgrid">
             <div className="gal">
               <div className="gmain">
@@ -482,21 +614,82 @@ const VerhuurPakketPage = () => {
                   <link rel="preload" href={gallery[0]} as="image" fetchPriority="high" />
                 </Head>
                 <img src={gallery[shot] ?? gallery[0]} alt={galleryAlts[shot] ?? galleryAlts[0]} fetchPriority="high" decoding="async" />
+                {/*
+                  Geen rij miniaturen meer onder de foto: acht tegels duwden de pagina
+                  een scherm lager zonder dat iemand ze nodig had om te boeken. De klant
+                  bladert met de pijltjes of veegt op gsm.
+                */}
+                <button
+                  type="button"
+                  className="gveeg"
+                  aria-label={t.vergroot}
+                  onClick={() => {
+                    if (geveegd.current) { geveegd.current = false; return; }
+                    setGroot(true);
+                  }}
+                  onTouchStart={(e) => { veegStart.current = e.touches[0].clientX; geveegd.current = false; }}
+                  onTouchEnd={(e) => {
+                    if (veegStart.current === null) return;
+                    const dx = e.changedTouches[0].clientX - veegStart.current;
+                    veegStart.current = null;
+                    if (Math.abs(dx) > 40) { geveegd.current = true; blader(dx < 0 ? 1 : -1); }
+                  }}
+                />
               </div>
-              <div className="gth">
-                {gallery.map((src, i) => (
-                  <button
-                    key={src}
-                    type="button"
-                    className={i === shot ? "on" : undefined}
-                    onClick={() => setShot(i)}
-                    aria-label={`${t.afbeelding(i + 1)}: ${galleryAlts[i]}`}
-                    aria-pressed={i === shot}
-                  >
-                    <img src={src} alt={galleryAlts[i]} loading="lazy" decoding="async" />
+              {/*
+                Pijltjes onder de foto, niet erop: midden op de foto bedekten ze
+                toestellen en tekst. Ernaast alle foto's als kleine miniaturen op
+                één rij — de oude rij van twee keer vier grote tegels duwde de
+                pagina een scherm lager, deze strook is even hoog als de pijltjes.
+              */}
+              {gallery.length > 1 && (
+                <div className="gbar">
+                  <div className="gmini" ref={miniRef}>
+                    {gallery.map((src, i) => (
+                      <button
+                        key={src}
+                        type="button"
+                        className={i === shot ? "on" : undefined}
+                        onClick={() => setShot(i)}
+                        aria-label={`${t.afbeelding(i + 1)}: ${galleryAlts[i]}`}
+                        aria-pressed={i === shot}
+                      >
+                        <img src={src} alt="" loading="lazy" decoding="async" />
+                      </button>
+                    ))}
+                  </div>
+                  <button type="button" className="gnav" onClick={() => blader(-1)} aria-label={t.vorige}>
+                    <ArrowLeftIcon size={16} />
                   </button>
-                ))}
-              </div>
+                  <button type="button" className="gnav" onClick={() => blader(1)} aria-label={t.volgende}>
+                    <ArrowRightIcon size={16} />
+                  </button>
+                </div>
+              )}
+              {/*
+                Popup met de foto op schermgrootte. Pas na een klik in de DOM, dus
+                niet in de geprerenderde HTML: wie geen JavaScript draait, ziet de
+                foto gewoon in de pagina.
+              */}
+              {groot && (
+                <div className="glight" role="dialog" aria-modal="true" aria-label={galleryAlts[shot]} onClick={() => setGroot(false)}>
+                  <img src={gallery[shot]} alt={galleryAlts[shot]} onClick={(e) => e.stopPropagation()} />
+                  <button type="button" className="gsluit" onClick={() => setGroot(false)} aria-label={t.sluit} autoFocus>
+                    <CrossIcon size={18} />
+                  </button>
+                  {gallery.length > 1 && (
+                    <>
+                      <button type="button" className="gnav prev" onClick={(e) => { e.stopPropagation(); blader(-1); }} aria-label={t.vorige}>
+                        <ArrowLeftIcon size={20} />
+                      </button>
+                      <button type="button" className="gnav next" onClick={(e) => { e.stopPropagation(); blader(1); }} aria-label={t.volgende}>
+                        <ArrowRightIcon size={20} />
+                      </button>
+                      <div className="gteller">{shot + 1} / {gallery.length}</div>
+                    </>
+                  )}
+                </div>
+              )}
             </div>
 
             {/*
@@ -507,8 +700,58 @@ const VerhuurPakketPage = () => {
               "Uw pakket" verderop.
             */}
             <div className="pinfo">
-              <h1>{t.h1}</h1>
-              <p className="psub">{packageSpecLineInTaal(config, taal)}</p>
+              {/*
+                De kop belooft het resultaat, niet het product: "droog in 28 dagen"
+                zegt de klant meer dan "Volledig droogpakket". Het getal is
+                `dryingDays`, dezelfde termijn waarvoor het pakket gehuurd wordt,
+                dus het verspringt mee per pakket. De productnaam blijft erboven.
+              */}
+              {/*
+                Sterren alleen met een echt cijfer: REVIEWS staat bewust op null
+                tot het Google Business Profile er is (zie site.ts).
+              */}
+              {/*
+                Op de plek van het label "Volledig droogpakket": de kop zegt al wat
+                het is, de sterren zeggen of het werkt.
+              */}
+              {score !== null && (
+                /*
+                  Opgebouwd als de bekende Google-ratingwidgets: logo, label, score
+                  met sterren. Bewust zonder slogan ("meest gezochte service…"):
+                  een bewering die we niet kunnen aantonen, maakt het badge net
+                  minder geloofwaardig.
+                */
+                <div className="prating" aria-label={`${t.googleRating}: ${scoreTekst} / 5`}>
+                  <svg className="glogo" viewBox="0 0 48 48" aria-hidden="true">
+                    <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z" />
+                    <path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
+                    <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z" />
+                    <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z" />
+                  </svg>
+                  <span className="gtekst">
+                    <small>{t.googleRating}</small>
+                    <span className="gscore">
+                      <b>{scoreTekst}</b>
+                      <span className="gsterren" style={{ ["--vul" as string]: `${(score / 5) * 100}%` }} aria-hidden="true" />
+                    </span>
+                  </span>
+                </div>
+              )}
+              <h1>{t.kop(days)}</h1>
+              {/*
+                De voordelen direct onder de kop, vóór de keuze: ze beantwoorden
+                "wat krijg ik" voordat de klant aan betalen denkt. Een versie met
+                iconentegels onderaan de kaart viel tegen; vinkjes lezen rustiger.
+              */}
+              <div className="usp usp-kop">
+                {/* Alleen het vette deel: korter en sneller te scannen (05-12-2026, op vraag). */}
+                {t.usps.map(([vet]) => (
+                  <div key={vet}>
+                    <CheckIcon />
+                    <b>{vet}</b>
+                  </div>
+                ))}
+              </div>
               {/*
                 Transport zit sinds 04-12-2026 wél in dit bedrag, zolang er een
                 postcode in de adresbalk staat. Hier stond eerder dat het er
@@ -517,41 +760,85 @@ const VerhuurPakketPage = () => {
                 eerste vraag kreeg: hij geeft hem nu één keer, vooraan, en ziet
                 de rit overal daarna meegerekend in plaats van pas in de boeking.
               */}
-              <div className="pprice">
-                <div className="pv">{toon(total).tekst}</div>
-                <div className="pl">
-                  {t.voor(weeks)} · {prijsLabel} · {toon(total).label}
+              {/* Geen zichtbare kop "Kies hoe u betaalt": de rondjes zeggen het al. Voor schermlezers blijft hij als aria-label. */}
+              <div className="prijen" role="radiogroup" aria-label={t.kiesBetaal}>
+                {/*
+                  Geen bedrag in de rijen: het totaal eronder en de knop tonen al
+                  de prijs van de gekozen rij, drie keer dezelfde € 1.131 was ruis.
+                  De besparing blijft wel staan, als argument in de online rij.
+                */}
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={betaal === "online"}
+                  className={`prij${betaal === "online" ? " on" : ""}`}
+                  onClick={() => setBetaal("online")}
+                >
+                  <span className="pradio" aria-hidden="true" />
+                  <span className="prt">
+                    <b>{t.nuOnline}</b>
+                    {/* Het voordeel zelf als label, niet "Voordeligst": een bedrag overtuigt meer dan een superlatief. */}
+                    {besparing > 0 && <span className="plbl">{t.bespaar(rond(besparing))}</span>}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={betaal === "levering"}
+                  className={`prij${betaal === "levering" ? " on" : ""}`}
+                  onClick={() => setBetaal("levering")}
+                >
+                  <span className="pradio" aria-hidden="true" />
+                  <span className="prt">
+                    <b>{t.bijInstallatie}</b>
+                  </span>
+                </button>
+              </div>
+              <div className="ptotaal">
+                <div>
+                  <div className="pvrij">
+                    <div className="pv">{rond(gekozenPrijs.bedrag)}</div>
+                    {/*
+                      Naast de prijs de doorgestreepte prijs bij installatie. Zonder
+                      "−€ 60" en "i.p.v." (05-12-2026, op vraag): het label
+                      "Bespaar € 60" in de gekozen rij geeft de context, en voor
+                      schermlezers staat erbij dat het de prijs bij installatie is.
+                    */}
+                    {betaal === "online" && besparing > 0 && (
+                      <s className="pipv">
+                        <span className="sr-only">{t.bijInstallatie}: </span>
+                        {rond(volPrijs.bedrag)}
+                      </s>
+                    )}
+                  </div>
+                  {/*
+                    Geen regel "Totaal voor 28 dagen · alles inbegrepen · incl. btw"
+                    meer: de kop noemt de termijn al. Twee uitzonderingen blijven:
+                    "excl. btw" in de bedrijfsweergave (anders leest een bedrijf een
+                    nettobedrag als eindprijs) en "transport op maat" wanneer de rit
+                    nog niet in het bedrag zit (anders oogt de boeking duurder).
+                  */}
+                  {(klant === "bedrijf" || transportOpMaat) && (
+                    <div className="pl">
+                      {[transportOpMaat ? t.transportOpMaat : null, klant === "bedrijf" ? gekozenPrijs.label : null]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </div>
+                  )}
                 </div>
               </div>
               <div className="jump" ref={jumpRef}>
-                <Link className="btn btn-g" to={bookingHref}>
-                  {t.doorgaan}
-                  <ArrowRightIcon />
+                <Link className="btn btn-g pboek" to={doorHref}>
+                  {betaal === "online" ? t.boekOnline : t.reserveer(rond(DEPOSIT_GROSS))}
                 </Link>
-              </div>
-              {/*
-                "Levering binnen 24 uur" stond hier voor elk adres, van Boom tot
-                Aarlen. Direct beschikbaar gaat over voorraad en klopt overal;
-                wanneer wij rijden en wat dat kost hangt aan de postcode, en dat
-                rekent de boeking uit. Beloof hier dus de voorraad, niet de rit.
-              */}
-              <div className="avail">
-                <span className="d" /> {t.avail}
-              </div>
-              <div className="usp">
-                {t.usps.map(([vet, rest]) => (
-                  <div key={vet}>
-                    <CheckIcon />
-                    <span>
-                      <b>{vet}</b>
-                      {rest}
-                    </span>
-                  </div>
-                ))}
               </div>
               {/* De asterisk uit de eerste regel; zonder noot leest hij als kleine
                   lettertjes die nergens staan. */}
-              <p className="uspnoot">{t.noot}</p>
+              {/*
+                De voetnoot onder de voordelen is weg; de 50 km staat nu in de
+                regel zelf. Zonder die grens beloofde "gratis levering" iets wat
+                buiten de zone niet klopt — wat het daar kost, toont de boeking.
+              */}
             </div>
           </div>
         </div>
@@ -760,12 +1047,14 @@ const VerhuurPakketPage = () => {
       */}
       <div className={`pbar${toonBalk ? " on" : ""}`} aria-hidden={!toonBalk}>
         <div className="pbar-p">
-          <b>{toon(total).tekst}</b>
+          {/* Dezelfde keuze als bovenaan de kaart: de aanrader, met zijn korting. */}
+          {/* Volgt de keuze in de kaart. */}
+          <b>{rond(gekozenPrijs.bedrag)}</b>
           <span>
-            {t.voor(weeks)} · {toon(total).label}
+            {t.voor(weeks)} · {(betaal === "online" ? t.nuOnline : t.bijInstallatie).toLowerCase()} · {gekozenPrijs.label}
           </span>
         </div>
-        <Link className="btn btn-g" to={bookingHref} tabIndex={toonBalk ? undefined : -1}>
+        <Link className="btn btn-g" to={doorHref} tabIndex={toonBalk ? undefined : -1}>
           {t.boek}
           <ArrowRightIcon />
         </Link>

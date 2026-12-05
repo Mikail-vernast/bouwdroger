@@ -58,6 +58,17 @@ export const ONLINE_DISCOUNT = Number(TARIEVEN.pricing.online_discount);
  */
 export const DEPOSIT_GROSS = Number(TARIEVEN.pricing.deposit);
 
+/**
+ * De korting bij volledig online betalen, excl. btw. Losgetrokken uit de
+ * berekening hieronder omdat de pakketpagina hem vóór de boeking al toont
+ * ("bespaar € …"): staat de formule op twee plaatsen, dan belooft die pagina
+ * vroeg of laat een ander bedrag dan Stripe int. Alleen over de huur, niet
+ * over het transport — zie de uitleg bij `discount`.
+ */
+export function onlineKorting(total: number, transport: number): number {
+  return Math.round((total - transport) * ONLINE_DISCOUNT * 100) / 100;
+}
+
 /** Btw-tarief op verhuur in België. */
 export const VAT_RATE = 0.21;
 
@@ -408,10 +419,7 @@ export function bookingSummary(config: PackageConfig, raw: BookingOptions): Book
     Op centen afronden voordat er iets van afgetrokken wordt, anders loopt het
     bedrag op het scherm een cent uit de pas met het bedrag bij Stripe.
   */
-  const discount =
-    options.payment === "online"
-      ? Math.round((total - transport) * ONLINE_DISCOUNT * 100) / 100
-      : 0;
+  const discount = options.payment === "online" ? onlineKorting(total, transport) : 0;
   const netTotal = Math.round((total - discount) * 100) / 100;
   const vat = Math.round(netTotal * VAT_RATE * 100) / 100;
   const grossTotal = Math.round((netTotal + vat) * 100) / 100;

@@ -92,6 +92,12 @@ export interface BoekingTeksten {
   ophaalNa: (dagen: number) => string;
   tijdslotOphaling: string;
   verderGegevens: string;
+  /** De stappenrij bovenaan (05-12-2026). Volgorde: zie `Deel` in de pagina. */
+  stappen: { datum: string; dekking: string; extras: string; toegang: string; gegevens: string; betalen: string };
+  stappenLabel: string;
+  gegevensOnvolledig: string;
+  stapVan: (n: number, totaal: number) => string;
+  vorige: string;
   /* Stap 4 */
   gegevensKop: string;
   gegevensSub: string;
@@ -200,29 +206,31 @@ const nl: BoekingTeksten = {
   fotoVergroten: "Foto van uw pakket vergroten",
   mistPlaats: "Vul eerst in waar we leveren: typ uw gemeente of postcode en kies ze in de lijst.",
   fotoSluiten: "Sluiten",
-  pompKop: "Condenspomp, automatische waterafvoer",
+  pompKop: "Automatische waterafvoer",
+  /*
+    Kort en positief (05-12-2026): drie zinnen uitleg las niemand, en "nooit
+    zelf water legen" deed de klant net schrikken van wat hem zonder pomp
+    te wachten stond. Zeg wat de pomp doet, niet wat er misloopt zonder.
+  */
   pompSub: (
     <>
-      Zonder pomp moet u elke bouwdroger <b>gemiddeld twee keer per dag</b> leegmaken. Met een
-      condenspomp wordt het water automatisch afgevoerd en werkt de bouwdroger gewoon door, zonder
-      te stoppen.
+      Het water loopt vanzelf weg, uw bouwdrogers drogen <b>non-stop</b> door.
     </>
   ),
-  pompNaam: "Bouwdrogers met condenspomp",
+  pompNaam: "Condenspomp op elke bouwdroger",
   pompAantal: (pompen, bouwdrogers) => (
     <>
-      Op <b>{pompen === bouwdrogers ? `alle ${bouwdrogers}` : `${pompen} van de ${bouwdrogers}`}</b>{" "}
-      bouwdroger{bouwdrogers === 1 ? "" : "s"} uit uw pakket: het water loopt vanzelf weg.
+      Op <b>{pompen === bouwdrogers ? `alle ${bouwdrogers}` : `${pompen} van de ${bouwdrogers}`}</b> bouwdroger
+      {bouwdrogers === 1 ? "" : "s"}: het water loopt vanzelf weg.
     </>
   ),
   pompUit: (bouwdrogers) => (
     <>
-      Niet toegevoegd: u leegt de {bouwdrogers} bouwdroger{bouwdrogers === 1 ? "" : "s"} zelf, gemiddeld
-      twee keer per dag.
+      Voor de {bouwdrogers} bouwdroger{bouwdrogers === 1 ? "" : "s"} uit uw pakket.
     </>
   ),
   pompToegevoegd: (pompen) => `✓ ${pompen}× toegevoegd`,
-  perPompDag: "per bouwdroger / dag",
+  perPompDag: "per toestel per dag",
   pompInfoKnop: "Meer uitleg over de condenspomp",
   pompInfoTitel: "Zo werkt de condenspomp",
   pompInfo: (
@@ -377,6 +385,11 @@ const nl: BoekingTeksten = {
   ophaalNa: (dagen) => `${dagen} dagen na de levering, automatisch`,
   tijdslotOphaling: "Tijdslot ophaling",
   verderGegevens: "Verder naar gegevens",
+  stappen: { datum: "Leverdatum", dekking: "Dekking", extras: "Extra's", toegang: "Verdiepingen", gegevens: "Gegevens", betalen: "Betalen" },
+  stappenLabel: "Stappen van uw boeking",
+  gegevensOnvolledig: "Vul uw naam, telefoon, e-mail en het volledige adres van de werf in.",
+  stapVan: (n, totaal) => `Stap ${n} van ${totaal}`,
+  vorige: "Vorige stap",
 
   gegevensKop: "Uw gegevens",
   gegevensSub: "Wij gebruiken dit om de levering te plannen en u de bevestiging te sturen.",
@@ -500,29 +513,26 @@ const fr: BoekingTeksten = {
   fotoVergroten: "Agrandir la photo de votre pack",
   mistPlaats: "Indiquez d'abord où nous livrons : tapez votre commune ou code postal et choisissez-la dans la liste.",
   fotoSluiten: "Fermer",
-  pompKop: "Pompe à condensats, évacuation automatique de l'eau",
+  pompKop: "Évacuation automatique de l'eau",
   pompSub: (
     <>
-      Sans pompe, vous devez vider chaque déshumidificateur <b>en moyenne deux fois par jour</b>. Avec
-      une pompe à condensats, l'eau est évacuée automatiquement et le déshumidificateur continue de
-      tourner, sans s'arrêter.
+      L'eau s'évacue toute seule, vos déshumidificateurs sèchent <b>sans interruption</b>.
     </>
   ),
-  pompNaam: "Déshumidificateurs avec pompe à condensats",
+  pompNaam: "Pompe à condensats sur chaque déshumidificateur",
   pompAantal: (pompen, bouwdrogers) => (
     <>
       Sur <b>{pompen === bouwdrogers ? `les ${bouwdrogers}` : `${pompen} des ${bouwdrogers}`}</b>{" "}
-      déshumidificateur{bouwdrogers === 1 ? "" : "s"} de votre pack : l'eau s'évacue toute seule.
+      déshumidificateur{bouwdrogers === 1 ? "" : "s"} : l'eau s'évacue toute seule.
     </>
   ),
   pompUit: (bouwdrogers) => (
     <>
-      Non ajoutée : vous videz vous-même les {bouwdrogers} déshumidificateur{bouwdrogers === 1 ? "" : "s"},
-      en moyenne deux fois par jour.
+      Pour {bouwdrogers === 1 ? "le" : `les ${bouwdrogers}`} déshumidificateur{bouwdrogers === 1 ? "" : "s"} de votre pack.
     </>
   ),
   pompToegevoegd: (pompen) => `✓ ${pompen}× ajoutée${pompen === 1 ? "" : "s"}`,
-  perPompDag: "par déshumidificateur / jour",
+  perPompDag: "par appareil par jour",
   pompInfoKnop: "Plus d'explications sur la pompe à condensats",
   pompInfoTitel: "Comment fonctionne la pompe à condensats",
   pompInfo: (
@@ -677,6 +687,11 @@ const fr: BoekingTeksten = {
   ophaalNa: (dagen) => `${dagen} jours après la livraison, automatiquement`,
   tijdslotOphaling: "Créneau d'enlèvement",
   verderGegevens: "Continuer vers vos coordonnées",
+  stappen: { datum: "Livraison", dekking: "Couverture", extras: "Options", toegang: "Étages", gegevens: "Coordonnées", betalen: "Paiement" },
+  stappenLabel: "Étapes de votre réservation",
+  gegevensOnvolledig: "Indiquez votre nom, téléphone, e-mail et l'adresse complète du chantier.",
+  stapVan: (n, totaal) => `Étape ${n} sur ${totaal}`,
+  vorige: "Étape précédente",
 
   gegevensKop: "Vos coordonnées",
   gegevensSub: "Nous les utilisons pour planifier la livraison et vous envoyer la confirmation.",
@@ -800,29 +815,26 @@ const en: BoekingTeksten = {
   fotoVergroten: "Enlarge the photo of your package",
   mistPlaats: "First tell us where to deliver: type your town or postcode and pick it from the list.",
   fotoSluiten: "Close",
-  pompKop: "Condensate pump, automatic water drainage",
+  pompKop: "Automatic water drainage",
   pompSub: (
     <>
-      Without a pump you have to empty every dehumidifier <b>about twice a day on average</b>. With a
-      condensate pump the water drains away automatically and the dehumidifier simply keeps running,
-      without stopping.
+      The water drains away by itself, so your dehumidifiers keep drying <b>non-stop</b>.
     </>
   ),
-  pompNaam: "Dehumidifiers with a condensate pump",
+  pompNaam: "Condensate pump on every dehumidifier",
   pompAantal: (pompen, bouwdrogers) => (
     <>
       On <b>{pompen === bouwdrogers ? `all ${bouwdrogers}` : `${pompen} of the ${bouwdrogers}`}</b>{" "}
-      dehumidifier{bouwdrogers === 1 ? "" : "s"} in your package: the water drains away by itself.
+      dehumidifier{bouwdrogers === 1 ? "" : "s"}: the water drains away by itself.
     </>
   ),
   pompUit: (bouwdrogers) => (
     <>
-      Not added: you empty the {bouwdrogers} dehumidifier{bouwdrogers === 1 ? "" : "s"} yourself, about
-      twice a day.
+      For the {bouwdrogers} dehumidifier{bouwdrogers === 1 ? "" : "s"} in your package.
     </>
   ),
   pompToegevoegd: (pompen) => `✓ ${pompen}× added`,
-  perPompDag: "per dehumidifier / day",
+  perPompDag: "per unit per day",
   pompInfoKnop: "More about the condensate pump",
   pompInfoTitel: "How the condensate pump works",
   pompInfo: (
@@ -975,6 +987,11 @@ const en: BoekingTeksten = {
   ophaalNa: (dagen) => `${dagen} days after delivery, automatically`,
   tijdslotOphaling: "Collection time slot",
   verderGegevens: "Continue to your details",
+  stappen: { datum: "Delivery", dekking: "Cover", extras: "Extras", toegang: "Floors", gegevens: "Details", betalen: "Payment" },
+  stappenLabel: "Steps of your booking",
+  gegevensOnvolledig: "Fill in your name, phone, email and the full site address.",
+  stapVan: (n, totaal) => `Step ${n} of ${totaal}`,
+  vorige: "Previous step",
 
   gegevensKop: "Your details",
   gegevensSub: "We use these to schedule the delivery and send you the confirmation.",
