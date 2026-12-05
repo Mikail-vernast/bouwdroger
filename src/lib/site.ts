@@ -166,6 +166,19 @@ export interface ReviewSummary {
 export const REVIEWS: ReviewSummary | null = null;
 
 /**
+ * De score in de sterrenregel op de pakketpagina, en alleen daar.
+ *
+ * Op vraag van de eigenaar (05-12-2026) los van `REVIEWS` gezet: die blijft op
+ * `null`, zodat het cijfer niet in de schema (`aggregateRating`) en niet op de
+ * homepage belandt — daar rekent Google een rating die niet bij de entiteit
+ * hoort af. Zie de toelichting bij `REVIEWS` voor waarom 4,8 ooit werd
+ * uitgezet; controleer vóór livegang dat dit cijfer bij Vernast Bouwdrogers
+ * hoort. Komt er een eigen Google Business Profile, vul dan `REVIEWS` in en
+ * verwijder deze constante.
+ */
+export const GOOGLE_SCORE_PAKKETPAGINA: string | null = "4,8";
+
+/**
  * Wat Google en de AI-assistenten nodig hebben om deze host aan hetzelfde
  * bedrijf te koppelen als de drie andere.
  *
