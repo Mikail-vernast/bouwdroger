@@ -54,6 +54,7 @@ import {
 import { CD_VALUES, DEFAULT_CD, DEFAULT_PD, PD_VALUES, SIZE_VALUES, configToQuery } from "@/lib/verhuur";
 import { leverzoneNaarQuery, transportTarief, zoneVoor, type Leverzone } from "@/lib/levering";
 import LeverplaatsZoeker from "@/components/verhuur/LeverplaatsZoeker";
+import { bewaarContact } from "@/lib/contactVooraf";
 import type { Plaats } from "@/lib/plaatsZoeker";
 import { CAT } from "@/data/verhuur";
 import { catInTaal } from "@/data/verhuur.fr";
@@ -93,6 +94,14 @@ const WS_ZOLDER_INGERICHT: Record<number, Programma> = {
 /** Eén droogcyclus in de animatie, in seconden. */
 const CYCLUS = 12;
 
+/**
+ * The whole drying film lasts about this long, in seconds (Brent 07-12-2026: "maar 7 à 8
+ * seconden"). It was 6 s of drying per floor plus the placing: 15 to 20 s of waiting.
+ */
+const FILM_BUDGET = 7.5;
+/** Shortest drying per floor: below this a floor flicks from wet to dry. */
+const DROOG_MIN = 1.2;
+
 /** One step of the drying film: which floor, placing or drying, and the days it covers. */
 interface Segment extends FilmPlan { v: number; dagVan: number; dagTot: number }
 
@@ -105,8 +114,12 @@ interface Segment extends FilmPlan { v: number; dagVan: number; dagTot: number }
  */
 function droogfilm(lagen: number, dagen: number, perLaag: number[]): Segment[] {
   const uit: Segment[] = [];
-  // De bovenste verdieping droogt meteen daarna op dezelfde plek: daar geen extra kijkpauze.
-  for (let v = 0; v < lagen; v++) uit.push({ v, modus: "plaatsen", van: 0, tot: 0, duur: plaatsDuur(perLaag[v] ?? 0, v < lagen - 1), toestellen: perLaag[v] ?? 0, dagVan: 0, dagTot: 0 });
+  // No look-around pause after a floor is placed: the camera glides on while the last device settles.
+  for (let v = 0; v < lagen; v++) uit.push({ v, modus: "plaatsen", van: 0, tot: 0, duur: plaatsDuur(perLaag[v] ?? 0, false), toestellen: perLaag[v] ?? 0, dagVan: 0, dagTot: 0 });
+  // The whole film fits FILM_BUDGET: placing keeps its pace (the 3D drops devices on a fixed
+  // clock), drying gets what is left, split over the floors.
+  const plaatsTot = uit.reduce((n, sg) => n + sg.duur, 0);
+  const droogDuur = Math.min(DROOG_DUUR, Math.max(DROOG_MIN, (FILM_BUDGET - plaatsTot) / Math.max(1, lagen)));
   const klaarOp = (v: number) => (lagen === 1 ? dagen : Math.round(dagen * (0.6 + (0.4 * (lagen - 1 - v)) / (lagen - 1))));
   let vorige = 0;
   for (let v = lagen - 1; v >= 0; v--) {
@@ -115,7 +128,7 @@ function droogfilm(lagen: number, dagen: number, perLaag: number[]): Segment[] {
     // beëindigt de film op het moment dat ze droog is, samen met de laatste dag.
     // Elke verdieping begint nat in beeld (van 0), zodat je ze allemaal ziet drogen; de dagteller
     // loopt wel door (dagVan), want de verdiepingen drogen in werkelijkheid tegelijk.
-    uit.push({ v, modus: "drogen", van: 0, tot: 1, duur: DROOG_DUUR, naloop: v > 0 ? 0.5 : 0, dagVan: vorige, dagTot: dag });
+    uit.push({ v, modus: "drogen", van: 0, tot: 1, duur: droogDuur, naloop: v > 0 ? Math.min(0.3, droogDuur * 0.2) : 0, dagVan: vorige, dagTot: dag });
     vorige = dag;
   }
   return uit;
@@ -240,6 +253,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
     aan. In de boeking blijft die keuze wél staan, zie LeverplaatsZoeker.
   */
   const [plaats, setPlaats] = useState<Plaats | null>(null);
+  const [contact, setContact] = useState("");
   const [handmatig, setHandmatig] = useState(false);
   /** where the drying film is: an index into `droogfilm(...)` */
   const [seg, setSeg] = useState(0);
@@ -436,19 +450,25 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   */
   const [geplaatstNu, setGeplaatstNu] = useState(0);
   const [dagNu, setDagNu] = useState(0);
+  /** How far the whole film is, 0..1, on the same clock: it fills the "Bekijk uw pakket" button. */
+  const [filmDeel, setFilmDeel] = useState(0);
   useEffect(() => {
     if (stap !== 4 || !resultaat || !segmenten.length) {
       setGeplaatstNu(0);
       setDagNu(0);
+      setFilmDeel(0);
       return;
     }
     if (filmKlaar || handmatig || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setGeplaatstNu(aantalToestellen);
       setDagNu(resultaat.dagen);
+      setFilmDeel(1);
       return;
     }
     // Alles wat vóór dit segment al stond, telt gewoon mee.
     const voor = segmenten.slice(0, seg).reduce((n, sg) => n + (sg.toestellen ?? 0), 0);
+    const totaal = segmenten.reduce((n, sg) => n + sg.duur, 0);
+    const voorTijd = segmenten.slice(0, seg).reduce((n, sg) => n + sg.duur, 0);
     if (!segment) return;
     // Zelfde klok als de 3D (zie DagTeller): wacht die op zijn modellen, dan staan wij ook stil.
     let start = filmStatus.wacht ? Infinity : performance.now();
@@ -457,7 +477,9 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
     window.addEventListener(FILM_START, opStart);
     window.addEventListener(FILM_WACHT, opWacht);
     const tik = () => {
-      const k = voortgangNa(segment, Math.max(0, (performance.now() - start) / 1000));
+      const sec = Math.max(0, (performance.now() - start) / 1000);
+      const k = voortgangNa(segment, sec);
+      setFilmDeel(totaal > 0 ? Math.min(1, (voorTijd + Math.min(sec, segment.duur)) / totaal) : 1);
       setGeplaatstNu(voor + (segment.modus === "plaatsen" ? Math.floor(k * (segment.toestellen ?? 0) + 1e-6) : 0));
       setDagNu(Math.max(0, Math.floor(segment.dagVan + (segment.dagTot - segment.dagVan) * k + 1e-6)));
     };
@@ -847,61 +869,63 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
               <img className="ds-pc-mannen" src="/vernast/drie-vakmannen-500.webp" alt="" width={500} height={333} decoding="async" />
             </div>
 
-            <div className="ds-pc-mid">
+            {/*
+              Startscherm in plaats van een kale postcodevraag (07-12-2026, op
+              vraag): eerst wat de bezoeker krijgt, dan de twee velden, dan één
+              knop. De postcode blijft verplicht — zonder kan de pakketprijs het
+              transport niet meerekenen — het contact is optioneel.
+            */}
+            <div className="ds-pc-mid ds-pc-start">
               <h2>{t.pcKop}</h2>
               <p>{t.pcSub}</p>
-              {/*
-                Geen knop: vier geldige cijfers zijn het hele antwoord, en de
-                simulator gaat zelf door — net als de woningkaart in stap 1. De
-                pauze zit in het effect hierboven, zodat de uitslag ("gratis" of
-                een bedrag) nog te lezen is vóór het scherm wisselt. Enter werkt
-                ook, voor wie het veld met het toetsenbord afsluit.
-              */}
-              <div className="ds-pc-veld">
-                <LeverplaatsZoeker
-                  waarde={plaats}
-                  land={plaats?.land ?? "BE"}
-                  onLand={() => {}}
-                  onKies={setPlaats}
-                  landKeuze={false}
-                  /* Een gemeente aanklikken is het antwoord: dan hoeft de knop
-                     er niet meer bij. Typen alleen gaat niet door — "2830"
-                     herkent al vóór iemand klaar is met kijken. */
-                  onGekozen={(p) => {
-                    const z = zoneVoor(p.land, p.postcode);
-                    if (z) setZone(z);
-                  }}
+              <ul className="ds-pc-vink">
+                {t.pcVinkjes.map((regel) => (
+                  <li key={regel}>
+                    <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.2" /><path d="M6.4 10.3l2.4 2.4 4.8-4.8" /></svg>
+                    {regel}
+                  </li>
+                ))}
+              </ul>
+              <div className="ds-pc-velden">
+                <span className="ds-pc-lbl">{t.pcPlaatsLabel}</span>
+                <div className="ds-pc-veld">
+                  <LeverplaatsZoeker
+                    waarde={plaats}
+                    land={plaats?.land ?? "BE"}
+                    onLand={() => {}}
+                    onKies={setPlaats}
+                    landKeuze={false}
+                  />
+                </div>
+                <p className="ds-pc-uitslag" role="status">
+                  {pcProef && pcTarief === null ? t.pcOpMaat : " "}
+                </p>
+                <label className="ds-pc-lbl" htmlFor="ds-pc-contact">{t.pcContactLabel}</label>
+                <input
+                  id="ds-pc-contact"
+                  className="ds-pc-contact"
+                  type="text"
+                  inputMode="email"
+                  autoComplete="email"
+                  placeholder={t.pcContactPh}
+                  value={contact}
+                  onChange={(e) => setContact(e.target.value)}
                 />
+                <p className="ds-pc-uitleg">{t.pcContactUitleg}</p>
               </div>
-              {/*
-                Geen "levering zit in de prijs" meer: dat maakte van het
-                transport een eigen post in het hoofd van de bezoeker, terwijl
-                het juist in het ene all-in bedrag hoort op te gaan. Wat blijft
-                is het voorbehoud voor de zones waar we géén vaste prijs voor
-                hebben — anders beloven we een totaal dat we niet kunnen geven.
-              */}
-              <p className="ds-pc-uitslag" role="status">
-                {pcProef && pcTarief === null ? t.pcOpMaat : " "}
-              </p>
-              {/*
-                Wel een knop. Het ging even vanzelf door zodra het veld een
-                gemeente herkende, maar dat herkent al bij "28": het scherm
-                sprong dan weg terwijl de bezoeker nog aan het typen was.
-              */}
               <button className={`ds-pc-knop${pcProef ? " klaar" : ""}`} type="button" disabled={!pcProef}
-                onClick={() => { if (pcProef) setZone(pcProef); }}>
+                onClick={() => {
+                  if (!pcProef) return;
+                  bewaarContact(contact);
+                  setZone(pcProef);
+                }}>
                 {t.pcKnop} <span aria-hidden="true">→</span>
               </button>
+              <p className="ds-pc-slot">
+                <svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2" /><path d="M7 9V6.5a3 3 0 0 1 6 0V9" /></svg>
+                {t.pcGeenVerplichting}
+              </p>
             </div>
-
-            <ul className="ds-pc-voet">
-              {t.pcVoet.map((belofte) => (
-                <li key={belofte}>
-                  <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3.5 10.5l4 4 9-9" /></svg>
-                  {belofte}
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </div>
@@ -1314,22 +1338,28 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                     <small className="ds-plan-sub">{t.planToestellenSub}</small>
                   </div>
                   {/*
-                    Zolang de film loopt staat er "uw pakket wordt gecalculeerd"
-                    met een balk; is hij uit, dan komt daar de knop. Het scherm
-                    springt niet zelf door: wie de droging wil terugkijken of
-                    een verdieping aanklikt wordt niet weggestuurd, en de stap
-                    naar de prijs blijft een eigen beslissing.
+                    De knop staat er vanaf de eerste seconde (Brent 07-12-2026):
+                    wie zijn antwoord al ziet, hoeft de film niet uit te kijken.
+                    De knop is zelf de voortgangsbalk: hij vult zich in het tempo
+                    van de film en staat helemaal groen zodra die uit is. Eén
+                    plek, dus niets verspringt. Het scherm springt nog altijd
+                    niet zelf door: de stap naar de prijs blijft een eigen keuze.
                   */}
-                  {filmKlaar ? (
-                    <Link className="ds-plan-knop" to={lp(`/verhuur/pakket?${configToQuery(resultaat.config)}${leverzoneNaarQuery(zone?.land ?? null, zone?.postcode ?? null)}`)}>
-                      {t.planKnop} <span aria-hidden="true">→</span>
-                    </Link>
-                  ) : (
-                    <div className="ds-plan-auto" role="status">
-                      {t.planOpenen}
-                      <span className="ds-plan-balk" aria-hidden="true"><i /></span>
-                    </div>
-                  )}
+                  {(() => {
+                    const klaar = filmKlaar || filmDeel >= 1;
+                    return (
+                      <div className="ds-plan-actie">
+                        <small className="ds-plan-status" role="status">{klaar ? t.planKnopSub : t.planOpenen}</small>
+                        <Link
+                          className={`ds-plan-knop${klaar ? " klaar" : ""}`}
+                          style={{ "--v": klaar ? 1 : filmDeel } as CSSProperties}
+                          to={lp(`/verhuur/pakket?${configToQuery(resultaat.config)}${leverzoneNaarQuery(zone?.land ?? null, zone?.postcode ?? null)}`)}
+                        >
+                          <span>{t.planKnop}</span> <span className="ds-plan-pijl" aria-hidden="true">→</span>
+                        </Link>
+                      </div>
+                    );
+                  })()}
                 </div>
               )}
 

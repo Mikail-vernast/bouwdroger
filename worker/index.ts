@@ -26,6 +26,7 @@ import { headersFor, matchRedirect } from './vercelRouting';
 import { setPlatformWaitUntil } from '../src/lib/platformWaitUntil';
 
 import * as aanvraag from '../api/aanvraag';
+import * as pakketMail from '../api/pakket-mail';
 import * as afhaalCheckout from '../api/afhaal-checkout';
 import * as availability from '../api/availability';
 import * as bookingEvent from '../api/booking-event';
@@ -86,6 +87,7 @@ type RouteModule = Partial<Record<'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE', H
  */
 const ROUTES: Record<string, RouteModule> = {
   '/api/aanvraag': aanvraag,
+  '/api/pakket-mail': pakketMail,
   '/api/afhaal-checkout': afhaalCheckout,
   '/api/availability': availability,
   '/api/booking-event': bookingEvent,
