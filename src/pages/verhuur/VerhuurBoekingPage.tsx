@@ -505,6 +505,42 @@ const VerhuurBoekingPage = () => {
   }, [customer.post, customer.land]);
 
   const telFout = (telGezien || toonGegevensFout) && customer.tel.trim() !== "" && !isValidPhone(customer.tel);
+  /*
+    Is de gemeente uit de postcode bekend? Dan geen gemeenteveld meer (07-12-2026,
+    op vraag): ze staat bij het adres. `gemeenten` bevat ze, en de stad in het
+    formulier is er een van — tik je zelf iets anders, dan blijft het veld.
+  */
+  const gemeenteBekend = gemeenten.length > 0 && gemeenten.includes(customer.city);
+
+  /*
+    Straatvoorstellen via api/straten (OpenStreetMap), zolang er nog geen
+    huisnummer staat: daarna weet de klant zijn straat al.
+  */
+  const [straten, setStraten] = useState<string[]>([]);
+  useEffect(() => {
+    const q = customer.addr.trim();
+    if (q.length < 3 || /\d/.test(q) || !/^\d{4}$/.test(customer.post)) {
+      setStraten([]);
+      return;
+    }
+    const ctrl = new AbortController();
+    const timer = window.setTimeout(() => {
+      const qs = new URLSearchParams({ q, pc: customer.post, gem: customer.city, land: customer.land === "NL" ? "NL" : "BE" });
+      fetch(`/api/straten?${qs}`, { signal: ctrl.signal })
+        .then((r) => (r.ok ? r.json() : { straten: [] }))
+        .then((d: { straten?: unknown }) => {
+          const lijst = Array.isArray(d.straten) ? d.straten.filter((s): s is string => typeof s === "string") : [];
+          // Staat de volledige straatnaam er al, dan hoeft de lijst niet meer.
+          setStraten(lijst.some((s) => s.toLowerCase() === q.toLowerCase()) ? [] : lijst);
+        })
+        .catch(() => undefined);
+    }, 220);
+    return () => {
+      window.clearTimeout(timer);
+      ctrl.abort();
+    };
+  }, [customer.addr, customer.post, customer.city, customer.land]);
+
   const [fotoGroot, setFotoGroot] = useState(false);
   // Escape sluit de vergrote foto, en de pagina scrolt er niet onder mee.
   useEffect(() => {
@@ -1524,16 +1560,28 @@ const VerhuurBoekingPage = () => {
 
                 <div className="frow" style={{ marginTop: 14 }}>
                   <div className="fld" style={{ gridColumn: "span 3" }}>
-                    <label htmlFor="fAddr">{t.adresWerf}</label>
+                    <label htmlFor="fAddr">
+                      {t.adresWerf}
+                      {/* De gemeente staat er al bij: wie een postcode gaf, hoeft ze niet opnieuw te typen. */}
+                      {gemeenteBekend ? ` · ${customer.post} ${customer.city}` : ""}
+                    </label>
                     <input
                       type="text"
                       id="fAddr"
                       name="address-line1"
                       autoComplete="address-line1"
+                      list={straten.length ? "fAddrLijst" : undefined}
                       placeholder={t.adresPlaceholder}
                       value={customer.addr}
                       onChange={(e) => setCustomer({ ...customer, addr: maskStreet(e.target.value) })}
                     />
+                    {straten.length > 0 && (
+                      <datalist id="fAddrLijst">
+                        {straten.map((s) => (
+                          <option key={s} value={`${s} `} />
+                        ))}
+                      </datalist>
+                    )}
                   </div>
                 </div>
                 {/*
@@ -1543,6 +1591,30 @@ const VerhuurBoekingPage = () => {
                   dubbel werk — en een andere waarde dan die van het tarief.
                   Ze staat wel bij de gemeente, zodat de klant ziet welke het is.
                 */}
+                {/* Meerdere deelgemeenten op één postcode: één tik in een keuzelijst. */}
+                {gemeenteBekend && gemeenten.length > 1 && (
+                  <div className="frow" style={{ marginTop: 14 }}>
+                    <div className="fld" style={{ gridColumn: "span 3" }}>
+                      <label htmlFor="fCityKies">{t.gemeente} · {customer.post}</label>
+                      <select
+                        id="fCityKies"
+                        value={customer.city}
+                        onChange={(e) => setCustomer({ ...customer, city: e.target.value })}
+                      >
+                        {gemeenten.map((g) => (
+                          <option key={g} value={g}>
+                            {g}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                )}
+                {/* Voor de browser die met Face ID invult: de gemeente bestaat als veld, ook als ze verborgen is. */}
+                {gemeenteBekend && (
+                  <input type="hidden" name="address-level2" autoComplete="address-level2" value={customer.city} readOnly />
+                )}
+                {!gemeenteBekend && (
                 <div className="frow" style={{ marginTop: 14 }}>
                   <div className="fld" style={{ gridColumn: "span 3" }}>
                     <label htmlFor="fCity">
@@ -1569,6 +1641,7 @@ const VerhuurBoekingPage = () => {
                     )}
                   </div>
                 </div>
+                )}
 
                 {toonGegevensFout && !gegevensOk && (
                   <p className="stap1fout" role="alert">

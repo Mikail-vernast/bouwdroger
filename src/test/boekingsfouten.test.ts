@@ -15,6 +15,9 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+// Deze tests gaan over de voorraadcontrole van het portaal, niet over de vaste wachttijd.
+process.env.VASTE_WACHTTIJD = "0";
+
 const postToSlack = vi.fn(async (_message: Record<string, unknown>) => ({ ok: true as const }));
 
 vi.mock("../lib/slack.js", () => ({
