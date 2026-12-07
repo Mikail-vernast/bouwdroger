@@ -1,4 +1,5 @@
 import DienstVoorbeelden from "@/components/verhuur/DienstVoorbeelden";
+import OptieInfo from "@/components/verhuur/OptieInfo";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Head } from "vite-react-ssg";
@@ -9,13 +10,8 @@ import V3Footer from "@/components/home-v3/V3Footer";
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
-  ChatIcon,
   CheckIcon,
   CrossIcon,
-  DropletPinIcon,
-  FileCheckIcon,
-  RefreshIcon,
-  TruckIcon,
 } from "@/components/verhuur/icons";
 import { catInTaal, productInTaal, packageGalleryAltsInTaal, roleInTaal, specsInTaal } from "@/data/verhuur.fr";
 import { formatEuro, useCopy, useKlant, useLokaalPad, useTaal, useToonBedrag, type Copy } from "@/i18n/useTaal";
@@ -96,14 +92,12 @@ interface PakketCopy {
   boek: string;
   uwPakket: string;
   inbegrepenToestellen: string;
-  uwPakketSub: string;
-  perTweeWeken: string;
   spxAfvoer: string;
-  spxLucht: string;
+  spxToestellen: string;
   spxDagen: string;
-  rolH: string;
-  rolStep: string;
-  rolSub: string;
+  infoToestel: (naam: string) => string;
+  sluiten: string;
+  alleSpecs: string;
   inUwPakket: (q: number) => string;
   incH: string;
   incSpan: string;
@@ -168,39 +162,35 @@ const COPY = {
     boek: "Boeken",
     uwPakket: "Uw pakket",
     inbegrepenToestellen: "Inbegrepen toestellen",
-    uwPakketSub:
-      "Automatisch berekend op basis van uw oppervlakte, pleister- en chapedikte. Een kant-en-klaar pakket: exact wat uw droging nodig heeft, niets meer.",
-    perTweeWeken: "/ 2 wk",
     spxAfvoer: "Vochtafvoer per 24 u",
-    spxLucht: "m³/u luchtverzet",
+    spxToestellen: "Toestellen in uw pakket",
     spxDagen: "Dagen verwachte droogtijd",
-    rolH: "Wat doet elk toestel?",
-    rolStep: "Uw pakket uitgelegd",
-    rolSub:
-      "Drogen is een samenspel van capaciteit, circulatie en temperatuur. Ontbreekt er één, dan loopt de droogtijd op, daarom stellen wij pakketten samen in plaats van losse toestellen te verhuren.",
+    infoToestel: (n) => `Meer over ${n}`,
+    sluiten: "Sluiten",
+    alleSpecs: "Alle specificaties",
     inUwPakket: (q) => `${q}× in uw pakket`,
-    incH: "Bij levering inbegrepen",
+    incH: "Alles inbegrepen in de prijs",
     incSpan: "Zonder meerkost",
     incP: "De huurprijs is een alles-in-prijs. Dit zit standaard bij elk pakket, zonder dat u er iets voor moet aanvragen.",
     inc: [
       [
-        "Gratis vochtmeting bij levering én ophaling",
+        "Vochtmeting bij levering en ophaling",
         "Onze technicus meet bij plaatsing de vochtwaarden van chape, pleisterwerk en lucht, en meet opnieuw bij ophaling. Zo weet u zwart op wit dat de ruimte droog is voor u afwerkt. Altijd inbegrepen, een ondertekend meetrapport voor uw verzekeraar of dossier kunt u optioneel bijnemen.",
       ],
       [
-        "Levering, plaatsing en ophaling, op de dag die u kiest",
+        "Levering en ophaling op uw dag",
         `Wij brengen alle toestellen naar de werf in het gekozen tijdslot en halen ze weer op zodra de droging klaar is. Binnen ${GRATIS_TOT_KM} km van ons magazijn in Aartselaar zit dat in de pakketprijs; daarbuiten komt er een transportvergoeding bij vanaf € ${LAAGSTE_TARIEF} excl. btw voor de heenrit en de ophaling samen. U geeft uw postcode op bij de eerste vraag van de simulator, en ziet het exacte bedrag vanaf dan overal meegerekend.`,
       ],
       [
-        "Plaatsing, aansluiting en afstelling",
+        "Plaatsing en afstelling",
         "Elk toestel komt op de juiste positie, de condensafvoer wordt aangesloten en de streefvochtigheid ingesteld. U hoeft niets te sjouwen of te programmeren.",
       ],
       [
-        "Uitleg ter plaatse en bereikbare helpdesk",
+        "Uitleg ter plaatse en helpdesk",
         "De technicus legt uit hoe de toestellen werken en welke streefwaarde u mag verwachten. Tijdens de volledige huurperiode zijn onze vochtexperts telefonisch bereikbaar.",
       ],
       [
-        "Flexibel verlengen of vroeger stoppen",
+        "Verlengen of vroeger stoppen",
         "Duurt de droging langer, dan verlengt u online met één klik. Bent u vroeger klaar, dan stopt u de huur en betaalt u enkel de dagen die u effectief gebruikt hebt.",
       ],
     ],
@@ -273,18 +263,14 @@ const COPY = {
     boek: "Réserver",
     uwPakket: "Votre pack",
     inbegrepenToestellen: "Appareils inclus",
-    uwPakketSub:
-      "Calculé automatiquement selon votre superficie et l'épaisseur du plafonnage et de la chape. Un pack clé en main : exactement ce dont votre séchage a besoin, rien de plus.",
-    perTweeWeken: "/ 2 sem.",
     spxAfvoer: "Humidité évacuée par 24 h",
-    spxLucht: "m³/h de débit d'air",
+    spxToestellen: "Appareils dans votre pack",
     spxDagen: "Jours de séchage prévus",
-    rolH: "Que fait chaque appareil ?",
-    rolStep: "Votre pack expliqué",
-    rolSub:
-      "Sécher, c'est une combinaison de capacité, de circulation et de température. S'il en manque une, le temps de séchage s'allonge ; c'est pourquoi nous composons des packs au lieu de louer des appareils séparés.",
+    infoToestel: (n) => `En savoir plus sur ${n}`,
+    sluiten: "Fermer",
+    alleSpecs: "Toutes les caractéristiques",
     inUwPakket: (q) => `${q}× dans votre pack`,
-    incH: "Compris à la livraison",
+    incH: "Tout est inclus dans le prix",
     incSpan: "Sans supplément",
     incP: "Le prix de location est un prix tout compris. Tout ceci est inclus d'office dans chaque pack, sans que vous deviez le demander.",
     inc: [
@@ -378,18 +364,14 @@ const COPY = {
     boek: "Book",
     uwPakket: "Your package",
     inbegrepenToestellen: "Included units",
-    uwPakketSub:
-      "Calculated automatically from your floor area and plaster and screed thickness. A ready-made package: exactly what your drying needs, nothing more.",
-    perTweeWeken: "/ 2 wks",
     spxAfvoer: "Moisture extraction per 24 h",
-    spxLucht: "m³/h airflow",
+    spxToestellen: "Units in your package",
     spxDagen: "Days expected drying time",
-    rolH: "What does each unit do?",
-    rolStep: "Your package explained",
-    rolSub:
-      "Drying is an interplay of capacity, circulation and temperature. If one is missing, the drying time goes up, which is why we put together packages instead of hiring out individual units.",
+    infoToestel: (n) => `More about ${n}`,
+    sluiten: "Close",
+    alleSpecs: "All specifications",
     inUwPakket: (q) => `${q}× in your package`,
-    incH: "Included with delivery",
+    incH: "Everything included in the price",
     incSpan: "At no extra cost",
     incP: "The hire price is an all-in price. All of this comes as standard with every package, without you having to ask for it.",
     inc: [
@@ -442,7 +424,6 @@ const COPY = {
   },
 } satisfies Copy<PakketCopy>;
 
-const INC_ICONS = [DropletPinIcon, TruckIcon, FileCheckIcon, ChatIcon, RefreshIcon];
 
 const VerhuurPakketPage = () => {
   useFunnelMeting({ step: FUNNEL_STEP_PAKKET, stepKey: "Pakket" });
@@ -533,7 +514,6 @@ const VerhuurPakketPage = () => {
     observer.observe(knop);
     return () => observer.disconnect();
   }, []);
-  const [tab, setTab] = useState(SPECS[0].k);
 
   const cap = totalCapacity(items);
   const air = totalAirflow(items);
@@ -847,19 +827,77 @@ const VerhuurPakketPage = () => {
                   <h2>{t.uwPakket}</h2>
                   <span className="step">{t.inbegrepenToestellen}</span>
                 </div>
-                <p className="bsub">{t.uwPakketSub}</p>
+                {/*
+                  Eenvoudiger (07-12-2026, op vraag): geen inleiding, geen prijs
+                  per toestel en geen apart blok "Wat doet elk toestel?". Wat een
+                  toestel doet en zijn specificaties staan achter het i'tje; de
+                  prijs staat al één keer, in de prijskaart bovenaan.
+                */}
                 <div>
                   {items.map((it) => (
                     <div className="dev" key={it.k}>
-                      <span className="dq">{it.q}×</span>
+                      {/* Eerst de foto, dan het aantal (07-12-2026): het toestel herken je, het getal lees je. */}
                       <img src={toestelBeeld(it.k).src} alt={toestelBeeld(it.k).alt} loading="lazy" decoding="async" />
+                      <span className="dq">{it.q}×</span>
                       <span className="dn">
                         <b>{CAT[it.k].name}</b>
-                        <small>{CAT[it.k].sub}</small>
                       </span>
-                      <span className="dp">
-                        {toon(CAT[it.k].w2 * it.q).tekst} {t.perTweeWeken}
-                      </span>
+                      <OptieInfo
+                        knopLabel={t.infoToestel(CAT[it.k].name)}
+                        titel={CAT[it.k].name}
+                        foto={toestelBeeld(it.k).src}
+                        fotoAlt={toestelBeeld(it.k).alt}
+                        sluiten={t.sluiten}
+                        variant="fiche"
+                      >
+                        <p className="oi-rol">
+                          {ROLE[it.k].tag} · {t.inUwPakket(it.q)}
+                        </p>
+                        {(() => {
+                          /*
+                            De technische fiche zat in een apart tabblok onderaan
+                            de pagina (07-12-2026 weg, op vraag). Ze hoort bij het
+                            toestel zelf: één klik op het i'tje, geen zoeken.
+                          */
+                          const fiche = SPECS.find((s) => s.k === it.k);
+                          if (!fiche) return <p>{ROLE[it.k].txt}</p>;
+                          return (
+                            <>
+                              {/* Vaste designtekst met <b>-accenten — geen invoer van buitenaf. */}
+                              <p dangerouslySetInnerHTML={{ __html: fiche.p[0] }} />
+                              {/* Het eerste cijfer van elke groep als tegel: wat een klant vergelijkt. */}
+                              <div className="oi-kern">
+                                {fiche.g
+                                  .map(([groep, rijen]) => [groep, rijen.find(([, w]) => /\d/.test(w))] as const)
+                                  .filter(([, rij]) => rij)
+                                  .map(([groep, [label, waarde]]) => (
+                                    <div key={groep}>
+                                      <b>{waarde}</b>
+                                      <span>{label}</span>
+                                    </div>
+                                  ))}
+                              </div>
+                              {/* De volledige tabel voor wie het wil weten, ingeklapt. */}
+                              <details className="oi-alles">
+                                <summary>{t.alleSpecs}</summary>
+                                <div className="oi-fiche">
+                                  {fiche.g.map(([groep, rijen]) => (
+                                    <div key={groep}>
+                                      <h4>{groep}</h4>
+                                      {rijen.map(([label, waarde]) => (
+                                        <div className="oi-rij" key={label}>
+                                          <span>{label}</span>
+                                          <b>{waarde}</b>
+                                        </div>
+                                      ))}
+                                    </div>
+                                  ))}
+                                </div>
+                              </details>
+                            </>
+                          );
+                        })()}
+                      </OptieInfo>
                     </div>
                   ))}
                 </div>
@@ -872,12 +910,9 @@ const VerhuurPakketPage = () => {
                     <div className="l">{t.spxAfvoer}</div>
                   </div>
                   <div className="s">
-                    <div className="n">
-                      {/* Engels schrijft een decimale punt; Nederlands en Frans een komma. */}
-                      {taal === "en" ? (air / 1000).toFixed(1) : (air / 1000).toFixed(1).replace(".", ",")}
-                      <small>k</small>
-                    </div>
-                    <div className="l">{t.spxLucht}</div>
+                    {/* Aantal toestellen i.p.v. "21,2k m³/u luchtverzet" (07-12-2026, op vraag): zegt een klant meer. */}
+                    <div className="n">{items.reduce((som, it) => som + it.q, 0)}</div>
+                    <div className="l">{t.spxToestellen}</div>
                   </div>
                   <div className="s">
                     <div className="n">{days}</div>
@@ -886,29 +921,6 @@ const VerhuurPakketPage = () => {
                 </div>
               </div>
 
-              <div className="blk">
-                <div className="blkh">
-                  <h2>{t.rolH}</h2>
-                  <span className="step">{t.rolStep}</span>
-                </div>
-                <p className="bsub">{t.rolSub}</p>
-                <div className="role">
-                  {items.map((it) => (
-                    <div className="rrow" key={it.k}>
-                      <span className="ri">
-                        <img src={toestelBeeld(it.k).src} alt={toestelBeeld(it.k).alt} loading="lazy" decoding="async" />
-                      </span>
-                      <span className="rc2">
-                        <span className="rtag">
-                          {ROLE[it.k].tag} · {t.inUwPakket(it.q)}
-                        </span>
-                        <h3>{CAT[it.k].name}</h3>
-                        <p>{ROLE[it.k].txt}</p>
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -916,119 +928,42 @@ const VerhuurPakketPage = () => {
 
       <DienstVoorbeelden toonOpstellingen={String(config.size) === "220" && config.wat === "pleister"} />
 
-      <section className="incsec">
+      {/*
+        "Waarom een pakket werkt" opnieuw (07-12-2026, op vraag): licht in plaats
+        van een donkerrood vlak met glaskaartjes. Elke pijler toont het toestel
+        dat hem invult — capaciteit = bouwdroger, circulatie = ventilator,
+        temperatuur = kachel — zodat de uitleg aansluit op "Uw pakket" erboven.
+      */}
+      <section className="redband waarom">
         <div className="shell">
-          <div className="incwrap">
-            <div className="ih">
-              <h2>{t.incH}</h2>
-              <span>{t.incSpan}</span>
+          <div className="wp">
+            <div className="wp-kop">
+              <span className="wp-chip">{t.rbChip}</span>
+              <h2>{t.rbH}</h2>
             </div>
-            <p>{t.incP}</p>
-            <div className="inclist">
-              {t.inc.map(([titel, tekst], i) => {
-                const Icon = INC_ICONS[i];
+            <div className="wp-pijlers">
+              {t.rb.map(([titel, tekst], i) => {
+                const beeld = toestelBeeld((["small", "axiaal", "kachel"] as const)[i] ?? "small");
                 return (
-                  <div className={i === 0 ? "ii wide" : "ii"} key={titel}>
-                    <span className="ic2">
-                      <Icon />
-                    </span>
+                  <div className="wp-p" key={titel}>
+                    <img src={beeld.src} alt="" loading="lazy" decoding="async" />
                     <div>
-                      <b>{titel}</b>
+                      <span className="wp-n">{String(i + 1).padStart(2, "0")}</span>
+                      <h3>{titel}</h3>
                       <p>{tekst}</p>
                     </div>
                   </div>
                 );
               })}
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="redband">
-        <div className="shell">
-          <div className="rb">
-            <span className="rb-lz1" />
-            <span className="rb-lz2" />
-            <div className="rb-in">
-              <div className="rb-head">
-                <span className="rb-chip">{t.rbChip}</span>
-                <h2>{t.rbH}</h2>
-                <p>{t.rbP}</p>
-              </div>
-              <div className="rb-grid">
-                {t.rb.map(([titel, tekst], i) => (
-                  <div className="rb-c" key={titel}>
-                    <div className="rb-n">{String(i + 1).padStart(2, "0")}</div>
-                    <h3>{titel}</h3>
-                    <p>{tekst}</p>
-                  </div>
-                ))}
-              </div>
-              <div className="rb-stats">
-                {t.stats.map(([cijfer, tekst]) => (
-                  <div className="rb-s" key={cijfer}>
-                    <b>{cijfer}</b>
-                    <span>{tekst}</span>
-                  </div>
-                ))}
-              </div>
+            <div className="wp-cijfers">
+              {t.stats.map(([cijfer, tekst]) => (
+                <div key={cijfer}>
+                  <b>{cijfer}</b>
+                  <span>{tekst}</span>
+                </div>
+              ))}
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="specs">
-        <div className="shell">
-          <div className="stabs">
-            {SPECS.map((s) => (
-              <button
-                key={s.k}
-                type="button"
-                className={`stab${s.k === tab ? " on" : ""}`}
-                onClick={() => setTab(s.k)}
-              >
-                {s.tab}
-              </button>
-            ))}
-          </div>
-          <div>
-            {SPECS.map((s) => (
-              <div className={`spane${s.k === tab ? " on" : ""}`} key={s.k}>
-                <div>
-                  <h3>{s.h}</h3>
-                  {s.p.map((paragraph, i) => (
-                    <div key={paragraph.slice(0, 24)}>
-                      {i === 1 && <div className="sh4">{s.h4}</div>}
-                      {/* Vaste designtekst met <b>-accenten — geen invoer van buitenaf. */}
-                      <p className="sp" dangerouslySetInnerHTML={{ __html: paragraph }} />
-                    </div>
-                  ))}
-                  <div className="sbtns">
-                    <a className="btn btn-r" href="#afrekenen">
-                      {t.watInbegrepen}
-                    </a>
-                    <a className="btn btn-r" href="tel:+3236899065">
-                      {t.hulp}
-                    </a>
-                  </div>
-                </div>
-                <div className="sgrid">
-                  {s.g.map(([groupName, rows]) => (
-                    <div className="sgrp2" key={groupName}>
-                      <h4>{groupName}</h4>
-                      <div className="stbl">
-                        {rows.map(([label, value]) => (
-                          <div key={label}>
-                            <span>{label}</span>
-                            <span>{value}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </section>

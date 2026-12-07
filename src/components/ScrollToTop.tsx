@@ -1,20 +1,8 @@
-import { useState, useEffect } from "react";
-import { ArrowUp } from "lucide-react";
+import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { naarNl } from "@/i18n/paden";
 
 const ScrollToTop = () => {
-  const [visible, setVisible] = useState(false);
   const { pathname, hash } = useLocation();
-  // Pagina's met een vaste balk onderaan op gsm: de knop schuift erboven.
-  const nlPad = naarNl(pathname) ?? pathname;
-  const isWaterschade = nlPad === "/waterschade" || nlPad === "/verhuur/pakket";
-
-  useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 400);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   // De browser mag bij client-side navigatie de vórige scrollpositie niet
   // terugzetten. Deed hij dat wél, dan kwam je via een footerlink (bv. Privacy)
@@ -60,27 +48,12 @@ const ScrollToTop = () => {
     return () => cancelAnimationFrame(raf);
   }, [pathname, hash]);
 
-  if (!visible) return null;
-
-  return (
-    <button
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      /*
-        Bewust geen `cn()`. Deze component en FloatingWhatsApp waren de enige
-        twee in de gedeelde bundle die hem gebruikten, en `cn` sleept
-        tailwind-merge mee — 20 kB om klassen te ontdubbelen die hier niet
-        botsen: `bottom-*` staat alleen in de ternary. Zo blijft tailwind-merge
-        in de route-chunks waar de ui-componenten hem echt nodig hebben.
-      */
-      className={
-        "fixed right-4 z-40 w-10 h-10 rounded-full bg-muted border border-border text-muted-foreground hover:bg-foreground hover:text-background shadow-md transition-all duration-200 flex items-center justify-center animate-fade-in " +
-        (isWaterschade ? "bottom-[7.5rem] lg:bottom-20" : "bottom-20")
-      }
-      aria-label="Scroll naar boven"
-    >
-      <ArrowUp className="h-4 w-4" />
-    </button>
-  );
+  /*
+    Geen zichtbare "naar boven"-knop meer (07-12-2026, op vraag): hij stond als
+    tweede rondje boven de contactknop en lag op gsm over knoppen en prijzen.
+    Wat blijft is het scrollgedrag bij navigatie hierboven.
+  */
+  return null;
 };
 
 export default ScrollToTop;
