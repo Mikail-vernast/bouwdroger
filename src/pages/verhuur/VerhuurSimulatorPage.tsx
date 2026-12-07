@@ -55,6 +55,7 @@ import { CD_VALUES, DEFAULT_CD, DEFAULT_PD, PD_VALUES, SIZE_VALUES, configToQuer
 import { alleenCalculatorPakketten } from "@/data/packages";
 import { leverzoneNaarQuery, transportTarief, zoneVoor, type Leverzone } from "@/lib/levering";
 import LeverplaatsZoeker from "@/components/verhuur/LeverplaatsZoeker";
+import { bewaarContact } from "@/lib/contactVooraf";
 import type { Plaats } from "@/lib/plaatsZoeker";
 import { CAT } from "@/data/verhuur";
 import { catInTaal } from "@/data/verhuur.fr";
@@ -258,6 +259,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
     aan. In de boeking blijft die keuze wél staan, zie LeverplaatsZoeker.
   */
   const [plaats, setPlaats] = useState<Plaats | null>(null);
+  const [contact, setContact] = useState("");
   const [handmatig, setHandmatig] = useState(false);
   /** where the drying film is: an index into `droogfilm(...)` */
   const [seg, setSeg] = useState(0);
@@ -873,61 +875,63 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
               <img className="ds-pc-mannen" src="/vernast/drie-vakmannen-500.webp" alt="" width={500} height={333} decoding="async" />
             </div>
 
-            <div className="ds-pc-mid">
+            {/*
+              Startscherm in plaats van een kale postcodevraag (07-12-2026, op
+              vraag): eerst wat de bezoeker krijgt, dan de twee velden, dan één
+              knop. De postcode blijft verplicht — zonder kan de pakketprijs het
+              transport niet meerekenen — het contact is optioneel.
+            */}
+            <div className="ds-pc-mid ds-pc-start">
               <h2>{t.pcKop}</h2>
               <p>{t.pcSub}</p>
-              {/*
-                Geen knop: vier geldige cijfers zijn het hele antwoord, en de
-                simulator gaat zelf door — net als de woningkaart in stap 1. De
-                pauze zit in het effect hierboven, zodat de uitslag ("gratis" of
-                een bedrag) nog te lezen is vóór het scherm wisselt. Enter werkt
-                ook, voor wie het veld met het toetsenbord afsluit.
-              */}
-              <div className="ds-pc-veld">
-                <LeverplaatsZoeker
-                  waarde={plaats}
-                  land={plaats?.land ?? "BE"}
-                  onLand={() => {}}
-                  onKies={setPlaats}
-                  landKeuze={false}
-                  /* Een gemeente aanklikken is het antwoord: dan hoeft de knop
-                     er niet meer bij. Typen alleen gaat niet door — "2830"
-                     herkent al vóór iemand klaar is met kijken. */
-                  onGekozen={(p) => {
-                    const z = zoneVoor(p.land, p.postcode);
-                    if (z) setZone(z);
-                  }}
+              <ul className="ds-pc-vink">
+                {t.pcVinkjes.map((regel) => (
+                  <li key={regel}>
+                    <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.2" /><path d="M6.4 10.3l2.4 2.4 4.8-4.8" /></svg>
+                    {regel}
+                  </li>
+                ))}
+              </ul>
+              <div className="ds-pc-velden">
+                <span className="ds-pc-lbl">{t.pcPlaatsLabel}</span>
+                <div className="ds-pc-veld">
+                  <LeverplaatsZoeker
+                    waarde={plaats}
+                    land={plaats?.land ?? "BE"}
+                    onLand={() => {}}
+                    onKies={setPlaats}
+                    landKeuze={false}
+                  />
+                </div>
+                <p className="ds-pc-uitslag" role="status">
+                  {pcProef && pcTarief === null ? t.pcOpMaat : " "}
+                </p>
+                <label className="ds-pc-lbl" htmlFor="ds-pc-contact">{t.pcContactLabel}</label>
+                <input
+                  id="ds-pc-contact"
+                  className="ds-pc-contact"
+                  type="text"
+                  inputMode="email"
+                  autoComplete="email"
+                  placeholder={t.pcContactPh}
+                  value={contact}
+                  onChange={(e) => setContact(e.target.value)}
                 />
+                <p className="ds-pc-uitleg">{t.pcContactUitleg}</p>
               </div>
-              {/*
-                Geen "levering zit in de prijs" meer: dat maakte van het
-                transport een eigen post in het hoofd van de bezoeker, terwijl
-                het juist in het ene all-in bedrag hoort op te gaan. Wat blijft
-                is het voorbehoud voor de zones waar we géén vaste prijs voor
-                hebben — anders beloven we een totaal dat we niet kunnen geven.
-              */}
-              <p className="ds-pc-uitslag" role="status">
-                {pcProef && pcTarief === null ? t.pcOpMaat : " "}
-              </p>
-              {/*
-                Wel een knop. Het ging even vanzelf door zodra het veld een
-                gemeente herkende, maar dat herkent al bij "28": het scherm
-                sprong dan weg terwijl de bezoeker nog aan het typen was.
-              */}
               <button className={`ds-pc-knop${pcProef ? " klaar" : ""}`} type="button" disabled={!pcProef}
-                onClick={() => { if (pcProef) setZone(pcProef); }}>
+                onClick={() => {
+                  if (!pcProef) return;
+                  bewaarContact(contact);
+                  setZone(pcProef);
+                }}>
                 {t.pcKnop} <span aria-hidden="true">→</span>
               </button>
+              <p className="ds-pc-slot">
+                <svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2" /><path d="M7 9V6.5a3 3 0 0 1 6 0V9" /></svg>
+                {t.pcGeenVerplichting}
+              </p>
             </div>
-
-            <ul className="ds-pc-voet">
-              {t.pcVoet.map((belofte) => (
-                <li key={belofte}>
-                  <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3.5 10.5l4 4 9-9" /></svg>
-                  {belofte}
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </div>

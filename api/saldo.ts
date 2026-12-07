@@ -25,6 +25,7 @@
  * daarna nog eens doorgestuurd naar een pagina in een andere vormtaal met een
  * ander adres in de balk. Eén stap minder, en het blijft van ons.
  */
+import { stripeSleutels } from "../src/lib/stripeSleutels.js";
 import Stripe from "stripe";
 import { betaalPad, betaalTaal, foutmelding } from "../src/lib/betaalTaal.js";
 import { isReference } from "../src/lib/booking.js";
@@ -161,7 +162,7 @@ async function loadBooking(
 }
 
 export async function GET(request: Request): Promise<Response> {
-  const key = process.env.STRIPE_SECRET_KEY;
+  const key = stripeSleutels(request).secret;
   if (!key) return json({ error: "Betalen is nog niet geconfigureerd op deze omgeving." }, 500);
 
   const limit = gate(clientIp(request), MAX_LOOKUPS, MAX_ATTEMPTS);
@@ -210,13 +211,13 @@ export async function GET(request: Request): Promise<Response> {
 }
 
 export async function POST(request: Request): Promise<Response> {
-  const key = process.env.STRIPE_SECRET_KEY;
+  const key = stripeSleutels(request).secret;
   /*
     Zie `api/checkout.ts`: de publiceerbare sleutel gaat mee in het antwoord in
     plaats van via een VITE_-variabele de bundel in, zodat ze altijd bij dezelfde
     omgeving hoort als de geheime sleutel hierboven.
   */
-  const publishableKey = process.env.STRIPE_PUBLISHABLE_KEY;
+  const publishableKey = stripeSleutels(request).publishable;
   if (!key || !publishableKey) {
     return json({ error: "Betalen is nog niet geconfigureerd op deze omgeving." }, 500);
   }

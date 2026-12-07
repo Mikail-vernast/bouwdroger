@@ -470,12 +470,27 @@ export async function deliverOrderBalancePayment(
  * Alleen vrijgeven als de push gelukt is — anders is er nog niets dat de
  * toestellen vasthoudt.
  */
+/** Vooraan de klantnotitie van een order uit Stripes testmodus. */
+export const STRIPE_TEST_NOTITIE = "TEST — Stripe-testmodus, geen echt geld. Niet leveren; annuleren na de test.";
+
 export async function deliverOrder(
   stripe: Stripe,
   session: Stripe.Checkout.Session,
   context: string,
 ): Promise<boolean> {
-  const payload = sessionToVernast(session, await onlinePaymentMethod(stripe, session));
+  const echt = sessionToVernast(session, await onlinePaymentMethod(stripe, session));
+  /*
+    Een sessie in Stripes testmodus (preview met testsleutels) is geen echte
+    boeking: duidelijk TEST in het portaal, en het team krijgt geen Slack.
+  */
+  const test = session.livemode === false;
+  const payload = test
+    ? {
+        ...echt,
+        last_name: `${echt.last_name ?? ""} (TEST kaart)`.trim(),
+        customer_note: `${STRIPE_TEST_NOTITIE}${echt.customer_note ? `\n${echt.customer_note}` : ""}`,
+      }
+    : echt;
   const sync = await pushOrderToVernast(payload);
   logSyncFailure(`${context} ${session.id}`, sync);
 
@@ -518,7 +533,7 @@ export async function deliverOrder(
     claimOnce(stripe, session.id, MAIL_FLAG),
   ]);
 
-  if (slackFirst) await notifyNewOrder({ payload, pickup, orderUrl });
+  if (slackFirst && !test) await notifyNewOrder({ payload, pickup, orderUrl });
 
   if (!mailFirst) return true;
 

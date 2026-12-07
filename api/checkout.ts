@@ -11,6 +11,7 @@
  * de rate limits van Stripe zelf — en dan breekt het afrekenen voor de klanten
  * die wél willen betalen.
  */
+import { stripeSleutels } from "../src/lib/stripeSleutels.js";
 import Stripe from "stripe";
 import { holdForSession, logAvailabilityFailure } from "../src/lib/availability.js";
 import { toCents } from "../src/lib/booking.js";
@@ -37,14 +38,14 @@ const INTEGRATION_ID = "vernast-verhuur-boeking-kwtdrmzp";
 const PRODUCT_PREFIX = "Droogservice";
 
 export async function POST(request: Request): Promise<Response> {
-  const key = process.env.STRIPE_SECRET_KEY;
+  const key = stripeSleutels(request).secret;
   /*
     De publiceerbare sleutel gaat mee in het antwoord in plaats van via een
     VITE_-variabele de bundel in. Zo hoort ze altijd bij dezelfde omgeving als
     de geheime sleutel hierboven — sandbox op development, live op productie —
     zonder dat een herbouw nodig is als er één verandert.
   */
-  const publishableKey = process.env.STRIPE_PUBLISHABLE_KEY;
+  const publishableKey = stripeSleutels(request).publishable;
   if (!key || !publishableKey) {
     const response = json({ error: "Stripe is nog niet geconfigureerd op deze omgeving." }, 500);
     recordBookingEvent({ route: "checkout", code: "stripe_niet_geconfigureerd", status: 500, dedupeKey: clientIp(request) });
@@ -52,6 +53,8 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   const stripe = new Stripe(key);
+  const gevraagd = new URL(request.url).searchParams.get("methode");
+  const methode = gevraagd === "bancontact" || gevraagd === "card" ? gevraagd : null;
 
   /*
     Validatie, prijs, beschikbaarheid en metadata: gedeeld met de Bancontact-weg
@@ -78,6 +81,13 @@ export async function POST(request: Request): Promise<Response> {
         in Chrome, Edge en Firefox via de scanflow met de iPhone.
       */
       ui_mode: "elements",
+      /*
+        De klant koos op onze pagina al een methode ("Bancontact" op de computer,
+        of "Visa/Mastercard"): dan toont Stripe alleen die. Bancontact opent bij
+        Stripe de pagina met de QR én het veld voor het kaartnummer. Zonder keuze
+        de methodes uit het Stripe-dashboard, zoals vroeger.
+      */
+      ...(methode ? { payment_method_types: [methode] } : {}),
       customer_email: email,
       client_reference_id: reference,
       // De taal van het betaalformulier en van het ontvangstbewijs van Stripe.

@@ -93,7 +93,26 @@ export interface BoekingTeksten {
   tijdslotOphaling: string;
   verderGegevens: string;
   /** De stappenrij bovenaan (05-12-2026). Volgorde: zie `Deel` in de pagina. */
-  stappen: { datum: string; dekking: string; extras: string; toegang: string; gegevens: string; betalen: string };
+  stappen: { datum: string; dekking: string; extras: string; toegang: string; gegevens: string; betalen: string; betaling: string };
+  verderNaarGegevens: string;
+  verderNaarExtras: string;
+  verderNaarBetaling: string;
+  boekenBetalen: (bedrag: string) => string;
+  bijnaKlaar: string;
+  kiesBetaalwijze: string;
+  bespaarPct: (bedrag: string) => string;
+  allesGeregeld: string;
+  betalenBijInstallatie: string;
+  reserveerVandaag: (bedrag: string) => string;
+  vandaagBetalen: string;
+  bijInstallatieRest: string;
+  besteloverzicht: string;
+  totaleBestelling: string;
+  vandaagTeBetalen: string;
+  akkoordVoor: string;
+  akkoordLink: string;
+  akkoordNa: string;
+  veiligBetalen: string;
   stappenLabel: string;
   gegevensOnvolledig: string;
   stapVan: (n: number, totaal: number) => string;
@@ -155,6 +174,15 @@ export interface BoekingTeksten {
   ovKnop: string;
   ovSub: string;
   ovTeSnel: string;
+  /** De betaalmethode kiezen, zoals bij de NMBS: eerst kiezen, dan één knop. */
+  mKop: string;
+  mBancontact: string;
+  mBancontactGsm: string;
+  mBancontactPc: string;
+  mKaart: string;
+  mKaartSub: string;
+  mOverschrijving: string;
+  mOverschrijvingSub: string;
   ovBezig: string;
   ovKop: string;
   ovLead: (bedrag: string, uiterlijk: string) => string;
@@ -250,16 +278,22 @@ const nl: BoekingTeksten = {
       Het water loopt vanzelf weg, uw bouwdrogers drogen <b>non-stop</b> door.
     </>
   ),
-  pompNaam: "Condenspomp op elke bouwdroger",
+  pompNaam: "Automatische waterafvoer",
+  /*
+    Herschreven 07-12-2026: de pomp staat nu als gewone extra in de lijst.
+    Naam = wat het oplevert; uitleg = hoe, in één zin, positief.
+  */
   pompAantal: (pompen, bouwdrogers) => (
     <>
-      Op <b>{pompen === bouwdrogers ? `alle ${bouwdrogers}` : `${pompen} van de ${bouwdrogers}`}</b> bouwdroger
-      {bouwdrogers === 1 ? "" : "s"}: het water loopt vanzelf weg.
+      Condenspomp op{" "}
+      <b>{pompen === bouwdrogers ? (bouwdrogers === 1 ? "uw bouwdroger" : `alle ${bouwdrogers} bouwdrogers`) : `${pompen} van de ${bouwdrogers} bouwdrogers`}</b>
+      : het water loopt vanzelf weg, dag en nacht.
     </>
   ),
   pompUit: (bouwdrogers) => (
     <>
-      Voor de {bouwdrogers} bouwdroger{bouwdrogers === 1 ? "" : "s"} uit uw pakket.
+      Een condenspomp op {bouwdrogers === 1 ? "uw bouwdroger" : `elk van uw ${bouwdrogers} bouwdrogers`} voert het water
+      continu af. Geen opvangbak legen: uw toestellen drogen <b>dag en nacht</b> door.
     </>
   ),
   pompToegevoegd: (pompen) => `✓ ${pompen}× toegevoegd`,
@@ -418,7 +452,26 @@ const nl: BoekingTeksten = {
   ophaalNa: (dagen) => `${dagen} dagen na de levering, automatisch`,
   tijdslotOphaling: "Tijdslot ophaling",
   verderGegevens: "Verder naar gegevens",
-  stappen: { datum: "Leverdatum", dekking: "Dekking", extras: "Extra's", toegang: "Verdiepingen", gegevens: "Gegevens", betalen: "Betalen" },
+  stappen: { datum: "Levering", dekking: "Dekking", extras: "Extra's", toegang: "Verdiepingen", gegevens: "Gegevens", betalen: "Betalen", betaling: "Betaling" },
+  verderNaarGegevens: "Verder naar uw gegevens",
+  verderNaarExtras: "Verder naar extra's",
+  verderNaarBetaling: "Verder naar betaling",
+  boekenBetalen: (b) => `Boeken & ${b} betalen`,
+  bijnaKlaar: "Bijna klaar!",
+  kiesBetaalwijze: "Kies hoe u uw droogpakket wilt betalen.",
+  bespaarPct: (b) => `Bespaar ${b} (5%)`,
+  allesGeregeld: "Alles geregeld vóór de levering.",
+  betalenBijInstallatie: "Betalen bij installatie",
+  reserveerVandaag: (b) => `Reserveer vandaag voor ${b}.`,
+  vandaagBetalen: "Vandaag betalen",
+  bijInstallatieRest: "Bij installatie",
+  besteloverzicht: "Uw besteloverzicht",
+  totaleBestelling: "Totale bestelling incl. btw",
+  vandaagTeBetalen: "Vandaag te betalen",
+  akkoordVoor: "Ik ga akkoord met de",
+  akkoordLink: "algemene huurvoorwaarden",
+  akkoordNa: " en Vernast mag mij over deze boeking contacteren.",
+  veiligBetalen: "Veilig betalen via Stripe · Bancontact · Visa · Mastercard",
   stappenLabel: "Stappen van uw boeking",
   gegevensOnvolledig: "Vul uw naam, telefoon, e-mail en het volledige adres van de werf in.",
   stapVan: (n, totaal) => `Stap ${n} van ${totaal}`,
@@ -495,6 +548,14 @@ const nl: BoekingTeksten = {
   ovKnop: "Betaal via overschrijving",
   ovSub: "Vanuit uw bank op de computer, zonder app of kaart.",
   ovTeSnel: "Voor een levering binnen 3 werkdagen is een overschrijving te traag.",
+  mKop: "Hoe betaalt u?",
+  mBancontact: "Bancontact",
+  mBancontactGsm: "Uw bank-app opent meteen.",
+  mBancontactPc: "Met uw Bancontact-kaart op deze computer, of scan de QR-code met uw app.",
+  mKaart: "Visa of Mastercard",
+  mKaartSub: "Met uw kredietkaart.",
+  mOverschrijving: "Overschrijving",
+  mOverschrijvingSub: "Vanuit uw bank. U krijgt rekeningnummer en mededeling op het scherm en per mail.",
   ovBezig: "Even geduld…",
   ovKop: "Uw boeking staat klaar",
   ovLead: (bedrag, uiterlijk) => `Schrijf ${bedrag} over vóór ${uiterlijk}. Zodra het geld binnen is, ligt uw levering vast en krijgt u een bevestiging.`,
@@ -586,16 +647,18 @@ const fr: BoekingTeksten = {
       L'eau s'évacue toute seule, vos déshumidificateurs sèchent <b>sans interruption</b>.
     </>
   ),
-  pompNaam: "Pompe à condensats sur chaque déshumidificateur",
+  pompNaam: "Évacuation automatique de l'eau",
   pompAantal: (pompen, bouwdrogers) => (
     <>
-      Sur <b>{pompen === bouwdrogers ? `les ${bouwdrogers}` : `${pompen} des ${bouwdrogers}`}</b>{" "}
-      déshumidificateur{bouwdrogers === 1 ? "" : "s"} : l'eau s'évacue toute seule.
+      Pompe à condensats sur{" "}
+      <b>{pompen === bouwdrogers ? (bouwdrogers === 1 ? "votre déshumidificateur" : `les ${bouwdrogers} déshumidificateurs`) : `${pompen} des ${bouwdrogers} déshumidificateurs`}</b>
+      : l'eau s'évacue toute seule, jour et nuit.
     </>
   ),
   pompUit: (bouwdrogers) => (
     <>
-      Pour {bouwdrogers === 1 ? "le" : `les ${bouwdrogers}`} déshumidificateur{bouwdrogers === 1 ? "" : "s"} de votre pack.
+      Une pompe à condensats sur {bouwdrogers === 1 ? "votre déshumidificateur" : `chacun de vos ${bouwdrogers} déshumidificateurs`} évacue
+      l'eau en continu. Plus de bac à vider : vos appareils sèchent <b>jour et nuit</b>.
     </>
   ),
   pompToegevoegd: (pompen) => `✓ ${pompen}× ajoutée${pompen === 1 ? "" : "s"}`,
@@ -754,7 +817,26 @@ const fr: BoekingTeksten = {
   ophaalNa: (dagen) => `${dagen} jours après la livraison, automatiquement`,
   tijdslotOphaling: "Créneau d'enlèvement",
   verderGegevens: "Continuer vers vos coordonnées",
-  stappen: { datum: "Livraison", dekking: "Couverture", extras: "Options", toegang: "Étages", gegevens: "Coordonnées", betalen: "Paiement" },
+  stappen: { datum: "Livraison", dekking: "Couverture", extras: "Options", toegang: "Étages", gegevens: "Coordonnées", betalen: "Paiement", betaling: "Paiement" },
+  verderNaarGegevens: "Continuer vers vos coordonnées",
+  verderNaarExtras: "Continuer vers les options",
+  verderNaarBetaling: "Continuer vers le paiement",
+  boekenBetalen: (b) => `Réserver & payer ${b}`,
+  bijnaKlaar: "Presque terminé !",
+  kiesBetaalwijze: "Choisissez comment payer votre pack de séchage.",
+  bespaarPct: (b) => `Économisez ${b} (5 %)`,
+  allesGeregeld: "Tout est réglé avant la livraison.",
+  betalenBijInstallatie: "Payer à l'installation",
+  reserveerVandaag: (b) => `Réservez aujourd'hui pour ${b}.`,
+  vandaagBetalen: "À payer aujourd'hui",
+  bijInstallatieRest: "À l'installation",
+  besteloverzicht: "Récapitulatif de votre commande",
+  totaleBestelling: "Total de la commande TVAC",
+  vandaagTeBetalen: "À payer aujourd'hui",
+  akkoordVoor: "J'accepte les",
+  akkoordLink: "conditions générales de location",
+  akkoordNa: " et Vernast peut me contacter au sujet de cette réservation.",
+  veiligBetalen: "Paiement sécurisé via Stripe · Bancontact · Visa · Mastercard",
   stappenLabel: "Étapes de votre réservation",
   gegevensOnvolledig: "Indiquez votre nom, téléphone, e-mail et l'adresse complète du chantier.",
   stapVan: (n, totaal) => `Étape ${n} sur ${totaal}`,
@@ -831,6 +913,14 @@ const fr: BoekingTeksten = {
   ovKnop: "Payer par virement",
   ovSub: "Depuis votre banque sur l'ordinateur, sans app ni carte.",
   ovTeSnel: "Pour une livraison dans les 3 jours ouvrables, un virement est trop lent.",
+  mKop: "Comment payez-vous ?",
+  mBancontact: "Bancontact",
+  mBancontactGsm: "Votre app bancaire s'ouvre directement.",
+  mBancontactPc: "Avec votre carte Bancontact sur cet ordinateur, ou scannez le code QR avec votre app.",
+  mKaart: "Visa ou Mastercard",
+  mKaartSub: "Avec votre carte de crédit.",
+  mOverschrijving: "Virement",
+  mOverschrijvingSub: "Depuis votre banque. Vous recevez le numéro de compte et la communication à l'écran et par e-mail.",
   ovBezig: "Un instant…",
   ovKop: "Votre réservation est prête",
   ovLead: (bedrag, uiterlijk) => `Virez ${bedrag} avant le ${uiterlijk}. Dès réception, votre livraison est confirmée et vous recevez une confirmation.`,
@@ -922,16 +1012,18 @@ const en: BoekingTeksten = {
       The water drains away by itself, so your dehumidifiers keep drying <b>non-stop</b>.
     </>
   ),
-  pompNaam: "Condensate pump on every dehumidifier",
+  pompNaam: "Automatic water drainage",
   pompAantal: (pompen, bouwdrogers) => (
     <>
-      On <b>{pompen === bouwdrogers ? `all ${bouwdrogers}` : `${pompen} of the ${bouwdrogers}`}</b>{" "}
-      dehumidifier{bouwdrogers === 1 ? "" : "s"}: the water drains away by itself.
+      Condensate pump on{" "}
+      <b>{pompen === bouwdrogers ? (bouwdrogers === 1 ? "your dehumidifier" : `all ${bouwdrogers} dehumidifiers`) : `${pompen} of the ${bouwdrogers} dehumidifiers`}</b>
+      : the water drains by itself, day and night.
     </>
   ),
   pompUit: (bouwdrogers) => (
     <>
-      For the {bouwdrogers} dehumidifier{bouwdrogers === 1 ? "" : "s"} in your package.
+      A condensate pump on {bouwdrogers === 1 ? "your dehumidifier" : `each of your ${bouwdrogers} dehumidifiers`} drains the
+      water continuously. No tank to empty: your units keep drying <b>day and night</b>.
     </>
   ),
   pompToegevoegd: (pompen) => `✓ ${pompen}× added`,
@@ -1088,7 +1180,26 @@ const en: BoekingTeksten = {
   ophaalNa: (dagen) => `${dagen} days after delivery, automatically`,
   tijdslotOphaling: "Collection time slot",
   verderGegevens: "Continue to your details",
-  stappen: { datum: "Delivery", dekking: "Cover", extras: "Extras", toegang: "Floors", gegevens: "Details", betalen: "Payment" },
+  stappen: { datum: "Delivery", dekking: "Cover", extras: "Extras", toegang: "Floors", gegevens: "Details", betalen: "Payment", betaling: "Payment" },
+  verderNaarGegevens: "Continue to your details",
+  verderNaarExtras: "Continue to extras",
+  verderNaarBetaling: "Continue to payment",
+  boekenBetalen: (b) => `Book & pay ${b}`,
+  bijnaKlaar: "Almost done!",
+  kiesBetaalwijze: "Choose how you want to pay for your drying package.",
+  bespaarPct: (b) => `Save ${b} (5%)`,
+  allesGeregeld: "Everything settled before delivery.",
+  betalenBijInstallatie: "Pay at installation",
+  reserveerVandaag: (b) => `Reserve today for ${b}.`,
+  vandaagBetalen: "Pay today",
+  bijInstallatieRest: "At installation",
+  besteloverzicht: "Your order summary",
+  totaleBestelling: "Order total incl. VAT",
+  vandaagTeBetalen: "Due today",
+  akkoordVoor: "I agree to the",
+  akkoordLink: "general rental terms",
+  akkoordNa: " and Vernast may contact me about this booking.",
+  veiligBetalen: "Secure payment via Stripe · Bancontact · Visa · Mastercard",
   stappenLabel: "Steps of your booking",
   gegevensOnvolledig: "Fill in your name, phone, email and the full site address.",
   stapVan: (n, totaal) => `Step ${n} of ${totaal}`,
@@ -1165,6 +1276,14 @@ const en: BoekingTeksten = {
   ovKnop: "Pay by bank transfer",
   ovSub: "From your bank on the computer, no app or card needed.",
   ovTeSnel: "For a delivery within 3 working days a bank transfer is too slow.",
+  mKop: "How would you like to pay?",
+  mBancontact: "Bancontact",
+  mBancontactGsm: "Your banking app opens right away.",
+  mBancontactPc: "With your Bancontact card on this computer, or scan the QR code with your app.",
+  mKaart: "Visa or Mastercard",
+  mKaartSub: "With your credit card.",
+  mOverschrijving: "Bank transfer",
+  mOverschrijvingSub: "From your bank. You get the account number and reference on screen and by email.",
   ovBezig: "One moment…",
   ovKop: "Your booking is ready",
   ovLead: (bedrag, uiterlijk) => `Transfer ${bedrag} before ${uiterlijk}. Once the money arrives, your delivery is confirmed and you receive a confirmation.`,

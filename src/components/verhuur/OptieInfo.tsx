@@ -15,6 +15,8 @@ interface Props {
   sluiten: string;
   /** Optioneel: een pagina met alles over deze optie. */
   link?: { to: string; tekst: string };
+  /** "fiche": foto naast de tekst op desktop, onderblad op gsm (technische fiche van een toestel). */
+  variant?: "fiche";
 }
 
 /**
@@ -29,7 +31,7 @@ interface Props {
  * De popup gaat via een portal naar `document.body`: de wizard zit in een
  * sticky stapelcontext, en daarbinnen viel een vaste laag onder de header.
  */
-const OptieInfo = ({ knopLabel, titel, foto, fotoAlt, fotoOnderkant, children, sluiten, link }: Props) => {
+const OptieInfo = ({ knopLabel, titel, foto, fotoAlt, fotoOnderkant, children, sluiten, link, variant }: Props) => {
   const [open, setOpen] = useState(false);
   const id = useId();
 
@@ -58,7 +60,7 @@ const OptieInfo = ({ knopLabel, titel, foto, fotoAlt, fotoOnderkant, children, s
       </button>
       {open &&
         createPortal(
-          <div className="oi-laag" onClick={() => setOpen(false)}>
+          <div className={`oi-laag${variant ? ` oi-${variant}` : ""}`} onClick={() => setOpen(false)}>
             <div
               className="oi-kaart"
               role="dialog"
