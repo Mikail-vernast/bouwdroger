@@ -75,7 +75,7 @@ export interface SimCopy {
   /** De knop onder het veld. Stond even op automatisch doorgaan — te snel. */
   pcKnop: string;
   /** Startscherm (07-12-2026): vier beloftes en het contactveld onder de postcode. */
-  pcVinkjes: [string, string, string, string];
+  pcVinkjes: [string, string, string, string, string];
   pcPlaatsLabel: string;
   pcContactLabel: string;
   pcContactPh: string;
@@ -344,8 +344,9 @@ export const COPY: Copy<SimCopy> = {
     pcVinkjes: [
       "Persoonlijk samengesteld droogpakket",
       "Direct inzicht in uw droogtijd",
-      "Totale prijs inclusief transport",
-      "100% gratis en vrijblijvend",
+      "Transparante prijs, alles inclusief",
+      "Levering, installatie en ophaling inbegrepen",
+      "Geen verborgen kosten, 100% vrijblijvend",
     ],
     pcPlaatsLabel: "Postcode of gemeente van de werf",
     pcContactLabel: "E-mailadres of telefoonnummer (optioneel)",
@@ -588,8 +589,9 @@ export const COPY: Copy<SimCopy> = {
     pcVinkjes: [
       "Pack de séchage composé pour vous",
       "Votre durée de séchage immédiatement",
-      "Prix total transport compris",
-      "100 % gratuit et sans engagement",
+      "Prix transparent, tout compris",
+      "Livraison, installation et enlèvement inclus",
+      "Aucun coût caché, 100 % sans engagement",
     ],
     pcPlaatsLabel: "Code postal ou commune du chantier",
     pcContactLabel: "E-mail ou téléphone (facultatif)",
@@ -831,8 +833,9 @@ export const COPY: Copy<SimCopy> = {
     pcVinkjes: [
       "Drying package put together for you",
       "Instant insight into your drying time",
-      "Total price including transport",
-      "100% free, no obligation",
+      "Transparent price, all-inclusive",
+      "Delivery, installation and collection included",
+      "No hidden costs, 100% no obligation",
     ],
     pcPlaatsLabel: "Postcode or town of the site",
     pcContactLabel: "Email or phone number (optional)",
