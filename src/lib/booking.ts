@@ -40,6 +40,23 @@ export const MAX_EXTRA_DEVICES = Number(TARIEVEN.pricing.max_extra_devices);
 export const ACCESS_TYPES = ["trap", "lift", "ladder", "geen"] as const;
 export type Access = (typeof ACCESS_TYPES)[number];
 
+/*
+  De toegang wordt sinds 07-12-2026 in de simulator gevraagd, naast de
+  postcode, en reist via de adresbalk mee naar pakket en boeking. Zo staat de
+  vraag niet meer tussen de contactgegevens. Het tarief blijft server-side
+  herrekend uit `options.access`; dit is alleen de voorinvulling.
+*/
+/** `&toegang=ladder`, of niets zonder keuze. */
+export function toegangNaarQuery(toegang: Access | null): string {
+  return toegang ? `&toegang=${toegang}` : "";
+}
+
+/** Leest `toegang` terug; `null` als er niets geldigs staat. */
+export function toegangUitQuery(qs: URLSearchParams): Access | null {
+  const v = qs.get("toegang");
+  return (ACCESS_TYPES as readonly string[]).includes(v ?? "") ? (v as Access) : null;
+}
+
 /**
  * Betalen kan volledig online — dat levert 5% korting op en de factuur volgt
  * meteen — of met een vaste orderbevestiging waarna het saldo bij levering betaald

@@ -86,6 +86,11 @@ export interface SimCopy {
   pcVulIn: string;
   /** Het voorbeeld in het postcodeveld. */
   pcVoorbeeld: string;
+  /** De toegangsvraag onder de postcode, alleen met verdiepingen. */
+  toegangKop: string;
+  toegang: Record<"trap" | "lift" | "ladder" | "geen", [string, string]>;
+  toegangIncl: string;
+  toegangEenmalig: (bedrag: string) => string;
   pcStap: string;
   pcTerug: string;
   pcH1: string;
@@ -358,6 +363,15 @@ export const COPY: Copy<SimCopy> = {
     pcContactPh: "Uw e-mailadres of telefoonnummer",
     pcVulIn: "Vul uw postcode in",
     pcVoorbeeld: "bv. 2300",
+    toegangKop: "Hoe bereiken we de verdiepingen?",
+    toegang: {
+      trap: ["Trap", "aanwezig op de werf"],
+      lift: ["Lift", "beschikbaar voor de toestellen"],
+      ladder: ["Ladder", "aanwezig op de werf"],
+      geen: ["Niets voorzien", "wij brengen een ladder mee"],
+    },
+    toegangIncl: "inbegrepen",
+    toegangEenmalig: (b) => `+ ${b} eenmalig`,
     pcStap: "Postcode",
     pcWerfSub: "Laatste vraag: zo rekenen we levering en ophaling meteen mee in uw prijs.",
     pcTerug: "Terug",
@@ -605,6 +619,15 @@ export const COPY: Copy<SimCopy> = {
     pcContactPh: "Votre e-mail ou numéro de téléphone",
     pcVulIn: "Indiquez votre code postal",
     pcVoorbeeld: "p. ex. 2300",
+    toegangKop: "Comment accédons-nous aux étages ?",
+    toegang: {
+      trap: ["Escalier", "présent sur le chantier"],
+      lift: ["Ascenseur", "disponible pour les appareils"],
+      ladder: ["Échelle", "présente sur le chantier"],
+      geen: ["Rien de prévu", "nous apportons une échelle"],
+    },
+    toegangIncl: "compris",
+    toegangEenmalig: (b) => `+ ${b} une fois`,
     pcStap: "Code postal",
     pcWerfSub: "Dernière question : ainsi la livraison et l'enlèvement sont directement compris dans votre prix.",
     pcTerug: "Retour",
@@ -851,6 +874,15 @@ export const COPY: Copy<SimCopy> = {
     pcContactPh: "Your email or phone number",
     pcVulIn: "Enter your postcode",
     pcVoorbeeld: "e.g. 2300",
+    toegangKop: "How do we reach the upper floors?",
+    toegang: {
+      trap: ["Stairs", "on site"],
+      lift: ["Lift", "available for the equipment"],
+      ladder: ["Ladder", "on site"],
+      geen: ["Nothing in place", "we bring a ladder"],
+    },
+    toegangIncl: "included",
+    toegangEenmalig: (b) => `+ ${b} one-off`,
     pcStap: "Postcode",
     pcWerfSub: "Last question: that way delivery and collection are included in your price straight away.",
     pcTerug: "Back",

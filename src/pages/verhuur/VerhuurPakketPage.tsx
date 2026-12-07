@@ -15,7 +15,7 @@ import {
 } from "@/components/verhuur/icons";
 import { catInTaal, productInTaal, packageGalleryAltsInTaal, roleInTaal, specsInTaal } from "@/data/verhuur.fr";
 import { formatEuro, useCopy, useKlant, useLokaalPad, useTaal, useToonBedrag, type Copy } from "@/i18n/useTaal";
-import { DEPOSIT_GROSS, extraNaarQuery, extraUitQuery, onlineKorting } from "@/lib/booking";
+import { DEPOSIT_GROSS, extraNaarQuery, extraUitQuery, onlineKorting, toegangNaarQuery, toegangUitQuery } from "@/lib/booking";
 import {
   GRATIS_TOT_KM,
   LAAGSTE_TARIEF,
@@ -704,7 +704,9 @@ const VerhuurPakketPage = () => {
   const transport = leverzone ? transportTarief(leverzone.zone) : null;
   const total = configPrice(config, items) + (transport ?? 0);
   const transportOpMaat = Boolean(leverzone) && transport === null;
-  const bookingHref = `${lp("/verhuur/boeking")}?${configToQuery(config)}${extraNaarQuery(extra)}${leverzoneNaarQuery(leverzone?.land ?? null, leverzone?.postcode ?? null)}`;
+  // De toegang uit de simulator reist mee, zodat de boeking ze niet opnieuw vraagt.
+  const toegang = toegangUitQuery(searchParams);
+  const bookingHref = `${lp("/verhuur/boeking")}?${configToQuery(config)}${extraNaarQuery(extra)}${leverzoneNaarQuery(leverzone?.land ?? null, leverzone?.postcode ?? null)}${toegangNaarQuery(toegang)}`;
   /*
     Twee prijzen, zoals de boeking ze ook aanbiedt: volledig online met korting,
     of een vast voorschot nu en de rest bij de installatie. Stond hier alleen de

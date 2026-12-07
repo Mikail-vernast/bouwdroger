@@ -2621,3 +2621,18 @@
 .vh-pkg .dev .dn small {
   display: block;
 }
+
+/*
+  Boeking zonder menu (07-12-2026): een smalle balk met alleen het logo, de
+  stappen er meteen onder. De oude marge rekende op de vaste V3-header.
+*/
+.vh-book .vb-kop{display:flex;justify-content:center;align-items:center;padding:22px 20px 6px}
+.vh-book .vb-kop img{display:block;width:auto;height:30px}
+@media (min-width: 901px) {
+  .vh-book .vstappen { margin-top: 18px; }
+}
+@media (max-width: 900px) {
+  .vh-book .vb-kop{padding:16px 16px 2px}
+  .vh-book .vb-kop img{height:24px}
+}
+

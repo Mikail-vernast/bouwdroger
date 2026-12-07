@@ -53,6 +53,8 @@ import {
 } from "@/lib/droogSimulator";
 import { CD_VALUES, DEFAULT_CD, DEFAULT_PD, PD_VALUES, SIZE_VALUES, configToQuery } from "@/lib/verhuur";
 import { leverzoneNaarQuery, transportTarief, zoneVoor, type Leverzone } from "@/lib/levering";
+import { toegangNaarQuery, type Access } from "@/lib/booking";
+import { ACCESS_PROVISION_FEE, LADDER_FEE } from "@/data/verhuur";
 import LeverplaatsZoeker from "@/components/verhuur/LeverplaatsZoeker";
 import { bewaarContact, splitsContact } from "@/lib/contactVooraf";
 import type { Plaats } from "@/lib/plaatsZoeker";
@@ -159,6 +161,14 @@ const WERF_BEELD: Record<"chape" | "pleister" | "beide", Pick<Materiaal, "muurTe
   beide: { muurTegel: "pleisternat", muur: "#d9cdc1", vloerTegel: "chape", vloer: "#8d877e" },
 };
 /** Vaste Nederlandse stapnamen voor de meting in Vernast, los van de taal van de pagina. */
+/* Dezelfde foto's als in de boeking, waar de vraag vroeger stond. */
+const TOEGANG_FOTO: Record<Access, string> = {
+  trap: "/vernast/betonnen-trap-werf.webp",
+  lift: "/vernast/toegang-lift.webp",
+  ladder: "/vernast/toegang-ladder.webp",
+  geen: "/vernast/toegang-vernast-v3.webp",
+};
+
 const FUNNEL_STAPPEN = ["Woning", "Verdiepingen", "Bouwfase", "Materiaal", "Droogplan"];
 const GROOTSTE = MATEN[MATEN.length - 1] ?? 300;
 const KLEINSTE = MATEN[0] ?? 40;
@@ -263,6 +273,8 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   */
   const [gestart, setGestart] = useState(false);
   const [vraagPc, setVraagPc] = useState(false);
+  /* Hoe we boven geraken; alleen gevraagd met verdiepingen, zie de postcodestap. */
+  const [toegang, setToegang] = useState<Access | null>(null);
   const contactOk = (() => {
     const c = splitsContact(contact);
     return Boolean(c.mail || c.tel);
@@ -333,6 +345,8 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   const antwoorden = volledig(huis, wat);
   const woning = antwoorden.woning;
   const lagen = antwoorden.verdiepingen;
+  /** Alleen met een verdieping boven het gelijkvloers vragen we hoe we er geraken. */
+  const metToegang = lagen > 1;
   const dak = antwoorden.dak;
   // The floor area sets the facade width: a bigger house is drawn wider, not just labelled bigger.
   // Water damage: the wet m² sets it instead, so the slider grows the house and its rooms. Only
@@ -814,7 +828,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
         };
       })()
     /* Op gsm heeft stap 4 deelschermen: pas op het laatste staat "toon mijn droogplan". */
-    : stap === 3 && vraagPc ? { ok: !!pcProef, label: t.toonPlan }
+    : stap === 3 && vraagPc ? { ok: !!pcProef && (!metToegang || !!toegang), label: t.toonPlan }
     : stap === 3 ? (() => {
         /*
           De dikte moet gezegd zijn, ook als ze "ik weet het nog niet" is. Elke
@@ -1240,8 +1254,9 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                         landKeuze={false}
                         placeholder={t.pcVoorbeeld}
                         onGekozen={(p) => {
+                          // Met verdiepingen volgt eerst de toegang; anders meteen door.
                           const z = zoneVoor(p.land, p.postcode);
-                          if (!z) return;
+                          if (!z || (metToegang && !toegang)) return;
                           setZone(z);
                           naar(4, true);
                         }}
@@ -1251,6 +1266,37 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                       <p className="ds-pc-uitslag" role="status">{t.pcOpMaat}</p>
                     )}
                   </div>
+                  {/*
+                    De toegang hoort bij de werf, niet bij de contactgegevens
+                    (07-12-2026, op vraag): ze stond in de boeking tussen naam en
+                    adres. Zelfde kaartjes als de stroomvraag. Zonder verdiepingen
+                    valt er niets naar boven te dragen, dus dan geen vraag.
+                  */}
+                  {metToegang && (
+                  <div className="ds-kaart ds-stroom ds-toegang">
+                    <div className="ds-dikte-kop">{t.toegangKop}</div>
+                    <div className="ds-stroomset" role="radiogroup" aria-label={t.toegangKop}>
+                      {(["trap", "lift", "ladder", "geen"] as const).map((k) => (
+                        <button key={k} type="button" role="radio" aria-checked={toegang === k}
+                          className={`ds-stroomk${toegang === k ? " on" : ""}`}
+                          onClick={() => {
+                            setToegang(k);
+                            // Postcode al gekend: even de keuze tonen, dan door naar het droogplan.
+                            if (pcProef) window.setTimeout(() => { setZone(pcProef); naar(4, true); }, 280);
+                          }}>
+                          <span className="ds-stroom-beeld" aria-hidden="true">
+                            <img src={TOEGANG_FOTO[k]} alt="" loading="lazy" decoding="async" />
+                          </span>
+                          <span className="ds-stroom-t">
+                            <b>{t.toegang[k][0]}</b>
+                            <small>{k === "ladder" || k === "geen" ? t.toegangEenmalig(`€ ${k === "geen" ? ACCESS_PROVISION_FEE : LADDER_FEE}`) : t.toegangIncl}</small>
+                          </span>
+                          <i className="ds-stroom-v" aria-hidden="true"><Vink grootte={13} /></i>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  )}
                 </>
               )}
               {stap === 3 && !vraagPc && (
@@ -1408,7 +1454,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                         <Link
                           className={`ds-plan-knop${klaar ? " klaar" : ""}`}
                           style={{ "--v": klaar ? 1 : filmDeel } as CSSProperties}
-                          to={lp(`/verhuur/pakket?${configToQuery(resultaat.config)}${leverzoneNaarQuery(zone?.land ?? null, zone?.postcode ?? null)}`)}
+                          to={lp(`/verhuur/pakket?${configToQuery(resultaat.config)}${leverzoneNaarQuery(zone?.land ?? null, zone?.postcode ?? null)}${toegangNaarQuery(metToegang ? toegang : null)}`)}
                         >
                           <span>{t.planKnop}</span> <span className="ds-plan-pijl" aria-hidden="true">→</span>
                         </Link>
