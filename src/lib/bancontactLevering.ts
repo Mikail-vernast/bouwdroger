@@ -31,12 +31,28 @@ export const TEST_NOTITIE = "TEST — Bancontact Pro-sandbox, geen echt geld. Ni
 export const BETAALMETHODE = "bancontact_pro";
 
 /**
+ * Hoe de betaling in het portaal heet (`stripe_session_id` en `external_id`):
+ * `bc_<paymentId>`, en `bc_test_<paymentId>` voor de sandbox. Zo sluit de
+ * bankkoppeling in Vernast testbetalingen uit — die worden nooit uitbetaald.
+ * Een paymentId is alfanumeriek, dus `bc_test_` is nooit een echt id.
+ */
+export function betaalId(b: Pick<WachtendeBoeking, "paymentId" | "test">): string {
+  return b.test ? `bc_test_${b.paymentId}` : `bc_${b.paymentId}`;
+}
+
+/** Omgekeerd: het paymentId uit `bc_…` of `bc_test_…`, of null. */
+export function paymentIdUit(id: string): string | null {
+  const m = /^bc_(?:test_)?([A-Za-z0-9]{10,64})$/.exec(id);
+  return m ? m[1] : null;
+}
+
+/**
  * De vorm van een betaalde Stripe-sessie, met wat `sessionToVernast` en de
- * verlengroute lezen. `id` = `bc_<paymentId>`: zo heet de betaling overal.
+ * verlengroute lezen. `id` = `betaalId`: zo heet de betaling overal.
  */
 export function alsSessie(b: WachtendeBoeking, betaaldOp = new Date(b.createdAt)): Stripe.Checkout.Session {
   return {
-    id: `bc_${b.paymentId}`,
+    id: betaalId(b),
     client_reference_id: b.reference,
     metadata: b.metadata,
     payment_status: "paid",

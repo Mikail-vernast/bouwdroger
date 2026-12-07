@@ -257,8 +257,8 @@ describe("boeken met Bancontact", () => {
     const order = pushOrderToVernast.mock.calls[0][0] as Record<string, unknown>;
     expect(order).toMatchObject({
       source: "stripe",
-      external_id: `bc_${PAY_ID}`,
-      stripe_session_id: `bc_${PAY_ID}`,
+      external_id: `bc_test_${PAY_ID}`,
+      stripe_session_id: `bc_test_${PAY_ID}`,
       order_number: d.reference,
       payment_status: "paid",
       amount_paid: (gevraagd[0].amount as number) / 100,
@@ -384,6 +384,7 @@ describe("live, verlengen, herinneringen en vangnet", () => {
     expect(String(order.last_name)).not.toContain("TEST");
     expect(String(order.customer_note ?? "")).not.toContain("TEST");
     expect(order.online_payment_method).toBe("bancontact_pro");
+    expect(order.stripe_session_id).toBe(`bc_${PAY_ID}`);
     expect(vi.mocked(sendPaidBookingMails).mock.calls[0][1]).toEqual({ team: true });
     expect(notifyNewOrder).toHaveBeenCalledTimes(1);
     // De preview blijft intussen de sandbox gebruiken.
@@ -402,15 +403,17 @@ describe("live, verlengen, herinneringen en vangnet", () => {
 
   it("verlengen werkt met de bc_-link uit de verlengmail", async () => {
     const d = await boekEnBetaal(PREVIEW);
-    const info = await (await verlengInfo(req(`${PREVIEW}/api/extension?session_id=bc_${d.paymentId}`))).json();
+    const info = await (await verlengInfo(req(`${PREVIEW}/api/extension?session_id=bc_test_${d.paymentId}`))).json();
     expect(info.referentie).toBe(d.reference);
     expect(info.huur_eind).toBeTruthy();
     const r = await verleng(req(`${PREVIEW}/api/extension`, {
       method: "POST",
-      body: JSON.stringify({ sessionId: `bc_${d.paymentId}`, extraDagen: 7, telefoon: "0470 00 00 00", opmerking: "chape nog nat" }),
+      body: JSON.stringify({ sessionId: `bc_test_${d.paymentId}`, extraDagen: 7, telefoon: "0470 00 00 00", opmerking: "chape nog nat" }),
     }));
     expect(r.status).toBe(200);
-    expect(pushExtensionToVernast).toHaveBeenCalledWith(expect.objectContaining({ stripe_session_id: `bc_${d.paymentId}`, order_number: d.reference }));
+    expect(pushExtensionToVernast).toHaveBeenCalledWith(expect.objectContaining({ stripe_session_id: `bc_test_${d.paymentId}`, order_number: d.reference }));
+    // De live-vorm van dezelfde betaling hoort niet bij een sandboxboeking.
+    expect((await verlengInfo(req(`${PREVIEW}/api/extension?session_id=bc_${d.paymentId}`))).status).toBe(404);
     // Een onbekende of niet-betaalde betaling geeft niets prijs.
     expect((await verlengInfo(req(`${PREVIEW}/api/extension?session_id=bc_ONBEKEND1234567890`))).status).toBe(404);
   });
