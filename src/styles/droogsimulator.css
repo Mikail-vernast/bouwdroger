@@ -4094,3 +4094,10 @@
 @media (max-width:899px){
   .ds-sim .ds-pcstap .lpz-lijst{position:static;margin-top:6px;max-height:none}
 }
+
+/* Startscherm: wat er mis is met het contact, onder het veld (07-12-2026). */
+.ds-pc-start .ds-pc-fout{margin:8px 2px 0;font-size:13.5px;font-weight:600;line-height:1.4;color:#c8102e;text-align:left}
+.ds-pc-start .ds-pc-fout:empty{display:none}
+.ds-pc-start .ds-pc-suggestie{padding:0;border:0;background:none;color:#141414;font:inherit;font-weight:800;text-decoration:underline;cursor:pointer}
+.ds-pc-start .ds-pc-contact[aria-invalid="true"]{box-shadow:0 0 0 2px #c8102e inset}
+.ds-pc-start .ds-pc-velden .ds-pc-fout{margin:0 2px 2px}

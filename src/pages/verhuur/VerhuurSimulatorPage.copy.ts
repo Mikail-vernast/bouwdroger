@@ -79,6 +79,12 @@ export interface SimCopy {
   pcPlaatsLabel: string;
   pcContactLabel: string;
   pcContactPh: string;
+  /** Onder het contactveld van het startscherm. */
+  contactOngeldig: string;
+  mailBestaatNiet: string;
+  mailNep: string;
+  mailBedoelt: string;
+  mailControleren: string;
   pcGeenVerplichting: string;
   /** De postcodevraag vlak vóór het droogplan. */
   pcWerfSub: string;
@@ -364,6 +370,11 @@ export const COPY: Copy<SimCopy> = {
     pcPlaatsLabel: "Postcode of gemeente van de werf",
     pcContactLabel: "E-mailadres of telefoonnummer",
     pcContactPh: "Uw e-mailadres of telefoonnummer",
+    contactOngeldig: "Vul een geldig e-mailadres of telefoonnummer in, bv. 0470 18 52 96.",
+    mailBestaatNiet: "Op dit e-mailadres kan geen mail aankomen. Controleer het even.",
+    mailNep: "Vul uw echte e-mailadres in, dan sturen we u uw droogplan.",
+    mailBedoelt: "Bedoelt u",
+    mailControleren: "Even controleren…",
     pcVulIn: "Waar ligt uw werf?",
     pcVoorbeeld: "Gemeente of postcode, bv. Boom of 2850",
     toegangKop: "Hoe bereiken we de verdiepingen?",
@@ -621,6 +632,11 @@ export const COPY: Copy<SimCopy> = {
     pcPlaatsLabel: "Code postal ou commune du chantier",
     pcContactLabel: "E-mail ou téléphone",
     pcContactPh: "Votre e-mail ou numéro de téléphone",
+    contactOngeldig: "Indiquez une adresse e-mail ou un numéro de téléphone valide, p. ex. 0470 18 52 96.",
+    mailBestaatNiet: "Aucun e-mail ne peut arriver à cette adresse. Vérifiez-la.",
+    mailNep: "Indiquez votre vraie adresse e-mail pour recevoir votre plan de séchage.",
+    mailBedoelt: "Vouliez-vous dire",
+    mailControleren: "Vérification…",
     pcVulIn: "Où se trouve votre chantier ?",
     pcVoorbeeld: "Commune ou code postal, p. ex. Boom ou 2850",
     toegangKop: "Comment accédons-nous aux étages ?",
@@ -877,6 +893,11 @@ export const COPY: Copy<SimCopy> = {
     pcPlaatsLabel: "Postcode or town of the site",
     pcContactLabel: "Email or phone number",
     pcContactPh: "Your email or phone number",
+    contactOngeldig: "Enter a valid email address or phone number, e.g. 0470 18 52 96.",
+    mailBestaatNiet: "No email can arrive at this address. Please check it.",
+    mailNep: "Enter your real email address and we'll send you your drying plan.",
+    mailBedoelt: "Did you mean",
+    mailControleren: "Checking…",
     pcVulIn: "Where is your site?",
     pcVoorbeeld: "Town or postcode, e.g. Boom or 2850",
     toegangKop: "How do we reach the upper floors?",

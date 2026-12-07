@@ -57,6 +57,7 @@ import { toegangNaarQuery, type Access } from "@/lib/booking";
 import { ACCESS_PROVISION_FEE, LADDER_FEE } from "@/data/verhuur";
 import LeverplaatsZoeker from "@/components/verhuur/LeverplaatsZoeker";
 import { bewaarContact, splitsContact } from "@/lib/contactVooraf";
+import { controleerEmail, type MailOordeel } from "@/lib/emailControle";
 import type { Plaats } from "@/lib/plaatsZoeker";
 import { CAT } from "@/data/verhuur";
 import { catInTaal } from "@/data/verhuur.fr";
@@ -279,6 +280,9 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
     const c = splitsContact(contact);
     return Boolean(c.mail || c.tel);
   })();
+  /* Het oordeel over het e-mailadres na "Start" (zie emailControle.ts); weg zodra men verder typt. */
+  const [mailOordeel, setMailOordeel] = useState<MailOordeel | "bezig" | null>(null);
+  const [contactGezien, setContactGezien] = useState(false);
   const [handmatig, setHandmatig] = useState(false);
   /** where the drying film is: an index into `droogfilm(...)` */
   const [seg, setSeg] = useState(0);
@@ -940,9 +944,23 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                 className="ds-pc-velden"
                 onSubmit={(e) => {
                   e.preventDefault();
-                  if (!contactOk) return;
-                  bewaarContact(contact);
-                  setGestart(true);
+                  setContactGezien(true);
+                  if (!contactOk || mailOordeel === "bezig") return;
+                  const { mail } = splitsContact(contact);
+                  if (!mail) {
+                    bewaarContact(contact);
+                    setGestart(true);
+                    return;
+                  }
+                  // Een e-mailadres moet echt mail kunnen ontvangen: daar gaat het droogplan naartoe.
+                  setMailOordeel("bezig");
+                  void controleerEmail(mail).then((oordeel) => {
+                    setMailOordeel(oordeel);
+                    if (oordeel.ok) {
+                      bewaarContact(contact);
+                      setGestart(true);
+                    }
+                  });
                 }}
               >
                 <label className="ds-pc-lbl" htmlFor="ds-pc-contact">{t.pcContactLabel}</label>
@@ -954,10 +972,42 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                   autoComplete="email"
                   placeholder={t.pcContactPh}
                   value={contact}
-                  onChange={(e) => setContact(e.target.value)}
+                  aria-invalid={(contactGezien && contact.trim() !== "" && !contactOk) || (mailOordeel !== null && mailOordeel !== "bezig" && !mailOordeel.ok) || undefined}
+                  aria-describedby="ds-pc-fout"
+                  onBlur={() => setContactGezien(true)}
+                  onChange={(e) => {
+                    setContact(e.target.value);
+                    setMailOordeel(null);
+                  }}
                 />
-                <button className={`ds-pc-knop${contactOk ? " klaar" : ""}`} type="submit" disabled={!contactOk}>
-                  {t.pcKnop} <span aria-hidden="true">→</span>
+                <p id="ds-pc-fout" className="ds-pc-fout" role="alert">
+                  {mailOordeel && mailOordeel !== "bezig" && !mailOordeel.ok ? (
+                    mailOordeel.suggestie ? (
+                      <>
+                        {t.mailBedoelt}{" "}
+                        <button
+                          type="button"
+                          className="ds-pc-suggestie"
+                          onClick={() => {
+                            setContact(mailOordeel.suggestie ?? "");
+                            setMailOordeel(null);
+                          }}
+                        >
+                          {mailOordeel.suggestie}
+                        </button>
+                        ?
+                      </>
+                    ) : mailOordeel.reden === "domein" ? (
+                      t.mailBestaatNiet
+                    ) : (
+                      t.mailNep
+                    )
+                  ) : contactGezien && contact.trim() !== "" && !contactOk ? (
+                    t.contactOngeldig
+                  ) : null}
+                </p>
+                <button className={`ds-pc-knop${contactOk ? " klaar" : ""}`} type="submit" disabled={!contactOk || mailOordeel === "bezig"}>
+                  {mailOordeel === "bezig" ? t.mailControleren : t.pcKnop} <span aria-hidden="true">→</span>
                 </button>
               </form>
               <p className="ds-pc-slot">
