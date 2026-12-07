@@ -3962,3 +3962,41 @@
 /* Vochtmeting-foto: bouwdroger links, vakman in het midden — beide links van de overgang. */
 .ds-pc-foto img{object-position:30% 50%!important}
 @media (max-width:899px){.ds-pc-foto img{object-position:45% 35%!important}}
+
+/*
+  Foto en kaart raken elkaar niet meer (07-12-2026). Bij 940–1100 px breed lag
+  de foto half achter de kaart en zag je alleen een uitvergrote bouwdroger. Nu
+  eindigt het paneel waar de kaart begint (zelfde rekensom als de grid: max.
+  1340 px gecentreerd, zijmarge, kaart 520 px), en staat de focus tussen
+  bouwdroger en vakman in. Is er links te weinig plaats, dan gaat de foto
+  bovenaan, zoals op gsm.
+*/
+@media (min-width:1180px){
+  .ds-pc-foto{width:calc(100vw - max(0px, (100vw - 1340px) / 2) - clamp(28px,6vw,80px) - 520px - 24px)!important}
+  .ds-pc-foto img{object-position:42% 50%!important;
+    -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 78%,transparent 100%);
+    mask-image:linear-gradient(90deg,#000 0%,#000 78%,transparent 100%)}
+  .ds-pc-foto::after{background:linear-gradient(90deg,transparent 0%,transparent 76%,rgba(110,0,16,.5) 94%,#6e0010 100%),
+    linear-gradient(180deg,rgba(110,0,16,.3) 0%,transparent 16%,transparent 84%,rgba(110,0,16,.4) 100%)}
+}
+@media (min-width:900px) and (max-width:1179px){
+  .ds-pc{grid-template-columns:minmax(0,1fr)!important;padding-top:34vh}
+  .ds-pc-kaart{grid-column:1!important;justify-self:center}
+  .ds-pc-foto{width:100%!important;height:44vh!important;bottom:auto}
+  .ds-pc-foto img{object-position:42% 40%!important;
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 62%,transparent 100%);
+    mask-image:linear-gradient(180deg,#000 0%,#000 62%,transparent 100%)}
+  .ds-pc-foto::after{background:linear-gradient(180deg,transparent 0%,transparent 58%,#6e0010 100%)}
+}
+
+/* De postcodestap in de simulator: zelfde grijze vak als de stroomvraag, het veld wit erin. */
+.ds-pcstap{padding:16px}
+.ds-pcstap .ds-pc-veld{margin-top:10px}
+.ds-pcstap .ds-pc-veld .lpz{max-width:none;margin:0}
+.ds-sim .ds-pcstap .ds-pc-veld .lpz input{width:100%;box-sizing:border-box;padding:16px 18px;border-radius:14px;background:#fff;
+  box-shadow:inset 0 0 0 1px var(--wl);font-size:16px;text-align:left}
+.ds-pcstap .ds-pc-uitslag{margin:10px 2px 0!important;font-weight:500;color:var(--mid)!important}
+/* 900–1179 px: de foto bovenaan, met het hoofd van de vakman in beeld. */
+@media (min-width:900px) and (max-width:1179px){
+  .ds-pc-foto img{object-position:42% 12%!important}
+}

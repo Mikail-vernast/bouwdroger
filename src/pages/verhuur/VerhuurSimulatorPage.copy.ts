@@ -75,7 +75,7 @@ export interface SimCopy {
   /** De knop onder het veld. Stond even op automatisch doorgaan — te snel. */
   pcKnop: string;
   /** Startscherm (07-12-2026): vier beloftes en het contactveld onder de postcode. */
-  pcVinkjes: [string, string, string, string, string];
+  pcVinkjes: [string, string, string];
   pcPlaatsLabel: string;
   pcContactLabel: string;
   pcContactPh: string;
@@ -83,6 +83,9 @@ export interface SimCopy {
   /** De postcodevraag vlak vóór het droogplan. */
   pcWerfKop: string;
   pcWerfSub: string;
+  /** De kop van het postcodevak in de extra stap. */
+  pcVulIn: string;
+  pcStap: string;
   pcTerug: string;
   pcH1: string;
   pcH1Sub: string;
@@ -343,18 +346,18 @@ export const COPY: Copy<SimCopy> = {
     droogplan: "Droogplan",
     s1Kop: "Welk type woning heeft u?",
     pcKop: "Hoe snel is uw woning droog?",
-    pcSub: "Sneller droog is sneller afwerken, sneller verhuizen en eindelijk thuis. Bereken in 60 seconden uw ideale droogpakket.",
+    pcSub: "Sneller droog, sneller thuis. Uw droogpakket in 60 seconden.",
     pcVinkjes: [
-      "Persoonlijk samengesteld droogpakket",
-      "Direct inzicht in uw droogtijd",
       "Transparante prijs, alles inclusief",
       "Levering, installatie en ophaling inbegrepen",
-      "Geen verborgen kosten, 100% vrijblijvend",
+      "100% vrijblijvend",
     ],
     pcPlaatsLabel: "Postcode of gemeente van de werf",
     pcContactLabel: "E-mailadres of telefoonnummer",
     pcContactPh: "Uw e-mailadres of telefoonnummer",
     pcWerfKop: "Waar ligt uw werf?",
+    pcVulIn: "Vul uw postcode in",
+    pcStap: "Postcode",
     pcWerfSub: "Laatste vraag: zo rekenen we levering en ophaling meteen mee in uw prijs.",
     pcTerug: "Terug",
     pcGeenVerplichting: "Geen aankoopverplichting",
@@ -590,18 +593,18 @@ export const COPY: Copy<SimCopy> = {
     droogplan: "Plan de séchage",
     s1Kop: "Quel type de logement avez-vous ?",
     pcKop: "En combien de temps votre maison sera-t-elle sèche ?",
-    pcSub: "Sécher plus vite, c'est finir plus vite, emménager plus vite et enfin être chez soi. Calculez en 60 secondes votre pack de séchage idéal.",
+    pcSub: "Plus vite sec, plus vite chez vous. Votre pack de séchage en 60 secondes.",
     pcVinkjes: [
-      "Pack de séchage composé pour vous",
-      "Votre durée de séchage immédiatement",
       "Prix transparent, tout compris",
       "Livraison, installation et enlèvement inclus",
-      "Aucun coût caché, 100 % sans engagement",
+      "100 % sans engagement",
     ],
     pcPlaatsLabel: "Code postal ou commune du chantier",
     pcContactLabel: "E-mail ou téléphone",
     pcContactPh: "Votre e-mail ou numéro de téléphone",
     pcWerfKop: "Où se trouve votre chantier ?",
+    pcVulIn: "Indiquez votre code postal",
+    pcStap: "Code postal",
     pcWerfSub: "Dernière question : ainsi la livraison et l'enlèvement sont directement compris dans votre prix.",
     pcTerug: "Retour",
     pcGeenVerplichting: "Sans obligation d'achat",
@@ -836,18 +839,18 @@ export const COPY: Copy<SimCopy> = {
     droogplan: "Drying plan",
     s1Kop: "What type of property do you have?",
     pcKop: "How fast will your home be dry?",
-    pcSub: "Drier sooner means finishing sooner, moving in sooner and finally being home. Work out your ideal drying package in 60 seconds.",
+    pcSub: "Dry sooner, home sooner. Your drying package in 60 seconds.",
     pcVinkjes: [
-      "Drying package put together for you",
-      "Instant insight into your drying time",
       "Transparent price, all-inclusive",
       "Delivery, installation and collection included",
-      "No hidden costs, 100% no obligation",
+      "100% no obligation",
     ],
     pcPlaatsLabel: "Postcode or town of the site",
     pcContactLabel: "Email or phone number",
     pcContactPh: "Your email or phone number",
     pcWerfKop: "Where is your site?",
+    pcVulIn: "Enter your postcode",
+    pcStap: "Postcode",
     pcWerfSub: "Last question: that way delivery and collection are included in your price straight away.",
     pcTerug: "Back",
     pcGeenVerplichting: "No obligation to buy",

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Fragment, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import PageMeta from "@/components/PageMeta";
 import IsoHouse from "@/components/simulator/IsoHouse";
@@ -536,7 +536,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
 
   const naar = (n: number, metZone = false) => {
     // Het droogplan rekent de rit mee: zonder werf eerst de postcodevraag.
-    if (n === 4 && soort === "werf" && !zone && !metZone) {
+    if (n === 4 && soort === "werf" && !metZone) {
       setVraagPc(true);
       return;
     }
@@ -765,6 +765,10 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
     </>
   );
 
+  // De postcodestap (vlak vóór het droogplan) kijkt hiermee of de plaats gekend is.
+  const pcProef = plaats ? zoneVoor(plaats.land, plaats.postcode) : null;
+  const pcTarief = pcProef ? transportTarief(pcProef.zone) : null;
+
   /* ── de volgende-knop per stap ── */
   const volgende: { ok: boolean; label: string; melding?: string } =
     stap === 0 ? { ok: !!s.woning, label: t.volgende }
@@ -790,6 +794,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
         };
       })()
     /* Op gsm heeft stap 4 deelschermen: pas op het laatste staat "toon mijn droogplan". */
+    : stap === 3 && vraagPc ? { ok: !!pcProef, label: t.toonPlan }
     : stap === 3 ? (() => {
         /*
           De dikte moet gezegd zijn, ook als ze "ik weet het nog niet" is. Elke
@@ -822,16 +827,14 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   );
 
   /*
-    De postcodevraag staat vóór de simulator, niet als stap 0 erin: de hele
-    opmaak hangt aan `data-stap="0"` t/m `"4"`, en een stap ertussen schuiven
-    zou elke selector verzetten. Het is ook een ander soort scherm — één veld,
-    gecentreerd, zonder de tekening ernaast — dus het hoort niet in het raster
-    van vraag-links-tekening-rechts. De waterschadesimulator slaat hem over:
-    die vraagt het adres in haar eigen formulier.
+    Het startscherm (alleen contact) staat vóór de simulator, niet als stap 0
+    erin: de hele opmaak hangt aan `data-stap="0"` t/m `"4"`. Om dezelfde reden
+    is de postcode geen eigen `data-stap` maar een deelscherm van stap 3
+    (`vraagPc`), met een eigen punt in de voortgangsbalk. De
+    waterschadesimulator slaat beide over: die vraagt het adres in haar eigen
+    formulier.
   */
-  const pcProef = plaats ? zoneVoor(plaats.land, plaats.postcode) : null;
-  const pcTarief = pcProef ? transportTarief(pcProef.zone) : null;
-  if (soort === "werf" && (!gestart || vraagPc)) {
+  if (soort === "werf" && !gestart) {
     return (
       <div className="vh-calc ds-sim ds-sim--pc" ref={root}>
         <PageMeta {...seo} />
@@ -873,7 +876,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
               knop. De postcode blijft verplicht — zonder kan de pakketprijs het
               transport niet meerekenen — het contact is optioneel.
             */}
-            {!gestart ? (
+            {!gestart && (
             <div className="ds-pc-mid ds-pc-start">
               <h2>{t.pcKop}</h2>
               <p>{t.pcSub}</p>
@@ -913,38 +916,6 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                 <svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2" /><path d="M7 9V6.5a3 3 0 0 1 6 0V9" /></svg>
                 {t.pcGeenVerplichting}
               </p>
-            </div>
-            ) : (
-            <div className="ds-pc-mid ds-pc-start">
-              {/* Postcode als laatste vraag, vlak vóór het droogplan. */}
-              <h2>{t.pcWerfKop}</h2>
-              <p>{t.pcWerfSub}</p>
-              <div className="ds-pc-velden">
-                <span className="ds-pc-lbl">{t.pcPlaatsLabel}</span>
-                <div className="ds-pc-veld">
-                  <LeverplaatsZoeker
-                    waarde={plaats}
-                    land={plaats?.land ?? "BE"}
-                    onLand={() => {}}
-                    onKies={setPlaats}
-                    landKeuze={false}
-                  />
-                </div>
-                <p className="ds-pc-uitslag" role="status">
-                  {pcProef && pcTarief === null ? t.pcOpMaat : " "}
-                </p>
-              </div>
-              <button className={`ds-pc-knop${pcProef ? " klaar" : ""}`} type="button" disabled={!pcProef}
-                onClick={() => {
-                  if (!pcProef) return;
-                  setZone(pcProef);
-                  naar(4, true);
-                }}>
-                {t.toonPlan} <span aria-hidden="true">→</span>
-              </button>
-              <button type="button" className="ds-pc-terug" onClick={() => setVraagPc(false)}>
-                ← {t.pcTerug}
-              </button>
             </div>
             )}
           </div>
@@ -1226,7 +1197,32 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                 </>
               )}
 
-              {stap === 3 && (
+              {stap === 3 && vraagPc && (
+                <>
+                  {/*
+                    De postcode als eigen stap tussen verwarming/stroom en het
+                    droogplan, in hetzelfde grijze vak als de stroomvraag. Een apart
+                    scherm buiten de simulator voelde als een andere site.
+                  */}
+                  <h2>{t.pcWerfKop}</h2>
+                  <div className="ds-kaart ds-stroom ds-pcstap">
+                    <div className="ds-dikte-kop">{t.pcVulIn}</div>
+                    <div className="ds-pc-veld">
+                      <LeverplaatsZoeker
+                        waarde={plaats}
+                        land={plaats?.land ?? "BE"}
+                        onLand={() => {}}
+                        onKies={setPlaats}
+                        landKeuze={false}
+                      />
+                    </div>
+                    <p className="ds-pc-uitslag" role="status">
+                      {pcProef && pcTarief === null ? t.pcOpMaat : t.pcWerfSub}
+                    </p>
+                  </div>
+                </>
+              )}
+              {stap === 3 && !vraagPc && (
                 <>
                   {/*
                     Op gsm staat de dikte hier, één laag per scherm: wie chape én
@@ -1404,6 +1400,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                 style={stap === 0 ? { visibility: "hidden" } : undefined}
                 onClick={() =>
                   stap === 0 ? undefined
+                  : vraagPc ? setVraagPc(false)
                   : ruimteScherm ? setDeel(0)
                   : gsm && stap === 3 && deel3 > 0 ? setDeel3(deel3 - 1)
                   : naar(terug)
@@ -1417,10 +1414,22 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
               {volgende.melding && <p className="ds-melding" role="status">{volgende.melding}</p>}
               {/* De voortgang staat tussen Terug en Volgende, zoals in het ontwerp; in het droogplan is daar de boekknop. */}
               {stap < 4 && !volgende.melding && (
-                <ol className="ds-bar" aria-label={t.stapVan(stapNr, zichtbareStappen.length, STAPPEN[stap])}>
-                  {zichtbareStappen.map(({ naam, i }) => (
-                    <li key={naam} className={i < stap ? "done" : i === stap ? "on" : undefined} aria-current={i === stap ? "step" : undefined} />
-                  ))}
+                <ol className="ds-bar" aria-label={soort === "werf"
+                  ? t.stapVan(stapNr + (vraagPc ? 1 : 0), zichtbareStappen.length + 1, vraagPc ? t.pcStap : STAPPEN[stap])
+                  : t.stapVan(stapNr, zichtbareStappen.length, STAPPEN[stap])}>
+                  {zichtbareStappen.map(({ naam, i }) => {
+                    const klaar = i < stap || (i === stap && vraagPc);
+                    const nu = i === stap && !vraagPc;
+                    return (
+                      <Fragment key={naam}>
+                        <li className={klaar ? "done" : nu ? "on" : undefined} aria-current={nu ? "step" : undefined} />
+                        {/* De postcode is een eigen stap vlak vóór het droogplan. */}
+                        {soort === "werf" && i === 3 && (
+                          <li className={vraagPc ? "on" : stap > 3 ? "done" : undefined} aria-current={vraagPc ? "step" : undefined} />
+                        )}
+                      </Fragment>
+                    );
+                  })}
                 </ol>
               )}
               {/* De knop blijft staan, ook op de eerste stap: de keuze stuurt zelf door,
@@ -1428,7 +1437,8 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
               {stap < 4 ? (
                 <button className="ds-next" type="button" disabled={!volgende.ok}
                   onClick={() =>
-                    gsm && stap === 1 && deel === 0 ? setDeel(1)
+                    vraagPc ? (pcProef && (setZone(pcProef), naar(4, true)))
+                    : gsm && stap === 1 && deel === 0 ? setDeel(1)
                     : gsm && stap === 3 && deel3 < faseLagen.length + 1 ? setDeel3(deel3 + 1)
                     : naar(verder)
                   }>
