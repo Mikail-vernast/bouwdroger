@@ -64,7 +64,7 @@ vi.mock("../lib/availability.js", () => ({
 }));
 vi.mock("../lib/bookingEvents.js", () => ({ recordBookingEvent: vi.fn() }));
 
-const { POST: maak, GET: aan } = await import("../../api/bancontact-checkout.js");
+const { POST: maak, GET: aan, DELETE: wissel } = await import("../../api/bancontact-checkout.js");
 const { GET: status } = await import("../../api/bancontact-status.js");
 const { POST: callback } = await import("../../api/bancontact-callback.js");
 const { sandboxActief, tekenToken, leesToken, magErkennen, isBetaald } = await import("../lib/bancontactPro.js");
@@ -373,6 +373,35 @@ describe("boeken met Bancontact", () => {
       vi.useRealTimers();
     }
     expect(pushOrderToVernast).toHaveBeenCalledTimes(1);
+  });
+
+  it("betaal met kaart: Bancontact geannuleerd, hold vrij, daarna niets meer", async () => {
+    const d = await start();
+    const oudeFetch = globalThis.fetch;
+    vi.stubGlobal("fetch", vi.fn(async (input: string | URL, init?: RequestInit) => {
+      if (init?.method === "DELETE") {
+        remote = { ...remote, status: "CANCELLED" };
+        return new Response(null, { status: 204 });
+      }
+      return oudeFetch(input, init);
+    }));
+    const r = await wissel(req(`${PREVIEW}/api/bancontact-checkout?t=${encodeURIComponent(d.token)}`, { method: "DELETE" }));
+    expect(await r.json()).toEqual({ status: "geannuleerd" });
+    expect(releaseHold).toHaveBeenCalledWith(`bc_${d.reference}`);
+    expect(pushOrderToVernast).not.toHaveBeenCalled();
+  });
+
+  it("betaal met kaart terwijl er net betaald is: nooit annuleren, gewoon afleveren", async () => {
+    const d = await start();
+    remote = { ...remote, status: "SUCCEEDED" };
+    const r = await wissel(req(`${PREVIEW}/api/bancontact-checkout?t=${encodeURIComponent(d.token)}`, { method: "DELETE" }));
+    expect(await r.json()).toEqual({ status: "betaald" });
+    expect(pushOrderToVernast).toHaveBeenCalledTimes(1);
+  });
+
+  it("betaal met kaart met een vals token: 404", async () => {
+    const r = await wissel(req(`${PREVIEW}/api/bancontact-checkout?t=vals`, { method: "DELETE" }));
+    expect(r.status).toBe(404);
   });
 
   it("portaal onbereikbaar: klant ziet betaald, callback laat Bancontact opnieuw proberen", async () => {
