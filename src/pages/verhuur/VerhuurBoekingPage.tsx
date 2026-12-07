@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, Navigate, useSearchParams } from "react-router-dom";
 import { alleenCalculatorPakketten } from "@/data/packages";
@@ -915,6 +915,12 @@ const VerhuurBoekingPage = () => {
   /** "Betaal via overschrijving": bezig, mislukt, of de gegevens om over te schrijven. */
   const [ov, setOv] = useState<"" | "bezig" | "fout">("");
   const [ovGegevens, setOvGegevens] = useState<OverschrijvingGegevens | null>(null);
+  /**
+   * De klant wisselt van Bancontact naar kaart of overschrijving. De server annuleert
+   * dan zelf de Bancontact-betaling; de navraag mag die annulering niet als "de klant
+   * heeft geannuleerd" lezen, anders springt de pagina terug terwijl de order er al is.
+   */
+  const wisselRef = useRef(false);
   /** Klok voor "gereserveerd tot": om de halve minuut opnieuw tekenen. */
   const [nu, setNu] = useState(() => Date.now());
   useEffect(() => {
@@ -944,6 +950,8 @@ const VerhuurBoekingPage = () => {
   */
   useEffect(() => {
     if (!bcToken) return;
+    // Een nieuwe Bancontact-betaling: een eerdere wissel telt niet meer.
+    wisselRef.current = false;
     let active = true;
     let pogingen = 0;
     const stop = (fout: string) => {
@@ -984,6 +992,10 @@ const VerhuurBoekingPage = () => {
               next.delete("bc");
               return next;
             }, { replace: true });
+            return;
+          }
+          if (data.status === "mislukt" && wisselRef.current) {
+            window.setTimeout(vraag, 2000);
             return;
           }
           if (data.status === "mislukt") {
@@ -1288,6 +1300,7 @@ const VerhuurBoekingPage = () => {
    */
   const betaalMetKaart = async () => {
     if (!bcToken || bcKaart === "bezig") return;
+    wisselRef.current = true;
     setBcKaart("bezig");
     let status = "";
     try {
@@ -1301,6 +1314,7 @@ const VerhuurBoekingPage = () => {
       return;
     }
     if (status !== "geannuleerd") {
+      wisselRef.current = false;
       setBcKaart("nogBezig");
       return;
     }
@@ -1325,6 +1339,7 @@ const VerhuurBoekingPage = () => {
    */
   const betaalViaOverschrijving = async () => {
     if (ov === "bezig" || bcKaart === "bezig") return;
+    wisselRef.current = true;
     setOv("bezig");
     const payload = {
       config: Object.fromEntries(new URLSearchParams(configToQuery(config))),
@@ -1347,6 +1362,7 @@ const VerhuurBoekingPage = () => {
         return;
       }
       if (!r.ok || data.status !== "aangemaakt" || !data.reference || !data.mededeling) {
+        wisselRef.current = false;
         setOv("fout");
         return;
       }
@@ -1370,6 +1386,7 @@ const VerhuurBoekingPage = () => {
       }, { replace: true });
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch {
+      wisselRef.current = false;
       setOv("fout");
     }
   };
