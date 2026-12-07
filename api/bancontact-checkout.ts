@@ -99,5 +99,16 @@ export async function POST(request: Request): Promise<Response> {
   });
   logAvailabilityFailure(`hold ${holdId(reference)}`, hold);
 
-  return json({ checkoutUrl: betaling.checkout, paymentId: betaling.paymentId, reference, token });
+  /*
+    Op een computer laadt de gehoste pagina van Bancontact in preprod geen QR;
+    de boekingspagina toont dan zelf de QR (`qrcode`). Op gsm gaat de klant via
+    de betaalpagina naar zijn app en komt via returnUrl terug.
+  */
+  return json({
+    checkoutUrl: betaling.checkout,
+    qrcode: betaling.qrcode ?? null,
+    paymentId: betaling.paymentId,
+    reference,
+    token,
+  });
 }

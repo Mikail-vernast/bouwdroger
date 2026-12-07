@@ -881,6 +881,8 @@ const VerhuurBoekingPage = () => {
     "betalen" langs Bancontact in plaats van Stripe.
   */
   const [bancontactSandbox, setBancontactSandbox] = useState(false);
+  /** Op een computer: de QR van Bancontact, op onze eigen pagina. */
+  const [bcQr, setBcQr] = useState<string | null>(null);
   useEffect(() => {
     let active = true;
     fetch("/api/bancontact-checkout")
@@ -905,6 +907,7 @@ const VerhuurBoekingPage = () => {
     let active = true;
     let pogingen = 0;
     const stop = (fout: string) => {
+      setBcQr(null);
       setStep(STEP_OPTIONS);
       setDeel("extras");
       setPayError(fout);
@@ -927,6 +930,7 @@ const VerhuurBoekingPage = () => {
             setReference(data.reference);
             setOrdered(data.order ?? null);
             setStep(STEP_DONE);
+            setBcQr(null);
             trackSubmit();
             sessionStorage.removeItem(STORAGE_KEY);
             sessionStorage.removeItem(BC_STORAGE_KEY);
@@ -942,8 +946,8 @@ const VerhuurBoekingPage = () => {
             stop(t.geannuleerd);
             return;
           }
-          // Drie minuten: langer dan een Bancontact-betaling geldig blijft.
-          if (++pogingen >= 90) {
+          // Twintig minuten: zo lang blijft een Bancontact-betaling geldig.
+          if (++pogingen >= 600) {
             stop(t.statusNietOpgehaald);
             return;
           }
@@ -951,7 +955,7 @@ const VerhuurBoekingPage = () => {
         })
         .catch(() => {
           if (!active) return;
-          if (++pogingen >= 90) stop(t.statusNietOpgehaald);
+          if (++pogingen >= 600) stop(t.statusNietOpgehaald);
           else window.setTimeout(vraag, 2000);
         });
     };
@@ -1137,7 +1141,9 @@ const VerhuurBoekingPage = () => {
         blocked_start_dates?: string[];
         /** Alleen Bancontact: de betaalpagina waar de browser heen gaat. */
         checkoutUrl?: string;
+        qrcode?: string | null;
         paymentId?: string;
+        token?: string;
       };
       /*
         Iemand is ons voor geweest tussen het kiezen van de datum en het klikken
@@ -1171,7 +1177,26 @@ const VerhuurBoekingPage = () => {
         }
         // Na de omweg langs Bancontact is dit ID de enige weg naar de status.
         sessionStorage.setItem(BC_STORAGE_KEY, data.paymentId);
-        window.location.assign(data.checkoutUrl);
+        /*
+          Op gsm naar de betaalpagina, die opent de app en stuurt terug. Op een
+          computer laadt die pagina in preprod geen QR; dan tonen wij de QR hier
+          en vraagt dezelfde navraag als na de terugkeer om de twee seconden of
+          er betaald is (het `bc`-token in de adresbalk start ze).
+        */
+        const gsm = window.matchMedia("(pointer: coarse)").matches;
+        if (gsm || !data.qrcode || !data.token) {
+          window.location.assign(data.checkoutUrl);
+          return;
+        }
+        const bc = data.token;
+        setBcQr(data.qrcode);
+        setPaying(false);
+        setStep(STEP_VERIFY);
+        setSearchParams((prev) => {
+          const next = new URLSearchParams(prev);
+          next.set("bc", bc);
+          return next;
+        });
         return;
       }
       if (!response.ok || !data.clientSecret || !data.publishableKey || !data.sessionId) {
@@ -2103,8 +2128,18 @@ const VerhuurBoekingPage = () => {
             */}
             <div className={`pane${step === STEP_VERIFY ? " on" : ""}`}>
               <div className="done">
-                <h2>{t.geduldKop}</h2>
-                <p>{t.geduldSub}</p>
+                {bcQr ? (
+                  <>
+                    <h2>Scan met de Bancontact-app</h2>
+                    <p>Testomgeving (Bancontact Pro-sandbox): scan met de test-app. Deze pagina gaat vanzelf verder zodra er betaald is.</p>
+                    <img src={bcQr} alt="Bancontact-QR" width={240} height={240} style={{ margin: "16px auto", display: "block" }} />
+                  </>
+                ) : (
+                  <>
+                    <h2>{t.geduldKop}</h2>
+                    <p>{t.geduldSub}</p>
+                  </>
+                )}
               </div>
             </div>
 
