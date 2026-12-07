@@ -635,44 +635,35 @@
   }
 }
 
-/* 24. De drie glaskaartjes stonden onder 1080px op `display:none`
-      (`home-v3.css`, laatste regel). Dat kon zolang ze alleen een belofte
-      herhaalden, maar ze zijn links geworden — en sinds de tweede heroknop
-      naar /verhuur/afhalen wijst, is het derde kaartje de enige weg van de
-      homepage naar /drooggarantie. Op een gsm verdween die daarmee.
-
-      Ze kunnen daar niet zweven zoals op een laptop: `.hn` staat absoluut in
-      de hoeken van de hero, en drie kaartjes van 300px passen niet naast een
-      foto van 390px breed. Dus static, onder de foto, als een kolom die de
-      hero afsluit. Het glas blijft; de zweefanimatie gaat uit, want drie
-      bewegende kaartjes onder elkaar lezen als een lijst die trilt. */
+/* 24. De drie glaskaartjes onder de foto zijn op gsm en tablet weer weg
+      (04-12-2026, Brent). Ze stonden er sinds ze links werden, als kolom onder
+      de foto, maar ze herhaalden daar wat de h1 en de intro al zeggen en
+      duwden de rest van de pagina een volle schermhoogte omlaag. Op een
+      laptop zweven ze nog over de foto (`home-v3.css`). /drooggarantie blijft
+      bereikbaar via het menu en de voetnoot bij de h1. */
 @media (max-width: 1080px) {
-  /* De container is zelf ook absoluut (`top:0;bottom:0;left:50%` + translate):
-     een laag over de hele hero waar de kaartjes in zweven. Zonder dat terug te
-     zetten vallen ze over de h1. `pointer-events` mag niet meer op `none`,
-     want nu zijn het de links zelf. */
   .v3 .hero .h-note {
-    position: static;
-    transform: none;
-    width: auto;
-    pointer-events: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    padding: 26px 20px 30px;
+    display: none;
   }
-  .v3 .hero .hn {
-    position: static;
-    animation: none;
-    width: 100%;
-    max-width: 340px;
-  }
-  /* `nowrap` hoort bij een kaartje dat naast de foto zweeft; hier mag een
-     ondertitel over twee regels, anders duwt hij het kaartje buiten beeld. */
-  .v3 .hero .hn-glas {
-    display: flex;
-    width: 100%;
-    white-space: normal;
+}
+
+/* 25. De twee heroknoppen even breed. Als flex-items kreeg elk zijn eigen
+      breedte, en op gsm stond "Bouwdrogers afhalen" daardoor als een kortere
+      knop onder een langere. Een grid met twee gelijke kolommen, zelf zo breed
+      als zijn inhoud, maakt beide knoppen zo breed als de breedste; op gsm
+      wordt dat één kolom. */
+.v3 .hero .h-ctas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+.v3 .hero .h-ctas .btn {
+  justify-content: center;
+}
+@media (max-width: 600px) {
+  .v3 .hero .h-ctas {
+    grid-template-columns: 1fr;
   }
 }

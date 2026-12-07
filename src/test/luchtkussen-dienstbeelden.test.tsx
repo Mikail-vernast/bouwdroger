@@ -35,7 +35,7 @@ describe("luchtkussen en dienstbeelden in drie talen", () => {
     expect(thumbs).toHaveLength(6);
     fireEvent.click(thumbs[3]);
     expect(container.querySelector(".dv-main img")?.getAttribute("src")).toContain("leefruimte");
-    expect(container.querySelector("figcaption")?.textContent).toContain("renovatie");
+    expect(container.querySelector("figcaption")?.textContent).toContain("per kamer de beste plaats");
     expect(thumbs[3].getAttribute("aria-pressed")).toBe("true");
     fireEvent.click(getByRole("button",{name:"Volgende foto"}));
     expect(container.querySelector(".dv-main img")?.getAttribute("src")).toContain("controle");

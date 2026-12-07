@@ -27,6 +27,7 @@ import { setPlatformWaitUntil } from '../src/lib/platformWaitUntil';
 import { setBancontactOpslag } from '../src/lib/bancontactOpslag';
 
 import * as aanvraag from '../api/aanvraag';
+import * as pakketMail from '../api/pakket-mail';
 import * as afhaalCheckout from '../api/afhaal-checkout';
 import * as availability from '../api/availability';
 import * as bancontactCallback from '../api/bancontact-callback';
@@ -91,6 +92,7 @@ type RouteModule = Partial<Record<'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE', H
  */
 const ROUTES: Record<string, RouteModule> = {
   '/api/aanvraag': aanvraag,
+  '/api/pakket-mail': pakketMail,
   '/api/afhaal-checkout': afhaalCheckout,
   '/api/availability': availability,
   '/api/bancontact-callback': bancontactCallback,

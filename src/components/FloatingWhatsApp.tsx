@@ -2,8 +2,30 @@ import { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { naarNl } from "@/i18n/paden";
 import { useCopy } from "@/i18n/useTaal";
+import { CONTACT } from "@/lib/site";
 
-const COPY = { nl: { label: "WhatsApp ons" }, fr: { label: "Écrivez-nous sur WhatsApp" }, en: { label: "WhatsApp us" } };
+const COPY = {
+  nl: { label: "WhatsApp ons", contact: "Contact", sluiten: "Sluiten", bel: "Bellen", mail: "E-mail" },
+  fr: { label: "Écrivez-nous sur WhatsApp", contact: "Contact", sluiten: "Fermer", bel: "Appeler", mail: "E-mail" },
+  en: { label: "WhatsApp us", contact: "Contact", sluiten: "Close", bel: "Call", mail: "Email" },
+};
+
+const BelGlyph = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true">
+    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+  </svg>
+);
+const MailGlyph = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true">
+    <rect x="2" y="4" width="20" height="16" rx="2" />
+    <path d="m22 7-10 6L2 7" />
+  </svg>
+);
+const ContactGlyph = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6" aria-hidden="true">
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+  </svg>
+);
 
 /*
  * Het WhatsApp-merkteken, niet de algemene tekstballon van lucide.
@@ -21,8 +43,14 @@ const WhatsAppGlyph = ({ className }: { className?: string }) => (
   </svg>
 );
 
+/*
+ * Eén contactknop rechtsonder (07-12-2026, op vraag). Eerst stonden er twee
+ * rondjes — WhatsApp en "naar boven" — en kon je alleen WhatsApp kiezen. Nu
+ * klapt één knop open naar bellen, WhatsApp en e-mail: wie liever belt, hoeft
+ * het nummer niet meer bovenaan te gaan zoeken.
+ */
 const FloatingWhatsApp = () => {
-  const [isHovered, setIsHovered] = useState(false);
+  const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   const t = useCopy(COPY);
   // De uitzonderingen hieronder staan op het Nederlandse pad; `naarNl` maakt
@@ -43,6 +71,15 @@ const FloatingWhatsApp = () => {
     return () => observer.disconnect();
   }, [pathname]);
 
+  // Een andere pagina: dicht. Escape sluit ook.
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", esc);
+    return () => document.removeEventListener("keydown", esc);
+  }, [open]);
+
   // Waterschade en de pakketpagina hebben op gsm een vaste balk onderaan;
   // de knop schuift erboven.
   const isWaterschade = nlPad === "/waterschade" || nlPad === "/verhuur/pakket";
@@ -52,33 +89,56 @@ const FloatingWhatsApp = () => {
   // belknop, dus hier blijft hij weg.
   if (nlPad === "/verhuur/simulator" || nlPad === "/verhuur/waterschade-simulator") return null;
 
+  const keuze =
+    "flex items-center gap-3 rounded-full bg-white pl-2 pr-4 py-2 text-sm font-semibold text-[#141414] shadow-lg hover:shadow-xl transition-shadow";
+  const rond = "grid h-9 w-9 place-items-center rounded-full text-white";
+
   return (
-    <a
-      href="https://wa.me/3233185045"
-      target="_blank"
-      rel="noopener noreferrer"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+    <div
       /* Zie ScrollToTop: `cn()` zou tailwind-merge in de gedeelde bundle houden. */
       className={[
-        /*
-          #25D366 is het groen van WhatsApp zelf. De knop stond op een eigen
-          hsl-waarde die er net naast lag; met het merkteken erop valt dat op.
-        */
-        "fixed right-4 z-40 flex items-center gap-2 rounded-full bg-[#25D366] text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:bg-[#1DA851]",
-        isHovered ? "px-5 py-3" : "p-3.5",
-        hideForFooter ? "opacity-0 pointer-events-none" : "",
+        "fixed right-4 z-40 flex flex-col items-end gap-2 transition-opacity duration-300",
+        hideForFooter && !open ? "opacity-0 pointer-events-none" : "",
         isWaterschade ? "bottom-[4.5rem] lg:bottom-6" : "bottom-6",
       ].join(" ")}
-      aria-label={t.label}
     >
-      <WhatsAppGlyph className="h-6 w-6 flex-shrink-0" />
-      {isHovered && (
-        <span className="text-sm font-semibold whitespace-nowrap animate-fade-in">
-          {t.label}
-        </span>
+      {open && (
+        <div className="flex flex-col items-end gap-2 animate-fade-in" id="contact-keuzes">
+          <a className={keuze} href={`tel:${CONTACT.phoneE164}`}>
+            <span className={`${rond} bg-[#141414]`}>
+              <BelGlyph />
+            </span>
+            {t.bel} · {CONTACT.phoneLocal}
+          </a>
+          {/* #25D366 is het groen van WhatsApp zelf. */}
+          <a className={keuze} href="https://wa.me/3233185045" target="_blank" rel="noopener noreferrer">
+            <span className={`${rond} bg-[#25D366]`}>
+              <WhatsAppGlyph className="h-5 w-5" />
+            </span>
+            WhatsApp
+          </a>
+          <a className={keuze} href={`mailto:${CONTACT.email}`}>
+            <span className={`${rond} bg-[#c8102e]`}>
+              <MailGlyph />
+            </span>
+            {t.mail}
+          </a>
+        </div>
       )}
-    </a>
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        aria-controls="contact-keuzes"
+        aria-label={open ? t.sluiten : t.contact}
+        className={[
+          "grid h-14 w-14 place-items-center rounded-full text-white shadow-lg hover:shadow-xl transition-all duration-200",
+          open ? "bg-[#141414]" : "bg-[#25D366] hover:bg-[#1DA851]",
+        ].join(" ")}
+      >
+        {open ? <span className="text-2xl leading-none" aria-hidden="true">×</span> : <ContactGlyph />}
+      </button>
+    </div>
   );
 };
 

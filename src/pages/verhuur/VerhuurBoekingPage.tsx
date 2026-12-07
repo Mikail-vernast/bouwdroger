@@ -14,7 +14,7 @@ import OptieInfo from "@/components/verhuur/OptieInfo";
 import { STRIPE_APPEARANCE } from "@/lib/stripeAppearance";
 import V3Header from "@/components/home-v3/V3Header";
 import V3Footer from "@/components/home-v3/V3Footer";
-import { isValidEmail, isValidPhone, maskBedrijf, maskBtw, maskEmail, maskName, maskPhone, maskPostcode, maskStreet } from "@/lib/inputMask";
+import { isValidEmail, isValidPhone, maskBedrijf, maskBtw, maskEmail, maskName, maskPhone, maskStreet } from "@/lib/inputMask";
 import {
   ArrowRightIcon,
   BoltIcon,
@@ -79,6 +79,7 @@ import "@/styles/verhuur-betaling.css";
 import { reportBookingEvent } from "@/lib/reportBookingEvent";
 import { herkomstVoorCheckout } from "@/lib/herkomstBrowser";
 import { boekingStep } from "@/lib/funnel";
+import { leesContact } from "@/lib/contactVooraf";
 import { useFunnelMeting } from "@/hooks/useFunnelMeting";
 
 /** De extra's uit data/verhuur.ts, gekoppeld aan hun icoon uit het design. */
@@ -147,7 +148,7 @@ const STEP_VERIFY = 0;
  * De aparte gegevensstap (`STEP_DETAILS`) toont nog alleen de bevestiging van
  * een transportofferte.
  */
-type Deel = "gegevens" | "datum" | "extras" | "dekking";
+type Deel = "gegevens" | "datum" | "extras" | "betaling" | "dekking";
 
 /*
   De avondslots staan erbij omdat werven die overdag dichtzitten anders afhaken,
@@ -369,7 +370,7 @@ const VerhuurBoekingPage = () => {
   const [step, setStep] = useState(() =>
     searchParams.get("session_id") || searchParams.get("bc") ? STEP_VERIFY : STEP_OPTIONS,
   );
-  const [deel, setDeel] = useState<Deel>("gegevens");
+  const [deel, setDeel] = useState<Deel>("datum");
   const [toonGegevensFout, setToonGegevensFout] = useState(false);
   /*
     De delen van stap 1 houden hun vaste trechterindex (zie `boekingStep`):
@@ -379,7 +380,7 @@ const VerhuurBoekingPage = () => {
   */
   const funnelStep =
     step === STEP_OPTIONS
-      ? boekingStep(deel === "gegevens" ? STEP_DETAILS : deel === "datum" ? 2 : STEP_OPTIONS)
+      ? boekingStep(deel === "gegevens" ? STEP_DETAILS : deel === "datum" ? 2 : deel === "betaling" ? STEP_PAY : STEP_OPTIONS)
       : boekingStep(step);
   const { trackSubmit } = useFunnelMeting({ step: funnelStep?.index ?? null, stepKey: funnelStep?.key });
   /*
@@ -474,6 +475,8 @@ const VerhuurBoekingPage = () => {
   const [customer, setCustomer] = useState<Customer>(() => ({
     ...EMPTY_CUSTOMER,
     ...(uitQuery ? { post: uitQuery.postcode, land: uitQuery.land } : {}),
+    // Wat de bezoeker op het startscherm van de simulator al gaf (zie contactVooraf.ts).
+    ...(typeof window !== "undefined" ? leesContact() : {}),
     ...stored?.customer,
   }));
   /*
@@ -579,6 +582,12 @@ const VerhuurBoekingPage = () => {
   );
 
   const summary = useMemo(() => bookingSummary(config, options), [config, options]);
+  /*
+    Beide betaalwijzen naast elkaar in de stap Betaling: elk zijn eigen bedrag,
+    uit dezelfde berekening als Stripe — geen eigen 5% hier.
+  */
+  const totaalOnline = useMemo(() => bookingSummary(config, { ...options, payment: "online" }).grossTotal, [config, options]);
+  const totaalLevering = useMemo(() => bookingSummary(config, { ...options, payment: "levering" }).grossTotal, [config, options]);
   const {
     base,
     lines: rows,
@@ -613,8 +622,15 @@ const VerhuurBoekingPage = () => {
     maar wijst aan wat ontbreekt; een grijze knop zonder uitleg leest als een
     kapotte wizard.
   */
-  const delen: Deel[] = ["gegevens", "datum", "extras"];
+  /*
+    Volgorde sinds 07-12-2026: eerst wanneer (levering), dan wie, dan de
+    extra's en pas op het einde hoe er betaald wordt. De klant beslist zo
+    eerst over de oplossing en de beschikbaarheid, en pas als laatste over geld.
+  */
+  const delen: Deel[] = ["datum", "gegevens", "extras", "betaling"];
   const deelIndex = Math.max(0, delen.indexOf(deel));
+  // De stap Betaling heeft zijn eigen besteloverzicht; de zijkolom alleen nog bij het betaalformulier.
+  const toonOverzicht = step === STEP_PAY;
 
   const naarDeel = (d: Deel) => {
     setDeel(d);
@@ -632,16 +648,24 @@ const VerhuurBoekingPage = () => {
 
   /*
     De gegevens zonder het akkoord met de voorwaarden: dat vinkje staat sinds
-    05-12-2026 bij de betaalknop, op het einde. Een werf die we niet kennen
-    houdt ook tegen — zonder postcode geen transport en geen juist totaal.
+    05-12-2026 bij de betaalknop, op het einde. De werf (postcode) wordt
+    sinds 07-12-2026 in de stap Leverdatum gecontroleerd, waar ze gevraagd wordt.
   */
-  const gegevensOk = isComplete({ ...customer, ok: true }, customerType, true) && leverzone !== null;
+  // De postcode telt hier niet mee: die komt uit de calculator of uit de
+  // werfvraag in de stap Leverdatum. Bij het afrekenen controleert
+  // `isComplete` haar wel.
+  const gegevensOk = isComplete({ ...customer, ok: true, post: customer.post || "0000" }, customerType, true);
 
   /** "Verder" onder een deel: controleer alleen wat dat deel vroeg. */
   const verderNaDeel = () => {
     if (deel === "gegevens" && !gegevensOk) {
       setToonGegevensFout(true);
-      if (werfOnbekend && !leverzone) setToonStap1Fouten(true);
+      return;
+    }
+    // Zonder werf geen transport en geen juist totaal: eerst de plaats kiezen.
+    if (deel === "datum" && !leverzone) {
+      setToonStap1Fouten(true);
+      naarDeelEnScroll("datum", "stap1-plaats", "center");
       return;
     }
     if (deel === "datum" && nextBlocked === "vol") {
@@ -657,6 +681,11 @@ const VerhuurBoekingPage = () => {
     terug naar de kalender, in plaats van een knop die niets doet.
   */
   const afrekenen = () => {
+    if (!leverzone) {
+      setToonStap1Fouten(true);
+      naarDeelEnScroll("datum", "stap1-plaats", "center");
+      return;
+    }
     if (nextBlocked === "vol") {
       naarDeelEnScroll("datum", "stap1-datum", "start");
       return;
@@ -1047,7 +1076,7 @@ const VerhuurBoekingPage = () => {
     if (!sessionId) {
       if (cancelled) {
         setStep(STEP_OPTIONS);
-        setDeel("extras");
+        setDeel("betaling");
         setPayError(t.geannuleerd);
         clearReturnParams();
       }
@@ -1075,7 +1104,7 @@ const VerhuurBoekingPage = () => {
           */
           if (data.error) console.warn(`[boeking] betaalstatus: ${data.error}`);
           setStep(STEP_OPTIONS);
-          setDeel("extras");
+          setDeel("betaling");
           setPayError(t.nietTeruggevonden);
         }
         clearReturnParams();
@@ -1083,7 +1112,7 @@ const VerhuurBoekingPage = () => {
       .catch(() => {
         if (!active) return;
         setStep(STEP_OPTIONS);
-        setDeel("extras");
+        setDeel("betaling");
         setPayError(t.statusNietOpgehaald);
         clearReturnParams();
       });
@@ -1395,7 +1424,7 @@ const VerhuurBoekingPage = () => {
    * een tweede reservatie op hetzelfde materieel te leggen.
    */
   const cancelPayment = () => {
-    setDeel("extras");
+    setDeel("betaling");
     goTo(STEP_OPTIONS);
   };
 
@@ -1412,13 +1441,21 @@ const VerhuurBoekingPage = () => {
       {step !== STEP_DONE && step !== STEP_DETAILS && (() => {
         const rij = [
           ...delen.map((d) => ({ sleutel: d, label: t.stappen[d] })),
-          { sleutel: "betalen", label: t.stappen.betalen },
         ];
-        const huidig = step === STEP_OPTIONS ? deelIndex : delen.length;
+        // Het betaalformulier van Stripe hoort bij de laatste stap, Betaling.
+        const huidig = step === STEP_OPTIONS ? deelIndex : delen.length - 1;
         const kanTerug = step === STEP_OPTIONS || step === STEP_PAY;
         return (
           <nav className="vstappen" aria-label={t.stappenLabel}>
-            <ol className="wrap">
+            {/*
+              De rode laadbalk is terug (07-12-2026, op vraag), nu mét de stappen
+              erop: hij loopt vol tot de stap waar de klant staat, en de nummers
+              zeggen wat er nog komt.
+            */}
+            <ol className="wrap" style={{ ["--vol" as string]: `${(huidig / Math.max(1, rij.length - 1)) * 100}%` }}>
+              <li className="vrail" aria-hidden="true">
+                <i />
+              </li>
               {rij.map((r, i) => {
                 const klaar = i < huidig;
                 const nu = i === huidig;
@@ -1453,7 +1490,13 @@ const VerhuurBoekingPage = () => {
       })()}
 
       <section className="main">
-        <div className="wrap mgrid">
+        {/*
+          Geen samenvatting naast Levering, Gegevens en Extra's (07-12-2026, op
+          vraag): de klant zag er pakket, foto en prijs opnieuw en dat zorgde
+          voor verwarring. Pas bij Betaling verschijnt een licht besteloverzicht,
+          zonder de pakketfoto — dan is het overzicht wat hij nodig heeft.
+        */}
+        <div className={`wrap mgrid${toonOverzicht ? "" : " zonder-sum"}`}>
           <div>
             {/* STAP 1 — dekking, extra's en toegang */}
             <div className={`pane${step === STEP_OPTIONS ? " on" : ""}`}>
@@ -1465,7 +1508,12 @@ const VerhuurBoekingPage = () => {
                 geen transportvergoeding, is het totaal rechts onvolledig en
                 staat de kalender van de volgende stap te ruim open.
               */}
-              {deel === "gegevens" && werfOnbekend && (
+              {/*
+                Sinds 07-12-2026 in de stap Leverdatum, niet meer bij de
+                gegevens: waar geleverd wordt hoort bij wanneer. De gegevens
+                blijven zo puur naam, telefoon, e-mail en adres.
+              */}
+              {deel === "datum" && werfOnbekend && (
                 <div className="blk">
                   <div className="blkh">
                     <h2>Waar wilt u de bouwdrogers geleverd?</h2>
@@ -1672,29 +1720,19 @@ const VerhuurBoekingPage = () => {
                     />
                   </div>
                 </div>
+                {/*
+                  Geen postcodeveld meer (07-12-2026): de postcode komt uit de
+                  calculator of de simulator, of uit de werfvraag hierboven, en
+                  bepaalt het transporttarief. Ze hier nog eens laten typen was
+                  dubbel werk — en een andere waarde dan die van het tarief.
+                  Ze staat wel bij de gemeente, zodat de klant ziet welke het is.
+                */}
                 <div className="frow" style={{ marginTop: 14 }}>
-                  <div className="fld">
-                    <label htmlFor="fPost">{t.postcode}</label>
-                    <input
-                      type="text"
-                      id="fPost"
-                      // Belgisch: vier cijfers. Nederlands: vier cijfers en twee letters (1234 AB);
-                      // het oude veld liet alleen cijfers toe, en dus geen Nederlandse postcode.
-                      inputMode={customer.land === "NL" ? "text" : "numeric"}
-                      autoComplete="postal-code"
-                      placeholder={t.postcodePlaceholder}
-                      maxLength={customer.land === "NL" ? 7 : 4}
-                      value={customer.post}
-                      onChange={(e) =>
-                        setCustomer({
-                          ...customer,
-                          post: customer.land === "NL" ? maskPostcode(e.target.value) : e.target.value.replace(/\D/g, "").slice(0, 4),
-                        })
-                      }
-                    />
-                  </div>
-                  <div className="fld" style={{ gridColumn: "span 2" }}>
-                    <label htmlFor="fCity">{t.gemeente}</label>
+                  <div className="fld" style={{ gridColumn: "span 3" }}>
+                    <label htmlFor="fCity">
+                      {t.gemeente}
+                      {customer.post ? ` · ${customer.post}` : ""}
+                    </label>
                     <input
                       type="text"
                       id="fCity"
@@ -1959,6 +1997,58 @@ const VerhuurBoekingPage = () => {
                   <span className="inc-tag">{t.inbegrepenTag}</span>
                 </div>
 
+                {/*
+                  De condenspomp als gewone extra (07-12-2026), niet meer als
+                  apart blok: zo staan alle opties op één lijst. Naam en uitleg
+                  zeggen wat het oplevert — water loopt vanzelf weg — en niet
+                  welk onderdeel het is.
+                */}
+                <div className="ex">
+                  <span className="exi foto">
+                    <img src="/vernast/condenspomp-product-v2.webp" alt="" loading="lazy" decoding="async" />
+                  </span>
+                  <span className="ext">
+                    <b className="ext-naam">
+                      {t.pompNaam}
+                      <OptieInfo
+                        knopLabel={t.pompInfoKnop}
+                        titel={t.pompInfoTitel}
+                        foto="/vernast/condenspomp-slangopstelling.webp"
+                        fotoOnderkant
+                        fotoAlt={t.pompFotoAlt}
+                        sluiten={t.fotoSluiten}
+                        link={{ to: lp("/verhuur/toebehoren/condenspomp"), tekst: t.pompMeerLink }}
+                      >
+                        {t.pompInfo}
+                      </OptieInfo>
+                    </b>
+                    <small>
+                      {pumpCount > 0 ? t.pompAantal(pumpCount, dryerCount) : t.pompUit(dryerCount)}
+                    </small>
+                  </span>
+                  <span className="exp">
+                    {/* "€ 2" in plaats van "€ 2,00": een rond dagbedrag leest lichter. Zelfde aanpak als `ladderFee`. */}
+                    {Number.isInteger(PUMP.price)
+                      ? taal === "nl"
+                        ? `€ ${PUMP.price}`
+                        : formatEuro(PUMP.price, taal, 0)
+                      : eur(PUMP.price)}
+                    <small>{t.perPompDag}</small>
+                  </span>
+                  {/*
+                    Eén knop zoals bij de andere extra's, geen teller: een pomp
+                    hoort bij elke bouwdroger, dus "Toevoegen" zet ze op alle
+                    bouwdrogers uit het pakket en toont meteen hoeveel.
+                  */}
+                  <button
+                    type="button"
+                    className={`exadd${pumpCount > 0 ? " on" : ""}`}
+                    aria-pressed={pumpCount > 0}
+                    onClick={() => setPumps(pumpCount > 0 ? 0 : dryerCount)}
+                  >
+                    {pumpCount > 0 ? t.pompToegevoegd(pumpCount) : t.toevoegen}
+                  </button>
+                </div>
                 <div>
                   {extras_.map((x) => {
                     const Icon = EXTRA_ICONS[x.k];
@@ -2028,79 +2118,147 @@ const VerhuurBoekingPage = () => {
                 </div>
               </div>
 
-              <div className="blk">
-                <div className="blkh">
-                  <h2>{t.pompKop}</h2>
-                </div>
-                <p className="bsub">{t.pompSub}</p>
-                {/*
-                  Het aantal is het aantal bouwdrogers uit het pakket, vooraf
-                  ingevuld. "Condenspomp per bouwdroger" als productnaam liet
-                  de bezoeker rekenen; hier ziet hij gewoon "4 van de 4".
-                */}
-                <div>
-                  <div className="ex">
-                    <span className="exi foto">
-                      <img src="/vernast/condenspomp-product-v2.webp" alt="" loading="lazy" decoding="async" />
-                    </span>
-                    <span className="ext">
-                      <b className="ext-naam">
-                        {t.pompNaam}
-                        <OptieInfo
-                          knopLabel={t.pompInfoKnop}
-                          titel={t.pompInfoTitel}
-                          foto="/vernast/condenspomp-slangopstelling.webp"
-                          fotoOnderkant
-                          fotoAlt={t.pompFotoAlt}
-                          sluiten={t.fotoSluiten}
-                          link={{ to: lp("/verhuur/toebehoren/condenspomp"), tekst: t.pompMeerLink }}
-                        >
-                          {t.pompInfo}
-                        </OptieInfo>
-                      </b>
-                      <small>
-                        {pumpCount > 0 ? t.pompAantal(pumpCount, dryerCount) : t.pompUit(dryerCount)}
-                      </small>
-                    </span>
-                    <span className="exp">
-                      {/* "€ 2" in plaats van "€ 2,00": een rond dagbedrag leest lichter. Zelfde aanpak als `ladderFee`. */}
-                      {Number.isInteger(PUMP.price)
-                        ? taal === "nl"
-                          ? `€ ${PUMP.price}`
-                          : formatEuro(PUMP.price, taal, 0)
-                        : eur(PUMP.price)}
-                      <small>{t.perPompDag}</small>
-                    </span>
-                    {/*
-                      Eén knop zoals bij de andere extra's, geen teller: een pomp
-                      hoort bij elke bouwdroger, dus "Toevoegen" zet ze op alle
-                      bouwdrogers uit het pakket en toont meteen hoeveel.
-                    */}
-                    <button
-                      type="button"
-                      className={`exadd${pumpCount > 0 ? " on" : ""}`}
-                      aria-pressed={pumpCount > 0}
-                      onClick={() => setPumps(pumpCount > 0 ? 0 : dryerCount)}
-                    >
-                      {pumpCount > 0 ? t.pompToegevoegd(pumpCount) : t.toevoegen}
-                    </button>
-                  </div>
-                </div>
-              </div>
+              </>
+              )}
 
               {/*
-                Afronden onder de extra's (05-12-2026): akkoord en betalen in
-                dezelfde stap. De betaalwijze is al gekozen op de pakketpagina
-                (`?betaal=`), dus die keuze staat hier niet meer.
+                Betaling, de laatste stap (07-12-2026): pas hier kiest de klant
+                hoe hij betaalt. Hij heeft dan zijn pakket, levermoment,
+                gegevens en extra's vastgelegd; het online-voordeel weegt op dit
+                moment het zwaarst. Geen keuze bij een offerte: er wordt dan
+                niets afgerekend.
               */}
-              <div className="blk afronden">
-                <label className="cok">
+              {deel === "betaling" && (
+              <>
+              <div className="blk betaal">
+                <div className="blkh">
+                  <h2>{t.bijnaKlaar}</h2>
+                </div>
+                {!offerte && (
+                  <>
+                    <p className="bsub">{t.kiesBetaalwijze}</p>
+                    <div className="bopts" role="radiogroup" aria-label={t.betalenKop}>
+                      <button
+                        type="button"
+                        role="radio"
+                        aria-checked={payment === "online"}
+                        className={`bopt${payment === "online" ? " on" : ""}`}
+                        onClick={() => setPayment("online")}
+                      >
+                        <span className="bradio" aria-hidden="true" />
+                        <span className="bopt-t">
+                          <b>{t.volledigOnline}</b>
+                          {totaalLevering > totaalOnline && (
+                            <span className="bopt-groen">
+                              {/* Op de euro, zoals "Bespaar € 60" op de pakketpagina: geen € 59,54 op de ene en € 60 op de andere. */}
+                              {t.bespaarPct(
+                                taal === "nl"
+                                  ? `€ ${Math.round(totaalLevering) - Math.round(totaalOnline)}`
+                                  : formatEuro(Math.round(totaalLevering) - Math.round(totaalOnline), taal, 0),
+                              )}
+                            </span>
+                          )}
+                          <small>{t.allesGeregeld}</small>
+                        </span>
+                        <span className="bopt-p">
+                          {totaalLevering > totaalOnline && <s>{eur(totaalLevering)}</s>}
+                          <b>{eur(totaalOnline)}</b>
+                        </span>
+                      </button>
+                      <button
+                        type="button"
+                        role="radio"
+                        aria-checked={payment === "levering"}
+                        className={`bopt${payment === "levering" ? " on" : ""}`}
+                        onClick={() => setPayment("levering")}
+                      >
+                        <span className="bradio" aria-hidden="true" />
+                        <span className="bopt-t">
+                          <b>{t.betalenBijInstallatie}</b>
+                          <small>{t.reserveerVandaag(eur(DEPOSIT_GROSS))}</small>
+                        </span>
+                        <span className="bopt-p">
+                          <b>{eur(totaalLevering)}</b>
+                        </span>
+                        {payment === "levering" && (
+                          <span className="bopt-split">
+                            <span>
+                              {t.vandaagBetalen}
+                              <b>{eur(DEPOSIT_GROSS)}</b>
+                            </span>
+                            <span>
+                              {t.bijInstallatieRest}
+                              <b>{eur(Math.max(0, totaalLevering - DEPOSIT_GROSS))}</b>
+                            </span>
+                          </span>
+                        )}
+                      </button>
+                    </div>
+                  </>
+                )}
+
+                {/*
+                  Het besteloverzicht in de stap zelf (07-12-2026), niet meer in
+                  een donkere zijkolom: wie gaat betalen wil zien waarvoor, op
+                  de plek waar hij beslist. Zelfde volgorde als de mail: huur,
+                  korting, btw, totaal.
+                */}
+                <div className="boverz">
+                  <h3>{t.besteloverzicht}</h3>
+                  <div className="brij">
+                    <span>{t.pakketRegel(summary.deviceCount, summary.weeks)}</span>
+                    <b>{eur(base)}</b>
+                  </div>
+                  {rows
+                    .filter((r) => !r.inc)
+                    .map((r) => (
+                      <div className="brij" key={r.l}>
+                        <span>{regelInTaal(r.l, taal)}</span>
+                        <b>{eur(r.v)}</b>
+                      </div>
+                    ))}
+                  {!offerte && summary.transport === 0 && (
+                    <div className="brij">
+                      <span>{t.leveringRegel}</span>
+                      <b className="groen">{t.inbegrepen}</b>
+                    </div>
+                  )}
+                  {discount > 0 && (
+                    <div className="brij groen">
+                      <span>{t.kortingOnline}</span>
+                      <b>− {eur(discount)}</b>
+                    </div>
+                  )}
+                  <div className="brij">
+                    <span>{t.btw}</span>
+                    <b>{eur(summary.vat)}</b>
+                  </div>
+                  <div className="brij btot">
+                    <span>{t.totaleBestelling}</span>
+                    <b>{eur(summary.grossTotal)}</b>
+                  </div>
+                  {!offerte && (
+                    <div className="brij bnu">
+                      <span>{t.vandaagTeBetalen}</span>
+                      <b>{eur(summary.payableGross)}</b>
+                    </div>
+                  )}
+                </div>
+
+                {/* Het akkoord als duidelijk vak met een link naar de voorwaarden, niet als kleine lettertjes. */}
+                <label className={`bakkoord${customer.ok ? " on" : ""}`}>
                   <input
                     type="checkbox"
                     checked={customer.ok}
                     onChange={(e) => setCustomer({ ...customer, ok: e.target.checked })}
-                  />{" "}
-                  <span>{t.akkoord}</span>
+                  />
+                  <span>
+                    {t.akkoordVoor}{" "}
+                    <Link to={lp("/algemene-voorwaarden")} target="_blank" rel="noopener">
+                      {t.akkoordLink}
+                    </Link>
+                    {t.akkoordNa}
+                  </span>
                 </label>
 
                 {/*
@@ -2114,8 +2272,8 @@ const VerhuurBoekingPage = () => {
                 */}
                 {!leverbaar && !offerte && (
                   <p className="perr">
-                    Vul eerst de postcode van de werf in bij stap 1, die bepaalt de
-                    transportvergoeding.
+                    Vul eerst de plaats van de werf in bij de stap Levering, die bepaalt
+                    de transportvergoeding.
                   </p>
                 )}
 
@@ -2137,6 +2295,7 @@ const VerhuurBoekingPage = () => {
                 )}
 
                 {payError && <p className="perr">{payError}</p>}
+                {!offerte && <p className="bveilig">{t.veiligBetalen}</p>}
               </div>
               </>
               )}
@@ -2152,9 +2311,9 @@ const VerhuurBoekingPage = () => {
                   </button>
                 )}
                 {/* Groen, zoals de boekknop op de pakketpagina: dezelfde handeling, dezelfde kleur. */}
-                {deel !== "extras" ? (
+                {deel !== "betaling" ? (
                   <button className="btn btn-g" type="button" onClick={verderNaDeel}>
-                    {t.verder}
+                    {deel === "datum" ? t.verderNaarGegevens : deel === "gegevens" ? t.verderNaarExtras : t.verderNaarBetaling}
                     <ArrowRightIcon />
                   </button>
                 ) : offerte ? (
@@ -2179,7 +2338,7 @@ const VerhuurBoekingPage = () => {
                       ? t.beschikbaarheidLaden
                       : paying
                         ? t.voorbereiden
-                        : t.naarBetaling(eur(summary.payableGross))}
+                        : t.boekenBetalen(eur(summary.payableGross))}
                     <ArrowRightIcon />
                   </button>
                 )}
@@ -2389,10 +2548,11 @@ const VerhuurBoekingPage = () => {
             </div>
           </div>
 
-          {/* SAMENVATTING */}
+          {/* SAMENVATTING — alleen bij Betaling en het betaalformulier */}
+          {toonOverzicht && (
           <div>
-            <div className="sum">
-              <div className="sh">
+            <div className="sum licht">
+              <div className="sh" hidden>
                 {/* Met de bijgezette toestellen erbij: de banner draagt zijn
                     tellingen in het beeld, dus die moet meebewegen. */}
                 {/*
@@ -2578,6 +2738,7 @@ const VerhuurBoekingPage = () => {
               </div>
             </div>
           </div>
+          )}
         </div>
       </section>
 

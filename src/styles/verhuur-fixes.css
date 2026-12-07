@@ -1020,3 +1020,1604 @@
     padding-right: 4px;
   }
 }
+
+/*
+  Prijskaart met de prijs per rij (07-12-2026): naam en korte uitleg links,
+  het bedrag rechts, en één brede knop eronder. Vervangt het grote totaal
+  onder de rijen.
+*/
+.vh-pkg .pinfo .prij {
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  min-height: 72px;
+  padding: 14px 20px;
+}
+.vh-pkg .pinfo .prij .prt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+.vh-pkg .pinfo .prij .prt small {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--txt-mid);
+  line-height: 1.35;
+}
+.vh-pkg .pinfo .prij .prt .plbl {
+  margin: 0;
+}
+.vh-pkg .pinfo .prij .prp {
+  font-family: var(--fd);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--txt);
+  white-space: nowrap;
+}
+.vh-pkg .pinfo .pnoot {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--txt-dim);
+}
+.vh-pkg .pinfo .jump {
+  margin-top: 16px;
+}
+.vh-pkg .pinfo .jump .btn {
+  width: 100%;
+  justify-content: center;
+  min-height: 52px;
+}
+@media (max-width: 600px) {
+  .vh-pkg .pinfo .prij {
+    padding: 13px 14px;
+    gap: 12px;
+  }
+  .vh-pkg .pinfo .prij .prp {
+    font-size: 21px;
+  }
+}
+
+/*
+  Extra's op mobiel als raster (07-12-2026). De flex-wrap uit regel 11 hierboven
+  rekende met een vaste inspringing van 61px, maar de vochtmetingrij (44px icoon,
+  16px gap) en de pomprij (een foto i.p.v. een icoon) zijn anders opgebouwd: daar
+  belandde het icoon boven de tekst en de prijs half ingesprongen. Een raster
+  zet elke rij gelijk: icoon links, tekst ernaast, prijs en knop op de regel
+  eronder, uitgelijnd onder de tekst.
+*/
+@media (max-width: 560px) {
+  .vh-book .ex,
+  .vh-book .inc-row {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    column-gap: 14px;
+    row-gap: 10px;
+    align-items: center;
+  }
+  .vh-book .ex .exi,
+  .vh-book .inc-row .exi {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    width: 44px;
+    height: 44px;
+  }
+  /* `:has(img)` in verhuur.css maakt een foto-icoon 58px; in de 44px-kolom liep hij over de tekst. */
+  .vh-book .ex .exi:has(img) {
+    width: 44px;
+    height: 44px;
+  }
+  .vh-book .ex .ext,
+  .vh-book .inc-row .ext {
+    grid-column: 2 / 4;
+    grid-row: 1;
+    flex: none;
+  }
+  .vh-book .ex .exp {
+    grid-column: 2;
+    grid-row: 2;
+    margin-left: 0;
+    min-width: 0;
+    text-align: left;
+  }
+  .vh-book .ex .exadd,
+  .vh-book .ex .stp {
+    grid-column: 3;
+    grid-row: 2;
+    margin-left: 0;
+  }
+  .vh-book .inc-row .inc-tag {
+    grid-column: 2 / 4;
+    grid-row: 2;
+    justify-self: start;
+    margin-left: 0;
+  }
+}
+
+/*
+  "Uw pakket" zonder prijs per toestel (07-12-2026): aantal, foto, naam en het
+  i'tje met de uitleg. Het i'tje staat rechts, waar eerst de prijs stond.
+*/
+.vh-pkg .dev .oi-knop {
+  width: 30px;
+  height: 30px;
+  font-size: 14px;
+  margin-left: auto;
+}
+.oi-tekst .oi-rol {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red, #c8102e);
+}
+.oi-tekst .oi-spec {
+  font-size: 13.5px;
+  color: #6b6b6b;
+}
+
+/*
+  "Bij levering inbegrepen" compact (07-12-2026): enkel icoon en titel, als
+  tegels in een raster. De lange uitleg per punt was de reden dat dit blok
+  als een muur tekst las.
+*/
+.vh-pkg .incwrap .ih {
+  margin-bottom: 18px;
+}
+.vh-pkg .inclist.inc-kort {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.vh-pkg .inclist.inc-kort .ii {
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--page, #f4f2f0);
+}
+.vh-pkg .inclist.inc-kort .ic2 {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: #fff;
+}
+.vh-pkg .inclist.inc-kort .ii b {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.3;
+}
+@media (max-width: 900px) {
+  .vh-pkg .inclist.inc-kort {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .vh-pkg .inclist.inc-kort {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .vh-pkg .incwrap {
+    padding: 22px 18px;
+  }
+}
+
+/*
+  "Waarom een pakket werkt" kleiner en vlakker (07-12-2026, op vraag): minder
+  hoogte, kleinere titel, en geen glaseffect meer — de cijfers staan nu als
+  gewone kolommen met een dunne lijn i.p.v. half doorzichtige kaartjes, en de
+  decoratieve vormen zijn grotendeels weg.
+*/
+.vh-pkg .rb-lz1 {
+  opacity: 0.22;
+}
+.vh-pkg .rb-lz2 {
+  display: none;
+}
+.vh-pkg .rb-in {
+  padding: 30px 34px 28px;
+}
+.vh-pkg .rb-chip {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin-bottom: 10px;
+  color: rgba(255, 255, 255, 0.6);
+}
+.vh-pkg .rb-head h2 {
+  font-size: clamp(20px, 2.1vw, 26px);
+  margin-bottom: 8px;
+}
+.vh-pkg .rb-head p {
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+.vh-pkg .rb-c {
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+.vh-pkg .rb-n {
+  margin-bottom: 6px;
+}
+.vh-pkg .rb-c h3 {
+  font-size: 15.5px;
+  margin-bottom: 4px;
+}
+.vh-pkg .rb-c p {
+  font-size: 13px;
+  line-height: 1.55;
+}
+.vh-pkg .rb-stats {
+  margin-top: 8px;
+  gap: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+.vh-pkg .rb-s {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 16px 18px 2px 0;
+}
+.vh-pkg .rb-s b {
+  font-size: 21px;
+}
+.vh-pkg .rb-s span {
+  font-size: 11.5px;
+  margin-top: 5px;
+}
+@media (max-width: 900px) {
+  .vh-pkg .rb-in {
+    padding: 24px 20px 22px;
+  }
+}
+
+/* Technische fiche in de popup van een toestel. */
+.oi-fiche {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 18px;
+  margin-top: 14px;
+}
+.oi-fiche h4 {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--red, #c8102e);
+}
+.oi-fiche .oi-rij {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+  color: #5a5a5a;
+}
+.oi-fiche .oi-rij b {
+  color: #141414;
+  font-weight: 600;
+  text-align: right;
+}
+@media (max-width: 520px) {
+  .oi-fiche {
+    grid-template-columns: 1fr;
+  }
+}
+/* De productfoto in de popup niet schermvullend: de fiche moet zonder lang scrollen in beeld. */
+.oi-kaart img {
+  max-height: 240px;
+}
+/* Mobiel: de rij heeft geen prijsregel meer, wel het i'tje rechts — één lijn. */
+@media (max-width: 600px) {
+  .vh-pkg .dev {
+    grid-template-columns: auto 44px minmax(0, 1fr) auto;
+  }
+  .vh-pkg .dev img,
+  .vh-pkg .dev .dq {
+    grid-row: auto;
+  }
+}
+/* Mobiel: het rode blok was nog een scherm of twee lang. Enkel de drie
+   kernwoorden naast elkaar en de cijfers; de uitlegzinnen vallen weg. */
+@media (max-width: 600px) {
+  .vh-pkg .rb-head p,
+  .vh-pkg .rb-c p {
+    display: none;
+  }
+  .vh-pkg .rb-head h2 {
+    margin-bottom: 14px;
+  }
+  .vh-pkg .rb-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .vh-pkg .rb-c,
+  .vh-pkg .rb-c:not(:first-child) {
+    border-top: 0;
+    padding: 12px 8px 12px 0 !important;
+  }
+  .vh-pkg .rb-c h3 {
+    font-size: 14px;
+    margin: 0;
+  }
+}
+
+/*
+  Technische fiche van een toestel (OptieInfo variant="fiche", 07-12-2026).
+  Desktop: foto links over de volle hoogte, tekst rechts. Gsm: een onderblad
+  dat van onderen opschuift, met de sluitknop altijd in beeld.
+*/
+.oi-laag.oi-fiche .oi-kaart {
+  width: min(860px, 100%);
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  overflow: hidden;
+  max-height: min(640px, calc(100vh - 40px));
+}
+.oi-laag.oi-fiche .oi-kaart img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  background: #f2f0ed;
+}
+.oi-laag.oi-fiche .oi-tekst {
+  padding: 28px 30px 26px;
+  overflow: auto;
+}
+.oi-laag.oi-fiche .oi-tekst h3 {
+  font-size: 22px;
+  margin-bottom: 6px;
+  padding-right: 40px;
+}
+.oi-laag.oi-fiche .oi-rol {
+  margin-bottom: 12px;
+}
+.oi-kern {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 16px 0 14px;
+}
+.oi-kern > div {
+  background: #f4f2f0;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.oi-kern b {
+  display: block;
+  font-family: "Plus Jakarta Sans", "DM Sans", system-ui, sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: #141414;
+  line-height: 1.2;
+}
+.oi-kern span {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  color: #6b6b6b;
+  line-height: 1.35;
+}
+.oi-alles {
+  border-top: 1px solid #eee;
+}
+.oi-alles summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #141414;
+}
+.oi-alles summary::-webkit-details-marker {
+  display: none;
+}
+.oi-alles summary::after {
+  content: "+";
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--red, #c8102e);
+}
+.oi-alles[open] summary::after {
+  content: "–";
+}
+.oi-alles .oi-fiche {
+  margin-top: 10px;
+}
+@media (max-width: 700px) {
+  .oi-laag.oi-fiche {
+    place-items: end stretch;
+    padding: 0;
+  }
+  .oi-laag.oi-fiche .oi-kaart {
+    width: 100%;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    max-height: 88vh;
+    border-radius: 20px 20px 0 0;
+    animation: oi-op 0.22s ease-out;
+  }
+  .oi-laag.oi-fiche .oi-kaart img {
+    height: 190px;
+    object-fit: contain;
+  }
+  .oi-laag.oi-fiche .oi-tekst {
+    padding: 20px 20px calc(24px + env(safe-area-inset-bottom));
+  }
+  .oi-laag.oi-fiche .oi-tekst h3 {
+    font-size: 19px;
+  }
+}
+@keyframes oi-op {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/*
+  "Alles inbegrepen in de prijs" als vijf tegels naast elkaar (07-12-2026, op
+  vraag "nu is het gewoon tekst"): rond rood icoon boven, korte titel eronder.
+  Vervangt de grijze lijstrijen van eerder vandaag.
+*/
+.vh-pkg .incwrap .ih {
+  justify-content: center;
+  text-align: center;
+  margin-bottom: 22px;
+}
+.vh-pkg .incwrap .ih h2 {
+  font-size: 22px;
+}
+.vh-pkg .inclist.inc-kort {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+.vh-pkg .inclist.inc-kort .ii {
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  gap: 12px;
+  padding: 20px 12px 18px;
+  border: 1px solid var(--line, #ebe8e5);
+  background: #fff;
+  border-radius: 14px;
+}
+.vh-pkg .inclist.inc-kort .ic2 {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--red, #c8102e);
+  color: #fff;
+}
+.vh-pkg .inclist.inc-kort .ii b {
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+@media (max-width: 900px) {
+  .vh-pkg .inclist.inc-kort {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .vh-pkg .inclist.inc-kort {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .vh-pkg .inclist.inc-kort .ii {
+    padding: 16px 10px 14px;
+  }
+  .vh-pkg .inclist.inc-kort .ii:last-child {
+    grid-column: 1 / -1;
+  }
+  .vh-pkg .incwrap .ih h2 {
+    font-size: 19px;
+  }
+}
+
+/* Fiche-popup gecentreerd: zonder vaste kolom kromp het raster en schoof de kaart naar links. */
+.oi-laag.oi-fiche {
+  grid-template-columns: min(860px, 100%);
+  justify-content: center;
+}
+.oi-kern b {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 700px) {
+  .oi-laag.oi-fiche {
+    grid-template-columns: 100%;
+  }
+}
+
+/*
+  Toestelrij in "Uw pakket": foto eerst, afgerond, dan het aantal als rustig
+  donker label (07-12-2026). Het rode vierkant vóór de foto trok de aandacht
+  weg van het toestel zelf.
+*/
+.vh-pkg .dev img {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: #f2f0ed;
+}
+.vh-pkg .dev .dq {
+  width: auto;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 99px;
+  background: #141414;
+  color: #fff;
+  font-size: 13px;
+}
+@media (max-width: 600px) {
+  .vh-pkg .dev {
+    grid-template-columns: 48px auto minmax(0, 1fr) auto;
+  }
+  .vh-pkg .dev img {
+    width: 48px;
+    height: 48px;
+  }
+  .vh-pkg .dev .dq {
+    width: auto;
+    height: 24px;
+  }
+}
+
+/* De praktijkvoorbeelden hadden een eigen, warmere grijstint (#f4f2ef) dan de
+   pagina: een zichtbare naad tussen twee secties. Nu dezelfde achtergrond. */
+.vh-pkg .dv {
+  background: transparent;
+}
+
+/*
+  "Waarom een pakket werkt", licht (07-12-2026): witte kaart, drie pijlers met
+  het toestel dat ze invult, en de vier cijfers als één effen donkerrode balk
+  — zonder doorzichtige glaskaartjes. Overschrijft de oude .rb-opmaak niet:
+  het blok gebruikt eigen klassen.
+*/
+.vh-pkg .waarom .wp {
+  background: #fff;
+  border-radius: 20px;
+  padding: 32px 30px 30px;
+}
+.vh-pkg .wp-kop {
+  margin-bottom: 22px;
+}
+.vh-pkg .wp-chip {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 8px;
+}
+.vh-pkg .wp-kop h2 {
+  font-family: var(--fd);
+  font-weight: 700;
+  font-size: clamp(21px, 2.2vw, 28px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-wrap: balance;
+}
+.vh-pkg .wp-pijlers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.vh-pkg .wp-p {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: var(--page, #f1efef);
+  border-radius: 14px;
+  padding: 14px;
+}
+.vh-pkg .wp-p img {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #e9e6e3;
+}
+.vh-pkg .wp-n {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--red);
+}
+.vh-pkg .wp-p h3 {
+  font-family: var(--fd);
+  font-weight: 700;
+  font-size: 16px;
+  margin: 2px 0 4px;
+}
+.vh-pkg .wp-p p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--txt-mid);
+}
+.vh-pkg .wp-cijfers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 12px;
+  background: var(--maroon-d, #5c0d12);
+  border-radius: 14px;
+  color: #fff;
+}
+.vh-pkg .wp-cijfers > div {
+  padding: 16px 18px;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+.vh-pkg .wp-cijfers > div:first-child {
+  border-left: 0;
+}
+.vh-pkg .wp-cijfers b {
+  display: block;
+  font-family: var(--fd);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+}
+.vh-pkg .wp-cijfers span {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.72);
+}
+@media (max-width: 900px) {
+  .vh-pkg .wp-pijlers {
+    grid-template-columns: 1fr;
+  }
+  .vh-pkg .wp-cijfers {
+    grid-template-columns: 1fr 1fr;
+  }
+  .vh-pkg .wp-cijfers > div:nth-child(3) {
+    border-left: 0;
+  }
+  .vh-pkg .wp-cijfers > div:nth-child(n + 3) {
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+}
+@media (max-width: 560px) {
+  .vh-pkg .waarom .wp {
+    padding: 22px 16px 16px;
+  }
+  .vh-pkg .wp-p img {
+    width: 54px;
+    height: 54px;
+  }
+  .vh-pkg .wp-cijfers > div {
+    padding: 14px;
+  }
+  .vh-pkg .wp-cijfers b {
+    font-size: 19px;
+  }
+}
+/* Gsm: drie pijlers naast elkaar, foto boven de titel, zonder uitlegzin. */
+@media (max-width: 560px) {
+  .vh-pkg .wp-pijlers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .vh-pkg .wp-p {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    padding: 12px 8px;
+  }
+  .vh-pkg .wp-p img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .vh-pkg .wp-p p {
+    display: none;
+  }
+  .vh-pkg .wp-p h3 {
+    font-size: 13.5px;
+    margin: 0;
+  }
+}
+
+/*
+  Geen footer op gsm op de pakketpagina (07-12-2026, op vraag): onderaan wil
+  de klant boeken, niet door twintig links scrollen. De vaste boekbalk blijft;
+  extra ruimte onderaan zodat hij de laatste sectie niet afdekt.
+*/
+@media (max-width: 600px) {
+  .vh-pkg footer.site {
+    display: none;
+  }
+  .vh-pkg {
+    padding-bottom: 96px;
+  }
+}
+
+/*
+  "Waarom een pakket werkt", tweede versie (07-12-2026, "geen fan"): de foto
+  is de held. Drie kaarten met een grote toestelfoto, titel en één korte zin;
+  de cijfers als rustige rij met rode getallen in plaats van een donkerrode
+  balk. Overschrijft de eerste versie hierboven.
+*/
+.vh-pkg .wp-kop {
+  text-align: center;
+  margin-bottom: 26px;
+}
+.vh-pkg .wp-pijlers {
+  gap: 16px;
+}
+.vh-pkg .wp-p {
+  display: block;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  text-align: center;
+}
+.vh-pkg .wp-p img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  object-fit: cover;
+  margin-bottom: 14px;
+}
+.vh-pkg .wp-p h3 {
+  font-size: 18px;
+  margin: 0 0 4px;
+}
+.vh-pkg .wp-p p {
+  font-size: 14px;
+  color: var(--txt-mid);
+}
+.vh-pkg .wp-cijfers {
+  margin-top: 28px;
+  background: none;
+  border-radius: 0;
+  color: inherit;
+  border-top: 1px solid var(--line);
+}
+.vh-pkg .wp-cijfers > div {
+  padding: 20px 12px 4px;
+  border-left: 0;
+  text-align: center;
+}
+.vh-pkg .wp-cijfers > div:nth-child(n) {
+  border-top: 0;
+}
+.vh-pkg .wp-cijfers b {
+  color: var(--red);
+  font-size: 26px;
+}
+.vh-pkg .wp-cijfers span {
+  color: var(--txt-mid);
+  font-size: 12.5px;
+}
+@media (max-width: 900px) {
+  .vh-pkg .wp-pijlers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .vh-pkg .wp-pijlers {
+    gap: 8px;
+  }
+  .vh-pkg .wp-p img {
+    border-radius: 12px;
+    margin-bottom: 8px;
+    aspect-ratio: 1;
+  }
+  .vh-pkg .wp-p h3 {
+    font-size: 13.5px;
+  }
+  .vh-pkg .wp-p p {
+    display: none;
+  }
+  .vh-pkg .wp-cijfers {
+    margin-top: 18px;
+  }
+  .vh-pkg .wp-cijfers > div {
+    padding: 14px 6px 4px;
+  }
+  .vh-pkg .wp-cijfers b {
+    font-size: 21px;
+  }
+}
+
+/* Praktijkvoorbeelden in hetzelfde raster en ritme als de rest van de pagina:
+   eigen shell (1260px, 28px) en 72px boven/onder lieten het blok verspringen. */
+.vh-pkg .dv {
+  padding: 8px 0 40px;
+}
+.vh-pkg .dv > .shell {
+  max-width: calc(var(--wrap) + 56px);
+  padding: 0 24px;
+}
+.vh-pkg .dv .dv-head h2 {
+  font-size: clamp(24px, 2.6vw, 34px);
+  margin-top: 0;
+}
+@media (max-width: 600px) {
+  .vh-pkg .dv {
+    padding: 0 0 28px;
+  }
+  .vh-pkg .dv > .shell {
+    padding: 0 16px;
+  }
+}
+
+/*
+  Eén prijsblok i.p.v. twee betaalrijen (07-12-2026, nieuwe flow): de
+  betaalkeuze staat pas in de laatste stap van de boeking. Hier de totale
+  pakketprijs, het online-voordeel als argument, en één knop.
+*/
+.vh-pkg .pinfo .pprijs {
+  margin-top: 26px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.vh-pkg .pprijs-l {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--txt-mid);
+}
+.vh-pkg .pprijs-b {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--fd);
+  font-size: 46px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  color: var(--txt);
+}
+.vh-pkg .pprijs-online {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ok, #12a558);
+}
+.vh-pkg .pprijs-online .plbl {
+  margin: 0;
+}
+.vh-pkg .pprijs-ook {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--txt-mid);
+}
+.vh-pkg .pinfo .jump .btn.pboek {
+  width: 100%;
+  justify-content: center;
+  min-height: 54px;
+  font-size: 16.5px;
+}
+.vh-pkg .pgeen {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--txt-dim);
+}
+@media (max-width: 600px) {
+  .vh-pkg .pprijs-b {
+    font-size: 38px;
+  }
+}
+
+/* Boeking zonder zijkolom (07-12-2026): één gecentreerde kolom. */
+.vh-book .mgrid.zonder-sum {
+  grid-template-columns: minmax(0, 780px);
+  justify-content: center;
+}
+.vh-book .vstappen .wrap {
+  max-width: 780px;
+}
+
+/*
+  Stap Betaling (07-12-2026): twee keuzerijen met hun eigen bedrag, een
+  besteloverzicht en een duidelijk akkoordvak, alles in één kaart.
+*/
+.vh-book .bopts {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+.vh-book .bopt {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 4px 14px;
+  align-items: start;
+  width: 100%;
+  text-align: left;
+  font-family: var(--fb);
+  background: #fff;
+  border: 1.5px solid var(--line-2, #dedad6);
+  border-radius: 14px;
+  padding: 16px 18px;
+  cursor: pointer;
+  color: var(--txt);
+  transition: border-color 0.15s, background 0.15s;
+}
+.vh-book .bopt:hover {
+  border-color: #141414;
+}
+.vh-book .bopt.on {
+  border: 2px solid var(--ok, #12a558);
+  padding: 15.5px 17.5px;
+  background: rgba(18, 165, 88, 0.04);
+}
+.vh-book .bradio {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border-radius: 50%;
+  border: 2px solid #c9c5c1;
+  background: #fff;
+}
+.vh-book .bopt.on .bradio {
+  border: 6px solid var(--ok, #12a558);
+}
+.vh-book .bopt-t {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.vh-book .bopt-t b {
+  font-size: 16px;
+  font-weight: 700;
+}
+.vh-book .bopt-t small {
+  font-size: 13px;
+  color: var(--txt-mid);
+}
+.vh-book .bopt-groen {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ok, #12a558);
+}
+.vh-book .bopt-p {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  white-space: nowrap;
+}
+.vh-book .bopt-p s {
+  font-size: 13px;
+  color: var(--txt-dim);
+}
+.vh-book .bopt-p b {
+  font-family: var(--fd);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.vh-book .bopt-split {
+  grid-column: 2 / 4;
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  color: var(--txt-mid);
+}
+.vh-book .bopt-split > span {
+  display: flex;
+  justify-content: space-between;
+}
+.vh-book .bopt-split b {
+  color: var(--txt);
+  font-weight: 700;
+}
+.vh-book .boverz {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.vh-book .boverz h3 {
+  font-family: var(--fd);
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+.vh-book .brij {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 0;
+  font-size: 14px;
+  color: var(--txt-mid);
+}
+.vh-book .brij b {
+  color: var(--txt);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.vh-book .brij .groen,
+.vh-book .brij.groen,
+.vh-book .brij.groen b {
+  color: var(--ok, #12a558);
+}
+.vh-book .brij.btot {
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  color: var(--txt);
+  font-weight: 600;
+}
+.vh-book .brij.bnu {
+  font-size: 16px;
+  color: var(--txt);
+  font-weight: 700;
+}
+.vh-book .brij.bnu b {
+  font-family: var(--fd);
+  font-size: 24px;
+  font-weight: 800;
+}
+.vh-book .bakkoord {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 20px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--line-2, #dedad6);
+  border-radius: 12px;
+  background: #faf9f8;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--txt);
+}
+.vh-book .bakkoord.on {
+  border-color: var(--ok, #12a558);
+  background: rgba(18, 165, 88, 0.05);
+}
+.vh-book .bakkoord input {
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  flex-shrink: 0;
+  accent-color: var(--ok, #12a558);
+}
+.vh-book .bakkoord a {
+  color: var(--txt);
+  font-weight: 600;
+  text-decoration: underline;
+}
+.vh-book .bveilig {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--txt-dim);
+}
+@media (max-width: 600px) {
+  .vh-book .bopt {
+    padding: 14px;
+    gap: 4px 10px;
+  }
+  .vh-book .bopt.on {
+    padding: 13.5px;
+  }
+  .vh-book .bopt-p b {
+    font-size: 19px;
+  }
+}
+/* Het label "Bespaar € 60" naast het online bedrag: hetzelfde groene labeltje als voorheen in de betaalrij. */
+.vh-pkg .pprijs-online .plbl {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--ok);
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+/*
+  Stappenbalk (07-12-2026): vier stappen op één doorlopende rail die rood
+  volloopt tot de huidige stap. Vervangt de losse grijze streepjes.
+*/
+.vh-book .mgrid.zonder-sum {
+  grid-template-columns: minmax(0, 1000px);
+}
+.vh-book .vstappen .wrap {
+  max-width: 1000px;
+}
+.vh-book .vstappen ol {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  padding-top: 8px;
+}
+.vh-book .vstappen li {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+.vh-book .vstappen li:not(:last-child)::after {
+  display: none;
+}
+.vh-book .vstappen li.vrail {
+  position: absolute;
+  z-index: 0;
+  top: 23px; /* midden van de cirkel: 8px padding + 15px */
+  left: 12.5%;
+  right: 12.5%;
+  height: 6px;
+  border-radius: 99px;
+  background: #e4e0dc;
+  overflow: hidden;
+  display: block;
+}
+.vh-book .vstappen li.vrail i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--vol, 0%);
+  border-radius: inherit;
+  background: linear-gradient(90deg, #b5121b, var(--red, #e01e26));
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.vh-book .vstappen button,
+.vh-book .vstappen .vsi {
+  flex-direction: column;
+  gap: 8px;
+  background: none;
+}
+.vh-book .vstappen .vsn {
+  width: 30px;
+  height: 30px;
+  background: #fff;
+  border: 2px solid #e4e0dc;
+  box-shadow: 0 0 0 5px var(--bg, #f1efed);
+}
+.vh-book .vstappen li.klaar .vsn,
+.vh-book .vstappen li.nu .vsn {
+  background: var(--red, #e01e26);
+  border-color: var(--red, #e01e26);
+  color: #fff;
+}
+.vh-book .vstappen li.nu .vsn {
+  box-shadow: 0 0 0 5px var(--bg, #f1efed), 0 0 0 9px rgba(224, 30, 38, 0.18);
+}
+.vh-book .vstappen .vsl {
+  font-size: 13.5px;
+}
+@media (max-width: 600px) {
+  .vh-book .vstappen li.vrail {
+    top: 21px;
+    height: 5px;
+  }
+  .vh-book .vstappen .vsn {
+    width: 26px;
+    height: 26px;
+  }
+  .vh-book .vstappen li:not(.nu) .vsl {
+    display: block;
+    font-size: 11px;
+    color: var(--txt-dim);
+  }
+  .vh-book .vstappen li.nu .vsl {
+    font-size: 11.5px;
+  }
+  .vh-book .vstappen .vsmob {
+    display: none;
+  }
+}
+/*
+  De rail rekent in procenten van de lijst; met de zijpadding van .wrap
+  erin vielen de cirkels niet op zijn uiteinden. Padding daarom op de nav.
+  Alle vier labels blijven zichtbaar, ook op gsm, en de stappen hangen
+  bovenaan uit zodat een stap zonder label niet zakt.
+*/
+.vh-book .vstappen {
+  padding-left: var(--pad, 20px);
+  padding-right: var(--pad, 20px);
+}
+.vh-book .vstappen ol.wrap {
+  padding-left: 0;
+  padding-right: 0;
+  align-items: start;
+}
+.vh-book .vstappen li .vsl,
+.vh-book .vstappen li:not(.nu) .vsl {
+  display: block;
+}
+@media (max-width: 900px) {
+  .vh-book .vstappen .vsmob {
+    display: none;
+  }
+  .vh-book .vstappen .vsl {
+    font-size: 12px;
+  }
+  .vh-book .vstappen li.vrail {
+    top: 21px;
+    height: 5px;
+  }
+}
+/* Wat lucht tussen de header en de stappenbalk op desktop. */
+@media (min-width: 901px) {
+  .vh-book .vstappen {
+    margin-top: 172px;
+  }
+}
+
+/*
+  Prijskaart als calculatorresultaat (07-12-2026): status, kop, drie tegels,
+  wat inbegrepen is, één prijs, één knop, pakket per e-mail.
+*/
+.vh-pkg .pk-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 13.5px;
+}
+.vh-pkg .pk-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ok, #12a558);
+  font-weight: 600;
+}
+.vh-pkg .pk-aanpas {
+  color: var(--txt-mid);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.vh-pkg .pk-aanpas:hover {
+  color: var(--txt);
+}
+.vh-pkg .pinfo h1.pk-kop {
+  font-size: clamp(26px, 2.6vw, 34px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.vh-pkg .pk-sub {
+  margin: 6px 0 18px;
+  color: var(--txt-mid);
+  font-size: 15px;
+}
+.vh-pkg .pk-tegels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.vh-pkg .pk-tegels > div {
+  background: #f6f4f2;
+  border-radius: 14px;
+  padding: 14px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.vh-pkg .pk-tegels b {
+  font-family: var(--fd);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--txt);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.vh-pkg .pk-tegels small {
+  font-size: 12.5px;
+  color: var(--txt-mid);
+}
+.vh-pkg .pk-blok {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.vh-pkg .pk-blok h2 {
+  font-family: var(--fd);
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+.vh-pkg .pk-aantal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 0 0 12px;
+}
+.vh-pkg .pk-aantal b {
+  font-family: var(--fd);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.vh-pkg .pk-aantal span {
+  font-size: 14px;
+  color: var(--txt-mid);
+}
+.vh-pkg .pk-inc {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.vh-pkg .pk-inc li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14.5px;
+  color: var(--txt);
+}
+.vh-pkg .pk-inc li svg {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  padding: 4px;
+  border-radius: 50%;
+  background: rgba(18, 165, 88, 0.12);
+  color: var(--ok, #12a558);
+}
+.vh-pkg .pinfo .pprijs {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.vh-pkg .pprijs-rij {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.vh-pkg .pprijs-rij s {
+  font-family: var(--fd);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--txt-dim);
+}
+.vh-pkg .pprijs-online {
+  color: var(--ok, #12a558);
+  font-weight: 600;
+}
+.vh-pkg .pinfo .pboek {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.vh-pkg .pk-mail {
+  margin-top: 12px;
+  text-align: center;
+}
+.vh-pkg .pk-mail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  font: inherit;
+  font-size: 14px;
+  color: var(--txt);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.vh-pkg .pk-mail-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.vh-pkg .pk-mail-form input[type="email"] {
+  flex: 1 1 200px;
+  min-width: 0;
+  height: 46px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line-2, #dedad6);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 16px;
+}
+.vh-pkg .pk-mail-form .btn {
+  height: 46px;
+  padding: 0 20px;
+}
+.vh-pkg .pk-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.vh-pkg .pk-mail-ok,
+.vh-pkg .pk-mail-fout {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  width: 100%;
+}
+.vh-pkg .pk-mail-ok {
+  color: var(--ok, #12a558);
+  font-weight: 600;
+}
+.vh-pkg .pk-mail-fout {
+  color: var(--red, #e01e26);
+}
+@media (max-width: 600px) {
+  .vh-pkg .pk-tegels {
+    gap: 6px;
+  }
+  .vh-pkg .pk-tegels > div {
+    padding: 11px 10px 10px;
+  }
+  .vh-pkg .pk-tegels b {
+    font-size: 16px;
+  }
+  .vh-pkg .pk-tegels small {
+    font-size: 11.5px;
+  }
+}
+@media (max-width: 600px) {
+  .vh-pkg .pk-top {
+    font-size: 12.5px;
+  }
+  .vh-pkg .pk-top > * {
+    white-space: nowrap;
+  }
+  .vh-pkg .pk-mail-form .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+/* Prijs eerst, doorgestreepte erachter; de betaalwijzen klein eronder (07-12-2026). */
+.vh-pkg .pinfo h1.pk-kop {
+  margin-bottom: 16px;
+}
+.vh-pkg .pk-aantal {
+  margin-bottom: 10px;
+}
+.vh-pkg .pprijs-rij s {
+  font-size: 18px;
+}
+.vh-pkg .pk-betaal {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.vh-pkg .pk-betaal li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--txt-mid);
+}
+.vh-pkg .pk-betaal li svg {
+  flex-shrink: 0;
+  color: var(--txt-dim);
+}
+.vh-pkg .pk-betaal li.groen {
+  color: var(--ok, #12a558);
+  font-weight: 600;
+}
+.vh-pkg .pk-betaal li.groen svg {
+  color: var(--ok, #12a558);
+}
+/* Kleine icoontjes in de drie tegels; toestellen als eerste, rustige regel. */
+.vh-pkg .pk-tegels .pk-ico {
+  color: var(--red, #e01e26);
+  margin-bottom: 6px;
+}
+.vh-pkg .pk-blok {
+  margin-top: 16px;
+  padding-top: 16px;
+}
+.vh-pkg .pk-inc li.pk-toestellen svg {
+  background: rgba(224, 30, 38, 0.1);
+  color: var(--red, #e01e26);
+}
+.vh-pkg .pk-toestellen > span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+}
+.vh-pkg .pk-toestellen b {
+  font-weight: 700;
+}
+.vh-pkg .pk-toestellen small {
+  font-size: 13px;
+  color: var(--txt-mid);
+}
+/*
+  Tegels: droogtijd en oppervlakte zo smal als hun inhoud, de toepassing
+  krijgt de rest — "Chape + pleister" past zo op één regel, ook op gsm.
+*/
+.vh-pkg .pk-tegels {
+  grid-template-columns: auto auto minmax(0, 1fr);
+}
+.vh-pkg .pk-tegels > div {
+  padding: 12px 14px 11px;
+}
+.vh-pkg .pk-tegels b {
+  font-size: 17px;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.vh-pkg .pk-tegels small {
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .vh-pkg .pk-tegels > div {
+    padding: 10px 10px 9px;
+  }
+  .vh-pkg .pk-tegels b {
+    font-size: 14.5px;
+  }
+  .vh-pkg .pk-tegels .pk-ico {
+    width: 16px;
+    height: 16px;
+    margin-bottom: 4px;
+  }
+}
+@media (max-width: 600px) {
+  .vh-pkg .pk-tegels {
+    gap: 6px;
+  }
+  .vh-pkg .pk-tegels > div {
+    padding: 10px 9px 9px;
+  }
+  .vh-pkg .pk-tegels b {
+    font-size: 13.5px;
+  }
+  .vh-pkg .pk-tegels small {
+    font-size: 11px;
+  }
+}
+/* "Uw pakket": één zin uitleg onder de kop, en per toestel een tweede regel. */
+.vh-pkg .dev-intro {
+  margin: -4px 0 12px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--txt-mid);
+  max-width: 640px;
+}
+.vh-pkg .dev .dn small {
+  display: block;
+}
