@@ -14,7 +14,7 @@
 // Relatief geïmporteerd, niet via `@/`: de serverless functies in /api draaien
 // buiten de Vite-alias en gebruiken dezelfde rekenregels.
 import {
-  alleenCalculatorPakketten, findCalcPackage, findPackage, getPackageById, type Package, type WorkType,
+  alleenCalculatorPakketten, findCalcPackageNaarBoven, findPackage, getPackageById, type Package, type WorkType,
 } from "../data/packages.js";
 import { WEEKS, type DeviceKey } from "../data/verhuur.js";
 import type { PackageConfig, PackageItem } from "./verhuur.js";
@@ -62,7 +62,7 @@ export function packageFor(c: PackageConfig): Package | null {
     zelf is verwarmd als er géén kachels bij moeten.
   */
   if (alleenCalculatorPakketten() && soort !== "waterschade") {
-    return findCalcPackage(
+    return findCalcPackageNaarBoven(
       sqm,
       soort,
       soort === "pleister" ? null : Number(c.cd),

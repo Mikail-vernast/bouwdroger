@@ -32,7 +32,8 @@ import { droogtermijnen, termijnZonderDikte } from "../lib/droogtijden";
 import { simResultaat, type SimAnswers } from "../lib/droogSimulator";
 import { bookingSummary, EMPTY_OPTIONS } from "../lib/booking";
 import { packageFor } from "../lib/vastPakket";
-import { configToQuery, parseConfig, SIZE_VALUES, CD_VALUES, PD_VALUES } from "../lib/verhuur";
+import { configToQuery, parseConfig, SIZE_VALUES, CD_VALUES, PD_VALUES, DEFAULT_CD, DEFAULT_PD } from "../lib/verhuur";
+import { getPackageById } from "../data/packages";
 
 const BASIS: SimAnswers = {
   woning: "rijwoning", verdiepingen: 2, dak: "zadeldak", size: "140",
@@ -92,5 +93,49 @@ describe("alleen calculator-pakketten (geen vaste)", () => {
     // dikker drogen duurt nooit korter
     for (let i = 1; i < chape.length; i++) expect(chape[i].max).toBeGreaterThanOrEqual(chape[i - 1].max);
     expect(termijnZonderDikte("beide")).not.toBeNull();
+  });
+
+  it("de simulator komt voor elke woning op het juiste calculator-pakket", () => {
+    let getest = 0, maatwerk = 0;
+    const cds = [...CD_VALUES, "onbekend"], pds = [...PD_VALUES, "onbekend"];
+    for (const size of SIZE_VALUES)
+      for (const verwarmt of [true, false])
+        for (const wat of ["chape", "pleister", "beide"] as const)
+          for (const cd of wat === "pleister" ? [DEFAULT_CD] : cds)
+            for (const pd of wat === "chape" ? [DEFAULT_PD] : pds) {
+              const r = simResultaat({ ...BASIS, size, wat, cd, pd, verwarmt });
+              const cdW = Number(CD_VALUES.includes(cd) ? cd : DEFAULT_CD);
+              const pdW = Number(PD_VALUES.includes(pd) ? pd : DEFAULT_PD);
+              const label = `${size} m² ${wat} c${cd} p${pd} ${verwarmt ? "verwarmd" : "koud"}`;
+              if (wat === "beide" && pdW > 3) {
+                // pleister boven 3 cm samen met chape: geen pakket, dus maatwerk
+                expect(r, label).toBeNull();
+                maatwerk++;
+                continue;
+              }
+              expect(r, label).not.toBeNull();
+              const p = getPackageById(r!.config.pkg ?? "");
+              expect(p?.source, label).toBe("calc");
+              expect(p!.sqm, label).toBe(Number(size));
+              expect(p!.workType, label).toBe(wat);
+              expect(p!.heated, label).toBe(verwarmt);
+              if (wat === "chape") expect(p!.chapeCm, label).toBe(cdW);
+              if (wat === "pleister") expect(p!.pleisterCm, label).toBe(pdW);
+              if (wat === "beide") {
+                // naar boven afgerond, op de eerstvolgende hele cm (chape minstens 4)
+                expect(p!.chapeCm, label).toBe(Math.max(4, Math.ceil(cdW)));
+                expect(p!.pleisterCm, label).toBe(Math.max(1, Math.ceil(pdW)));
+              }
+              expect(r!.dagen, label).toBe(p!.rentalDays);
+              expect(r!.prijs, label).toBe(p!.totalPrice);
+              expect(r!.items.reduce((n, it) => n + it.q, 0), label).toBe(p!.equipment.reduce((n, e) => n + e.count, 0));
+              getest++;
+            }
+    expect(getest).toBeGreaterThan(3900);
+    expect(maatwerk).toBeGreaterThan(0);
+  });
+
+  it("regenwater in de ruwbouw (waterschade) wordt maatwerk in de simulator, geen pakket van € 0", () => {
+    expect(simResultaat({ ...BASIS, wat: "waterschade" })).toBeNull();
   });
 });

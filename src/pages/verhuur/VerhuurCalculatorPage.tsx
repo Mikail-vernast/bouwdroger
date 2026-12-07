@@ -383,6 +383,16 @@ const VerhuurCalculatorPage = () => {
     };
     // An active calculator package for this house wins over the fixed one.
     const config = metCalcPakket(vast, next.heat !== "nee");
+    /*
+      Zonder vaste pakketten heeft niet elke combinatie een pakket (pleister boven
+      3 cm samen met chape). Dan het maatwerkpaneel, niet een pakketpagina die
+      meteen terugstuurt naar de eerste vraag.
+    */
+    if (WATERSCHADE_OP_AANVRAAG && !config.pkg) {
+      setAnswers({ ...next, size: "custom" });
+      setPos(1);
+      return;
+    }
     navigate(`${lp("/verhuur/pakket")}?${configToQuery(config)}`);
   };
 
