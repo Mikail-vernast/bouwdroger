@@ -1224,8 +1224,13 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                     droogplan, in hetzelfde grijze vak als de stroomvraag. Een apart
                     scherm buiten de simulator voelde als een andere site.
                   */}
-                  <h2>{t.pcVulIn}</h2>
+                  {/*
+                    Geen kop erboven en geen uitlegzin eronder (07-12-2026, op
+                    vraag): het vak zegt het zelf, zoals bij de stroomvraag. Een
+                    gekozen plaats (klik of Enter) start meteen het droogplan.
+                  */}
                   <div className="ds-kaart ds-stroom ds-pcstap">
+                    <div className="ds-dikte-kop">{t.pcVulIn}</div>
                     <div className="ds-pc-veld">
                       <LeverplaatsZoeker
                         waarde={plaats}
@@ -1233,11 +1238,18 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                         onLand={() => {}}
                         onKies={setPlaats}
                         landKeuze={false}
+                        placeholder={t.pcVoorbeeld}
+                        onGekozen={(p) => {
+                          const z = zoneVoor(p.land, p.postcode);
+                          if (!z) return;
+                          setZone(z);
+                          naar(4, true);
+                        }}
                       />
                     </div>
-                    <p className="ds-pc-uitslag" role="status">
-                      {pcProef && pcTarief === null ? t.pcOpMaat : t.pcWerfSub}
-                    </p>
+                    {pcProef && pcTarief === null && (
+                      <p className="ds-pc-uitslag" role="status">{t.pcOpMaat}</p>
+                    )}
                   </div>
                 </>
               )}

@@ -83,6 +83,8 @@ interface Props {
     "2830" herkend wordt, en dan springt het scherm weg onder je vingers.
   */
   onGekozen?: (plaats: Plaats) => void;
+  /** Eigen voorbeeld in het veld; de simulator toont een kort "bv. 2300". */
+  placeholder?: string;
 }
 
 /**
@@ -94,7 +96,7 @@ interface Props {
  * plaatsen als Mechelen en Hasselt bestaan in België én Nederland, en een
  * verkeerde gok rekent een verkeerd transporttarief aan.
  */
-const LeverplaatsZoeker = ({ waarde, land, onLand, onKies, landKeuze = true, onGekozen }: Props) => {
+const LeverplaatsZoeker = ({ waarde, land, onLand, onKies, landKeuze = true, onGekozen, placeholder }: Props) => {
   const t = useCopy(COPY);
   const id = useId();
   const [tekst, setTekst] = useState(() => (waarde ? plaatsLabel(waarde) : ""));
@@ -213,7 +215,7 @@ const LeverplaatsZoeker = ({ waarde, land, onLand, onKies, landKeuze = true, onG
           aria-autocomplete="list"
           aria-activedescendant={toonLijst && suggesties[actief] ? `${lijstId}-${actief}` : undefined}
           autoComplete="off"
-          placeholder={t.placeholder[land]}
+          placeholder={placeholder ?? t.placeholder[land]}
           value={tekst}
           onFocus={() => {
             laadLijst().then(setLijst);
