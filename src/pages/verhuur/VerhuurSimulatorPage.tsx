@@ -848,7 +848,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
             crawlers, alleen niet meer zichtbaar — de kaart draagt de kop.
           */}
           <div className="ds-pc-foto" aria-hidden="true">
-            <img src="/vernast/dienst-vochtmeting-voorbeeld.webp" alt="" width={1536} height={1024} decoding="async" fetchPriority="high" />
+            <img src="/vernast/dienst-installatie-voorbeeld.webp" alt="" width={1536} height={1024} decoding="async" fetchPriority="high" />
           </div>
           <div className="ds-pc-zij">
             <h1>{t.pcH1}</h1>
@@ -1204,9 +1204,8 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                     droogplan, in hetzelfde grijze vak als de stroomvraag. Een apart
                     scherm buiten de simulator voelde als een andere site.
                   */}
-                  <h2>{t.pcWerfKop}</h2>
+                  <h2>{t.pcVulIn}</h2>
                   <div className="ds-kaart ds-stroom ds-pcstap">
-                    <div className="ds-dikte-kop">{t.pcVulIn}</div>
                     <div className="ds-pc-veld">
                       <LeverplaatsZoeker
                         waarde={plaats}
@@ -1340,20 +1339,27 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                   <div className="ds-plan-teller">
                     <b>{Math.max(1, dagNu)}</b>
                     <small>{t.planDagen}</small>
-                    <ul className="ds-plan-chips">
-                      {planToestellen
-                        .filter((it) => it.nu > 0)
-                        .map((it) => (
-                          <li key={it.k}>
-                            <i>{it.nu}×</i> {t.toestelKort[it.k]}
-                          </li>
-                        ))}
-                    </ul>
                   </div>
-                  <div className="ds-plan-onder">
-                    <b className="ds-plan-titel">{t.planToestellenKop(geplaatstNu || aantalToestellen)}</b>
-                    <small className="ds-plan-sub">{t.planToestellenSub}</small>
-                  </div>
+                  {/*
+                    De toestellen onder elkaar, als een rekensom met een totaal
+                    (07-12-2026, op vraag): een rij chips las als losse labels,
+                    niet als "zoveel van dit plus zoveel van dat". De rijen komen
+                    nog altijd op in het tempo waarin de film ze plaatst.
+                  */}
+                  <ul className="ds-plan-lijst">
+                    {planToestellen
+                      .filter((it) => it.nu > 0)
+                      .map((it) => (
+                        <li key={it.k}>
+                          <span>{t.toestelKort[it.k]}</span>
+                          <b>{it.nu}×</b>
+                        </li>
+                      ))}
+                    <li className="ds-plan-totaal">
+                      <span>{t.planTotaal}</span>
+                      <b>{t.toestelTel(geplaatstNu || aantalToestellen)}</b>
+                    </li>
+                  </ul>
                   {/*
                     Zolang de film loopt staat er "uw pakket wordt gecalculeerd"
                     met een balk; is hij uit, dan komt daar de knop. Het scherm
@@ -1553,32 +1559,11 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                   })}
                 </div>
               )}
-              {stap === 4 && lagen > 1 && (
-                <div className="ds-tabs" role="tablist" aria-label={t.verdieping}>
-                  {Array.from({ length: lagen }, (_, v) => {
-                    const n = perLaag[v] ?? 0;
-                    return (
-                      <button
-                        key={v}
-                        type="button"
-                        role="tab"
-                        aria-selected={!filmKlaar && toonVerd === v}
-                        className={!filmKlaar && toonVerd === v ? "on" : undefined}
-                        onClick={() => {
-                          setActief(v);
-                          setHandmatig(true);
-                          setFilmKlaar(false);
-                          // Een tweede klik op dezelfde verdieping speelt haar film opnieuw.
-                          setRonde((r) => r + 1);
-                        }}
-                      >
-                        {verdiepingNaam(v, lagen, dak, taal)}
-                        <small>{t.toestelTel(n)}</small>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
+              {/*
+                Geen verdiepingstabs meer op het droogplan (07-12-2026, op vraag):
+                "Gelijkvloers · 4 toestellen" herhaalde wat de lijst in de kaart
+                al optelt, en lag over de tekening.
+              */}
               {/*
                 Geen bedrag op het droogplan (keuze Brent, 04-12-2026). Het plan
                 zegt wat er komt en hoe lang het duurt; de prijs hoort op de

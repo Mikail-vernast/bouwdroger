@@ -2325,6 +2325,16 @@
 .ds-plan-chips i{font-style:normal;font-weight:800;color:var(--ok)}
 @keyframes ds-chip{from{opacity:0;transform:translateY(7px) scale(.92)}to{opacity:1;transform:none}}
 .ds-plan-onder{padding:clamp(12px,2dvh,18px) 18px 0;text-align:center}
+/* De toestellen als rekensom: naam links, aantal rechts, een totaalregel onderaan. */
+.ds-plan-lijst{margin:0;padding:clamp(10px,1.8dvh,16px) 20px 0;list-style:none}
+.ds-plan-lijst li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:7px 0;
+  border-bottom:1px solid rgba(18,82,47,.1);font-size:14px;font-weight:600;color:var(--ink);
+  animation:ds-chip .34s cubic-bezier(.2,1.4,.4,1) both}
+.ds-plan-lijst li b{font-weight:800;color:#12522F;font-variant-numeric:tabular-nums}
+.ds-sim .ds-plan-lijst .ds-plan-totaal{border-bottom:0;border-top:2px solid #12522F;margin-top:2px;padding-top:9px;
+  font-weight:800;animation:none}
+@media (max-width:899px){.ds-plan-lijst{padding:10px 16px 0}.ds-plan-lijst li{padding:5px 0;font-size:13px}}
+@media (prefers-reduced-motion:reduce){.ds-plan-lijst li{animation:none}}
 .ds-plan-titel{display:block;font-size:clamp(16px,2.3dvh,20px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
 .ds-plan-sub{display:block;margin-top:4px;font-size:12px;color:var(--mid)}
 /* De balk zegt dat het scherm zo doorgaat: die sprong mag niet uit het niets
@@ -3959,9 +3969,14 @@
   .ds-pc-foto::after{background:linear-gradient(180deg,transparent 0%,transparent 60%,#6e0010 100%)}
   .ds-pc{padding-top:28vh}
 }
-/* Vochtmeting-foto: bouwdroger links, vakman in het midden — beide links van de overgang. */
-.ds-pc-foto img{object-position:30% 50%!important}
-@media (max-width:899px){.ds-pc-foto img{object-position:45% 35%!important}}
+/*
+  Installatiefoto (07-12-2026, op vraag): de vochtmeting-foto stond met zijn
+  rug naar de kaart, en net zijn meter en de muur verdwenen in de overgang naar
+  het rood. Deze vakman kijkt de bezoeker aan en zit links in beeld; de
+  ventilator mag in de overgang vallen, het gezicht niet.
+*/
+.ds-pc-foto img{object-position:22% 50%!important}
+@media (max-width:899px){.ds-pc-foto img{object-position:30% 40%!important}}
 
 /*
   Foto en kaart raken elkaar niet meer (07-12-2026). Bij 940–1100 px breed lag
@@ -3973,7 +3988,7 @@
 */
 @media (min-width:1180px){
   .ds-pc-foto{width:calc(100vw - max(0px, (100vw - 1340px) / 2) - clamp(28px,6vw,80px) - 520px - 24px)!important}
-  .ds-pc-foto img{object-position:42% 50%!important;
+  .ds-pc-foto img{object-position:30% 50%!important;
     -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 78%,transparent 100%);
     mask-image:linear-gradient(90deg,#000 0%,#000 78%,transparent 100%)}
   .ds-pc-foto::after{background:linear-gradient(90deg,transparent 0%,transparent 76%,rgba(110,0,16,.5) 94%,#6e0010 100%),
@@ -3983,7 +3998,7 @@
   .ds-pc{grid-template-columns:minmax(0,1fr)!important;padding-top:34vh}
   .ds-pc-kaart{grid-column:1!important;justify-self:center}
   .ds-pc-foto{width:100%!important;height:44vh!important;bottom:auto}
-  .ds-pc-foto img{object-position:42% 40%!important;
+  .ds-pc-foto img{object-position:30% 40%!important;
     -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 62%,transparent 100%);
     mask-image:linear-gradient(180deg,#000 0%,#000 62%,transparent 100%)}
   .ds-pc-foto::after{background:linear-gradient(180deg,transparent 0%,transparent 58%,#6e0010 100%)}

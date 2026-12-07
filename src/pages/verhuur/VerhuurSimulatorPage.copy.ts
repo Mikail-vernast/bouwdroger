@@ -81,7 +81,6 @@ export interface SimCopy {
   pcContactPh: string;
   pcGeenVerplichting: string;
   /** De postcodevraag vlak vóór het droogplan. */
-  pcWerfKop: string;
   pcWerfSub: string;
   /** De kop van het postcodevak in de extra stap. */
   pcVulIn: string;
@@ -194,8 +193,7 @@ export interface SimCopy {
     de film ze plaatst (ontwerp 2, keuze Brent, 04-12-2026).
   */
   planDagen: string;
-  planToestellenKop: (n: number) => string;
-  planToestellenSub: string;
+  planTotaal: string;
   planOpenen: string;
   /* stap 4 */
   s4Kop: string;
@@ -345,8 +343,8 @@ export const COPY: Copy<SimCopy> = {
     vraagVan: (nr, totaal) => `Vraag ${nr} van ${totaal}`,
     droogplan: "Droogplan",
     s1Kop: "Welk type woning heeft u?",
-    pcKop: "Hoe snel is uw woning droog?",
-    pcSub: "Sneller droog, sneller thuis. Uw droogpakket in 60 seconden.",
+    pcKop: "Bereken in 1 minuut uw droogplan",
+    pcSub: "Droogtijd, toestellen en prijs in één oogopslag.",
     pcVinkjes: [
       "Transparante prijs, alles inclusief",
       "Levering, installatie en ophaling inbegrepen",
@@ -355,7 +353,6 @@ export const COPY: Copy<SimCopy> = {
     pcPlaatsLabel: "Postcode of gemeente van de werf",
     pcContactLabel: "E-mailadres of telefoonnummer",
     pcContactPh: "Uw e-mailadres of telefoonnummer",
-    pcWerfKop: "Waar ligt uw werf?",
     pcVulIn: "Vul uw postcode in",
     pcStap: "Postcode",
     pcWerfSub: "Laatste vraag: zo rekenen we levering en ophaling meteen mee in uw prijs.",
@@ -364,7 +361,7 @@ export const COPY: Copy<SimCopy> = {
     pcBalkKop: "Gecertificeerde droogexperts",
     pcBalkSub: "100% drooggarantie",
     pcVoet: ["Incl. levering & ophaling", "Vaste prijs", "Drooggarantie"],
-    pcKnop: "Bereken mijn droogpakket",
+    pcKnop: "Start mijn droogplan",
     pcH1: "Uw droogplan in één minuut",
     pcH1Sub: "Een paar vragen over uw woning en u weet welke toestellen u nodig hebt, hoeveel dagen het duurt en wat het kost. Eén vaste prijs, incl. levering & ophaling.",
     pcCijfers: [["2.500+", "Gebouwen gedroogd"], ["100%", "Drooggarantie"], ["24 uur", "Tot aan de levering"]],
@@ -443,8 +440,7 @@ export const COPY: Copy<SimCopy> = {
     planKnop: "Bekijk uw pakket",
     planKnopSub: "Daar ziet u de prijs, de huurduur en de leverdatum.",
     planDagen: "dagen tot droog",
-    planToestellenKop: (n) => `${n} toestellen voor uw werf`,
-    planToestellenSub: "Geleverd, geplaatst en afgesteld — ophaling inbegrepen",
+    planTotaal: "Totaal",
     planOpenen: "Uw pakket wordt gecalculeerd…",
     s4Kop: "Hoe dik is het nat?",
     diktesKop: "Selecteer de dikte van het materiaal",
@@ -592,8 +588,8 @@ export const COPY: Copy<SimCopy> = {
     vraagVan: (nr, totaal) => `Question ${nr} sur ${totaal}`,
     droogplan: "Plan de séchage",
     s1Kop: "Quel type de logement avez-vous ?",
-    pcKop: "En combien de temps votre maison sera-t-elle sèche ?",
-    pcSub: "Plus vite sec, plus vite chez vous. Votre pack de séchage en 60 secondes.",
+    pcKop: "Calculez votre plan de séchage en 1 minute",
+    pcSub: "Durée de séchage, appareils et prix en un coup d'œil.",
     pcVinkjes: [
       "Prix transparent, tout compris",
       "Livraison, installation et enlèvement inclus",
@@ -602,7 +598,6 @@ export const COPY: Copy<SimCopy> = {
     pcPlaatsLabel: "Code postal ou commune du chantier",
     pcContactLabel: "E-mail ou téléphone",
     pcContactPh: "Votre e-mail ou numéro de téléphone",
-    pcWerfKop: "Où se trouve votre chantier ?",
     pcVulIn: "Indiquez votre code postal",
     pcStap: "Code postal",
     pcWerfSub: "Dernière question : ainsi la livraison et l'enlèvement sont directement compris dans votre prix.",
@@ -611,7 +606,7 @@ export const COPY: Copy<SimCopy> = {
     pcBalkKop: "Experts en séchage certifiés",
     pcBalkSub: "Garantie de séchage 100 %",
     pcVoet: ["Livraison et reprise incluses", "Prix fixe", "Garantie de séchage"],
-    pcKnop: "Calculer mon pack de séchage",
+    pcKnop: "Lancer mon plan de séchage",
     pcH1: "Votre plan de séchage en une minute",
     pcH1Sub: "Quelques questions sur votre logement et vous savez quels appareils il vous faut, combien de jours cela prend et ce que cela coûte. Un prix fixe, livraison et reprise comprises.",
     pcCijfers: [["2.500+", "Bâtiments séchés"], ["100 %", "Garantie de séchage"], ["24 h", "Jusqu'à la livraison"]],
@@ -690,8 +685,7 @@ export const COPY: Copy<SimCopy> = {
     planKnop: "Voir votre formule",
     planKnopSub: "Vous y trouvez le prix, la durée de location et la date de livraison.",
     planDagen: "jours jusqu'au séchage",
-    planToestellenKop: (n) => `${n} appareils pour votre chantier`,
-    planToestellenSub: "Livrés, placés et réglés — enlèvement compris",
+    planTotaal: "Total",
     planOpenen: "Votre pack est calculé…",
     s4Kop: "Quelle épaisseur est humide ?",
     diktesKop: "Sélectionnez l'épaisseur du matériau",
@@ -838,8 +832,8 @@ export const COPY: Copy<SimCopy> = {
     vraagVan: (nr, totaal) => `Question ${nr} of ${totaal}`,
     droogplan: "Drying plan",
     s1Kop: "What type of property do you have?",
-    pcKop: "How fast will your home be dry?",
-    pcSub: "Dry sooner, home sooner. Your drying package in 60 seconds.",
+    pcKop: "Get your drying plan in 1 minute",
+    pcSub: "Drying time, equipment and price at a glance.",
     pcVinkjes: [
       "Transparent price, all-inclusive",
       "Delivery, installation and collection included",
@@ -848,7 +842,6 @@ export const COPY: Copy<SimCopy> = {
     pcPlaatsLabel: "Postcode or town of the site",
     pcContactLabel: "Email or phone number",
     pcContactPh: "Your email or phone number",
-    pcWerfKop: "Where is your site?",
     pcVulIn: "Enter your postcode",
     pcStap: "Postcode",
     pcWerfSub: "Last question: that way delivery and collection are included in your price straight away.",
@@ -857,7 +850,7 @@ export const COPY: Copy<SimCopy> = {
     pcBalkKop: "Certified drying experts",
     pcBalkSub: "100% drying guarantee",
     pcVoet: ["Delivery & collection included", "Fixed price", "Drying guarantee"],
-    pcKnop: "Calculate my drying package",
+    pcKnop: "Start my drying plan",
     pcH1: "Your drying plan in one minute",
     pcH1Sub: "A few questions about your home and you know which units you need, how many days it takes and what it costs. One fixed price, delivery and collection included.",
     pcCijfers: [["2,500+", "Buildings dried"], ["100%", "Drying guarantee"], ["24 hours", "Until delivery"]],
@@ -936,8 +929,7 @@ export const COPY: Copy<SimCopy> = {
     planKnop: "View your package",
     planKnopSub: "There you will find the price, the rental period and the delivery date.",
     planDagen: "days until dry",
-    planToestellenKop: (n) => `${n} units for your site`,
-    planToestellenSub: "Delivered, placed and set up — collection included",
+    planTotaal: "Total",
     planOpenen: "Calculating your package…",
     s4Kop: "How thick is the wet layer?",
     diktesKop: "Select the material thickness",
