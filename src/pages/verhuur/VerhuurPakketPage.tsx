@@ -75,16 +75,13 @@ interface PakketCopy {
   installatieOok: string;
   verderPakket: string;
   berekeningKlaar: string;
-  berekeningAanpassen: string;
   idealeKop: string;
-  idealeSub: string;
   totM2: (m2: string) => string;
   oppervlakte: string;
   dagen: (n: number) => string;
   droogtijd: string;
   toepassing: string;
   toepassingNaam: Record<string, string>;
-  inbegrepenKop: string;
   toestellenTotaal: (n: number) => string;
   soort: { drogers: (n: number) => string; ventilatoren: (n: number) => string; kachels: (n: number) => string };
   inbegrepenLijst: string[];
@@ -118,6 +115,9 @@ interface PakketCopy {
   doorgaan: string;
   boek: string;
   uwPakket: string;
+  pakketIntro: (n: number) => string;
+  soortEnkel: Record<"small" | "medium" | "axiaal" | "kachel", string>;
+  doel: Record<"small" | "medium" | "axiaal" | "kachel", string>;
   inbegrepenToestellen: string;
   spxAfvoer: string;
   spxToestellen: string;
@@ -175,16 +175,13 @@ const COPY = {
     installatieOok: "Ook betalen bij installatie mogelijk.",
     verderPakket: "Verder met dit pakket",
     berekeningKlaar: "Berekening voltooid",
-    berekeningAanpassen: "Berekening aanpassen",
     idealeKop: "Uw ideale droogpakket",
-    idealeSub: "Samengesteld op basis van uw project.",
-    totM2: (m2) => `tot ${m2}\u00a0m²`,
+    totM2: (m2) => `${m2}\u00a0m²`,
     oppervlakte: "Oppervlakte",
     dagen: (n) => `${n} dagen`,
-    droogtijd: "Verwachte droogtijd",
+    droogtijd: "Droogtijd",
     toepassing: "Toepassing",
     toepassingNaam: { pleister: "Pleisterwerk", chape: "Chape", beide: "Chape + pleister", waterschade: "Waterschade" },
-    inbegrepenKop: "Inbegrepen in uw pakket",
     toestellenTotaal: (n) => `${n} toestellen`,
     soort: {
       drogers: (n: number): string => (n === 1 ? "bouwdroger" : "bouwdrogers"),
@@ -225,6 +222,15 @@ const COPY = {
     doorgaan: "Boek dit pakket",
     boek: "Boeken",
     uwPakket: "Uw pakket",
+    pakketIntro: (n) =>
+      `${n} professionele toestellen die samenwerken: drogen, lucht in beweging houden en verwarmen. Tik op i voor de technische fiche.`,
+    soortEnkel: { small: "Bouwdroger", medium: "Bouwdroger", axiaal: "Ventilator", kachel: "Kachel" },
+    doel: {
+      small: "haalt het vocht uit de lucht",
+      medium: "extra droogkracht voor grote volumes",
+      axiaal: "brengt droge lucht tot tegen muur en vloer",
+      kachel: "houdt de ruimte warm genoeg om te drogen",
+    },
     inbegrepenToestellen: "Inbegrepen toestellen",
     spxAfvoer: "Vochtafvoer per 24 u",
     spxToestellen: "Toestellen in uw pakket",
@@ -318,16 +324,13 @@ const COPY = {
     installatieOok: "Paiement à l'installation également possible.",
     verderPakket: "Continuer avec ce pack",
     berekeningKlaar: "Calcul terminé",
-    berekeningAanpassen: "Modifier le calcul",
     idealeKop: "Votre pack de séchage idéal",
-    idealeSub: "Composé sur la base de votre projet.",
-    totM2: (m2) => `jusqu’à ${m2}\u00a0m²`,
+    totM2: (m2) => `${m2}\u00a0m²`,
     oppervlakte: "Surface",
     dagen: (n) => `${n} jours`,
-    droogtijd: "Durée de séchage prévue",
+    droogtijd: "Séchage",
     toepassing: "Application",
     toepassingNaam: { pleister: "Plafonnage", chape: "Chape", beide: "Chape + plafonnage", waterschade: "Dégât des eaux" },
-    inbegrepenKop: "Inclus dans votre pack",
     toestellenTotaal: (n) => `${n} appareils`,
     soort: {
       drogers: (n: number): string => (n === 1 ? "déshumidificateur" : "déshumidificateurs"),
@@ -362,6 +365,15 @@ const COPY = {
     doorgaan: "Réserver ce pack",
     boek: "Réserver",
     uwPakket: "Votre pack",
+    pakketIntro: (n) =>
+      `${n} appareils professionnels qui travaillent ensemble : sécher, faire circuler l'air et chauffer. Touchez i pour la fiche technique.`,
+    soortEnkel: { small: "Déshumidificateur", medium: "Déshumidificateur", axiaal: "Ventilateur", kachel: "Chauffage" },
+    doel: {
+      small: "retire l'humidité de l'air",
+      medium: "puissance en plus pour les grands volumes",
+      axiaal: "amène l'air sec contre murs et sols",
+      kachel: "garde la pièce assez chaude pour sécher",
+    },
     inbegrepenToestellen: "Appareils inclus",
     spxAfvoer: "Humidité évacuée par 24 h",
     spxToestellen: "Appareils dans votre pack",
@@ -455,16 +467,13 @@ const COPY = {
     installatieOok: "Paying at installation is also possible.",
     verderPakket: "Continue with this package",
     berekeningKlaar: "Calculation complete",
-    berekeningAanpassen: "Adjust calculation",
     idealeKop: "Your ideal drying package",
-    idealeSub: "Put together based on your project.",
-    totM2: (m2) => `up to ${m2}\u00a0m²`,
+    totM2: (m2) => `${m2}\u00a0m²`,
     oppervlakte: "Floor area",
     dagen: (n) => `${n} days`,
-    droogtijd: "Expected drying time",
+    droogtijd: "Drying time",
     toepassing: "Application",
     toepassingNaam: { pleister: "Plaster", chape: "Screed", beide: "Screed + plaster", waterschade: "Water damage" },
-    inbegrepenKop: "Included in your package",
     toestellenTotaal: (n) => `${n} units`,
     soort: {
       drogers: (n: number): string => (n === 1 ? "dehumidifier" : "dehumidifiers"),
@@ -499,6 +508,15 @@ const COPY = {
     doorgaan: "Book this package",
     boek: "Book",
     uwPakket: "Your package",
+    pakketIntro: (n) =>
+      `${n} professional units working together: drying, moving the air and heating. Tap i for the technical sheet.`,
+    soortEnkel: { small: "Dehumidifier", medium: "Dehumidifier", axiaal: "Fan", kachel: "Heater" },
+    doel: {
+      small: "pulls the moisture out of the air",
+      medium: "extra drying power for large volumes",
+      axiaal: "pushes dry air against walls and floors",
+      kachel: "keeps the room warm enough to dry",
+    },
     inbegrepenToestellen: "Included units",
     spxAfvoer: "Moisture extraction per 24 h",
     spxToestellen: "Units in your package",
@@ -872,31 +890,33 @@ const VerhuurPakketPage = () => {
                   <CheckIcon size={14} />
                   {t.berekeningKlaar}
                 </span>
-                <Link className="pk-aanpas" to={lp("/verhuur/simulator")}>
-                  {t.berekeningAanpassen}
-                </Link>
               </div>
               <h1 className="pk-kop">{t.idealeKop}</h1>
-              <p className="pk-sub">{t.idealeSub}</p>
               <div className="pk-tegels">
                 <div>
-                  <b>{t.totM2(config.size)}</b>
-                  <small>{t.oppervlakte}</small>
-                </div>
-                <div>
+                  <svg className="pk-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5" /><path d="M3 9.5h18M8 2.5v4M16 2.5v4" /></svg>
                   <b>{t.dagen(days)}</b>
                   <small>{t.droogtijd}</small>
                 </div>
                 <div>
+                  <svg className="pk-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V21h14V9.5" /><path d="M10 21v-6h4v6" /></svg>
+                  <b>{t.totM2(config.size)}</b>
+                  <small>{t.oppervlakte}</small>
+                </div>
+                <div>
+                  <svg className="pk-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m12 3 9 4.5-9 4.5-9-4.5z" /><path d="m3 12 9 4.5 9-4.5" /><path d="m3 16.5 9 4.5 9-4.5" /></svg>
                   <b>{t.toepassingNaam[config.wat] ?? config.wat}</b>
                   <small>{t.toepassing}</small>
                 </div>
               </div>
               <div className="pk-blok">
-                <h2>{t.inbegrepenKop}</h2>
-                <p className="pk-aantal">
-                  <b>{t.toestellenTotaal(items.reduce((som, it) => som + it.q, 0))}</b>
-                  <span>
+                {/* Het aantal toestellen als rustige eerste regel, niet als grote kop (07-12-2026). */}
+                <ul className="pk-inc">
+                  <li className="pk-toestellen">
+                    <svg className="" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="15" rx="2" /><path d="M9 7h6M9 11h6" /><path d="M8 18v3M16 18v3" /></svg>
+                    <span>
+                      <b>{t.toestellenTotaal(items.reduce((som, it) => som + it.q, 0))}</b>
+                      <small>
                     {[
                       [items.filter((it) => it.k === "small" || it.k === "medium").reduce((s2, it) => s2 + it.q, 0), t.soort.drogers],
                       [items.filter((it) => it.k === "axiaal").reduce((s2, it) => s2 + it.q, 0), t.soort.ventilatoren],
@@ -905,9 +925,9 @@ const VerhuurPakketPage = () => {
                       .filter(([n]) => (n as number) > 0)
                       .map(([n, naam]) => `${n} ${(naam as (n: number) => string)(n as number)}`)
                       .join(" · ")}
-                  </span>
-                </p>
-                <ul className="pk-inc">
+                  </small>
+                    </span>
+                  </li>
                   {t.inbegrepenLijst.map((regel) => (
                     <li key={regel}>
                       <CheckIcon size={14} />
@@ -918,12 +938,24 @@ const VerhuurPakketPage = () => {
               </div>
               <div className="pprijs">
                 <span className="pprijs-l">{t.prijsLabel}</span>
+                {/* Eerst de prijs die telt, de doorgestreepte erachter (07-12-2026, op vraag). */}
                 <span className="pprijs-rij">
-                  {besparing > 0 && <s>{rond(volPrijs.bedrag)}</s>}
                   <b className="pprijs-b">{rond(besparing > 0 ? onlinePrijs.bedrag : volPrijs.bedrag)}</b>
+                  {besparing > 0 && <s>{rond(volPrijs.bedrag)}</s>}
                 </span>
-                {besparing > 0 && <p className="pprijs-online">{t.voordeelOnline(rond(besparing))}</p>}
-                <p className="pprijs-ook">{t.installatieOok}</p>
+                {/* De twee betaalwijzen als twee rustige regels, niet als groene koptekst. */}
+                <ul className="pk-betaal">
+                  {besparing > 0 && (
+                    <li className="groen">
+                      <CheckIcon size={13} />
+                      {t.voordeelOnline(rond(besparing))}
+                    </li>
+                  )}
+                  <li>
+                    <CheckIcon size={13} />
+                    {t.installatieOok}
+                  </li>
+                </ul>
               </div>
               {/*
                 "excl. btw" in de bedrijfsweergave (anders leest een bedrijf een
@@ -1000,8 +1032,9 @@ const VerhuurPakketPage = () => {
               <div className="blk">
                 <div className="blkh">
                   <h2>{t.uwPakket}</h2>
-                  <span className="step">{t.inbegrepenToestellen}</span>
                 </div>
+                {/* Eén zin die zegt waarom deze mix, in plaats van het rode label "Inbegrepen toestellen" (07-12-2026). */}
+                <p className="dev-intro">{t.pakketIntro(items.reduce((som, it) => som + it.q, 0))}</p>
                 {/*
                   Eenvoudiger (07-12-2026, op vraag): geen inleiding, geen prijs
                   per toestel en geen apart blok "Wat doet elk toestel?". Wat een
@@ -1014,9 +1047,21 @@ const VerhuurPakketPage = () => {
                       {/* Eerst de foto, dan het aantal (07-12-2026): het toestel herken je, het getal lees je. */}
                       <img src={toestelBeeld(it.k).src} alt={toestelBeeld(it.k).alt} loading="lazy" decoding="async" />
                       <span className="dq">{it.q}×</span>
-                      <span className="dn">
-                        <b>{CAT[it.k].name}</b>
-                      </span>
+                      {/*
+                        Soort + model als titel ("Bouwdroger Boost"), daaronder
+                        de capaciteit en wat het toestel doet. Alleen "Boost, 50 l"
+                        zei een klant niet wat het ding is.
+                      */}
+                      {(() => {
+                        const [model, ...spec] = CAT[it.k].name.split(", ");
+                        const titel = it.k === "kachel" ? model : `${t.soortEnkel[it.k]} ${model}`;
+                        return (
+                          <span className="dn">
+                            <b>{titel}</b>
+                            <small>{[spec.join(", "), t.doel[it.k]].filter(Boolean).join(" · ")}</small>
+                          </span>
+                        );
+                      })()}
                       <OptieInfo
                         knopLabel={t.infoToestel(CAT[it.k].name)}
                         titel={CAT[it.k].name}
