@@ -14,7 +14,7 @@ vi.mock("../data/calcPakketten.data", async () => {
   // Niet uit packages.ts importeren: die importeert deze module zelf (kringverwijzing → hangt).
   const CALC_KOLOMMEN = ["id", "title", "workType", "sqm", "chapeCm", "pleisterCm", "heated",
     "boost", "performance", "fans", "heaters", "heaterTemp", "rentalDays", "exactDays",
-    "rhStart", "pricePerDay", "totalPrice", "powerKw", "waterL", "energyKwh"] as const;
+    "rhStart", "pricePerDay", "totalPrice", "powerKw", "waterL", "energyKwh", "image"] as const;
   const { pakketten } = maakCalcPakketten({
     w2: { small: 80, medium: 105, axiaal: 44, kachel: 35 },
     stock: { ttk170: 14, ttk350: 9, ttv4500: 14 },

@@ -581,6 +581,13 @@ function aantalVan(items: PackageItem[], device: ImageRule["device"]): number {
  */
 function beeldbron(c: PackageConfig): { basis: string; regels: ImageRule[]; galerij: string[] } {
   const vast = packageFor(c);
+  /*
+    Calculator-pakket: de pakketfoto uit het portaal, met dezelfde toestelbeelden
+    ernaast als een vast pakket (packageGallery vult ze aan bij een lege galerij).
+  */
+  if (vast?.source === "calc" && vast.images.length > 0) {
+    return { basis: vast.images[0], regels: [], galerij: [] };
+  }
   if (vast && vast.images.length > 0) {
     return { basis: vast.images[0], regels: vast.imgRules, galerij: vast.images };
   }

@@ -231,8 +231,11 @@ const PackageDetailPage = () => {
     banners dragen hun aantallen in het beeld ("1 Bouwdroger") en zouden hier
     liegen. Dan liever de toestellen zonder cijfers.
   */
+  /* Calculator-pakket mét foto: zijn eigen foto plus de toestelbeelden, zoals de galerij van een vast pakket. */
   const basisBeelden = pkg.images.length
-    ? pkg.images
+    ? pkg.source === "calc"
+      ? [pkg.images[0], "/verhuur/lineup-dryers.webp", "/verhuur/ttv-4500.webp"]
+      : pkg.images
     : pkg.source === "calc"
       ? ["/verhuur/lineup-dryers.webp"]
       : categoryImages[pkg.category] || defaultGallery;

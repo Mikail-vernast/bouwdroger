@@ -1,6 +1,5 @@
 import { TARIEVEN } from "./tarieven.js";
 import { CALC_PAKKETTEN } from "./calcPakketten.data.js";
-import { CALC_FOTOS } from "./calcFotos.js";
 import type { ImageRule } from "./verhuur.js";
 
 export type BuildingSize = "100" | "140" | "180" | "220" | "260" | "300";
@@ -254,7 +253,7 @@ const allPackages: Package[] = VASTE_BRON.map((p) => ({
 export const CALC_KOLOMMEN = [
   "id", "title", "workType", "sqm", "chapeCm", "pleisterCm", "heated",
   "boost", "performance", "fans", "heaters", "heaterTemp", "rentalDays", "exactDays",
-  "rhStart", "pricePerDay", "totalPrice", "powerKw", "waterL", "energyKwh",
+  "rhStart", "pricePerDay", "totalPrice", "powerKw", "waterL", "energyKwh", "image",
 ] as const;
 type CalcKolom = (typeof CALC_KOLOMMEN)[number];
 export type CalcRij = readonly (string | number | boolean | null)[];
@@ -293,7 +292,12 @@ export function calcPakketUitRij(rij: CalcRij): Package {
   /* De pakketbouwer kiest de kachels zelf omdat ze tijd winnen: ze zitten in het pakket, niet als optie. */
   if (heaters) equipment.push({ name: "Elektrische kachel", type: "kachel", count: heaters,
     specs: { Vermogen: "3,30 kW", Thermostaat: "ingebouwd" } });
-  const foto = `calc-b${boost}-p${performance}-v${fans}-k${heaters}.jpg`;
+  /*
+    De pakketfoto komt uit het portaal (image_path, in Storage onder
+    bouwdroger-fotos/calc/), net als bij de vaste pakketten. Zonder foto valt
+    beeldbron() terug op een neutraal beeld zonder aantallen.
+  */
+  const foto = typeof v("image") === "string" && v("image") !== "" ? String(v("image")) : null;
   const rentalDays = n("rentalDays");
   return {
     id: String(v("id")),
@@ -311,7 +315,7 @@ export function calcPakketUitRij(rij: CalcRij): Package {
       "Voor- en nameting van de restvochtigheid",
       "Ophaling na afloop van de huurperiode",
     ],
-    images: CALC_FOTOS.includes(foto) ? [`/pakketten/calc/${foto}`] : [],
+    images: foto ? [foto] : [],
     imgRules: [],
     sqm,
     workType,

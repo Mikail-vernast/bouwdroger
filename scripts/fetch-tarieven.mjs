@@ -118,9 +118,9 @@ try {
   delete data.calc;
   const KOLOMMEN = ["id", "title", "workType", "sqm", "chapeCm", "pleisterCm", "heated",
     "boost", "performance", "fans", "heaters", "heaterTemp", "rentalDays", "exactDays",
-    "rhStart", "pricePerDay", "totalPrice", "powerKw", "waterL", "energyKwh"];
+    "rhStart", "pricePerDay", "totalPrice", "powerKw", "waterL", "energyKwh", "image"];
   const getal = (v) => (v === null || v === undefined ? null : typeof v === "string" && v.trim() !== "" && !Number.isNaN(Number(v)) ? Number(v) : v);
-  const rijen = calc.map((p) => KOLOMMEN.map((k) => (k === "id" || k === "title" || k === "workType" || k === "heated" ? p[k] ?? null : getal(p[k]))));
+  const rijen = calc.map((p) => KOLOMMEN.map((k) => (k === "id" || k === "title" || k === "workType" || k === "heated" || k === "image" ? p[k] ?? null : getal(p[k]))));
   writeFileSync(
     calcTarget,
     `/**\n` +

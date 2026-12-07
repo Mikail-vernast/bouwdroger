@@ -13,7 +13,7 @@ vi.mock("../data/calcPakketten.data", async () => {
   });
   const KOLOMMEN = ["id", "title", "workType", "sqm", "chapeCm", "pleisterCm", "heated",
     "boost", "performance", "fans", "heaters", "heaterTemp", "rentalDays", "exactDays",
-    "rhStart", "pricePerDay", "totalPrice", "powerKw", "waterL", "energyKwh"] as const;
+    "rhStart", "pricePerDay", "totalPrice", "powerKw", "waterL", "energyKwh", "image"] as const;
   return {
     CALC_PAKKETTEN: pakketten
       .filter((p) => [40, 140, 300].includes(p.sqm))
@@ -22,7 +22,7 @@ vi.mock("../data/calcPakketten.data", async () => {
 });
 
 import {
-  CALC_KOLOMMEN, findCalcPackage, packageMetaTitle, findPackage, getAllPackages, getCalcPackages,
+  CALC_KOLOMMEN, calcPakketUitRij, findCalcPackage, packageMetaTitle, findPackage, getAllPackages, getCalcPackages,
   getFixedPackages, getPackageById, packageSizes, packageThicknesses,
 } from "../data/packages";
 import { packageMetaTitleFr, pakketInTaal } from "../data/packages.fr";
@@ -154,9 +154,10 @@ describe("vertaling", () => {
 });
 
 describe("foto's", () => {
-  it("elke foto in CALC_FOTOS bestaat in public/pakketten/calc", async () => {
-    const { existsSync } = await import("node:fs");
-    const { CALC_FOTOS } = await import("../data/calcFotos");
-    for (const f of CALC_FOTOS) expect(existsSync(`public/pakketten/calc/${f}`), f).toBe(true);
+  it("de pakketfoto komt uit de kolom image, zoals bij de vaste pakketten", () => {
+    const rij = CALC_KOLOMMEN.map((k) => (k === "image" ? "https://voorbeeld.test/calc-b2-p1-v3-k0.jpg" : null));
+    const zonder = CALC_KOLOMMEN.map(() => null);
+    expect(calcPakketUitRij(rij).images).toEqual(["https://voorbeeld.test/calc-b2-p1-v3-k0.jpg"]);
+    expect(calcPakketUitRij(zonder).images).toEqual([]);
   });
 });
