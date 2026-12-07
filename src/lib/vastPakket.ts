@@ -13,8 +13,10 @@
  */
 // Relatief geïmporteerd, niet via `@/`: de serverless functies in /api draaien
 // buiten de Vite-alias en gebruiken dezelfde rekenregels.
-import { findPackage, type Package, type WorkType } from "../data/packages.js";
-import type { DeviceKey } from "../data/verhuur.js";
+import {
+  alleenCalculatorPakketten, findCalcPackageNaarBoven, findPackage, getPackageById, type Package, type WorkType,
+} from "../data/packages.js";
+import { WEEKS, type DeviceKey } from "../data/verhuur.js";
 import type { PackageConfig, PackageItem } from "./verhuur.js";
 
 /** De werksoort van de calculator omzetten naar die van de catalogus. */
@@ -38,11 +40,37 @@ function thicknessFor(c: PackageConfig): number | null {
 
 /** Het vaste pakket voor deze configuratie, of `null` als het niet bestaat. */
 export function packageFor(c: PackageConfig): Package | null {
+  /*
+    Een calculator-pakket wordt bij zijn id gekozen, niet bij maat en dikte:
+    voor dezelfde maat en dikte bestaat ook een vast pakket, en dat moet
+    `findPackage` blijven teruggeven. Een id dat geen actief calculator-pakket
+    is, levert niets op — nooit stil het vaste pakket.
+  */
+  if (c.pkg) {
+    const calc = getPackageById(c.pkg);
+    return calc?.source === "calc" ? calc : null;
+  }
   const soort = workType(c.wat);
   if (!soort) return null;
   const sqm = Number(c.size);
   if (!Number.isFinite(sqm)) return null;
-  return findPackage(sqm, soort, thicknessFor(c)) ?? null;
+  const vast = findPackage(sqm, soort, thicknessFor(c));
+  if (vast) return vast;
+  /*
+    Geen enkel vast pakket meer (alle 64 uit): dan is het calculator-pakket voor
+    dezelfde antwoorden het pakket. `heat` = "kachels erbij", dus de woning
+    zelf is verwarmd als er géén kachels bij moeten.
+  */
+  if (alleenCalculatorPakketten() && soort !== "waterschade") {
+    return findCalcPackageNaarBoven(
+      sqm,
+      soort,
+      soort === "pleister" ? null : Number(c.cd),
+      soort === "chape" ? null : Number(c.pd),
+      !c.heat,
+    ) ?? null;
+  }
+  return null;
 }
 
 /**
@@ -104,5 +132,28 @@ export function packageWeeks(pkg: Package): number {
  * shop het ook. De kortingsstaffel geldt daar alleen bij losse toestelhuur.
  */
 export function packageTotal(pkg: Package): number {
-  return Math.round(pkg.pricePerDay * packageWeeks(pkg) * 7 * 100) / 100;
+  /* Het calculator-pakket draagt zijn eigen totaal: wat de calculator toonde. */
+  if (pkg.source === "calc" && typeof pkg.totalPrice === "number") return pkg.totalPrice;
+  return Math.round(pkg.pricePerDay * pakketDagen(pkg) * 100) / 100;
+}
+
+/**
+ * De huurtermijn in dagen. Een vast pakket loopt hele weken (2/3/4); een
+ * calculator-pakket precies zo lang als de droging duurt.
+ */
+export function pakketDagen(pkg: Package): number {
+  if (pkg.source === "calc" && pkg.rentalDays && pkg.rentalDays > 0) return pkg.rentalDays;
+  return packageWeeks(pkg) * 7;
+}
+
+/**
+ * Waarmee de prijs per twee weken van een toestel vermenigvuldigd wordt als het
+ * bovenop dit pakket komt. Vast pakket: de weekfactor van de shop, zoals altijd.
+ * Calculator-pakket: dagen ÷ 14, de grondslag waarop de calculator zelf rekent
+ * (toestelprijs per twee weken ÷ 14 × dagen). De weekfactoren bestaan alleen
+ * voor 1–4 weken; een pakket van 38 dagen viel daar stil op factor 1.
+ */
+export function extraFactor(pkg: Package): number {
+  if (pkg.source === "calc") return pakketDagen(pkg) / 14;
+  return WEEKS[packageWeeks(pkg)] ?? 1;
 }

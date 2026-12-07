@@ -1,4 +1,5 @@
 import { TARIEVEN } from "./tarieven.js";
+import { CALC_PAKKETTEN } from "./calcPakketten.data.js";
 import type { ImageRule } from "./verhuur.js";
 
 export type BuildingSize = "100" | "140" | "180" | "220" | "260" | "300";
@@ -62,6 +63,31 @@ export interface Package {
    * 2/3/4 weken — en is dus geen keuze van de klant.
    */
   rentalWeeks?: number;
+  /**
+   * Waar het pakket vandaan komt. "vast" = de 64 pakketten van de shop
+   * (bouwdroger_fixed_packages); "calc" = uitgerekend door Calculator 2.0
+   * (bouwdroger_calc_packages), met een huurtermijn in dagen. Ontbreekt bij
+   * de vaste pakketten.
+   */
+  source?: "vast" | "calc";
+  /** Calculator-pakket: de huurtermijn in dagen (exacte droogtijd, naar boven afgerond). */
+  rentalDays?: number;
+  /** Calculator-pakket: de pakketprijs excl. btw, zoals de calculator hem gaf. */
+  totalPrice?: number;
+  /** Calculator-pakket: verwarmt de woning zelf (20 °C)? */
+  heated?: boolean;
+  /** Calculator-pakket: beide diktes, ook bij "beide". */
+  chapeCm?: number | null;
+  pleisterCm?: number | null;
+  /** Calculator-pakket: wat de pakketbouwer uitrekende, voor de pakketpagina. */
+  calc?: {
+    exactDays: number;
+    rhStart: number;
+    powerKw: number;
+    waterL: number;
+    energyKwh: number;
+    heaterTemp: number | null;
+  };
 }
 
 /** Werksoorten zoals het portaal ze kent. `pleister`, niet `pleisterwerk`. */
@@ -83,6 +109,11 @@ function variantLabel(pkg: Package): string | null {
  * mikken drie pagina's op precies dezelfde zoekopdracht.
  */
 export function packageMetaTitle(pkg: Package): string {
+  /* Calculator-pakket: "Gebouw tot 140 m², chape 6 cm en pleisterwerk 2 cm, verwarmd" — alles na de maat is de variant. */
+  if (pkg.source === "calc") {
+    const variant = pkg.title.split(", ").slice(1).join(", ");
+    return `${pkg.shortTitle} · ${variant}, droogpakket huren`;
+  }
   const variant = variantLabel(pkg);
   return variant
     ? `${pkg.shortTitle} · ${variant.toLowerCase()}, droogpakket huren`
@@ -164,7 +195,33 @@ function optioneel<T>(p: unknown, key: string): T | undefined {
  * De toestellijst komt mee uit de momentopname, inclusief de specs die de
  * pakketpagina toont.
  */
-const allPackages: Package[] = TARIEVEN.fixed.map((p) => ({
+interface VastPakketBron {
+  readonly id: string;
+  readonly title: string;
+  readonly shortTitle: string;
+  readonly description: string;
+  readonly category: string;
+  readonly sizeLabel: string;
+  readonly pricePerTwoWeeks: number | string;
+  readonly pricePerDay: number | string;
+  readonly equipment: readonly {
+    readonly name: string;
+    readonly type: string;
+    readonly count: number | string;
+    readonly specs: Readonly<Record<string, string>>;
+    readonly optional?: boolean;
+  }[];
+  readonly includes: readonly string[];
+}
+
+/*
+  Expliciet getypt: zijn alle vaste pakketten uit, dan schrijft fetch-tarieven
+  `"fixed": []` met `as const`, en dat leest TypeScript als een lijst die
+  nooit iets bevat — elk veld hieronder werd dan een typefout.
+*/
+const VASTE_BRON: readonly VastPakketBron[] = TARIEVEN.fixed as readonly VastPakketBron[];
+
+const allPackages: Package[] = VASTE_BRON.map((p) => ({
   id: p.id,
   title: p.title,
   shortTitle: p.shortTitle,
@@ -178,7 +235,7 @@ const allPackages: Package[] = TARIEVEN.fixed.map((p) => ({
     type: e.type,
     count: Number(e.count),
     specs: { ...e.specs },
-    optional: (e as { optional?: boolean }).optional === true,
+    optional: e.optional === true,
   })),
   includes: [...p.includes],
   images: [...(((p as { images?: readonly string[] }).images) ?? [])],
@@ -189,8 +246,166 @@ const allPackages: Package[] = TARIEVEN.fixed.map((p) => ({
   rentalWeeks: optioneel<number>(p, "rentalWeeks"),
 }));
 
+/**
+ * De kolommen van src/data/calcPakketten.data.ts, in volgorde. Dezelfde lijst
+ * staat in scripts/fetch-tarieven.mjs — hou ze gelijk.
+ */
+export const CALC_KOLOMMEN = [
+  "id", "title", "workType", "sqm", "chapeCm", "pleisterCm", "heated",
+  "boost", "performance", "fans", "heaters", "heaterTemp", "rentalDays", "exactDays",
+  "rhStart", "pricePerDay", "totalPrice", "powerKw", "waterL", "energyKwh", "image",
+] as const;
+type CalcKolom = (typeof CALC_KOLOMMEN)[number];
+export type CalcRij = readonly (string | number | boolean | null)[];
+
+/** De specs van een toestel zoals de vaste pakketten ze tonen, zodat beide er hetzelfde uitzien. */
+function specsVan(type: string, model: string, terugval: Record<string, string>): Record<string, string> {
+  for (const p of allPackages)
+    for (const e of p.equipment)
+      if (e.type === type && e.specs.Model === model) return { ...e.specs };
+  return terugval;
+}
+const CATEGORIE: Record<string, string> = {
+  chape: "Chape drogen", pleister: "Pleisterwerk drogen", beide: "Pleisterwerk + chape drogen",
+};
+const BESCHRIJVING: Record<string, string> = {
+  chape: "Chape drogen tot een veilige restvochtigheid, klaar voor vloerafwerking.",
+  pleister: "Pleisterwerk drogen zodat schilderwerk en afwerking veilig kunnen starten.",
+  beide: "Muren en vloer in één keer drogen, pleisterwerk en chape samen.",
+};
+
+/** Eén rij uit calcPakketten.data.ts als pakket, in dezelfde vorm als de vaste. */
+export function calcPakketUitRij(rij: CalcRij): Package {
+  const v = (k: CalcKolom) => rij[CALC_KOLOMMEN.indexOf(k)];
+  const n = (k: CalcKolom) => Number(v(k));
+  const nul = (k: CalcKolom) => (v(k) === null || v(k) === undefined ? null : Number(v(k)));
+  const workType = String(v("workType")) as WorkType;
+  const sqm = n("sqm"), boost = n("boost"), performance = n("performance"), fans = n("fans"), heaters = n("heaters");
+  const chapeCm = nul("chapeCm"), pleisterCm = nul("pleisterCm");
+  const equipment: EquipmentItem[] = [];
+  if (boost) equipment.push({ name: "Boost", type: "bouwdroger", count: boost,
+    specs: specsVan("bouwdroger", "TTK-170", { Model: "TTK-170", Bereik: "tot 250 m³", Capaciteit: "50L/dag" }) });
+  if (performance) equipment.push({ name: "Performance", type: "bouwdroger", count: performance,
+    specs: specsVan("bouwdroger", "TTK-350", { Model: "TTK-350", Bereik: "tot 450 m³", Capaciteit: "80L/dag" }) });
+  if (fans) equipment.push({ name: "Highflow", type: "ventilator", count: fans,
+    specs: specsVan("ventilator", "TTV-4500", { Model: "TTV-4500", Standen: "3", Luchtdebiet: "5.300 m³/uur" }) });
+  /* De pakketbouwer kiest de kachels zelf omdat ze tijd winnen: ze zitten in het pakket, niet als optie. */
+  if (heaters) equipment.push({ name: "Elektrische kachel", type: "kachel", count: heaters,
+    specs: { Vermogen: "3,30 kW", Thermostaat: "ingebouwd" } });
+  /*
+    De pakketfoto komt uit het portaal (image_path, in Storage onder
+    bouwdroger-fotos/calc/), net als bij de vaste pakketten. Zonder foto valt
+    beeldbron() terug op een neutraal beeld zonder aantallen.
+  */
+  const foto = typeof v("image") === "string" && v("image") !== "" ? String(v("image")) : null;
+  const rentalDays = n("rentalDays");
+  return {
+    id: String(v("id")),
+    title: String(v("title")),
+    shortTitle: `${CATEGORIE[workType]?.replace(" drogen", "") ?? "Droogpakket"} ${sqm} m²`,
+    description: BESCHRIJVING[workType] ?? "",
+    category: CATEGORIE[workType] ?? "Droogpakket",
+    sizeLabel: `Gebouw tot ${sqm} m²`,
+    pricePerDay: n("pricePerDay"),
+    pricePerTwoWeeks: Math.round(n("pricePerDay") * 14 * 100) / 100,
+    equipment,
+    includes: [
+      "Levering en installatie binnen 24 uur",
+      "Plaatsing op de juiste posities door onze techniekers",
+      "Voor- en nameting van de restvochtigheid",
+      "Ophaling na afloop van de huurperiode",
+    ],
+    images: foto ? [foto] : [],
+    imgRules: [],
+    sqm,
+    workType,
+    thicknessCm: workType === "chape" ? chapeCm : workType === "pleister" ? pleisterCm : null,
+    rentalWeeks: Math.ceil(rentalDays / 7),
+    source: "calc",
+    rentalDays,
+    totalPrice: n("totalPrice"),
+    heated: v("heated") === true,
+    chapeCm,
+    pleisterCm,
+    calc: {
+      exactDays: n("exactDays"), rhStart: n("rhStart"), powerKw: n("powerKw"),
+      waterL: n("waterL"), energyKwh: n("energyKwh"), heaterTemp: nul("heaterTemp"),
+    },
+  };
+}
+
+/**
+ * De calculator-pakketten die in het portaal actief staan. Ze staan bewust
+ * apart van `allPackages`: de vaste catalogus bepaalt welke maten en diktes de
+ * calculator en de simulator aanbieden (`packageSizes`, `packageThicknesses`),
+ * en `findPackage` mag nooit een calculator-pakket teruggeven in plaats van het
+ * vaste pakket dat een klant al jaren krijgt.
+ */
+const calcPackages: Package[] = CALC_PAKKETTEN.map(calcPakketUitRij);
+const calcPerId = new Map(calcPackages.map((p) => [p.id, p]));
+
 export function getPackageById(id: string): Package | undefined {
-  return allPackages.find((p) => p.id === id);
+  return allPackages.find((p) => p.id === id) ?? calcPerId.get(id);
+}
+
+/** Alleen de calculator-pakketten. Leeg zolang er in het portaal geen enkel actief staat. */
+export function getCalcPackages(): Package[] {
+  return calcPackages;
+}
+
+/**
+ * Het calculator-pakket voor een woning, of `undefined`. Exact, zonder
+ * dichtstbijzijnde: dezelfde reden als bij `findPackage`.
+ */
+export function findCalcPackage(
+  sqm: number,
+  workType: WorkType,
+  chapeCm: number | null,
+  pleisterCm: number | null,
+  heated: boolean,
+): Package | undefined {
+  return calcPackages.find(
+    (p) =>
+      p.sqm === sqm &&
+      p.workType === workType &&
+      p.heated === heated &&
+      (p.chapeCm ?? null) === (workType === "pleister" ? null : chapeCm) &&
+      (p.pleisterCm ?? null) === (workType === "chape" ? null : pleisterCm),
+  );
+}
+
+/**
+ * Het calculator-pakket voor een woning, of naar boven afgerond op de laagdikte
+ * als die exacte dikte geen pakket heeft.
+ *
+ * Chape + pleister bestaat alleen voor hele centimeters (chape 4–8 × pleister
+ * 1–3), terwijl de calculator per halve centimeter vraagt: zonder afronding had
+ * maar 15 van de 88 combinaties een pakket. Naar boven is veilig — een dikkere
+ * laag geeft meer toestellen of meer dagen, nooit te weinig capaciteit. Naar
+ * beneden afronden doen we nooit (zie `findPackage`). Bestaat er niets dikker,
+ * dan `undefined`: dat is maatwerk.
+ */
+export function findCalcPackageNaarBoven(
+  sqm: number,
+  workType: WorkType,
+  chapeCm: number | null,
+  pleisterCm: number | null,
+  heated: boolean,
+): Package | undefined {
+  const exact = findCalcPackage(sqm, workType, chapeCm, pleisterCm, heated);
+  if (exact) return exact;
+  const c = workType === "pleister" ? null : chapeCm;
+  const pl = workType === "chape" ? null : pleisterCm;
+  return calcPackages
+    .filter(
+      (p) =>
+        p.sqm === sqm &&
+        p.workType === workType &&
+        p.heated === heated &&
+        (c === null || (p.chapeCm ?? -1) >= c) &&
+        (pl === null || (p.pleisterCm ?? -1) >= pl),
+    )
+    .sort((a, b) => (a.chapeCm ?? 0) - (b.chapeCm ?? 0) || (a.pleisterCm ?? 0) - (b.pleisterCm ?? 0))[0];
 }
 
 /**
@@ -207,9 +422,23 @@ const metSleutels = allPackages.filter(
   (p) => p.sqm !== undefined && p.workType !== undefined,
 );
 
+/**
+ * Staat er in het portaal geen enkel vast pakket aan, dan zijn de
+ * calculator-pakketten de catalogus (keuze Brent 07-12-2026: alle 64 vaste
+ * pakketten uit). Maten, diktes en droogtijden komen dan uit die pakketten.
+ * Zolang er wél vaste pakketten zijn, blijft alles bij de vaste catalogus —
+ * precies zoals vóór de calculator-pakketten.
+ */
+export function alleenCalculatorPakketten(): boolean {
+  return allPackages.length === 0 && calcPackages.length > 0;
+}
+
+const oplopend = (xs: number[]) => [...new Set(xs)].sort((a, b) => a - b);
+
 /** De oppervlaktes waarvoor pakketten bestaan, oplopend. */
 export function packageSizes(): number[] {
-  return [...new Set(metSleutels.map((p) => p.sqm as number))].sort((a, b) => a - b);
+  const bron = alleenCalculatorPakketten() ? calcPackages : metSleutels;
+  return oplopend(bron.map((p) => p.sqm as number));
 }
 
 /**
@@ -217,10 +446,19 @@ export function packageSizes(): number[] {
  * waterschade — daar hangt het pakket alleen aan de oppervlakte.
  */
 export function packageThicknesses(workType: WorkType): number[] {
+  if (alleenCalculatorPakketten()) {
+    const laag = workType === "chape" ? "chapeCm" : workType === "pleister" ? "pleisterCm" : null;
+    if (!laag) return [];
+    return oplopend(
+      calcPackages
+        .filter((p) => p.workType === workType && typeof p[laag] === "number")
+        .map((p) => p[laag] as number),
+    );
+  }
   const uit = metSleutels
     .filter((p) => p.workType === workType && typeof p.thicknessCm === "number")
     .map((p) => p.thicknessCm as number);
-  return [...new Set(uit)].sort((a, b) => a - b);
+  return oplopend(uit);
 }
 
 /**
@@ -268,6 +506,12 @@ export function getPackageByAnswers(
   return undefined;
 }
 
-export function getAllPackages(): Package[] {
+/** De vaste pakketten van de shop. */
+export function getFixedPackages(): Package[] {
   return allPackages;
+}
+
+/** Alle pakketten met een eigen pagina: de vaste én de actieve calculator-pakketten. */
+export function getAllPackages(): Package[] {
+  return [...allPackages, ...calcPackages];
 }

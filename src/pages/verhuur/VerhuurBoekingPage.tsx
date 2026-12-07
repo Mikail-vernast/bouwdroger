@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, Navigate, useSearchParams } from "react-router-dom";
+import { alleenCalculatorPakketten } from "@/data/packages";
+import { packageFor } from "@/lib/vastPakket";
 import { CheckoutElementsProvider } from "@stripe/react-stripe-js/checkout";
 import type { Stripe as StripeJs } from "@stripe/stripe-js";
 import PageMeta from "@/components/PageMeta";
@@ -34,7 +36,7 @@ import {
 import {
   addDays,
   configToQuery,
-  configWeeks,
+  configDays,
   dryingDays,
   euro,
   formatLongDate,
@@ -701,8 +703,8 @@ const VerhuurBoekingPage = () => {
     vaste `FIXED_WEEKS`, dan beloofde de boekingspagina veertien dagen terwijl er
     eenentwintig aangerekend werden.
   */
-  const rentalWeeks = configWeeks(config);
-  const rentalDays = rentalWeeks * 7;
+  // Calculator-pakketten lopen een exact aantal dagen, vaste pakketten weken × 7.
+  const rentalDays = configDays(config);
   const start = startDate ? new Date(startDate) : null;
   const end = start ? addDays(start, rentalDays) : null;
   const tooShort = rentalDays < days;
@@ -1098,6 +1100,16 @@ const VerhuurBoekingPage = () => {
     setDeel("extras");
     goTo(STEP_OPTIONS);
   };
+
+  /*
+    Zonder vaste pakketten heeft niet elke combinatie een pakket (waterschade,
+    of een dikte die de calculator niet kent). Dan naar de waterschadesimulator
+    of terug naar de calculator,
+    nooit een boeking zonder toestellen.
+  */
+  if (alleenCalculatorPakketten() && !packageFor(config)) {
+    return <Navigate to={lp(config.wat === "waterschade" ? "/verhuur/waterschade-simulator" : "/verhuur/calculator")} replace />;
+  }
 
   return (
     <div className="vh-book">
@@ -2171,7 +2183,7 @@ const VerhuurBoekingPage = () => {
                     las alles eronder als meerwerk.
                   */}
                   <div className="sline">
-                    <span>{t.pakketRegel(summary.deviceCount, summary.weeks)}</span>
+                    <span>{t.pakketRegel(summary.deviceCount, summary.days)}</span>
                     <b>{eur(base)}</b>
                   </div>
                   {rows

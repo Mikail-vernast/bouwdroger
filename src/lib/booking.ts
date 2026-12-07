@@ -29,6 +29,7 @@ import {
   DEVICE_KEYS,
   allItems,
   configPrice,
+  configDays,
   configWeeks,
   deviceCount,
   type PackageConfig,
@@ -328,6 +329,12 @@ export function bookingSummary(config: PackageConfig, raw: BookingOptions): Book
     pakket van vier weken op het scherm met twee weken condenspomp eronder.
   */
   const weeks = configWeeks(config);
+  /*
+    De dagen komen uit configDays, niet uit weken × 7: een calculator-pakket
+    loopt precies zo lang als de droging (bv. 38 dagen). Bij een vast pakket
+    is het hetzelfde getal als vroeger.
+  */
+  const days = configDays(config);
   const base = configPrice(config, items);
   const lines: BookingLine[] = [];
 
@@ -341,14 +348,15 @@ export function bookingSummary(config: PackageConfig, raw: BookingOptions): Book
 
   for (const x of EXTRAS) {
     if (!options.extras.includes(x.k)) continue;
+    /* Per week = per 7 dagen; bij een termijn in dagen pro rata, zonder afronding naar hele weken. */
+    const perWeekLabel = days % 7 === 0 ? `${days / 7} wk` : `${days} dagen`;
     lines.push({
-      l: x.name + (x.perWeek ? ` · ${weeks} wk` : ""),
-      v: x.perWeek ? x.price * weeks : x.price,
+      l: x.name + (x.perWeek ? ` · ${perWeekLabel}` : ""),
+      v: x.perWeek ? Math.round(x.price * (days / 7) * 100) / 100 : x.price,
     });
   }
 
   if (pumps > 0) {
-    const days = weeks * 7;
     lines.push({ l: `${pumps}× condenspomp · ${days} dagen`, v: pumps * PUMP.price * days });
   }
 
@@ -450,6 +458,6 @@ export function bookingSummary(config: PackageConfig, raw: BookingOptions): Book
     grossTotal,
     payableGross,
     weeks,
-    days: weeks * 7,
+    days,
   };
 }

@@ -28,7 +28,7 @@ import {
 import { EXTRAS, LADDER_FEE, PRODUCTS, PUMP } from "@/data/verhuur";
 import { toestelLabelIn } from "@/data/navigation";
 import { coverInTaal, extrasInTaal } from "@/data/verhuur.fr";
-import { findPackage } from "@/data/packages";
+import { packageFor } from "@/lib/vastPakket";
 import { pakketInTaal } from "@/data/packages.fr";
 import { NUMBER_LOCALE, type Taal } from "@/i18n/taal";
 import { formatEuro, useCopy, useLokaalPad, useTaal, useToonBedrag } from "@/i18n/useTaal";
@@ -65,7 +65,7 @@ const STROOMKAST = EXTRAS.find((x) => x.k === "stroom");
 const VOORBEELD_CONFIG = parseConfig(
   new URLSearchParams({ wat: "chape", size: DEFAULT_SIZE, cd: DEFAULT_CD, heat: "0" })
 );
-const VOORBEELD_PAKKET = findPackage(Number(DEFAULT_SIZE), "chape", Number(DEFAULT_CD));
+const VOORBEELD_PAKKET = packageFor(VOORBEELD_CONFIG);
 const VOORBEELD = VOORBEELD_PAKKET ? bookingSummary(VOORBEELD_CONFIG, EMPTY_OPTIONS) : null;
 
 /**

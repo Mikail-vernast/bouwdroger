@@ -1,6 +1,8 @@
 import DienstVoorbeelden from "@/components/verhuur/DienstVoorbeelden";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, Navigate, useSearchParams } from "react-router-dom";
+import { alleenCalculatorPakketten } from "@/data/packages";
+import { packageFor } from "@/lib/vastPakket";
 import { Head } from "vite-react-ssg";
 import PageMeta from "@/components/PageMeta";
 import { GOOGLE_SCORE_PAKKETPAGINA, REVIEWS } from "@/lib/site";
@@ -32,7 +34,7 @@ import {
   configToQuery,
   dryingDays,
   configPrice,
-  configWeeks,
+  configDays,
   parseConfig,
   packageImage,
   totalAirflow,
@@ -80,7 +82,8 @@ interface PakketCopy {
     termijn exact is, en het droogplan ervoor telt ook in dagen. Zelfde getal,
     dezelfde taal door de hele funnel.
   */
-  voor: (weeks: number) => string;
+  /** Het aantal huurdagen van het pakket. */
+  voor: (dagen: number) => string;
   inbegrepen: string;
   /*
     Eén all-in bedrag, en het label zegt niet dát er transport in zit (keuze
@@ -157,7 +160,7 @@ const COPY = {
       hangt aan de postcode.
     */
     avail: "Direct beschikbaar · u kiest zelf uw leverdag",
-    voor: (weeks) => `voor ${weeks * 7} dagen`,
+    voor: (dagen) => `voor ${dagen} dagen`,
     inbegrepen: "alles inbegrepen",
     transportOpMaat: "alles inbegrepen · transport op maat",
     doorgaan: "Boek dit pakket",
@@ -260,7 +263,7 @@ const COPY = {
       ["Prolonger ou arrêter plus tôt", " en un clic"],
     ],
     avail: "Disponible immédiatement · vous choisissez le jour",
-    voor: (weeks) => `pour ${weeks * 7} jours`,
+    voor: (dagen) => `pour ${dagen} jours`,
     inbegrepen: "tout compris",
     transportOpMaat: "tout compris · transport sur mesure",
     doorgaan: "Réserver ce pack",
@@ -363,7 +366,7 @@ const COPY = {
       ["Extend or stop early", " with one click"],
     ],
     avail: "Available now · you choose the delivery day",
-    voor: (weeks) => `for ${weeks * 7} days`,
+    voor: (dagen) => `for ${dagen} days`,
     inbegrepen: "all included",
     transportOpMaat: "all included · transport quoted separately",
     doorgaan: "Book this package",
@@ -535,7 +538,7 @@ const VerhuurPakketPage = () => {
     elk pakket voor één termijn en leidt die af uit de materiaaldikte. Stond hier
     nog `config.weeks`, dan toonde een pakket van vier weken de prijs van twee.
   */
-  const weeks = configWeeks(config);
+  const huurDagen = configDays(config);
   /*
     De werf is al bekend: de simulator vraagt de postcode vóór alle andere
     vragen en geeft hem door als `&land=&pc=`. Daarmee hoort de rit hier in het
@@ -582,6 +585,16 @@ const VerhuurPakketPage = () => {
   const [betaal, setBetaal] = useState<"online" | "levering">("online");
   const doorHref = `${bookingHref}&betaal=${betaal}`;
   const gekozenPrijs = betaal === "online" ? onlinePrijs : volPrijs;
+
+  /*
+    Zonder vaste pakketten heeft niet elke combinatie een pakket (waterschade,
+    of een dikte die de calculator niet kent). Dan naar de waterschadesimulator
+    of terug naar de calculator,
+    nooit een boeking zonder toestellen.
+  */
+  if (alleenCalculatorPakketten() && !packageFor(config)) {
+    return <Navigate to={lp(config.wat === "waterschade" ? "/verhuur/waterschade-simulator" : "/verhuur/calculator")} replace />;
+  }
 
   return (
     <div className="vh-pkg">
@@ -1051,7 +1064,7 @@ const VerhuurPakketPage = () => {
           {/* Volgt de keuze in de kaart. */}
           <b>{rond(gekozenPrijs.bedrag)}</b>
           <span>
-            {t.voor(weeks)} · {(betaal === "online" ? t.nuOnline : t.bijInstallatie).toLowerCase()} · {gekozenPrijs.label}
+            {t.voor(huurDagen)} · {(betaal === "online" ? t.nuOnline : t.bijInstallatie).toLowerCase()} · {gekozenPrijs.label}
           </span>
         </div>
         <Link className="btn btn-g" to={doorHref} tabIndex={toonBalk ? undefined : -1}>

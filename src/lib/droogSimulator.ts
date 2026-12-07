@@ -29,6 +29,7 @@ import {
   baseItems,
   configPrice,
   configWeeks,
+  metCalcPakket,
   dryingDays,
   totalAirflow,
   totalCapacity,
@@ -36,6 +37,8 @@ import {
   type PackageItem,
 } from "./verhuur.js";
 import { droogTempo } from "./droogTempo.js";
+import { alleenCalculatorPakketten } from "../data/packages.js";
+import { packageFor } from "./vastPakket.js";
 import type { Taal } from "../i18n/taal.js";
 // The house itself (types, footprints, floor plans, devices per room) lives in src/huis3d/woning.ts,
 // shared with the damp simulator in Vernast-v2.0. This file only adds the rental and pricing rules.
@@ -161,6 +164,11 @@ export function isMaatwerk(a: Pick<SimAnswers, "size">): boolean {
 }
 
 export function toPackageConfig(a: SimAnswers): PackageConfig {
+  /* Staat er een calculator-pakket actief voor deze woning, dan krijgt de bezoeker dat. */
+  return metCalcPakket(vastConfig(a), a.verwarmt);
+}
+
+function vastConfig(a: SimAnswers): PackageConfig {
   return {
     size: a.size,
     wat: a.wat,
@@ -206,6 +214,12 @@ export function simResultaat(a: SimAnswers): SimResultaat | null {
   const opp = Number(a.size);
   if (!Number.isFinite(opp) || opp <= 0) return null;
   const config = toPackageConfig(a);
+  /*
+    Zonder vaste pakketten is er niet voor elke woning een pakket: regenwater in
+    de ruwbouw (waterschade) of pleister boven 3 cm samen met chape. Dan maatwerk,
+    zoals bij een woning boven de grootste maat — nooit een leeg pakket van € 0.
+  */
+  if (alleenCalculatorPakketten() && !packageFor(config)) return null;
   const items = baseItems(config);
   const weken = configWeeks(config);
   const { water } = droogTempo({

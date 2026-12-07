@@ -36,7 +36,8 @@ export interface SimCopy {
   minstensEen: string;
   nietsNat: string;
   totaal: string;
-  voorHuur: (weken: number) => string;
+  /** Huurdagen: hele weken tonen als weken, anders als dagen (calculator-pakketten). */
+  voorHuur: (dagen: number) => string;
   service: { name: string; description: string; serviceType: string };
   kruimelHome: string;
   kruimel: string;
@@ -204,6 +205,8 @@ export interface SimCopy {
   geenPakketKop: string;
   maatwerkTekst: (m2: number) => string;
   geenPakketTekst: string;
+  /** zonder vaste pakketten: de calculator geeft hetzelfde antwoord, dus maatwerk */
+  geenPakketMaatwerkTekst: string;
   maatwerkKnop: string;
   naarCalculator: string;
   bel: (nr: string) => string;
@@ -309,7 +312,7 @@ export const COPY: Copy<SimCopy> = {
     minstensEen: "Kies minstens één laag die nat is.",
     nietsNat: "Niets nat? Dan hoeft er niets te drogen.",
     totaal: "Totaal, alles inbegrepen",
-    voorHuur: (w) => `voor ${w} ${w === 1 ? "week" : "weken"} huur`,
+    voorHuur: (d) => d % 7 === 0 ? `voor ${d / 7} ${d === 7 ? "week" : "weken"} huur` : `voor ${d} dagen huur`,
     service: {
       name: "Droogsimulator",
       description:
@@ -418,7 +421,7 @@ export const COPY: Copy<SimCopy> = {
     planDagen: "dagen tot droog",
     planToestellenKop: (n) => `${n} toestellen voor uw werf`,
     planToestellenSub: "Geleverd, geplaatst en afgesteld — ophaling inbegrepen",
-    planOpenen: "Uw pakket wordt gecalculeerd…",
+    planOpenen: "Uw pakket wordt berekend…",
     s4Kop: "Hoe dik is het nat?",
     diktesKop: "Selecteer de dikte van het materiaal",
     perLaag: "Kies per laag de dikte.",
@@ -437,6 +440,7 @@ export const COPY: Copy<SimCopy> = {
     maatwerkTekst: (m2) =>
       `Boven ${m2} m² stellen wij het droogplan persoonlijk samen, met plaatsbezoek indien nodig. Wij nemen binnen één werkdag contact op.`,
     geenPakketTekst: "Stel uw pakket samen in de Calculator, of bel ons: we rekenen het samen uit.",
+    geenPakketMaatwerkTekst: "Deze werf drogen we op maat. Vraag uw offerte aan of bel ons: wij nemen binnen één werkdag contact op.",
     maatwerkKnop: "Vraag uw maatwerkofferte aan →",
     naarCalculator: "Naar de Calculator →",
     bel: (nr) => `Bel ${nr}`,
@@ -542,7 +546,7 @@ export const COPY: Copy<SimCopy> = {
     minstensEen: "Choisissez au moins une couche humide.",
     nietsNat: "Rien d'humide ? Alors il n'y a rien à sécher.",
     totaal: "Total, tout compris",
-    voorHuur: (w) => `pour ${w} ${w === 1 ? "semaine" : "semaines"} de location`,
+    voorHuur: (d) => d % 7 === 0 ? `pour ${d / 7} ${d === 7 ? "semaine" : "semaines"} de location` : `pour ${d} jours de location`,
     service: {
       name: "Simulateur de séchage",
       description:
@@ -651,7 +655,7 @@ export const COPY: Copy<SimCopy> = {
     planDagen: "jours jusqu'au séchage",
     planToestellenKop: (n) => `${n} appareils pour votre chantier`,
     planToestellenSub: "Livrés, placés et réglés — enlèvement compris",
-    planOpenen: "Votre pack est calculé…",
+    planOpenen: "Calcul de votre formule…",
     s4Kop: "Quelle épaisseur est humide ?",
     diktesKop: "Sélectionnez l'épaisseur du matériau",
     perLaag: "Choisissez l'épaisseur de chaque couche.",
@@ -670,6 +674,7 @@ export const COPY: Copy<SimCopy> = {
     maatwerkTekst: (m2) =>
       `Au-delà de ${m2} m², nous composons le plan de séchage personnellement, avec une visite sur place si nécessaire. Nous vous contactons dans un délai d'un jour ouvrable.`,
     geenPakketTekst: "Composez votre pack dans le calculateur, ou appelez-nous : nous le calculons ensemble.",
+    geenPakketMaatwerkTekst: "Nous séchons ce chantier sur mesure. Demandez votre devis ou appelez-nous : nous vous contactons dans un délai d'un jour ouvrable.",
     maatwerkKnop: "Demandez votre devis sur mesure →",
     naarCalculator: "Vers le calculateur →",
     bel: (nr) => `Appelez le ${nr}`,
@@ -774,7 +779,7 @@ export const COPY: Copy<SimCopy> = {
     minstensEen: "Choose at least one layer that is wet.",
     nietsNat: "Nothing wet? Then there is nothing to dry.",
     totaal: "Total, all inclusive",
-    voorHuur: (w) => `for ${w} ${w === 1 ? "week" : "weeks"} of hire`,
+    voorHuur: (d) => d % 7 === 0 ? `for ${d / 7} ${d === 7 ? "week" : "weeks"} of hire` : `for ${d} days of hire`,
     service: {
       name: "Drying simulator",
       description:
@@ -902,6 +907,7 @@ export const COPY: Copy<SimCopy> = {
     maatwerkTekst: (m2) =>
       `Above ${m2} m² we put the drying plan together personally, with a site visit if needed. We will be in touch within one working day.`,
     geenPakketTekst: "Put your package together in the Calculator, or call us: we'll work it out together.",
+    geenPakketMaatwerkTekst: "We dry this site to measure. Request your quote or call us: we will be in touch within one working day.",
     maatwerkKnop: "Request your bespoke quote →",
     naarCalculator: "Go to the Calculator →",
     bel: (nr) => `Call ${nr}`,

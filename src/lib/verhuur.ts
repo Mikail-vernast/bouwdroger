@@ -14,9 +14,13 @@ import {
   type DeviceKey,
   type ImageRule,
 } from "../data/verhuur.js";
-import { packageSizes, packageThicknesses } from "../data/packages.js";
+import {
+  alleenCalculatorPakketten, findCalcPackageNaarBoven, getPackageById, packageSizes, packageThicknesses, type WorkType,
+} from "../data/packages.js";
 import { altVoorBeeld } from "./altTekst.js";
 import {
+  extraFactor,
+  pakketDagen,
   packageFor,
   packageItems,
   packageOptionalItems,
@@ -38,6 +42,12 @@ export interface PackageConfig {
   weeks: number;
   /** Hoogste verdieping uit de simulator; gelijkvloers = 0. */
   floors?: number;
+  /**
+   * Id van een calculator-pakket ("calc-…"). Gezet = dit pakket, met zijn eigen
+   * toestellen, dagen en prijs; size/wat/pd/cd/heat volgen dan uit het pakket.
+   * Leeg = het vaste pakket voor maat en dikte, zoals altijd.
+   */
+  pkg?: string;
 }
 
 export interface PackageItem {
@@ -154,21 +164,80 @@ function pick(raw: string | null, allowed: readonly string[], fallback: string):
 
 export function parseConfig(qs: URLSearchParams): PackageConfig {
   const floors = Number(qs.get("floors"));
-  return {
+  const etage =
+    qs.has("floors") && Number.isInteger(floors) && floors >= 0
+      ? { floors: Math.min(MAX_FLOORS, floors) }
+      : {};
+  /*
+    Een calculator-pakket: alleen een id dat als actief pakket bestaat. Maat,
+    werk, diktes en verwarming komen dan uit het pakket en niet uit de query —
+    de diktes (bv. 5,5 cm) staan niet in de lijsten van de vaste catalogus, en
+    `pick` zou ze stil vervangen door de standaard.
+  */
+  const calc = calcPakket(qs.get("pkg"));
+  if (calc) return { ...configVoorCalc(calc), ...etage };
+  const c: PackageConfig = {
     size: pick(qs.get("size"), SIZE_VALUES, DEFAULT_SIZE),
     wat: pick(qs.get("wat"), WAT_VALUES, "beide"),
     pd: pick(qs.get("pd"), PD_VALUES, DEFAULT_PD),
     cd: pick(qs.get("cd"), CD_VALUES, DEFAULT_CD),
     heat: qs.get("heat") !== "0",
     weeks: clampWeeks(qs.get("weeks")),
-    ...(qs.has("floors") && Number.isInteger(floors) && floors >= 0
-      ? { floors: Math.min(MAX_FLOORS, floors) }
-      : {}),
+    ...etage,
   };
+  /*
+    Zonder vaste pakketten is er voor deze antwoorden alleen een
+    calculator-pakket: koppel het meteen, zodat boeking, prijs en order
+    hetzelfde pakket zien. `heat` = kachels erbij, dus verwarmd = !heat.
+  */
+  return alleenCalculatorPakketten() ? metCalcPakket(c, !c.heat) : c;
+}
+
+function calcPakket(id: string | null | undefined) {
+  if (!id || !id.startsWith("calc-")) return null;
+  const p = getPackageById(id);
+  return p?.source === "calc" ? p : null;
+}
+
+/** De configuratie die bij een calculator-pakket hoort. */
+export function configVoorCalc(p: NonNullable<ReturnType<typeof getPackageById>>): PackageConfig {
+  return {
+    size: String(p.sqm),
+    wat: p.workType ?? "beide",
+    pd: String(p.pleisterCm ?? DEFAULT_PD),
+    cd: String(p.chapeCm ?? DEFAULT_CD),
+    /* heat = "kachels erbij" = de woning verwarmt niet zelf. */
+    heat: p.heated === false,
+    weeks: p.rentalWeeks ?? Math.ceil((p.rentalDays ?? 14) / 7),
+    pkg: p.id,
+  };
+}
+
+/**
+ * Dezelfde configuratie, maar op het calculator-pakket als er voor deze woning
+ * een actief is. Zo niet, dan blijft ze ongewijzigd en krijgt de klant het
+ * vaste pakket, zoals altijd. Waterschade heeft geen calculator-pakketten.
+ *
+ * `verwarmd`: verwarmt de woning zelf? (de vraag aan de bezoeker, niet `heat`).
+ */
+export function metCalcPakket(c: PackageConfig, verwarmd: boolean): PackageConfig {
+  if (c.wat !== "chape" && c.wat !== "pleister" && c.wat !== "beide") return c;
+  const wat = c.wat as WorkType;
+  /* Exact, of naar boven afgerond op de laagdikte (chape + pleister kent alleen hele cm). */
+  const p = findCalcPackageNaarBoven(
+    Number(c.size),
+    wat,
+    wat === "pleister" ? null : Number(c.cd),
+    wat === "chape" ? null : Number(c.pd),
+    verwarmd,
+  );
+  if (!p) return c;
+  return { ...configVoorCalc(p), ...(c.floors !== undefined ? { floors: c.floors } : {}) };
 }
 
 export function configToQuery(c: PackageConfig): string {
   return new URLSearchParams({
+    ...(c.pkg ? { pkg: c.pkg } : {}),
     size: c.size,
     wat: c.wat,
     pd: c.pd,
@@ -228,6 +297,8 @@ export function baseItems(c: PackageConfig): PackageItem[] {
   if (!vast) return [];
 
   const items = packageItems(vast);
+  /* Een calculator-pakket koos zijn kachels zelf (soms 0 omdat ze niet op de stroom passen). */
+  if (vast.source === "calc") return items;
   if (!c.heat) return items;
 
   // Wat het portaal als optie in het pakket zette gaat vóór op de vuistregel:
@@ -416,10 +487,10 @@ export function configPrice(c: PackageConfig, items: PackageItem[]): number {
   const inbegrepen = new Map<DeviceKey, number>();
   for (const it of packageItems(vast)) inbegrepen.set(it.k, it.q);
 
-  const weeks = packageWeeks(vast);
+  const factor = extraFactor(vast);
   const meerprijs = items.reduce((som, it) => {
     const extra = Math.max(0, it.q - (inbegrepen.get(it.k) ?? 0));
-    return som + CAT[it.k].w2 * extra * (WEEKS[weeks] ?? 1);
+    return som + CAT[it.k].w2 * extra * factor;
   }, 0);
 
   return Math.round((packageTotal(vast) + meerprijs) * 100) / 100;
@@ -431,8 +502,18 @@ export function configPrice(c: PackageConfig, items: PackageItem[]): number {
  * waarvoor het pakket ontworpen is.
  */
 export function dryingDays(c: PackageConfig): number {
+  return configDays(c);
+}
+
+/**
+ * De huurtermijn in dagen. Vast pakket: weken × 7. Calculator-pakket: het
+ * exacte aantal dagen. Alles wat per dag of per week bijrekent (extra's,
+ * condenspompen, beschikbaarheid, de ophaaldatum) hoort hierop te steunen en
+ * niet op `configWeeks` × 7.
+ */
+export function configDays(c: PackageConfig): number {
   const vast = packageFor(c);
-  return vast ? packageWeeks(vast) * 7 : FIXED_WEEKS * 7;
+  return vast ? pakketDagen(vast) : FIXED_WEEKS * 7;
 }
 
 /**
@@ -455,6 +536,9 @@ function thicknessBits(c: PackageConfig, hoofdletter: boolean): string[] {
 
 /** Productnaamconventie: "Gebouw kleiner dan 180 m2 – Chapedikte 6 cm – …". */
 export function packageTitle(c: PackageConfig): string {
+  /* Calculator-pakket: de titel uit het portaal, niet uit de query. */
+  const calc = calcPakket(c.pkg);
+  if (calc) return `${calc.title} – ${calc.rentalDays} dagen`;
   const parts = [`Gebouw kleiner dan ${c.size} m2`, ...thicknessBits(c, true)];
   parts.push(c.heat ? "incl. verwarming" : "excl. verwarming");
   return parts.join(" – ");
@@ -462,6 +546,15 @@ export function packageTitle(c: PackageConfig): string {
 
 /** Zelfde opsomming, maar als lopende zin onder de titel. */
 export function packageSpecLine(c: PackageConfig): string {
+  const calc = calcPakket(c.pkg);
+  if (calc) {
+    const cm = (n: number | null | undefined) => String(n).replace(".", ",");
+    const lagen =
+      calc.workType === "chape" ? [`chapedikte ${cm(calc.chapeCm)} cm`]
+      : calc.workType === "pleister" ? [`pleisterdikte ${cm(calc.pleisterCm)} cm`]
+      : [`chape ${cm(calc.chapeCm)} cm`, `pleister ${cm(calc.pleisterCm)} cm`];
+    return [`Woning tot ${calc.sqm} m²`, ...lagen, calc.heated ? "woning verwarmd" : "woning onverwarmd", `${calc.rentalDays} dagen`].join(" · ");
+  }
   const bits = [`Woning tot ${c.size} m²`, ...thicknessBits(c, false)];
   bits.push(c.heat ? "inclusief verwarming" : "exclusief verwarming");
   return bits.join(" · ");
@@ -489,6 +582,13 @@ function aantalVan(items: PackageItem[], device: ImageRule["device"]): number {
  */
 function beeldbron(c: PackageConfig): { basis: string; regels: ImageRule[]; galerij: string[] } {
   const vast = packageFor(c);
+  /*
+    Calculator-pakket: de pakketfoto uit het portaal, met dezelfde toestelbeelden
+    ernaast als een vast pakket (packageGallery vult ze aan bij een lege galerij).
+  */
+  if (vast?.source === "calc" && vast.images.length > 0) {
+    return { basis: vast.images[0], regels: [], galerij: [] };
+  }
   if (vast && vast.images.length > 0) {
     return { basis: vast.images[0], regels: vast.imgRules, galerij: vast.images };
   }
@@ -496,6 +596,8 @@ function beeldbron(c: PackageConfig): { basis: string; regels: ImageRule[]; gale
   // over. Beter dan een lege plek, maar het hoort in het portaal ingevuld te
   // worden — daar staat de galerij per pakket.
   const regels = vast?.imgRules ?? [];
+  /* WET_IMG is zelf een banner met aantallen erin; voor een calculator-pakket zou die liegen. */
+  if (vast?.source === "calc") return { basis: "/verhuur/lineup-dryers.webp", regels: [], galerij: [] };
   return { basis: WET_IMG, regels, galerij: [] };
 }
 

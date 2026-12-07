@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { alleenCalculatorPakketten } from "@/data/packages";
 import { useNavigate } from "react-router-dom";
 import PageMeta from "@/components/PageMeta";
 import V3Header from "@/components/home-v3/V3Header";
@@ -12,6 +13,7 @@ import {
   PD_VALUES,
   SIZE_VALUES,
   configToQuery,
+  metCalcPakket,
   type PackageConfig,
 } from "@/lib/verhuur";
 import { useSeo } from "@/data/seo";
@@ -336,6 +338,14 @@ const needsScreed = (wat: string | null) => wat === "chape" || wat === "beide";
 /** Step names in Vernast's funnel view, per panel. */
 const STEP_KEYS = ["Oppervlakte", "Wat drogen", "Dikte pleister", "Dikte chape", "Zelf verwarmen", "Maatwerk"];
 
+/*
+  Zonder vaste pakketten bestaat er geen waterschadepakket meer: de
+  calculator-pakketten rekenen alleen chape en pleister. Waterschade gaat dan
+  naar de waterschadesimulator (met zijn eigen aanvraag), nooit naar een
+  boeking zonder toestellen.
+*/
+const WATERSCHADE_OP_AANVRAAG = alleenCalculatorPakketten();
+
 function sequence(answers: Answers): number[] {
   if (answers.size === "custom") return [0, 5];
   const steps = [0, 1];
@@ -362,7 +372,7 @@ const VerhuurCalculatorPage = () => {
   useFunnelMeting({ step: index, stepKey: STEP_KEYS[index], flow: "calculator" });
 
   const finish = (next: Answers) => {
-    const config: PackageConfig = {
+    const vast: PackageConfig = {
       size: next.size,
       wat: next.wat ?? "beide",
       pd: next.pd === "onbekend" ? DEFAULT_PD : next.pd,
@@ -371,10 +381,26 @@ const VerhuurCalculatorPage = () => {
       heat: next.heat === "nee",
       weeks: 2,
     };
+    // An active calculator package for this house wins over the fixed one.
+    const config = metCalcPakket(vast, next.heat !== "nee");
+    /*
+      Zonder vaste pakketten heeft niet elke combinatie een pakket (pleister boven
+      3 cm samen met chape). Dan het maatwerkpaneel, niet een pakketpagina die
+      meteen terugstuurt naar de eerste vraag.
+    */
+    if (WATERSCHADE_OP_AANVRAAG && !config.pkg) {
+      setAnswers({ ...next, size: "custom" });
+      setPos(1);
+      return;
+    }
     navigate(`${lp("/verhuur/pakket")}?${configToQuery(config)}`);
   };
 
   const advance = (next: Answers) => {
+    if (next.wat === "waterschade" && WATERSCHADE_OP_AANVRAAG) {
+      navigate(lp("/verhuur/waterschade-simulator"));
+      return;
+    }
     const seq = sequence(next);
     if (pos < seq.length - 1) setPos((p) => p + 1);
     else finish(next);
