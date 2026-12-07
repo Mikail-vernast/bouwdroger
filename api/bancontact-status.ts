@@ -1,0 +1,44 @@
+/**
+ * Terug van Bancontact: is er betaald? GET ?id=<paymentId>&t=<token>.
+ *
+ * De boekingspagina vraagt dit om de paar seconden tot het antwoord vast ligt.
+ * Bij `betaald` komt de samenvatting uit het token mee, voor het
+ * bevestigingsscherm — dezelfde vorm als `api/checkout-session.ts`.
+ */
+import { isPaymentId, leesToken, sandboxActief } from "../src/lib/bancontactPro.js";
+import { werkBetalingBij } from "../src/lib/bancontactAfhandeling.js";
+import { clientIp, gate, tooManyRequests } from "../src/lib/rateLimit.js";
+
+/** Ruim voor twee minuten pollen om de twee seconden, plus een herlaadbeurt. */
+const MAX_LOOKUPS = 90;
+
+function json(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json", "cache-control": "no-store" },
+  });
+}
+
+export async function GET(request: Request): Promise<Response> {
+  const url = new URL(request.url);
+  const apiKey = process.env.BANCONTACT_API_KEY_PREPROD || undefined;
+  if (!apiKey || !sandboxActief(url.hostname, apiKey)) return json({ error: "Niet beschikbaar." }, 404);
+
+  const limit = gate(`bc:${clientIp(request)}`, MAX_LOOKUPS, MAX_LOOKUPS * 2);
+  const attempt = limit.attempt();
+  if (!attempt.allowed) return tooManyRequests(attempt.retryAfter);
+
+  const id = url.searchParams.get("id");
+  const token = await leesToken(url.searchParams.get("t"), apiKey);
+  if (!isPaymentId(id) || !token) return json({ error: "Betaling niet gevonden." }, 404);
+
+  const accepted = limit.accept();
+  if (!accepted.allowed) return tooManyRequests(accepted.retryAfter);
+
+  const uitkomst = await werkBetalingBij(apiKey, id, token);
+  return json({
+    status: uitkomst,
+    reference: token.r,
+    ...(uitkomst === "betaald" ? { order: token.s } : {}),
+  });
+}

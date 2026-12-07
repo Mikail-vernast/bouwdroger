@@ -28,6 +28,9 @@ import { setPlatformWaitUntil } from '../src/lib/platformWaitUntil';
 import * as aanvraag from '../api/aanvraag';
 import * as afhaalCheckout from '../api/afhaal-checkout';
 import * as availability from '../api/availability';
+import * as bancontactCallback from '../api/bancontact-callback';
+import * as bancontactCheckout from '../api/bancontact-checkout';
+import * as bancontactStatus from '../api/bancontact-status';
 import * as bookingEvent from '../api/booking-event';
 import * as bookingRelease from '../api/booking-release';
 import * as checkout from '../api/checkout';
@@ -88,6 +91,9 @@ const ROUTES: Record<string, RouteModule> = {
   '/api/aanvraag': aanvraag,
   '/api/afhaal-checkout': afhaalCheckout,
   '/api/availability': availability,
+  '/api/bancontact-callback': bancontactCallback,
+  '/api/bancontact-checkout': bancontactCheckout,
+  '/api/bancontact-status': bancontactStatus,
   '/api/booking-event': bookingEvent,
   '/api/booking-release': bookingRelease,
   '/api/checkout': checkout,

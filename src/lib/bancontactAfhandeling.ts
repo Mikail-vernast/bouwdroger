@@ -1,0 +1,60 @@
+/**
+ * De toestand van een Bancontact-betaling bijwerken: gedeeld door de callback
+ * van Bancontact en de terugkeer van de betaler (`api/bancontact-status.ts`).
+ * Twee wegen naar hetzelfde punt, net als bij Stripe: een callback die laat of
+ * nooit komt (localhost bereikt Bancontact niet) mag de klant niet laten hangen.
+ *
+ * Vertrouwen: de status komt altijd van GET /v3/payments/{id} met onze eigen
+ * sleutel, nooit uit wat de browser of de callback meestuurt. Het token zegt
+ * alleen wat wij gevraagd hebben (referentie en bedrag).
+ */
+import { logAvailabilityFailure, releaseHold } from "./availability.js";
+import {
+  ACK_STATUS,
+  bancontactApi,
+  type BetaalToken,
+  EINDSTATUSSEN,
+  holdId,
+  isBetaald,
+  magErkennen,
+} from "./bancontactPro.js";
+
+export type Uitkomst = "betaald" | "bezig" | "mislukt" | "onbekend";
+
+export async function werkBetalingBij(apiKey: string, paymentId: string, token: BetaalToken): Promise<Uitkomst> {
+  const api = bancontactApi(apiKey);
+  let remote = await api.haal(paymentId);
+  if (!remote) return "onbekend";
+
+  /*
+    Void-profiel: de klant is gedebiteerd, maar Bancontact betaalt pas uit na
+    onze acknowledge. Zonder die stap zet hij de betaling na een tijd op VOIDED
+    en krijgt de klant zijn geld terug — en blijft de pagina eeuwig "wachten op
+    bevestiging" tonen. Erkennen enkel wat bij deze boeking hoort.
+  */
+  if (remote.status === ACK_STATUS) {
+    if (!magErkennen(remote, token)) {
+      console.error(`[bancontact] ${paymentId}: niet erkend, hoort niet bij ${token.r}`);
+      return "bezig";
+    }
+    if (await api.erken(paymentId, token.a)) {
+      remote = (await api.haal(paymentId)) ?? remote;
+    }
+  }
+
+  if (isBetaald(remote, token)) {
+    /*
+      Sandbox: de boeking gaat niet naar het portaal (zie `bancontactPro.ts`),
+      dus er is ook geen order die de hold overneemt. Vrijgeven, anders blijven
+      die toestellen een half uur onnodig bezet in de echte planning.
+    */
+    logAvailabilityFailure(`release ${holdId(token.r)}`, await releaseHold(holdId(token.r)));
+    return "betaald";
+  }
+
+  if (EINDSTATUSSEN.has(remote.status)) {
+    logAvailabilityFailure(`release ${holdId(token.r)}`, await releaseHold(holdId(token.r)));
+    return "mislukt";
+  }
+  return "bezig";
+}
