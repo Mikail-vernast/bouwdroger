@@ -16,6 +16,9 @@
  * Draait als dagelijkse cron; zie de `crons` in `vercel.json`.
  */
 import Stripe from "stripe";
+import { werkBetalingBij } from "../src/lib/bancontactAfhandeling.js";
+import { alleBoekingen } from "../src/lib/bancontactOpslag.js";
+import { omgevingVoorTest, type BoekingSamenvatting } from "../src/lib/bancontactPro.js";
 import { isReference } from "../src/lib/booking.js";
 import { deliverOrder } from "../src/lib/vernastOrder.js";
 
@@ -75,6 +78,28 @@ export async function GET(request: Request): Promise<Response> {
 
       if (await deliverOrder(stripe, session, "vangnet")) afgeleverd += 1;
       else mislukt += 1;
+    }
+
+    /*
+      Bancontact Pro: een boeking die nog niet afgeleverd is. Normaal levert de
+      callback of de pagina na de betaling af; mislukte dat (portaal plat,
+      callback kwijt, klant sloot zijn browser), dan haalt dit ze alsnog op.
+      Alleen ná een paar minuten, zodat een betaling die nog loopt niet
+      tegelijk met de klant zelf wordt nagevraagd.
+    */
+    for (const b of await alleBoekingen()) {
+      if (b.afgeleverd || Date.now() - Date.parse(b.createdAt) < 10 * 60_000) continue;
+      const omgeving = omgevingVoorTest(b.test);
+      if (!omgeving) continue;
+      bekeken += 1;
+      const uitkomst = await werkBetalingBij(omgeving, b.paymentId, {
+        r: b.reference,
+        a: b.cents,
+        e: Number.POSITIVE_INFINITY,
+        s: {} as BoekingSamenvatting,
+      });
+      if (uitkomst === "betaald") afgeleverd += 1;
+      else if (uitkomst === "betaald_niet_afgeleverd") mislukt += 1;
     }
   } catch (error: unknown) {
     const message = error instanceof Error ? error.message : "onbekende fout";

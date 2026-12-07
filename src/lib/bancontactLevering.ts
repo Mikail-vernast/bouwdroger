@@ -1,33 +1,40 @@
 /**
  * Een betaalde Bancontact-boeking afleveren: order naar het portaal, hold vrij,
- * bevestigingsmail naar de klant.
+ * bevestigingsmail, en bij een echte order de Slack-melding en de teammail.
  *
  * Zelfde vertaling als bij Stripe (`sessionToVernast`), zodat een Bancontact-
- * order in het portaal er precies zo uitziet als een Stripe-order. Wat anders is:
+ * order in het portaal er precies zo uitziet als een Stripe-order. Het portaal
+ * herkent hem aan `bc_` in `stripe_session_id` (geen Stripe-sessie: geen
+ * Stripe-terugbetaling, saldo via een nieuwe link).
  *
- * - SANDBOX = TESTORDER. Elke order die hierlangs komt is met de preprod van
- *   Bancontact betaald, dus er is geen geld. Ze komt wel echt in het portaal
- *   (keuze Brent, 07-12-2026: "ik wil dat er een echte order doorkomt"), maar
- *   gemarkeerd: "(TEST Bancontact)" achter de achternaam en een waarschuwing
- *   vooraan de notitie. Een factuur maakt het portaal pas bij de ophaling, dus
- *   een geannuleerde testorder laat geen factuurnummer achter.
- * - Geen Slack-melding en geen interne mail: het team hoort niet uit te rukken
- *   voor een test. De klant (de tester) krijgt wél zijn bevestigingsmail.
- * - Idempotent zoals bij Stripe: het portaal op `(source, external_id)`, de mail
- *   met een vlag in de opslag. Callback en navraag kunnen tegelijk lopen.
+ * SANDBOX = TESTORDER. Met de preprod-sleutel is er geen geld. De order komt
+ * wel echt in het portaal (keuze Brent, 07-12-2026), maar gemarkeerd:
+ * "(TEST Bancontact)" achter de achternaam en een waarschuwing vooraan de
+ * notitie, en zonder Slack of teammail. Een factuur maakt het portaal pas bij de
+ * ophaling, dus een geannuleerde testorder laat geen factuurnummer achter.
+ *
+ * Idempotent zoals bij Stripe: het portaal op `(source, external_id)`, mail en
+ * Slack met een vlag in de opslag. Callback, navraag en vangnet kunnen samen lopen.
  */
 import type Stripe from "stripe";
 import { logAvailabilityFailure, releaseHold } from "./availability.js";
 import { bewaarBoeking, leesBoeking, type WachtendeBoeking } from "./bancontactOpslag.js";
 import { holdId } from "./bancontactPro.js";
 import { sendPaidBookingMails } from "./mail.js";
+import { notifyNewOrder } from "./slack.js";
 import { sessionToVernast } from "./vernastOrder.js";
 import { logSyncFailure, pushOrderToVernast, type VernastOrderPayload } from "./vernastSync.js";
 
 export const TEST_NOTITIE = "TEST — Bancontact Pro-sandbox, geen echt geld. Niet leveren; annuleren na de test.";
 
-/** De vorm van een betaalde Stripe-sessie, met wat `sessionToVernast` leest. */
-function alsSessie(b: WachtendeBoeking, betaaldOp: Date): Stripe.Checkout.Session {
+/** Hoe Bancontact Pro in het portaal en de mails heet (Stripe gebruikt "bancontact" voor zijn eigen variant). */
+export const BETAALMETHODE = "bancontact_pro";
+
+/**
+ * De vorm van een betaalde Stripe-sessie, met wat `sessionToVernast` en de
+ * verlengroute lezen. `id` = `bc_<paymentId>`: zo heet de betaling overal.
+ */
+export function alsSessie(b: WachtendeBoeking, betaaldOp = new Date(b.createdAt)): Stripe.Checkout.Session {
   return {
     id: `bc_${b.paymentId}`,
     client_reference_id: b.reference,
@@ -37,12 +44,14 @@ function alsSessie(b: WachtendeBoeking, betaaldOp: Date): Stripe.Checkout.Sessio
     currency: "eur",
     customer_email: b.email,
     customer_details: null,
+    return_url: b.orderUrl,
     created: Math.floor(betaaldOp.getTime() / 1000),
   } as unknown as Stripe.Checkout.Session;
 }
 
-export function bancontactPayload(b: WachtendeBoeking, betaaldOp: Date): VernastOrderPayload {
-  const payload = sessionToVernast(alsSessie(b, betaaldOp), "bancontact");
+export function bancontactPayload(b: WachtendeBoeking, betaaldOp?: Date): VernastOrderPayload {
+  const payload = sessionToVernast(alsSessie(b, betaaldOp), BETAALMETHODE);
+  if (!b.test) return payload;
   return {
     ...payload,
     last_name: `${payload.last_name ?? ""} (TEST Bancontact)`.trim(),
@@ -52,7 +61,7 @@ export function bancontactPayload(b: WachtendeBoeking, betaaldOp: Date): Vernast
 
 /**
  * Levert af wat nog niet afgeleverd is. `false` als het portaal niet bereikbaar
- * was — de volgende navraag of callback probeert opnieuw.
+ * was — de volgende navraag, callback of het vangnet probeert opnieuw.
  */
 export async function leverBancontactAf(reference: string, paymentId: string, betaaldOp = new Date()): Promise<boolean> {
   const b = await leesBoeking(reference);
@@ -78,8 +87,15 @@ export async function leverBancontactAf(reference: string, paymentId: string, be
     logAvailabilityFailure(`release ${holdId(reference)}`, await releaseHold(holdId(reference)));
   }
 
+  // Slack enkel bij echt geld: het team hoort niet uit te rukken voor een test.
+  if (!b.test && !b.gemeld) {
+    b.gemeld = true;
+    await bewaarBoeking(b);
+    await notifyNewOrder({ payload, pickup: false, orderUrl: b.orderUrl });
+  }
+
   if (!b.gemaild) {
-    // Eerst de vlag, dan de mail: liever één gemiste testmail dan twee.
+    // Eerst de vlag, dan de mail: liever één gemiste mail dan twee.
     b.gemaild = true;
     await bewaarBoeking(b);
     const m = b.metadata;
@@ -94,7 +110,7 @@ export async function leverBancontactAf(reference: string, paymentId: string, be
         city: m.werf_gemeente ?? "",
         orderUrl: b.orderUrl,
       },
-      { team: false },
+      { team: !b.test },
     );
   }
   return true;

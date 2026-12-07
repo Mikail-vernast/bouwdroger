@@ -240,6 +240,7 @@ export default {
    */
   async scheduled(event: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
     setPlatformWaitUntil((task) => ctx.waitUntil(task));
+    setBancontactOpslag(env.BANCONTACT_BOEKINGEN ?? null);
 
     const eigenaar = env.CRON_OWNER ?? 'vercel';
     if (eigenaar !== 'cloudflare') {

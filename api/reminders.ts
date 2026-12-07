@@ -23,6 +23,8 @@ import Stripe from "stripe";
 import { isReference } from "../src/lib/booking.js";
 import { sendDeliveryReminderMail, sendExtensionOfferMail } from "../src/lib/mail.js";
 import { sessionToVernast } from "../src/lib/vernastOrder.js";
+import { alleBoekingen, bewaarBoeking } from "../src/lib/bancontactOpslag.js";
+import { alsSessie, bancontactPayload } from "../src/lib/bancontactLevering.js";
 
 /**
  * Hoe ver terug we sessies ophalen. Ruim, want iemand die twee maanden vooraf
@@ -116,6 +118,67 @@ export async function GET(request: Request): Promise<Response> {
   let verlengingen = 0;
   let overgeslagen = 0;
 
+  /*
+    Eén boeking: de leveringsmail de dag ervoor, de verlengmail twee dagen voor
+    het einde. Waar de vlag staat verschilt per bron (Stripe-metadata of onze
+    eigen opslag); de rest is gelijk.
+
+    Eerst de vlag, dan de mail. Andersom zou een tweede run die begint terwijl
+    de eerste nog verstuurt dezelfde klant twee keer bedienen; nu is het ergste
+    geval een gemiste herinnering, en dat merkt de klant aan de telefoon van de
+    technieker.
+  */
+  const herinner = async (
+    session: Stripe.Checkout.Session,
+    payload: ReturnType<typeof sessionToVernast>,
+    vlag: { heeft: (k: string) => boolean; zet: (k: string) => Promise<void> },
+  ): Promise<void> => {
+    const levertMorgen = meta(session, "leverdatum") === morgen;
+    const huurLooptAf = meta(session, "huur_eind") === eindigtBinnenkort;
+    if (!levertMorgen && !huurLooptAf) return;
+
+    const orderUrl = session.return_url?.replace("{CHECKOUT_SESSION_ID}", session.id) ?? "";
+
+    if (levertMorgen) {
+      if (vlag.heeft(LEVERING_FLAG)) {
+        overgeslagen += 1;
+      } else {
+        await vlag.zet(LEVERING_FLAG);
+
+        const totaalIncl = Number(meta(session, "totaal_incl_btw"));
+        const betaald = (session.amount_total ?? 0) / 100;
+
+        await sendDeliveryReminderMail({
+          payload,
+          paymentType: meta(session, "betaalwijze") === "online" ? "full" : "deposit",
+          // Bij voorkeur het saldo dat de checkout zelf berekende; voor
+          // sessies van vóór die metadata het verschil met het totaal.
+          balanceDue:
+            Number(meta(session, "saldo_bij_levering")) ||
+            (Number.isFinite(totaalIncl) ? totaalIncl - betaald : 0),
+          street: meta(session, "werf_straat") || (payload.address ?? ""),
+          zip: meta(session, "werf_postcode"),
+          city: meta(session, "werf_gemeente"),
+          orderUrl,
+        });
+        leveringen += 1;
+      }
+    }
+
+    if (huurLooptAf) {
+      if (vlag.heeft(VERLENG_FLAG)) {
+        overgeslagen += 1;
+      } else {
+        await vlag.zet(VERLENG_FLAG);
+        await sendExtensionOfferMail({
+          payload,
+          extensionUrl: extensionUrl(session, orderUrl),
+        });
+        verlengingen += 1;
+      }
+    }
+  };
+
   try {
     for await (const session of stripe.checkout.sessions.list({
       created: { gte: since },
@@ -128,61 +191,32 @@ export async function GET(request: Request): Promise<Response> {
       if (!isReference(session.client_reference_id) || !isReference(session.metadata?.referentie)) {
         continue;
       }
-      const levertMorgen = meta(session, "leverdatum") === morgen;
-      const huurLooptAf = meta(session, "huur_eind") === eindigtBinnenkort;
-      if (!levertMorgen && !huurLooptAf) continue;
+      await herinner(session, sessionToVernast(session), {
+        heeft: (vlag) => Boolean(session.metadata?.[vlag]),
+        zet: async (vlag) => {
+          await stripe.checkout.sessions.update(session.id, { metadata: { [vlag]: "1" } });
+        },
+      });
+    }
 
-      const payload = sessionToVernast(session);
-      const orderUrl = session.return_url?.replace("{CHECKOUT_SESSION_ID}", session.id) ?? "";
-
-      /*
-        Eerst de vlag, dan de mail. Andersom zou een tweede run die begint
-        terwijl de eerste nog verstuurt dezelfde klant twee keer bedienen; nu is
-        het ergste geval een gemiste herinnering, en dat merkt de klant aan de
-        telefoon van de technieker.
-      */
-      if (levertMorgen) {
-        if (session.metadata?.[LEVERING_FLAG]) {
-          overgeslagen += 1;
-        } else {
-          await stripe.checkout.sessions.update(session.id, {
-            metadata: { [LEVERING_FLAG]: "1" },
-          });
-
-          const totaalIncl = Number(meta(session, "totaal_incl_btw"));
-          const betaald = (session.amount_total ?? 0) / 100;
-
-          await sendDeliveryReminderMail({
-            payload,
-            paymentType: meta(session, "betaalwijze") === "online" ? "full" : "deposit",
-            // Bij voorkeur het saldo dat de checkout zelf berekende; voor
-            // sessies van vóór die metadata het verschil met het totaal.
-            balanceDue:
-              Number(meta(session, "saldo_bij_levering")) ||
-              (Number.isFinite(totaalIncl) ? totaalIncl - betaald : 0),
-            street: meta(session, "werf_straat") || (payload.address ?? ""),
-            zip: meta(session, "werf_postcode"),
-            city: meta(session, "werf_gemeente"),
-            orderUrl,
-          });
-          leveringen += 1;
-        }
-      }
-
-      if (huurLooptAf) {
-        if (session.metadata?.[VERLENG_FLAG]) {
-          overgeslagen += 1;
-        } else {
-          await stripe.checkout.sessions.update(session.id, {
-            metadata: { [VERLENG_FLAG]: "1" },
-          });
-          await sendExtensionOfferMail({
-            payload,
-            extensionUrl: extensionUrl(session, orderUrl),
-          });
-          verlengingen += 1;
-        }
-      }
+    /*
+      Bancontact Pro-boekingen staan niet bij Stripe maar in onze eigen opslag
+      (`bancontactOpslag.ts`). Zelfde mails, zelfde volgorde; de vlaggen staan op
+      de boeking zelf. TEST-boekingen (sandbox) krijgen ze ook: wie test, ziet
+      zo de hele keten.
+    */
+    for (const b of await alleBoekingen()) {
+      if (!b.afgeleverd) continue;
+      bekeken += 1;
+      const session = alsSessie(b);
+      await herinner(session, bancontactPayload(b), {
+        heeft: (vlag) => (vlag === LEVERING_FLAG ? Boolean(b.mailLevering) : Boolean(b.mailVerlengen)),
+        zet: async (vlag) => {
+          if (vlag === LEVERING_FLAG) b.mailLevering = true;
+          else b.mailVerlengen = true;
+          await bewaarBoeking(b);
+        },
+      });
     }
   } catch (error: unknown) {
     const message = error instanceof Error ? error.message : "onbekende fout";
