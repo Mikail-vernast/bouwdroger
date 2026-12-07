@@ -94,6 +94,14 @@ const WS_ZOLDER_INGERICHT: Record<number, Programma> = {
 /** Eén droogcyclus in de animatie, in seconden. */
 const CYCLUS = 12;
 
+/**
+ * The whole drying film lasts about this long, in seconds (Brent 07-12-2026: "maar 7 à 8
+ * seconden"). It was 6 s of drying per floor plus the placing: 15 to 20 s of waiting.
+ */
+const FILM_BUDGET = 7.5;
+/** Shortest drying per floor: below this a floor flicks from wet to dry. */
+const DROOG_MIN = 1.2;
+
 /** One step of the drying film: which floor, placing or drying, and the days it covers. */
 interface Segment extends FilmPlan { v: number; dagVan: number; dagTot: number }
 
@@ -106,8 +114,12 @@ interface Segment extends FilmPlan { v: number; dagVan: number; dagTot: number }
  */
 function droogfilm(lagen: number, dagen: number, perLaag: number[]): Segment[] {
   const uit: Segment[] = [];
-  // De bovenste verdieping droogt meteen daarna op dezelfde plek: daar geen extra kijkpauze.
-  for (let v = 0; v < lagen; v++) uit.push({ v, modus: "plaatsen", van: 0, tot: 0, duur: plaatsDuur(perLaag[v] ?? 0, v < lagen - 1), toestellen: perLaag[v] ?? 0, dagVan: 0, dagTot: 0 });
+  // No look-around pause after a floor is placed: the camera glides on while the last device settles.
+  for (let v = 0; v < lagen; v++) uit.push({ v, modus: "plaatsen", van: 0, tot: 0, duur: plaatsDuur(perLaag[v] ?? 0, false), toestellen: perLaag[v] ?? 0, dagVan: 0, dagTot: 0 });
+  // The whole film fits FILM_BUDGET: placing keeps its pace (the 3D drops devices on a fixed
+  // clock), drying gets what is left, split over the floors.
+  const plaatsTot = uit.reduce((n, sg) => n + sg.duur, 0);
+  const droogDuur = Math.min(DROOG_DUUR, Math.max(DROOG_MIN, (FILM_BUDGET - plaatsTot) / Math.max(1, lagen)));
   const klaarOp = (v: number) => (lagen === 1 ? dagen : Math.round(dagen * (0.6 + (0.4 * (lagen - 1 - v)) / (lagen - 1))));
   let vorige = 0;
   for (let v = lagen - 1; v >= 0; v--) {
@@ -116,7 +128,7 @@ function droogfilm(lagen: number, dagen: number, perLaag: number[]): Segment[] {
     // beëindigt de film op het moment dat ze droog is, samen met de laatste dag.
     // Elke verdieping begint nat in beeld (van 0), zodat je ze allemaal ziet drogen; de dagteller
     // loopt wel door (dagVan), want de verdiepingen drogen in werkelijkheid tegelijk.
-    uit.push({ v, modus: "drogen", van: 0, tot: 1, duur: DROOG_DUUR, naloop: v > 0 ? 0.5 : 0, dagVan: vorige, dagTot: dag });
+    uit.push({ v, modus: "drogen", van: 0, tot: 1, duur: droogDuur, naloop: v > 0 ? Math.min(0.3, droogDuur * 0.2) : 0, dagVan: vorige, dagTot: dag });
     vorige = dag;
   }
   return uit;
@@ -438,19 +450,25 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   */
   const [geplaatstNu, setGeplaatstNu] = useState(0);
   const [dagNu, setDagNu] = useState(0);
+  /** How far the whole film is, 0..1, on the same clock: it fills the "Bekijk uw pakket" button. */
+  const [filmDeel, setFilmDeel] = useState(0);
   useEffect(() => {
     if (stap !== 4 || !resultaat || !segmenten.length) {
       setGeplaatstNu(0);
       setDagNu(0);
+      setFilmDeel(0);
       return;
     }
     if (filmKlaar || handmatig || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setGeplaatstNu(aantalToestellen);
       setDagNu(resultaat.dagen);
+      setFilmDeel(1);
       return;
     }
     // Alles wat vóór dit segment al stond, telt gewoon mee.
     const voor = segmenten.slice(0, seg).reduce((n, sg) => n + (sg.toestellen ?? 0), 0);
+    const totaal = segmenten.reduce((n, sg) => n + sg.duur, 0);
+    const voorTijd = segmenten.slice(0, seg).reduce((n, sg) => n + sg.duur, 0);
     if (!segment) return;
     // Zelfde klok als de 3D (zie DagTeller): wacht die op zijn modellen, dan staan wij ook stil.
     let start = filmStatus.wacht ? Infinity : performance.now();
@@ -459,7 +477,9 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
     window.addEventListener(FILM_START, opStart);
     window.addEventListener(FILM_WACHT, opWacht);
     const tik = () => {
-      const k = voortgangNa(segment, Math.max(0, (performance.now() - start) / 1000));
+      const sec = Math.max(0, (performance.now() - start) / 1000);
+      const k = voortgangNa(segment, sec);
+      setFilmDeel(totaal > 0 ? Math.min(1, (voorTijd + Math.min(sec, segment.duur)) / totaal) : 1);
       setGeplaatstNu(voor + (segment.modus === "plaatsen" ? Math.floor(k * (segment.toestellen ?? 0) + 1e-6) : 0));
       setDagNu(Math.max(0, Math.floor(segment.dagVan + (segment.dagTot - segment.dagVan) * k + 1e-6)));
     };
@@ -1318,22 +1338,28 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                     <small className="ds-plan-sub">{t.planToestellenSub}</small>
                   </div>
                   {/*
-                    Zolang de film loopt staat er "uw pakket wordt gecalculeerd"
-                    met een balk; is hij uit, dan komt daar de knop. Het scherm
-                    springt niet zelf door: wie de droging wil terugkijken of
-                    een verdieping aanklikt wordt niet weggestuurd, en de stap
-                    naar de prijs blijft een eigen beslissing.
+                    De knop staat er vanaf de eerste seconde (Brent 07-12-2026):
+                    wie zijn antwoord al ziet, hoeft de film niet uit te kijken.
+                    De knop is zelf de voortgangsbalk: hij vult zich in het tempo
+                    van de film en staat helemaal groen zodra die uit is. Eén
+                    plek, dus niets verspringt. Het scherm springt nog altijd
+                    niet zelf door: de stap naar de prijs blijft een eigen keuze.
                   */}
-                  {filmKlaar ? (
-                    <Link className="ds-plan-knop" to={lp(`/verhuur/pakket?${configToQuery(resultaat.config)}${leverzoneNaarQuery(zone?.land ?? null, zone?.postcode ?? null)}`)}>
-                      {t.planKnop} <span aria-hidden="true">→</span>
-                    </Link>
-                  ) : (
-                    <div className="ds-plan-auto" role="status">
-                      {t.planOpenen}
-                      <span className="ds-plan-balk" aria-hidden="true"><i /></span>
-                    </div>
-                  )}
+                  {(() => {
+                    const klaar = filmKlaar || filmDeel >= 1;
+                    return (
+                      <div className="ds-plan-actie">
+                        <small className="ds-plan-status" role="status">{klaar ? t.planKnopSub : t.planOpenen}</small>
+                        <Link
+                          className={`ds-plan-knop${klaar ? " klaar" : ""}`}
+                          style={{ "--v": klaar ? 1 : filmDeel } as CSSProperties}
+                          to={lp(`/verhuur/pakket?${configToQuery(resultaat.config)}${leverzoneNaarQuery(zone?.land ?? null, zone?.postcode ?? null)}`)}
+                        >
+                          <span>{t.planKnop}</span> <span className="ds-plan-pijl" aria-hidden="true">→</span>
+                        </Link>
+                      </div>
+                    );
+                  })()}
                 </div>
               )}
 
