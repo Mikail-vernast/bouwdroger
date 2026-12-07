@@ -2327,22 +2327,41 @@
 .ds-plan-onder{padding:clamp(12px,2dvh,18px) 18px 0;text-align:center}
 .ds-plan-titel{display:block;font-size:clamp(16px,2.3dvh,20px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
 .ds-plan-sub{display:block;margin-top:4px;font-size:12px;color:var(--mid)}
-/* De balk zegt dat het scherm zo doorgaat: die sprong mag niet uit het niets
-   komen. Hij loopt in dezelfde tijd vol als de pauze in het effect (2,2 s). */
-.ds-plan-auto{margin-top:auto;padding:12px 18px 14px;text-align:center;font-size:11px;color:var(--mid)}
-/* De knop neemt de plaats van de balk zodra de film uit is: zelfde hoek van de
-   kaart, zodat het oog er al was. Groen, want hier is alles beantwoord. */
-.ds-sim .ds-plan-knop{display:flex;align-items:center;justify-content:center;gap:9px;
-  margin:auto 16px 16px;padding:14px;border-radius:99px;background:var(--ok);color:#fff!important;
-  font-size:14.5px;font-weight:800;text-decoration:none;transition:transform .15s;
+/* De knop staat er vanaf de start en is zelf de voortgangsbalk (07-12-2026): een
+   donkergroene pil die zich met het lichtere groen vult in het tempo van de film
+   (--v, 0..1, vanuit de pagina). Klikbaar van bij het begin — wie het al gezien
+   heeft, gaat door. Is de film uit, dan staat hij vol, glanst één keer en wijst
+   het pijltje even vooruit. Wit op beide groenen blijft leesbaar. */
+.ds-plan-actie{margin-top:auto;display:grid;gap:8px;padding:12px 16px 16px;text-align:center}
+.ds-plan-status{display:block;min-height:1.3em;font-size:11.5px;line-height:1.3;color:var(--mid);
+  animation:ds-plan-in .25s ease both}
+.ds-sim .ds-plan-knop{position:relative;isolation:isolate;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  padding:14px;border-radius:99px;background:#1d5e38;color:#fff!important;
+  font-size:14.5px;font-weight:800;text-decoration:none;
+  box-shadow:0 1px 0 rgba(255,255,255,.12) inset;
+  transition:transform .15s,box-shadow .3s;
   animation:ds-chip .3s cubic-bezier(.2,1.3,.4,1) both}
+/* De vulling: schaalt in plaats van te groeien, zodat er niets herberekend wordt per tik. */
+.ds-sim .ds-plan-knop::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ok);
+  transform-origin:left center;transform:scaleX(var(--v,0));transition:transform .16s linear}
+.ds-sim .ds-plan-knop::after{content:"";position:absolute;inset:0;z-index:-1;opacity:0;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.32) 50%,transparent 70%);
+  transform:translateX(-100%)}
+.ds-sim .ds-plan-knop.klaar{box-shadow:0 8px 22px -8px var(--ok-glow)}
+.ds-sim .ds-plan-knop.klaar::after{animation:ds-plan-glans .9s .1s ease-out both}
+.ds-sim .ds-plan-knop.klaar .ds-plan-pijl{animation:ds-plan-wijs .7s .25s ease-in-out both}
+.ds-plan-pijl{display:inline-block;transition:transform .2s}
 .ds-sim .ds-plan-knop:hover{transform:translateY(-1px);color:#fff}
-.ds-plan-balk{display:block;width:140px;height:3px;margin:7px auto 0;border-radius:9px;background:var(--p-goot);overflow:hidden}
-.ds-plan-balk i{display:block;height:100%;border-radius:9px;background:var(--ok);animation:ds-plan-vol 2.2s linear both}
-@keyframes ds-plan-vol{from{width:4%}to{width:100%}}
+.ds-sim .ds-plan-knop:hover .ds-plan-pijl{transform:translateX(3px)}
+.ds-sim .ds-plan-knop:focus-visible{outline:3px solid var(--ok-glow);outline-offset:3px}
+@keyframes ds-plan-glans{0%{opacity:1;transform:translateX(-100%)}100%{opacity:1;transform:translateX(100%)}}
+@keyframes ds-plan-wijs{0%,100%{transform:none}40%{transform:translateX(5px)}70%{transform:translateX(-1px)}}
+@keyframes ds-plan-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){
-  .ds-plan-chips li,.ds-plan-balk i{animation:none}
-  .ds-plan-balk i{width:100%}
+  .ds-plan-chips li,.ds-plan-status{animation:none}
+  .ds-sim .ds-plan-knop::before{transition:none}
+  .ds-sim .ds-plan-knop.klaar::after,.ds-sim .ds-plan-knop.klaar .ds-plan-pijl{animation:none}
 }
 .ds-rond--rechts{margin-left:auto}
 /* Gsm: hetzelfde plan, alles een maat kleiner. De knop die hier vroeger in de
@@ -2362,7 +2381,7 @@
   .ds-plan-chips li{padding:3px 8px;font-size:10.5px}
   .ds-plan-onder{padding-top:9px}
   .ds-plan-sub{display:none}
-  .ds-plan-auto{padding:8px 14px 10px}
+  .ds-plan-actie{padding:8px 14px 10px;gap:6px}
 } }
 
 /* ───── stap 2: het dak als drie grote kaarten ─────────────────────────

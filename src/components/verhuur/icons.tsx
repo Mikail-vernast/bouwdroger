@@ -97,6 +97,14 @@ export const DropletPinIcon = ({ size = 19, strokeWidth = 1.9, className }: Icon
   </svg>
 );
 
+export const CardIcon = ({ size = 19, strokeWidth = 1.9, className }: IconProps) => (
+  <svg {...base(size, strokeWidth, className)}>
+    <rect x="2" y="5" width="20" height="14" rx="2" />
+    <path d="M2 10h20" />
+    <path d="M6 15h4" />
+  </svg>
+);
+
 export const TruckIcon = ({ size = 19, strokeWidth = 1.9, className }: IconProps) => (
   <svg {...base(size, strokeWidth, className)}>
     <path d="M10 17h4V5H2v12h3" />
