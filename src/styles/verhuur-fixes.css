@@ -501,17 +501,18 @@
 .vh-pkg .pinfo h1 {
   font-family: var(--fd);
   font-weight: 700;
-  font-size: clamp(26px, 2.6vw, 34px);
-  line-height: 1.1;
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.08;
   letter-spacing: -0.03em;
-  margin-bottom: 8px;
+  margin-bottom: 0;
   text-wrap: balance;
 }
 .vh-pkg .pinfo .psub {
   font-size: 14.5px;
   line-height: 1.5;
   color: var(--txt-mid);
-  margin: 0 0 20px;
+  /* De toestelchips volgen er direct onder; 20 px hier plus hun eigen marge gaf een gat. */
+  margin: 0;
 }
 .vh-pkg .pinfo .pprice {
   display: block;
@@ -523,13 +524,41 @@
 .vh-pkg .pinfo .jump {
   margin-top: 16px;
 }
+/*
+  Groene "Verder" in de boekingswizard (05-12-2026): dezelfde kleur als de
+  boekknop op de pakketpagina, want het is dezelfde handeling.
+*/
+.vh-book .fnav .btn-g {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #fff;
+  box-shadow: 0 10px 24px -12px rgba(22, 163, 74, 0.7);
+}
+/* Wat een dekking níet dekt, met een rood kruisje: het verschil moet in één oogopslag te zien zijn (05-12-2026). */
+.vh-book .cv li.off svg {
+  color: var(--red);
+}
+/* Zonder uitleg onder "Kies uw dekking" plakten de kaarten tegen de titel. */
+.vh-book .dek-klein .blkh + .cvs {
+  margin-top: 20px;
+}
+.vh-book .fnav .btn-g:hover {
+  filter: brightness(1.06);
+  color: #fff;
+}
+/* Compacte boekknop zonder pijl, tekst links, niet over de volle breedte (05-12-2026). */
 .vh-pkg .pinfo .jump .btn {
-  padding: 17px 30px;
+  width: auto;
+  min-width: 180px;
+  padding: 13px 22px;
   font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  justify-content: flex-start;
 }
 .vh-pkg .pinfo .avail {
   justify-content: center;
-  margin: 12px 0 0;
+  margin: 14px 0 0;
   font-size: 12.5px;
 }
 .vh-pkg .pinfo .usp {
@@ -607,13 +636,12 @@
   .vh-pkg .pinfo {
     padding: 22px 20px 20px;
   }
-  .vh-pkg .gal .gth {
-    gap: 8px;
-    margin-top: 8px;
-  }
-  .vh-pkg .gal .gth button {
-    padding: 6px;
-  }
+  .vh-pkg .pinfo .prij { padding: 14px; gap: 10px; }
+  .vh-pkg .pinfo .ptotaal .pv { font-size: 32px; }
+  .vh-pkg .glight { padding: 56px 10px; }
+  .vh-pkg .glight .gnav { width: 40px; height: 40px; }
+  .vh-pkg .glight .gnav.prev { left: 6px; }
+  .vh-pkg .glight .gnav.next { right: 6px; }
 
   /* "Uw pakket": vier kolommen naast elkaar braken de toestelnaam over vier
      regels. Nu aantal + foto links, naam met prijs eronder rechts. */
@@ -721,4 +749,274 @@
 .vh-book .cvs.klein .cv .cvpick {
   padding: 9px;
   font-size: 13px;
+}
+
+/*
+  Naast elkaar is de prijskaart precies even hoog als de foto — niet als foto
+  plús miniatuurrij, anders steekt hij onder de foto uit. Daarom rekt het raster
+  beide kolommen op en trekt de kaart de hoogte van de strook (--gbar) eraf.
+  Binnenin staat de inhoud als één blok in het midden (zie hieronder).
+*/
+@media (min-width: 901px) {
+  .vh-pkg .pgrid {
+    align-items: start;
+  }
+  /* min-height, geen height: op een smal scherm is de inhoud hoger dan de foto en groeit de kaart mee. */
+  .vh-pkg .pinfo {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100% - var(--gbar, 62px));
+  }
+  /*
+    Inhoud als één blok, verticaal gecentreerd. Een versie met de keuze tegen
+    de onderkant gaf een gat tussen de voordelen en de keuze; zo valt de
+    overgebleven ruimte in twee gelijke delen boven en onder.
+  */
+  .vh-pkg .pinfo {
+    justify-content: center;
+  }
+}
+
+/*
+  Laptopbreedte: de foto is daar kleiner, dus ook de hoogte waarin de kaart
+  moet passen. Compacter ritme, zodat kaart en foto ook daar gelijk eindigen.
+*/
+@media (min-width: 901px) and (max-width: 1300px) {
+  .vh-pkg .pinfo {
+    padding: 22px 24px;
+  }
+  .vh-pkg .pinfo .prating {
+    margin-bottom: 14px;
+  }
+  .vh-pkg .pinfo h1 {
+    font-size: 30px;
+  }
+  .vh-pkg .pinfo .usp.usp-kop {
+    margin-top: 14px;
+    gap: 7px;
+  }
+  .vh-pkg .pinfo .usp.usp-kop div {
+    font-size: 13.5px;
+  }
+  .vh-pkg .pinfo .prijen {
+    margin-top: 18px;
+    padding-top: 18px;
+    gap: 8px;
+  }
+  .vh-pkg .pinfo .prij {
+    min-height: 50px;
+    padding: 11px 16px;
+  }
+  .vh-pkg .pinfo .ptotaal {
+    margin-top: 16px;
+  }
+  .vh-pkg .pinfo .ptotaal .pv {
+    font-size: 36px;
+  }
+  .vh-pkg .pinfo .jump {
+    margin-top: 12px;
+  }
+}
+
+/*
+  Stappenrij bovenaan /verhuur/boeking (05-12-2026), in plaats van de dunne
+  rode voortgangsbalk. Zelfde plek: onder de vaste header, dus dezelfde
+  146px bovenmarge op desktop (zie `.vh-book .rail` in verhuur.css).
+*/
+.vh-book .vstappen {
+  margin-top: 146px;
+}
+.vh-book .vstappen ol {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 0 auto;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+.vh-book .vstappen li {
+  display: flex;
+  align-items: center;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.vh-book .vstappen li:last-child {
+  flex: 0 0 auto;
+}
+/* De verbindingslijn naar de volgende stap. */
+.vh-book .vstappen li:not(:last-child)::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  margin: 0 14px;
+  border-radius: 2px;
+  background: rgba(20, 20, 20, 0.12);
+}
+.vh-book .vstappen li.klaar:not(:last-child)::after {
+  background: var(--red);
+}
+.vh-book .vstappen button,
+.vh-book .vstappen .vsi {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  white-space: nowrap;
+}
+.vh-book .vstappen button {
+  cursor: pointer;
+}
+.vh-book .vstappen button:hover .vsl {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.vh-book .vstappen .vsn {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 700;
+  background: #fff;
+  border: 1.5px solid rgba(20, 20, 20, 0.16);
+  color: var(--txt-dim);
+}
+.vh-book .vstappen .vsl {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--txt-dim);
+}
+.vh-book .vstappen li.klaar .vsn {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+.vh-book .vstappen li.klaar .vsl {
+  color: var(--txt);
+}
+.vh-book .vstappen li.nu .vsn {
+  background: #141414;
+  border-color: #141414;
+  color: #fff;
+  box-shadow: 0 0 0 4px rgba(20, 20, 20, 0.08);
+}
+.vh-book .vstappen li.nu .vsl {
+  color: var(--txt);
+  font-weight: 700;
+}
+.vh-book .vstappen .vsmob {
+  display: none;
+}
+@media (max-width: 1100px) {
+  /* Zes labels passen niet meer naast elkaar: alleen het huidige blijft staan. */
+  .vh-book .vstappen li:not(.nu) .vsl {
+    display: none;
+  }
+  .vh-book .vstappen li:not(:last-child)::after {
+    margin: 0 8px;
+  }
+}
+@media (max-width: 900px) {
+  .vh-book .vstappen {
+    margin-top: 0;
+    padding-top: 14px;
+  }
+  .vh-book .vstappen .vsl {
+    display: none;
+  }
+  .vh-book .vstappen .vsn {
+    width: 26px;
+    height: 26px;
+    font-size: 12px;
+  }
+  .vh-book .vstappen .vsmob {
+    display: block;
+    margin: 6px auto 0;
+    padding: 0 var(--pad, 20px);
+    max-width: var(--wrap);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--txt-mid);
+  }
+}
+
+/*
+  Verdiepingsvraag in de gegevensstap, compact (05-12-2026): vier kleine
+  kaartjes met een lage foto, naam en prijs. Ze stond als eigen stap met grote
+  foto's en een alinea uitleg; hier is ze een bijvraag bij het adres.
+*/
+.vh-book .toegang-klein .toegang-keuzes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.vh-book .toegang-klein .toegang-keuze img {
+  height: 78px;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+.vh-book .toegang-klein .toegang-keuze-tekst {
+  padding: 9px 11px 10px;
+  gap: 2px;
+}
+.vh-book .toegang-klein .toegang-keuze-tekst b {
+  font-size: 14px;
+}
+.vh-book .toegang-klein .toegang-keuze-tekst small {
+  font-size: 12px;
+  margin-top: 2px;
+}
+.vh-book .toegang-klein .toegang-verdiepingen {
+  margin-top: 6px;
+}
+@media (max-width: 600px) {
+  .vh-book .toegang-klein .toegang-keuzes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Het akkoordvinkje staat alleen in zijn blok; geen marge van het oude formulier erboven. */
+.vh-book .afronden .cok {
+  margin-top: 0;
+}
+
+/*
+  Gsm (05-12-2026): de hoofdknop bovenaan en over de volle breedte, "terug"
+  eronder als rustige tweede knop. Stond andersom en half zo breed — de knop
+  die de boeking vooruit helpt was op een telefoon de kleinste.
+*/
+@media (max-width: 600px) {
+  .vh-book .pane .fnav {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .vh-book .pane .fnav .btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 52px;
+  }
+  .vh-book .pane .fnav .btn-o {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    min-height: 44px;
+  }
+  /* Ook "Boek nu" op de pakketpagina: duimbreed, tekst in het midden. */
+  .vh-pkg .pinfo .jump .btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 52px;
+  }
+  .vh-book .vstappen {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
 }

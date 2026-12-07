@@ -497,12 +497,22 @@
 .vh-pkg .gal .gmain{background:#fff;border-radius:20px;overflow:hidden;position:relative;display:block}
 /* Vaste verhouding: zonder afmetingen schoof .pinfo eronder op zodra de foto binnenkwam (CLS 0,11). De pakketfoto's zijn vierkant. */
 .vh-pkg .gal .gmain img{width:100%;height:auto;display:block;aspect-ratio:1/1;object-fit:contain}
+/* Bladeren in de grote foto in plaats van een rij miniaturen eronder. */
+.vh-pkg .gal .gveeg{position:absolute;inset:0;touch-action:pan-y}
+/* min-width:0: anders rekt de miniatuurstrook de rasterkolom op gsm breder dan het scherm. */
+.vh-pkg .gal{min-width:0}
+/* Vaste hoogte: de prijskaart ernaast trekt precies dit (--gbar = 52 + 10) van zijn hoogte af. */
+.vh-pkg .gal .gbar{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:10px;height:52px}
+.vh-pkg .gal .gbar .gmini{position:relative;flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-right:6px;padding:2px}
+.vh-pkg .gal .gbar .gmini::-webkit-scrollbar{display:none}
+.vh-pkg .gal .gbar .gmini button{flex:0 0 auto;width:48px;height:48px;padding:3px;border-radius:10px;border:1.5px solid transparent;background:#fff;cursor:pointer;opacity:.6;transition:opacity .15s,border-color .15s}
+.vh-pkg .gal .gbar .gmini button:hover{opacity:1}
+.vh-pkg .gal .gbar .gmini button.on{opacity:1;border-color:#141414}
+.vh-pkg .gal .gbar .gmini img{width:100%;height:100%;object-fit:contain;border-radius:7px;display:block}
+.vh-pkg .gal .gbar .gnav{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line-2);background:#fff;color:#141414;display:grid;place-items:center;cursor:pointer;transition:border-color .15s,background .15s}
+.vh-pkg .gal .gbar .gnav:hover{border-color:#141414}
+.vh-pkg .gal .gbar .gnav:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .vh-pkg .gal .gtag{position:absolute;top:16px;left:16px;z-index:2;background:var(--red);color:#fff;font-family:var(--fb);font-weight:600;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:99px}
-.vh-pkg .gal .gth{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
-.vh-pkg .gal .gth button{background:#fff;border:1.5px solid transparent;border-radius:12px;aspect-ratio:1;padding:10px;cursor:pointer;display:grid;place-items:stretch;overflow:hidden;transition:border-color .15s}
-.vh-pkg .gal .gth button:hover{border-color:var(--line-2)}
-.vh-pkg .gal .gth button.on{border-color:var(--red)}
-.vh-pkg .gal .gth img{width:100%;height:100%;min-height:0;object-fit:contain}
 .vh-pkg .pinfo{background:#fff;border-radius:20px;padding:28px 30px}
 .vh-pkg .pinfo .ptag{font-family:var(--fb);font-weight:600;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
 .vh-pkg .pinfo h2{font-family:var(--fd);font-weight:700;font-size:21px;line-height:1.28;margin-bottom:16px}
@@ -515,8 +525,50 @@
 .vh-pkg .pinfo .pprice{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding-top:16px;border-top:1px solid var(--line)}
 .vh-pkg .pinfo .pprice .pv{font-family:var(--fd);font-weight:700;font-size:34px;letter-spacing:-.03em;line-height:1}
 .vh-pkg .pinfo .pprice .pl{font-size:12.5px;color:var(--txt-dim);margin-top:6px}
-.vh-pkg .pinfo .jump{margin-top:18px}
 .vh-pkg .pinfo .jump .btn{width:100%}
+/*
+  Prijsblok in rijen onder elkaar (optie 2 uit de vijf voorstellen van 05-12-2026):
+  kiezen, totaal met prijs per dag, één grote knop.
+*/
+.vh-pkg .pinfo .prating{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;width:max-content;margin-bottom:20px;padding:7px 14px 7px 10px;background:#F1EFEF;border:1px solid #e6e2e2;border-radius:10px}
+.vh-pkg .pinfo .prating .glogo{width:22px;height:22px;flex-shrink:0}
+.vh-pkg .pinfo .prating .gtekst{display:flex;flex-direction:column;line-height:1.15}
+.vh-pkg .pinfo .prating small{font-size:11px;font-weight:600;color:var(--txt-mid)}
+.vh-pkg .pinfo .prating .gscore{display:flex;align-items:center;gap:6px;margin-top:2px}
+.vh-pkg .pinfo .prating .gscore b{font-size:14px;font-weight:700;color:var(--txt)}
+.vh-pkg .pinfo .prating .gsterren{position:relative;display:inline-block;font-size:13px;letter-spacing:1px;line-height:1}
+.vh-pkg .pinfo .prating .gsterren::before{content:"★★★★★";color:#d6d2d2}
+.vh-pkg .pinfo .prating .gsterren::after{content:"★★★★★";color:#f5a524;position:absolute;left:0;top:0;width:var(--vul);overflow:hidden;white-space:nowrap}
+.vh-pkg .pinfo .prijen{display:flex;flex-direction:column;gap:12px;margin-top:28px;padding-top:28px;border-top:1px solid var(--line)}
+.vh-pkg .pinfo .prij{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:14px;width:100%;min-height:60px;text-align:left;font:inherit;color:inherit;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 18px;cursor:pointer;transition:border-color .15s,box-shadow .15s,background .15s}
+.vh-pkg .pinfo .prij:hover{border-color:var(--line-2)}
+.vh-pkg .pinfo .prij:focus-visible{outline:2px solid #141414;outline-offset:2px}
+.vh-pkg .pinfo .prij.on{border:2px solid var(--red);background:rgba(200,16,46,.03);box-shadow:0 10px 26px -18px rgba(200,16,46,.6)}
+.vh-pkg .pinfo .pradio{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line-2);background:#fff;flex-shrink:0}
+.vh-pkg .pinfo .prij.on .pradio{border:6px solid var(--red)}
+.vh-pkg .pinfo .prt b{font-size:15.5px;font-weight:700}
+.vh-pkg .pinfo .prt .plbl{display:inline-block;margin-left:8px;vertical-align:2px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--ok);color:#fff;padding:3px 8px;border-radius:6px}
+.vh-pkg .pinfo .prt .psave{font-style:normal;font-weight:700;color:var(--ok)}
+.vh-pkg .pinfo .prt small{display:block;font-size:12.5px;color:var(--txt-mid);margin-top:4px;line-height:1.4}
+.vh-pkg .pinfo .ptotaal{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-top:24px}
+.vh-pkg .pinfo .pvrij{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.vh-pkg .pinfo .pipv{font-family:var(--fd);font-size:20px;font-weight:600;color:var(--red);text-decoration-color:var(--red);text-decoration-thickness:2px;align-self:center}
+.vh-pkg .pinfo .ptotaal .pv{font-family:var(--fd);font-weight:800;font-size:44px;letter-spacing:-.035em;line-height:1}
+.vh-pkg .pinfo .ptotaal .pl{font-size:12.5px;color:var(--txt-dim);margin-top:6px}
+.vh-pkg .pinfo .jump{margin-top:18px;margin-bottom:0}
+.vh-pkg .pinfo .pboek{width:100%;justify-content:space-between;font-size:14.5px;padding:12px 22px;box-shadow:0 8px 20px -14px rgba(18,165,88,.8)}
+.vh-pkg .pinfo .usp.usp-kop{margin:20px 0 0;padding:0;border:0;gap:12px}
+.vh-pkg .pinfo .usp.usp-kop div{font-size:14.5px}
+.vh-pkg .pinfo .usp.usp-kop b{font-weight:700}
+/* Popup met de foto op schermgrootte. */
+.vh-pkg .gal .gveeg{background:transparent;border:0;padding:0;cursor:zoom-in}
+.vh-pkg .glight{position:fixed;inset:0;z-index:1000;background:rgba(10,10,10,.92);display:grid;place-items:center;padding:56px 72px}
+.vh-pkg .glight img{width:100%;height:100%;object-fit:contain}
+.vh-pkg .glight .gnav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:grid;place-items:center;cursor:pointer}
+.vh-pkg .glight .gnav.prev{left:16px}
+.vh-pkg .glight .gnav.next{right:16px}
+.vh-pkg .glight .gsluit{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:grid;place-items:center;cursor:pointer}
+.vh-pkg .glight .gteller{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#fff;font-size:13px;font-weight:600;letter-spacing:.04em}
 /* ===== WAT DOET HET ===== */
 .vh-pkg .role{display:grid;gap:14px}
 .vh-pkg .rrow{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
