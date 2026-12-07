@@ -31,7 +31,7 @@ describe("navigatie in het Engels", () => {
   it("linkt naar de Engelse pagina waar die bestaat", () => {
     expect(en.SERVICE.find((l) => l.path === "/en/prices")).toBeTruthy();
     expect(en.FOOTER_SITEMAP[0]).toEqual({ label: "Home", path: "/en" });
-    expect(en.TOESTELLEN.every((l) => l.path.startsWith("/en/rental/unit/"))).toBe(true);
+    expect(en.TOESTELLEN.every((l) => /^\/en\/rental\/(dehumidifier|fan|heater)\//.test(l.path))).toBe(true);
   });
 
   it("gebruikt de Engelse exoniemen voor toestellen en regio's", () => {

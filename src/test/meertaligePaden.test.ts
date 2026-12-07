@@ -18,18 +18,20 @@ describe("meertalige paden", () => {
   });
 
   it("vertaalt een toestelslug, maar laat pakket-id's ongemoeid", () => {
-    expect(vertaalPad("/verhuur/toestel/bouwdroger-70-liter", "fr")).toBe(
-      "/fr/location/appareil/deshumidificateur-chantier-70-litres",
-    );
+    expect(vertaalPad("/verhuur/bouwdroger/70-liter", "fr")).toBe("/fr/location/deshumidificateur/70-litres");
+    expect(vertaalPad("/verhuur/bouwdroger/70-liter", "en")).toBe("/en/rental/dehumidifier/70-litre");
+    expect(vertaalPad("/verhuur/ventilator/axiaal-4500-m3", "en")).toBe("/en/rental/fan/axial-4500-m3");
+    expect(vertaalPad("/verhuur/kachel/30-kw", "fr")).toBe("/fr/location/chauffage/30-kw");
     expect(vertaalPad("/levering/pakket/basis", "fr")).toBe("/fr/livraison/pack/basis");
-    expect(vertaalPad("/verhuur/toestel/bestaat-niet", "fr")).toBeNull();
+    expect(vertaalPad("/verhuur/bouwdroger/bestaat-niet", "fr")).toBeNull();
+    // Een maat hoort bij één soort: een kachel van 70 liter bestaat niet.
+    expect(vertaalPad("/verhuur/kachel/70-liter", "fr")).toBeNull();
   });
 
   it("vindt terug naar het Nederlandse pad, ook met querystring", () => {
     expect(naarNl("/fr/sechage-chape")).toBe("/chape-drogen");
-    expect(naarNl("/fr/location/appareil/deshumidificateur-chantier-70-litres")).toBe(
-      "/verhuur/toestel/bouwdroger-70-liter",
-    );
+    expect(naarNl("/fr/location/deshumidificateur/70-litres")).toBe("/verhuur/bouwdroger/70-liter");
+    expect(naarNl("/en/rental/heater/20-kw")).toBe("/verhuur/kachel/20-kw");
     expect(naarNl("/fr/location/calculateur?m2=40")).toBe("/verhuur/calculator?m2=40");
   });
 

@@ -239,7 +239,7 @@ function lastCommitDate(paths) {
 function lastmodFor(vertaaldeRoute) {
   const route = nlRoute(vertaaldeRoute);
   if (route === "/sitemap") return lastCommitDate(SITEMAP_SOURCES);
-  if (route.startsWith("/verhuur/toestel/")) return lastCommitDate(TOESTEL_SOURCES);
+  if (/^\/verhuur\/(bouwdroger|ventilator|kachel)\//.test(route)) return lastCommitDate(TOESTEL_SOURCES);
   if (route.startsWith("/verhuur/toebehoren/")) return lastCommitDate(TOEBEHOREN_SOURCES);
   if (route.startsWith("/realisaties/")) return lastCommitDate(REALISATIE_SOURCES);
   if (REGIO_SLUGS.includes(route)) return lastCommitDate(REGIO_SOURCES);

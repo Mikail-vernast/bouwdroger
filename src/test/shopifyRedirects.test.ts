@@ -12,7 +12,8 @@
  */
 import { describe, expect, it } from "vitest";
 import { matchRedirect } from "../../worker/vercelRouting";
-import { PRODUCT_ORDER, TOESTEL_SLUG, toestelKey } from "@/data/verhuur";
+import { OUDE_TOESTEL_SLUG, PRODUCT_ORDER, TOESTEL_SLUG, toestelKey, toestelPad } from "@/data/verhuur";
+import { vertaalPad } from "@/i18n/paden";
 
 const bestemming = (pad: string) => matchRedirect(new URL(`https://vernast-bouwdrogers.be${pad}`))?.location;
 
@@ -23,10 +24,10 @@ describe("Shopify-productredirects", () => {
     ["gebouw-kleiner-dan-180-m2-chapedikte-7cm", "/nieuwbouw-drogen"],
     ["ruimte-kleiner-dan-40-m2-pleisterdikte-1cm", "/nieuwbouw-drogen"],
     ["gebouw-kleiner-dan-300-m2-pleisterwerk-chape-drogen", "/nieuwbouw-drogen"],
-    ["bouwdroger-huren-eco-boost-450-m3", "/verhuur/toestel/bouwdroger-50-liter"],
-    ["eco-revolution", "/verhuur/toestel/adsorptiedroger"],
-    ["turbo-axiaalventilator-4500-m-h-5-00-dag", "/verhuur/toestel/axiaalventilator-4500-m3"],
-    ["turbo-radiaalventilator-2250-m-h-5-00-dag", "/verhuur/toestel/radiaalventilator-2250-m3"],
+    ["bouwdroger-huren-eco-boost-450-m3", "/verhuur/bouwdroger/50-liter"],
+    ["eco-revolution", "/verhuur/bouwdroger/adsorptie"],
+    ["turbo-axiaalventilator-4500-m-h-5-00-dag", "/verhuur/ventilator/axiaal-4500-m3"],
+    ["turbo-radiaalventilator-2250-m-h-5-00-dag", "/verhuur/ventilator/radiaal-2250-m3"],
     // Het enige toebehoren met een eigen fiche; de rest van /collections/toebehoren
     // valt nog altijd op het overzicht.
     ["condenspomp-extern", "/verhuur/toebehoren/condenspomp"],
@@ -56,14 +57,40 @@ describe("Shopify-productredirects", () => {
   /*
     De toestelpagina's droegen tot 11-2026 hun typenummer als URL. Die URL's
     staan in verstuurde offertes en bevestigingsmails, dus ze mogen nooit op
-    een 404 uitkomen -- zie TOESTEL_SLUG in src/data/verhuur.ts.
+    een 404 uitkomen -- zie TOESTEL_SLUG in src/data/verhuur.ts. Ze wijzen
+    rechtstreeks naar de huidige URL, niet via /verhuur/toestel/<slug>: een
+    keten van twee redirects kost een extra rondgang en een deel van het signaal.
   */
-  it.each(Object.entries(TOESTEL_SLUG))(
-    "stuurt de oude typenummer-URL /verhuur/toestel/%s door",
-    (key, slug) => {
-      expect(bestemming(`/verhuur/toestel/${key}`)).toBe(`/verhuur/toestel/${slug}`);
+  it.each(Object.keys(TOESTEL_SLUG))(
+    "stuurt de oude typenummer-URL /verhuur/toestel/%s in één stap door",
+    (key) => {
+      expect(bestemming(`/verhuur/toestel/${key}`)).toBe(toestelPad(key));
     }
   );
+
+  /*
+    Van 11-2026 tot 12-2026 stonden de toestellen onder /verhuur/toestel/<slug>,
+    in het Frans onder /location/appareil/ en in het Engels onder /rental/unit/.
+    Die URL's stonden geïndexeerd en in de sitemap.
+  */
+  it.each(Object.entries(OUDE_TOESTEL_SLUG))(
+    "stuurt de oude /toestel/-URL's van %s door naar de nieuwe, in elke taal",
+    (key, oud) => {
+      expect(bestemming(`/verhuur/toestel/${oud.nl}`)).toBe(toestelPad(key));
+      expect(bestemming(`/fr/location/appareil/${oud.fr}`)).toBe(vertaalPad(toestelPad(key), "fr"));
+      expect(bestemming(`/en/rental/unit/${oud.en}`)).toBe(vertaalPad(toestelPad(key), "en"));
+      // En wie via `vite dev` of een oude link toch op de pagina belandt:
+      for (const slug of Object.values(oud)) expect(toestelKey(slug)).toBe(key);
+    }
+  );
+
+  it("laat geen redirect meer naar een /toestel/-URL wijzen", () => {
+    for (const key of Object.keys(TOESTEL_SLUG)) {
+      const doel = bestemming(`/verhuur/toestel/${key}`);
+      expect(doel).not.toContain("/toestel/");
+      expect(bestemming(doel!)).toBeUndefined();
+    }
+  });
 
   it("heeft voor elk toestel in het gamma een geprerenderde URL", () => {
     // Een slug vergeten betekent een pagina die alleen via de oude URL te

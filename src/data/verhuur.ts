@@ -1003,13 +1003,14 @@ export const PRODUCT_ORDER = [
 ].filter((key) => PRODUCTS[key]);
 
 /**
- * De slug waaronder een toestel op /verhuur/toestel/<slug> staat.
+ * Waar een toestel staat: /verhuur/<soort>/<maat>, bv. /verhuur/bouwdroger/70-liter.
  *
  * Tot 11-2026 was dat de sleutel zelf: /verhuur/toestel/ttk350. Een typenummer
  * is geen zoekopdracht — niemand tikt "ttk350" in, mensen zoeken op het
  * soortwoord plus de maat waarop ze vergelijken ("bouwdroger 70 liter",
- * "bouwkachel 30 kW"). Dat staat nu in de URL, en daarmee ook in de blauwe
- * link in de zoekresultaten en in elke gedeelde link.
+ * "bouwkachel 30 kW"). Daarna stond het onder /verhuur/toestel/bouwdroger-70-liter;
+ * sinds 12-2026 is de soort de map en de maat de pagina, zonder "toestel"
+ * ertussen (zie `TOESTEL_MATEN` in i18n/paden.ts).
  *
  * De sleutels zelf blijven ongemoeid: die staan in verstuurde orders, in de
  * Stripe-metadata en in het portaal. Alleen de URL verandert.
@@ -1019,43 +1020,70 @@ export const PRODUCT_ORDER = [
  * de URL niet mee te verspringen — een URL die wijzigt bij een prijspublicatie
  * verliest zijn posities en breekt elke link die ernaar wijst.
  */
+export const TOESTEL_SOORT: Record<string, string> = {
+  ttk170: "bouwdroger",
+  ttk350: "bouwdroger",
+  ttk650: "bouwdroger",
+  revolution: "bouwdroger",
+  ttv4500: "ventilator",
+  radiaal2250: "ventilator",
+  teddh30: "kachel",
+  teddh20: "kachel",
+};
+
+/** Het maat-segment (Nederlands) per sleutel. */
 export const TOESTEL_SLUG: Record<string, string> = {
-  ttk170: "bouwdroger-50-liter",
-  ttk350: "bouwdroger-70-liter",
-  ttk650: "bouwdroger-110-liter",
-  revolution: "adsorptiedroger",
-  ttv4500: "axiaalventilator-4500-m3",
-  radiaal2250: "radiaalventilator-2250-m3",
-  teddh30: "bouwkachel-30-kw",
-  teddh20: "bouwkachel-20-kw",
+  ttk170: "50-liter",
+  ttk350: "70-liter",
+  ttk650: "110-liter",
+  revolution: "adsorptie",
+  ttv4500: "axiaal-4500-m3",
+  radiaal2250: "radiaal-2250-m3",
+  teddh30: "30-kw",
+  teddh20: "20-kw",
+};
+
+/**
+ * De slugs van vóór 12-2026, in elke taal. vercel.json verwijst ze door, maar
+ * `vite dev` kent die redirects niet, en een oude link in een e-mail of een
+ * bladwijzer hoort niet op het eerste toestel uit te komen.
+ */
+export const OUDE_TOESTEL_SLUG: Record<string, { nl: string; fr: string; en: string }> = {
+  ttk170: { nl: "bouwdroger-50-liter", fr: "deshumidificateur-chantier-50-litres", en: "construction-dehumidifier-50-litre" },
+  ttk350: { nl: "bouwdroger-70-liter", fr: "deshumidificateur-chantier-70-litres", en: "construction-dehumidifier-70-litre" },
+  ttk650: { nl: "bouwdroger-110-liter", fr: "deshumidificateur-chantier-110-litres", en: "construction-dehumidifier-110-litre" },
+  revolution: { nl: "adsorptiedroger", fr: "deshumidificateur-adsorption", en: "desiccant-dehumidifier" },
+  ttv4500: { nl: "axiaalventilator-4500-m3", fr: "ventilateur-axial-4500-m3", en: "axial-fan-4500-m3" },
+  radiaal2250: { nl: "radiaalventilator-2250-m3", fr: "ventilateur-radial-2250-m3", en: "radial-fan-2250-m3" },
+  teddh30: { nl: "bouwkachel-30-kw", fr: "chauffage-de-chantier-30-kw", en: "site-heater-30-kw" },
+  teddh20: { nl: "bouwkachel-20-kw", fr: "chauffage-de-chantier-20-kw", en: "site-heater-20-kw" },
 };
 
 /*
-  Ook de vertaalde slugs (`/fr/location/appareil/deshumidificateur-chantier-70-litres`)
-  wijzen naar dezelfde sleutel. De Franse route geeft het laatste segment
-  ongewijzigd door aan dezelfde pagina; zonder deze regels viel elke Franse
-  toestelpagina terug op het eerste toestel uit het gamma.
+  De pagina krijgt alleen het laatste segment binnen, in eender welke taal:
+  `70-liter`, `70-litres`, `70-litre`. Zonder deze regels viel elke vertaalde
+  toestelpagina terug op het eerste toestel uit het gamma. De oude slugs staan
+  er ook in.
 */
 const SLEUTEL_PER_SLUG: Record<string, string> = Object.fromEntries(
   Object.entries(TOESTEL_SLUG).flatMap(([key, slug]) => [
     [slug, key],
     ...Object.values(TOESTEL_SLUG_VERTAALD[slug] ?? {}).map((vertaald) => [vertaald, key]),
+    ...Object.values(OUDE_TOESTEL_SLUG[key] ?? {}).map((oud) => [oud, key]),
   ])
 );
 
 /** Het pad naar de detailpagina van een toestel. Typ dit nergens over. */
 export function toestelPad(key: string): string {
-  return `/verhuur/toestel/${TOESTEL_SLUG[key] ?? key}`;
+  const soort = TOESTEL_SOORT[key];
+  return soort ? `/verhuur/${soort}/${TOESTEL_SLUG[key]}` : `/verhuur/bouwdroger/${key}`;
 }
 
 /**
  * Van URL-segment naar sleutel in `PRODUCTS`.
  *
- * Aanvaardt de Nederlandse slug, de vertaalde slugs uit `i18n/paden.ts` en
- * ook nog de oude sleutel-URL. De redirects in vercel.json vangen die
- * af vóór de pagina laadt, maar `vite dev` kent die redirects niet en een oude
- * link in een e-mail of een bladwijzer hoort hoe dan ook niet op het eerste
- * toestel uit te komen.
+ * Aanvaardt de Nederlandse maat, de vertaalde maten uit `i18n/paden.ts`, de
+ * oude slugs van vóór 12-2026 en ook nog de oude sleutel-URL.
  */
 export function toestelKey(slug: string | undefined): string | undefined {
   if (!slug) return undefined;

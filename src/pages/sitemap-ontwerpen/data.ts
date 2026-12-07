@@ -199,5 +199,5 @@ export const TELLING = {
   realisaties: REALISATIES.length,
 };
 
-/** "/verhuur/toestel/x" → ["verhuur", "toestel", "x"] — voor de pad-weergave. */
+/** "/verhuur/bouwdroger/x" → ["verhuur", "bouwdroger", "x"] — voor de pad-weergave. */
 export const padDelen = (path: string) => path.split("/").filter(Boolean);
