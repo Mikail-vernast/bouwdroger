@@ -138,6 +138,9 @@ export interface BoekingTeksten {
   gemeentePlaceholder: string;
   /** Onder het telefoonveld zodra wat er staat geen bestaand nummer kan zijn. */
   telOngeldig: string;
+  mailBestaatNiet: string;
+  mailNep: string;
+  mailBedoelt: string;
   betalenKop: string;
   korting: string;
   volledigOnline: string;
@@ -456,6 +459,9 @@ const nl: BoekingTeksten = {
   gemeente: "Gemeente",
   gemeentePlaceholder: "Gemeente",
   telOngeldig: "Dit nummer klopt niet. Bv. 0470 18 52 96 of +32 470 18 52 96.",
+  mailBestaatNiet: "Op dit e-mailadres kan geen mail aankomen. Controleer het even.",
+  mailNep: "Vul uw echte e-mailadres in: daar sturen we uw bevestiging en factuur naartoe.",
+  mailBedoelt: "Bedoelt u",
   betalenKop: "Hoe wilt u betalen?",
   korting: "5% korting",
   volledigOnline: "Volledig online betalen",
@@ -780,6 +786,9 @@ const fr: BoekingTeksten = {
   gemeente: "Commune",
   gemeentePlaceholder: "Commune",
   telOngeldig: "Ce numéro n'est pas valide. P. ex. 0470 18 52 96 ou +32 470 18 52 96.",
+  mailBestaatNiet: "Aucun e-mail ne peut arriver à cette adresse. Vérifiez-la.",
+  mailNep: "Indiquez votre vraie adresse e-mail : nous y envoyons votre confirmation et votre facture.",
+  mailBedoelt: "Vouliez-vous dire",
   betalenKop: "Comment souhaitez-vous payer ?",
   korting: "5 % de réduction",
   volledigOnline: "Tout payer en ligne",
@@ -1102,6 +1111,9 @@ const en: BoekingTeksten = {
   gemeente: "Town",
   gemeentePlaceholder: "Town",
   telOngeldig: "This number doesn't look right. E.g. 0470 18 52 96 or +32 470 18 52 96.",
+  mailBestaatNiet: "No email can arrive at this address. Please check it.",
+  mailNep: "Enter your real email address: we send your confirmation and invoice there.",
+  mailBedoelt: "Did you mean",
   betalenKop: "How would you like to pay?",
   korting: "5% discount",
   volledigOnline: "Pay in full online",

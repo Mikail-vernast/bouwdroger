@@ -10,6 +10,7 @@ import LeverKalender from "@/components/verhuur/LeverKalender";
 import OptieInfo from "@/components/verhuur/OptieInfo";
 import { STRIPE_APPEARANCE } from "@/lib/stripeAppearance";
 import { isValidEmail, isValidPhone, maskBedrijf, maskBtw, maskEmail, maskName, maskPhone, maskStreet } from "@/lib/inputMask";
+import { controleerEmail, nepEmail, type MailOordeel } from "@/lib/emailControle";
 import {
   ArrowRightIcon,
   BoltIcon,
@@ -300,6 +301,7 @@ function isComplete(c: Customer, type: CustomerType, leverbaar: boolean): boolea
     leverbaar &&
     c.name.trim().length > 1 &&
     isValidEmail(c.mail) &&
+    !nepEmail(c.mail) &&
     isValidPhone(c.tel) &&
     c.addr.trim().length > 3 &&
     c.post.trim().length === 4 &&
@@ -668,10 +670,30 @@ const VerhuurBoekingPage = () => {
   // `isComplete` haar wel.
   const gegevensOk = isComplete({ ...customer, ok: true, post: customer.post || "0000" }, customerType, true);
 
+  /*
+    Het oordeel over het e-mailadres (zie emailControle.ts): bij het verlaten
+    van het veld, en nog eens bij "Verder" als dat nog niet gebeurde. Het hoort
+    bij één adres; wie het aanpast, wist het.
+  */
+  const [mailOordeel, setMailOordeel] = useState<{ voor: string; oordeel: MailOordeel } | null>(null);
+  const mailFout = mailOordeel && mailOordeel.voor === customer.mail && !mailOordeel.oordeel.ok ? mailOordeel.oordeel : null;
+  const controleerMail = useCallback(async (mail: string): Promise<boolean> => {
+    if (!isValidEmail(mail)) return false;
+    const oordeel = await controleerEmail(mail);
+    setMailOordeel({ voor: mail, oordeel });
+    return oordeel.ok;
+  }, []);
+
   /** "Verder" onder een deel: controleer alleen wat dat deel vroeg. */
   const verderNaDeel = () => {
     if (deel === "gegevens" && !gegevensOk) {
       setToonGegevensFout(true);
+      return;
+    }
+    if (deel === "gegevens" && !(mailOordeel?.voor === customer.mail && mailOordeel.oordeel.ok)) {
+      void controleerMail(customer.mail).then((ok) => {
+        if (ok) naarDeel(delen[deelIndex + 1]);
+      });
       return;
     }
     // Zonder werf geen transport en geen juist totaal: eerst de plaats kiezen.
@@ -1442,8 +1464,34 @@ const VerhuurBoekingPage = () => {
                       spellCheck={false}
                       placeholder={t.emailPlaceholder}
                       value={customer.mail}
+                      aria-invalid={mailFout ? true : undefined}
+                      aria-describedby={mailFout ? "fMailFout" : undefined}
+                      onBlur={() => {
+                        if (isValidEmail(customer.mail)) void controleerMail(customer.mail);
+                      }}
                       onChange={(e) => setCustomer({ ...customer, mail: maskEmail(e.target.value) })}
                     />
+                    {(mailFout || (toonGegevensFout && customer.mail && nepEmail(customer.mail))) && (
+                      <small id="fMailFout" className="veldfout" role="alert">
+                        {mailFout?.suggestie ? (
+                          <>
+                            {t.mailBedoelt}{" "}
+                            <button
+                              type="button"
+                              className="veldsuggestie"
+                              onClick={() => setCustomer({ ...customer, mail: mailFout.suggestie ?? customer.mail })}
+                            >
+                              {mailFout.suggestie}
+                            </button>
+                            ?
+                          </>
+                        ) : mailFout?.reden === "domein" ? (
+                          t.mailBestaatNiet
+                        ) : (
+                          t.mailNep
+                        )}
+                      </small>
+                    )}
                   </div>
                 </div>
 

@@ -2684,3 +2684,4 @@
 /* Foutregel onder een veld in de boeking (telefoon). */
 .vh-book .fld .veldfout { display: block; margin-top: 6px; font-size: 12.5px; line-height: 1.4; color: #c8102e; }
 .vh-book .fld input[aria-invalid="true"] { border-color: #c8102e; }
+.vh-book .fld .veldsuggestie { padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: #c8102e; text-decoration: underline; cursor: pointer; }

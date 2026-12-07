@@ -5,6 +5,7 @@
  * wie het veld invult, belooft de pagina alleen dat hij het straks niet nog
  * eens hoeft te typen.
  */
+import { nepEmail } from "./emailControle.js";
 import { isValidEmail, isValidPhone, maskEmail, maskPhone } from "./inputMask.js";
 
 const SLEUTEL = "vernast-contact";
@@ -22,7 +23,7 @@ export interface ContactVooraf {
 export function splitsContact(invoer: string): ContactVooraf {
   const waarde = invoer.trim().slice(0, 200);
   if (!waarde) return {};
-  if (waarde.includes("@")) return isValidEmail(waarde) ? { mail: maskEmail(waarde) } : {};
+  if (waarde.includes("@")) return isValidEmail(waarde) && !nepEmail(waarde) ? { mail: maskEmail(waarde) } : {};
   if (/^[+\d\s()./-]+$/.test(waarde) && isValidPhone(waarde)) return { tel: maskPhone(waarde) };
   return {};
 }
