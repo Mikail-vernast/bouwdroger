@@ -194,6 +194,8 @@ interface StoredBooking {
 }
 
 const STORAGE_KEY = "vernast-boeking";
+/** Het paymentId van een Bancontact-betaling (sandbox), voor de navraag na de terugkeer. */
+const BC_STORAGE_KEY = "vernast-boeking-bc";
 
 function readStored(): StoredBooking | null {
   if (typeof sessionStorage === "undefined") return null;
@@ -340,7 +342,9 @@ const VerhuurBoekingPage = () => {
     Bewust in de initializer: één render later is te laat, dan heeft hij de
     dekkingsstap al zien staan.
   */
-  const [step, setStep] = useState(() => (searchParams.get("session_id") ? STEP_VERIFY : STEP_OPTIONS));
+  const [step, setStep] = useState(() =>
+    searchParams.get("session_id") || searchParams.get("bc") ? STEP_VERIFY : STEP_OPTIONS,
+  );
   const [deel, setDeel] = useState<Deel>("gegevens");
   const [toonGegevensFout, setToonGegevensFout] = useState(false);
   /*
@@ -868,6 +872,96 @@ const VerhuurBoekingPage = () => {
 
   const sessionId = searchParams.get("session_id");
   const cancelled = searchParams.get("betaling") === "geannuleerd";
+  /** Terug van de betaalpagina van Bancontact Pro (sandbox): het ondertekende token. */
+  const bcToken = searchParams.get("bc");
+
+  /*
+    Bancontact Pro — alleen de sandbox, alleen buiten productie (zie
+    `src/lib/bancontactPro.ts`). De server zegt of ze hier aanstaat; dan gaat
+    "betalen" langs Bancontact in plaats van Stripe.
+  */
+  const [bancontactSandbox, setBancontactSandbox] = useState(false);
+  useEffect(() => {
+    let active = true;
+    fetch("/api/bancontact-checkout")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { enabled?: boolean } | null) => {
+        if (active) setBancontactSandbox(Boolean(data?.enabled));
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  /*
+    Terug van Bancontact: om de twee seconden navragen tot de betaling vastligt.
+    Bancontact meldt het ook via de callback, maar die bereikt localhost niet en
+    kan laat komen; deze navraag erkent en bevestigt dan zelf.
+  */
+  useEffect(() => {
+    if (!bcToken) return;
+    const paymentId = sessionStorage.getItem(BC_STORAGE_KEY);
+    let active = true;
+    let pogingen = 0;
+    const stop = (fout: string) => {
+      setStep(STEP_OPTIONS);
+      setDeel("extras");
+      setPayError(fout);
+      setSearchParams((prev) => {
+        const next = new URLSearchParams(prev);
+        next.delete("bc");
+        return next;
+      }, { replace: true });
+    };
+    if (!paymentId) {
+      stop(t.nietTeruggevonden);
+      return;
+    }
+    const vraag = () => {
+      fetch(`/api/bancontact-status?id=${encodeURIComponent(paymentId)}&t=${encodeURIComponent(bcToken)}`)
+        .then((r) => r.json())
+        .then((data: { status?: string; reference?: string; order?: OrderSummary }) => {
+          if (!active) return;
+          if (data.status === "betaald" && data.reference) {
+            setReference(data.reference);
+            setOrdered(data.order ?? null);
+            setStep(STEP_DONE);
+            trackSubmit();
+            sessionStorage.removeItem(STORAGE_KEY);
+            sessionStorage.removeItem(BC_STORAGE_KEY);
+            setSearchParams((prev) => {
+              const next = new URLSearchParams(prev);
+              next.delete("bc");
+              return next;
+            }, { replace: true });
+            return;
+          }
+          if (data.status === "mislukt") {
+            sessionStorage.removeItem(BC_STORAGE_KEY);
+            stop(t.geannuleerd);
+            return;
+          }
+          // Drie minuten: langer dan een Bancontact-betaling geldig blijft.
+          if (++pogingen >= 90) {
+            stop(t.statusNietOpgehaald);
+            return;
+          }
+          window.setTimeout(vraag, 2000);
+        })
+        .catch(() => {
+          if (!active) return;
+          if (++pogingen >= 90) stop(t.statusNietOpgehaald);
+          else window.setTimeout(vraag, 2000);
+        });
+    };
+    vraag();
+    return () => {
+      active = false;
+    };
+    // Zie het Stripe-effect hierboven: `t` hoort bij de URL.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [bcToken]);
 
   /**
    * Haalt `session_id` en `betaling` uit de adresbalk zodra we ze verwerkt
@@ -1023,7 +1117,7 @@ const VerhuurBoekingPage = () => {
     }
 
     try {
-      const response = await fetch("/api/checkout", {
+      const response = await fetch(bancontactSandbox ? "/api/bancontact-checkout" : "/api/checkout", {
         method: "POST",
         headers: { "content-type": "application/json" },
         // De vorige sessie gaat mee zodat de server haar laat vervallen en de
@@ -1041,6 +1135,9 @@ const VerhuurBoekingPage = () => {
         error?: string;
         code?: string;
         blocked_start_dates?: string[];
+        /** Alleen Bancontact: de betaalpagina waar de browser heen gaat. */
+        checkoutUrl?: string;
+        paymentId?: string;
       };
       /*
         Iemand is ons voor geweest tussen het kiezen van de datum en het klikken
@@ -1064,6 +1161,17 @@ const VerhuurBoekingPage = () => {
         staleSession();
         setDeel("datum");
         goTo(STEP_OPTIONS);
+        return;
+      }
+      if (bancontactSandbox) {
+        if (!response.ok || !data.checkoutUrl || !data.paymentId) {
+          setPayError(response.status === 429 ? t.teVeel : (data.error ?? t.nietGestart));
+          setPaying(false);
+          return;
+        }
+        // Na de omweg langs Bancontact is dit ID de enige weg naar de status.
+        sessionStorage.setItem(BC_STORAGE_KEY, data.paymentId);
+        window.location.assign(data.checkoutUrl);
         return;
       }
       if (!response.ok || !data.clientSecret || !data.publishableKey || !data.sessionId) {
