@@ -14,7 +14,6 @@ import LeverKalender from "@/components/verhuur/LeverKalender";
 import OptieInfo from "@/components/verhuur/OptieInfo";
 import { STRIPE_APPEARANCE } from "@/lib/stripeAppearance";
 import V3Header from "@/components/home-v3/V3Header";
-import V3Footer from "@/components/home-v3/V3Footer";
 import { isValidEmail, isValidPhone, maskBedrijf, maskBtw, maskEmail, maskName, maskPhone, maskStreet } from "@/lib/inputMask";
 import {
   ArrowRightIcon,
@@ -2821,7 +2820,6 @@ const VerhuurBoekingPage = () => {
         </div>
       </section>
 
-      <V3Footer />
     </div>
   );
 };
