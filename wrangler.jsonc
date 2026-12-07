@@ -70,6 +70,9 @@
     "enabled": true
   },
 
+  // Bancontact Pro: de boeking tussen het aanmaken van de betaling en de bevestiging (src/lib/bancontactOpslag.ts).
+  "kv_namespaces": [{ "binding": "BANCONTACT_BOEKINGEN", "id": "b4a1ed97552142c4a74610d538c368ea" }],
+
   "vars": {
     // `src/lib/origin.ts` vertrouwt de Host-header alleen buiten een deploy.
     // Vercel zet daarvoor zelf `VERCEL_ENV`; Cloudflare kent die niet, en

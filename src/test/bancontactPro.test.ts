@@ -8,14 +8,19 @@
  * - een token van iemand anders, of een ander bedrag, levert nooit "betaald";
  * - een betaling die op ons wacht (PENDING_MERCHANT_ACKNOWLEDGEMENT) wordt
  *   alleen erkend als ze bij de boeking hoort;
- * - niets gaat naar het portaal, de mail of Slack.
+ * - na betaling één order naar het portaal, gemarkeerd als TEST, één mail aan
+ *   de klant, geen teammail en geen Slack — ook als callback en navraag allebei komen.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("stripe", () => ({ default: class {} }));
 vi.mock("../lib/slack.js", () => ({ postToSlack: vi.fn(), logSlackFailure: vi.fn(), notifyNewOrder: vi.fn() }));
 vi.mock("../lib/mail.js", () => ({ alertAvailabilityFailure: vi.fn(async () => {}), sendPaidBookingMails: vi.fn() }));
-vi.mock("../lib/vernastSync.js", () => ({ pushOrderToVernast: vi.fn(), logSyncFailure: vi.fn() }));
+const pushOrderToVernast = vi.fn(async (_p: unknown) => ({ ok: true }));
+vi.mock("../lib/vernastSync.js", () => ({
+  pushOrderToVernast: (p: unknown) => pushOrderToVernast(p),
+  logSyncFailure: vi.fn(),
+}));
 
 const holdForSession = vi.fn(async () => ({ ok: true }));
 const releaseHold = vi.fn(async () => ({ ok: true }));
@@ -35,7 +40,8 @@ const { POST: maak, GET: aan } = await import("../../api/bancontact-checkout.js"
 const { GET: status } = await import("../../api/bancontact-status.js");
 const { POST: callback } = await import("../../api/bancontact-callback.js");
 const { sandboxActief, tekenToken, leesToken, magErkennen, isBetaald } = await import("../lib/bancontactPro.js");
-const { pushOrderToVernast } = await import("../lib/vernastSync.js");
+const { setBancontactOpslag } = await import("../lib/bancontactOpslag.js");
+const { notifyNewOrder } = await import("../lib/slack.js");
 const { sendPaidBookingMails } = await import("../lib/mail.js");
 const { bookingSummary, normalizeOptions, toCents } = await import("../lib/booking.js");
 const { parseConfig } = await import("../lib/verhuur.js");
@@ -78,6 +84,14 @@ beforeEach(() => {
   erkend.length = 0;
   holdForSession.mockClear();
   releaseHold.mockClear();
+  pushOrderToVernast.mockClear();
+  pushOrderToVernast.mockImplementation(async () => ({ ok: true }));
+  vi.mocked(sendPaidBookingMails).mockClear();
+  const kv = new Map<string, string>();
+  setBancontactOpslag({
+    get: async (k) => kv.get(k) ?? null,
+    put: async (k, v) => void kv.set(k, v),
+  });
   vi.stubGlobal("fetch", vi.fn(async (input: string | URL, init?: RequestInit) => {
     const url = String(input);
     expect(url.startsWith("https://merchant.api.preprod.bancontact.net/v3/payments")).toBe(true);
@@ -102,6 +116,7 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  setBancontactOpslag(null);
   delete process.env.BANCONTACT_API_KEY_PREPROD;
 });
 
@@ -176,7 +191,7 @@ describe("boeken met Bancontact", () => {
     expect(holdForSession).toHaveBeenCalledWith(expect.objectContaining({ stripeSessionId: `bc_${d.reference}` }));
   });
 
-  it("wacht, erkent de betaling, en bevestigt — zonder portaal, mail of Slack", async () => {
+  it("wacht, erkent de betaling, en levert één TEST-order af", async () => {
     const d = await start();
     const vraag = () => status(req(`${PREVIEW}/api/bancontact-status?id=${PAY_ID}&t=${encodeURIComponent(d.token)}`));
 
@@ -190,8 +205,67 @@ describe("boeken met Bancontact", () => {
     expect(klaar.order.package).toBeTruthy();
     expect(releaseHold).toHaveBeenCalledWith(`bc_${d.reference}`);
 
-    expect(pushOrderToVernast).not.toHaveBeenCalled();
+    expect(pushOrderToVernast).toHaveBeenCalledTimes(1);
+    const order = pushOrderToVernast.mock.calls[0][0] as Record<string, unknown>;
+    expect(order).toMatchObject({
+      source: "stripe",
+      external_id: `bc_${PAY_ID}`,
+      stripe_session_id: `bc_${PAY_ID}`,
+      order_number: d.reference,
+      payment_status: "paid",
+      amount_paid: (gevraagd[0].amount as number) / 100,
+      email: "test@example.com",
+      online_payment_method: "bancontact",
+    });
+    expect(String(order.last_name)).toContain("TEST Bancontact");
+    expect(String(order.customer_note)).toMatch(/^TEST — Bancontact Pro-sandbox/);
+    expect(order.rental_start_date).toBeTruthy();
+    expect(order.order_lines).toBeTruthy();
+
+    expect(sendPaidBookingMails).toHaveBeenCalledTimes(1);
+    expect(vi.mocked(sendPaidBookingMails).mock.calls[0][1]).toEqual({ team: false });
+    expect(notifyNewOrder).not.toHaveBeenCalled();
+
+    // Callback én nog een navraag: geen tweede order, geen tweede mail.
+    await callback(req(`${PREVIEW}/api/bancontact-callback?t=${encodeURIComponent(d.token)}`, {
+      method: "POST", body: JSON.stringify({ paymentId: PAY_ID }),
+    }));
+    await vraag();
+    expect(pushOrderToVernast).toHaveBeenCalledTimes(1);
+    expect(sendPaidBookingMails).toHaveBeenCalledTimes(1);
+  });
+
+  it("portaal onbereikbaar: klant ziet betaald, callback laat Bancontact opnieuw proberen", async () => {
+    const d = await start();
+    remote = { ...remote, status: "SUCCEEDED" };
+    pushOrderToVernast.mockImplementation(async () => ({ ok: false, reason: "down" }));
+    const r = await (await status(req(`${PREVIEW}/api/bancontact-status?id=${PAY_ID}&t=${encodeURIComponent(d.token)}`))).json();
+    expect(r.status).toBe("betaald");
     expect(sendPaidBookingMails).not.toHaveBeenCalled();
+    const cb = await callback(req(`${PREVIEW}/api/bancontact-callback?t=${encodeURIComponent(d.token)}`, {
+      method: "POST", body: JSON.stringify({ paymentId: PAY_ID }),
+    }));
+    expect(cb.status).toBe(500);
+    pushOrderToVernast.mockImplementation(async () => ({ ok: true }));
+    const cb2 = await callback(req(`${PREVIEW}/api/bancontact-callback?t=${encodeURIComponent(d.token)}`, {
+      method: "POST", body: JSON.stringify({ paymentId: PAY_ID }),
+    }));
+    expect(cb2.status).toBe(200);
+    expect(sendPaidBookingMails).toHaveBeenCalledTimes(1);
+  });
+
+  it("een andere betaling met hetzelfde token levert niets af", async () => {
+    const d = await start();
+    remote = { ...remote, status: "SUCCEEDED" };
+    await status(req(`${PREVIEW}/api/bancontact-status?id=ANDEREBETALING1234567890&t=${encodeURIComponent(d.token)}`));
+    expect(pushOrderToVernast).not.toHaveBeenCalled();
+  });
+
+  it("zonder opslag begint er geen betaling", async () => {
+    setBancontactOpslag(null);
+    const r = await maak(req(`${PREVIEW}/api/bancontact-checkout`, { method: "POST", body: JSON.stringify(boeking) }));
+    expect(r.status).toBe(503);
+    expect(gevraagd).toHaveLength(0);
   });
 
   it("erkent niets met een ander bedrag", async () => {

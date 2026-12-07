@@ -36,9 +36,12 @@ export async function GET(request: Request): Promise<Response> {
   if (!accepted.allowed) return tooManyRequests(accepted.retryAfter);
 
   const uitkomst = await werkBetalingBij(apiKey, id, token);
+  // Voor de klant telt het geld: is het portaal even onbereikbaar, dan levert
+  // de callback (of een volgende navraag) de order alsnog af.
+  const betaald = uitkomst === "betaald" || uitkomst === "betaald_niet_afgeleverd";
   return json({
-    status: uitkomst,
+    status: betaald ? "betaald" : uitkomst,
     reference: token.r,
-    ...(uitkomst === "betaald" ? { order: token.s } : {}),
+    ...(betaald ? { order: token.s } : {}),
   });
 }

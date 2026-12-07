@@ -3,20 +3,20 @@
  * voorlopig ALLEEN de sandbox (preprod), en alleen buiten de productiedomeinen.
  *
  * WAAROM ZO BEPERKT
- * De order na een betaling gaat naar het bouwdrogers-portaal in Vernast, en dat
- * is productie. Een sandboxbetaling die daar als "betaald" binnenkomt, wordt een
- * echte order met een genummerde factuur en een factuurmail (zo ging het met een
- * Stripe-testsessie: VRNST-2026-514, 02-11-2026). Vernast weigert Stripe-test-
- * sessies, maar kent Bancontact niet. Daarom levert deze weg in sandbox NIETS
- * af: geen portaalorder, geen mail, geen Slack. Ze test de betaling, de terugkeer
- * en de bevestiging. Voor productie moet eerst Vernast een Bancontact-bron kennen.
+ * Er bestaat alleen een preprod-sleutel. Op een productiedomein zou een klant
+ * dan "betalen" zonder dat er geld komt — dus daar staat deze weg nooit aan.
  *
- * GEEN OPSLAG
- * Stripe bewaart de boeking in de metadata van zijn sessie; Bancontact heeft daar
- * geen plaats voor. In plaats van een nieuwe opslag gaat er een ondertekend token
- * mee in de terugkeer- en callback-URL: referentie, bedrag en een samenvatting
- * zonder persoonsgegevens. Wat er betaald is lezen we altijd opnieuw bij
- * Bancontact met onze eigen sleutel; het token zegt alleen wat we gevraagd hebben.
+ * WAT ER NA DE BETALING GEBEURT
+ * De boeking wacht in Cloudflare KV (`bancontactOpslag.ts`) en wordt na betaling
+ * een order in het portaal — gemarkeerd als TEST, zonder Slack of teammail
+ * (`bancontactLevering.ts`). Het portaal is productie: zo'n order neemt echt
+ * materieel in de planning in en moet na de test geannuleerd worden.
+ *
+ * HET TOKEN
+ * In de terugkeer- en callback-URL gaat een ondertekend token mee: referentie,
+ * bedrag en een samenvatting zonder persoonsgegevens. Wat er betaald is lezen we
+ * altijd opnieuw bij Bancontact met onze eigen sleutel; het token zegt alleen wat
+ * we gevraagd hebben.
  *
  * Bron van de API: merchant-payment v3 (docs.bancontactpro.com), dezelfde als
  * `supabase/functions/_shared/bancontact.ts` in Vernast.
@@ -202,6 +202,14 @@ export function bancontactApi(apiKey: string) {
       });
       if (!res.ok) return null;
       return leesBetaling(await res.json().catch(() => null));
+    },
+    /** Annuleert een betaling die nog niet gescand is (DELETE /v3/payments/{id}). */
+    async annuleer(paymentId: string): Promise<void> {
+      await fetch(`${BANCONTACT_PREPROD_API}/v3/payments/${paymentId}`, {
+        method: "DELETE",
+        headers,
+        signal: AbortSignal.timeout(10_000),
+      }).catch(() => undefined);
     },
     /** POST /v3/payments/{id}/acknowledge — 202 bij succes. */
     async erken(paymentId: string, cents: number): Promise<boolean> {

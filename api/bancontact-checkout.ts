@@ -8,13 +8,14 @@
  *        Bancontact en een hold op de toestellen. Antwoord: de betaalpagina van
  *        Bancontact (`checkoutUrl`) waar de browser heen gaat.
  *
- * Waarom geen order naar het portaal: zie `src/lib/bancontactPro.ts`.
+ * Na betaling: order naar het portaal als TEST, zie `src/lib/bancontactLevering.ts`.
  */
 import { holdForSession, logAvailabilityFailure } from "../src/lib/availability.js";
 import { toCents } from "../src/lib/booking.js";
 import { betaalPad, foutmelding } from "../src/lib/betaalTaal.js";
 import { bereidBoekingVoor, HOLD_MINUTES, json } from "../src/lib/boekingAanvraag.js";
 import { bancontactApi, holdId, sandboxActief, tekenToken, type BoekingSamenvatting } from "../src/lib/bancontactPro.js";
+import { bewaarBoeking, heeftOpslag } from "../src/lib/bancontactOpslag.js";
 import { deviceLineLabel } from "../src/lib/verhuur.js";
 
 function sleutel(): string | undefined {
@@ -30,10 +31,15 @@ export async function POST(request: Request): Promise<Response> {
   if (!apiKey || !sandboxActief(new URL(request.url).hostname, apiKey)) {
     return json({ error: "Betalen met Bancontact is hier niet beschikbaar." }, 404);
   }
+  // Zonder opslag kan een betaalde boeking nooit een order worden: dan niet beginnen.
+  if (!heeftOpslag()) {
+    console.error("[bancontact-checkout] BANCONTACT_BOEKINGEN ontbreekt");
+    return json({ error: "Betalen met Bancontact is tijdelijk niet beschikbaar." }, 503);
+  }
 
   const boeking = await bereidBoekingVoor(request, "checkout");
   if (boeking instanceof Response) return boeking;
-  const { taal, reference, origin, query, summary, period, lines, metadata, refused } = boeking;
+  const { taal, email, reference, origin, query, summary, period, lines, metadata, refused } = boeking;
 
   const cents = toCents(summary.payableGross);
   const samenvatting: BoekingSamenvatting = {
@@ -82,6 +88,31 @@ export async function POST(request: Request): Promise<Response> {
       json({ error: foutmelding("Betaling kon niet gestart worden. Probeer het opnieuw of bel ons op 03 689 90 65.", taal) }, 502),
       "stripe_fout",
       `bancontact http ${aangemaakt.status}`,
+    );
+  }
+
+  /*
+    De boeking bewaren vóór de klant kan betalen: de callback moet ze vinden om
+    er een order van te maken. Lukt dat niet, dan de betaling meteen annuleren —
+    een betaling die niemand kan afleveren hoort niet scanbaar te zijn.
+  */
+  try {
+    await bewaarBoeking({
+      reference,
+      paymentId: betaling.paymentId,
+      cents,
+      email,
+      metadata,
+      orderUrl: `${origin}${betaalPad("/verhuur/boeking", taal)}?${query}`,
+      createdAt: new Date().toISOString(),
+    });
+  } catch (error: unknown) {
+    console.error(`[bancontact-checkout] ${reference} niet bewaard: ${error instanceof Error ? error.message : error}`);
+    await api.annuleer(betaling.paymentId);
+    return refused(
+      json({ error: foutmelding("Betaling kon niet gestart worden. Probeer het opnieuw of bel ons op 03 689 90 65.", taal) }, 503),
+      "stripe_fout",
+      "bancontact: opslag",
     );
   }
 

@@ -24,6 +24,7 @@
 import { controleerKeyMode } from './guardKeyMode';
 import { headersFor, matchRedirect } from './vercelRouting';
 import { setPlatformWaitUntil } from '../src/lib/platformWaitUntil';
+import { setBancontactOpslag } from '../src/lib/bancontactOpslag';
 
 import * as aanvraag from '../api/aanvraag';
 import * as afhaalCheckout from '../api/afhaal-checkout';
@@ -121,6 +122,8 @@ export interface Env {
   CRON_OWNER?: string;
   /** De hostnaam waar deze site op hoort te staan. Zie `normalizeHost()`. */
   CANONICAL_HOST?: string;
+  /** Bancontact Pro: wachtende boekingen. Zie `src/lib/bancontactOpslag.ts`. */
+  BANCONTACT_BOEKINGEN?: KVNamespace;
 }
 
 /**
@@ -159,6 +162,7 @@ export default {
     // de request hangen, anders breekt de runtime het af zodra het antwoord
     // vertrokken is. Zie src/lib/platformWaitUntil.ts.
     setPlatformWaitUntil((task) => ctx.waitUntil(task));
+    setBancontactOpslag(env.BANCONTACT_BOEKINGEN ?? null);
 
     const url = new URL(request.url);
 
