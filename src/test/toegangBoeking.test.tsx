@@ -14,11 +14,12 @@ describe("toegang kiezen bij de boeking", () => {
   it("neemt de simulatorverdiepingen over en laat alle vier toegangsopties kiezen", () => {
     render(
       <HelmetProvider>
-        <MemoryRouter initialEntries={["/verhuur/boeking?size=180&wat=beide&floors=3"]}>
+        <MemoryRouter initialEntries={["/verhuur/boeking?size=180&wat=beide&floors=3&land=BE&pc=2630"]}>
           <VerhuurBoekingPage />
         </MemoryRouter>
       </HelmetProvider>,
     );
+    // De toegangsvraag staat sinds 05-12-2026 in het eerste deel, onder de gegevens.
     expect(screen.getByText("Gelijkvloers + 3 verdiepingen · overgenomen uit de simulator")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Eén verdieping meer" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Eén verdieping minder" })).toBeNull();
