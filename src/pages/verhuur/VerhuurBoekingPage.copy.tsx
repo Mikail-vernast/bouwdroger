@@ -151,6 +151,23 @@ export interface BoekingTeksten {
   bcKaartBezig: string;
   bcKaartAlBetaald: string;
   bcKaartNogBezig: string;
+  /** Betalen via overschrijving (vanuit het Bancontact-paneel). */
+  ovKnop: string;
+  ovSub: string;
+  ovTeSnel: string;
+  ovBezig: string;
+  ovKop: string;
+  ovLead: (bedrag: string, uiterlijk: string) => string;
+  ovBedrag: string;
+  ovRekening: string;
+  ovMededeling: string;
+  ovMededelingNoot: string;
+  ovKopieer: string;
+  ovGekopieerd: string;
+  ovMail: string;
+  ovReferentie: string;
+  ovTest: string;
+  ovMislukt: string;
   vastKop: string;
   vastSub: (voorschot: string) => string;
   referentie: string;
@@ -470,11 +487,27 @@ const nl: BoekingTeksten = {
   bcTest: "Testomgeving: scan met de Bancontact-test-app, er wordt geen echt geld afgeschreven.",
   bcQrAlt: "Bancontact-betaalcode",
   bcKaartKop: "Liever op deze computer betalen?",
-  bcKaartSub: "Met Visa, Mastercard of uw Bancontact-kaart, zelfde bedrag.",
+  bcKaartSub: "Met de kaart (Visa, Mastercard, Bancontact) of via overschrijving. Zelfde bedrag.",
   bcKaartKnop: "Betaal met kaart",
   bcKaartBezig: "Even wisselen…",
   bcKaartAlBetaald: "Uw betaling met Bancontact is al binnen. We bevestigen uw boeking.",
   bcKaartNogBezig: "Uw Bancontact-betaling is nog bezig. Rond ze af in de app, of probeer het zo meteen opnieuw.",
+  ovKnop: "Betaal via overschrijving",
+  ovSub: "Vanuit uw bank op de computer, zonder app of kaart.",
+  ovTeSnel: "Voor een levering binnen 3 werkdagen is een overschrijving te traag.",
+  ovBezig: "Even geduld…",
+  ovKop: "Uw boeking staat klaar",
+  ovLead: (bedrag, uiterlijk) => `Schrijf ${bedrag} over vóór ${uiterlijk}. Zodra het geld binnen is, ligt uw levering vast en krijgt u een bevestiging.`,
+  ovBedrag: "Bedrag",
+  ovRekening: "Rekening",
+  ovMededeling: "Gestructureerde mededeling",
+  ovMededelingNoot: "Gebruik exact deze mededeling: zo koppelen we uw betaling automatisch aan uw boeking.",
+  ovKopieer: "Kopieer",
+  ovGekopieerd: "Gekopieerd",
+  ovMail: "U krijgt deze gegevens ook per mail, met een knop om toch meteen online te betalen.",
+  ovReferentie: "Uw referentie",
+  ovTest: "Testomgeving: dit is een TEST-boeking, er wordt niets geleverd.",
+  ovMislukt: "Uw boeking kon niet bewaard worden. Probeer het opnieuw of bel ons op 03 689 90 65.",
   vastKop: "Uw boeking staat vast",
   vastSub: (voorschot) =>
     `Wij bevestigen uw levering telefonisch binnen één werkdag. Betaalde u volledig online, dan staat uw factuur meteen in uw mailbox, met 5% korting. Koos u voor ${voorschot} bevestiging, dan betaalt u het saldo bij levering.`,
@@ -790,11 +823,27 @@ const fr: BoekingTeksten = {
   bcTest: "Environnement de test : scannez avec l'app de test Bancontact, aucun argent réel n'est débité.",
   bcQrAlt: "Code de paiement Bancontact",
   bcKaartKop: "Vous préférez payer sur cet ordinateur ?",
-  bcKaartSub: "Avec Visa, Mastercard ou votre carte Bancontact, même montant.",
+  bcKaartSub: "Par carte (Visa, Mastercard, Bancontact) ou par virement. Même montant.",
   bcKaartKnop: "Payer par carte",
   bcKaartBezig: "Un instant…",
   bcKaartAlBetaald: "Votre paiement Bancontact est déjà reçu. Nous confirmons votre réservation.",
   bcKaartNogBezig: "Votre paiement Bancontact est encore en cours. Terminez-le dans l'app, ou réessayez dans un instant.",
+  ovKnop: "Payer par virement",
+  ovSub: "Depuis votre banque sur l'ordinateur, sans app ni carte.",
+  ovTeSnel: "Pour une livraison dans les 3 jours ouvrables, un virement est trop lent.",
+  ovBezig: "Un instant…",
+  ovKop: "Votre réservation est prête",
+  ovLead: (bedrag, uiterlijk) => `Virez ${bedrag} avant le ${uiterlijk}. Dès réception, votre livraison est confirmée et vous recevez une confirmation.`,
+  ovBedrag: "Montant",
+  ovRekening: "Compte",
+  ovMededeling: "Communication structurée",
+  ovMededelingNoot: "Utilisez exactement cette communication : nous relions ainsi automatiquement votre paiement à votre réservation.",
+  ovKopieer: "Copier",
+  ovGekopieerd: "Copié",
+  ovMail: "Vous recevez aussi ces données par e-mail, avec un bouton pour payer en ligne immédiatement.",
+  ovReferentie: "Votre référence",
+  ovTest: "Environnement de test : réservation TEST, rien ne sera livré.",
+  ovMislukt: "Votre réservation n'a pas pu être enregistrée. Réessayez ou appelez-nous au 03 689 90 65.",
   vastKop: "Votre réservation est confirmée",
   vastSub: (voorschot) =>
     `Nous confirmons votre livraison par téléphone dans un délai d'un jour ouvrable. Si vous avez tout payé en ligne, votre facture se trouve déjà dans votre boîte mail, avec 5 % de réduction. Si vous avez choisi la confirmation de ${voorschot}, vous payez le solde à la livraison.`,
@@ -1108,11 +1157,27 @@ const en: BoekingTeksten = {
   bcTest: "Test environment: scan with the Bancontact test app, no real money is charged.",
   bcQrAlt: "Bancontact payment code",
   bcKaartKop: "Rather pay on this computer?",
-  bcKaartSub: "With Visa, Mastercard or your Bancontact card, same amount.",
+  bcKaartSub: "By card (Visa, Mastercard, Bancontact) or by bank transfer. Same amount.",
   bcKaartKnop: "Pay by card",
   bcKaartBezig: "Switching…",
   bcKaartAlBetaald: "Your Bancontact payment has already arrived. We are confirming your booking.",
   bcKaartNogBezig: "Your Bancontact payment is still in progress. Finish it in the app, or try again in a moment.",
+  ovKnop: "Pay by bank transfer",
+  ovSub: "From your bank on the computer, no app or card needed.",
+  ovTeSnel: "For a delivery within 3 working days a bank transfer is too slow.",
+  ovBezig: "One moment…",
+  ovKop: "Your booking is ready",
+  ovLead: (bedrag, uiterlijk) => `Transfer ${bedrag} before ${uiterlijk}. Once the money arrives, your delivery is confirmed and you receive a confirmation.`,
+  ovBedrag: "Amount",
+  ovRekening: "Account",
+  ovMededeling: "Structured reference",
+  ovMededelingNoot: "Use exactly this reference: that is how we link your payment to your booking automatically.",
+  ovKopieer: "Copy",
+  ovGekopieerd: "Copied",
+  ovMail: "You also receive these details by e-mail, with a button to pay online right away.",
+  ovReferentie: "Your reference",
+  ovTest: "Test environment: this is a TEST booking, nothing will be delivered.",
+  ovMislukt: "Your booking could not be saved. Please try again or call us on 03 689 90 65.",
   vastKop: "Your booking is confirmed",
   vastSub: (voorschot) =>
     `We will confirm your delivery by phone within one working day. If you paid in full online, your invoice is already in your inbox, with a 5% discount. If you chose the ${voorschot} confirmation, you pay the balance on delivery.`,

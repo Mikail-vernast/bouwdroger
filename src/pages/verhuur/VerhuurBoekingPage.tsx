@@ -7,6 +7,8 @@ import { CheckoutElementsProvider } from "@stripe/react-stripe-js/checkout";
 import type { Stripe as StripeJs } from "@stripe/stripe-js";
 import PageMeta from "@/components/PageMeta";
 import BancontactPaneel from "@/components/verhuur/BancontactPaneel";
+import OverschrijvingPaneel, { type OverschrijvingGegevens } from "@/components/verhuur/OverschrijvingPaneel";
+import { overschrijvingMogelijk } from "@/lib/overschrijvingDatum";
 import BoekingBetaalformulier from "@/components/verhuur/BoekingBetaalformulier";
 import LeverplaatsZoeker from "@/components/verhuur/LeverplaatsZoeker";
 import LeverKalender from "@/components/verhuur/LeverKalender";
@@ -910,6 +912,9 @@ const VerhuurBoekingPage = () => {
   const [bcPaneel, setBcPaneel] = useState<BcPaneel | null>(null);
   /** "Betaal met kaart": bezig met wisselen, of waarom het niet lukte. */
   const [bcKaart, setBcKaart] = useState<"" | "bezig" | "betaald" | "nogBezig">("");
+  /** "Betaal via overschrijving": bezig, mislukt, of de gegevens om over te schrijven. */
+  const [ov, setOv] = useState<"" | "bezig" | "fout">("");
+  const [ovGegevens, setOvGegevens] = useState<OverschrijvingGegevens | null>(null);
   /** Klok voor "gereserveerd tot": om de halve minuut opnieuw tekenen. */
   const [nu, setNu] = useState(() => Date.now());
   useEffect(() => {
@@ -1311,6 +1316,62 @@ const VerhuurBoekingPage = () => {
     setStep(STEP_OPTIONS);
     setDeel("extras");
     await payAndConfirm("kaart");
+  };
+
+  /**
+   * "Betaal via overschrijving" vanuit het Bancontact-paneel. De server annuleert
+   * eerst de Bancontact-betaling (al betaald? dan niets), zet de order onbetaald
+   * in het portaal en geeft rekening + mededeling terug. Het portaal mailt ze ook.
+   */
+  const betaalViaOverschrijving = async () => {
+    if (ov === "bezig" || bcKaart === "bezig") return;
+    setOv("bezig");
+    const payload = {
+      config: Object.fromEntries(new URLSearchParams(configToQuery(config))),
+      options,
+      customer: { ...customer, type: customerType },
+      delivery: { date: startDate, slot, endSlot },
+      taal,
+      herkomst: herkomstVoorCheckout(),
+    };
+    try {
+      const r = await fetch(`/api/overschrijving${bcToken ? `?t=${encodeURIComponent(bcToken)}` : ""}`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = (await r.json().catch(() => ({}))) as Partial<OverschrijvingGegevens> & { status?: string };
+      if (data.status === "betaald") {
+        setOv("");
+        setBcKaart("betaald");
+        return;
+      }
+      if (!r.ok || data.status !== "aangemaakt" || !data.reference || !data.mededeling) {
+        setOv("fout");
+        return;
+      }
+      setOvGegevens({
+        reference: data.reference,
+        cents: data.cents ?? 0,
+        iban: data.iban ?? "",
+        bic: data.bic ?? "",
+        mededeling: data.mededeling,
+        betaalUiterlijk: data.betaalUiterlijk ?? startDate,
+        test: data.test === true,
+      });
+      setOv("");
+      setBcPaneel(null);
+      sessionStorage.removeItem(BC_STORAGE_KEY);
+      sessionStorage.removeItem(STORAGE_KEY);
+      setSearchParams((prev) => {
+        const next = new URLSearchParams(prev);
+        next.delete("bc");
+        return next;
+      }, { replace: true });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch {
+      setOv("fout");
+    }
   };
 
   /**
@@ -2217,7 +2278,9 @@ const VerhuurBoekingPage = () => {
             */}
             <div className={`pane${step === STEP_VERIFY ? " on" : ""}`}>
               <div className="done">
-                {bcPaneel ? (
+                {ovGegevens ? (
+                  <OverschrijvingPaneel g={ovGegevens} taal={taal} t={t} />
+                ) : bcPaneel ? (
                   <BancontactPaneel
                     paneel={bcPaneel}
                     nu={nu}
@@ -2226,6 +2289,9 @@ const VerhuurBoekingPage = () => {
                     t={t}
                     kaart={bcKaart}
                     onKaart={() => void betaalMetKaart()}
+                    ovMogelijk={overschrijvingMogelijk(startDate)}
+                    ov={ov}
+                    onOverschrijving={() => void betaalViaOverschrijving()}
                   />
                 ) : (
                   <>

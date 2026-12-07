@@ -20,6 +20,7 @@ import {
   EINDSTATUSSEN,
   holdId,
   isBetaald,
+  leesToken,
   magErkennen,
 } from "./bancontactPro.js";
 
@@ -89,5 +90,25 @@ export async function werkBetalingBij(omgeving: BancontactOmgeving, paymentId: s
     }
     return "mislukt";
   }
+  return "bezig";
+}
+
+/**
+ * De klant wisselt van betaalwijze (kaart of overschrijving): eerst de
+ * Bancontact-betaling annuleren, dan de echte stand opvragen. `betaald` als er
+ * intussen toch betaald werd — dan nooit een tweede betaling laten starten.
+ * `bezig` als het niet zeker is. `onbekend` bij een vals of verlopen token.
+ */
+export async function annuleerVoorWissel(
+  omgeving: BancontactOmgeving,
+  rawToken: string | null,
+): Promise<"betaald" | "geannuleerd" | "bezig" | "onbekend"> {
+  const token = await leesToken(rawToken, omgeving.key);
+  const boeking = token ? await leesBoeking(token.r) : null;
+  if (!token || !boeking || boeking.test !== omgeving.test) return "onbekend";
+  await bancontactApi(omgeving).annuleer(boeking.paymentId);
+  const uitkomst = await werkBetalingBij(omgeving, boeking.paymentId, token);
+  if (uitkomst === "betaald" || uitkomst === "betaald_niet_afgeleverd") return "betaald";
+  if (uitkomst === "mislukt") return "geannuleerd";
   return "bezig";
 }

@@ -121,6 +121,8 @@ export interface SyncResult {
   ok: boolean;
   /** Reden waarom het niet lukte — voor de logs, nooit voor de bezoeker. */
   reason?: string;
+  /** Het antwoord van het portaal (o.a. `payment_reference`), als het JSON was. */
+  data?: Record<string, unknown>;
 }
 
 /**
@@ -169,7 +171,8 @@ async function postOrder(
       return { ok: false, reason: `HTTP ${response.status}: ${body.slice(0, 200)}` };
     }
 
-    return { ok: true };
+    const data = (await response.json().catch(() => null)) as Record<string, unknown> | null;
+    return data && typeof data === "object" ? { ok: true, data } : { ok: true };
   } catch (error: unknown) {
     const message = error instanceof Error ? error.message : "onbekende fout";
     return { ok: false, reason: message };
