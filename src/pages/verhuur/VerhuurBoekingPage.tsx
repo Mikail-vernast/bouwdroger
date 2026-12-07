@@ -1713,7 +1713,7 @@ const VerhuurBoekingPage = () => {
                         {t.optieInfo.vochtmeting.tekst}
                       </OptieInfo>
                     </b>
-                    <small>{t.vochtmetingSub}</small>
+                    {/* Geen uitleg meer onder de naam (07-12-2026, op vraag): de i-knop vertelt het. */}
                   </span>
                   <span className="inc-tag">{t.inbegrepenTag}</span>
                 </div>
@@ -1879,7 +1879,7 @@ const VerhuurBoekingPage = () => {
                               )}
                             </span>
                           )}
-                          <small>{t.allesGeregeld}</small>
+                          {/* "Alles geregeld vóór de levering" en "(5%)" weg (07-12-2026, op vraag): het bedrag dat u bespaart zegt genoeg. */}
                         </span>
                         <span className="bopt-p">
                           {totaalLevering > totaalOnline && <s>{eur(totaalLevering)}</s>}
@@ -1926,6 +1926,13 @@ const VerhuurBoekingPage = () => {
                 */}
                 <div className="boverz">
                   <h3>{t.besteloverzicht}</h3>
+                  {/* Levering bovenaan (07-12-2026, op vraag): ze is inbegrepen, dus dat mag men eerst lezen. */}
+                  {!offerte && summary.transport === 0 && (
+                    <div className="brij">
+                      <span>{t.leveringRegel}</span>
+                      <b className="groen">{t.inbegrepen}</b>
+                    </div>
+                  )}
                   <div className="brij">
                     <span>{t.pakketRegel(summary.deviceCount, summary.weeks)}</span>
                     <b>{eur(base)}</b>
@@ -1938,12 +1945,6 @@ const VerhuurBoekingPage = () => {
                         <b>{eur(r.v)}</b>
                       </div>
                     ))}
-                  {!offerte && summary.transport === 0 && (
-                    <div className="brij">
-                      <span>{t.leveringRegel}</span>
-                      <b className="groen">{t.inbegrepen}</b>
-                    </div>
-                  )}
                   {discount > 0 && (
                     <div className="brij groen">
                       <span>{t.kortingOnline}</span>
@@ -2059,7 +2060,8 @@ const VerhuurBoekingPage = () => {
                       ? t.beschikbaarheidLaden
                       : paying
                         ? t.voorbereiden
-                        : t.boekenBetalen(eur(summary.payableGross))}
+                        : /* Alleen "Boeken" (07-12-2026, op vraag): het bedrag staat net erboven bij "Vandaag te betalen". */
+                          t.boekenBetalen(eur(summary.payableGross))}
                     <ArrowRightIcon />
                   </button>
                 )}
