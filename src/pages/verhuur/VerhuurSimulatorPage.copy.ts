@@ -84,6 +84,8 @@ export interface SimCopy {
   pcWerfSub: string;
   /** De kop van het postcodevak in de extra stap. */
   pcVulIn: string;
+  /** Het voorbeeld in het postcodeveld. */
+  pcVoorbeeld: string;
   pcStap: string;
   pcTerug: string;
   pcH1: string;
@@ -291,7 +293,7 @@ export const COPY: Copy<SimCopy> = {
   nl: {
     stappen: ["Woning", "Verdiepingen", "Bouwfase", "Materiaal", "Droogplan"],
     dakKort: { zadeldak: "Zadeldak", plat: "Plat", lessenaar: "Lessenaar" },
-    toestelKort: { small: "Bouwdroger", medium: "Droger medium", axiaal: "Ventilator", kachel: "Kachel" },
+    toestelKort: { small: "Small bouwdroger", medium: "Medium bouwdroger", axiaal: "Ventilator", kachel: "Kachel" },
     kop: {
       stap1: "Stap 1 · Woning",
       welkeWoning: "Welke woning droogt u?",
@@ -355,6 +357,7 @@ export const COPY: Copy<SimCopy> = {
     pcContactLabel: "E-mailadres of telefoonnummer",
     pcContactPh: "Uw e-mailadres of telefoonnummer",
     pcVulIn: "Vul uw postcode in",
+    pcVoorbeeld: "bv. 2300",
     pcStap: "Postcode",
     pcWerfSub: "Laatste vraag: zo rekenen we levering en ophaling meteen mee in uw prijs.",
     pcTerug: "Terug",
@@ -536,7 +539,7 @@ export const COPY: Copy<SimCopy> = {
     stappen: ["Logement", "Étages", "Phase du chantier", "Matériau", "Plan de séchage"],
     dakKort: { zadeldak: "Deux pans", plat: "Plat", lessenaar: "Appentis" },
     // Zacht afbreekstreepje (\u00ad): op een gsm-tegel past het woord niet in één stuk.
-    toestelKort: { small: "Déshumi\u00addificateur", medium: "Déshumi\u00addificateur medium", axiaal: "Ventilateur", kachel: "Chauffage" },
+    toestelKort: { small: "Petit déshumi\u00addificateur", medium: "Déshumi\u00addificateur moyen", axiaal: "Ventilateur", kachel: "Chauffage" },
     kop: {
       stap1: "Étape 1 · Logement",
       welkeWoning: "Quel logement séchez-vous ?",
@@ -601,6 +604,7 @@ export const COPY: Copy<SimCopy> = {
     pcContactLabel: "E-mail ou téléphone",
     pcContactPh: "Votre e-mail ou numéro de téléphone",
     pcVulIn: "Indiquez votre code postal",
+    pcVoorbeeld: "p. ex. 2300",
     pcStap: "Code postal",
     pcWerfSub: "Dernière question : ainsi la livraison et l'enlèvement sont directement compris dans votre prix.",
     pcTerug: "Retour",
@@ -782,7 +786,7 @@ export const COPY: Copy<SimCopy> = {
     stappen: ["Property", "Floors", "Build stage", "Material", "Drying plan"],
     dakKort: { zadeldak: "Pitched", plat: "Flat", lessenaar: "Mono-pitch" },
     // Zacht afbreekstreepje (­), net als in het Frans: smalle tegels op een gsm.
-    toestelKort: { small: "Dehumi­difier", medium: "Dehumidifier medium", axiaal: "Fan", kachel: "Heater" },
+    toestelKort: { small: "Small dehumi­difier", medium: "Medium dehumi­difier", axiaal: "Fan", kachel: "Heater" },
     kop: {
       stap1: "Step 1 · Property",
       welkeWoning: "Which property are you drying?",
@@ -846,6 +850,7 @@ export const COPY: Copy<SimCopy> = {
     pcContactLabel: "Email or phone number",
     pcContactPh: "Your email or phone number",
     pcVulIn: "Enter your postcode",
+    pcVoorbeeld: "e.g. 2300",
     pcStap: "Postcode",
     pcWerfSub: "Last question: that way delivery and collection are included in your price straight away.",
     pcTerug: "Back",

@@ -1146,7 +1146,8 @@ const VerhuurPakketPage = () => {
         </div>
       </section>
 
-      <DienstVoorbeelden toonOpstellingen={String(config.size) === "220" && config.wat === "pleister"} />
+      {/* Geen opstellingsfoto's (twee verdiepingen, condenspompen) meer onder de galerij (07-12-2026, op vraag). */}
+      <DienstVoorbeelden />
 
       {/*
         "Waarom een pakket werkt" opnieuw (07-12-2026, op vraag): licht in plaats
