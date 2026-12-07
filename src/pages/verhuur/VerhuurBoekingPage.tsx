@@ -9,8 +9,6 @@ import LeverplaatsZoeker from "@/components/verhuur/LeverplaatsZoeker";
 import LeverKalender from "@/components/verhuur/LeverKalender";
 import OptieInfo from "@/components/verhuur/OptieInfo";
 import { STRIPE_APPEARANCE } from "@/lib/stripeAppearance";
-import V3Header from "@/components/home-v3/V3Header";
-import V3Footer from "@/components/home-v3/V3Footer";
 import { isValidEmail, isValidPhone, maskBedrijf, maskBtw, maskEmail, maskName, maskPhone, maskStreet } from "@/lib/inputMask";
 import {
   ArrowRightIcon,
@@ -46,6 +44,7 @@ import {
 } from "@/lib/verhuur";
 import {
   normalizeOptions,
+  toegangUitQuery,
   extraNaarQuery,
   extraUitQuery,
   bookingFingerprint,
@@ -375,7 +374,12 @@ const VerhuurBoekingPage = () => {
   // null = de klant liet het standaardaantal staan: één pomp per bouwdroger.
   const [pumps, setPumps] = useState<number | null>(stored?.options.pumps ?? null);
   const floors = config.floors ?? normalizeOptions(stored?.options).floors;
-  const [access, setAccess] = useState<Access>(() => normalizeOptions(stored?.options).access);
+  /*
+    Komt de toegang uit de simulator (`&toegang=`), dan is ze beantwoord en
+    vragen we ze hier niet opnieuw tussen de contactgegevens.
+  */
+  const toegangUitLink = useMemo(() => toegangUitQuery(searchParams), [searchParams]);
+  const [access, setAccess] = useState<Access>(() => toegangUitLink ?? normalizeOptions(stored?.options).access);
   /*
     Vast op de enige leverwijze uit `DELIVERY`: de keuzekaart is weg, maar de
     waarde blijft meereizen naar de order en de prijsberekening.
@@ -1131,7 +1135,14 @@ const VerhuurBoekingPage = () => {
   return (
     <div className="vh-book">
       <PageMeta {...seo} path={lp("/verhuur/boeking")} />
-      <V3Header lightAfter={-1} />
+      {/*
+        Geen menu en geen footer meer in de boeking (07-12-2026, op vraag): wie
+        een pakket koos, blijft in de stappen. Alleen het logo, en dat is
+        bewust geen link. Terug kan nog met de knoppen van de stappen zelf.
+      */}
+      <header className="vb-kop">
+        <img src="/vernast/logo-horizontal-black.webp" alt="Vernast" width={1600} height={268} decoding="async" />
+      </header>
 
       {/*
         Genummerde stappen in plaats van de dunne rode voortgangsbalk
@@ -1456,7 +1467,7 @@ const VerhuurBoekingPage = () => {
                 en een kaart met "+ € 39" die het totaal niet beweegt leest als
                 een defect.
               */}
-              {config.floors !== 0 && (
+              {config.floors !== 0 && !toegangUitLink && (
                 <div className="blk toegang-klein">
                   <div className="blkh toegang-kop">
                     <h2>{t.verdiepingKop}</h2>
@@ -2423,7 +2434,8 @@ const VerhuurBoekingPage = () => {
         </div>
       </section>
 
-      <V3Footer />
+      {/* Geen footer meer in de boeking (07-12-2026, op vraag): wie een pakket
+          koos, krijgt alleen nog de stappen, geen uitwegen naar de rest van de site. */}
     </div>
   );
 };
