@@ -193,7 +193,7 @@ describe("boeken met Bancontact", () => {
 
   it("wacht, erkent de betaling, en levert één TEST-order af", async () => {
     const d = await start();
-    const vraag = () => status(req(`${PREVIEW}/api/bancontact-status?id=${PAY_ID}&t=${encodeURIComponent(d.token)}`));
+    const vraag = () => status(req(`${PREVIEW}/api/bancontact-status?t=${encodeURIComponent(d.token)}`));
 
     expect((await (await vraag()).json()).status).toBe("bezig");
 
@@ -239,7 +239,7 @@ describe("boeken met Bancontact", () => {
     const d = await start();
     remote = { ...remote, status: "SUCCEEDED" };
     pushOrderToVernast.mockImplementation(async () => ({ ok: false, reason: "down" }));
-    const r = await (await status(req(`${PREVIEW}/api/bancontact-status?id=${PAY_ID}&t=${encodeURIComponent(d.token)}`))).json();
+    const r = await (await status(req(`${PREVIEW}/api/bancontact-status?t=${encodeURIComponent(d.token)}`))).json();
     expect(r.status).toBe("betaald");
     expect(sendPaidBookingMails).not.toHaveBeenCalled();
     const cb = await callback(req(`${PREVIEW}/api/bancontact-callback?t=${encodeURIComponent(d.token)}`, {
@@ -257,7 +257,10 @@ describe("boeken met Bancontact", () => {
   it("een andere betaling met hetzelfde token levert niets af", async () => {
     const d = await start();
     remote = { ...remote, status: "SUCCEEDED" };
-    await status(req(`${PREVIEW}/api/bancontact-status?id=ANDEREBETALING1234567890&t=${encodeURIComponent(d.token)}`));
+    // Een callback voor een andere betaling met een geldig token van deze boeking.
+    await callback(req(`${PREVIEW}/api/bancontact-callback?t=${encodeURIComponent(d.token)}`, {
+      method: "POST", body: JSON.stringify({ paymentId: "ANDEREBETALING1234567890" }),
+    }));
     expect(pushOrderToVernast).not.toHaveBeenCalled();
   });
 
@@ -271,7 +274,7 @@ describe("boeken met Bancontact", () => {
   it("erkent niets met een ander bedrag", async () => {
     const d = await start();
     remote = { ...remote, status: "PENDING_MERCHANT_ACKNOWLEDGEMENT", amount: remote.amount + 1 };
-    const r = await (await status(req(`${PREVIEW}/api/bancontact-status?id=${PAY_ID}&t=${encodeURIComponent(d.token)}`))).json();
+    const r = await (await status(req(`${PREVIEW}/api/bancontact-status?t=${encodeURIComponent(d.token)}`))).json();
     expect(r.status).toBe("bezig");
     expect(erkend).toHaveLength(0);
   });
@@ -279,7 +282,7 @@ describe("boeken met Bancontact", () => {
   it("een mislukte betaling geeft de toestellen vrij", async () => {
     const d = await start();
     remote = { ...remote, status: "EXPIRED" };
-    const r = await (await status(req(`${PREVIEW}/api/bancontact-status?id=${PAY_ID}&t=${encodeURIComponent(d.token)}`))).json();
+    const r = await (await status(req(`${PREVIEW}/api/bancontact-status?t=${encodeURIComponent(d.token)}`))).json();
     expect(r.status).toBe("mislukt");
     expect(releaseHold).toHaveBeenCalledWith(`bc_${d.reference}`);
   });
