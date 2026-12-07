@@ -94,16 +94,35 @@ export async function leverBancontactAf(reference: string, paymentId: string, be
   const payload = bancontactPayload(b, betaaldOp);
 
   if (!b.afgeleverd) {
+    // Eerst vastleggen dát er betaald is: zo vervalt de boeking niet na een
+    // week als het portaal een tijd onbereikbaar blijft.
+    if (!b.betaald) {
+      b.betaald = true;
+      await bewaarBoeking(b);
+    }
     const sync = await pushOrderToVernast(payload);
     logSyncFailure(`bancontact ${reference}`, sync);
     if (!sync.ok) return false;
+    /*
+      Afgeleverd en de claims op Slack en mail in één write: KV aanvaardt één
+      write per sleutel per seconde, en drie na elkaar liet een geweigerde
+      tweede write de mail en de melding voorgoed overslaan. Eerst de claim,
+      dan het bericht: liever één gemist dan twee.
+    */
     b.afgeleverd = true;
+    const meld = !b.test && !b.gemeld;
+    const mail = !b.gemaild;
+    b.gemeld = b.gemeld || meld;
+    b.gemaild = true;
     await bewaarBoeking(b);
     // De order neemt de toestellen over; de hold zou ze anders dubbel tellen.
     logAvailabilityFailure(`release ${holdId(reference)}`, await releaseHold(holdId(reference)));
+    if (meld) await notifyNewOrder({ payload, pickup: false, orderUrl: b.orderUrl });
+    if (mail) await stuurBevestiging(b, payload);
+    return true;
   }
 
-  // Slack enkel bij echt geld: het team hoort niet uit te rukken voor een test.
+  // Al afgeleverd (een oudere versie, of een claim die nog openstond).
   if (!b.test && !b.gemeld) {
     b.gemeld = true;
     await bewaarBoeking(b);
@@ -111,23 +130,26 @@ export async function leverBancontactAf(reference: string, paymentId: string, be
   }
 
   if (!b.gemaild) {
-    // Eerst de vlag, dan de mail: liever één gemiste mail dan twee.
     b.gemaild = true;
     await bewaarBoeking(b);
-    const m = b.metadata;
-    await sendPaidBookingMails(
-      {
-        payload,
-        paidAmount: b.cents / 100,
-        paymentType: m.betaalwijze === "online" ? "full" : "deposit",
-        discount: Number(m.korting) || 0,
-        street: m.werf_straat ?? payload.address ?? "",
-        zip: m.werf_postcode ?? "",
-        city: m.werf_gemeente ?? "",
-        orderUrl: b.orderUrl,
-      },
-      { team: !b.test },
-    );
+    await stuurBevestiging(b, payload);
   }
   return true;
+}
+
+async function stuurBevestiging(b: WachtendeBoeking, payload: ReturnType<typeof bancontactPayload>): Promise<void> {
+  const m = b.metadata;
+  await sendPaidBookingMails(
+    {
+      payload,
+      paidAmount: b.cents / 100,
+      paymentType: m.betaalwijze === "online" ? "full" : "deposit",
+      discount: Number(m.korting) || 0,
+      street: m.werf_straat ?? payload.address ?? "",
+      zip: m.werf_postcode ?? "",
+      city: m.werf_gemeente ?? "",
+      orderUrl: b.orderUrl,
+    },
+    { team: !b.test },
+  );
 }

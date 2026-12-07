@@ -46,6 +46,8 @@ export interface WachtendeBoeking {
   /** Herinneringen (`api/reminders.ts`), zelfde rol als de vlaggen op een Stripe-sessie. */
   mailLevering?: boolean;
   mailVerlengen?: boolean;
+  /** Bij Bancontact bevestigd betaald (los van of de order al in het portaal staat). */
+  betaald?: boolean;
   /** Staat de order in het portaal? */
   afgeleverd?: boolean;
   /** Is de bevestigingsmail vertrokken? */
@@ -56,9 +58,13 @@ export interface WachtendeBoeking {
 
 const DAG = 24 * 60 * 60;
 
-/** Niet betaald: een week. Betaald: tot 60 dagen na het einde van de huur. */
+/**
+ * Niet betaald: een week. Betaald maar nog niet in het portaal: een jaar — dat
+ * geld is binnen, het vangnet moet de boeking blijven vinden tot ze afgeleverd
+ * is. Afgeleverd: tot 60 dagen na het einde van de huur.
+ */
 export function bewaarTermijn(boeking: WachtendeBoeking, nu = Date.now()): number {
-  if (!boeking.afgeleverd) return 7 * DAG;
+  if (!boeking.afgeleverd) return boeking.betaald ? 365 * DAG : 7 * DAG;
   const einde = Date.parse(boeking.metadata.huur_eind ?? "");
   if (!Number.isFinite(einde)) return 180 * DAG;
   return Math.max(7 * DAG, Math.ceil((einde - nu) / 1000) + 60 * DAG);
@@ -71,11 +77,33 @@ export function heeftOpslag(): boolean {
   return opslag !== null;
 }
 
+/** Wachttijd vóór een nieuwe poging; in de tests op 0 gezet. */
+let wachtMs = 1100;
+export function setOpslagWachttijd(ms: number): void {
+  wachtMs = ms;
+}
+
+/**
+ * KV aanvaardt één write per sleutel per seconde; een tweede binnen die seconde
+ * geeft een 429. Na een korte pauze lukt hij wel, dus nog twee pogingen.
+ */
+async function schrijf(key: string, value: string, ttl: number): Promise<void> {
+  for (let poging = 1; ; poging += 1) {
+    try {
+      await opslag!.put(key, value, { expirationTtl: ttl });
+      return;
+    } catch (error) {
+      if (poging >= 3) throw error;
+      await new Promise((r) => setTimeout(r, wachtMs * poging));
+    }
+  }
+}
+
 export async function bewaarBoeking(boeking: WachtendeBoeking): Promise<void> {
   if (!opslag) throw new Error("BANCONTACT_BOEKINGEN ontbreekt");
   const ttl = bewaarTermijn(boeking);
-  await opslag.put(sleutel(boeking.reference), JSON.stringify(boeking), { expirationTtl: ttl });
-  await opslag.put(betaalSleutel(boeking.paymentId), boeking.reference, { expirationTtl: ttl });
+  await schrijf(sleutel(boeking.reference), JSON.stringify(boeking), ttl);
+  await schrijf(betaalSleutel(boeking.paymentId), boeking.reference, ttl);
 }
 
 export async function leesBoekingOpBetaling(paymentId: string): Promise<WachtendeBoeking | null> {
