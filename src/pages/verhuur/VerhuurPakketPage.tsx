@@ -232,7 +232,7 @@ const COPY = {
       kachel: "houdt de ruimte warm genoeg om te drogen",
     },
     inbegrepenToestellen: "Inbegrepen toestellen",
-    spxAfvoer: "Vochtafvoer per 24 u",
+    spxAfvoer: "liter water uit de lucht per dag",
     spxToestellen: "Toestellen in uw pakket",
     spxDagen: "Dagen verwachte droogtijd",
     infoToestel: (n) => `Meer over ${n}`,
@@ -375,7 +375,7 @@ const COPY = {
       kachel: "garde la pièce assez chaude pour sécher",
     },
     inbegrepenToestellen: "Appareils inclus",
-    spxAfvoer: "Humidité évacuée par 24 h",
+    spxAfvoer: "litres d'eau retirés de l'air par jour",
     spxToestellen: "Appareils dans votre pack",
     spxDagen: "Jours de séchage prévus",
     infoToestel: (n) => `En savoir plus sur ${n}`,
@@ -518,7 +518,7 @@ const COPY = {
       kachel: "keeps the room warm enough to dry",
     },
     inbegrepenToestellen: "Included units",
-    spxAfvoer: "Moisture extraction per 24 h",
+    spxAfvoer: "litres of water out of the air per day",
     spxToestellen: "Units in your package",
     spxDagen: "Days expected drying time",
     infoToestel: (n) => `More about ${n}`,
@@ -1126,8 +1126,8 @@ const VerhuurPakketPage = () => {
                 <div className="spx">
                   <div className="s">
                     <div className="n">
+                      {/* "260 L · vochtafvoer per 24 u" las als jargon (07-12-2026, op vraag): het label zegt nu zelf "liter water per dag". */}
                       {cap}
-                      <small> L</small>
                     </div>
                     <div className="l">{t.spxAfvoer}</div>
                   </div>

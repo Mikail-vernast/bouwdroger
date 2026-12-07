@@ -69,6 +69,22 @@ describe("isValidPhone", () => {
     expect(isValidPhone("0473 43")).toBe(false);
     expect(isValidPhone("")).toBe(false);
   });
+
+  it("aanvaardt ook +32 met een vast nummer en Nederlandse nummers", () => {
+    expect(isValidPhone("+32 3 689 90 65")).toBe(true);
+    expect(isValidPhone("06 12 48 73 95")).toBe(true);
+    expect(isValidPhone("+31 6 12 48 73 95")).toBe(true);
+  });
+
+  it("weigert verzonnen nummers", () => {
+    expect(isValidPhone("0000 00 00 00")).toBe(false);
+    expect(isValidPhone("0499 99 99 99")).toBe(false);
+    expect(isValidPhone("0470 18 52 96")).toBe(true);
+    expect(isValidPhone("0470 12 34 56")).toBe(false);
+    expect(isValidPhone("0412 34 56 78")).toBe(false);
+    expect(isValidPhone("0471 23 45 67")).toBe(false);
+    expect(isValidPhone("+32 000 00 00 00")).toBe(false);
+  });
 });
 
 describe("maskEmail", () => {
