@@ -669,13 +669,20 @@ function customer(payload: VernastOrderPayload): BrevoRecipient | null {
  * plus de ruwere ordervelden, zodat een interne sjabloon vrij te vullen is
  * zonder dat deze code mee moet.
  */
-export async function sendPaidBookingMails(facts: PaidBookingFacts): Promise<void> {
+export async function sendPaidBookingMails(facts: PaidBookingFacts, opties: { team?: boolean } = {}): Promise<void> {
   const forCustomer = paidBookingParams(facts);
   const to = customer(facts.payload);
 
   await Promise.all([
     send("boeking_betaald", to, forCustomer),
-    send("intern_boeking", teamRecipient(), { ...orderParams(facts.payload), ...forCustomer }, to ?? undefined),
+    /*
+      `team: false` alleen voor testboekingen (Bancontact-sandbox, zie
+      `src/lib/bancontactLevering.ts`): het team hoort niet gestoord te worden
+      voor een order die na de test geannuleerd wordt.
+    */
+    opties.team === false
+      ? Promise.resolve()
+      : send("intern_boeking", teamRecipient(), { ...orderParams(facts.payload), ...forCustomer }, to ?? undefined),
   ]);
 }
 

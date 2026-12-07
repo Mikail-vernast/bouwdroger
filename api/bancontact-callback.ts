@@ -1,5 +1,7 @@
 /**
- * Callback van Bancontact (POST, ?t=<token> uit onze eigen callbackUrl).
+ * Callback van Bancontact (POST, ?t=<token> uit onze eigen callbackUrl). Hier
+ * wordt een betaalde boeking een order, ook als de klant zijn browser al dicht
+ * deed.
  *
  * Van de body gebruiken we enkel het `paymentId`: de status lezen we opnieuw bij
  * Bancontact met onze sleutel. Een vervalste callback kan ons dus hooguit een
@@ -23,6 +25,6 @@ export async function POST(request: Request): Promise<Response> {
   if (!isPaymentId(body?.paymentId) || !token) return ok();
 
   const uitkomst = await werkBetalingBij(apiKey, body.paymentId, token);
-  // "onbekend" = Bancontact even niet bereikbaar: een 500 laat hem de callback herhalen.
-  return uitkomst === "onbekend" ? new Response(null, { status: 500 }) : ok();
+  // Bancontact of het portaal even niet bereikbaar: een 500 laat hem de callback herhalen.
+  return uitkomst === "onbekend" || uitkomst === "betaald_niet_afgeleverd" ? new Response(null, { status: 500 }) : ok();
 }

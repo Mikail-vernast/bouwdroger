@@ -1,11 +1,15 @@
 /**
- * Terug van Bancontact: is er betaald? GET ?id=<paymentId>&t=<token>.
+ * Terug van Bancontact: is er betaald? GET ?t=<token>.
+ *
+ * Het paymentId komt uit de opslag, niet uit de browser: na de bank-app opent
+ * de terugkeer-URL op gsm soms in een nieuw tabblad, zonder sessionStorage.
  *
  * De boekingspagina vraagt dit om de paar seconden tot het antwoord vast ligt.
  * Bij `betaald` komt de samenvatting uit het token mee, voor het
  * bevestigingsscherm — dezelfde vorm als `api/checkout-session.ts`.
  */
-import { isPaymentId, leesToken, sandboxActief } from "../src/lib/bancontactPro.js";
+import { leesToken, sandboxActief } from "../src/lib/bancontactPro.js";
+import { leesBoeking } from "../src/lib/bancontactOpslag.js";
 import { werkBetalingBij } from "../src/lib/bancontactAfhandeling.js";
 import { clientIp, gate, tooManyRequests } from "../src/lib/rateLimit.js";
 
@@ -28,17 +32,21 @@ export async function GET(request: Request): Promise<Response> {
   const attempt = limit.attempt();
   if (!attempt.allowed) return tooManyRequests(attempt.retryAfter);
 
-  const id = url.searchParams.get("id");
   const token = await leesToken(url.searchParams.get("t"), apiKey);
-  if (!isPaymentId(id) || !token) return json({ error: "Betaling niet gevonden." }, 404);
+  const boeking = token ? await leesBoeking(token.r) : null;
+  if (!token || !boeking) return json({ error: "Betaling niet gevonden." }, 404);
+  const id = boeking.paymentId;
 
   const accepted = limit.accept();
   if (!accepted.allowed) return tooManyRequests(accepted.retryAfter);
 
   const uitkomst = await werkBetalingBij(apiKey, id, token);
+  // Voor de klant telt het geld: is het portaal even onbereikbaar, dan levert
+  // de callback (of een volgende navraag) de order alsnog af.
+  const betaald = uitkomst === "betaald" || uitkomst === "betaald_niet_afgeleverd";
   return json({
-    status: uitkomst,
+    status: betaald ? "betaald" : uitkomst,
     reference: token.r,
-    ...(uitkomst === "betaald" ? { order: token.s } : {}),
+    ...(betaald ? { order: token.s } : {}),
   });
 }

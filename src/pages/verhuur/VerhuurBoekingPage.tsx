@@ -194,7 +194,7 @@ interface StoredBooking {
 }
 
 const STORAGE_KEY = "vernast-boeking";
-/** Het paymentId van een Bancontact-betaling (sandbox), voor de navraag na de terugkeer. */
+/** De QR van een lopende Bancontact-betaling (sandbox, desktop), voor na een herlaadbeurt. */
 const BC_STORAGE_KEY = "vernast-boeking-bc";
 
 function readStored(): StoredBooking | null {
@@ -903,11 +903,11 @@ const VerhuurBoekingPage = () => {
   */
   useEffect(() => {
     if (!bcToken) return;
-    const paymentId = sessionStorage.getItem(BC_STORAGE_KEY);
     let active = true;
     let pogingen = 0;
     const stop = (fout: string) => {
       setBcQr(null);
+      sessionStorage.removeItem(BC_STORAGE_KEY);
       setStep(STEP_OPTIONS);
       setDeel("extras");
       setPayError(fout);
@@ -917,12 +917,16 @@ const VerhuurBoekingPage = () => {
         return next;
       }, { replace: true });
     };
-    if (!paymentId) {
-      stop(t.nietTeruggevonden);
-      return;
-    }
+    // Na een herlaadbeurt op de computer: de QR terug op het scherm.
+    const qr = sessionStorage.getItem(BC_STORAGE_KEY);
+    if (qr?.startsWith("https://")) setBcQr(qr);
     const vraag = () => {
-      fetch(`/api/bancontact-status?id=${encodeURIComponent(paymentId)}&t=${encodeURIComponent(bcToken)}`)
+      fetch(`/api/bancontact-status?t=${encodeURIComponent(bcToken)}`)
+        .then((r) => {
+          // Onbekend token of boeking verlopen: niet blijven vragen.
+          if (r.status === 404) throw new Error("niet gevonden");
+          return r;
+        })
         .then((r) => r.json())
         .then((data: { status?: string; reference?: string; order?: OrderSummary }) => {
           if (!active) return;
@@ -953,9 +957,10 @@ const VerhuurBoekingPage = () => {
           }
           window.setTimeout(vraag, 2000);
         })
-        .catch(() => {
+        .catch((e: unknown) => {
           if (!active) return;
-          if (++pogingen >= 600) stop(t.statusNietOpgehaald);
+          if (e instanceof Error && e.message === "niet gevonden") stop(t.nietTeruggevonden);
+          else if (++pogingen >= 600) stop(t.statusNietOpgehaald);
           else window.setTimeout(vraag, 2000);
         });
     };
@@ -1175,8 +1180,6 @@ const VerhuurBoekingPage = () => {
           setPaying(false);
           return;
         }
-        // Na de omweg langs Bancontact is dit ID de enige weg naar de status.
-        sessionStorage.setItem(BC_STORAGE_KEY, data.paymentId);
         /*
           Op gsm naar de betaalpagina, die opent de app en stuurt terug. Op een
           computer laadt die pagina in preprod geen QR; dan tonen wij de QR hier
@@ -1189,6 +1192,7 @@ const VerhuurBoekingPage = () => {
           return;
         }
         const bc = data.token;
+        sessionStorage.setItem(BC_STORAGE_KEY, data.qrcode);
         setBcQr(data.qrcode);
         setPaying(false);
         setStep(STEP_VERIFY);

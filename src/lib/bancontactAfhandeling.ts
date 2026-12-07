@@ -9,6 +9,7 @@
  * alleen wat wij gevraagd hebben (referentie en bedrag).
  */
 import { logAvailabilityFailure, releaseHold } from "./availability.js";
+import { leverBancontactAf } from "./bancontactLevering.js";
 import {
   ACK_STATUS,
   bancontactApi,
@@ -19,7 +20,12 @@ import {
   magErkennen,
 } from "./bancontactPro.js";
 
-export type Uitkomst = "betaald" | "bezig" | "mislukt" | "onbekend";
+/**
+ * `betaald`: geld binnen én order afgeleverd. `betaald_niet_afgeleverd`: geld
+ * binnen, maar het portaal was niet bereikbaar — voor de klant is het betaald,
+ * de callback laat Bancontact het opnieuw proberen.
+ */
+export type Uitkomst = "betaald" | "betaald_niet_afgeleverd" | "bezig" | "mislukt" | "onbekend";
 
 export async function werkBetalingBij(apiKey: string, paymentId: string, token: BetaalToken): Promise<Uitkomst> {
   const api = bancontactApi(apiKey);
@@ -43,13 +49,8 @@ export async function werkBetalingBij(apiKey: string, paymentId: string, token: 
   }
 
   if (isBetaald(remote, token)) {
-    /*
-      Sandbox: de boeking gaat niet naar het portaal (zie `bancontactPro.ts`),
-      dus er is ook geen order die de hold overneemt. Vrijgeven, anders blijven
-      die toestellen een half uur onnodig bezet in de echte planning.
-    */
-    logAvailabilityFailure(`release ${holdId(token.r)}`, await releaseHold(holdId(token.r)));
-    return "betaald";
+    // Order naar het portaal (als TEST), hold vrij, mail — zie `bancontactLevering.ts`.
+    return (await leverBancontactAf(token.r, paymentId)) ? "betaald" : "betaald_niet_afgeleverd";
   }
 
   if (EINDSTATUSSEN.has(remote.status)) {
