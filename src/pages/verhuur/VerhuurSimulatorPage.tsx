@@ -851,10 +851,24 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
         */
         const teTonen = samen ? faseLagen : faseLagen.slice(deel3, deel3 + 1);
         const diktesGezet = teTonen.every((l) => laagGezet.includes(l));
+        /*
+          Verwarming en stroom moeten ook echt gekozen zijn (07-12-2026, op vraag):
+          zonder keuze klikte men door, en beide bepalen mee het pakket.
+        */
+        const warmGezet = !(samen || deel3 === faseLagen.length) || s.verwarmt !== null;
+        const stroomGezet = !(samen || deel3 === faseLagen.length + 1) || stroom !== null;
         return {
-          ok: !!wat && diktesGezet,
+          ok: !!wat && diktesGezet && warmGezet && stroomGezet,
           label: gsm && deel3 < faseLagen.length + 1 ? t.volgende : t.toonPlan,
-          melding: !wat ? (faseLagen.length > 1 ? t.minstensEen : t.nietsNat) : diktesGezet ? undefined : t.kiesDikte,
+          melding: !wat
+            ? (faseLagen.length > 1 ? t.minstensEen : t.nietsNat)
+            : !diktesGezet
+              ? t.kiesDikte
+              : !warmGezet
+                ? t.kiesWarm
+                : !stroomGezet
+                  ? t.kiesStroom
+                  : undefined,
         };
       })()
     : { ok: true, label: t.volgende };

@@ -131,7 +131,10 @@ export interface BoekingTeksten {
   bedrijfPlaceholder: string;
   btwNummer: string;
   adresWerf: string;
+  /** Voor een professional: de werf heet vaak een project. */
+  adresWerfPro: string;
   adresPlaceholder: string;
+  huisnummer: string;
   postcode: string;
   postcodePlaceholder: string;
   gemeente: string;
@@ -453,7 +456,9 @@ const nl: BoekingTeksten = {
   bedrijfPlaceholder: "Bouwbedrijf bv",
   btwNummer: "Btw-nummer",
   adresWerf: "Adres werf",
-  adresPlaceholder: "Straat en nummer",
+  adresWerfPro: "Werf- of projectadres",
+  adresPlaceholder: "Straat",
+  huisnummer: "Nr.",
   postcode: "Postcode",
   postcodePlaceholder: "2630",
   gemeente: "Gemeente",
@@ -780,7 +785,9 @@ const fr: BoekingTeksten = {
   bedrijfPlaceholder: "Construction srl",
   btwNummer: "Numéro de TVA",
   adresWerf: "Adresse du chantier",
-  adresPlaceholder: "Rue et numéro",
+  adresWerfPro: "Adresse du chantier ou du projet",
+  adresPlaceholder: "Rue",
+  huisnummer: "N°",
   postcode: "Code postal",
   postcodePlaceholder: "1300",
   gemeente: "Commune",
@@ -1105,7 +1112,9 @@ const en: BoekingTeksten = {
   bedrijfPlaceholder: "Construction Ltd",
   btwNummer: "VAT number",
   adresWerf: "Site address",
-  adresPlaceholder: "Street and number",
+  adresWerfPro: "Site or project address",
+  adresPlaceholder: "Street",
+  huisnummer: "No.",
   postcode: "Postcode",
   postcodePlaceholder: "2630",
   gemeente: "Town",

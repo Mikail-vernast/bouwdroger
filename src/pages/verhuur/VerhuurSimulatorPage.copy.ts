@@ -262,6 +262,8 @@ export interface SimCopy {
   kiesDikte: string;
   /** Wie de kamers niet aanraakte, kan nog niet verder. */
   pasKamersAan: string;
+  kiesWarm: string;
+  kiesStroom: string;
   /** Aria-label van het i-knopje naast een laag of een keuze. */
   dikteUitleg: (titel: string) => string;
   /** Wat er achter de i bij de verwarmingsvraag staat. */
@@ -328,6 +330,8 @@ export const COPY: Copy<SimCopy> = {
     toonPlan: "Toon mijn droogplan →",
     kiesDikte: "Kies een dikte, of zeg dat u het nog niet weet.",
     pasKamersAan: "Stel eerst het aantal kamers in.",
+    kiesWarm: "Kies of er verwarming is.",
+    kiesStroom: "Kies hoe de stroom geregeld is.",
     dikteUitleg: (titel) => `Meer uitleg over ${titel.toLowerCase()}`,
     warmUitleg: [
       "Staat de verwarming aan, dan neemt de lucht al vocht op en volstaan drogers en ventilatoren. Reken op een ruimte van minstens 15 °C.",
@@ -590,6 +594,8 @@ export const COPY: Copy<SimCopy> = {
     toonPlan: "Voir mon plan de séchage →",
     kiesDikte: "Choisissez une épaisseur, ou dites que vous ne le savez pas encore.",
     pasKamersAan: "Indiquez d'abord le nombre de pièces.",
+    kiesWarm: "Indiquez s'il y a du chauffage.",
+    kiesStroom: "Indiquez comment l'électricité est prévue.",
     dikteUitleg: (titel) => `Plus d'infos sur ${titel.toLowerCase()}`,
     warmUitleg: [
       "Si le chauffage fonctionne, l'air absorbe déjà l'humidité et les déshumidificateurs et ventilateurs suffisent. Comptez sur une pièce d'au moins 15 °C.",
@@ -851,6 +857,8 @@ export const COPY: Copy<SimCopy> = {
     toonPlan: "Show my drying plan →",
     kiesDikte: "Choose a thickness, or say you don't know yet.",
     pasKamersAan: "First set the number of rooms.",
+    kiesWarm: "Choose whether there is heating.",
+    kiesStroom: "Choose how power is arranged.",
     dikteUitleg: (titel) => `More about ${titel.toLowerCase()}`,
     warmUitleg: [
       "With the heating on, the air already takes up moisture and dehumidifiers and fans are enough. Count on a room of at least 15 °C.",
