@@ -32,6 +32,7 @@ import * as availability from '../api/availability';
 import * as bancontactCallback from '../api/bancontact-callback';
 import * as bancontactCheckout from '../api/bancontact-checkout';
 import * as bancontactStatus from '../api/bancontact-status';
+import * as overschrijving from '../api/overschrijving';
 import * as bookingEvent from '../api/booking-event';
 import * as bookingRelease from '../api/booking-release';
 import * as checkout from '../api/checkout';
@@ -95,6 +96,7 @@ const ROUTES: Record<string, RouteModule> = {
   '/api/bancontact-callback': bancontactCallback,
   '/api/bancontact-checkout': bancontactCheckout,
   '/api/bancontact-status': bancontactStatus,
+  '/api/overschrijving': overschrijving,
   '/api/booking-event': bookingEvent,
   '/api/booking-release': bookingRelease,
   '/api/checkout': checkout,

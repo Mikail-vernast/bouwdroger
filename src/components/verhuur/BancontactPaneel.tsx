@@ -1,4 +1,4 @@
-import { CreditCard, Smartphone } from "lucide-react";
+import { CreditCard, Landmark, Smartphone } from "lucide-react";
 import { formatEuro } from "@/i18n/useTaal";
 import type { Taal } from "@/i18n/taal";
 import type { BoekingTeksten } from "@/pages/verhuur/VerhuurBoekingPage.copy";
@@ -18,6 +18,9 @@ export default function BancontactPaneel({
   t,
   kaart,
   onKaart,
+  ovMogelijk,
+  ov,
+  onOverschrijving,
 }: {
   paneel: { qr: string; cents: number; tot: number };
   nu: number;
@@ -26,7 +29,12 @@ export default function BancontactPaneel({
   t: BoekingTeksten;
   kaart: "" | "bezig" | "betaald" | "nogBezig";
   onKaart: () => void;
+  /** Kan deze levering nog via overschrijving (genoeg werkdagen)? */
+  ovMogelijk: boolean;
+  ov: "" | "bezig" | "fout";
+  onOverschrijving: () => void;
 }) {
+  const bezig = kaart === "bezig" || ov === "bezig" || kaart === "betaald";
   const verlopen = nu >= paneel.tot;
   const uur = new Date(paneel.tot).toLocaleTimeString(taal === "en" ? "en-GB" : `${taal}-BE`, {
     hour: "2-digit",
@@ -76,12 +84,20 @@ export default function BancontactPaneel({
           </b>
           <span>{t.bcKaartSub}</span>
         </div>
-        <button type="button" className="btn btn-o" onClick={onKaart} disabled={kaart === "bezig" || kaart === "betaald"}>
-          <CreditCard size={17} aria-hidden="true" />
-          {kaart === "bezig" ? t.bcKaartBezig : t.bcKaartKnop}
-        </button>
+        <div className="bcp-btns">
+          <button type="button" className="btn btn-o" onClick={onKaart} disabled={bezig}>
+            <CreditCard size={17} aria-hidden="true" />
+            {kaart === "bezig" ? t.bcKaartBezig : t.bcKaartKnop}
+          </button>
+          <button type="button" className="btn btn-o" onClick={onOverschrijving} disabled={bezig || !ovMogelijk}>
+            <Landmark size={17} aria-hidden="true" />
+            {ov === "bezig" ? t.ovBezig : t.ovKnop}
+          </button>
+        </div>
       </div>
+      <p className="bcp-ovnoot">{ovMogelijk ? t.ovSub : t.ovTeSnel}</p>
       {kaart === "nogBezig" && <p className="perr">{t.bcKaartNogBezig}</p>}
+      {ov === "fout" && <p className="perr">{t.ovMislukt}</p>}
     </div>
   );
 }
