@@ -104,6 +104,8 @@ interface PakketCopy {
   incP: string;
   inc: Kaart[];
   rbChip: string;
+  /** Eén korte zin per pijler voor de kaarten; `rb` houdt de lange uitleg. */
+  rbKort: [string, string, string];
   rbH: string;
   rbP: string;
   rb: Kaart[];
@@ -195,6 +197,7 @@ const COPY = {
       ],
     ],
     rbChip: "Waarom een pakket werkt",
+    rbKort: ["Bouwdrogers halen het vocht uit de lucht.", "Ventilatoren houden de lucht in beweging.", "Kachels houden de ruimte warm genoeg om te drogen."],
     rbH: "Drogen is capaciteit, circulatie én temperatuur.",
     rbP: "Ontbreekt er één van de drie, dan loopt de droogtijd op, of stopt het proces zelfs helemaal. Daarom stellen wij complete pakketten samen in plaats van losse toestellen te verhuren.",
     rb: [
@@ -296,6 +299,7 @@ const COPY = {
       ],
     ],
     rbChip: "Pourquoi un pack fonctionne",
+    rbKort: ["Les déshumidificateurs retirent l’humidité de l’air.", "Les ventilateurs gardent l’air en mouvement.", "Les chauffages gardent la pièce assez chaude pour sécher."],
     rbH: "Sécher, c'est capacité, circulation et température.",
     rbP: "S'il manque l'une des trois, le temps de séchage s'allonge, voire le processus s'arrête complètement. C'est pourquoi nous composons des packs complets au lieu de louer des appareils séparés.",
     rb: [
@@ -397,6 +401,7 @@ const COPY = {
       ],
     ],
     rbChip: "Why a package works",
+    rbKort: ["Dehumidifiers pull the moisture out of the air.", "Fans keep the air moving.", "Heaters keep the room warm enough to dry."],
     rbH: "Drying is capacity, circulation and temperature.",
     rbP: "If one of the three is missing, the drying time goes up, or the process even stops altogether. That's why we put together complete packages instead of hiring out individual units.",
     rb: [
@@ -504,15 +509,24 @@ const VerhuurPakketPage = () => {
   const jumpRef = useRef<HTMLDivElement>(null);
   const [toonBalk, setToonBalk] = useState(false);
   useEffect(() => {
-    const knop = jumpRef.current;
-    if (!knop || typeof IntersectionObserver === "undefined") return;
-    // Alleen tonen als de knop bóven het scherm verdwenen is, niet als hij er
-    // nog onder moet komen.
-    const observer = new IntersectionObserver(([entry]) =>
-      setToonBalk(!entry.isIntersecting && entry.boundingClientRect.top < 0),
-    );
-    observer.observe(knop);
-    return () => observer.disconnect();
+    /*
+      Alleen tonen als de knop bóven het scherm verdwenen is, niet als hij er
+      nog onder moet komen. Met een scrollluisteraar i.p.v. een
+      IntersectionObserver op `jumpRef` (07-12-2026): die observer hing aan het
+      element van de eerste render; werd de prijskaart daarna opnieuw
+      opgebouwd, dan keek hij naar een los element en verscheen de balk nooit.
+    */
+    const kijk = () => {
+      const knop = jumpRef.current;
+      setToonBalk(!!knop && knop.getBoundingClientRect().bottom < 0);
+    };
+    kijk();
+    window.addEventListener("scroll", kijk, { passive: true });
+    window.addEventListener("resize", kijk);
+    return () => {
+      window.removeEventListener("scroll", kijk);
+      window.removeEventListener("resize", kijk);
+    };
   }, []);
 
   const cap = totalCapacity(items);
@@ -938,20 +952,16 @@ const VerhuurPakketPage = () => {
         <div className="shell">
           <div className="wp">
             <div className="wp-kop">
-              <span className="wp-chip">{t.rbChip}</span>
               <h2>{t.rbH}</h2>
             </div>
             <div className="wp-pijlers">
-              {t.rb.map(([titel, tekst], i) => {
+              {t.rb.map(([titel], i) => {
                 const beeld = toestelBeeld((["small", "axiaal", "kachel"] as const)[i] ?? "small");
                 return (
                   <div className="wp-p" key={titel}>
                     <img src={beeld.src} alt="" loading="lazy" decoding="async" />
-                    <div>
-                      <span className="wp-n">{String(i + 1).padStart(2, "0")}</span>
-                      <h3>{titel}</h3>
-                      <p>{tekst}</p>
-                    </div>
+                    <h3>{titel}</h3>
+                    <p>{t.rbKort[i]}</p>
                   </div>
                 );
               })}

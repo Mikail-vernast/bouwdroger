@@ -1740,3 +1740,130 @@
     margin: 0;
   }
 }
+
+/*
+  Geen footer op gsm op de pakketpagina (07-12-2026, op vraag): onderaan wil
+  de klant boeken, niet door twintig links scrollen. De vaste boekbalk blijft;
+  extra ruimte onderaan zodat hij de laatste sectie niet afdekt.
+*/
+@media (max-width: 600px) {
+  .vh-pkg footer.site {
+    display: none;
+  }
+  .vh-pkg {
+    padding-bottom: 96px;
+  }
+}
+
+/*
+  "Waarom een pakket werkt", tweede versie (07-12-2026, "geen fan"): de foto
+  is de held. Drie kaarten met een grote toestelfoto, titel en één korte zin;
+  de cijfers als rustige rij met rode getallen in plaats van een donkerrode
+  balk. Overschrijft de eerste versie hierboven.
+*/
+.vh-pkg .wp-kop {
+  text-align: center;
+  margin-bottom: 26px;
+}
+.vh-pkg .wp-pijlers {
+  gap: 16px;
+}
+.vh-pkg .wp-p {
+  display: block;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  text-align: center;
+}
+.vh-pkg .wp-p img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  object-fit: cover;
+  margin-bottom: 14px;
+}
+.vh-pkg .wp-p h3 {
+  font-size: 18px;
+  margin: 0 0 4px;
+}
+.vh-pkg .wp-p p {
+  font-size: 14px;
+  color: var(--txt-mid);
+}
+.vh-pkg .wp-cijfers {
+  margin-top: 28px;
+  background: none;
+  border-radius: 0;
+  color: inherit;
+  border-top: 1px solid var(--line);
+}
+.vh-pkg .wp-cijfers > div {
+  padding: 20px 12px 4px;
+  border-left: 0;
+  text-align: center;
+}
+.vh-pkg .wp-cijfers > div:nth-child(n) {
+  border-top: 0;
+}
+.vh-pkg .wp-cijfers b {
+  color: var(--red);
+  font-size: 26px;
+}
+.vh-pkg .wp-cijfers span {
+  color: var(--txt-mid);
+  font-size: 12.5px;
+}
+@media (max-width: 900px) {
+  .vh-pkg .wp-pijlers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .vh-pkg .wp-pijlers {
+    gap: 8px;
+  }
+  .vh-pkg .wp-p img {
+    border-radius: 12px;
+    margin-bottom: 8px;
+    aspect-ratio: 1;
+  }
+  .vh-pkg .wp-p h3 {
+    font-size: 13.5px;
+  }
+  .vh-pkg .wp-p p {
+    display: none;
+  }
+  .vh-pkg .wp-cijfers {
+    margin-top: 18px;
+  }
+  .vh-pkg .wp-cijfers > div {
+    padding: 14px 6px 4px;
+  }
+  .vh-pkg .wp-cijfers b {
+    font-size: 21px;
+  }
+}
+
+/* Praktijkvoorbeelden in hetzelfde raster en ritme als de rest van de pagina:
+   eigen shell (1260px, 28px) en 72px boven/onder lieten het blok verspringen. */
+.vh-pkg .dv {
+  padding: 8px 0 40px;
+}
+.vh-pkg .dv > .shell {
+  max-width: calc(var(--wrap) + 56px);
+  padding: 0 24px;
+}
+.vh-pkg .dv .dv-head h2 {
+  font-size: clamp(24px, 2.6vw, 34px);
+  margin-top: 0;
+}
+@media (max-width: 600px) {
+  .vh-pkg .dv {
+    padding: 0 0 28px;
+  }
+  .vh-pkg .dv > .shell {
+    padding: 0 16px;
+  }
+}

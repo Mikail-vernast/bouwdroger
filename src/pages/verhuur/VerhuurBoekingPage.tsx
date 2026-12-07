@@ -602,16 +602,24 @@ const VerhuurBoekingPage = () => {
 
   /*
     De gegevens zonder het akkoord met de voorwaarden: dat vinkje staat sinds
-    05-12-2026 bij de betaalknop, op het einde. Een werf die we niet kennen
-    houdt ook tegen — zonder postcode geen transport en geen juist totaal.
+    05-12-2026 bij de betaalknop, op het einde. De werf (postcode) wordt
+    sinds 07-12-2026 in de stap Leverdatum gecontroleerd, waar ze gevraagd wordt.
   */
-  const gegevensOk = isComplete({ ...customer, ok: true }, customerType, true) && leverzone !== null;
+  // De postcode telt hier niet mee: die komt uit de calculator of uit de
+  // werfvraag in de stap Leverdatum. Bij het afrekenen controleert
+  // `isComplete` haar wel.
+  const gegevensOk = isComplete({ ...customer, ok: true, post: customer.post || "0000" }, customerType, true);
 
   /** "Verder" onder een deel: controleer alleen wat dat deel vroeg. */
   const verderNaDeel = () => {
     if (deel === "gegevens" && !gegevensOk) {
       setToonGegevensFout(true);
-      if (werfOnbekend && !leverzone) setToonStap1Fouten(true);
+      return;
+    }
+    // Zonder werf geen transport en geen juist totaal: eerst de plaats kiezen.
+    if (deel === "datum" && !leverzone) {
+      setToonStap1Fouten(true);
+      naarDeelEnScroll("datum", "stap1-plaats", "center");
       return;
     }
     if (deel === "datum" && nextBlocked === "vol") {
@@ -627,6 +635,11 @@ const VerhuurBoekingPage = () => {
     terug naar de kalender, in plaats van een knop die niets doet.
   */
   const afrekenen = () => {
+    if (!leverzone) {
+      setToonStap1Fouten(true);
+      naarDeelEnScroll("datum", "stap1-plaats", "center");
+      return;
+    }
     if (nextBlocked === "vol") {
       naarDeelEnScroll("datum", "stap1-datum", "start");
       return;
@@ -1165,7 +1178,12 @@ const VerhuurBoekingPage = () => {
                 geen transportvergoeding, is het totaal rechts onvolledig en
                 staat de kalender van de volgende stap te ruim open.
               */}
-              {deel === "gegevens" && werfOnbekend && (
+              {/*
+                Sinds 07-12-2026 in de stap Leverdatum, niet meer bij de
+                gegevens: waar geleverd wordt hoort bij wanneer. De gegevens
+                blijven zo puur naam, telefoon, e-mail en adres.
+              */}
+              {deel === "datum" && werfOnbekend && (
                 <div className="blk">
                   <div className="blkh">
                     <h2>Waar wilt u de bouwdrogers geleverd?</h2>
