@@ -70,6 +70,12 @@ interface PakketCopy {
   voordeligst: string;
   kiesBetaal: string;
   boekOnline: string;
+  prijsLabel: string;
+  onlineRegel: (bedrag: string) => string;
+  installatieOok: string;
+  verderPakket: string;
+  geenBetaling: string;
+  metOnlineVoordeel: string;
   reserveer: (voorschot: string) => string;
   usps: Usp[];
   avail: string;
@@ -143,6 +149,12 @@ const COPY = {
     voordeligst: "Voordeligst",
     kiesBetaal: "Kies hoe u betaalt",
     boekOnline: "Boek nu",
+    prijsLabel: "Totale pakketprijs",
+    onlineRegel: (b) => `${b} bij volledige online betaling`,
+    installatieOok: "Ook betalen bij installatie mogelijk.",
+    verderPakket: "Verder met dit pakket",
+    geenBetaling: "Vrijblijvend verder · nog geen betaling",
+    metOnlineVoordeel: "met online betaalvoordeel",
     reserveer: (v) => `Reserveer nu ${v}`,
     usps: [
       ["Gratis levering en plaatsing", ` binnen ${GRATIS_TOT_KM} km van Aartselaar`],
@@ -251,6 +263,12 @@ const COPY = {
     voordeligst: "Le plus avantageux",
     kiesBetaal: "Choisissez comment payer",
     boekOnline: "Réserver maintenant",
+    prijsLabel: "Prix total du pack",
+    onlineRegel: (b) => `${b} en payant entièrement en ligne`,
+    installatieOok: "Paiement à l'installation également possible.",
+    verderPakket: "Continuer avec ce pack",
+    geenBetaling: "Sans engagement · aucun paiement maintenant",
+    metOnlineVoordeel: "avec l'avantage du paiement en ligne",
     reserveer: (v) => `Réserver maintenant ${v}`,
     usps: [
       ["Livraison et installation gratuites", ` dans un rayon de ${GRATIS_TOT_KM} km d'Aartselaar`],
@@ -353,6 +371,12 @@ const COPY = {
     voordeligst: "Best value",
     kiesBetaal: "Choose how to pay",
     boekOnline: "Book now",
+    prijsLabel: "Total package price",
+    onlineRegel: (b) => `${b} when paying in full online`,
+    installatieOok: "Paying at installation is also possible.",
+    verderPakket: "Continue with this package",
+    geenBetaling: "No obligation · no payment yet",
+    metOnlineVoordeel: "with the online payment discount",
     reserveer: (v) => `Reserve now ${v}`,
     usps: [
       ["Free delivery and setup", ` within ${GRATIS_TOT_KM} km of Aartselaar`],
@@ -581,9 +605,15 @@ const VerhuurPakketPage = () => {
     en dat vergelijkt sneller dan twee kaarten naast elkaar met elk een knop.
     Online staat voorgeselecteerd, net als in de boeking zelf.
   */
-  const [betaal, setBetaal] = useState<"online" | "levering">("online");
-  const doorHref = `${bookingHref}&betaal=${betaal}`;
-  const gekozenPrijs = betaal === "online" ? onlinePrijs : volPrijs;
+  /*
+    Geen betaalkeuze meer op de pakketpagina (07-12-2026): de klant komt net
+    uit de calculator en wil weten of het pakket past, wat het kost en wanneer
+    het kan starten — nog niet hoe hij betaalt. Die keuze staat nu in de
+    laatste stap van de boeking. De prijs blijft wel volledig zichtbaar, met
+    het voordeel van online betalen erbij.
+  */
+  const doorHref = bookingHref;
+  const gekozenPrijs = volPrijs;
 
   return (
     <div className="vh-pkg">
@@ -762,46 +792,16 @@ const VerhuurPakketPage = () => {
                 eerste vraag kreeg: hij geeft hem nu één keer, vooraan, en ziet
                 de rit overal daarna meegerekend in plaats van pas in de boeking.
               */}
-              {/* Geen zichtbare kop "Kies hoe u betaalt": de rondjes zeggen het al. Voor schermlezers blijft hij als aria-label. */}
-              <div className="prijen" role="radiogroup" aria-label={t.kiesBetaal}>
-                {/*
-                  Elke rij met haar eigen prijs rechts (07-12-2026, op vraag):
-                  zo vergelijkt de klant de twee bedragen naast elkaar in plaats
-                  van te klikken om te zien wat er verandert. Het losse grote
-                  totaal eronder en de doorgestreepte prijs vervallen daarmee.
-                */}
-                <button
-                  type="button"
-                  role="radio"
-                  aria-checked={betaal === "online"}
-                  className={`prij${betaal === "online" ? " on" : ""}`}
-                  onClick={() => setBetaal("online")}
-                >
-                  <span className="pradio" aria-hidden="true" />
-                  <span className="prt">
-                    <b>{t.nuOnline}</b>
-                    <small>
-                      {t.rijOnline}
-                      {/* Het voordeel zelf als label, niet "Voordeligst": een bedrag overtuigt meer dan een superlatief. */}
-                      {besparing > 0 && <span className="plbl">{t.bespaar(rond(besparing))}</span>}
-                    </small>
-                  </span>
-                  <span className="prp">{rond(onlinePrijs.bedrag)}</span>
-                </button>
-                <button
-                  type="button"
-                  role="radio"
-                  aria-checked={betaal === "levering"}
-                  className={`prij${betaal === "levering" ? " on" : ""}`}
-                  onClick={() => setBetaal("levering")}
-                >
-                  <span className="pradio" aria-hidden="true" />
-                  <span className="prt">
-                    <b>{t.bijInstallatie}</b>
-                    <small>{t.rijInstallatie(rond(DEPOSIT_GROSS))}</small>
-                  </span>
-                  <span className="prp">{rond(volPrijs.bedrag)}</span>
-                </button>
+              <div className="pprijs">
+                <span className="pprijs-l">{t.prijsLabel}</span>
+                <b className="pprijs-b">{rond(volPrijs.bedrag)}</b>
+                {besparing > 0 && (
+                  <p className="pprijs-online">
+                    {t.onlineRegel(rond(onlinePrijs.bedrag))}
+                    <span className="plbl">{t.bespaar(rond(besparing))}</span>
+                  </p>
+                )}
+                <p className="pprijs-ook">{t.installatieOok}</p>
               </div>
               {/*
                 "excl. btw" in de bedrijfsweergave (anders leest een bedrijf een
@@ -817,8 +817,9 @@ const VerhuurPakketPage = () => {
               )}
               <div className="jump" ref={jumpRef}>
                 <Link className="btn btn-g pboek" to={doorHref}>
-                  {betaal === "online" ? t.boekOnline : t.reserveer(rond(DEPOSIT_GROSS))}
+                  {t.verderPakket}
                 </Link>
+                <p className="pgeen">{t.geenBetaling}</p>
               </div>
               {/* De asterisk uit de eerste regel; zonder noot leest hij als kleine
                   lettertjes die nergens staan. */}
@@ -986,15 +987,12 @@ const VerhuurPakketPage = () => {
       */}
       <div className={`pbar${toonBalk ? " on" : ""}`} aria-hidden={!toonBalk}>
         <div className="pbar-p">
-          {/* Dezelfde keuze als bovenaan de kaart: de aanrader, met zijn korting. */}
-          {/* Volgt de keuze in de kaart. */}
-          <b>{rond(gekozenPrijs.bedrag)}</b>
-          <span>
-            {t.voor(weeks)} · {(betaal === "online" ? t.nuOnline : t.bijInstallatie).toLowerCase()} · {gekozenPrijs.label}
-          </span>
+          {/* Het laagste bedrag, met erbij waarvoor het geldt. */}
+          <b>{rond(onlinePrijs.bedrag)}</b>
+          <span>{t.metOnlineVoordeel}</span>
         </div>
         <Link className="btn btn-g" to={doorHref} tabIndex={toonBalk ? undefined : -1}>
-          {t.boek}
+          {t.verder}
           <ArrowRightIcon />
         </Link>
       </div>

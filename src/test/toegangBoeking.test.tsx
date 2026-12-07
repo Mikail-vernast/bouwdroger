@@ -19,7 +19,9 @@ describe("toegang kiezen bij de boeking", () => {
         </MemoryRouter>
       </HelmetProvider>,
     );
-    // De toegangsvraag staat sinds 05-12-2026 in het eerste deel, onder de gegevens.
+    // Sinds 07-12-2026 begint de boeking bij de levering; de toegangsvraag staat
+    // in het tweede deel, onder de gegevens.
+    fireEvent.click(screen.getByRole("button", { name: /Verder naar uw gegevens/ }));
     expect(screen.getByText("Gelijkvloers + 3 verdiepingen · overgenomen uit de simulator")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Eén verdieping meer" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Eén verdieping minder" })).toBeNull();
