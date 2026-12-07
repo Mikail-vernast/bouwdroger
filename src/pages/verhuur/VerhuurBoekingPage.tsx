@@ -341,6 +341,8 @@ const VerhuurBoekingPage = () => {
   const [step, setStep] = useState(() => (searchParams.get("session_id") ? STEP_VERIFY : STEP_OPTIONS));
   const [deel, setDeel] = useState<Deel>("datum");
   const [toonGegevensFout, setToonGegevensFout] = useState(false);
+  /* Telefoonfout pas na het verlaten van het veld, niet bij het eerste cijfer. */
+  const [telGezien, setTelGezien] = useState(false);
   /*
     De delen van stap 1 houden hun vaste trechterindex (zie `boekingStep`):
     Extra's 12, Datum 13, Gegevens 14, Betaling 15. Sinds 05-12-2026 komen ze
@@ -475,6 +477,32 @@ const VerhuurBoekingPage = () => {
         : { ...c, post: "" },
     );
   }, []);
+  /*
+    Gemeente uit de postcode (07-12-2026, op vraag): de simulator geeft alleen
+    de postcode door, dus het veld stond leeg terwijl we de plaats al kennen.
+    Eén plaats → meteen ingevuld; meerdere deelgemeenten → keuzelijst.
+  */
+  const [gemeenten, setGemeenten] = useState<string[]>([]);
+  useEffect(() => {
+    if (!/^\d{4}$/.test(customer.post)) {
+      setGemeenten([]);
+      return;
+    }
+    let weg = false;
+    void import("@/data/plaatsen").then(({ PLAATSEN }) => {
+      if (weg) return;
+      const lijst = (PLAATSEN[customer.land === "NL" ? "NL" : "BE"] ?? [])
+        .filter(([, pc]) => pc === customer.post)
+        .map(([naam]) => naam);
+      setGemeenten(lijst);
+      if (lijst.length) setCustomer((c) => (c.city.trim() ? c : { ...c, city: lijst[0] }));
+    });
+    return () => {
+      weg = true;
+    };
+  }, [customer.post, customer.land]);
+
+  const telFout = (telGezien || toonGegevensFout) && customer.tel.trim() !== "" && !isValidPhone(customer.tel);
   const [fotoGroot, setFotoGroot] = useState(false);
   // Escape sluit de vergrote foto, en de pagina scrolt er niet onder mee.
   useEffect(() => {
@@ -1336,7 +1364,13 @@ const VerhuurBoekingPage = () => {
 
               {deel === "gegevens" && (
               <>
-              <div className="blk">
+              {/*
+                Een echt <form> met `name`-attributen (07-12-2026, op vraag): Safari
+                biedt automatisch invullen met Face ID pas aan in een formulier
+                waarvan het de velden herkent. Verzenden doet het nooit — de
+                knoppen zijn type="button" en Enter wordt hier opgevangen.
+              */}
+              <form className="blk" autoComplete="on" noValidate onSubmit={(e) => e.preventDefault()}>
                 <div className="blkh">
                   <h2>{t.gegevensKop}</h2>
                 </div>
@@ -1365,6 +1399,7 @@ const VerhuurBoekingPage = () => {
                     <input
                       type="text"
                       id="fName"
+                      name="name"
                       autoComplete="name"
                       placeholder={t.naamPlaceholder}
                       value={customer.name}
@@ -1376,12 +1411,21 @@ const VerhuurBoekingPage = () => {
                     <input
                       type="tel"
                       id="fTel"
+                      name="tel"
                       inputMode="tel"
                       autoComplete="tel"
-                      placeholder="0470 00 00 00"
+                      placeholder="0470 18 52 96"
+                      aria-invalid={telFout || undefined}
+                      aria-describedby={telFout ? "fTelFout" : undefined}
                       value={customer.tel}
+                      onBlur={() => setTelGezien(true)}
                       onChange={(e) => setCustomer({ ...customer, tel: maskPhone(e.target.value) })}
                     />
+                    {telFout && (
+                      <small id="fTelFout" className="veldfout" role="alert">
+                        {t.telOngeldig}
+                      </small>
+                    )}
                   </div>
                 </div>
 
@@ -1391,6 +1435,7 @@ const VerhuurBoekingPage = () => {
                     <input
                       type="email"
                       id="fMail"
+                      name="email"
                       inputMode="email"
                       autoComplete="email"
                       autoCapitalize="none"
@@ -1409,6 +1454,7 @@ const VerhuurBoekingPage = () => {
                       <input
                         type="text"
                         id="fComp"
+                        name="organization"
                         autoComplete="organization"
                         placeholder={t.bedrijfPlaceholder}
                         value={customer.company}
@@ -1434,6 +1480,7 @@ const VerhuurBoekingPage = () => {
                     <input
                       type="text"
                       id="fAddr"
+                      name="address-line1"
                       autoComplete="address-line1"
                       placeholder={t.adresPlaceholder}
                       value={customer.addr}
@@ -1457,11 +1504,21 @@ const VerhuurBoekingPage = () => {
                     <input
                       type="text"
                       id="fCity"
+                      name="address-level2"
                       autoComplete="address-level2"
+                      list={gemeenten.length > 1 ? "fCityLijst" : undefined}
                       placeholder={t.gemeentePlaceholder}
                       value={customer.city}
                       onChange={(e) => setCustomer({ ...customer, city: maskName(e.target.value) })}
                     />
+                    {/* Meerdere deelgemeenten op één postcode: kies er een in plaats van te typen. */}
+                    {gemeenten.length > 1 && (
+                      <datalist id="fCityLijst">
+                        {gemeenten.map((g) => (
+                          <option key={g} value={g} />
+                        ))}
+                      </datalist>
+                    )}
                   </div>
                 </div>
 
@@ -1470,7 +1527,7 @@ const VerhuurBoekingPage = () => {
                     {t.gegevensOnvolledig}
                   </p>
                 )}
-              </div>
+              </form>
               {/*
                 Een woning die volgens de simulator alleen een gelijkvloers
                 heeft, krijgt de vraag niet: er valt niets naar boven te dragen,

@@ -136,6 +136,8 @@ export interface BoekingTeksten {
   postcodePlaceholder: string;
   gemeente: string;
   gemeentePlaceholder: string;
+  /** Onder het telefoonveld zodra wat er staat geen bestaand nummer kan zijn. */
+  telOngeldig: string;
   betalenKop: string;
   korting: string;
   volledigOnline: string;
@@ -452,7 +454,8 @@ const nl: BoekingTeksten = {
   postcode: "Postcode",
   postcodePlaceholder: "2630",
   gemeente: "Gemeente",
-  gemeentePlaceholder: "Aartselaar",
+  gemeentePlaceholder: "Gemeente",
+  telOngeldig: "Dit nummer klopt niet. Bv. 0470 18 52 96 of +32 470 18 52 96.",
   betalenKop: "Hoe wilt u betalen?",
   korting: "5% korting",
   volledigOnline: "Volledig online betalen",
@@ -775,7 +778,8 @@ const fr: BoekingTeksten = {
   postcode: "Code postal",
   postcodePlaceholder: "1300",
   gemeente: "Commune",
-  gemeentePlaceholder: "Wavre",
+  gemeentePlaceholder: "Commune",
+  telOngeldig: "Ce numéro n'est pas valide. P. ex. 0470 18 52 96 ou +32 470 18 52 96.",
   betalenKop: "Comment souhaitez-vous payer ?",
   korting: "5 % de réduction",
   volledigOnline: "Tout payer en ligne",
@@ -1096,7 +1100,8 @@ const en: BoekingTeksten = {
   postcode: "Postcode",
   postcodePlaceholder: "2630",
   gemeente: "Town",
-  gemeentePlaceholder: "Aartselaar",
+  gemeentePlaceholder: "Town",
+  telOngeldig: "This number doesn't look right. E.g. 0470 18 52 96 or +32 470 18 52 96.",
   betalenKop: "How would you like to pay?",
   korting: "5% discount",
   volledigOnline: "Pay in full online",
