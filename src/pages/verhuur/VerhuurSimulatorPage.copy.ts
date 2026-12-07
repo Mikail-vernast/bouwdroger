@@ -254,6 +254,8 @@ export interface SimCopy {
   };
   /** Melding bij een onbeantwoorde dikte; "ik weet het nog niet" telt als antwoord. */
   kiesDikte: string;
+  /** Wie de kamers niet aanraakte, kan nog niet verder. */
+  pasKamersAan: string;
   /** Aria-label van het i-knopje naast een laag of een keuze. */
   dikteUitleg: (titel: string) => string;
   /** Wat er achter de i bij de verwarmingsvraag staat. */
@@ -319,6 +321,7 @@ export const COPY: Copy<SimCopy> = {
     volgende: "Volgende →",
     toonPlan: "Toon mijn droogplan →",
     kiesDikte: "Kies een dikte, of zeg dat u het nog niet weet.",
+    pasKamersAan: "Stel eerst het aantal kamers in.",
     dikteUitleg: (titel) => `Meer uitleg over ${titel.toLowerCase()}`,
     warmUitleg: [
       "Staat de verwarming aan, dan neemt de lucht al vocht op en volstaan drogers en ventilatoren. Reken op een ruimte van minstens 15 °C.",
@@ -361,8 +364,8 @@ export const COPY: Copy<SimCopy> = {
     pcPlaatsLabel: "Postcode of gemeente van de werf",
     pcContactLabel: "E-mailadres of telefoonnummer",
     pcContactPh: "Uw e-mailadres of telefoonnummer",
-    pcVulIn: "Vul uw postcode in",
-    pcVoorbeeld: "bv. 2300",
+    pcVulIn: "Waar ligt uw werf?",
+    pcVoorbeeld: "Gemeente of postcode, bv. Boom of 2850",
     toegangKop: "Hoe bereiken we de verdiepingen?",
     toegang: {
       trap: ["Trap", "aanwezig op de werf"],
@@ -575,6 +578,7 @@ export const COPY: Copy<SimCopy> = {
     volgende: "Suivant →",
     toonPlan: "Voir mon plan de séchage →",
     kiesDikte: "Choisissez une épaisseur, ou dites que vous ne le savez pas encore.",
+    pasKamersAan: "Indiquez d'abord le nombre de pièces.",
     dikteUitleg: (titel) => `Plus d'infos sur ${titel.toLowerCase()}`,
     warmUitleg: [
       "Si le chauffage fonctionne, l'air absorbe déjà l'humidité et les déshumidificateurs et ventilateurs suffisent. Comptez sur une pièce d'au moins 15 °C.",
@@ -617,8 +621,8 @@ export const COPY: Copy<SimCopy> = {
     pcPlaatsLabel: "Code postal ou commune du chantier",
     pcContactLabel: "E-mail ou téléphone",
     pcContactPh: "Votre e-mail ou numéro de téléphone",
-    pcVulIn: "Indiquez votre code postal",
-    pcVoorbeeld: "p. ex. 2300",
+    pcVulIn: "Où se trouve votre chantier ?",
+    pcVoorbeeld: "Commune ou code postal, p. ex. Boom ou 2850",
     toegangKop: "Comment accédons-nous aux étages ?",
     toegang: {
       trap: ["Escalier", "présent sur le chantier"],
@@ -830,6 +834,7 @@ export const COPY: Copy<SimCopy> = {
     volgende: "Next →",
     toonPlan: "Show my drying plan →",
     kiesDikte: "Choose a thickness, or say you don't know yet.",
+    pasKamersAan: "First set the number of rooms.",
     dikteUitleg: (titel) => `More about ${titel.toLowerCase()}`,
     warmUitleg: [
       "With the heating on, the air already takes up moisture and dehumidifiers and fans are enough. Count on a room of at least 15 °C.",
@@ -872,8 +877,8 @@ export const COPY: Copy<SimCopy> = {
     pcPlaatsLabel: "Postcode or town of the site",
     pcContactLabel: "Email or phone number",
     pcContactPh: "Your email or phone number",
-    pcVulIn: "Enter your postcode",
-    pcVoorbeeld: "e.g. 2300",
+    pcVulIn: "Where is your site?",
+    pcVoorbeeld: "Town or postcode, e.g. Boom or 2850",
     toegangKop: "How do we reach the upper floors?",
     toegang: {
       trap: ["Stairs", "on site"],

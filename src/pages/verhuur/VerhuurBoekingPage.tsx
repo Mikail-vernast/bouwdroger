@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useSearchParams } from "react-router-dom";
 import { CheckoutElementsProvider } from "@stripe/react-stripe-js/checkout";
@@ -582,10 +582,7 @@ const VerhuurBoekingPage = () => {
   */
   const offerte = leverzone !== null && !leverbaar;
 
-  const goTo = (n: number) => {
-    setStep(n);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+  const goTo = (n: number) => setStep(n);
 
   /*
     Zonder werf geen transport en dus geen juist totaal. Alleen wie het veld te
@@ -606,10 +603,23 @@ const VerhuurBoekingPage = () => {
   // De stap Betaling heeft zijn eigen besteloverzicht; de zijkolom alleen nog bij het betaalformulier.
   const toonOverzicht = step === STEP_PAY;
 
-  const naarDeel = (d: Deel) => {
-    setDeel(d);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+  const naarDeel = (d: Deel) => setDeel(d);
+
+  /*
+    Elke stap begint bovenaan (07-12-2026). Het zachte scrollen gebeurde vóór
+    de nieuwe stap er stond: de pagina werd intussen korter of langer, de
+    animatie brak af en op gsm landde "Verder naar betaling" halverwege. Nu
+    springt het meteen, ná de render en vóór de paint. Wie naar een fout
+    gestuurd wordt (`naarDeelEnScroll`) scrolt 60 ms later alsnog door.
+  */
+  const eersteRender = useRef(true);
+  useLayoutEffect(() => {
+    if (eersteRender.current) {
+      eersteRender.current = false;
+      return;
+    }
+    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+  }, [deel, step]);
 
   /*
     Het blok met de fout staat misschien niet op het scherm: eerst terug naar

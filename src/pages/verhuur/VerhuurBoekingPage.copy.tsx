@@ -202,7 +202,7 @@ const nl: BoekingTeksten = {
   inPakketprijs: "zit in uw pakketprijs",
   gekozen: "Gekozen",
   selecteer: "Selecteer",
-  terugNaarPakket: "Terug naar het pakket",
+  terugNaarPakket: "Terug",
 
   extrasKop: "Standaard inbegrepen & extra zekerheid",
   extrasSub: (
@@ -534,7 +534,7 @@ const fr: BoekingTeksten = {
   inPakketprijs: "compris dans le prix de votre pack",
   gekozen: "Choisi",
   selecteer: "Choisir",
-  terugNaarPakket: "Retour au pack",
+  terugNaarPakket: "Retour",
 
   extrasKop: "Inclus d'office & sécurité supplémentaire",
   extrasSub: (
@@ -857,7 +857,7 @@ const en: BoekingTeksten = {
   inPakketprijs: "included in your package price",
   gekozen: "Selected",
   selecteer: "Select",
-  terugNaarPakket: "Back to the package",
+  terugNaarPakket: "Back",
 
   extrasKop: "Included as standard & extra peace of mind",
   extrasSub: (

@@ -64,12 +64,46 @@ export function normalizePhone(raw: string): string {
   return digits.startsWith("0") ? digits : `0${digits}`;
 }
 
-/** True for a plausible Belgian number: 9 or 10 national digits (or +32 + 9). */
+/*
+  Strenger sinds 07-12-2026: "0000 00 00 00" en "0499 99 99 99" gingen erdoor,
+  want alleen het aantal cijfers telde. Nu moet het nummer bestaan in het
+  Belgische (of Nederlandse) nummerplan, en vallen de klassieke verzinsels weg:
+  één cijfer herhaald, of 1234567 als abonneenummer.
+*/
+/** Het abonneedeel ziet eruit als iets wat iemand verzon. */
+function verzonnen(abonnee: string): boolean {
+  return /^(\d)\1+$/.test(abonnee) || "01234567890".includes(abonnee) || "9876543210".includes(abonnee);
+}
+
+/** Belgisch nationaal nummer zonder de 0: gsm `4[5-9]` + 7 cijfers, vast 8 cijfers. */
+function belgischNationaal(n: string): boolean {
+  if (/^4[5-9]\d{7}$/.test(n)) return !verzonnen(n.slice(2));
+  if (/^[1-9]\d{7}$/.test(n) && !n.startsWith("4") || /^4\d{7}$/.test(n)) return !verzonnen(n.slice(2));
+  return false;
+}
+
+/** Nederlands nationaal nummer zonder de 0: altijd 9 cijfers, gsm begint met 6. */
+function nederlandsNationaal(n: string): boolean {
+  return /^[1-9]\d{8}$/.test(n) && !verzonnen(n.slice(1));
+}
+
+/**
+ * True voor een nummer dat kan bestaan: Belgisch (0473 43 99 50, 03 689 90 65,
+ * +32 …), Nederlands (06 12 34 56 78, +31 …) of een ander land met `+`.
+ */
 export function isValidPhone(raw: string): boolean {
   const normalized = normalizePhone(raw);
-  if (normalized.startsWith("+32")) return normalized.length === 12;
-  if (normalized.startsWith("+")) return normalized.length >= 9 && normalized.length <= 16;
-  return /^0\d{8,9}$/.test(normalized);
+  if (normalized.startsWith("+32")) return belgischNationaal(normalized.slice(3).replace(/^0/, ""));
+  if (normalized.startsWith("+31")) return nederlandsNationaal(normalized.slice(3).replace(/^0/, ""));
+  if (normalized.startsWith("+")) {
+    const rest = normalized.slice(1);
+    return rest.length >= 8 && rest.length <= 15 && !verzonnen(rest.slice(-7));
+  }
+  if (!/^0\d{8,9}$/.test(normalized)) return false;
+  const nationaal = normalized.slice(1);
+  // Tien cijfers: een Belgische gsm (04xx) of een Nederlands nummer (06…, 010…).
+  if (nationaal.length === 9) return /^4[5-9]/.test(nationaal) ? belgischNationaal(nationaal) : nederlandsNationaal(nationaal);
+  return belgischNationaal(nationaal);
 }
 
 /** Strips everything an address can never contain and lowercases it. */

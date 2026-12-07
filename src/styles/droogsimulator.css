@@ -4053,3 +4053,44 @@
   .ds-sim .ds-toegang .ds-stroom-t small{font-size:11.5px}
   .ds-sim .ds-toegang .ds-stroom-v{position:absolute;top:10px;right:10px}
 }
+
+/*
+  Gsm: het vragenpaneel was één vaste hoogte (max. 420 px) voor elke stap. De
+  vraag "oppervlakte + verdiepingen" is hoger dan dat: de tegels schoven over
+  de Volgende-knop en de kaart erboven werd afgeknipt (scherpe hoeken). Nu is
+  het paneel wat hoger en de tekening wat kleiner, met een kleine extra voor
+  stap 1; wat dan nog niet past, scrolt binnen het vak. De knoppen onderaan
+  blijven altijd vrij.
+*/
+@media (max-width:899px){
+  .ds-sim[data-soort="werf"] .ds-main{grid-template-rows:minmax(0,1fr) clamp(380px,calc(56dvh - 10px),470px)}
+  .ds-sim[data-soort="werf"][data-stap="1"] .ds-main{grid-template-rows:minmax(0,1fr) clamp(410px,calc(60dvh - 10px),490px)}
+  .ds-sim[data-soort="werf"]:not([data-stap="4"]) .ds-body{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+  .ds-sim[data-soort="werf"]:not([data-stap="4"]) .ds-body::-webkit-scrollbar{display:none}
+  .ds-sim[data-soort="werf"]:not([data-stap="4"]) .ds-body > *{flex-shrink:0}
+  /* Het i-knopje hoort bij het beeld (vlam, ijsblok), niet op de titel. */
+  .ds-keuze .ds-info{left:9px;top:7px}
+}
+/* Volgorde sinds 07-12-2026: eerst de toegang, dan de werf. Het postcodevak strak rond het veld. */
+.ds-sim .ds-toegang{margin-top:0}
+.ds-sim .ds-pcstap{margin-top:12px;padding:14px 16px 16px}
+.ds-sim .ds-pcstap .ds-dikte-kop{margin:0 0 8px}
+.ds-sim .ds-pcstap .ds-pc-veld{margin-top:0}
+.ds-sim .ds-pcstap .lpz,.ds-sim .ds-pcstap .lpz-veld{display:block;margin:0;padding:0}
+@media (max-width:899px){
+  .ds-sim .ds-pcstap{margin-top:8px;padding:10px 12px 12px}
+  .ds-sim .ds-pcstap .ds-dikte-kop{margin-bottom:6px}
+}
+
+/* Droogplan: de pakketknop in de voet bestaat alleen op gsm; op desktop staat hij in de kaart. */
+.ds-sim .ds-plan-knop--voet{display:none}
+@media (max-width:899px){
+  .ds-sim[data-stap="4"] .ds-plan-actie{display:none}
+  .ds-sim[data-stap="4"] .ds-foot{display:flex;align-items:center;gap:10px}
+  .ds-sim .ds-plan-knop--voet{display:flex;flex:1;min-width:0;margin:0;padding:13px 12px;font-size:14.5px}
+  .ds-sim[data-stap="4"] .ds-foot .ds-rond{flex:none}
+}
+/* De plaatsenlijst onder het postcodeveld schuift mee in het vak in plaats van eruit te vallen. */
+@media (max-width:899px){
+  .ds-sim .ds-pcstap .lpz-lijst{position:static;margin-top:6px;max-height:none}
+}
