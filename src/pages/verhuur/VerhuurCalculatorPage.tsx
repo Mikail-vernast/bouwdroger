@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { alleenCalculatorPakketten } from "@/data/packages";
 import { useNavigate } from "react-router-dom";
 import PageMeta from "@/components/PageMeta";
 import V3Header from "@/components/home-v3/V3Header";
@@ -337,8 +338,16 @@ const needsScreed = (wat: string | null) => wat === "chape" || wat === "beide";
 /** Step names in Vernast's funnel view, per panel. */
 const STEP_KEYS = ["Oppervlakte", "Wat drogen", "Dikte pleister", "Dikte chape", "Zelf verwarmen", "Maatwerk"];
 
+/*
+  Zonder vaste pakketten bestaat er geen waterschadepakket meer: de
+  calculator-pakketten rekenen alleen chape en pleister. Waterschade gaat dan
+  naar het maatwerkpaneel, nooit naar een boeking zonder toestellen.
+*/
+const WATERSCHADE_OP_AANVRAAG = alleenCalculatorPakketten();
+
 function sequence(answers: Answers): number[] {
   if (answers.size === "custom") return [0, 5];
+  if (answers.wat === "waterschade" && WATERSCHADE_OP_AANVRAAG) return [0, 1, 5];
   const steps = [0, 1];
   if (needsPlaster(answers.wat)) steps.push(2);
   if (needsScreed(answers.wat)) steps.push(3);

@@ -358,9 +358,23 @@ const metSleutels = allPackages.filter(
   (p) => p.sqm !== undefined && p.workType !== undefined,
 );
 
+/**
+ * Staat er in het portaal geen enkel vast pakket aan, dan zijn de
+ * calculator-pakketten de catalogus (keuze Brent 07-12-2026: alle 64 vaste
+ * pakketten uit). Maten, diktes en droogtijden komen dan uit die pakketten.
+ * Zolang er wél vaste pakketten zijn, blijft alles bij de vaste catalogus —
+ * precies zoals vóór de calculator-pakketten.
+ */
+export function alleenCalculatorPakketten(): boolean {
+  return allPackages.length === 0 && calcPackages.length > 0;
+}
+
+const oplopend = (xs: number[]) => [...new Set(xs)].sort((a, b) => a - b);
+
 /** De oppervlaktes waarvoor pakketten bestaan, oplopend. */
 export function packageSizes(): number[] {
-  return [...new Set(metSleutels.map((p) => p.sqm as number))].sort((a, b) => a - b);
+  const bron = alleenCalculatorPakketten() ? calcPackages : metSleutels;
+  return oplopend(bron.map((p) => p.sqm as number));
 }
 
 /**
@@ -368,10 +382,19 @@ export function packageSizes(): number[] {
  * waterschade — daar hangt het pakket alleen aan de oppervlakte.
  */
 export function packageThicknesses(workType: WorkType): number[] {
+  if (alleenCalculatorPakketten()) {
+    const laag = workType === "chape" ? "chapeCm" : workType === "pleister" ? "pleisterCm" : null;
+    if (!laag) return [];
+    return oplopend(
+      calcPackages
+        .filter((p) => p.workType === workType && typeof p[laag] === "number")
+        .map((p) => p[laag] as number),
+    );
+  }
   const uit = metSleutels
     .filter((p) => p.workType === workType && typeof p.thicknessCm === "number")
     .map((p) => p.thicknessCm as number);
-  return [...new Set(uit)].sort((a, b) => a - b);
+  return oplopend(uit);
 }
 
 /**

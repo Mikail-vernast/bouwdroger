@@ -36,7 +36,11 @@ function endpoint() {
  */
 function usable(data) {
   if (!data || typeof data !== "object") return "geen object";
-  if (!Array.isArray(data.fixed) || data.fixed.length === 0) return "geen pakketten";
+  /* Vaste pakketten mogen leeg zijn als er calculator-pakketten zijn (keuze Brent
+     07-12-2026: alle 64 vaste uit). Zonder één van beide valt er niets te boeken. */
+  const vast = Array.isArray(data.fixed) ? data.fixed.length : 0;
+  const calc = Array.isArray(data.calc) ? data.calc.length : 0;
+  if (!Array.isArray(data.fixed) || vast + calc === 0) return "geen pakketten";
   if (!data.devices || Object.keys(data.devices).length === 0) return "geen toestellen";
   if (!data.pricing || Object.keys(data.pricing).length === 0) return "geen instellingen";
   return null;

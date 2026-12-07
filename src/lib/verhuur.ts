@@ -14,7 +14,9 @@ import {
   type DeviceKey,
   type ImageRule,
 } from "../data/verhuur.js";
-import { findCalcPackage, getPackageById, packageSizes, packageThicknesses, type WorkType } from "../data/packages.js";
+import {
+  alleenCalculatorPakketten, findCalcPackage, getPackageById, packageSizes, packageThicknesses, type WorkType,
+} from "../data/packages.js";
 import { altVoorBeeld } from "./altTekst.js";
 import {
   extraFactor,
@@ -174,17 +176,21 @@ export function parseConfig(qs: URLSearchParams): PackageConfig {
   */
   const calc = calcPakket(qs.get("pkg"));
   if (calc) return { ...configVoorCalc(calc), ...etage };
-  return {
+  const c: PackageConfig = {
     size: pick(qs.get("size"), SIZE_VALUES, DEFAULT_SIZE),
     wat: pick(qs.get("wat"), WAT_VALUES, "beide"),
     pd: pick(qs.get("pd"), PD_VALUES, DEFAULT_PD),
     cd: pick(qs.get("cd"), CD_VALUES, DEFAULT_CD),
     heat: qs.get("heat") !== "0",
     weeks: clampWeeks(qs.get("weeks")),
-    ...(qs.has("floors") && Number.isInteger(floors) && floors >= 0
-      ? { floors: Math.min(MAX_FLOORS, floors) }
-      : {}),
+    ...etage,
   };
+  /*
+    Zonder vaste pakketten is er voor deze antwoorden alleen een
+    calculator-pakket: koppel het meteen, zodat boeking, prijs en order
+    hetzelfde pakket zien. `heat` = kachels erbij, dus verwarmd = !heat.
+  */
+  return alleenCalculatorPakketten() ? metCalcPakket(c, !c.heat) : c;
 }
 
 function calcPakket(id: string | null | undefined) {

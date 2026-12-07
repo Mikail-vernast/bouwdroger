@@ -1,6 +1,8 @@
 import DienstVoorbeelden from "@/components/verhuur/DienstVoorbeelden";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, Navigate, useSearchParams } from "react-router-dom";
+import { alleenCalculatorPakketten } from "@/data/packages";
+import { packageFor } from "@/lib/vastPakket";
 import { Head } from "vite-react-ssg";
 import PageMeta from "@/components/PageMeta";
 import V3Header from "@/components/home-v3/V3Header";
@@ -451,6 +453,15 @@ const VerhuurPakketPage = () => {
   const total = configPrice(config, items) + (transport ?? 0);
   const prijsLabel = leverzone && transport === null ? t.transportOpMaat : t.inbegrepen;
   const bookingHref = `${lp("/verhuur/boeking")}?${configToQuery(config)}${extraNaarQuery(extra)}${leverzoneNaarQuery(leverzone?.land ?? null, leverzone?.postcode ?? null)}`;
+
+  /*
+    Zonder vaste pakketten heeft niet elke combinatie een pakket (waterschade,
+    of een dikte die de calculator niet kent). Dan terug naar de calculator,
+    nooit een boeking zonder toestellen.
+  */
+  if (alleenCalculatorPakketten() && !packageFor(config)) {
+    return <Navigate to={lp("/verhuur/calculator")} replace />;
+  }
 
   return (
     <div className="vh-pkg">

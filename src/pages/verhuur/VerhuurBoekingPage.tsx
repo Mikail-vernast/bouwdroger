@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, Navigate, useSearchParams } from "react-router-dom";
+import { alleenCalculatorPakketten } from "@/data/packages";
+import { packageFor } from "@/lib/vastPakket";
 import { CheckoutElementsProvider } from "@stripe/react-stripe-js/checkout";
 import type { Stripe as StripeJs } from "@stripe/stripe-js";
 import PageMeta from "@/components/PageMeta";
@@ -988,6 +990,15 @@ const VerhuurBoekingPage = () => {
    * een tweede reservatie op hetzelfde materieel te leggen.
    */
   const cancelPayment = () => goTo(STEP_DETAILS);
+
+  /*
+    Zonder vaste pakketten heeft niet elke combinatie een pakket (waterschade,
+    of een dikte die de calculator niet kent). Dan terug naar de calculator,
+    nooit een boeking zonder toestellen.
+  */
+  if (alleenCalculatorPakketten() && !packageFor(config)) {
+    return <Navigate to={lp("/verhuur/calculator")} replace />;
+  }
 
   return (
     <div className="vh-book">

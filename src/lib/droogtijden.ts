@@ -8,8 +8,32 @@
  * pakket dat er vier aanrekent. Daarom wordt ze hier uit dezelfde pakketten
  * gelezen als waarmee de calculator en de checkout rekenen.
  */
-import { getFixedPackages, packageThicknesses, type WorkType } from "../data/packages.js";
-import { packageWeeks } from "./vastPakket.js";
+import {
+  alleenCalculatorPakketten, getCalcPackages, getFixedPackages, packageThicknesses,
+  type Package, type WorkType,
+} from "../data/packages.js";
+import { pakketDagen, packageWeeks } from "./vastPakket.js";
+
+/**
+ * De pakketten waaruit de termijnen komen, met hun dikte voor deze werksoort.
+ * Zonder vaste pakketten: de calculator-pakketten in een verwarmde woning — de
+ * gewone situatie, en dezelfde die de calculator als beginstand neemt. Een
+ * onverwarmde woning van 400 m² zou elke rij uitrekken tot een bereik dat
+ * niemand iets zegt. Weken = dagen naar boven afgerond op een hele week.
+ */
+function termijnBron(soort: WorkType): { dikte: number | null; weken: number }[] {
+  if (alleenCalculatorPakketten()) {
+    return getCalcPackages()
+      .filter((p) => p.workType === soort && p.heated)
+      .map((p: Package) => ({
+        dikte: soort === "chape" ? p.chapeCm ?? null : soort === "pleister" ? p.pleisterCm ?? null : null,
+        weken: Math.ceil(pakketDagen(p) / 7),
+      }));
+  }
+  return getFixedPackages()
+    .filter((p) => p.workType === soort)
+    .map((p) => ({ dikte: p.thicknessCm ?? null, weken: packageWeeks(p) }));
+}
 
 export interface DroogtermijnRij {
   /** Dikte in cm. */
@@ -26,11 +50,9 @@ export interface DroogtermijnRij {
  * dan geeft de rij het bereik in plaats van één oppervlakte stil voor te trekken.
  */
 export function droogtermijnen(soort: WorkType): DroogtermijnRij[] {
-  const pakketten = getFixedPackages();
+  const bron = termijnBron(soort);
   return packageThicknesses(soort).map((dikte) => {
-    const weken = pakketten
-      .filter((p) => p.workType === soort && p.thicknessCm === dikte)
-      .map(packageWeeks);
+    const weken = bron.filter((p) => p.dikte === dikte).map((p) => p.weken);
     return { dikte, min: Math.min(...weken), max: Math.max(...weken) };
   });
 }
@@ -45,9 +67,7 @@ export function termijnLabel(rij: Pick<DroogtermijnRij, "min" | "max">): string 
 
 /** De huurtermijn van één waterschade- of combipakket, dat geen dikte kent. */
 export function termijnZonderDikte(soort: WorkType): DroogtermijnRij | null {
-  const weken = getFixedPackages()
-    .filter((p) => p.workType === soort)
-    .map(packageWeeks);
+  const weken = termijnBron(soort).map((p) => p.weken);
   if (weken.length === 0) return null;
   return { dikte: 0, min: Math.min(...weken), max: Math.max(...weken) };
 }

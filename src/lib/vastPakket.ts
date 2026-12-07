@@ -13,7 +13,9 @@
  */
 // Relatief geïmporteerd, niet via `@/`: de serverless functies in /api draaien
 // buiten de Vite-alias en gebruiken dezelfde rekenregels.
-import { findPackage, getPackageById, type Package, type WorkType } from "../data/packages.js";
+import {
+  alleenCalculatorPakketten, findCalcPackage, findPackage, getPackageById, type Package, type WorkType,
+} from "../data/packages.js";
 import { WEEKS, type DeviceKey } from "../data/verhuur.js";
 import type { PackageConfig, PackageItem } from "./verhuur.js";
 
@@ -52,7 +54,23 @@ export function packageFor(c: PackageConfig): Package | null {
   if (!soort) return null;
   const sqm = Number(c.size);
   if (!Number.isFinite(sqm)) return null;
-  return findPackage(sqm, soort, thicknessFor(c)) ?? null;
+  const vast = findPackage(sqm, soort, thicknessFor(c));
+  if (vast) return vast;
+  /*
+    Geen enkel vast pakket meer (alle 64 uit): dan is het calculator-pakket voor
+    dezelfde antwoorden het pakket. `heat` = "kachels erbij", dus de woning
+    zelf is verwarmd als er géén kachels bij moeten.
+  */
+  if (alleenCalculatorPakketten() && soort !== "waterschade") {
+    return findCalcPackage(
+      sqm,
+      soort,
+      soort === "pleister" ? null : Number(c.cd),
+      soort === "chape" ? null : Number(c.pd),
+      !c.heat,
+    ) ?? null;
+  }
+  return null;
 }
 
 /**
