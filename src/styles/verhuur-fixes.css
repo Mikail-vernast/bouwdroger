@@ -2680,3 +2680,7 @@
 .vh-book .paysubmit--groen:disabled::after { animation: none; opacity: 0; }
 @keyframes vb-glans { 0% { left: -60%; } 55%, 100% { left: 130%; } }
 @media (prefers-reduced-motion: reduce) { .vh-book .paysubmit--groen::after { animation: none; opacity: 0; } }
+
+/* Foutregel onder een veld in de boeking (telefoon). */
+.vh-book .fld .veldfout { display: block; margin-top: 6px; font-size: 12.5px; line-height: 1.4; color: #c8102e; }
+.vh-book .fld input[aria-invalid="true"] { border-color: #c8102e; }

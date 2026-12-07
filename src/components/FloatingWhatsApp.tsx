@@ -101,6 +101,9 @@ const FloatingWhatsApp = () => {
   // rechtsonder — net waar deze knop zweeft. Zijn eigen kop heeft al een
   // belknop, dus hier blijft hij weg.
   if (nlPad === "/verhuur/simulator" || nlPad === "/verhuur/waterschade-simulator") return null;
+  // De boeking is afgesloten (geen menu, geen footer) en op gsm lag de knop
+  // over het e-mail- en adresveld — en een uitweg naar andere pagina's hoort hier niet.
+  if (nlPad === "/verhuur/boeking") return null;
 
   const keuze =
     "flex items-center gap-3 rounded-full bg-white pl-2 pr-4 py-2 text-sm font-semibold text-[#141414] shadow-lg hover:shadow-xl transition-shadow";
