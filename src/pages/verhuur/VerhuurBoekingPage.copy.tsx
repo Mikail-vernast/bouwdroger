@@ -174,15 +174,15 @@ export interface BoekingTeksten {
   ovKnop: string;
   ovSub: string;
   ovTeSnel: string;
-  /** De betaalmethode kiezen, zoals bij de NMBS: eerst kiezen, dan één knop. */
+  /** Pc: online (Stripe) of overschrijving. Gsm: alleen Bancontact, zonder keuze. */
   mKop: string;
-  mBancontact: string;
-  mBancontactGsm: string;
-  mBancontactPc: string;
-  mKaart: string;
-  mKaartSub: string;
+  mOnline: string;
+  mOnlineSub: string;
   mOverschrijving: string;
   mOverschrijvingSub: string;
+  mOverschrijvingNoot: string;
+  knopBancontact: string;
+  knopOverschrijven: string;
   ovBezig: string;
   ovKop: string;
   ovLead: (bedrag: string, uiterlijk: string) => string;
@@ -196,6 +196,13 @@ export interface BoekingTeksten {
   ovReferentie: string;
   ovTest: string;
   ovMislukt: string;
+  ovOntvangen: string;
+  ovSchrijf: (bedrag: string) => string;
+  ovVast: string;
+  ovBegunstigde: string;
+  ovUiterlijk: string;
+  ovScan: string;
+  ovScanSub: string;
   vastKop: string;
   vastSub: (voorschot: string) => string;
   referentie: string;
@@ -548,13 +555,13 @@ const nl: BoekingTeksten = {
   ovSub: "Vanuit uw bank op de computer, zonder app of kaart.",
   ovTeSnel: "Voor een levering binnen 3 werkdagen is een overschrijving te traag.",
   mKop: "Hoe betaalt u?",
-  mBancontact: "Bancontact",
-  mBancontactGsm: "Uw bank-app opent meteen.",
-  mBancontactPc: "Met uw Bancontact-kaart op deze computer, of scan de QR-code met uw app.",
-  mKaart: "Visa of Mastercard",
-  mKaartSub: "Met uw kredietkaart.",
+  mOnline: "Online betalen",
+  mOnlineSub: "Met uw Bancontact-kaart, Visa of Mastercard. Uw boeking ligt meteen vast.",
   mOverschrijving: "Overschrijving",
-  mOverschrijvingSub: "Vanuit uw bank. U krijgt rekeningnummer en mededeling op het scherm en per mail.",
+  mOverschrijvingSub: "Vanuit uw bank. Rekeningnummer en mededeling op het scherm en per mail.",
+  mOverschrijvingNoot: "Bevestigd zodra het geld binnen is",
+  knopBancontact: "Betaal met Bancontact",
+  knopOverschrijven: "Boeken, ik schrijf over",
   ovBezig: "Even geduld…",
   ovKop: "Uw boeking staat klaar",
   ovLead: (bedrag, uiterlijk) => `Schrijf ${bedrag} over vóór ${uiterlijk}. Zodra het geld binnen is, ligt uw levering vast en krijgt u een bevestiging.`,
@@ -568,6 +575,13 @@ const nl: BoekingTeksten = {
   ovReferentie: "Uw referentie",
   ovTest: "Testomgeving: dit is een TEST-boeking, er wordt niets geleverd.",
   ovMislukt: "Uw boeking kon niet bewaard worden. Probeer het opnieuw of bel ons op 03 689 90 65.",
+  ovOntvangen: "Boeking ontvangen",
+  ovSchrijf: (b) => `Schrijf ${b} over`,
+  ovVast: "Uw toestellen liggen vast. Zodra uw betaling binnen is, bevestigen we uw levering. U kreeg deze gegevens ook per mail.",
+  ovBegunstigde: "Begunstigde",
+  ovUiterlijk: "Betaal uiterlijk",
+  ovScan: "Scan met uw bank-app",
+  ovScanSub: "KBC, Belfius, ING, BNP Paribas Fortis, Argenta … vullen alles zelf in.",
   vastKop: "Uw boeking staat vast",
   vastSub: (voorschot) =>
     `Wij bevestigen uw levering telefonisch binnen één werkdag. Betaalde u volledig online, dan staat uw factuur meteen in uw mailbox, met 5% korting. Koos u voor ${voorschot} bevestiging, dan betaalt u het saldo bij levering.`,
@@ -913,13 +927,13 @@ const fr: BoekingTeksten = {
   ovSub: "Depuis votre banque sur l'ordinateur, sans app ni carte.",
   ovTeSnel: "Pour une livraison dans les 3 jours ouvrables, un virement est trop lent.",
   mKop: "Comment payez-vous ?",
-  mBancontact: "Bancontact",
-  mBancontactGsm: "Votre app bancaire s'ouvre directement.",
-  mBancontactPc: "Avec votre carte Bancontact sur cet ordinateur, ou scannez le code QR avec votre app.",
-  mKaart: "Visa ou Mastercard",
-  mKaartSub: "Avec votre carte de crédit.",
+  mOnline: "Payer en ligne",
+  mOnlineSub: "Avec votre carte Bancontact, Visa ou Mastercard. Votre réservation est confirmée immédiatement.",
   mOverschrijving: "Virement",
-  mOverschrijvingSub: "Depuis votre banque. Vous recevez le numéro de compte et la communication à l'écran et par e-mail.",
+  mOverschrijvingSub: "Depuis votre banque. Numéro de compte et communication à l'écran et par e-mail.",
+  mOverschrijvingNoot: "Confirmé dès réception du paiement",
+  knopBancontact: "Payer avec Bancontact",
+  knopOverschrijven: "Réserver, je fais un virement",
   ovBezig: "Un instant…",
   ovKop: "Votre réservation est prête",
   ovLead: (bedrag, uiterlijk) => `Virez ${bedrag} avant le ${uiterlijk}. Dès réception, votre livraison est confirmée et vous recevez une confirmation.`,
@@ -933,6 +947,13 @@ const fr: BoekingTeksten = {
   ovReferentie: "Votre référence",
   ovTest: "Environnement de test : réservation TEST, rien ne sera livré.",
   ovMislukt: "Votre réservation n'a pas pu être enregistrée. Réessayez ou appelez-nous au 03 689 90 65.",
+  ovOntvangen: "Réservation reçue",
+  ovSchrijf: (b) => `Virez ${b}`,
+  ovVast: "Vos appareils sont réservés. Dès réception de votre paiement, nous confirmons votre livraison. Vous avez aussi reçu ces données par e-mail.",
+  ovBegunstigde: "Bénéficiaire",
+  ovUiterlijk: "Payer au plus tard",
+  ovScan: "Scannez avec votre app bancaire",
+  ovScanSub: "KBC, Belfius, ING, BNP Paribas Fortis, Argenta … remplissent tout automatiquement.",
   vastKop: "Votre réservation est confirmée",
   vastSub: (voorschot) =>
     `Nous confirmons votre livraison par téléphone dans un délai d'un jour ouvrable. Si vous avez tout payé en ligne, votre facture se trouve déjà dans votre boîte mail, avec 5 % de réduction. Si vous avez choisi la confirmation de ${voorschot}, vous payez le solde à la livraison.`,
@@ -1276,13 +1297,13 @@ const en: BoekingTeksten = {
   ovSub: "From your bank on the computer, no app or card needed.",
   ovTeSnel: "For a delivery within 3 working days a bank transfer is too slow.",
   mKop: "How would you like to pay?",
-  mBancontact: "Bancontact",
-  mBancontactGsm: "Your banking app opens right away.",
-  mBancontactPc: "With your Bancontact card on this computer, or scan the QR code with your app.",
-  mKaart: "Visa or Mastercard",
-  mKaartSub: "With your credit card.",
+  mOnline: "Pay online",
+  mOnlineSub: "With your Bancontact card, Visa or Mastercard. Your booking is confirmed right away.",
   mOverschrijving: "Bank transfer",
-  mOverschrijvingSub: "From your bank. You get the account number and reference on screen and by email.",
+  mOverschrijvingSub: "From your bank. Account number and reference on screen and by email.",
+  mOverschrijvingNoot: "Confirmed once the payment arrives",
+  knopBancontact: "Pay with Bancontact",
+  knopOverschrijven: "Book, I will pay by transfer",
   ovBezig: "One moment…",
   ovKop: "Your booking is ready",
   ovLead: (bedrag, uiterlijk) => `Transfer ${bedrag} before ${uiterlijk}. Once the money arrives, your delivery is confirmed and you receive a confirmation.`,
@@ -1296,6 +1317,13 @@ const en: BoekingTeksten = {
   ovReferentie: "Your reference",
   ovTest: "Test environment: this is a TEST booking, nothing will be delivered.",
   ovMislukt: "Your booking could not be saved. Please try again or call us on 03 689 90 65.",
+  ovOntvangen: "Booking received",
+  ovSchrijf: (b) => `Transfer ${b}`,
+  ovVast: "Your equipment is reserved. As soon as your payment arrives, we confirm your delivery. You also received these details by email.",
+  ovBegunstigde: "Beneficiary",
+  ovUiterlijk: "Pay by",
+  ovScan: "Scan with your banking app",
+  ovScanSub: "KBC, Belfius, ING, BNP Paribas Fortis, Argenta … fill in everything for you.",
   vastKop: "Your booking is confirmed",
   vastSub: (voorschot) =>
     `We will confirm your delivery by phone within one working day. If you paid in full online, your invoice is already in your inbox, with a 5% discount. If you chose the ${voorschot} confirmation, you pay the balance on delivery.`,

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Landmark } from "lucide-react";
+import { CreditCard, Landmark } from "lucide-react";
 import { createPortal } from "react-dom";
 import { Link, useSearchParams } from "react-router-dom";
 import { CheckoutElementsProvider } from "@stripe/react-stripe-js/checkout";
@@ -695,17 +695,15 @@ const VerhuurBoekingPage = () => {
       void payAndConfirm();
       return;
     }
-    const ovOk = overschrijvingMogelijk(startDate);
-    if (methode === "overschrijving" && ovOk) {
+    if (gsm) {
+      void payAndConfirm();
+      return;
+    }
+    if (methode === "overschrijving" && overschrijvingMogelijk(startDate)) {
       void betaalViaOverschrijving();
       return;
     }
-    if (methode === "kaart") {
-      void payAndConfirm("kaart", "card");
-      return;
-    }
-    // Bancontact: op gsm de app (Bancontact Pro), op een computer de Bancontact-pagina van Stripe.
-    void (gsm ? payAndConfirm() : payAndConfirm("kaart", "bancontact"));
+    void payAndConfirm("kaart");
   };
 
   /*
@@ -964,11 +962,12 @@ const VerhuurBoekingPage = () => {
    */
   const wisselRef = useRef(false);
   /*
-    De betaalmethode, gekozen vóór de knop (zoals bij de NMBS). Bancontact op gsm
-    gaat naar Bancontact Pro (de app opent); op een computer naar Stripe, dat een
-    pagina met de QR én het veld voor het kaartnummer toont.
+    Hoe betaald wordt. Op gsm geen keuze: één knop "Betaal met Bancontact", die de
+    bank-app opent (Bancontact Pro). Op een computer twee tegels: online via
+    Stripe (Bancontact-kaart met QR of kaartnummer, Visa, Mastercard) of
+    overschrijving.
   */
-  const [methode, setMethode] = useState<"bancontact" | "kaart" | "overschrijving">("bancontact");
+  const [methode, setMethode] = useState<"online" | "overschrijving">("online");
   // Pas na het laden: de pagina wordt vooraf gerenderd, zonder `window`.
   const [gsm, setGsm] = useState(false);
   useEffect(() => {
@@ -2225,51 +2224,47 @@ const VerhuurBoekingPage = () => {
                         )}
                       </button>
                     </div>
-                    {bancontact && (
+                    {bancontact && !gsm && (
                       <>
-                        <p className="bsub">{t.mKop}</p>
-                        <div className="bopts bmeth" role="radiogroup" aria-label={t.mKop}>
-                          {([
-                            ["bancontact", t.mBancontact, gsm ? t.mBancontactGsm : t.mBancontactPc, true],
-                            ["kaart", t.mKaart, t.mKaartSub, true],
-                            [
-                              "overschrijving",
-                              t.mOverschrijving,
-                              overschrijvingMogelijk(startDate) ? t.mOverschrijvingSub : t.ovTeSnel,
-                              overschrijvingMogelijk(startDate),
-                            ],
-                          ] as const).map(([k, titel, sub, kan]) => {
-                            const aan = kan && (methode === k || (k === "bancontact" && methode === "overschrijving" && !overschrijvingMogelijk(startDate)));
-                            return (
-                              <button
-                                key={k}
-                                type="button"
-                                role="radio"
-                                aria-checked={aan}
-                                disabled={!kan}
-                                className={`bopt${aan ? " on" : ""}`}
-                                onClick={() => setMethode(k)}
-                              >
-                                <span className="bradio" aria-hidden="true" />
-                                <span className="bopt-t">
-                                  <b>{titel}</b>
-                                  <small>{sub}</small>
-                                </span>
-                                <span className="bopt-ic" aria-hidden="true">
-                                  {k === "bancontact" ? (
-                                    <i className="bpill bc">Bancontact</i>
-                                  ) : k === "kaart" ? (
-                                    <>
-                                      <i className="bpill visa">VISA</i>
-                                      <i className="bpill mc">Mastercard</i>
-                                    </>
-                                  ) : (
-                                    <Landmark size={20} />
-                                  )}
-                                </span>
-                              </button>
-                            );
-                          })}
+                        <p className="bsub bmkop">{t.mKop}</p>
+                        <div className="mtiles" role="radiogroup" aria-label={t.mKop}>
+                          <button
+                            type="button"
+                            role="radio"
+                            aria-checked={methode === "online" || !overschrijvingMogelijk(startDate)}
+                            className={`mtile${methode === "online" || !overschrijvingMogelijk(startDate) ? " on" : ""}`}
+                            onClick={() => setMethode("online")}
+                          >
+                            <span className="mt-top">
+                              <span className="bradio" aria-hidden="true" />
+                              <CreditCard size={22} aria-hidden="true" />
+                            </span>
+                            <b>{t.mOnline}</b>
+                            <small>{t.mOnlineSub}</small>
+                            <span className="mt-logos" aria-hidden="true">
+                              <i className="bpill bc">Bancontact</i>
+                              <i className="bpill visa">VISA</i>
+                              <i className="bpill mc">Mastercard</i>
+                            </span>
+                          </button>
+                          <button
+                            type="button"
+                            role="radio"
+                            aria-checked={methode === "overschrijving" && overschrijvingMogelijk(startDate)}
+                            disabled={!overschrijvingMogelijk(startDate)}
+                            className={`mtile${methode === "overschrijving" && overschrijvingMogelijk(startDate) ? " on" : ""}`}
+                            onClick={() => setMethode("overschrijving")}
+                          >
+                            <span className="mt-top">
+                              <span className="bradio" aria-hidden="true" />
+                              <Landmark size={22} aria-hidden="true" />
+                            </span>
+                            <b>{t.mOverschrijving}</b>
+                            <small>{overschrijvingMogelijk(startDate) ? t.mOverschrijvingSub : t.ovTeSnel}</small>
+                            <span className="mt-logos">
+                              <span className="mt-note">{t.mOverschrijvingNoot}</span>
+                            </span>
+                          </button>
                         </div>
                       </>
                     )}
@@ -2418,7 +2413,11 @@ const VerhuurBoekingPage = () => {
                       ? t.beschikbaarheidLaden
                       : paying || ov === "bezig"
                         ? t.voorbereiden
-                        : t.boekenBetalen(eur(summary.payableGross))}
+                        : bancontact && gsm
+                          ? t.knopBancontact
+                          : bancontact && methode === "overschrijving" && overschrijvingMogelijk(startDate)
+                            ? t.knopOverschrijven
+                            : t.boekenBetalen(eur(summary.payableGross))}
                     <ArrowRightIcon />
                   </button>
                 )}
