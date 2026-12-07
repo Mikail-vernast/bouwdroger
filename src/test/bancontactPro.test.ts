@@ -68,7 +68,7 @@ const { POST: maak, GET: aan } = await import("../../api/bancontact-checkout.js"
 const { GET: status } = await import("../../api/bancontact-status.js");
 const { POST: callback } = await import("../../api/bancontact-callback.js");
 const { sandboxActief, tekenToken, leesToken, magErkennen, isBetaald } = await import("../lib/bancontactPro.js");
-const { setBancontactOpslag } = await import("../lib/bancontactOpslag.js");
+const { setBancontactOpslag, setOpslagWachttijd, leesBoeking } = await import("../lib/bancontactOpslag.js");
 const await_imports = {
   extension: await import("../../api/extension.js"),
   reminders: await import("../../api/reminders.js"),
@@ -158,6 +158,7 @@ beforeEach(() => {
 afterEach(() => {
   vi.unstubAllGlobals();
   setBancontactOpslag(null);
+  setOpslagWachttijd(1100);
   delete process.env.BANCONTACT_API_KEY_PREPROD;
   delete process.env.BANCONTACT_API_KEY;
 });
@@ -281,6 +282,58 @@ describe("boeken met Bancontact", () => {
     await vraag();
     expect(pushOrderToVernast).toHaveBeenCalledTimes(1);
     expect(sendPaidBookingMails).toHaveBeenCalledTimes(1);
+  });
+
+  /** KV met de hand: telt writes, kan er weigeren (429) en onthoudt de TTL. */
+  function strengeOpslag() {
+    const kv = new Map<string, string>();
+    const ttl = new Map<string, number>();
+    const o = { weiger: 0, writes: 0 };
+    setBancontactOpslag({
+      get: async (k) => kv.get(k) ?? null,
+      put: async (k, v, opt) => {
+        if (k.startsWith("bc:") && o.weiger > 0) {
+          o.weiger -= 1;
+          throw new Error("KV PUT failed: 429 Too Many Requests");
+        }
+        if (k.startsWith("bc:")) o.writes += 1;
+        kv.set(k, v);
+        ttl.set(k, opt?.expirationTtl ?? 0);
+      },
+      list: async ({ prefix }) => ({
+        keys: [...kv.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name })),
+        list_complete: true,
+      }),
+    });
+    setOpslagWachttijd(0);
+    return { o, ttl };
+  }
+
+  it("een geweigerde KV-write (1 per seconde) kost geen mail en geen order", async () => {
+    const { o } = strengeOpslag();
+    const d = await start();
+    remote = { ...remote, status: "SUCCEEDED" };
+    const voor = o.writes;
+    o.weiger = 1;
+    const r = await (await status(req(`${PREVIEW}/api/bancontact-status?t=${encodeURIComponent(d.token)}`))).json();
+    expect(r.status).toBe("betaald");
+    // Betaald vastleggen + één write voor afgeleverd én de claims: nooit drie na elkaar.
+    expect(o.writes - voor).toBe(2);
+    expect(pushOrderToVernast).toHaveBeenCalledTimes(1);
+    expect(sendPaidBookingMails).toHaveBeenCalledTimes(1);
+    expect(await leesBoeking(d.reference)).toMatchObject({ betaald: true, afgeleverd: true, gemaild: true });
+  });
+
+  it("betaald maar het portaal blijft plat: de boeking vervalt niet na een week", async () => {
+    const { ttl } = strengeOpslag();
+    const d = await start();
+    expect(ttl.get(`bc:${d.reference}`)).toBe(7 * 86_400);
+    remote = { ...remote, status: "SUCCEEDED" };
+    pushOrderToVernast.mockImplementation(async () => ({ ok: false, reason: "down" }));
+    await status(req(`${PREVIEW}/api/bancontact-status?t=${encodeURIComponent(d.token)}`));
+    expect(ttl.get(`bc:${d.reference}`)).toBe(365 * 86_400);
+    expect(ttl.get(`bcp:${PAY_ID}`)).toBe(365 * 86_400);
+    expect(sendPaidBookingMails).not.toHaveBeenCalled();
   });
 
   it("portaal onbereikbaar: klant ziet betaald, callback laat Bancontact opnieuw proberen", async () => {
@@ -453,4 +506,3 @@ describe("live, verlengen, herinneringen en vangnet", () => {
     expect(pushOrderToVernast).toHaveBeenCalledTimes(1);
   });
 });
-
