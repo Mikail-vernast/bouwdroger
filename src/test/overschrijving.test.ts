@@ -123,3 +123,13 @@ describe("boeken via overschrijving", () => {
     expect(r.status).toBe(503);
   });
 });
+
+describe("betaal-QR (EPC)", async () => {
+  const { epcQrTekst } = await import("../lib/overschrijvingDatum.js");
+  it("bevat rekening, bedrag en de Belgische mededeling in het vrije veld", () => {
+    const tekst = epcQrTekst({ iban: "BE29 7340 7440 4564", bic: "KREDBEBB", naam: "VRNST BV", cents: 277144, mededeling: "+++112/7204/99606+++" });
+    expect(tekst.split("\n")).toEqual([
+      "BCD", "002", "1", "SCT", "KREDBEBB", "VRNST BV", "BE29734074404564", "EUR2771.44", "", "", "+++112/7204/99606+++",
+    ]);
+  });
+});

@@ -63,3 +63,29 @@ export function gestructureerd(ref: string | null | undefined): string {
 /** Rekening van Vernast (zelfde als op de proforma's in het portaal). */
 export const VERNAST_IBAN = "BE29 7340 7440 4564";
 export const VERNAST_BIC = "KREDBEBB";
+
+/** Naam van de begunstigde, zoals op de rekening. */
+export const VERNAST_BEGUNSTIGDE = "VRNST BV";
+
+/**
+ * De tekst in een EPC-QR ("girocode"): een SEPA-overschrijving die bank-apps
+ * scannen en zelf invullen. Versie 002, zodat de BIC mag ontbreken. De Belgische
+ * gestructureerde mededeling hoort niet in het veld voor een ISO-11649-referentie
+ * (dat is `RF…`); ze gaat in het vrije veld, zoals Belgische banken ze lezen.
+ */
+export function epcQrTekst(input: { iban: string; bic: string; naam: string; cents: number; mededeling: string }): string {
+  const bedrag = (input.cents / 100).toFixed(2);
+  return [
+    "BCD",
+    "002",
+    "1",
+    "SCT",
+    input.bic.trim(),
+    input.naam.trim().slice(0, 70),
+    input.iban.replace(/\s/g, "").toUpperCase(),
+    `EUR${bedrag}`,
+    "",
+    "",
+    input.mededeling.trim().slice(0, 140),
+  ].join("\n");
+}
