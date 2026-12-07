@@ -22,6 +22,7 @@
  * Nu draait ook deze betaling op `ui_mode: "elements"` binnen onze eigen pagina,
  * met dezelfde knoppenrij en hetzelfde overzicht als een pakketboeking.
  */
+import { stripeSleutels } from "../src/lib/stripeSleutels.js";
 import Stripe from "stripe";
 import {
   alarmAvailabilityFailure,
@@ -94,13 +95,13 @@ export async function POST(request: Request): Promise<Response> {
   const attempt = limit.attempt();
   if (!attempt.allowed) return refused(tooManyRequests(attempt.retryAfter), "te_veel_aanvragen");
 
-  const key = process.env.STRIPE_SECRET_KEY;
+  const key = stripeSleutels(request).secret;
   /*
     De publiceerbare sleutel gaat mee in het antwoord in plaats van via een
     VITE_-variabele de bundel in — zo hoort ze altijd bij dezelfde omgeving als
     de geheime sleutel hierboven. Zie `api/checkout.ts`.
   */
-  const publishableKey = process.env.STRIPE_PUBLISHABLE_KEY;
+  const publishableKey = stripeSleutels(request).publishable;
   if (!key || !publishableKey) {
     return refused(
       json({ error: "Stripe is nog niet geconfigureerd op deze omgeving." }, 500),

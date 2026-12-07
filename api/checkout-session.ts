@@ -11,6 +11,7 @@
  * Stripe-sleutel het volledige account ziet, wordt enkel een sessie beantwoord
  * die door `POST /api/checkout` is aangemaakt.
  */
+import { stripeSleutels } from "../src/lib/stripeSleutels.js";
 import Stripe from "stripe";
 import { isReference } from "../src/lib/booking.js";
 import { clientIp, gate, tooManyRequests } from "../src/lib/rateLimit.js";
@@ -80,7 +81,7 @@ export async function GET(request: Request): Promise<Response> {
   const attempt = limit.attempt();
   if (!attempt.allowed) return tooManyRequests(attempt.retryAfter);
 
-  const key = process.env.STRIPE_SECRET_KEY;
+  const key = stripeSleutels(request).secret;
   if (!key) return json({ error: "Stripe is nog niet geconfigureerd op deze omgeving." }, 500);
 
   const id = new URL(request.url).searchParams.get("id");
