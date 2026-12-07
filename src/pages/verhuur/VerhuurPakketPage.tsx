@@ -58,6 +58,8 @@ interface PakketCopy {
   kop: (dagen: number) => string;
   opGoogle: (aantal: number) => string;
   googleRating: string;
+  rijOnline: string;
+  rijInstallatie: (voorschot: string) => string;
   opBron: (bron: string) => string;
   afbeelding: (n: number) => string;
   vorige: string;
@@ -129,6 +131,8 @@ const COPY = {
     kop: (d) => `Uw woning droog in ${d} dagen`,
     opGoogle: (n) => `op Google · ${n} reviews`,
     googleRating: "Google-beoordeling",
+    rijOnline: "Volledig bedrag nu",
+    rijInstallatie: (v) => `Reserveer nu voor ${v}, rest bij plaatsing`,
     opBron: (b) => `op ${b}`,
     afbeelding: (n) => `Afbeelding ${n}`,
     vorige: "Vorige foto",
@@ -238,6 +242,8 @@ const COPY = {
     kop: (d) => `Votre habitation sèche en ${d} jours`,
     opGoogle: (n) => `sur Google · ${n} avis`,
     googleRating: "Note Google",
+    rijOnline: "Montant total maintenant",
+    rijInstallatie: (v) => `Réservez maintenant pour ${v}, le reste à l'installation`,
     opBron: (b) => `sur ${b}`,
     afbeelding: (n) => `Image ${n}`,
     vorige: "Photo précédente",
@@ -341,6 +347,8 @@ const COPY = {
     kop: (d) => `Your home dry in ${d} days`,
     opGoogle: (n) => `on Google · ${n} reviews`,
     googleRating: "Google Rating",
+    rijOnline: "Full amount now",
+    rijInstallatie: (v) => `Reserve now for ${v}, the rest at installation`,
     opBron: (b) => `on ${b}`,
     afbeelding: (n) => `Image ${n}`,
     vorige: "Previous photo",
@@ -763,9 +771,10 @@ const VerhuurPakketPage = () => {
               {/* Geen zichtbare kop "Kies hoe u betaalt": de rondjes zeggen het al. Voor schermlezers blijft hij als aria-label. */}
               <div className="prijen" role="radiogroup" aria-label={t.kiesBetaal}>
                 {/*
-                  Geen bedrag in de rijen: het totaal eronder en de knop tonen al
-                  de prijs van de gekozen rij, drie keer dezelfde € 1.131 was ruis.
-                  De besparing blijft wel staan, als argument in de online rij.
+                  Elke rij met haar eigen prijs rechts (07-12-2026, op vraag):
+                  zo vergelijkt de klant de twee bedragen naast elkaar in plaats
+                  van te klikken om te zien wat er verandert. Het losse grote
+                  totaal eronder en de doorgestreepte prijs vervallen daarmee.
                 */}
                 <button
                   type="button"
@@ -777,9 +786,13 @@ const VerhuurPakketPage = () => {
                   <span className="pradio" aria-hidden="true" />
                   <span className="prt">
                     <b>{t.nuOnline}</b>
-                    {/* Het voordeel zelf als label, niet "Voordeligst": een bedrag overtuigt meer dan een superlatief. */}
-                    {besparing > 0 && <span className="plbl">{t.bespaar(rond(besparing))}</span>}
+                    <small>
+                      {t.rijOnline}
+                      {/* Het voordeel zelf als label, niet "Voordeligst": een bedrag overtuigt meer dan een superlatief. */}
+                      {besparing > 0 && <span className="plbl">{t.bespaar(rond(besparing))}</span>}
+                    </small>
                   </span>
+                  <span className="prp">{rond(onlinePrijs.bedrag)}</span>
                 </button>
                 <button
                   type="button"
@@ -791,42 +804,23 @@ const VerhuurPakketPage = () => {
                   <span className="pradio" aria-hidden="true" />
                   <span className="prt">
                     <b>{t.bijInstallatie}</b>
+                    <small>{t.rijInstallatie(rond(DEPOSIT_GROSS))}</small>
                   </span>
+                  <span className="prp">{rond(volPrijs.bedrag)}</span>
                 </button>
               </div>
-              <div className="ptotaal">
-                <div>
-                  <div className="pvrij">
-                    <div className="pv">{rond(gekozenPrijs.bedrag)}</div>
-                    {/*
-                      Naast de prijs de doorgestreepte prijs bij installatie. Zonder
-                      "−€ 60" en "i.p.v." (05-12-2026, op vraag): het label
-                      "Bespaar € 60" in de gekozen rij geeft de context, en voor
-                      schermlezers staat erbij dat het de prijs bij installatie is.
-                    */}
-                    {betaal === "online" && besparing > 0 && (
-                      <s className="pipv">
-                        <span className="sr-only">{t.bijInstallatie}: </span>
-                        {rond(volPrijs.bedrag)}
-                      </s>
-                    )}
-                  </div>
-                  {/*
-                    Geen regel "Totaal voor 28 dagen · alles inbegrepen · incl. btw"
-                    meer: de kop noemt de termijn al. Twee uitzonderingen blijven:
-                    "excl. btw" in de bedrijfsweergave (anders leest een bedrijf een
-                    nettobedrag als eindprijs) en "transport op maat" wanneer de rit
-                    nog niet in het bedrag zit (anders oogt de boeking duurder).
-                  */}
-                  {(klant === "bedrijf" || transportOpMaat) && (
-                    <div className="pl">
-                      {[transportOpMaat ? t.transportOpMaat : null, klant === "bedrijf" ? gekozenPrijs.label : null]
-                        .filter(Boolean)
-                        .join(" · ")}
-                    </div>
-                  )}
+              {/*
+                "excl. btw" in de bedrijfsweergave (anders leest een bedrijf een
+                nettobedrag als eindprijs) en "transport op maat" wanneer de rit
+                nog niet in het bedrag zit (anders oogt de boeking duurder).
+              */}
+              {(klant === "bedrijf" || transportOpMaat) && (
+                <div className="pl pnoot">
+                  {[transportOpMaat ? t.transportOpMaat : null, klant === "bedrijf" ? gekozenPrijs.label : null]
+                    .filter(Boolean)
+                    .join(" · ")}
                 </div>
-              </div>
+              )}
               <div className="jump" ref={jumpRef}>
                 <Link className="btn btn-g pboek" to={doorHref}>
                   {betaal === "online" ? t.boekOnline : t.reserveer(rond(DEPOSIT_GROSS))}

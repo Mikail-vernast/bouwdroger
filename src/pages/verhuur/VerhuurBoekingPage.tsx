@@ -11,7 +11,7 @@ import OptieInfo from "@/components/verhuur/OptieInfo";
 import { STRIPE_APPEARANCE } from "@/lib/stripeAppearance";
 import V3Header from "@/components/home-v3/V3Header";
 import V3Footer from "@/components/home-v3/V3Footer";
-import { isValidEmail, isValidPhone, maskBedrijf, maskBtw, maskEmail, maskName, maskPhone, maskPostcode, maskStreet } from "@/lib/inputMask";
+import { isValidEmail, isValidPhone, maskBedrijf, maskBtw, maskEmail, maskName, maskPhone, maskStreet } from "@/lib/inputMask";
 import {
   ArrowRightIcon,
   BoltIcon,
@@ -1372,29 +1372,19 @@ const VerhuurBoekingPage = () => {
                     />
                   </div>
                 </div>
+                {/*
+                  Geen postcodeveld meer (07-12-2026): de postcode komt uit de
+                  calculator of de simulator, of uit de werfvraag hierboven, en
+                  bepaalt het transporttarief. Ze hier nog eens laten typen was
+                  dubbel werk — en een andere waarde dan die van het tarief.
+                  Ze staat wel bij de gemeente, zodat de klant ziet welke het is.
+                */}
                 <div className="frow" style={{ marginTop: 14 }}>
-                  <div className="fld">
-                    <label htmlFor="fPost">{t.postcode}</label>
-                    <input
-                      type="text"
-                      id="fPost"
-                      // Belgisch: vier cijfers. Nederlands: vier cijfers en twee letters (1234 AB);
-                      // het oude veld liet alleen cijfers toe, en dus geen Nederlandse postcode.
-                      inputMode={customer.land === "NL" ? "text" : "numeric"}
-                      autoComplete="postal-code"
-                      placeholder={t.postcodePlaceholder}
-                      maxLength={customer.land === "NL" ? 7 : 4}
-                      value={customer.post}
-                      onChange={(e) =>
-                        setCustomer({
-                          ...customer,
-                          post: customer.land === "NL" ? maskPostcode(e.target.value) : e.target.value.replace(/\D/g, "").slice(0, 4),
-                        })
-                      }
-                    />
-                  </div>
-                  <div className="fld" style={{ gridColumn: "span 2" }}>
-                    <label htmlFor="fCity">{t.gemeente}</label>
+                  <div className="fld" style={{ gridColumn: "span 3" }}>
+                    <label htmlFor="fCity">
+                      {t.gemeente}
+                      {customer.post ? ` · ${customer.post}` : ""}
+                    </label>
                     <input
                       type="text"
                       id="fCity"
