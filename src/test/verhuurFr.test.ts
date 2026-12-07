@@ -20,6 +20,21 @@ describe("Franse productdata", () => {
     }
   });
 
+  /*
+    De pagina krijgt alleen het laatste segment binnen (`70-litres`), niet de
+    soort ervoor. Delen twee toestellen dat segment, in welke taal ook, dan
+    toont de ene pagina stilletjes het andere toestel.
+  */
+  it("geeft geen twee toestellen hetzelfde maat-segment, over alle talen heen", () => {
+    const gezien = new Map<string, string>();
+    for (const [key, slug] of Object.entries(TOESTEL_SLUG)) {
+      for (const seg of new Set([slug, ...Object.values(TOESTEL_SLUG_VERTAALD[slug] ?? {})])) {
+        expect(gezien.get(seg) ?? key, `${seg} hoort bij ${gezien.get(seg)} én ${key}`).toBe(key);
+        gezien.set(seg, key);
+      }
+    }
+  });
+
   it("laat prijs, foto's en sleutels ongemoeid", () => {
     for (const key of PRODUCT_ORDER) {
       const nl = PRODUCTS[key];

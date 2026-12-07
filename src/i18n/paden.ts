@@ -104,19 +104,49 @@ interface MapRegel {
 }
 
 /**
- * Toestelslugs per taal. Bevroren zoals `TOESTEL_SLUG` in data/verhuur.ts:
- * de sleutel (`ttk350`) blijft overal elders staan, alleen de URL vertaalt.
+ * Toestelpagina's staan onder hun soort, met de maat als laatste segment:
+ * /verhuur/bouwdroger/70-liter. Tot 12-2026 was dat /verhuur/toestel/
+ * bouwdroger-70-liter. "Toestel" zegt een zoeker niets en zocht ook niemand;
+ * de soort als map maakt de URL korter en geeft Google een map per soort
+ * (bouwdroger, ventilator, kachel) in plaats van één verzamelbak. De oude URL's
+ * verwijzen in vercel.json permanent door.
+ *
+ * Bevroren zoals `TOESTEL_SLUG` in data/verhuur.ts: de sleutel (`ttk350`)
+ * blijft overal elders staan, alleen de URL vertaalt.
  */
-export const TOESTEL_SLUG_VERTAALD: Record<string, Vertaling> = {
-  "bouwdroger-50-liter": { fr: "deshumidificateur-chantier-50-litres", en: "construction-dehumidifier-50-litre" },
-  "bouwdroger-70-liter": { fr: "deshumidificateur-chantier-70-litres", en: "construction-dehumidifier-70-litre" },
-  "bouwdroger-110-liter": { fr: "deshumidificateur-chantier-110-litres", en: "construction-dehumidifier-110-litre" },
-  adsorptiedroger: { fr: "deshumidificateur-adsorption", en: "desiccant-dehumidifier" },
-  "axiaalventilator-4500-m3": { fr: "ventilateur-axial-4500-m3", en: "axial-fan-4500-m3" },
-  "radiaalventilator-2250-m3": { fr: "ventilateur-radial-2250-m3", en: "radial-fan-2250-m3" },
-  "bouwkachel-30-kw": { fr: "chauffage-de-chantier-30-kw", en: "site-heater-30-kw" },
-  "bouwkachel-20-kw": { fr: "chauffage-de-chantier-20-kw", en: "site-heater-20-kw" },
+export const TOESTEL_SOORT_VERTAALD: Record<string, Vertaling> = {
+  bouwdroger: { fr: "deshumidificateur", en: "dehumidifier" },
+  ventilator: { fr: "ventilateur", en: "fan" },
+  kachel: { fr: "chauffage", en: "heater" },
 };
+
+/**
+ * De maten per soort, in elke taal. Per soort apart zodat een regel in `MAPPEN`
+ * alleen zijn eigen toestellen kent: /verhuur/kachel/70-liter bestaat niet.
+ *
+ * Elk maat-segment moet over álle soorten en talen heen naar één toestel
+ * wijzen, want de pagina krijgt enkel dat segment binnen (`toestelKey`). Een
+ * test bewaakt dat.
+ */
+export const TOESTEL_MATEN: Record<string, Record<string, Vertaling>> = {
+  bouwdroger: {
+    "50-liter": { fr: "50-litres", en: "50-litre" },
+    "70-liter": { fr: "70-litres", en: "70-litre" },
+    "110-liter": { fr: "110-litres", en: "110-litre" },
+    adsorptie: { fr: "adsorption", en: "desiccant" },
+  },
+  ventilator: {
+    "axiaal-4500-m3": { fr: "axial-4500-m3", en: "axial-4500-m3" },
+    "radiaal-2250-m3": { fr: "radial-2250-m3", en: "radial-2250-m3" },
+  },
+  kachel: {
+    "30-kw": { fr: "30-kw", en: "30-kw" },
+    "20-kw": { fr: "20-kw", en: "20-kw" },
+  },
+};
+
+/** Alle maten samen, Nederlands segment → vertalingen. */
+export const TOESTEL_SLUG_VERTAALD: Record<string, Vertaling> = Object.assign({}, ...Object.values(TOESTEL_MATEN));
 
 /**
  * Realisatieslugs per taal. Tot 19-11-2026 bleef het laatste segment Nederlands
@@ -150,7 +180,12 @@ export const REALISATIE_SLUG_VERTAALD: Record<string, Vertaling> = {
 };
 
 export const MAPPEN: MapRegel[] = [
-  { nl: "/verhuur/toestel/", fr: "/location/appareil/", en: "/rental/unit/", slug: TOESTEL_SLUG_VERTAALD },
+  ...Object.entries(TOESTEL_MATEN).map(([soort, maten]) => ({
+    nl: `/verhuur/${soort}/`,
+    fr: `/location/${TOESTEL_SOORT_VERTAALD[soort].fr}/`,
+    en: `/rental/${TOESTEL_SOORT_VERTAALD[soort].en}/`,
+    slug: maten,
+  })),
   { nl: "/levering/pakket/", fr: "/livraison/pack/", en: "/delivery/package/" },
   { nl: "/realisaties/", fr: "/realisations/", en: "/projects/", slug: REALISATIE_SLUG_VERTAALD },
   { nl: "/product/", fr: "/produit/", en: "/product/" },

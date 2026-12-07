@@ -13,7 +13,7 @@ describe("/nl-voorvoegsel", () => {
     ["/nl", "/"],
     ["/nl/", "/"],
     ["/nl/chape-drogen", "/chape-drogen"],
-    ["/nl/verhuur/toestel/bouwdroger-70-liter", "/verhuur/toestel/bouwdroger-70-liter"],
+    ["/nl/verhuur/bouwdroger/70-liter", "/verhuur/bouwdroger/70-liter"],
   ])("%s verwijst permanent door naar %s", (van, naar) => {
     const r = redirect(van);
     expect(r).not.toBeNull();
