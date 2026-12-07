@@ -304,6 +304,8 @@ function isComplete(c: Customer, type: CustomerType, leverbaar: boolean): boolea
     !nepEmail(c.mail) &&
     isValidPhone(c.tel) &&
     c.addr.trim().length > 3 &&
+    // Een huisnummer hoort erbij: zonder kan de technieker de werf niet vinden.
+    /\d/.test(c.addr) &&
     c.post.trim().length === 4 &&
     c.city.trim().length > 1 &&
     proOk &&
@@ -512,13 +514,28 @@ const VerhuurBoekingPage = () => {
   */
   const gemeenteBekend = gemeenten.length > 0 && gemeenten.includes(customer.city);
 
+  /* Straat en nummer apart in beeld, samen in `customer.addr`. */
+  const splitsAdres = (addr: string): [string, string] => {
+    const m = /^(.*?[^\d\s])\s+(\d+[0-9A-Za-z/ -]*)$/.exec(addr.trim());
+    return m ? [m[1], m[2].trim()] : [addr, ""];
+  };
+  const [[straat, huisnr], setAdresDelen] = useState<[string, string]>(() => splitsAdres(customer.addr));
+  const zetAdres = (s: string, n: string) => {
+    // Autofill of plakken zet "Kerkstraat 12" in één keer in het straatveld: splits
+    // het dan. Wie zelf letter per letter typt, wordt niet onder de hand verplaatst.
+    const ingevuld = s.length - straat.length > 1;
+    const [s2, n2] = !n && ingevuld && /\s\d/.test(s) ? splitsAdres(s) : [s, n];
+    setAdresDelen([s2, n2]);
+    setCustomer((c) => ({ ...c, addr: `${s2.trim()} ${n2.trim()}`.trim() }));
+  };
+
   /*
     Straatvoorstellen via api/straten (OpenStreetMap), zolang er nog geen
     huisnummer staat: daarna weet de klant zijn straat al.
   */
   const [straten, setStraten] = useState<string[]>([]);
   useEffect(() => {
-    const q = customer.addr.trim();
+    const q = straat.trim();
     if (q.length < 3 || /\d/.test(q) || !/^\d{4}$/.test(customer.post)) {
       setStraten([]);
       return;
@@ -539,7 +556,7 @@ const VerhuurBoekingPage = () => {
       window.clearTimeout(timer);
       ctrl.abort();
     };
-  }, [customer.addr, customer.post, customer.city, customer.land]);
+  }, [straat, customer.post, customer.city, customer.land]);
 
   const [fotoGroot, setFotoGroot] = useState(false);
   // Escape sluit de vergrote foto, en de pagina scrolt er niet onder mee.
@@ -629,8 +646,8 @@ const VerhuurBoekingPage = () => {
   const totaalOnline = useMemo(() => bookingSummary(config, { ...options, payment: "online" }).grossTotal, [config, options]);
   const totaalLevering = useMemo(() => bookingSummary(config, { ...options, payment: "levering" }).grossTotal, [config, options]);
   const {
-    base,
-    lines: rows,
+    base: pakketPrijs,
+    lines: alleRegels,
     total,
     discount,
     netTotal,
@@ -639,6 +656,15 @@ const VerhuurBoekingPage = () => {
     leverzone,
     leverbaar,
   } = summary;
+  /*
+    Het transport staat niet als aparte regel in beeld (07-12-2026, op vraag),
+    maar zit in het bedrag van het pakket. Verbergen zonder meetellen zou een
+    optelsom geven die niet klopt; zo blijft het totaal tot op de cent gelijk aan
+    wat Stripe int. De berekening zelf (en de Stripe-metadata) verandert niet.
+  */
+  const isTransport = (r: { l: string }) => r.l.startsWith("Transport zone");
+  const base = pakketPrijs + alleRegels.filter(isTransport).reduce((som, r) => som + r.v, 0);
+  const rows = alleRegels.filter((r) => !isTransport(r));
 
   /*
     Boven 200 km ligt er geen vast tarief. De bezoeker wordt daar niet
@@ -1561,24 +1587,42 @@ const VerhuurBoekingPage = () => {
                 <div className="frow" style={{ marginTop: 14 }}>
                   <div className="fld" style={{ gridColumn: "span 3" }}>
                     <label htmlFor="fAddr">
-                      {t.adresWerf}
+                      {customerType === "pro" ? t.adresWerfPro : t.adresWerf}
                       {/* De gemeente staat er al bij: wie een postcode gaf, hoeft ze niet opnieuw te typen. */}
                       {gemeenteBekend ? ` · ${customer.post} ${customer.city}` : ""}
                     </label>
-                    <input
-                      type="text"
-                      id="fAddr"
-                      name="address-line1"
-                      autoComplete="address-line1"
-                      list={straten.length ? "fAddrLijst" : undefined}
-                      placeholder={t.adresPlaceholder}
-                      value={customer.addr}
-                      onChange={(e) => setCustomer({ ...customer, addr: maskStreet(e.target.value) })}
-                    />
+                    {/*
+                      Straat en huisnummer apart (07-12-2026, op vraag): in één veld
+                      liepen ze in elkaar ("Ballaarstraat 99003"). Ze worden samen
+                      bewaard als `addr`, zodat order en portaal niets merken. Vult
+                      de browser "Kerkstraat 12" in het straatveld, dan splitst het.
+                    */}
+                    <div className="vb-adres">
+                      <input
+                        type="text"
+                        id="fAddr"
+                        name="address-line1"
+                        autoComplete="address-line1"
+                        list={straten.length ? "fAddrLijst" : undefined}
+                        placeholder={t.adresPlaceholder}
+                        value={straat}
+                        onChange={(e) => zetAdres(maskStreet(e.target.value), huisnr)}
+                      />
+                      <input
+                        type="text"
+                        id="fNr"
+                        aria-label={t.huisnummer}
+                        inputMode="text"
+                        autoComplete="off"
+                        placeholder={t.huisnummer}
+                        value={huisnr}
+                        onChange={(e) => zetAdres(straat, e.target.value.replace(/[^0-9A-Za-z/ -]/g, "").slice(0, 10))}
+                      />
+                    </div>
                     {straten.length > 0 && (
                       <datalist id="fAddrLijst">
                         {straten.map((s) => (
-                          <option key={s} value={`${s} `} />
+                          <option key={s} value={s} />
                         ))}
                       </datalist>
                     )}
@@ -1915,9 +1959,7 @@ const VerhuurBoekingPage = () => {
                         {t.pompInfo}
                       </OptieInfo>
                     </b>
-                    <small>
-                      {pumpCount > 0 ? t.pompAantal(pumpCount, dryerCount) : t.pompUit(dryerCount)}
-                    </small>
+                    {/* Geen uitlegregels meer bij de extra's (07-12-2026, op vraag): de i-knop vertelt het. */}
                   </span>
                   <span className="exp">
                     {/* "€ 2" in plaats van "€ 2,00": een rond dagbedrag leest lichter. Zelfde aanpak als `ladderFee`. */}
@@ -1963,7 +2005,6 @@ const VerhuurBoekingPage = () => {
                               </OptieInfo>
                             )}
                           </b>
-                          <small>{x.sub}</small>
                         </span>
                         <span className="exp">
                           {eur(x.price)}
@@ -1980,34 +2021,7 @@ const VerhuurBoekingPage = () => {
                     );
                   })}
 
-                  <div className="ex" style={{ opacity: 0.72 }}>
-                    <span className="exi">
-                      <PulseIcon />
-                    </span>
-                    <span className="ext">
-                      <b className="ext-naam">
-                        {t.monitoringKop}<span className="soon-tag">{t.binnenkort}</span>
-                        <OptieInfo
-                          knopLabel={t.infoKnop(t.monitoringKop)}
-                          titel={t.optieInfo.monitoring.titel}
-                          foto="/vernast/droogmonitor-vernast-v4.webp"
-                          fotoAlt={t.optieInfo.monitoring.alt}
-                          sluiten={t.fotoSluiten}
-                        >
-                          {t.optieInfo.monitoring.tekst}
-                        </OptieInfo>
-                      </b>
-                      <small>{t.monitoringSub}</small>
-                    </span>
-                    <button
-                      type="button"
-                      className="exadd"
-                      disabled
-                      style={{ opacity: 0.5, cursor: "default" }}
-                    >
-                      {t.binnenkort}
-                    </button>
-                  </div>
+                  {/* "Digitale monitoring · binnenkort" weg (07-12-2026, op vraag): het bestaat nog niet. */}
                 </div>
               </div>
 

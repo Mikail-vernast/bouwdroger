@@ -4101,3 +4101,17 @@
 .ds-pc-start .ds-pc-suggestie{padding:0;border:0;background:none;color:#141414;font:inherit;font-weight:800;text-decoration:underline;cursor:pointer}
 .ds-pc-start .ds-pc-contact[aria-invalid="true"]{box-shadow:0 0 0 2px #c8102e inset}
 .ds-pc-start .ds-pc-velden .ds-pc-fout{margin:0 2px 2px}
+
+/*
+  Droogplan, ook op desktop (07-12-2026, op vraag): de pakketknop staat in de
+  voet tussen terug en opnieuw, niet meer in de kaart — en de kaart zelf heeft
+  geen schaduw meer, zodat het geen blok in een blok is.
+*/
+.ds-sim[data-stap="4"] .ds-plan-actie{display:none}
+.ds-sim[data-stap="4"] .ds-foot{display:flex;align-items:center;gap:10px}
+.ds-sim[data-stap="4"] .ds-foot .ds-rond{flex:none}
+.ds-sim .ds-plan-knop--voet{display:flex;flex:1;min-width:0;margin:0;padding:13px 12px;font-size:14.5px}
+.ds-sim .ds-plan{box-shadow:none;border:0;border-radius:16px}
+/* Het i-knopje zit links bovenaan op het beeld (vlam, ijsblok), op elke breedte. */
+.ds-keuze .ds-info{left:12px;top:12px}
+@media (max-width:899px){.ds-keuze .ds-info{left:9px;top:7px}}
