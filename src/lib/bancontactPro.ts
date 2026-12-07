@@ -28,7 +28,9 @@ export const BANCONTACT_PREPROD_API = "https://merchant.api.preprod.bancontact.n
 const PRODUCTIE_HOSTS = [/^([a-z0-9-]+\.)*vernast-bouwdrogers\.be$/, /^([a-z0-9-]+\.)*bouwdrogerservice\.be$/];
 
 export function isProductieHost(hostname: string): boolean {
-  return PRODUCTIE_HOSTS.some((p) => p.test(hostname.toLowerCase()));
+  // "vernast-bouwdrogers.be." (met punt) is dezelfde site: eerst normaliseren.
+  const host = hostname.toLowerCase().replace(/\.+$/, "");
+  return PRODUCTIE_HOSTS.some((p) => p.test(host));
 }
 
 /**
@@ -152,13 +154,12 @@ export async function leesToken(raw: string | null, apiKey: string, nu = Date.no
 }
 
 /**
- * Hoort deze betaling bij dit token? Het bedrag moet exact kloppen. De referentie
- * ook, als Bancontact ze terugstuurt — de spec zet ze in de betaling, maar de
- * Vernast-integratie leest ze nooit uit, dus daar bouwen we niet blind op.
+ * Hoort deze betaling bij dit token? Bedrag én referentie moeten exact kloppen.
+ * GET /v3/payments/{id} geeft de referentie terug (vastgesteld 07-12-2026); een
+ * betaling zonder is dus niet de onze.
  */
 function hoortBij(remote: BancontactBetaling, token: BetaalToken): boolean {
-  if (remote.amount !== token.a) return false;
-  return remote.reference === undefined || remote.reference === token.r;
+  return remote.amount === token.a && remote.reference === token.r;
 }
 
 /**
