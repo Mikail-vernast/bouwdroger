@@ -125,6 +125,9 @@ describe("waar de sandbox aanstaat", () => {
     expect(sandboxActief("vernast-bouwdrogers.be", SLEUTEL)).toBe(false);
     expect(sandboxActief("www.vernast-bouwdrogers.be", SLEUTEL)).toBe(false);
     expect(sandboxActief("bouwdrogerservice.be", SLEUTEL)).toBe(false);
+    // Met een punt achteraan is het dezelfde site (Codex-review).
+    expect(sandboxActief("vernast-bouwdrogers.be.", SLEUTEL)).toBe(false);
+    expect(sandboxActief("VERNAST-BOUWDROGERS.BE..", SLEUTEL)).toBe(false);
     expect(sandboxActief("calc-test-bouwdroger.vernast-v2.workers.dev", SLEUTEL)).toBe(true);
     expect(sandboxActief("localhost", SLEUTEL)).toBe(true);
     expect(sandboxActief("localhost", undefined)).toBe(false);
@@ -164,6 +167,9 @@ describe("het token", () => {
     expect(magErkennen({ ...ack, reference: "VRN-2026-ANDERE00" }, token)).toBe(false);
     expect(isBetaald({ ...ack, status: "SUCCEEDED" }, token)).toBe(true);
     expect(isBetaald({ ...ack, status: "SUCCEEDED", amount: 1 }, token)).toBe(false);
+    // Zonder referentie is het niet de onze.
+    expect(isBetaald({ ...ack, status: "SUCCEEDED", reference: undefined }, token)).toBe(false);
+    expect(magErkennen({ ...ack, reference: undefined }, token)).toBe(false);
   });
 });
 
@@ -261,6 +267,17 @@ describe("boeken met Bancontact", () => {
     await callback(req(`${PREVIEW}/api/bancontact-callback?t=${encodeURIComponent(d.token)}`, {
       method: "POST", body: JSON.stringify({ paymentId: "ANDEREBETALING1234567890" }),
     }));
+    expect(pushOrderToVernast).not.toHaveBeenCalled();
+  });
+
+  it("een callback met een ander paymentId laat niets erkennen (Codex-review)", async () => {
+    const d = await start();
+    remote = { ...remote, status: "PENDING_MERCHANT_ACKNOWLEDGEMENT" };
+    const r = await callback(req(`${PREVIEW}/api/bancontact-callback?t=${encodeURIComponent(d.token)}`, {
+      method: "POST", body: JSON.stringify({ paymentId: "anotherPayment1234567890" }),
+    }));
+    expect(r.status).toBe(200);
+    expect(erkend).toHaveLength(0);
     expect(pushOrderToVernast).not.toHaveBeenCalled();
   });
 
