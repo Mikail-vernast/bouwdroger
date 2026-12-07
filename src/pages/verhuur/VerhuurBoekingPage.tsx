@@ -76,6 +76,7 @@ import "@/styles/verhuur-betaling.css";
 import { reportBookingEvent } from "@/lib/reportBookingEvent";
 import { herkomstVoorCheckout } from "@/lib/herkomstBrowser";
 import { boekingStep } from "@/lib/funnel";
+import { leesContact } from "@/lib/contactVooraf";
 import { useFunnelMeting } from "@/hooks/useFunnelMeting";
 
 /** De extra's uit data/verhuur.ts, gekoppeld aan hun icoon uit het design. */
@@ -444,6 +445,8 @@ const VerhuurBoekingPage = () => {
   const [customer, setCustomer] = useState<Customer>(() => ({
     ...EMPTY_CUSTOMER,
     ...(uitQuery ? { post: uitQuery.postcode, land: uitQuery.land } : {}),
+    // Wat de bezoeker op het startscherm van de simulator al gaf (zie contactVooraf.ts).
+    ...(typeof window !== "undefined" ? leesContact() : {}),
     ...stored?.customer,
   }));
   /*

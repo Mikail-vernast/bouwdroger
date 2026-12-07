@@ -3846,3 +3846,28 @@
   .ds-wsm2-vgl,.ds-wsm2-schuif{grid-column:1 / -1}
   .ds-wsm2-vgl{margin:4px 2px 6px;min-height:0}
 }
+
+/*
+  Startscherm (07-12-2026): kop, vier beloftes, de twee velden en één knop.
+  Links uitgelijnd: een lijst met vinkjes en velden met een label erboven
+  lezen niet gecentreerd. De kaart, de groene balk en het schild blijven.
+*/
+.ds-pc-mid.ds-pc-start{align-items:stretch;text-align:left}
+.ds-sim .ds-pc-start h2{font-size:clamp(23px,3.4dvh,29px)}
+.ds-pc-start>p{font-size:14.5px}
+.ds-pc-vink{list-style:none;margin:14px 0 0;padding:0 0 16px;display:grid;gap:8px;border-bottom:1px solid var(--wl2)}
+.ds-pc-vink li{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:var(--ink)}
+.ds-pc-vink svg{flex:none;color:var(--ok)}
+.ds-pc-velden{margin-top:16px}
+.ds-sim .ds-pc-lbl{display:block;margin:0 0 6px;font-size:12.5px;font-weight:700;color:var(--mid)}
+.ds-pc-start .ds-pc-veld{margin-top:0}
+.ds-pc-start .ds-pc-veld .lpz{max-width:none}
+.ds-pc-start .ds-pc-veld .lpz input{text-align:left;font-size:16px;font-weight:600}
+.ds-pc-start .ds-pc-uitslag{min-height:1.2em;margin-top:4px!important}
+.ds-sim .ds-pc-contact{width:100%;padding:13px 16px;border:0;border-radius:14px;background:var(--p-vlak);
+  box-shadow:inset 0 0 0 1.5px var(--wl2);font:inherit;font-size:16px;font-weight:600;color:var(--ink)}
+.ds-sim .ds-pc-contact::placeholder{font-weight:500;color:#a8a19e}
+.ds-sim .ds-pc-contact:focus{outline:0;box-shadow:inset 0 0 0 2px var(--ok)}
+.ds-pc-start .ds-pc-uitleg{margin:6px 0 0;font-size:12.5px;color:var(--mid)}
+.ds-sim .ds-pc-start .ds-pc-knop{width:100%;margin-top:16px;padding:15px 22px;font-size:15.5px}
+.ds-pc-start .ds-pc-slot{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 0 0;font-size:12.5px;color:var(--mid)}
