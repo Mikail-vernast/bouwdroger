@@ -9,8 +9,9 @@
  * alleen wat wij gevraagd hebben (referentie en bedrag).
  */
 import { logAvailabilityFailure, releaseHold } from "./availability.js";
+import { HOLD_MINUTES } from "./boekingAanvraag.js";
 import { leverBancontactAf } from "./bancontactLevering.js";
-import { leesBoeking } from "./bancontactOpslag.js";
+import { bewaarBoeking, leesBoeking } from "./bancontactOpslag.js";
 import {
   ACK_STATUS,
   bancontactApi,
@@ -28,6 +29,9 @@ import {
  * de callback laat Bancontact het opnieuw proberen.
  * `vreemd`: dit paymentId hoort niet bij de boeking van het token; er gebeurt niets.
  */
+/** Nog niet gedebiteerd: mag nog geannuleerd worden. */
+const OPEN_STATUSSEN = new Set(["PENDING", "IDENTIFIED"]);
+
 export type Uitkomst = "betaald" | "betaald_niet_afgeleverd" | "bezig" | "mislukt" | "onbekend" | "vreemd";
 
 export async function werkBetalingBij(omgeving: BancontactOmgeving, paymentId: string, token: BetaalToken): Promise<Uitkomst> {
@@ -41,6 +45,20 @@ export async function werkBetalingBij(omgeving: BancontactOmgeving, paymentId: s
   const api = bancontactApi(omgeving);
   let remote = await api.haal(paymentId);
   if (!remote) return "onbekend";
+
+  /*
+    Nog niet betaald na de duur van de hold: zelf annuleren. De hold op de
+    toestellen vervalt na HOLD_MINUTES; een betaling die daarna nog lukt zou
+    toestellen boeken die intussen een ander kreeg. Bancontact zegt niet hoe
+    lang een betaling standaard openstaat, dus we rekenen er niet op.
+    Alleen wat nog niet gedebiteerd is (PENDING, IDENTIFIED): een betaling op
+    ACK_STATUS is al van de rekening af en loopt gewoon verder.
+  */
+  const oud = Date.now() - Date.parse(boeking.createdAt) > HOLD_MINUTES * 60_000;
+  if (oud && OPEN_STATUSSEN.has(remote.status)) {
+    await api.annuleer(paymentId);
+    remote = (await api.haal(paymentId)) ?? remote;
+  }
 
   /*
     Void-profiel: de klant is gedebiteerd, maar Bancontact betaalt pas uit na
@@ -65,6 +83,10 @@ export async function werkBetalingBij(omgeving: BancontactOmgeving, paymentId: s
 
   if (EINDSTATUSSEN.has(remote.status)) {
     logAvailabilityFailure(`release ${holdId(token.r)}`, await releaseHold(holdId(token.r)));
+    if (!boeking.afgesloten && !boeking.betaald) {
+      boeking.afgesloten = true;
+      await bewaarBoeking(boeking).catch(() => undefined);
+    }
     return "mislukt";
   }
   return "bezig";
