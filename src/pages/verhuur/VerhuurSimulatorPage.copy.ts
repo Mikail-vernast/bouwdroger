@@ -205,6 +205,8 @@ export interface SimCopy {
   geenPakketKop: string;
   maatwerkTekst: (m2: number) => string;
   geenPakketTekst: string;
+  /** zonder vaste pakketten: de calculator geeft hetzelfde antwoord, dus maatwerk */
+  geenPakketMaatwerkTekst: string;
   maatwerkKnop: string;
   naarCalculator: string;
   bel: (nr: string) => string;
@@ -438,6 +440,7 @@ export const COPY: Copy<SimCopy> = {
     maatwerkTekst: (m2) =>
       `Boven ${m2} m² stellen wij het droogplan persoonlijk samen, met plaatsbezoek indien nodig. Wij nemen binnen één werkdag contact op.`,
     geenPakketTekst: "Stel uw pakket samen in de Calculator, of bel ons: we rekenen het samen uit.",
+    geenPakketMaatwerkTekst: "Deze werf drogen we op maat. Vraag uw offerte aan of bel ons: wij nemen binnen één werkdag contact op.",
     maatwerkKnop: "Vraag uw maatwerkofferte aan →",
     naarCalculator: "Naar de Calculator →",
     bel: (nr) => `Bel ${nr}`,
@@ -671,6 +674,7 @@ export const COPY: Copy<SimCopy> = {
     maatwerkTekst: (m2) =>
       `Au-delà de ${m2} m², nous composons le plan de séchage personnellement, avec une visite sur place si nécessaire. Nous vous contactons dans un délai d'un jour ouvrable.`,
     geenPakketTekst: "Composez votre pack dans le calculateur, ou appelez-nous : nous le calculons ensemble.",
+    geenPakketMaatwerkTekst: "Nous séchons ce chantier sur mesure. Demandez votre devis ou appelez-nous : nous vous contactons dans un délai d'un jour ouvrable.",
     maatwerkKnop: "Demandez votre devis sur mesure →",
     naarCalculator: "Vers le calculateur →",
     bel: (nr) => `Appelez le ${nr}`,
@@ -903,6 +907,7 @@ export const COPY: Copy<SimCopy> = {
     maatwerkTekst: (m2) =>
       `Above ${m2} m² we put the drying plan together personally, with a site visit if needed. We will be in touch within one working day.`,
     geenPakketTekst: "Put your package together in the Calculator, or call us: we'll work it out together.",
+    geenPakketMaatwerkTekst: "We dry this site to measure. Request your quote or call us: we will be in touch within one working day.",
     maatwerkKnop: "Request your bespoke quote →",
     naarCalculator: "Go to the Calculator →",
     bel: (nr) => `Call ${nr}`,

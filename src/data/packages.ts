@@ -375,6 +375,40 @@ export function findCalcPackage(
 }
 
 /**
+ * Het calculator-pakket voor een woning, of naar boven afgerond op de laagdikte
+ * als die exacte dikte geen pakket heeft.
+ *
+ * Chape + pleister bestaat alleen voor hele centimeters (chape 4–8 × pleister
+ * 1–3), terwijl de calculator per halve centimeter vraagt: zonder afronding had
+ * maar 15 van de 88 combinaties een pakket. Naar boven is veilig — een dikkere
+ * laag geeft meer toestellen of meer dagen, nooit te weinig capaciteit. Naar
+ * beneden afronden doen we nooit (zie `findPackage`). Bestaat er niets dikker,
+ * dan `undefined`: dat is maatwerk.
+ */
+export function findCalcPackageNaarBoven(
+  sqm: number,
+  workType: WorkType,
+  chapeCm: number | null,
+  pleisterCm: number | null,
+  heated: boolean,
+): Package | undefined {
+  const exact = findCalcPackage(sqm, workType, chapeCm, pleisterCm, heated);
+  if (exact) return exact;
+  const c = workType === "pleister" ? null : chapeCm;
+  const pl = workType === "chape" ? null : pleisterCm;
+  return calcPackages
+    .filter(
+      (p) =>
+        p.sqm === sqm &&
+        p.workType === workType &&
+        p.heated === heated &&
+        (c === null || (p.chapeCm ?? -1) >= c) &&
+        (pl === null || (p.pleisterCm ?? -1) >= pl),
+    )
+    .sort((a, b) => (a.chapeCm ?? 0) - (b.chapeCm ?? 0) || (a.pleisterCm ?? 0) - (b.pleisterCm ?? 0))[0];
+}
+
+/**
  * De catalogus, gegroepeerd zoals de calculator ze bevraagt.
  *
  * Alles hieronder wordt uit de pakketten zelf afgeleid in plaats van uit een

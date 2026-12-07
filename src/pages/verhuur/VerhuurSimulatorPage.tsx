@@ -52,6 +52,7 @@ import {
   type Woning,
 } from "@/lib/droogSimulator";
 import { CD_VALUES, DEFAULT_CD, DEFAULT_PD, PD_VALUES, SIZE_VALUES, configToQuery } from "@/lib/verhuur";
+import { alleenCalculatorPakketten } from "@/data/packages";
 import { leverzoneNaarQuery, transportTarief, zoneVoor, type Leverzone } from "@/lib/levering";
 import LeverplaatsZoeker from "@/components/verhuur/LeverplaatsZoeker";
 import type { Plaats } from "@/lib/plaatsZoeker";
@@ -127,6 +128,11 @@ const GEEN_PLAATSINGEN: Plaatsing[] = [];
 // De namen staan in de COPY (`stappen`), in dezelfde volgorde.
 const WONINGEN: Woning[] = ["rijwoning", "halfopen", "open", "appartement"];
 // Korte daknamen voor de keuzeknoppen (drie op een half paneel): `dakKort` in de COPY.
+/*
+  Zonder vaste pakketten geeft de calculator voor een combinatie zonder pakket
+  hetzelfde antwoord als de simulator: doorsturen zou een rondje zijn. Dan maatwerk.
+*/
+const ALLEEN_CALC = alleenCalculatorPakketten();
 const MATEN = SIZE_VALUES.map(Number);
 /**
  * De grenzen van de schuif: de kleinste en de grootste catalogusmaat. Daartussen
@@ -1337,10 +1343,10 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                 <>
                   <h2>{maatwerk ? t.maatwerkKop : t.geenPakketKop}</h2>
                   <p className="ds-sub ds-sub--altijd">
-                    {maatwerk ? t.maatwerkTekst(GROOTSTE) : t.geenPakketTekst}
+                    {maatwerk ? t.maatwerkTekst(GROOTSTE) : ALLEEN_CALC ? t.geenPakketMaatwerkTekst : t.geenPakketTekst}
                   </p>
                   <div className="ds-chips">
-                    {maatwerk ? (
+                    {maatwerk || ALLEEN_CALC ? (
                       <a className="ds-book" href="https://survey.typeform.com/to/QJgaZgHX" target="_blank" rel="noopener">
                         {t.maatwerkKnop}
                       </a>

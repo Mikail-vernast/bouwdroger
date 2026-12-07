@@ -15,7 +15,7 @@ import {
   type ImageRule,
 } from "../data/verhuur.js";
 import {
-  alleenCalculatorPakketten, findCalcPackage, getPackageById, packageSizes, packageThicknesses, type WorkType,
+  alleenCalculatorPakketten, findCalcPackageNaarBoven, getPackageById, packageSizes, packageThicknesses, type WorkType,
 } from "../data/packages.js";
 import { altVoorBeeld } from "./altTekst.js";
 import {
@@ -223,7 +223,8 @@ export function configVoorCalc(p: NonNullable<ReturnType<typeof getPackageById>>
 export function metCalcPakket(c: PackageConfig, verwarmd: boolean): PackageConfig {
   if (c.wat !== "chape" && c.wat !== "pleister" && c.wat !== "beide") return c;
   const wat = c.wat as WorkType;
-  const p = findCalcPackage(
+  /* Exact, of naar boven afgerond op de laagdikte (chape + pleister kent alleen hele cm). */
+  const p = findCalcPackageNaarBoven(
     Number(c.size),
     wat,
     wat === "pleister" ? null : Number(c.cd),
