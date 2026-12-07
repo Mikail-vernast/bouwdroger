@@ -1758,17 +1758,11 @@ const VerhuurBoekingPage = () => {
                   </div>
                 )}
 
-                {!dateBlocked && shiftedDate && shiftedDate.to === startDate && (
-                  <div className="plan pw" role="status">
-                    <WarnIcon />
-                    <div className="pt2">
-                      {t.datumVerschoven(
-                        datumLang(new Date(shiftedDate.from)),
-                        datumLang(new Date(shiftedDate.to)),
-                      )}
-                    </div>
-                  </div>
-                )}
+                {/*
+                  Geen melding meer dat de datum verzet werd (07-12-2026, op vraag): de
+                  kalender toont de eerstvolgende vrije dag al als gekozen, en een
+                  waarschuwingsblok over "al ingepland" schrikte klanten af.
+                */}
 
                 {/*
                   De zin "wij brengen alles mee, plaatsen het en halen het na X
