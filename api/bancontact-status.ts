@@ -8,7 +8,7 @@
  * Bij `betaald` komt de samenvatting uit het token mee, voor het
  * bevestigingsscherm — dezelfde vorm als `api/checkout-session.ts`.
  */
-import { leesToken, sandboxActief } from "../src/lib/bancontactPro.js";
+import { bancontactOmgeving, leesToken } from "../src/lib/bancontactPro.js";
 import { leesBoeking } from "../src/lib/bancontactOpslag.js";
 import { werkBetalingBij } from "../src/lib/bancontactAfhandeling.js";
 import { clientIp, gate, tooManyRequests } from "../src/lib/rateLimit.js";
@@ -25,22 +25,23 @@ function json(body: unknown, status = 200): Response {
 
 export async function GET(request: Request): Promise<Response> {
   const url = new URL(request.url);
-  const apiKey = process.env.BANCONTACT_API_KEY_PREPROD || undefined;
-  if (!apiKey || !sandboxActief(url.hostname, apiKey)) return json({ error: "Niet beschikbaar." }, 404);
+  const omgeving = bancontactOmgeving(url.hostname);
+  if (!omgeving) return json({ error: "Niet beschikbaar." }, 404);
 
   const limit = gate(`bc:${clientIp(request)}`, MAX_LOOKUPS, MAX_LOOKUPS * 2);
   const attempt = limit.attempt();
   if (!attempt.allowed) return tooManyRequests(attempt.retryAfter);
 
-  const token = await leesToken(url.searchParams.get("t"), apiKey);
+  const token = await leesToken(url.searchParams.get("t"), omgeving.key);
   const boeking = token ? await leesBoeking(token.r) : null;
-  if (!token || !boeking) return json({ error: "Betaling niet gevonden." }, 404);
+  // Een sandboxboeking hoort nooit via productie bevestigd te worden, en omgekeerd.
+  if (!token || !boeking || boeking.test !== omgeving.test) return json({ error: "Betaling niet gevonden." }, 404);
   const id = boeking.paymentId;
 
   const accepted = limit.accept();
   if (!accepted.allowed) return tooManyRequests(accepted.retryAfter);
 
-  const uitkomst = await werkBetalingBij(apiKey, id, token);
+  const uitkomst = await werkBetalingBij(omgeving, id, token);
   // Voor de klant telt het geld: is het portaal even onbereikbaar, dan levert
   // de callback (of een volgende navraag) de order alsnog af.
   const betaald = uitkomst === "betaald" || uitkomst === "betaald_niet_afgeleverd";

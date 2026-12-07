@@ -1,8 +1,9 @@
 /**
- * Boeken met Bancontact Pro — SANDBOX (preprod), alleen buiten productie.
+ * Boeken met Bancontact Pro. Op een preview of localhost de sandbox (TEST-
+ * orders), op een productiedomein de live-omgeving — zie `bancontactOmgeving`.
  *
- * GET  → `{ enabled }`: staat de Bancontact-sandbox aan op dit domein? De
- *        boekingspagina toont dan de Bancontact-knop in plaats van Stripe.
+ * GET  → `{ enabled }`: staat Bancontact aan op dit domein? De boekingspagina
+ *        rekent dan via Bancontact af in plaats van Stripe.
  * POST → zelfde payload als `/api/checkout`. Zelfde validatie, prijs en
  *        beschikbaarheidscontrole (`bereidBoekingVoor`), daarna een betaling bij
  *        Bancontact en een hold op de toestellen. Antwoord: de betaalpagina van
@@ -14,21 +15,18 @@ import { holdForSession, logAvailabilityFailure } from "../src/lib/availability.
 import { toCents } from "../src/lib/booking.js";
 import { betaalPad, foutmelding } from "../src/lib/betaalTaal.js";
 import { bereidBoekingVoor, HOLD_MINUTES, json } from "../src/lib/boekingAanvraag.js";
-import { bancontactApi, holdId, sandboxActief, tekenToken, type BoekingSamenvatting } from "../src/lib/bancontactPro.js";
+import { bancontactApi, bancontactOmgeving, holdId, tekenToken, type BoekingSamenvatting } from "../src/lib/bancontactPro.js";
 import { bewaarBoeking, heeftOpslag } from "../src/lib/bancontactOpslag.js";
 import { deviceLineLabel } from "../src/lib/verhuur.js";
 
-function sleutel(): string | undefined {
-  return process.env.BANCONTACT_API_KEY_PREPROD || undefined;
-}
-
 export async function GET(request: Request): Promise<Response> {
-  return json({ enabled: sandboxActief(new URL(request.url).hostname, sleutel()) });
+  const omgeving = bancontactOmgeving(new URL(request.url).hostname);
+  return json({ enabled: omgeving !== null && heeftOpslag(), test: omgeving?.test ?? null });
 }
 
 export async function POST(request: Request): Promise<Response> {
-  const apiKey = sleutel();
-  if (!apiKey || !sandboxActief(new URL(request.url).hostname, apiKey)) {
+  const omgeving = bancontactOmgeving(new URL(request.url).hostname);
+  if (!omgeving) {
     return json({ error: "Betalen met Bancontact is hier niet beschikbaar." }, 404);
   }
   // Zonder opslag kan een betaalde boeking nooit een order worden: dan niet beginnen.
@@ -55,9 +53,9 @@ export async function POST(request: Request): Promise<Response> {
     balance: Number(metadata.saldo_bij_levering),
   };
   // Langer geldig dan de hold: wie na een half uur terugkomt, moet nog horen of hij betaald heeft.
-  const token = await tekenToken({ r: reference, a: cents, e: Date.now() + 24 * 60 * 60_000, s: samenvatting }, apiKey);
+  const token = await tekenToken({ r: reference, a: cents, e: Date.now() + 24 * 60 * 60_000, s: samenvatting }, omgeving.key);
 
-  const api = bancontactApi(apiKey);
+  const api = bancontactApi(omgeving);
   let aangemaakt: Awaited<ReturnType<typeof api.maak>>;
   try {
     aangemaakt = await api.maak({
@@ -105,6 +103,7 @@ export async function POST(request: Request): Promise<Response> {
       metadata,
       orderUrl: `${origin}${betaalPad("/verhuur/boeking", taal)}?${query}`,
       createdAt: new Date().toISOString(),
+      test: omgeving.test,
     });
   } catch (error: unknown) {
     console.error(`[bancontact-checkout] ${reference} niet bewaard: ${error instanceof Error ? error.message : error}`);

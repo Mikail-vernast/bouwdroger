@@ -13,9 +13,37 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("stripe", () => ({ default: class {} }));
-vi.mock("../lib/slack.js", () => ({ postToSlack: vi.fn(), logSlackFailure: vi.fn(), notifyNewOrder: vi.fn() }));
-vi.mock("../lib/mail.js", () => ({ alertAvailabilityFailure: vi.fn(async () => {}), sendPaidBookingMails: vi.fn() }));
+vi.mock("stripe", () => ({
+  default: class {
+    checkout = {
+      sessions: {
+        // Geen Stripe-sessies: herinneringen en vangnet zien enkel Bancontact.
+        list: () => ({ async *[Symbol.asyncIterator]() {} }),
+        retrieve: vi.fn(),
+        update: vi.fn(),
+      },
+    };
+  },
+}));
+vi.mock("../lib/slack.js", () => ({
+  postToSlack: vi.fn(),
+  logSlackFailure: vi.fn(),
+  notifyNewOrder: vi.fn(async () => {}),
+  notifySyncFailure: vi.fn(async () => {}),
+  notifyExtensionFailure: vi.fn(async () => {}),
+}));
+vi.mock("../lib/mail.js", () => ({
+  alertAvailabilityFailure: vi.fn(async () => {}),
+  sendPaidBookingMails: vi.fn(),
+  sendPickupMails: vi.fn(),
+  sendDeliveryReminderMail: vi.fn(async () => {}),
+  sendExtensionOfferMail: vi.fn(async () => {}),
+  sendExtensionRequest: vi.fn(async () => {}),
+  alertExtensionFailure: vi.fn(async () => {}),
+  alertSyncFailure: vi.fn(async () => {}),
+}));
+const pushExtensionToVernast = vi.fn(async (_p: unknown) => ({ ok: true }));
+vi.mock("../lib/vernastExtension.js", () => ({ pushExtensionToVernast: (p: unknown) => pushExtensionToVernast(p) }));
 const pushOrderToVernast = vi.fn(async (_p: unknown) => ({ ok: true }));
 vi.mock("../lib/vernastSync.js", () => ({
   pushOrderToVernast: (p: unknown) => pushOrderToVernast(p),
@@ -41,12 +69,19 @@ const { GET: status } = await import("../../api/bancontact-status.js");
 const { POST: callback } = await import("../../api/bancontact-callback.js");
 const { sandboxActief, tekenToken, leesToken, magErkennen, isBetaald } = await import("../lib/bancontactPro.js");
 const { setBancontactOpslag } = await import("../lib/bancontactOpslag.js");
+const await_imports = {
+  extension: await import("../../api/extension.js"),
+  reminders: await import("../../api/reminders.js"),
+  reconcile: await import("../../api/reconcile-orders.js"),
+};
 const { notifyNewOrder } = await import("../lib/slack.js");
 const { sendPaidBookingMails } = await import("../lib/mail.js");
 const { bookingSummary, normalizeOptions, toCents } = await import("../lib/booking.js");
 const { parseConfig } = await import("../lib/verhuur.js");
 
 const SLEUTEL = "test-sleutel-preprod";
+const LIVE_SLEUTEL = "test-sleutel-live";
+const PROD = "https://vernast-bouwdrogers.be";
 const PREVIEW = "https://calc-test-bouwdroger.vernast-v2.workers.dev";
 const PAY_ID = "abcdefghij1234567890ABCD";
 let ip = 0;
@@ -91,11 +126,17 @@ beforeEach(() => {
   setBancontactOpslag({
     get: async (k) => kv.get(k) ?? null,
     put: async (k, v) => void kv.set(k, v),
+    list: async ({ prefix }) => ({
+      keys: [...kv.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name })),
+      list_complete: true,
+    }),
   });
   vi.stubGlobal("fetch", vi.fn(async (input: string | URL, init?: RequestInit) => {
     const url = String(input);
-    expect(url.startsWith("https://merchant.api.preprod.bancontact.net/v3/payments")).toBe(true);
-    expect((init?.headers as Record<string, string>).Authorization).toBe(`Bearer ${SLEUTEL}`);
+    // Sandbox enkel met de sandboxsleutel, live enkel met de live-sleutel — nooit gekruist.
+    const live = url.startsWith("https://merchant.api.bancontact.net/v3/payments");
+    expect(live || url.startsWith("https://merchant.api.preprod.bancontact.net/v3/payments")).toBe(true);
+    expect((init?.headers as Record<string, string>).Authorization).toBe(`Bearer ${live ? LIVE_SLEUTEL : SLEUTEL}`);
     if (url.endsWith("/v3/payments") && init?.method === "POST") {
       const body = JSON.parse(String(init.body));
       gevraagd.push(body);
@@ -118,6 +159,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
   setBancontactOpslag(null);
   delete process.env.BANCONTACT_API_KEY_PREPROD;
+  delete process.env.BANCONTACT_API_KEY;
 });
 
 describe("waar de sandbox aanstaat", () => {
@@ -133,12 +175,12 @@ describe("waar de sandbox aanstaat", () => {
     expect(sandboxActief("localhost", undefined)).toBe(false);
   });
 
-  it("de routes weigeren op productie", async () => {
+  it("zonder live-sleutel weigert productie (de sandboxsleutel telt daar niet)", async () => {
     const r = await maak(req("https://vernast-bouwdrogers.be/api/bancontact-checkout", { method: "POST", body: JSON.stringify(boeking) }));
     expect(r.status).toBe(404);
     expect(gevraagd).toHaveLength(0);
-    expect(await (await aan(req("https://vernast-bouwdrogers.be/api/bancontact-checkout"))).json()).toEqual({ enabled: false });
-    expect(await (await aan(req(`${PREVIEW}/api/bancontact-checkout`))).json()).toEqual({ enabled: true });
+    expect(await (await aan(req("https://vernast-bouwdrogers.be/api/bancontact-checkout"))).json()).toEqual({ enabled: false, test: null });
+    expect(await (await aan(req(`${PREVIEW}/api/bancontact-checkout`))).json()).toEqual({ enabled: true, test: true });
   });
 });
 
@@ -215,13 +257,13 @@ describe("boeken met Bancontact", () => {
     const order = pushOrderToVernast.mock.calls[0][0] as Record<string, unknown>;
     expect(order).toMatchObject({
       source: "stripe",
-      external_id: `bc_${PAY_ID}`,
-      stripe_session_id: `bc_${PAY_ID}`,
+      external_id: `bc_test_${PAY_ID}`,
+      stripe_session_id: `bc_test_${PAY_ID}`,
       order_number: d.reference,
       payment_status: "paid",
       amount_paid: (gevraagd[0].amount as number) / 100,
       email: "test@example.com",
-      online_payment_method: "bancontact",
+      online_payment_method: "bancontact_pro",
     });
     expect(String(order.last_name)).toContain("TEST Bancontact");
     expect(String(order.customer_note)).toMatch(/^TEST — Bancontact Pro-sandbox/);
@@ -320,3 +362,95 @@ describe("boeken met Bancontact", () => {
     expect(erkend).toHaveLength(1);
   });
 });
+
+describe("live, verlengen, herinneringen en vangnet", () => {
+  const { GET: verlengInfo, POST: verleng } = await_imports.extension;
+  const { GET: herinneringen } = await_imports.reminders;
+  const { GET: vangnet } = await_imports.reconcile;
+
+  async function boekEnBetaal(origin: string) {
+    const r = await maak(req(`${origin}/api/bancontact-checkout`, { method: "POST", body: JSON.stringify(boeking) }));
+    const d = (await r.json()) as { paymentId: string; reference: string; token: string };
+    remote = { ...remote, status: "SUCCEEDED" };
+    await status(req(`${origin}/api/bancontact-status?t=${encodeURIComponent(d.token)}`));
+    return d;
+  }
+
+  it("live op productie: echte order, zonder TEST, mét teammail en Slack", async () => {
+    process.env.BANCONTACT_API_KEY = LIVE_SLEUTEL;
+    expect(await (await aan(req(`${PROD}/api/bancontact-checkout`))).json()).toEqual({ enabled: true, test: false });
+    await boekEnBetaal(PROD);
+    const order = pushOrderToVernast.mock.calls[0][0] as Record<string, unknown>;
+    expect(String(order.last_name)).not.toContain("TEST");
+    expect(String(order.customer_note ?? "")).not.toContain("TEST");
+    expect(order.online_payment_method).toBe("bancontact_pro");
+    expect(order.stripe_session_id).toBe(`bc_${PAY_ID}`);
+    expect(vi.mocked(sendPaidBookingMails).mock.calls[0][1]).toEqual({ team: true });
+    expect(notifyNewOrder).toHaveBeenCalledTimes(1);
+    // De preview blijft intussen de sandbox gebruiken.
+    expect(await (await aan(req(`${PREVIEW}/api/bancontact-checkout`))).json()).toEqual({ enabled: true, test: true });
+  });
+
+  it("een sandboxtoken wordt nooit via productie bevestigd", async () => {
+    process.env.BANCONTACT_API_KEY = LIVE_SLEUTEL;
+    const r = await maak(req(`${PREVIEW}/api/bancontact-checkout`, { method: "POST", body: JSON.stringify(boeking) }));
+    const d = (await r.json()) as { token: string };
+    remote = { ...remote, status: "SUCCEEDED" };
+    const s2 = await status(req(`${PROD}/api/bancontact-status?t=${encodeURIComponent(d.token)}`));
+    expect(s2.status).toBe(404);
+    expect(pushOrderToVernast).not.toHaveBeenCalled();
+  });
+
+  it("verlengen werkt met de bc_-link uit de verlengmail", async () => {
+    const d = await boekEnBetaal(PREVIEW);
+    const info = await (await verlengInfo(req(`${PREVIEW}/api/extension?session_id=bc_test_${d.paymentId}`))).json();
+    expect(info.referentie).toBe(d.reference);
+    expect(info.huur_eind).toBeTruthy();
+    const r = await verleng(req(`${PREVIEW}/api/extension`, {
+      method: "POST",
+      body: JSON.stringify({ sessionId: `bc_test_${d.paymentId}`, extraDagen: 7, telefoon: "0470 00 00 00", opmerking: "chape nog nat" }),
+    }));
+    expect(r.status).toBe(200);
+    expect(pushExtensionToVernast).toHaveBeenCalledWith(expect.objectContaining({ stripe_session_id: `bc_test_${d.paymentId}`, order_number: d.reference }));
+    // De live-vorm van dezelfde betaling hoort niet bij een sandboxboeking.
+    expect((await verlengInfo(req(`${PREVIEW}/api/extension?session_id=bc_${d.paymentId}`))).status).toBe(404);
+    // Een onbekende of niet-betaalde betaling geeft niets prijs.
+    expect((await verlengInfo(req(`${PREVIEW}/api/extension?session_id=bc_ONBEKEND1234567890`))).status).toBe(404);
+  });
+
+  it("de herinneringen bereiken ook Bancontact-klanten, één keer", async () => {
+    process.env.CRON_SECRET = "geheim";
+    process.env.STRIPE_SECRET_KEY = "sk_test_x";
+    const morgen = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
+    const oud = boeking.delivery.date;
+    boeking.delivery.date = morgen;
+    try {
+      await boekEnBetaal(PREVIEW);
+    } finally {
+      boeking.delivery.date = oud;
+    }
+    const { sendDeliveryReminderMail } = await import("../lib/mail.js");
+    const run = () => herinneringen(new Request(`${PREVIEW}/api/reminders`, { headers: { authorization: "Bearer geheim" } }));
+    const eerste = await (await run()).json();
+    expect(eerste.leveringen).toBe(1);
+    expect((await (await run()).json()).leveringen).toBe(0);
+    expect(sendDeliveryReminderMail).toHaveBeenCalledTimes(1);
+  });
+
+  it("het vangnet levert een betaalde boeking af die nooit bevestigd werd", async () => {
+    process.env.CRON_SECRET = "geheim";
+    process.env.STRIPE_SECRET_KEY = "sk_test_x";
+    const r = await maak(req(`${PREVIEW}/api/bancontact-checkout`, { method: "POST", body: JSON.stringify(boeking) }));
+    expect(r.status).toBe(200);
+    remote = { ...remote, status: "SUCCEEDED" };
+    vi.setSystemTime(Date.now() + 15 * 60_000);
+    try {
+      const v = await (await vangnet(new Request(`${PREVIEW}/api/reconcile-orders`, { headers: { authorization: "Bearer geheim" } }))).json();
+      expect(v.afgeleverd).toBe(1);
+    } finally {
+      vi.useRealTimers();
+    }
+    expect(pushOrderToVernast).toHaveBeenCalledTimes(1);
+  });
+});
+

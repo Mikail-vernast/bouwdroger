@@ -14,6 +14,7 @@ import { leesBoeking } from "./bancontactOpslag.js";
 import {
   ACK_STATUS,
   bancontactApi,
+  type BancontactOmgeving,
   type BetaalToken,
   EINDSTATUSSEN,
   holdId,
@@ -29,15 +30,15 @@ import {
  */
 export type Uitkomst = "betaald" | "betaald_niet_afgeleverd" | "bezig" | "mislukt" | "onbekend" | "vreemd";
 
-export async function werkBetalingBij(apiKey: string, paymentId: string, token: BetaalToken): Promise<Uitkomst> {
+export async function werkBetalingBij(omgeving: BancontactOmgeving, paymentId: string, token: BetaalToken): Promise<Uitkomst> {
   /*
     Alleen de betaling die bij het aanmaken bij deze boeking bewaard werd. Zonder
     deze controle kon een callback met een geldig token en een ander paymentId
     een vreemde betaling laten erkennen (Codex-review 07-12-2026).
   */
   const boeking = await leesBoeking(token.r);
-  if (!boeking || boeking.paymentId !== paymentId) return "vreemd";
-  const api = bancontactApi(apiKey);
+  if (!boeking || boeking.paymentId !== paymentId || boeking.test !== omgeving.test) return "vreemd";
+  const api = bancontactApi(omgeving);
   let remote = await api.haal(paymentId);
   if (!remote) return "onbekend";
 

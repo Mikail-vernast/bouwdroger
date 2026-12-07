@@ -6,15 +6,21 @@
  * daar geen plaats voor. Zonder deze opslag weet de callback wel dat er betaald
  * is, maar niet wát — en kan er geen order naar het portaal.
  *
- * Eén sleutel per boeking (`bc:<referentie>`), met een vervaltermijn: na een
- * week is een niet-betaalde poging niets meer waard, en persoonsgegevens horen
- * niet langer te blijven liggen dan nodig.
+ * Eén sleutel per boeking (`bc:<referentie>`), met een vervaltermijn: tot 60
+ * dagen na het einde van de huur (herinneringen, verlengen en het vangnet
+ * hebben ze tot dan nodig), en een niet-betaalde poging na een week.
+ * Persoonsgegevens horen niet langer te blijven liggen dan nodig.
  */
 
 /** Het stukje KV dat we gebruiken; in de tests een Map. */
 export interface Opslag {
   get(key: string): Promise<string | null>;
   put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void>;
+  list(options: { prefix: string; cursor?: string }): Promise<{
+    keys: { name: string }[];
+    list_complete: boolean;
+    cursor?: string;
+  }>;
 }
 
 let opslag: Opslag | null = null;
@@ -35,14 +41,31 @@ export interface WachtendeBoeking {
   /** Waar de bezoeker vandaan kwam, voor de link in de bevestigingsmail. */
   orderUrl: string;
   createdAt: string;
+  /** Sandbox: geen echt geld, order als TEST. Live: een gewone order. */
+  test: boolean;
+  /** Herinneringen (`api/reminders.ts`), zelfde rol als de vlaggen op een Stripe-sessie. */
+  mailLevering?: boolean;
+  mailVerlengen?: boolean;
   /** Staat de order in het portaal? */
   afgeleverd?: boolean;
   /** Is de bevestigingsmail vertrokken? */
   gemaild?: boolean;
+  /** Is de Slack-melding vertrokken (alleen live)? */
+  gemeld?: boolean;
 }
 
-const TTL = 7 * 24 * 60 * 60;
+const DAG = 24 * 60 * 60;
+
+/** Niet betaald: een week. Betaald: tot 60 dagen na het einde van de huur. */
+export function bewaarTermijn(boeking: WachtendeBoeking, nu = Date.now()): number {
+  if (!boeking.afgeleverd) return 7 * DAG;
+  const einde = Date.parse(boeking.metadata.huur_eind ?? "");
+  if (!Number.isFinite(einde)) return 180 * DAG;
+  return Math.max(7 * DAG, Math.ceil((einde - nu) / 1000) + 60 * DAG);
+}
 const sleutel = (reference: string) => `bc:${reference}`;
+/** Van paymentId naar referentie: de verlenglink draagt `bc_<paymentId>`. */
+const betaalSleutel = (paymentId: string) => `bcp:${paymentId}`;
 
 export function heeftOpslag(): boolean {
   return opslag !== null;
@@ -50,7 +73,34 @@ export function heeftOpslag(): boolean {
 
 export async function bewaarBoeking(boeking: WachtendeBoeking): Promise<void> {
   if (!opslag) throw new Error("BANCONTACT_BOEKINGEN ontbreekt");
-  await opslag.put(sleutel(boeking.reference), JSON.stringify(boeking), { expirationTtl: TTL });
+  const ttl = bewaarTermijn(boeking);
+  await opslag.put(sleutel(boeking.reference), JSON.stringify(boeking), { expirationTtl: ttl });
+  await opslag.put(betaalSleutel(boeking.paymentId), boeking.reference, { expirationTtl: ttl });
+}
+
+export async function leesBoekingOpBetaling(paymentId: string): Promise<WachtendeBoeking | null> {
+  if (!opslag) return null;
+  const reference = await opslag.get(betaalSleutel(paymentId));
+  if (!reference) return null;
+  const b = await leesBoeking(reference);
+  return b?.paymentId === paymentId ? b : null;
+}
+
+/** Alle boekingen, voor de dagelijkse herinneringen en het vangnet. */
+export async function alleBoekingen(max = 2000): Promise<WachtendeBoeking[]> {
+  if (!opslag) return [];
+  const uit: WachtendeBoeking[] = [];
+  let cursor: string | undefined;
+  do {
+    const pagina = await opslag.list({ prefix: "bc:", cursor });
+    for (const { name } of pagina.keys) {
+      if (uit.length >= max) return uit;
+      const b = await leesBoeking(name.slice(3));
+      if (b) uit.push(b);
+    }
+    cursor = pagina.list_complete ? undefined : pagina.cursor;
+  } while (cursor);
+  return uit;
 }
 
 export async function leesBoeking(reference: string): Promise<WachtendeBoeking | null> {

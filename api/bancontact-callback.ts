@@ -8,7 +8,7 @@
  * echte betaling laten nalezen. Altijd 200 voor wat we niet kennen: er valt voor
  * Bancontact niets opnieuw te proberen.
  */
-import { isPaymentId, leesToken, sandboxActief } from "../src/lib/bancontactPro.js";
+import { bancontactOmgeving, isPaymentId, leesToken } from "../src/lib/bancontactPro.js";
 import { werkBetalingBij } from "../src/lib/bancontactAfhandeling.js";
 
 function ok(): Response {
@@ -17,14 +17,14 @@ function ok(): Response {
 
 export async function POST(request: Request): Promise<Response> {
   const url = new URL(request.url);
-  const apiKey = process.env.BANCONTACT_API_KEY_PREPROD || undefined;
-  if (!apiKey || !sandboxActief(url.hostname, apiKey)) return ok();
+  const omgeving = bancontactOmgeving(url.hostname);
+  if (!omgeving) return ok();
 
   const body = (await request.json().catch(() => null)) as { paymentId?: unknown } | null;
-  const token = await leesToken(url.searchParams.get("t"), apiKey);
+  const token = await leesToken(url.searchParams.get("t"), omgeving.key);
   if (!isPaymentId(body?.paymentId) || !token) return ok();
 
-  const uitkomst = await werkBetalingBij(apiKey, body.paymentId, token);
+  const uitkomst = await werkBetalingBij(omgeving, body.paymentId, token);
   // Bancontact of het portaal even niet bereikbaar: een 500 laat hem de callback herhalen.
   return uitkomst === "onbekend" || uitkomst === "betaald_niet_afgeleverd" ? new Response(null, { status: 500 }) : ok();
 }

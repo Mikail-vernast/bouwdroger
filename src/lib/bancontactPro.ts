@@ -23,6 +23,7 @@
  */
 
 export const BANCONTACT_PREPROD_API = "https://merchant.api.preprod.bancontact.net";
+export const BANCONTACT_PROD_API = "https://merchant.api.bancontact.net";
 
 /** Domeinen waar echte klanten afrekenen — dezelfde lijst als `worker/guardKeyMode.ts`. */
 const PRODUCTIE_HOSTS = [/^([a-z0-9-]+\.)*vernast-bouwdrogers\.be$/, /^([a-z0-9-]+\.)*bouwdrogerservice\.be$/];
@@ -34,10 +35,35 @@ export function isProductieHost(hostname: string): boolean {
 }
 
 /**
- * De sandbox staat aan als er een preprod-sleutel is én we niet op een
- * productiedomein draaien. Op productie nooit, ook niet met sleutel: daar zou
- * een klant "betalen" zonder dat er geld komt.
+ * Waarmee we bij Bancontact praten, en of het echt geld is.
+ *
+ * - Productiedomein → de LIVE-sleutel (`BANCONTACT_API_KEY`), echte orders.
+ *   Zonder die sleutel staat Bancontact op productie uit.
+ * - Elk ander domein (preview, localhost) → de sandbox (`BANCONTACT_API_KEY_PREPROD`),
+ *   en elke order is een TEST-order.
+ *
+ * Nooit kruisen: een sandboxsleutel op productie liet een klant "betalen"
+ * zonder geld; een live-sleutel op een preview incasseert echt geld van wie er
+ * test. De hostnaam beslist, niet een instelling die iemand kan vergeten.
  */
+export interface BancontactOmgeving {
+  api: string;
+  key: string;
+  /** Sandbox: geen echt geld, order gemarkeerd als TEST. */
+  test: boolean;
+}
+
+export function omgevingVoorTest(test: boolean): BancontactOmgeving | null {
+  const key = test ? process.env.BANCONTACT_API_KEY_PREPROD : process.env.BANCONTACT_API_KEY;
+  if (!key) return null;
+  return { api: test ? BANCONTACT_PREPROD_API : BANCONTACT_PROD_API, key, test };
+}
+
+export function bancontactOmgeving(hostname: string): BancontactOmgeving | null {
+  return omgevingVoorTest(!isProductieHost(hostname));
+}
+
+/** Kort: staat Bancontact aan op dit domein (met de sleutel die erbij hoort)? */
 export function sandboxActief(hostname: string, apiKey: string | undefined): boolean {
   return Boolean(apiKey) && !isProductieHost(hostname);
 }
@@ -183,11 +209,12 @@ export function holdId(reference: string): string {
 }
 
 /** Bancontact-oproepen met onze sleutel; altijd met een tijdslimiet. */
-export function bancontactApi(apiKey: string) {
-  const headers = { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" };
+export function bancontactApi(omgeving: BancontactOmgeving) {
+  const BASE = omgeving.api;
+  const headers = { Authorization: `Bearer ${omgeving.key}`, "Content-Type": "application/json" };
   return {
     async maak(body: Record<string, unknown>): Promise<{ ok: boolean; status: number; betaling: BancontactBetaling | null }> {
-      const res = await fetch(`${BANCONTACT_PREPROD_API}/v3/payments`, {
+      const res = await fetch(`${BASE}/v3/payments`, {
         method: "POST",
         headers,
         body: JSON.stringify(body),
@@ -197,7 +224,7 @@ export function bancontactApi(apiKey: string) {
       return { ok: res.ok, status: res.status, betaling: leesBetaling(json) };
     },
     async haal(paymentId: string): Promise<BancontactBetaling | null> {
-      const res = await fetch(`${BANCONTACT_PREPROD_API}/v3/payments/${paymentId}`, {
+      const res = await fetch(`${BASE}/v3/payments/${paymentId}`, {
         headers,
         signal: AbortSignal.timeout(10_000),
       });
@@ -206,7 +233,7 @@ export function bancontactApi(apiKey: string) {
     },
     /** Annuleert een betaling die nog niet gescand is (DELETE /v3/payments/{id}). */
     async annuleer(paymentId: string): Promise<void> {
-      await fetch(`${BANCONTACT_PREPROD_API}/v3/payments/${paymentId}`, {
+      await fetch(`${BASE}/v3/payments/${paymentId}`, {
         method: "DELETE",
         headers,
         signal: AbortSignal.timeout(10_000),
@@ -214,7 +241,7 @@ export function bancontactApi(apiKey: string) {
     },
     /** POST /v3/payments/{id}/acknowledge — 202 bij succes. */
     async erken(paymentId: string, cents: number): Promise<boolean> {
-      const res = await fetch(`${BANCONTACT_PREPROD_API}/v3/payments/${paymentId}/acknowledge`, {
+      const res = await fetch(`${BASE}/v3/payments/${paymentId}/acknowledge`, {
         method: "POST",
         headers,
         body: JSON.stringify({ amount: cents, currency: "EUR" }),
