@@ -1770,9 +1770,15 @@ function LaagKaart({ laag, gekozen, onKies, solo = false, gezet = false }: { laa
     van 7 cm: er bestaat geen zwaarder chapepakket. Publiceert het portaal er ooit
     een met dikte 8, dan staat hij hier vanzelf en vervalt deze uitzondering.
   */
+  /*
+    Knoppen alleen voor hele cm. De calculator-pakketten kennen ook halve cm
+    (0,5 tot 4 bij pleister): acht knoppen van 0,5 tot 4 pasten niet op een gsm
+    en werden onleesbaar. Halve maten blijven kiesbaar via de lat en het veld.
+  */
+  const heel = L.waarden.filter((v) => Number.isInteger(Number(v)));
   const keuzes: { v: string; groot: ReactNode; klein: string }[] = [
-    ...L.waarden.map((v) => ({ v, groot: <>{v}<small> cm</small></>, klein: "" })),
-    ...(laag === "cd" ? [{ v: ACHT, groot: <>8<small> cm</small></>, klein: "" }] : []),
+    ...heel.map((v) => ({ v, groot: <>{v}<small> cm</small></>, klein: "" })),
+    ...(laag === "cd" && !heel.includes(ACHT) ? [{ v: ACHT, groot: <>8<small> cm</small></>, klein: "" }] : []),
   ];
   /*
     De dikte is ook een veld: wie weet dat zijn chape 7 cm is, typt dat liever dan
@@ -1785,14 +1791,15 @@ function LaagKaart({ laag, gekozen, onKies, solo = false, gezet = false }: { laa
     <label className={`ds-laagk-veld${droog ? " uit" : ""}`}>
       <input
         type="text"
-        inputMode="numeric"
-        value={getypt ?? (droog ? "0" : String(cm))}
+        inputMode="decimal"
+        value={getypt ?? (droog ? "0" : String(cm).replace(".", ","))}
         aria-label={t.dikte(L.titel)}
         onFocus={(e) => e.currentTarget.select()}
-        onChange={(e) => setGetypt(e.target.value.replace(/[^0-9]/g, "").slice(0, 2))}
+        onChange={(e) => setGetypt(e.target.value.replace(/[^0-9.,]/g, "").slice(0, 4))}
         onBlur={() => {
           if (getypt !== null && getypt !== "") {
-            const n = Number(getypt);
+            const n = Number(getypt.replace(",", "."));
+            if (Number.isNaN(n)) { setGetypt(null); return; }
             onKies(n <= 0 ? "geen" : dichtbij(n));
           }
           setGetypt(null);
