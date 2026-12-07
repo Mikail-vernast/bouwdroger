@@ -75,7 +75,7 @@ export interface SimCopy {
   /** De knop onder het veld. Stond even op automatisch doorgaan — te snel. */
   pcKnop: string;
   /** Startscherm (07-12-2026): vier beloftes en het contactveld onder de postcode. */
-  pcVinkjes: [string, string, string];
+  pcVinkjes: [string, string, string, string];
   pcPlaatsLabel: string;
   pcContactLabel: string;
   pcContactPh: string;
@@ -344,10 +344,11 @@ export const COPY: Copy<SimCopy> = {
     droogplan: "Droogplan",
     s1Kop: "Welk type woning heeft u?",
     pcKop: "Bereken in 1 minuut uw droogplan",
-    pcSub: "Droogtijd, toestellen en prijs in één oogopslag.",
+    pcSub: "Droogtijd, toestellen en prijs: alles in één.",
     pcVinkjes: [
+      "Zuinige eco-bouwdrogers",
       "Transparante prijs, alles inclusief",
-      "Levering, installatie en ophaling inbegrepen",
+      "Meteen uw droogtijd",
       "100% vrijblijvend",
     ],
     pcPlaatsLabel: "Postcode of gemeente van de werf",
@@ -441,7 +442,7 @@ export const COPY: Copy<SimCopy> = {
     planKnopSub: "Daar ziet u de prijs, de huurduur en de leverdatum.",
     planDagen: "dagen tot droog",
     planTotaal: "Totaal",
-    planOpenen: "Uw pakket wordt gecalculeerd…",
+    planOpenen: "Uw pakket wordt berekend…",
     s4Kop: "Hoe dik is het nat?",
     diktesKop: "Selecteer de dikte van het materiaal",
     perLaag: "Kies per laag de dikte.",
@@ -589,10 +590,11 @@ export const COPY: Copy<SimCopy> = {
     droogplan: "Plan de séchage",
     s1Kop: "Quel type de logement avez-vous ?",
     pcKop: "Calculez votre plan de séchage en 1 minute",
-    pcSub: "Durée de séchage, appareils et prix en un coup d'œil.",
+    pcSub: "Durée de séchage, appareils et prix : tout en un.",
     pcVinkjes: [
+      "Déshumidificateurs éco économes",
       "Prix transparent, tout compris",
-      "Livraison, installation et enlèvement inclus",
+      "Votre durée de séchage tout de suite",
       "100 % sans engagement",
     ],
     pcPlaatsLabel: "Code postal ou commune du chantier",
@@ -686,7 +688,7 @@ export const COPY: Copy<SimCopy> = {
     planKnopSub: "Vous y trouvez le prix, la durée de location et la date de livraison.",
     planDagen: "jours jusqu'au séchage",
     planTotaal: "Total",
-    planOpenen: "Votre pack est calculé…",
+    planOpenen: "Calcul de votre formule…",
     s4Kop: "Quelle épaisseur est humide ?",
     diktesKop: "Sélectionnez l'épaisseur du matériau",
     perLaag: "Choisissez l'épaisseur de chaque couche.",
@@ -833,10 +835,11 @@ export const COPY: Copy<SimCopy> = {
     droogplan: "Drying plan",
     s1Kop: "What type of property do you have?",
     pcKop: "Get your drying plan in 1 minute",
-    pcSub: "Drying time, equipment and price at a glance.",
+    pcSub: "Drying time, equipment and price: all in one.",
     pcVinkjes: [
+      "Energy-saving eco dehumidifiers",
       "Transparent price, all-inclusive",
-      "Delivery, installation and collection included",
+      "Your drying time straight away",
       "100% no obligation",
     ],
     pcPlaatsLabel: "Postcode or town of the site",
