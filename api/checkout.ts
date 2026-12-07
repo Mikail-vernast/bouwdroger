@@ -53,6 +53,8 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   const stripe = new Stripe(key);
+  const gevraagd = new URL(request.url).searchParams.get("methode");
+  const methode = gevraagd === "bancontact" || gevraagd === "card" ? gevraagd : null;
 
   /*
     Validatie, prijs, beschikbaarheid en metadata: gedeeld met de Bancontact-weg
@@ -79,6 +81,13 @@ export async function POST(request: Request): Promise<Response> {
         in Chrome, Edge en Firefox via de scanflow met de iPhone.
       */
       ui_mode: "elements",
+      /*
+        De klant koos op onze pagina al een methode ("Bancontact" op de computer,
+        of "Visa/Mastercard"): dan toont Stripe alleen die. Bancontact opent bij
+        Stripe de pagina met de QR én het veld voor het kaartnummer. Zonder keuze
+        de methodes uit het Stripe-dashboard, zoals vroeger.
+      */
+      ...(methode ? { payment_method_types: [methode] } : {}),
       customer_email: email,
       client_reference_id: reference,
       // De taal van het betaalformulier en van het ontvangstbewijs van Stripe.

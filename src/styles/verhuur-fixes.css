@@ -2621,3 +2621,60 @@
 .vh-pkg .dev .dn small {
   display: block;
 }
+
+/*
+  Betaalmethode (07-12-2026), zoals bij de NMBS: eerst kiezen, dan één knop.
+  Zelfde rijen als de betaalwijze erboven, iets compacter; rechts een label
+  van de methode in plaats van een bedrag.
+*/
+.vh-book .bmeth .bopt {
+  padding: 13px 18px;
+  align-items: center;
+}
+.vh-book .bmeth .bopt.on {
+  padding: 12.5px 17.5px;
+}
+.vh-book .bmeth .bradio {
+  margin-top: 0;
+}
+.vh-book .bmeth .bopt:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.vh-book .bmeth .bopt:disabled:hover {
+  border-color: var(--line-2, #dedad6);
+}
+.vh-book .bopt-ic {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--txt-mid);
+}
+.vh-book .bpill {
+  font-style: normal;
+  font-family: var(--fb);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--line-2, #dedad6);
+  background: #fff;
+  white-space: nowrap;
+}
+.vh-book .bpill.bc {
+  color: #005498;
+}
+.vh-book .bpill.visa {
+  color: #1a1f71;
+  font-style: italic;
+}
+.vh-book .bpill.mc {
+  color: #141414;
+}
+@media (max-width: 560px) {
+  .vh-book .bpill.mc {
+    display: none;
+  }
+}

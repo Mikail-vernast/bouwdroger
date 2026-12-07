@@ -174,6 +174,15 @@ export interface BoekingTeksten {
   ovKnop: string;
   ovSub: string;
   ovTeSnel: string;
+  /** De betaalmethode kiezen, zoals bij de NMBS: eerst kiezen, dan één knop. */
+  mKop: string;
+  mBancontact: string;
+  mBancontactGsm: string;
+  mBancontactPc: string;
+  mKaart: string;
+  mKaartSub: string;
+  mOverschrijving: string;
+  mOverschrijvingSub: string;
   ovBezig: string;
   ovKop: string;
   ovLead: (bedrag: string, uiterlijk: string) => string;
@@ -538,6 +547,14 @@ const nl: BoekingTeksten = {
   ovKnop: "Betaal via overschrijving",
   ovSub: "Vanuit uw bank op de computer, zonder app of kaart.",
   ovTeSnel: "Voor een levering binnen 3 werkdagen is een overschrijving te traag.",
+  mKop: "Hoe betaalt u?",
+  mBancontact: "Bancontact",
+  mBancontactGsm: "Uw bank-app opent meteen.",
+  mBancontactPc: "Met uw Bancontact-kaart op deze computer, of scan de QR-code met uw app.",
+  mKaart: "Visa of Mastercard",
+  mKaartSub: "Met uw kredietkaart.",
+  mOverschrijving: "Overschrijving",
+  mOverschrijvingSub: "Vanuit uw bank. U krijgt rekeningnummer en mededeling op het scherm en per mail.",
   ovBezig: "Even geduld…",
   ovKop: "Uw boeking staat klaar",
   ovLead: (bedrag, uiterlijk) => `Schrijf ${bedrag} over vóór ${uiterlijk}. Zodra het geld binnen is, ligt uw levering vast en krijgt u een bevestiging.`,
@@ -895,6 +912,14 @@ const fr: BoekingTeksten = {
   ovKnop: "Payer par virement",
   ovSub: "Depuis votre banque sur l'ordinateur, sans app ni carte.",
   ovTeSnel: "Pour une livraison dans les 3 jours ouvrables, un virement est trop lent.",
+  mKop: "Comment payez-vous ?",
+  mBancontact: "Bancontact",
+  mBancontactGsm: "Votre app bancaire s'ouvre directement.",
+  mBancontactPc: "Avec votre carte Bancontact sur cet ordinateur, ou scannez le code QR avec votre app.",
+  mKaart: "Visa ou Mastercard",
+  mKaartSub: "Avec votre carte de crédit.",
+  mOverschrijving: "Virement",
+  mOverschrijvingSub: "Depuis votre banque. Vous recevez le numéro de compte et la communication à l'écran et par e-mail.",
   ovBezig: "Un instant…",
   ovKop: "Votre réservation est prête",
   ovLead: (bedrag, uiterlijk) => `Virez ${bedrag} avant le ${uiterlijk}. Dès réception, votre livraison est confirmée et vous recevez une confirmation.`,
@@ -1250,6 +1275,14 @@ const en: BoekingTeksten = {
   ovKnop: "Pay by bank transfer",
   ovSub: "From your bank on the computer, no app or card needed.",
   ovTeSnel: "For a delivery within 3 working days a bank transfer is too slow.",
+  mKop: "How would you like to pay?",
+  mBancontact: "Bancontact",
+  mBancontactGsm: "Your banking app opens right away.",
+  mBancontactPc: "With your Bancontact card on this computer, or scan the QR code with your app.",
+  mKaart: "Visa or Mastercard",
+  mKaartSub: "With your credit card.",
+  mOverschrijving: "Bank transfer",
+  mOverschrijvingSub: "From your bank. You get the account number and reference on screen and by email.",
   ovBezig: "One moment…",
   ovKop: "Your booking is ready",
   ovLead: (bedrag, uiterlijk) => `Transfer ${bedrag} before ${uiterlijk}. Once the money arrives, your delivery is confirmed and you receive a confirmation.`,

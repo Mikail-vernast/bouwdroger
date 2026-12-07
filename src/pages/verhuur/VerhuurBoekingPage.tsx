@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Landmark } from "lucide-react";
 import { createPortal } from "react-dom";
 import { Link, useSearchParams } from "react-router-dom";
 import { CheckoutElementsProvider } from "@stripe/react-stripe-js/checkout";
@@ -690,7 +691,21 @@ const VerhuurBoekingPage = () => {
       naarDeelEnScroll("datum", "stap1-datum", "start");
       return;
     }
-    void payAndConfirm();
+    if (!bancontact) {
+      void payAndConfirm();
+      return;
+    }
+    const ovOk = overschrijvingMogelijk(startDate);
+    if (methode === "overschrijving" && ovOk) {
+      void betaalViaOverschrijving();
+      return;
+    }
+    if (methode === "kaart") {
+      void payAndConfirm("kaart", "card");
+      return;
+    }
+    // Bancontact: op gsm de app (Bancontact Pro), op een computer de Bancontact-pagina van Stripe.
+    void (gsm ? payAndConfirm() : payAndConfirm("kaart", "bancontact"));
   };
 
   /*
@@ -948,6 +963,17 @@ const VerhuurBoekingPage = () => {
    * heeft geannuleerd" lezen, anders springt de pagina terug terwijl de order er al is.
    */
   const wisselRef = useRef(false);
+  /*
+    De betaalmethode, gekozen vóór de knop (zoals bij de NMBS). Bancontact op gsm
+    gaat naar Bancontact Pro (de app opent); op een computer naar Stripe, dat een
+    pagina met de QR én het veld voor het kaartnummer toont.
+  */
+  const [methode, setMethode] = useState<"bancontact" | "kaart" | "overschrijving">("bancontact");
+  // Pas na het laden: de pagina wordt vooraf gerenderd, zonder `window`.
+  const [gsm, setGsm] = useState(false);
+  useEffect(() => {
+    setGsm(window.matchMedia("(pointer: coarse)").matches);
+  }, []);
   /** Klok voor "gereserveerd tot": om de halve minuut opnieuw tekenen. */
   const [nu, setNu] = useState(() => Date.now());
   useEffect(() => {
@@ -1172,7 +1198,7 @@ const VerhuurBoekingPage = () => {
   };
 
   /** Maakt een Stripe-sessie aan en toont het betaalformulier in stap 5. */
-  const payAndConfirm = async (via: "standaard" | "kaart" = "standaard") => {
+  const payAndConfirm = async (via: "standaard" | "kaart" = "standaard", stripeMethode?: "bancontact" | "card") => {
     const metBancontact = bancontact && via !== "kaart";
     setPaying(true);
     setPayError("");
@@ -1193,7 +1219,8 @@ const VerhuurBoekingPage = () => {
       customer: { ...customer, type: customerType },
       delivery: { date: startDate, slot, endSlot },
     };
-    const fingerprint = bookingFingerprint(payload);
+    // Een andere methode (Bancontact ↔ kaart) is een andere Stripe-sessie.
+    const fingerprint = `${bookingFingerprint(payload)}|${stripeMethode ?? ""}`;
 
     /*
       Niets gewijzigd sinds de vorige keer: terug naar het betaalformulier dat er
@@ -1207,7 +1234,9 @@ const VerhuurBoekingPage = () => {
     }
 
     try {
-      const response = await fetch(metBancontact ? "/api/bancontact-checkout" : "/api/checkout", {
+      const response = await fetch(
+        metBancontact ? "/api/bancontact-checkout" : `/api/checkout${stripeMethode ? `?methode=${stripeMethode}` : ""}`,
+        {
         method: "POST",
         headers: { "content-type": "application/json" },
         // De vorige sessie gaat mee zodat de server haar laat vervallen en de
@@ -1217,7 +1246,8 @@ const VerhuurBoekingPage = () => {
         // `herkomst`: hoe deze bezoeker binnenkwam, voor de SEO-cijfers in het
         // portaal. Niet in de vingerafdruk — het verandert niets aan de boeking.
         body: JSON.stringify({ ...payload, previousSessionId: session?.id, taal, herkomst: herkomstVoorCheckout() }),
-      });
+        },
+      );
       const data = (await response.json()) as {
         clientSecret?: string;
         sessionId?: string;
@@ -1404,6 +1434,7 @@ const VerhuurBoekingPage = () => {
       });
       setOv("");
       setBcPaneel(null);
+      goTo(STEP_VERIFY);
       sessionStorage.removeItem(BC_STORAGE_KEY);
       sessionStorage.removeItem(STORAGE_KEY);
       setSearchParams((prev) => {
@@ -2194,6 +2225,54 @@ const VerhuurBoekingPage = () => {
                         )}
                       </button>
                     </div>
+                    {bancontact && (
+                      <>
+                        <p className="bsub">{t.mKop}</p>
+                        <div className="bopts bmeth" role="radiogroup" aria-label={t.mKop}>
+                          {([
+                            ["bancontact", t.mBancontact, gsm ? t.mBancontactGsm : t.mBancontactPc, true],
+                            ["kaart", t.mKaart, t.mKaartSub, true],
+                            [
+                              "overschrijving",
+                              t.mOverschrijving,
+                              overschrijvingMogelijk(startDate) ? t.mOverschrijvingSub : t.ovTeSnel,
+                              overschrijvingMogelijk(startDate),
+                            ],
+                          ] as const).map(([k, titel, sub, kan]) => {
+                            const aan = kan && (methode === k || (k === "bancontact" && methode === "overschrijving" && !overschrijvingMogelijk(startDate)));
+                            return (
+                              <button
+                                key={k}
+                                type="button"
+                                role="radio"
+                                aria-checked={aan}
+                                disabled={!kan}
+                                className={`bopt${aan ? " on" : ""}`}
+                                onClick={() => setMethode(k)}
+                              >
+                                <span className="bradio" aria-hidden="true" />
+                                <span className="bopt-t">
+                                  <b>{titel}</b>
+                                  <small>{sub}</small>
+                                </span>
+                                <span className="bopt-ic" aria-hidden="true">
+                                  {k === "bancontact" ? (
+                                    <i className="bpill bc">Bancontact</i>
+                                  ) : k === "kaart" ? (
+                                    <>
+                                      <i className="bpill visa">VISA</i>
+                                      <i className="bpill mc">Mastercard</i>
+                                    </>
+                                  ) : (
+                                    <Landmark size={20} />
+                                  )}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </>
+                    )}
                   </>
                 )}
 
@@ -2295,6 +2374,7 @@ const VerhuurBoekingPage = () => {
                 )}
 
                 {payError && <p className="perr">{payError}</p>}
+                {ov === "fout" && !bcPaneel && <p className="perr">{t.ovMislukt}</p>}
                 {!offerte && <p className="bveilig">{t.veiligBetalen}</p>}
               </div>
               </>
@@ -2331,12 +2411,12 @@ const VerhuurBoekingPage = () => {
                     className="btn btn-g"
                     type="button"
                     /* De betaalknop wacht op de beschikbaarheid: een volle dag stuurt `afrekenen` terug. */
-                    disabled={!isComplete(customer, customerType, leverbaar) || paying || nextBlocked === "laden"}
+                    disabled={!isComplete(customer, customerType, leverbaar) || paying || ov === "bezig" || nextBlocked === "laden"}
                     onClick={afrekenen}
                   >
                     {nextBlocked === "laden"
                       ? t.beschikbaarheidLaden
-                      : paying
+                      : paying || ov === "bezig"
                         ? t.voorbereiden
                         : t.boekenBetalen(eur(summary.payableGross))}
                     <ArrowRightIcon />
