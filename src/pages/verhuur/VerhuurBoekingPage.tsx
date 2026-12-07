@@ -1144,7 +1144,15 @@ const VerhuurBoekingPage = () => {
         const kanTerug = step === STEP_OPTIONS || step === STEP_PAY;
         return (
           <nav className="vstappen" aria-label={t.stappenLabel}>
-            <ol className="wrap">
+            {/*
+              De rode laadbalk is terug (07-12-2026, op vraag), nu mét de stappen
+              erop: hij loopt vol tot de stap waar de klant staat, en de nummers
+              zeggen wat er nog komt.
+            */}
+            <ol className="wrap" style={{ ["--vol" as string]: `${(huidig / Math.max(1, rij.length - 1)) * 100}%` }}>
+              <li className="vrail" aria-hidden="true">
+                <i />
+              </li>
               {rij.map((r, i) => {
                 const klaar = i < huidig;
                 const nu = i === huidig;
