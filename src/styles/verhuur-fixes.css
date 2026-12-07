@@ -1020,3 +1020,65 @@
     padding-right: 4px;
   }
 }
+
+/*
+  Prijskaart met de prijs per rij (07-12-2026): naam en korte uitleg links,
+  het bedrag rechts, en één brede knop eronder. Vervangt het grote totaal
+  onder de rijen.
+*/
+.vh-pkg .pinfo .prij {
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  min-height: 72px;
+  padding: 14px 20px;
+}
+.vh-pkg .pinfo .prij .prt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+.vh-pkg .pinfo .prij .prt small {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--txt-mid);
+  line-height: 1.35;
+}
+.vh-pkg .pinfo .prij .prt .plbl {
+  margin: 0;
+}
+.vh-pkg .pinfo .prij .prp {
+  font-family: var(--fd);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--txt);
+  white-space: nowrap;
+}
+.vh-pkg .pinfo .pnoot {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--txt-dim);
+}
+.vh-pkg .pinfo .jump {
+  margin-top: 16px;
+}
+.vh-pkg .pinfo .jump .btn {
+  width: 100%;
+  justify-content: center;
+  min-height: 52px;
+}
+@media (max-width: 600px) {
+  .vh-pkg .pinfo .prij {
+    padding: 13px 14px;
+    gap: 12px;
+  }
+  .vh-pkg .pinfo .prij .prp {
+    font-size: 21px;
+  }
+}
