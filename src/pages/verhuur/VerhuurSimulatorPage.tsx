@@ -1700,7 +1700,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
               {(wsOorzaak === "overstroming" || wsOorzaak === "dak") && <div className="ds-storm" aria-hidden="true" />}
               {/* Smoke, firelight and the blue lights over the whole picture: BluswaterEffect sets --rook, --gloed and --zwaai. */}
               {wsOorzaak === "bluswater" && <div className="ds-brand" aria-hidden="true" />}
-              {stap === 3 && wat && <Doorsnede wat={wat} pd={antwoorden.pd} cd={antwoorden.cd} />}
+              {/* "Detail A — doorsnede" weg (07-12-2026, op vraag): het leidde af van de woning zelf. */}
               {stap === 4 && resultaat && (
                 <DagTeller
                   key={`${filmSeg?.modus}-${toonVerd}-${resultaat.dagen}-${ronde}-${filmKlaar}-${handmatig}`}
@@ -2178,48 +2178,6 @@ function WareSchuif({ laag, cm, max, onKies }: { laag: "pd" | "cd"; cm: number; 
   );
 }
 
-/** Detail A: een doorsnede van muur en vloer op schaal, met maatlijnen. */
-function Doorsnede({ wat, pd, cd }: { wat: Wat; pd: string; cd: string }) {
-  const t = useCopy(COPY);
-  const p = Number(pd.replace(",", ".")) || 2;
-  const c = Number(cd.replace(",", ".")) || 6;
-  const muur = wat !== "chape";
-  const vloer = wat !== "pleister";
-  const k = 4; // px per cm, overdreven zodat 1 cm zichtbaar blijft
-  return (
-    <figure className="ds-detail" aria-label={t.doorsnede}>
-      <figcaption>{t.detailA}</figcaption>
-      <svg viewBox="0 0 150 110">
-        <rect x="20" y="8" width="30" height="72" fill="#c9bfb2" />
-        {Array.from({ length: 6 }, (_, i) => (
-          <line key={i} x1="20" x2="50" y1={8 + i * 12} y2={8 + i * 12} stroke="#a89c8d" strokeWidth="0.6" />
-        ))}
-        <rect x="50" y="8" width={p * k} height="72" fill={muur ? "#6f8fab" : "#ddd6cb"} />
-        <rect x="20" y="88" width="125" height="14" fill="#b9b0a3" />
-        <rect x="20" y={88 - c * k * 0.5} width="125" height={c * k * 0.5} fill={vloer ? "#6f8fab" : "#c9c2b6"} />
-        {muur && (
-          <g className="ds-maat">
-            <line x1="50" x2={50 + p * k} y1="4" y2="4" />
-            <text x={52 + p * k} y="6">{t.cmPleister(pd.replace(".", ","))}</text>
-          </g>
-        )}
-        {vloer && (
-          <g className="ds-maat">
-            <line x1="140" x2="140" y1={88 - c * k * 0.5} y2="88" />
-            <text x="138" y={84 - c * k * 0.5} textAnchor="end">{t.cmChape(cd)}</text>
-          </g>
-        )}
-      </svg>
-    </figure>
-  );
-}
-
-/**
- * Teller bij de film. Tijdens het plaatsen: hoeveel toestellen op deze
- * verdieping. Tijdens het drogen: "dag x van y" over de hele woning (de
- * verdiepingen lopen na elkaar door, van boven naar beneden), de liters die al
- * weg zijn, en een stempel zodra deze verdieping droog is.
- */
 function DagTeller({ segment, naam, geplaatst, dagen, water, klaar }: {
   segment?: Segment; naam: string; geplaatst: number; dagen: number; water: number; klaar: boolean;
 }) {
