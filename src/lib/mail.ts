@@ -42,6 +42,10 @@ export type MailKey =
   | "contact_ontvangen"
   /** Klant: afhaalreservatie bevestigd (betaald of op factuur). */
   | "afhaal_bevestigd"
+  /** Klant: zijn pakket uit de calculator, als offerte. */
+  | "pakket_offerte"
+  /** Team: iemand liet zijn pakket mailen. */
+  | "intern_pakket"
   /** Team: nieuwe betaalde boeking. */
   | "intern_boeking"
   /** Team: nieuwe afhaalreservatie. */
@@ -64,6 +68,8 @@ export const TEMPLATE_ENV: Record<MailKey, string> = {
   aanvraag_ontvangen: "BREVO_TPL_AANVRAAG_ONTVANGEN",
   contact_ontvangen: "BREVO_TPL_CONTACT_ONTVANGEN",
   afhaal_bevestigd: "BREVO_TPL_AFHAAL_BEVESTIGD",
+  pakket_offerte: "BREVO_TPL_PAKKET_OFFERTE",
+  intern_pakket: "BREVO_TPL_INTERN_PAKKET",
   intern_boeking: "BREVO_TPL_INTERN_BOEKING",
   intern_afhaal: "BREVO_TPL_INTERN_AFHAAL",
   intern_aanvraag: "BREVO_TPL_INTERN_AANVRAAG",
@@ -108,6 +114,7 @@ const INTERNAL_SUBJECT: Partial<Record<MailKey, (p: Record<string, unknown>) => 
   intern_boeking: (p) => `Nieuwe betaalde boeking - ${plain(p.referentie)}`,
   intern_afhaal: (p) => `Afhaalreservatie - ${plain(p.referentie)} (${plain(p.leverdatum)})`,
   intern_alarm: (p) => `ORDER NIET DOORGEKOMEN - ${plain(p.referentie)}`,
+  intern_pakket: (p) => `Pakket gemaild naar ${plain(p.email)} - ${plain(p.prijs_volledig)}`,
 };
 
 function plain(value: unknown): string {
@@ -138,6 +145,39 @@ const TELEFOON = "03 689 90 65";
 const CUSTOMER_FALLBACK: Partial<
   Record<MailKey, (p: Record<string, unknown>) => { subject: string; text: string }>
 > = {
+  /*
+    Ook de pakketofferte mag zonder sjabloon vertrekken: de klant vroeg er zelf
+    om, een paar seconden eerder. Geen mail lijkt dan op een kapotte knop.
+  */
+  pakket_offerte: (p) => ({
+    subject: `Uw droogpakket van Vernast - ${plain(p.prijs_volledig)}`,
+    text: [
+      "Dag,",
+      "",
+      "Hier is het droogpakket dat u net samenstelde, zodat u het rustig kunt bekijken.",
+      "",
+      `Pakket: ${plain(p.pakket)}`,
+      `Toestellen (${plain(p.aantal_toestellen)}): ${plain(p.toestellen)}`,
+      `Droogtijd: ${plain(p.droogtijd)}`,
+      "",
+      `Totale pakketprijs: ${plain(p.prijs_volledig)} incl. btw`,
+      `Bij volledige online betaling: ${plain(p.prijs_online)} (${plain(p.voordeel_online)} voordeel)`,
+      p.transport_op_maat ? "Transport naar uw adres komt hier nog bij; wij bezorgen u een vaste prijs." : "",
+      "",
+      "Inbegrepen: levering, installatie en ophaling, vochtmeting bij start en oplevering,",
+      "100% drooggarantie volgens de voorwaarden en professionele begeleiding.",
+      "",
+      "Verder met dit pakket of een leverdatum kiezen:",
+      plain(p.link),
+      "",
+      "Vragen? Bel of WhatsApp ons gerust.",
+      "",
+      "Met vriendelijke groeten,",
+      `Vernast Bouwdrogers - ${TELEFOON}`,
+    ]
+      .filter((line, i, all) => line !== "" || all[i - 1] !== "")
+      .join("\n"),
+  }),
   contact_ontvangen: (p) => ({
     subject: "Wij hebben uw bericht goed ontvangen",
     text: [
@@ -1117,4 +1157,36 @@ export async function alertExtensionFailure(
   if (!result.ok) {
     console.error(`[mail] verlengalarm ${referentie} mislukt: ${result.reason}`);
   }
+}
+
+/**
+ * Het pakket uit de calculator als offerte naar de bezoeker, met een kopie
+ * voor het team. Geeft terug of de klantmail vertrokken is: die vroeg er
+ * zelf om, dus de knop moet kunnen zeggen of het gelukt is.
+ *
+ * Zelfgekozen adres, dus `mailAllowed` ervoor — zie `sendToSelfChosenAddress`.
+ */
+export async function sendPackageQuote(
+  email: string,
+  params: Record<string, unknown>,
+): Promise<boolean> {
+  if (!mailAllowed(email)) {
+    console.warn(`[mail] pakket_offerte overgeslagen: te veel mail naar ${email} in het laatste uur.`);
+    return false;
+  }
+  const to: BrevoRecipient = { email };
+  const id = templateId("pakket_offerte");
+  const result = id
+    ? await sendTemplate({ templateId: id, to, params, tags: ["pakket_offerte"] })
+    : await sendPlain({
+        to,
+        ...CUSTOMER_FALLBACK.pakket_offerte!(params),
+        tags: ["pakket_offerte", "zonder-sjabloon"],
+      });
+  if (!result.ok) {
+    console.error(`[mail] pakket_offerte naar ${email} mislukt: ${result.reason}`);
+    return false;
+  }
+  await send("intern_pakket", teamRecipient(), { email, ...params });
+  return true;
 }

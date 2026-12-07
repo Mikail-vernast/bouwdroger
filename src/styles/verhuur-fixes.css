@@ -2273,3 +2273,233 @@
     margin-top: 172px;
   }
 }
+
+/*
+  Prijskaart als calculatorresultaat (07-12-2026): status, kop, drie tegels,
+  wat inbegrepen is, één prijs, één knop, pakket per e-mail.
+*/
+.vh-pkg .pk-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 13.5px;
+}
+.vh-pkg .pk-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ok, #12a558);
+  font-weight: 600;
+}
+.vh-pkg .pk-aanpas {
+  color: var(--txt-mid);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.vh-pkg .pk-aanpas:hover {
+  color: var(--txt);
+}
+.vh-pkg .pinfo h1.pk-kop {
+  font-size: clamp(26px, 2.6vw, 34px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.vh-pkg .pk-sub {
+  margin: 6px 0 18px;
+  color: var(--txt-mid);
+  font-size: 15px;
+}
+.vh-pkg .pk-tegels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.vh-pkg .pk-tegels > div {
+  background: #f6f4f2;
+  border-radius: 14px;
+  padding: 14px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.vh-pkg .pk-tegels b {
+  font-family: var(--fd);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--txt);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.vh-pkg .pk-tegels small {
+  font-size: 12.5px;
+  color: var(--txt-mid);
+}
+.vh-pkg .pk-blok {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.vh-pkg .pk-blok h2 {
+  font-family: var(--fd);
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+.vh-pkg .pk-aantal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 0 0 12px;
+}
+.vh-pkg .pk-aantal b {
+  font-family: var(--fd);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.vh-pkg .pk-aantal span {
+  font-size: 14px;
+  color: var(--txt-mid);
+}
+.vh-pkg .pk-inc {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.vh-pkg .pk-inc li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14.5px;
+  color: var(--txt);
+}
+.vh-pkg .pk-inc li svg {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  padding: 4px;
+  border-radius: 50%;
+  background: rgba(18, 165, 88, 0.12);
+  color: var(--ok, #12a558);
+}
+.vh-pkg .pinfo .pprijs {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.vh-pkg .pprijs-rij {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.vh-pkg .pprijs-rij s {
+  font-family: var(--fd);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--txt-dim);
+}
+.vh-pkg .pprijs-online {
+  color: var(--ok, #12a558);
+  font-weight: 600;
+}
+.vh-pkg .pinfo .pboek {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.vh-pkg .pk-mail {
+  margin-top: 12px;
+  text-align: center;
+}
+.vh-pkg .pk-mail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  font: inherit;
+  font-size: 14px;
+  color: var(--txt);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.vh-pkg .pk-mail-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.vh-pkg .pk-mail-form input[type="email"] {
+  flex: 1 1 200px;
+  min-width: 0;
+  height: 46px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line-2, #dedad6);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 16px;
+}
+.vh-pkg .pk-mail-form .btn {
+  height: 46px;
+  padding: 0 20px;
+}
+.vh-pkg .pk-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.vh-pkg .pk-mail-ok,
+.vh-pkg .pk-mail-fout {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  width: 100%;
+}
+.vh-pkg .pk-mail-ok {
+  color: var(--ok, #12a558);
+  font-weight: 600;
+}
+.vh-pkg .pk-mail-fout {
+  color: var(--red, #e01e26);
+}
+@media (max-width: 600px) {
+  .vh-pkg .pk-tegels {
+    gap: 6px;
+  }
+  .vh-pkg .pk-tegels > div {
+    padding: 11px 10px 10px;
+  }
+  .vh-pkg .pk-tegels b {
+    font-size: 16px;
+  }
+  .vh-pkg .pk-tegels small {
+    font-size: 11.5px;
+  }
+}
+@media (max-width: 600px) {
+  .vh-pkg .pk-top {
+    font-size: 12.5px;
+  }
+  .vh-pkg .pk-top > * {
+    white-space: nowrap;
+  }
+  .vh-pkg .pk-mail-form .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
