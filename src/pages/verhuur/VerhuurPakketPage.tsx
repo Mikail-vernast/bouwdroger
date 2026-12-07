@@ -456,11 +456,12 @@ const VerhuurPakketPage = () => {
 
   /*
     Zonder vaste pakketten heeft niet elke combinatie een pakket (waterschade,
-    of een dikte die de calculator niet kent). Dan terug naar de calculator,
+    of een dikte die de calculator niet kent). Dan naar de waterschadesimulator
+    of terug naar de calculator,
     nooit een boeking zonder toestellen.
   */
   if (alleenCalculatorPakketten() && !packageFor(config)) {
-    return <Navigate to={lp("/verhuur/calculator")} replace />;
+    return <Navigate to={lp(config.wat === "waterschade" ? "/verhuur/waterschade-simulator" : "/verhuur/calculator")} replace />;
   }
 
   return (

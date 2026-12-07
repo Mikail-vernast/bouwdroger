@@ -196,7 +196,33 @@ function optioneel<T>(p: unknown, key: string): T | undefined {
  * De toestellijst komt mee uit de momentopname, inclusief de specs die de
  * pakketpagina toont.
  */
-const allPackages: Package[] = TARIEVEN.fixed.map((p) => ({
+interface VastPakketBron {
+  readonly id: string;
+  readonly title: string;
+  readonly shortTitle: string;
+  readonly description: string;
+  readonly category: string;
+  readonly sizeLabel: string;
+  readonly pricePerTwoWeeks: number | string;
+  readonly pricePerDay: number | string;
+  readonly equipment: readonly {
+    readonly name: string;
+    readonly type: string;
+    readonly count: number | string;
+    readonly specs: Readonly<Record<string, string>>;
+    readonly optional?: boolean;
+  }[];
+  readonly includes: readonly string[];
+}
+
+/*
+  Expliciet getypt: zijn alle vaste pakketten uit, dan schrijft fetch-tarieven
+  `"fixed": []` met `as const`, en dat leest TypeScript als een lijst die
+  nooit iets bevat — elk veld hieronder werd dan een typefout.
+*/
+const VASTE_BRON: readonly VastPakketBron[] = TARIEVEN.fixed as readonly VastPakketBron[];
+
+const allPackages: Package[] = VASTE_BRON.map((p) => ({
   id: p.id,
   title: p.title,
   shortTitle: p.shortTitle,
@@ -210,7 +236,7 @@ const allPackages: Package[] = TARIEVEN.fixed.map((p) => ({
     type: e.type,
     count: Number(e.count),
     specs: { ...e.specs },
-    optional: (e as { optional?: boolean }).optional === true,
+    optional: e.optional === true,
   })),
   includes: [...p.includes],
   images: [...(((p as { images?: readonly string[] }).images) ?? [])],

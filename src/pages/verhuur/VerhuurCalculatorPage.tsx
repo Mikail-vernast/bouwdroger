@@ -341,13 +341,13 @@ const STEP_KEYS = ["Oppervlakte", "Wat drogen", "Dikte pleister", "Dikte chape",
 /*
   Zonder vaste pakketten bestaat er geen waterschadepakket meer: de
   calculator-pakketten rekenen alleen chape en pleister. Waterschade gaat dan
-  naar het maatwerkpaneel, nooit naar een boeking zonder toestellen.
+  naar de waterschadesimulator (met zijn eigen aanvraag), nooit naar een
+  boeking zonder toestellen.
 */
 const WATERSCHADE_OP_AANVRAAG = alleenCalculatorPakketten();
 
 function sequence(answers: Answers): number[] {
   if (answers.size === "custom") return [0, 5];
-  if (answers.wat === "waterschade" && WATERSCHADE_OP_AANVRAAG) return [0, 1, 5];
   const steps = [0, 1];
   if (needsPlaster(answers.wat)) steps.push(2);
   if (needsScreed(answers.wat)) steps.push(3);
@@ -387,6 +387,10 @@ const VerhuurCalculatorPage = () => {
   };
 
   const advance = (next: Answers) => {
+    if (next.wat === "waterschade" && WATERSCHADE_OP_AANVRAAG) {
+      navigate(lp("/verhuur/waterschade-simulator"));
+      return;
+    }
     const seq = sequence(next);
     if (pos < seq.length - 1) setPos((p) => p + 1);
     else finish(next);
