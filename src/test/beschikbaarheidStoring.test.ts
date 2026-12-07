@@ -18,6 +18,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { earliestPickupDate } from "../lib/afhalen.js";
 
+// Deze tests gaan over de voorraadcontrole van het portaal, niet over de vaste wachttijd.
+process.env.VASTE_WACHTTIJD = "0";
+
 const alertAvailabilityFailure = vi.fn(async (_context: string, _reason: string) => {});
 const notifyAvailabilityFailure = vi.fn(async (_context: string, _reason: string) => {});
 const alertExtensionFailure = vi.fn(async (_reason: unknown, _payload: unknown) => {});
