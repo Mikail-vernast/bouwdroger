@@ -336,6 +336,45 @@ describe("boeken met Bancontact", () => {
     expect(sendPaidBookingMails).not.toHaveBeenCalled();
   });
 
+  it("na de hold (30 min) nog niet betaald: zelf annuleren, hold vrij, vangnet kijkt niet meer", async () => {
+    const d = await start();
+    const geannuleerd: string[] = [];
+    const oudeFetch = globalThis.fetch;
+    vi.stubGlobal("fetch", vi.fn(async (input: string | URL, init?: RequestInit) => {
+      if (init?.method === "DELETE") {
+        geannuleerd.push(String(input));
+        remote = { ...remote, status: "CANCELLED" };
+        return new Response(null, { status: 204 });
+      }
+      return oudeFetch(input, init);
+    }));
+    const vraag = async () => (await (await status(req(`${PREVIEW}/api/bancontact-status?t=${encodeURIComponent(d.token)}`))).json()).status;
+    expect(await vraag()).toBe("bezig");
+    expect(geannuleerd).toHaveLength(0);
+    vi.setSystemTime(Date.now() + 31 * 60_000);
+    try {
+      expect(await vraag()).toBe("mislukt");
+    } finally {
+      vi.useRealTimers();
+    }
+    expect(geannuleerd).toEqual([expect.stringMatching(new RegExp(`/v3/payments/${PAY_ID}$`))]);
+    expect(releaseHold).toHaveBeenCalledWith(`bc_${d.reference}`);
+    expect(await leesBoeking(d.reference)).toMatchObject({ afgesloten: true });
+  });
+
+  it("al gedebiteerd (wacht op erkenning) na 30 min: niet annuleren, gewoon afleveren", async () => {
+    const d = await start();
+    remote = { ...remote, status: "PENDING_MERCHANT_ACKNOWLEDGEMENT" };
+    vi.setSystemTime(Date.now() + 45 * 60_000);
+    try {
+      const r = await (await status(req(`${PREVIEW}/api/bancontact-status?t=${encodeURIComponent(d.token)}`))).json();
+      expect(r.status).toBe("betaald");
+    } finally {
+      vi.useRealTimers();
+    }
+    expect(pushOrderToVernast).toHaveBeenCalledTimes(1);
+  });
+
   it("portaal onbereikbaar: klant ziet betaald, callback laat Bancontact opnieuw proberen", async () => {
     const d = await start();
     remote = { ...remote, status: "SUCCEEDED" };

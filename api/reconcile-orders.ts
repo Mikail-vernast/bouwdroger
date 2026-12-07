@@ -88,7 +88,7 @@ export async function GET(request: Request): Promise<Response> {
       tegelijk met de klant zelf wordt nagevraagd.
     */
     for (const b of await alleBoekingen()) {
-      const af = b.afgeleverd && b.gemaild && (b.test || b.gemeld);
+      const af = (b.afgeleverd && b.gemaild && (b.test || b.gemeld)) || b.afgesloten;
       if (af || Date.now() - Date.parse(b.createdAt) < 10 * 60_000) continue;
       const omgeving = omgevingVoorTest(b.test);
       if (!omgeving) continue;

@@ -48,6 +48,8 @@ export interface WachtendeBoeking {
   mailVerlengen?: boolean;
   /** Bij Bancontact bevestigd betaald (los van of de order al in het portaal staat). */
   betaald?: boolean;
+  /** Mislukt, geannuleerd of vervallen: het vangnet hoeft niet meer te kijken. */
+  afgesloten?: boolean;
   /** Staat de order in het portaal? */
   afgeleverd?: boolean;
   /** Is de bevestigingsmail vertrokken? */
