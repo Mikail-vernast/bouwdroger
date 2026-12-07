@@ -4,6 +4,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { CheckoutElementsProvider } from "@stripe/react-stripe-js/checkout";
 import type { Stripe as StripeJs } from "@stripe/stripe-js";
 import PageMeta from "@/components/PageMeta";
+import BancontactPaneel from "@/components/verhuur/BancontactPaneel";
 import BoekingBetaalformulier from "@/components/verhuur/BoekingBetaalformulier";
 import LeverplaatsZoeker from "@/components/verhuur/LeverplaatsZoeker";
 import LeverKalender from "@/components/verhuur/LeverKalender";
@@ -192,8 +193,31 @@ interface StoredBooking {
 }
 
 const STORAGE_KEY = "vernast-boeking";
-/** De QR van een lopende Bancontact-betaling (sandbox, desktop), voor na een herlaadbeurt. */
+/** Het betaalpaneel van een lopende Bancontact-betaling (desktop), voor na een herlaadbeurt. */
 const BC_STORAGE_KEY = "vernast-boeking-bc";
+
+/** Wat het Bancontact-paneel op een computer toont. */
+interface BcPaneel {
+  /** De QR-afbeelding van Bancontact. */
+  qr: string;
+  /** Het bedrag dat Bancontact vraagt, in centen (van de server, nooit herberekend). */
+  cents: number;
+  /** Tot wanneer de toestellen vastliggen (ms sinds epoch). */
+  tot: number;
+}
+
+function leesBcPaneel(raw: string | null): BcPaneel | null {
+  if (!raw) return null;
+  try {
+    const p = JSON.parse(raw) as Partial<BcPaneel>;
+    if (typeof p.qr === "string" && p.qr.startsWith("https://") && typeof p.cents === "number" && typeof p.tot === "number") {
+      return { qr: p.qr, cents: p.cents, tot: p.tot };
+    }
+  } catch {
+    // Oude vorm of iets onleesbaars: geen paneel, de navraag loopt gewoon door.
+  }
+  return null;
+}
 
 function readStored(): StoredBooking | null {
   if (typeof sessionStorage === "undefined") return null;
@@ -874,19 +898,31 @@ const VerhuurBoekingPage = () => {
   const bcToken = searchParams.get("bc");
 
   /*
-    Bancontact Pro — alleen de sandbox, alleen buiten productie (zie
-    `src/lib/bancontactPro.ts`). De server zegt of ze hier aanstaat; dan gaat
-    "betalen" langs Bancontact in plaats van Stripe.
+    Bancontact Pro (zie `src/lib/bancontactPro.ts`): op een productiedomein de
+    echte omgeving, elders de sandbox. De server zegt of ze hier aanstaat; dan
+    gaat "betalen" langs Bancontact, met Stripe als keuze "betaal met kaart".
   */
-  const [bancontactSandbox, setBancontactSandbox] = useState(false);
-  /** Op een computer: de QR van Bancontact, op onze eigen pagina. */
-  const [bcQr, setBcQr] = useState<string | null>(null);
+  const [bancontact, setBancontact] = useState(false);
+  const [bcTest, setBcTest] = useState(false);
+  /** Op een computer: het betaalpaneel met de QR, op onze eigen pagina. */
+  const [bcPaneel, setBcPaneel] = useState<BcPaneel | null>(null);
+  /** "Betaal met kaart": bezig met wisselen, of waarom het niet lukte. */
+  const [bcKaart, setBcKaart] = useState<"" | "bezig" | "betaald" | "nogBezig">("");
+  /** Klok voor "gereserveerd tot": om de halve minuut opnieuw tekenen. */
+  const [nu, setNu] = useState(() => Date.now());
+  useEffect(() => {
+    if (!bcPaneel) return;
+    const id = window.setInterval(() => setNu(Date.now()), 30_000);
+    return () => window.clearInterval(id);
+  }, [bcPaneel]);
   useEffect(() => {
     let active = true;
     fetch("/api/bancontact-checkout")
       .then((r) => (r.ok ? r.json() : null))
-      .then((data: { enabled?: boolean } | null) => {
-        if (active) setBancontactSandbox(Boolean(data?.enabled));
+      .then((data: { enabled?: boolean; test?: boolean | null } | null) => {
+        if (!active) return;
+        setBancontact(Boolean(data?.enabled));
+        setBcTest(data?.test === true);
       })
       .catch(() => undefined);
     return () => {
@@ -904,7 +940,7 @@ const VerhuurBoekingPage = () => {
     let active = true;
     let pogingen = 0;
     const stop = (fout: string) => {
-      setBcQr(null);
+      setBcPaneel(null);
       sessionStorage.removeItem(BC_STORAGE_KEY);
       setStep(STEP_OPTIONS);
       setDeel("extras");
@@ -915,9 +951,9 @@ const VerhuurBoekingPage = () => {
         return next;
       }, { replace: true });
     };
-    // Na een herlaadbeurt op de computer: de QR terug op het scherm.
-    const qr = sessionStorage.getItem(BC_STORAGE_KEY);
-    if (qr?.startsWith("https://")) setBcQr(qr);
+    // Na een herlaadbeurt op de computer: het paneel terug op het scherm.
+    const bewaard = leesBcPaneel(sessionStorage.getItem(BC_STORAGE_KEY));
+    if (bewaard) setBcPaneel(bewaard);
     const vraag = () => {
       fetch(`/api/bancontact-status?t=${encodeURIComponent(bcToken)}`)
         .then((r) => {
@@ -932,7 +968,7 @@ const VerhuurBoekingPage = () => {
             setReference(data.reference);
             setOrdered(data.order ?? null);
             setStep(STEP_DONE);
-            setBcQr(null);
+            setBcPaneel(null);
             trackSubmit();
             sessionStorage.removeItem(STORAGE_KEY);
             sessionStorage.removeItem(BC_STORAGE_KEY);
@@ -1090,7 +1126,8 @@ const VerhuurBoekingPage = () => {
   };
 
   /** Maakt een Stripe-sessie aan en toont het betaalformulier in stap 5. */
-  const payAndConfirm = async () => {
+  const payAndConfirm = async (via: "standaard" | "kaart" = "standaard") => {
+    const metBancontact = bancontact && via !== "kaart";
     setPaying(true);
     setPayError("");
     const booking: StoredBooking = {
@@ -1124,7 +1161,7 @@ const VerhuurBoekingPage = () => {
     }
 
     try {
-      const response = await fetch(bancontactSandbox ? "/api/bancontact-checkout" : "/api/checkout", {
+      const response = await fetch(metBancontact ? "/api/bancontact-checkout" : "/api/checkout", {
         method: "POST",
         headers: { "content-type": "application/json" },
         // De vorige sessie gaat mee zodat de server haar laat vervallen en de
@@ -1147,6 +1184,8 @@ const VerhuurBoekingPage = () => {
         qrcode?: string | null;
         paymentId?: string;
         token?: string;
+        cents?: number;
+        geldigTot?: number;
       };
       /*
         Iemand is ons voor geweest tussen het kiezen van de datum en het klikken
@@ -1172,7 +1211,7 @@ const VerhuurBoekingPage = () => {
         goTo(STEP_OPTIONS);
         return;
       }
-      if (bancontactSandbox) {
+      if (metBancontact) {
         if (!response.ok || !data.checkoutUrl || !data.paymentId) {
           setPayError(response.status === 429 ? t.teVeel : (data.error ?? t.nietGestart));
           setPaying(false);
@@ -1190,10 +1229,17 @@ const VerhuurBoekingPage = () => {
           return;
         }
         const bc = data.token;
-        sessionStorage.setItem(BC_STORAGE_KEY, data.qrcode);
-        setBcQr(data.qrcode);
+        const paneel: BcPaneel = {
+          qr: data.qrcode,
+          cents: data.cents ?? 0,
+          tot: data.geldigTot ?? Date.now() + 30 * 60_000,
+        };
+        sessionStorage.setItem(BC_STORAGE_KEY, JSON.stringify(paneel));
+        setBcPaneel(paneel);
+        setBcKaart("");
+        setNu(Date.now());
         setPaying(false);
-        setStep(STEP_VERIFY);
+        goTo(STEP_VERIFY);
         setSearchParams((prev) => {
           const next = new URLSearchParams(prev);
           next.set("bc", bc);
@@ -1227,6 +1273,45 @@ const VerhuurBoekingPage = () => {
   };
 
   /**
+   * "Betaal met kaart" vanuit het Bancontact-paneel. Eerst de Bancontact-betaling
+   * annuleren: zo komt de hold vrij en kan de Stripe-sessie dezelfde toestellen
+   * vastleggen (anders weigert ze de eigen datum van de klant), en kan de klant
+   * nooit twee keer betalen. Was er intussen toch al betaald, dan blijft de
+   * navraag lopen en volgt de bevestiging vanzelf.
+   */
+  const betaalMetKaart = async () => {
+    if (!bcToken || bcKaart === "bezig") return;
+    setBcKaart("bezig");
+    let status = "";
+    try {
+      const r = await fetch(`/api/bancontact-checkout?t=${encodeURIComponent(bcToken)}`, { method: "DELETE" });
+      status = ((await r.json().catch(() => ({}))) as { status?: string }).status ?? "";
+    } catch {
+      status = "";
+    }
+    if (status === "betaald") {
+      setBcKaart("betaald");
+      return;
+    }
+    if (status !== "geannuleerd") {
+      setBcKaart("nogBezig");
+      return;
+    }
+    sessionStorage.removeItem(BC_STORAGE_KEY);
+    setBcPaneel(null);
+    setBcKaart("");
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      next.delete("bc");
+      return next;
+    }, { replace: true });
+    // Terug naar de laatste stap: lukt Stripe niet, dan staat de fout naast de betaalknop.
+    setStep(STEP_OPTIONS);
+    setDeel("extras");
+    await payAndConfirm("kaart");
+  };
+
+  /**
    * Terug naar de gegevens. De sessie blijft staan: komt de bezoeker zonder
    * wijzigingen terug, dan gebruikt `payAndConfirm` haar opnieuw in plaats van
    * een tweede reservatie op hetzelfde materieel te leggen.
@@ -1246,7 +1331,7 @@ const VerhuurBoekingPage = () => {
         (05-12-2026): die zei hoe ver je was, niet wat er nog kwam. Afgeronde
         stappen zijn klikbaar zolang er nog geen betaling openstaat.
       */}
-      {step !== STEP_DONE && step !== STEP_VERIFY && step !== STEP_DETAILS && (() => {
+      {step !== STEP_DONE && step !== STEP_DETAILS && (() => {
         const rij = [
           ...delen.map((d) => ({ sleutel: d, label: t.stappen[d] })),
           { sleutel: "betalen", label: t.stappen.betalen },
@@ -2120,12 +2205,16 @@ const VerhuurBoekingPage = () => {
             */}
             <div className={`pane${step === STEP_VERIFY ? " on" : ""}`}>
               <div className="done">
-                {bcQr ? (
-                  <>
-                    <h2>Scan met de Bancontact-app</h2>
-                    <p>Testomgeving (Bancontact Pro-sandbox): scan met de test-app. Deze pagina gaat vanzelf verder zodra er betaald is.</p>
-                    <img src={bcQr} alt="Bancontact-QR" width={240} height={240} style={{ margin: "16px auto", display: "block" }} />
-                  </>
+                {bcPaneel ? (
+                  <BancontactPaneel
+                    paneel={bcPaneel}
+                    nu={nu}
+                    test={bcTest}
+                    taal={taal}
+                    t={t}
+                    kaart={bcKaart}
+                    onKaart={() => void betaalMetKaart()}
+                  />
                 ) : (
                   <>
                     <h2>{t.geduldKop}</h2>

@@ -9,14 +9,20 @@
  *        Bancontact en een hold op de toestellen. Antwoord: de betaalpagina van
  *        Bancontact (`checkoutUrl`) waar de browser heen gaat.
  *
- * Na betaling: order naar het portaal als TEST, zie `src/lib/bancontactLevering.ts`.
+ * DELETE ?t=<token> → de klant kiest toch voor de kaart (Stripe): de betaling
+ *        bij Bancontact annuleren en de hold vrijgeven, zodat de Stripe-sessie
+ *        de toestellen meteen kan vastleggen. Al betaald? Dan `{ status: "betaald" }`
+ *        en gebeurt er niets — nooit twee keer laten betalen.
+ *
+ * Na betaling: order naar het portaal (sandbox als TEST), zie `src/lib/bancontactLevering.ts`.
  */
 import { holdForSession, logAvailabilityFailure } from "../src/lib/availability.js";
 import { toCents } from "../src/lib/booking.js";
 import { betaalPad, foutmelding } from "../src/lib/betaalTaal.js";
 import { bereidBoekingVoor, HOLD_MINUTES, json } from "../src/lib/boekingAanvraag.js";
-import { bancontactApi, bancontactOmgeving, holdId, tekenToken, type BoekingSamenvatting } from "../src/lib/bancontactPro.js";
-import { bewaarBoeking, heeftOpslag } from "../src/lib/bancontactOpslag.js";
+import { werkBetalingBij } from "../src/lib/bancontactAfhandeling.js";
+import { bancontactApi, bancontactOmgeving, holdId, leesToken, tekenToken, type BoekingSamenvatting } from "../src/lib/bancontactPro.js";
+import { bewaarBoeking, heeftOpslag, leesBoeking } from "../src/lib/bancontactOpslag.js";
 import { deviceLineLabel } from "../src/lib/verhuur.js";
 
 export async function GET(request: Request): Promise<Response> {
@@ -140,5 +146,24 @@ export async function POST(request: Request): Promise<Response> {
     paymentId: betaling.paymentId,
     reference,
     token,
+    cents,
+    // Tot wanneer de toestellen vastliggen; de pagina toont het als "geldig tot".
+    geldigTot: Date.now() + HOLD_MINUTES * 60_000,
   });
+}
+
+export async function DELETE(request: Request): Promise<Response> {
+  const omgeving = bancontactOmgeving(new URL(request.url).hostname);
+  if (!omgeving) return json({ error: "Niet gevonden." }, 404);
+  const token = await leesToken(new URL(request.url).searchParams.get("t"), omgeving.key);
+  const boeking = token ? await leesBoeking(token.r) : null;
+  if (!token || !boeking || boeking.test !== omgeving.test) return json({ error: "Niet gevonden." }, 404);
+
+  await bancontactApi(omgeving).annuleer(boeking.paymentId);
+  // Daarna de echte stand: geannuleerd (hold vrij), of toch net betaald.
+  const uitkomst = await werkBetalingBij(omgeving, boeking.paymentId, token);
+  if (uitkomst === "betaald" || uitkomst === "betaald_niet_afgeleverd") return json({ status: "betaald" });
+  if (uitkomst === "mislukt") return json({ status: "geannuleerd" });
+  // Nog niet zeker (Bancontact onbereikbaar, of de klant is net aan het bevestigen).
+  return json({ status: "bezig" }, 409);
 }

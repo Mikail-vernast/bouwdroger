@@ -136,6 +136,21 @@ export interface BoekingTeksten {
   /* Controle en bevestiging */
   geduldKop: string;
   geduldSub: string;
+  /** Bancontact op een computer: het betaalpaneel met de QR. */
+  bcKop: string;
+  bcTeBetalen: string;
+  bcStappen: [string, string, string];
+  bcGeldigTot: (uur: string) => string;
+  bcVerlopen: string;
+  bcWacht: string;
+  bcTest: string;
+  bcQrAlt: string;
+  bcKaartKop: string;
+  bcKaartSub: string;
+  bcKaartKnop: string;
+  bcKaartBezig: string;
+  bcKaartAlBetaald: string;
+  bcKaartNogBezig: string;
   vastKop: string;
   vastSub: (voorschot: string) => string;
   referentie: string;
@@ -441,6 +456,24 @@ const nl: BoekingTeksten = {
 
   geduldKop: "Even geduld",
   geduldSub: "We bevestigen uw betaling. Sluit dit venster niet.",
+  bcKop: "Betaal met Bancontact op uw gsm",
+  bcTeBetalen: "Te betalen",
+  bcStappen: [
+    "Open de Bancontact-app of de app van uw bank op uw gsm.",
+    "Scan de code hiernaast.",
+    "Bevestig de betaling. Deze pagina gaat vanzelf verder.",
+  ],
+  bcGeldigTot: (uur) => `Toestellen gereserveerd tot ${uur}`,
+  bcVerlopen: "De reservatie is verlopen. Ga terug en start de betaling opnieuw.",
+  bcWacht: "Wachten op uw betaling",
+  bcTest: "Testomgeving: scan met de Bancontact-test-app, er wordt geen echt geld afgeschreven.",
+  bcQrAlt: "Bancontact-betaalcode",
+  bcKaartKop: "Liever op deze computer betalen?",
+  bcKaartSub: "Met Visa, Mastercard of uw Bancontact-kaart, zelfde bedrag.",
+  bcKaartKnop: "Betaal met kaart",
+  bcKaartBezig: "Even wisselen…",
+  bcKaartAlBetaald: "Uw betaling met Bancontact is al binnen. We bevestigen uw boeking.",
+  bcKaartNogBezig: "Uw Bancontact-betaling is nog bezig. Rond ze af in de app, of probeer het zo meteen opnieuw.",
   vastKop: "Uw boeking staat vast",
   vastSub: (voorschot) =>
     `Wij bevestigen uw levering telefonisch binnen één werkdag. Betaalde u volledig online, dan staat uw factuur meteen in uw mailbox, met 5% korting. Koos u voor ${voorschot} bevestiging, dan betaalt u het saldo bij levering.`,
@@ -743,6 +776,24 @@ const fr: BoekingTeksten = {
 
   geduldKop: "Un instant",
   geduldSub: "Nous confirmons votre paiement. Ne fermez pas cette fenêtre.",
+  bcKop: "Payez avec Bancontact sur votre smartphone",
+  bcTeBetalen: "À payer",
+  bcStappen: [
+    "Ouvrez l'app Bancontact ou l'app de votre banque sur votre smartphone.",
+    "Scannez le code ci-contre.",
+    "Confirmez le paiement. Cette page continue automatiquement.",
+  ],
+  bcGeldigTot: (uur) => `Appareils réservés jusqu'à ${uur}`,
+  bcVerlopen: "La réservation a expiré. Revenez en arrière et relancez le paiement.",
+  bcWacht: "En attente de votre paiement",
+  bcTest: "Environnement de test : scannez avec l'app de test Bancontact, aucun argent réel n'est débité.",
+  bcQrAlt: "Code de paiement Bancontact",
+  bcKaartKop: "Vous préférez payer sur cet ordinateur ?",
+  bcKaartSub: "Avec Visa, Mastercard ou votre carte Bancontact, même montant.",
+  bcKaartKnop: "Payer par carte",
+  bcKaartBezig: "Un instant…",
+  bcKaartAlBetaald: "Votre paiement Bancontact est déjà reçu. Nous confirmons votre réservation.",
+  bcKaartNogBezig: "Votre paiement Bancontact est encore en cours. Terminez-le dans l'app, ou réessayez dans un instant.",
   vastKop: "Votre réservation est confirmée",
   vastSub: (voorschot) =>
     `Nous confirmons votre livraison par téléphone dans un délai d'un jour ouvrable. Si vous avez tout payé en ligne, votre facture se trouve déjà dans votre boîte mail, avec 5 % de réduction. Si vous avez choisi la confirmation de ${voorschot}, vous payez le solde à la livraison.`,
@@ -1043,6 +1094,24 @@ const en: BoekingTeksten = {
 
   geduldKop: "One moment",
   geduldSub: "We are confirming your payment. Please don't close this window.",
+  bcKop: "Pay with Bancontact on your phone",
+  bcTeBetalen: "To pay",
+  bcStappen: [
+    "Open the Bancontact app or your banking app on your phone.",
+    "Scan the code shown here.",
+    "Confirm the payment. This page continues by itself.",
+  ],
+  bcGeldigTot: (uur) => `Equipment reserved until ${uur}`,
+  bcVerlopen: "The reservation has expired. Go back and start the payment again.",
+  bcWacht: "Waiting for your payment",
+  bcTest: "Test environment: scan with the Bancontact test app, no real money is charged.",
+  bcQrAlt: "Bancontact payment code",
+  bcKaartKop: "Rather pay on this computer?",
+  bcKaartSub: "With Visa, Mastercard or your Bancontact card, same amount.",
+  bcKaartKnop: "Pay by card",
+  bcKaartBezig: "Switching…",
+  bcKaartAlBetaald: "Your Bancontact payment has already arrived. We are confirming your booking.",
+  bcKaartNogBezig: "Your Bancontact payment is still in progress. Finish it in the app, or try again in a moment.",
   vastKop: "Your booking is confirmed",
   vastSub: (voorschot) =>
     `We will confirm your delivery by phone within one working day. If you paid in full online, your invoice is already in your inbox, with a 5% discount. If you chose the ${voorschot} confirmation, you pay the balance on delivery.`,
