@@ -3871,3 +3871,94 @@
 .ds-pc-start .ds-pc-uitleg{margin:6px 0 0;font-size:12.5px;color:var(--mid)}
 .ds-sim .ds-pc-start .ds-pc-knop{width:100%;margin-top:16px;padding:15px 22px;font-size:15.5px}
 .ds-pc-start .ds-pc-slot{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 0 0;font-size:12.5px;color:var(--mid)}
+
+/*
+  Startscherm met foto (07-12-2026): links een vakman aan het werk, het rood
+  vloeit erover uit naar rechts zodat de kaart op het effen rood blijft staan.
+  De tekstkolom is weg; de h1 blijft alleen voor schermlezers.
+*/
+.ds-sim--pc{position:relative;overflow:hidden}
+.ds-pc{position:relative;z-index:1}
+.ds-pc-zij{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/*
+  Vrijstaande vakman op het rood (07-12-2026, op vraag): geen foto over het
+  hele scherm maar een figuur die op de achtergrond staat. Een zachte lichtvlek
+  erachter tilt hem van het rood; onderaan loopt hij scherp in het rood over.
+*/
+.ds-pc-foto{position:absolute;left:clamp(0px,4vw,80px);bottom:0;width:min(52vw,760px);height:92%;z-index:0;pointer-events:none;
+  display:flex;align-items:flex-end;justify-content:center}
+.ds-pc-foto::before{content:"";position:absolute;left:8%;right:8%;top:14%;bottom:6%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,120,120,.42),rgba(255,80,90,.14) 60%,transparent);filter:blur(10px)}
+.ds-pc-foto img{position:relative;width:auto;height:100%;max-width:100%;object-fit:contain;object-position:bottom center;
+  filter:drop-shadow(0 30px 40px rgba(40,0,6,.45));
+  -webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 70%,transparent 100%)}
+.ds-pc-foto::after{content:none}
+@media (min-width:900px){
+  .ds-pc{grid-template-columns:minmax(0,1fr) minmax(0,520px)}
+  .ds-pc-kaart{grid-column:2}
+}
+/* Gsm: de vakman klein bovenaan, half achter de kaart. */
+@media (max-width:899px){
+  .ds-pc-foto{left:50%;transform:translateX(-50%);top:0;bottom:auto;width:100%;height:34vh}
+  .ds-pc-foto img{object-position:top center}
+  .ds-pc{padding-top:26vh}
+}
+/* De foto hangt aan het hele scherm, niet aan de gecentreerde kolom, en de kaart ligt erboven. */
+.ds-sim--pc .ds-pc{position:static}
+.ds-pc-kaart{position:relative;z-index:2}
+.ds-pc-start .ds-pc-velden{display:flex;flex-direction:column}
+.ds-sim .ds-pc-terug{margin:10px auto 0;background:none;border:0;font:inherit;font-size:13px;font-weight:600;color:var(--mid);cursor:pointer}
+.ds-sim .ds-pc-terug:hover{color:var(--ink)}
+
+/*
+  De kamerkaart (07-12-2026): `.ds-ruimtes` hierboven is ook de klasse van de
+  labels in de huistekening (flex, gecentreerd, overflow:hidden). Op de kaart
+  maakte dat de rijen zo smal als hun inhoud. Hier dus blok en volle breedte,
+  met rijen die de kaart vullen op elk scherm.
+*/
+.ds-kaart.ds-ruimtes{display:block;flex:none;overflow:visible}
+.ds-kaart.ds-ruimtes .ds-laagrijen{width:100%}
+.ds-laagrij{width:100%;box-sizing:border-box;gap:12px;padding:10px 10px 10px 16px;border-radius:14px}
+.ds-laagrij-naam b{font-size:15px}
+.ds-sim .ds-laagrij .ds-kteller button{width:38px;height:38px;font-size:20px}
+.ds-laagrij .ds-kteller output{min-width:32px;font-size:21px}
+@media (max-width:899px){
+  .ds-kaart.ds-ruimtes{padding:8px}
+  .ds-laagrijen{gap:6px}
+  .ds-laagrij{gap:10px;padding:8px 8px 8px 14px;border-radius:12px}
+  .ds-laagrij-naam b{font-size:14.5px}
+  .ds-sim .ds-laagrij .ds-kteller button{width:40px;height:40px;font-size:20px}
+  .ds-laagrij .ds-kteller output{min-width:30px;font-size:20px}
+}
+/* Desktop: de vakman groot links, tot aan de onderrand. Het beeld heeft lege zijkanten, dus breed mag. */
+@media (min-width:900px){
+  .ds-pc-foto{left:clamp(-120px,-4vw,0px);width:min(64vw,1100px);height:96%}
+  .ds-pc-foto img{width:100%;height:100%;object-position:bottom left}
+}
+
+/*
+  Fotopaneel (07-12-2026, tweede versie): een scènefoto op de linkerhelft,
+  zonder rode waas over de vakman, met een korte, harde overgang naar het rood
+  aan de rechterrand. Overschrijft de vrijstaande versie hierboven.
+*/
+.ds-pc-foto{left:0!important;top:0;bottom:0;width:56vw!important;height:auto!important;transform:none!important;display:block}
+.ds-pc-foto::before{content:none}
+.ds-pc-foto img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;object-position:35% 45%!important;filter:none;
+  -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 72%,transparent 100%);
+  mask-image:linear-gradient(90deg,#000 0%,#000 72%,transparent 100%)}
+/* Alleen een lichte rand aan boven- en onderkant, zodat het paneel in de pagina valt. */
+.ds-pc-foto::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent 0%,transparent 70%,rgba(110,0,16,.55) 92%,#6e0010 100%),
+    linear-gradient(180deg,rgba(110,0,16,.35) 0%,transparent 18%,transparent 82%,rgba(110,0,16,.45) 100%)}
+@media (max-width:899px){
+  .ds-pc-foto{width:100%!important;bottom:auto;height:38vh!important}
+  .ds-pc-foto img{object-position:40% 30%!important;
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 65%,transparent 100%);
+    mask-image:linear-gradient(180deg,#000 0%,#000 65%,transparent 100%)}
+  .ds-pc-foto::after{background:linear-gradient(180deg,transparent 0%,transparent 60%,#6e0010 100%)}
+  .ds-pc{padding-top:28vh}
+}
+/* Vochtmeting-foto: bouwdroger links, vakman in het midden — beide links van de overgang. */
+.ds-pc-foto img{object-position:30% 50%!important}
+@media (max-width:899px){.ds-pc-foto img{object-position:45% 35%!important}}

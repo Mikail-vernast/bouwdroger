@@ -79,8 +79,11 @@ export interface SimCopy {
   pcPlaatsLabel: string;
   pcContactLabel: string;
   pcContactPh: string;
-  pcContactUitleg: string;
   pcGeenVerplichting: string;
+  /** De postcodevraag vlak vóór het droogplan. */
+  pcWerfKop: string;
+  pcWerfSub: string;
+  pcTerug: string;
   pcH1: string;
   pcH1Sub: string;
   pcCijfers: [groot: string, klein: string][];
@@ -340,7 +343,7 @@ export const COPY: Copy<SimCopy> = {
     droogplan: "Droogplan",
     s1Kop: "Welk type woning heeft u?",
     pcKop: "Hoe snel is uw woning droog?",
-    pcSub: "Bereken in 60 seconden uw ideale droogpakket.",
+    pcSub: "Sneller droog is sneller afwerken, sneller verhuizen en eindelijk thuis. Bereken in 60 seconden uw ideale droogpakket.",
     pcVinkjes: [
       "Persoonlijk samengesteld droogpakket",
       "Direct inzicht in uw droogtijd",
@@ -349,9 +352,11 @@ export const COPY: Copy<SimCopy> = {
       "Geen verborgen kosten, 100% vrijblijvend",
     ],
     pcPlaatsLabel: "Postcode of gemeente van de werf",
-    pcContactLabel: "E-mailadres of telefoonnummer (optioneel)",
+    pcContactLabel: "E-mailadres of telefoonnummer",
     pcContactPh: "Uw e-mailadres of telefoonnummer",
-    pcContactUitleg: "Dan staat het straks al ingevuld als u boekt.",
+    pcWerfKop: "Waar ligt uw werf?",
+    pcWerfSub: "Laatste vraag: zo rekenen we levering en ophaling meteen mee in uw prijs.",
+    pcTerug: "Terug",
     pcGeenVerplichting: "Geen aankoopverplichting",
     pcBalkKop: "Gecertificeerde droogexperts",
     pcBalkSub: "100% drooggarantie",
@@ -585,7 +590,7 @@ export const COPY: Copy<SimCopy> = {
     droogplan: "Plan de séchage",
     s1Kop: "Quel type de logement avez-vous ?",
     pcKop: "En combien de temps votre maison sera-t-elle sèche ?",
-    pcSub: "Calculez en 60 secondes votre pack de séchage idéal.",
+    pcSub: "Sécher plus vite, c'est finir plus vite, emménager plus vite et enfin être chez soi. Calculez en 60 secondes votre pack de séchage idéal.",
     pcVinkjes: [
       "Pack de séchage composé pour vous",
       "Votre durée de séchage immédiatement",
@@ -594,9 +599,11 @@ export const COPY: Copy<SimCopy> = {
       "Aucun coût caché, 100 % sans engagement",
     ],
     pcPlaatsLabel: "Code postal ou commune du chantier",
-    pcContactLabel: "E-mail ou téléphone (facultatif)",
+    pcContactLabel: "E-mail ou téléphone",
     pcContactPh: "Votre e-mail ou numéro de téléphone",
-    pcContactUitleg: "Il sera déjà rempli lors de votre réservation.",
+    pcWerfKop: "Où se trouve votre chantier ?",
+    pcWerfSub: "Dernière question : ainsi la livraison et l'enlèvement sont directement compris dans votre prix.",
+    pcTerug: "Retour",
     pcGeenVerplichting: "Sans obligation d'achat",
     pcBalkKop: "Experts en séchage certifiés",
     pcBalkSub: "Garantie de séchage 100 %",
@@ -829,7 +836,7 @@ export const COPY: Copy<SimCopy> = {
     droogplan: "Drying plan",
     s1Kop: "What type of property do you have?",
     pcKop: "How fast will your home be dry?",
-    pcSub: "Work out your ideal drying package in 60 seconds.",
+    pcSub: "Drier sooner means finishing sooner, moving in sooner and finally being home. Work out your ideal drying package in 60 seconds.",
     pcVinkjes: [
       "Drying package put together for you",
       "Instant insight into your drying time",
@@ -838,9 +845,11 @@ export const COPY: Copy<SimCopy> = {
       "No hidden costs, 100% no obligation",
     ],
     pcPlaatsLabel: "Postcode or town of the site",
-    pcContactLabel: "Email or phone number (optional)",
+    pcContactLabel: "Email or phone number",
     pcContactPh: "Your email or phone number",
-    pcContactUitleg: "It will already be filled in when you book.",
+    pcWerfKop: "Where is your site?",
+    pcWerfSub: "Last question: that way delivery and collection are included in your price straight away.",
+    pcTerug: "Back",
     pcGeenVerplichting: "No obligation to buy",
     pcBalkKop: "Certified drying experts",
     pcBalkSub: "100% drying guarantee",

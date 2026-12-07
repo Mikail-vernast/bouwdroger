@@ -54,7 +54,7 @@ import {
 import { CD_VALUES, DEFAULT_CD, DEFAULT_PD, PD_VALUES, SIZE_VALUES, configToQuery } from "@/lib/verhuur";
 import { leverzoneNaarQuery, transportTarief, zoneVoor, type Leverzone } from "@/lib/levering";
 import LeverplaatsZoeker from "@/components/verhuur/LeverplaatsZoeker";
-import { bewaarContact } from "@/lib/contactVooraf";
+import { bewaarContact, splitsContact } from "@/lib/contactVooraf";
 import type { Plaats } from "@/lib/plaatsZoeker";
 import { CAT } from "@/data/verhuur";
 import { catInTaal } from "@/data/verhuur.fr";
@@ -242,6 +242,19 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   */
   const [plaats, setPlaats] = useState<Plaats | null>(null);
   const [contact, setContact] = useState("");
+  /*
+    Nieuwe volgorde (07-12-2026, op vraag): eerst het startscherm met het
+    contact, dan de vragen over de woning, en de postcode pas vlak vóór het
+    droogplan — na verwarming en stroom. Wie al zoveel heeft ingevuld, geeft
+    die ene vraag er nog bij; vooraan stond ze tussen de bezoeker en de
+    calculator. `vraagPc` toont dat scherm, `gestart` sluit het startscherm.
+  */
+  const [gestart, setGestart] = useState(false);
+  const [vraagPc, setVraagPc] = useState(false);
+  const contactOk = (() => {
+    const c = splitsContact(contact);
+    return Boolean(c.mail || c.tel);
+  })();
   const [handmatig, setHandmatig] = useState(false);
   /** where the drying film is: an index into `droogfilm(...)` */
   const [seg, setSeg] = useState(0);
@@ -521,7 +534,13 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
     setRonde((r) => r + 1);
   };
 
-  const naar = (n: number) => {
+  const naar = (n: number, metZone = false) => {
+    // Het droogplan rekent de rit mee: zonder werf eerst de postcodevraag.
+    if (n === 4 && soort === "werf" && !zone && !metZone) {
+      setVraagPc(true);
+      return;
+    }
+    setVraagPc(false);
     setStap(n);
     setDeel(0);
     setDeel3(0);
@@ -812,25 +831,24 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   */
   const pcProef = plaats ? zoneVoor(plaats.land, plaats.postcode) : null;
   const pcTarief = pcProef ? transportTarief(pcProef.zone) : null;
-  if (soort === "werf" && !zone) {
+  if (soort === "werf" && (!gestart || vraagPc)) {
     return (
       <div className="vh-calc ds-sim ds-sim--pc" ref={root}>
         <PageMeta {...seo} />
         <div className="ds-pc">
-          {/* Alleen op desktop zichtbaar (zie .ds-pc-zij): daar staat de kaart
-              in de rechterhelft en blijft links ruimte om te overtuigen. De h1
-              staat hier en niet verborgen bovenaan — één kop per pagina. */}
+          {/*
+            Een echt beeld in plaats van tekst (07-12-2026, op vraag): een
+            vakman die installeert, links in beeld, en het rood dat erover
+            uitvloeit naar de kaart. De foto vult alleen de linkerhelft en loopt
+            kort en scherp in het rood over, zodat de vakman zelf ongekleurd
+            blijft. Voorlopig een AI-beeld; het bestand is los te vervangen. De h1 blijft voor schermlezers en
+            crawlers, alleen niet meer zichtbaar — de kaart draagt de kop.
+          */}
+          <div className="ds-pc-foto" aria-hidden="true">
+            <img src="/vernast/dienst-vochtmeting-voorbeeld.webp" alt="" width={1536} height={1024} decoding="async" fetchPriority="high" />
+          </div>
           <div className="ds-pc-zij">
             <h1>{t.pcH1}</h1>
-            <p>{t.pcH1Sub}</p>
-            <dl className="ds-pc-cijfers">
-              {t.pcCijfers.map(([groot, klein]) => (
-                <div key={klein}>
-                  <dt>{groot}</dt>
-                  <dd>{klein}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
           <div className="ds-pc-kaart">
             {/*
@@ -855,6 +873,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
               knop. De postcode blijft verplicht — zonder kan de pakketprijs het
               transport niet meerekenen — het contact is optioneel.
             */}
+            {!gestart ? (
             <div className="ds-pc-mid ds-pc-start">
               <h2>{t.pcKop}</h2>
               <p>{t.pcSub}</p>
@@ -866,6 +885,40 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                   </li>
                 ))}
               </ul>
+              <form
+                className="ds-pc-velden"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (!contactOk) return;
+                  bewaarContact(contact);
+                  setGestart(true);
+                }}
+              >
+                <label className="ds-pc-lbl" htmlFor="ds-pc-contact">{t.pcContactLabel}</label>
+                <input
+                  id="ds-pc-contact"
+                  className="ds-pc-contact"
+                  type="text"
+                  inputMode="email"
+                  autoComplete="email"
+                  placeholder={t.pcContactPh}
+                  value={contact}
+                  onChange={(e) => setContact(e.target.value)}
+                />
+                <button className={`ds-pc-knop${contactOk ? " klaar" : ""}`} type="submit" disabled={!contactOk}>
+                  {t.pcKnop} <span aria-hidden="true">→</span>
+                </button>
+              </form>
+              <p className="ds-pc-slot">
+                <svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2" /><path d="M7 9V6.5a3 3 0 0 1 6 0V9" /></svg>
+                {t.pcGeenVerplichting}
+              </p>
+            </div>
+            ) : (
+            <div className="ds-pc-mid ds-pc-start">
+              {/* Postcode als laatste vraag, vlak vóór het droogplan. */}
+              <h2>{t.pcWerfKop}</h2>
+              <p>{t.pcWerfSub}</p>
               <div className="ds-pc-velden">
                 <span className="ds-pc-lbl">{t.pcPlaatsLabel}</span>
                 <div className="ds-pc-veld">
@@ -880,32 +933,20 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                 <p className="ds-pc-uitslag" role="status">
                   {pcProef && pcTarief === null ? t.pcOpMaat : " "}
                 </p>
-                <label className="ds-pc-lbl" htmlFor="ds-pc-contact">{t.pcContactLabel}</label>
-                <input
-                  id="ds-pc-contact"
-                  className="ds-pc-contact"
-                  type="text"
-                  inputMode="email"
-                  autoComplete="email"
-                  placeholder={t.pcContactPh}
-                  value={contact}
-                  onChange={(e) => setContact(e.target.value)}
-                />
-                <p className="ds-pc-uitleg">{t.pcContactUitleg}</p>
               </div>
               <button className={`ds-pc-knop${pcProef ? " klaar" : ""}`} type="button" disabled={!pcProef}
                 onClick={() => {
                   if (!pcProef) return;
-                  bewaarContact(contact);
                   setZone(pcProef);
+                  naar(4, true);
                 }}>
-                {t.pcKnop} <span aria-hidden="true">→</span>
+                {t.toonPlan} <span aria-hidden="true">→</span>
               </button>
-              <p className="ds-pc-slot">
-                <svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2" /><path d="M7 9V6.5a3 3 0 0 1 6 0V9" /></svg>
-                {t.pcGeenVerplichting}
-              </p>
+              <button type="button" className="ds-pc-terug" onClick={() => setVraagPc(false)}>
+                ← {t.pcTerug}
+              </button>
             </div>
+            )}
           </div>
         </div>
       </div>
