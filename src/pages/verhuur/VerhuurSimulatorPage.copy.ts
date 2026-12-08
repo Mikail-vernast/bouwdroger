@@ -229,7 +229,8 @@ export interface SimCopy {
   maatwerkTekst: (m2: number) => string;
   geenPakketTekst: string;
   maatwerkKnop: string;
-  naarCalculator: string;
+  /** Geen vast pakket: de bezoeker vraagt de boeking aan en wij stellen het pakket samen. */
+  naarBoeking: string;
   bel: (nr: string) => string;
   terug: string;
   terugKnop: string;
@@ -495,9 +496,9 @@ export const COPY: Copy<SimCopy> = {
     geenPakketKop: "Voor deze combinatie hebben we geen vast pakket.",
     maatwerkTekst: (m2) =>
       `Boven ${m2} m² stellen wij het droogplan persoonlijk samen, met plaatsbezoek indien nodig. Wij nemen binnen één werkdag contact op.`,
-    geenPakketTekst: "Stel uw pakket samen in de Calculator, of bel ons: we rekenen het samen uit.",
+    geenPakketTekst: "Vraag uw boeking aan of bel ons: wij stellen het pakket voor u samen.",
     maatwerkKnop: "Vraag uw maatwerkofferte aan →",
-    naarCalculator: "Naar de Calculator →",
+    naarBoeking: "Vraag uw boeking aan →",
     bel: (nr) => `Bel ${nr}`,
     terug: "Terug",
     terugKnop: "← Terug",
@@ -759,9 +760,9 @@ export const COPY: Copy<SimCopy> = {
     geenPakketKop: "Pour cette combinaison, nous n'avons pas de pack standard.",
     maatwerkTekst: (m2) =>
       `Au-delà de ${m2} m², nous composons le plan de séchage personnellement, avec une visite sur place si nécessaire. Nous vous contactons dans un délai d'un jour ouvrable.`,
-    geenPakketTekst: "Composez votre pack dans le calculateur, ou appelez-nous : nous le calculons ensemble.",
+    geenPakketTekst: "Demandez votre réservation ou appelez-nous : nous composons le pack pour vous.",
     maatwerkKnop: "Demandez votre devis sur mesure →",
-    naarCalculator: "Vers le calculateur →",
+    naarBoeking: "Demandez votre réservation →",
     bel: (nr) => `Appelez le ${nr}`,
     terug: "Retour",
     terugKnop: "← Retour",
@@ -1022,9 +1023,9 @@ export const COPY: Copy<SimCopy> = {
     geenPakketKop: "We have no standard package for this combination.",
     maatwerkTekst: (m2) =>
       `Above ${m2} m² we put the drying plan together personally, with a site visit if needed. We will be in touch within one working day.`,
-    geenPakketTekst: "Put your package together in the Calculator, or call us: we'll work it out together.",
+    geenPakketTekst: "Request your booking or call us: we'll put the package together for you.",
     maatwerkKnop: "Request your bespoke quote →",
-    naarCalculator: "Go to the Calculator →",
+    naarBoeking: "Request your booking →",
     bel: (nr) => `Call ${nr}`,
     terug: "Back",
     terugKnop: "← Back",

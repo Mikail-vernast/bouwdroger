@@ -118,7 +118,10 @@ export const SEO = {
      compleet pakket samen. Die eerste is op 10-11-2026 verwijderd omdat de
      twee in de praktijk op dezelfde zoekintentie mikten — en omdat alleen de
      verhuurcalculator met de gepubliceerde tarieven rekent. /calculator en
-     /calculator/detail staan nu als 308 in vercel.json. */
+     /calculator/detail staan nu als 308 in vercel.json.
+     Op 08-12-2026 is ook /verhuur/calculator verdwenen: de simulator
+     (/verhuur/simulator) is de enige ingang, en de calculator verwijst er in
+     elke taal permanent naar door (vercel.json). */
 
   /* ---------- Bedrijf ---------- */
   overOns: {
@@ -236,11 +239,6 @@ export const SEO = {
   },
 
   /* ---------- Verhuurfunnel ---------- */
-  verhuurCalculator: {
-    title: "Stel uw droogpakket samen in 5 vragen | Vernast",
-    description:
-      "Beantwoord vijf vragen over uw woning, wat u droogt en uw verwarming. Wij berekenen automatisch de juiste toestellen, de droogtijd en de prijs.",
-  },
   verhuurSimulator: {
     title: "Droogsimulator: zie uw bouwdrogers aan het werk | Vernast",
     description:

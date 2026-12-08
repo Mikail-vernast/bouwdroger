@@ -182,11 +182,6 @@ export const SEO_EN: Record<SeoSleutel, SeoEntry> = {
   },
 
   /* ---------- Rental funnel ---------- */
-  verhuurCalculator: {
-    title: "Put together your drying package in 5 questions | Vernast",
-    description:
-      "Answer five questions about your home, what you are drying and your heating. We automatically work out the right units, the drying time and the price.",
-  },
   verhuurSimulator: {
     title: "Drying simulator: see your dehumidifiers at work | Vernast",
     description:

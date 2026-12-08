@@ -285,12 +285,6 @@ const NL_ROUTES: RouteRecord[] = [
 
       /* Verhuurplatform — de conversie-funnel uit de Claude Design handoff */
       {
-        path: "verhuur/calculator",
-        lazy: async () => ({
-          Component: (await import("./pages/verhuur/VerhuurCalculatorPage")).default,
-        }),
-      },
-      {
         path: "verhuur/simulator",
         lazy: async () => ({
           Component: (await import("./pages/verhuur/VerhuurSimulatorPage")).default,

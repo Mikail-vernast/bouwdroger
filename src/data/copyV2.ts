@@ -828,7 +828,7 @@ export const COPY_PAGES: CopyPage[] = [
     id: "calculator",
     group: "Boekingsflow",
     name: "Calculator",
-    route: "/verhuur/calculator",
+    route: "/verhuur/simulator",
     purpose: "De bezoeker met minimale twijfel door de berekening leiden.",
     hero: {
       eyebrow: "Uw droogplan in enkele vragen",

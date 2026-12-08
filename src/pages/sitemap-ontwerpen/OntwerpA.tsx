@@ -35,7 +35,7 @@ const OntwerpA = () => (
             {/* In plaats van tellers: wie op de sitemap belandt, zoekt iets. De
                 twee kortste wegen naar een antwoord staan dus meteen in de kop. */}
             <div className="smA-acties">
-              <Link className="btn btn-white" to="/verhuur/calculator">Bereken uw droogpakket</Link>
+              <Link className="btn btn-white" to="/verhuur/simulator">Bereken uw droogpakket</Link>
               <a className="btn btn-ghost" href="tel:+3236899065">Bel 03 689 90 65</a>
             </div>
           </div>

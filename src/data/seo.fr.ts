@@ -182,11 +182,6 @@ export const SEO_FR: Record<SeoSleutel, SeoEntry> = {
   },
 
   /* ---------- Tunnel de location ---------- */
-  verhuurCalculator: {
-    title: "Composez votre pack de séchage en 5 questions | Vernast",
-    description:
-      "Répondez à cinq questions sur votre logement, ce que vous séchez et votre chauffage. Nous calculons les bons appareils, la durée de séchage et le prix.",
-  },
   verhuurSimulator: {
     title: "Simulateur de séchage : vos déshumidificateurs à l'œuvre",
     description:

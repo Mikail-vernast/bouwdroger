@@ -42,7 +42,6 @@ export const STATISCH: Record<string, Vertaling> = {
   "/booking/success": { fr: "/reservation/confirmation", en: "/booking/success" },
 
   /* Verhuurfunnel */
-  "/verhuur/calculator": { fr: "/location/calculateur", en: "/rental/calculator" },
   "/verhuur/simulator": { fr: "/location/simulateur", en: "/rental/simulator" },
   "/verhuur/waterschade-simulator": { fr: "/location/simulateur-degats-des-eaux", en: "/rental/water-damage-simulator" },
   "/verhuur/pakket": { fr: "/location/pack", en: "/rental/package" },
