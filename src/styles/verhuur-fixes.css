@@ -2789,3 +2789,17 @@
 @media (max-width:640px){
   .vh-book .bqr{flex-direction:column;align-items:flex-start}
 }
+/*
+  Foto's in de i-vensters vullen de hele breedte, ingezoomd (08-12-2026, op
+  vraag): met object-fit:contain stond een staande foto als smalle strook
+  tussen grijze banden. De productfiche (oi-fiche) houdt contain, daar moet
+  het hele toestel in beeld blijven.
+*/
+.oi-laag:not(.oi-fiche) .oi-kaart img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  max-height: 300px;
+  object-fit: cover;
+  object-position: center 40%;
+}

@@ -4117,3 +4117,10 @@
 /* Het i-knopje zit links bovenaan op het beeld (vlam, ijsblok), op elke breedte. */
 .ds-keuze .ds-info{left:12px;top:12px}
 @media (max-width:899px){.ds-keuze .ds-info{left:9px;top:7px}}
+/*
+  Droogplan van rand tot rand (08-12-2026, op vraag): met de witruimte van
+  .ds-body eromheen las de groene kop als een kaart in een kaart. Het paneel
+  rondt zelf af (overflow:hidden), dus de kop neemt zijn hoeken over.
+*/
+.ds-sim[data-stap="4"] .ds-body{padding:0}
+.ds-sim[data-stap="4"] .ds-plan{border-radius:0}
