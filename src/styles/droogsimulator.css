@@ -4132,3 +4132,11 @@
 .ds-sim .ds-melding.ds-melding--fout{color:#c8102e;opacity:1;font-weight:700;animation:ds-schud .35s ease}
 @keyframes ds-schud{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 @media (prefers-reduced-motion:reduce){.ds-sim .ds-melding.ds-melding--fout{animation:none}}
+/*
+  Een leeg blok na een klik op Volgende: rode rand en een klein label erin,
+  bovenaan rechts (08-12-2026, op vraag). Zo ziet de bezoeker wélk blok nog
+  open staat, niet alleen dát er iets ontbreekt.
+*/
+.ds-sim .ds-kaart.ds-kaart--mist{position:relative;box-shadow:0 0 0 2px #c8102e inset,0 0 0 4px rgba(200,16,46,.12);animation:ds-schud .35s ease}
+.ds-sim .ds-mist-label{position:absolute;top:-10px;right:14px;z-index:2;padding:2px 8px;border-radius:99px;background:#c8102e;color:#fff;font-size:11px;font-weight:700;line-height:1.5;letter-spacing:.01em}
+@media (prefers-reduced-motion:reduce){.ds-sim .ds-kaart.ds-kaart--mist{animation:none}}

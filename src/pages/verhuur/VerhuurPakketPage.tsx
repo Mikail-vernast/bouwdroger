@@ -115,6 +115,9 @@ interface PakketCopy {
   doorgaan: string;
   boek: string;
   uwPakket: string;
+  belKop: string;
+  belTekst: string;
+  belKnop: string;
   pakketIntro: (n: number) => string;
   soortEnkel: Record<"small" | "medium" | "axiaal" | "kachel", string>;
   doel: Record<"small" | "medium" | "axiaal" | "kachel", string>;
@@ -222,6 +225,9 @@ const COPY = {
     doorgaan: "Boek dit pakket",
     boek: "Boeken",
     uwPakket: "Uw pakket",
+    belKop: "Nog vragen? Bel gerust ons team.",
+    belTekst: "Twijfelt u over het pakket of de levering? Onze technische dienst denkt met u mee, op werkdagen van 8 tot 17 uur.",
+    belKnop: "Bel 03 689 90 65",
     pakketIntro: (n) =>
       `${n} professionele toestellen die samenwerken: drogen, lucht in beweging houden en verwarmen. Tik op i voor de technische fiche.`,
     soortEnkel: { small: "Bouwdroger", medium: "Bouwdroger", axiaal: "Ventilator", kachel: "Kachel" },
@@ -365,6 +371,9 @@ const COPY = {
     doorgaan: "Réserver ce pack",
     boek: "Réserver",
     uwPakket: "Votre pack",
+    belKop: "Des questions ? Appelez notre équipe.",
+    belTekst: "Un doute sur le pack ou la livraison ? Notre service technique vous conseille, en semaine de 8 h à 17 h.",
+    belKnop: "Appeler le 03 689 90 65",
     pakketIntro: (n) =>
       `${n} appareils professionnels qui travaillent ensemble : sécher, faire circuler l'air et chauffer. Touchez i pour la fiche technique.`,
     soortEnkel: { small: "Déshumidificateur", medium: "Déshumidificateur", axiaal: "Ventilateur", kachel: "Chauffage" },
@@ -508,6 +517,9 @@ const COPY = {
     doorgaan: "Book this package",
     boek: "Book",
     uwPakket: "Your package",
+    belKop: "Questions? Give our team a call.",
+    belTekst: "Unsure about the package or the delivery? Our technical team is happy to help, weekdays 8:00 to 17:00.",
+    belKnop: "Call +32 3 689 90 65",
     pakketIntro: (n) =>
       `${n} professional units working together: drying, moving the air and heating. Tap i for the technical sheet.`,
     soortEnkel: { small: "Dehumidifier", medium: "Dehumidifier", axiaal: "Fan", kachel: "Heater" },
@@ -1028,6 +1040,27 @@ const VerhuurPakketPage = () => {
                 buiten de zone niet klopt — wat het daar kost, toont de boeking.
               */}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/*
+        Een belblok tussen het pakket en de details (08-12-2026, op vraag): wie
+        twijfelt, belt liever dan dat hij afhaakt. Het nummer is voorlopig het
+        algemene; een rechtstreeks nummer van de technische dienst volgt.
+      */}
+      <section className="pk-bel" aria-label={t.belKop}>
+        <div className="shell">
+          <div className="pk-bel-kaart">
+            <img className="pk-bel-man" src="/vernast/man-zen-crop.webp" alt="" width={1225} height={1440} loading="lazy" decoding="async" />
+            <div className="pk-bel-tekst">
+              <h3>{t.belKop}</h3>
+              <p>{t.belTekst}</p>
+            </div>
+            <a className="btn btn-white pk-bel-knop" href="tel:+3236899065">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /></svg>
+              {t.belKnop}
+            </a>
           </div>
         </div>
       </section>
