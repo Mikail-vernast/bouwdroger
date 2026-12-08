@@ -35,7 +35,7 @@ const PRODUCTIE_HOSTS = [/^([a-z0-9-]+\.)*vernast-bouwdrogers\.be$/, /^([a-z0-9-
  * production never has (wrangler.jsonc pins it to "production").
  */
 export function echtGeldLokaal(): boolean {
-  return process.env.DEPLOY_ENV === "development" && process.env.ECHT_GELD_LOKAAL === "1";
+  return String(process.env.DEPLOY_ENV) === "development" && process.env.ECHT_GELD_LOKAAL === "1";
 }
 
 export function isProductieHost(hostname: string): boolean {

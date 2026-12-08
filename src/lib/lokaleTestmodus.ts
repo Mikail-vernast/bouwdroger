@@ -8,5 +8,5 @@
  * portal: nothing reaches the real Vernast database.
  */
 export function lokaleTestmodus(): boolean {
-  return process.env.DEPLOY_ENV === "development" && !process.env.VERNAST_WEBHOOK_URL;
+  return String(process.env.DEPLOY_ENV) === "development" && !process.env.VERNAST_WEBHOOK_URL;
 }
