@@ -2097,20 +2097,38 @@ const VerhuurBoekingPage = () => {
                 {/* Compact (05-12-2026): de prijzen staan op de kaartjes zelf, de uitleg zat dubbel. */}
                 <div className="toegang-keuzes" role="group" aria-label={t.hoeBoven}>
                   {(["trap", "lift", "ladder", "geen"] as const).map((keuze) => (
-                    <button
-                      key={keuze}
-                      type="button"
-                      className={`toegang-keuze${access === keuze ? " on" : ""}`}
-                      aria-pressed={access === keuze}
-                      onClick={() => setAccess(keuze)}
-                    >
-                      <img src={ACCESS_PHOTOS[keuze]} alt="" loading="lazy" decoding="async" />
-                      <span className="toegang-keuze-tekst">
-                        <b>{t.toegangKeuzes[keuze].label}</b>
-                        {(keuze === "ladder" || keuze === "geen") && <small>{t.ladderEenmalig(keuze === "geen" ? voorzienFee : ladderFee)}</small>}
-                        {(keuze === "trap" || keuze === "lift") && <small>{t.inbegrepen}</small>}
-                      </span>
-                    </button>
+                    /*
+                      Bij de twee betalende keuzes een i (08-12-2026, op vraag):
+                      wat de toeslag dekt en wat de klant zelf moet voorzien. Het
+                      i'tje staat naast de kaart, niet erin: een knop in een
+                      knop is geen geldige HTML.
+                    */
+                    <div key={keuze} className="toegang-keuze-wrap">
+                      <button
+                        type="button"
+                        className={`toegang-keuze${access === keuze ? " on" : ""}`}
+                        aria-pressed={access === keuze}
+                        onClick={() => setAccess(keuze)}
+                      >
+                        <img src={ACCESS_PHOTOS[keuze]} alt="" loading="lazy" decoding="async" />
+                        <span className="toegang-keuze-tekst">
+                          <b>{t.toegangKeuzes[keuze].label}</b>
+                          {(keuze === "ladder" || keuze === "geen") && <small>{t.ladderEenmalig(keuze === "geen" ? voorzienFee : ladderFee)}</small>}
+                          {(keuze === "trap" || keuze === "lift") && <small>{t.inbegrepen}</small>}
+                        </span>
+                      </button>
+                      {(keuze === "ladder" || keuze === "geen") && (
+                        <OptieInfo
+                          knopLabel={t.infoKnop(t.toegangKeuzes[keuze].label)}
+                          titel={t.toegangInfo[keuze].titel}
+                          foto={ACCESS_PHOTOS[keuze]}
+                          fotoAlt={t.toegangKeuzes[keuze].alt}
+                          sluiten={t.fotoSluiten}
+                        >
+                          {t.toegangInfo[keuze].tekst(keuze === "geen" ? voorzienFee : ladderFee)}
+                        </OptieInfo>
+                      )}
+                    </div>
                   ))}
                 </div>
               </div>
