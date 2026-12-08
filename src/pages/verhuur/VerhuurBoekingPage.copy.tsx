@@ -67,6 +67,8 @@ export interface BoekingTeksten {
   hoeBoven: string;
   verdiepingenUitSimulator: (n: number) => string;
   toegangKeuzes: Record<"trap" | "lift" | "ladder" | "geen", { label: string; sub: string; alt: string }>;
+  /** Uitleg achter het i'tje bij de betalende toegangskeuzes. */
+  toegangInfo: Record<"ladder" | "geen", { titel: string; tekst: (fee: string) => ReactNode }>;
   viaTrap: string;
   viaLadder: string;
   ladderEenmalig: (ladderFee: string) => string;
@@ -440,6 +442,27 @@ const nl: BoekingTeksten = {
     lift: { label: "Lift", sub: "Lift beschikbaar voor de toestellen", alt: "Open lift in een gebouw in afwerking" },
     ladder: { label: "Ladder", sub: "Ladder aanwezig op de werf", alt: "Aluminium ladder naar de bovenverdieping" },
     geen: { label: "Niets voorzien", sub: "Wij brengen een ladder mee en dragen de toestellen", alt: "Technieker brengt een ladder mee naar de werf" },
+  },
+  toegangInfo: {
+    ladder: {
+      titel: "Levering via een ladder",
+      tekst: (fee) => (
+        <>
+          <p>Is er op de werf nog geen trap, maar staat er wel een stevige ladder? Dan dragen onze techniekers de toestellen via die ladder naar boven, en bij de ophaling weer naar beneden.</p>
+          <p>Dat is zwaarder en duurt langer dan via een trap of lift. Daarom rekenen we eenmalig <b>{fee}</b>, voor levering en ophaling samen.</p>
+          <p>Zorg dat de ladder vast staat en tot op de verdieping reikt. Is dat niet zo, kies dan <b>Niets voorzien</b>.</p>
+        </>
+      ),
+    },
+    geen: {
+      titel: "Niets voorzien? Wij regelen het",
+      tekst: (fee) => (
+        <>
+          <p>Geen trap, geen lift en geen ladder op de werf? Geen probleem: wij brengen zelf een ladder mee en dragen de toestellen naar de juiste verdieping.</p>
+          <p>Daarvoor rekenen we eenmalig <b>{fee}</b>, voor levering en ophaling samen. U hoeft niets te voorzien.</p>
+        </>
+      ),
+    },
   },
   viaTrap: "Via de trap",
   viaLadder: "Via een ladder",
@@ -831,6 +854,27 @@ const fr: BoekingTeksten = {
     ladder: { label: "Échelle", sub: "Échelle présente sur le chantier", alt: "Échelle en aluminium vers l’étage" },
     geen: { label: "Rien de prévu", sub: "Nous apportons une échelle et portons les appareils", alt: "Technicien apportant une échelle sur le chantier" },
   },
+  toegangInfo: {
+    ladder: {
+      titel: "Livraison par une échelle",
+      tekst: (fee) => (
+        <>
+          <p>Pas encore d'escalier sur le chantier, mais une échelle solide ? Nos techniciens montent alors les appareils par cette échelle, et les redescendent à l'enlèvement.</p>
+          <p>C'est plus lourd et plus long que par un escalier ou un ascenseur. Nous facturons donc <b>{fee}</b> une seule fois, livraison et enlèvement compris.</p>
+          <p>L'échelle doit être stable et atteindre l'étage. Sinon, choisissez <b>Rien de prévu</b>.</p>
+        </>
+      ),
+    },
+    geen: {
+      titel: "Rien de prévu ? Nous nous en chargeons",
+      tekst: (fee) => (
+        <>
+          <p>Ni escalier, ni ascenseur, ni échelle sur le chantier ? Pas de souci : nous apportons notre propre échelle et montons les appareils à l'étage.</p>
+          <p>Nous facturons <b>{fee}</b> une seule fois, livraison et enlèvement compris. Vous n'avez rien à prévoir.</p>
+        </>
+      ),
+    },
+  },
   viaTrap: "Par l'escalier",
   viaLadder: "Par une échelle",
   ladderEenmalig: (ladderFee) => `+ ${ladderFee} une seule fois`,
@@ -1221,6 +1265,27 @@ const en: BoekingTeksten = {
     lift: { label: "Lift", sub: "Lift available for the equipment", alt: "Open lift in a building under construction" },
     ladder: { label: "Ladder", sub: "Ladder available on site", alt: "Aluminium ladder leading upstairs" },
     geen: { label: "Nothing available", sub: "We bring a ladder and carry the equipment", alt: "Technician bringing a ladder to the site" },
+  },
+  toegangInfo: {
+    ladder: {
+      titel: "Delivery by ladder",
+      tekst: (fee) => (
+        <>
+          <p>No stairs on site yet, but a sturdy ladder? Our technicians carry the units up that ladder, and back down at collection.</p>
+          <p>That is heavier and slower than stairs or a lift, so we charge a one-off <b>{fee}</b> for delivery and collection together.</p>
+          <p>Make sure the ladder is stable and reaches the floor. If not, choose <b>Nothing in place</b>.</p>
+        </>
+      ),
+    },
+    geen: {
+      titel: "Nothing in place? We handle it",
+      tekst: (fee) => (
+        <>
+          <p>No stairs, lift or ladder on site? No problem: we bring our own ladder and carry the units to the right floor.</p>
+          <p>We charge a one-off <b>{fee}</b> for delivery and collection together. You don't need to arrange anything.</p>
+        </>
+      ),
+    },
   },
   viaTrap: "By the stairs",
   viaLadder: "By ladder",
