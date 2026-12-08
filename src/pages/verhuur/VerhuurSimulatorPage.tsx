@@ -241,6 +241,14 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   /** Wat de droogfilm neerzet, voor de samenvatting in het paneel. */
   const [wsPlan, setWsPlan] = useState<{ drogers: number; ventilatoren: number; pomp: boolean } | null>(null);
   const [stap, setStap] = useState(0);
+  /*
+    Geen grijze knop meer (08-12-2026, op vraag): "Volgende" en de startknop
+    blijven aanklikbaar. Wie te vroeg klikt, ziet in het rood wat er nog
+    ontbreekt — een uitgeschakelde knop zegt niet wát er mist. Pas na zo'n
+    klik kleurt de melding rood; daarvoor staat ze er rustig grijs.
+  */
+  const [teVroeg, setTeVroeg] = useState(false);
+  const [contactGeprobeerd, setContactGeprobeerd] = useState(false);
   const [actief, setActief] = useState(0);
   /*
     De postcode van de werf, vóór elke andere vraag. Ze verandert het pakket
@@ -913,6 +921,10 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
     waterschadesimulator slaat beide over: die vraagt het adres in haar eigen
     formulier.
   */
+  // Een nieuwe vraag begint weer rustig; een ingevulde vraag hoeft niet meer rood.
+  useEffect(() => setTeVroeg(false), [stap, deel, deel3, vraagPc, volgende.ok]);
+  const melding = volgende.melding ?? (teVroeg && !volgende.ok ? t.maakKeuze : undefined);
+
   if (soort === "werf" && !gestart) {
     return (
       <div className="vh-calc ds-sim ds-sim--pc" ref={root}>
@@ -972,7 +984,11 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                 onSubmit={(e) => {
                   e.preventDefault();
                   setContactGezien(true);
-                  if (!contactOk || mailOordeel === "bezig") return;
+                  setContactGeprobeerd(true);
+                  if (!contactOk || mailOordeel === "bezig") {
+                    document.getElementById("ds-pc-contact")?.focus();
+                    return;
+                  }
                   const { mail } = splitsContact(contact);
                   if (!mail) {
                     bewaarContact(contact);
@@ -999,7 +1015,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                   autoComplete="email"
                   placeholder={t.pcContactPh}
                   value={contact}
-                  aria-invalid={(contactGezien && contact.trim() !== "" && !contactOk) || (mailOordeel !== null && mailOordeel !== "bezig" && !mailOordeel.ok) || undefined}
+                  aria-invalid={(contactGeprobeerd && contact.trim() === "") || (contactGezien && contact.trim() !== "" && !contactOk) || (mailOordeel !== null && mailOordeel !== "bezig" && !mailOordeel.ok) || undefined}
                   aria-describedby="ds-pc-fout"
                   onBlur={() => setContactGezien(true)}
                   onChange={(e) => {
@@ -1029,11 +1045,13 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                     ) : (
                       t.mailNep
                     )
+                  ) : contactGeprobeerd && contact.trim() === "" ? (
+                    t.contactLeeg
                   ) : contactGezien && contact.trim() !== "" && !contactOk ? (
                     t.contactOngeldig
                   ) : null}
                 </p>
-                <button className={`ds-pc-knop${contactOk ? " klaar" : ""}`} type="submit" disabled={!contactOk || mailOordeel === "bezig"}>
+                <button className={`ds-pc-knop${contactOk ? " klaar" : ""}`} type="submit" disabled={mailOordeel === "bezig"}>
                   {mailOordeel === "bezig" ? t.mailControleren : t.pcKnop} <span aria-hidden="true">→</span>
                 </button>
               </form>
@@ -1602,9 +1620,9 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                   t.terugKnop
                 )}
               </button>
-              {volgende.melding && <p className="ds-melding" role="status">{volgende.melding}</p>}
+              {melding && <p className={`ds-melding${teVroeg ? " ds-melding--fout" : ""}`} role={teVroeg ? "alert" : "status"}>{melding}</p>}
               {/* De voortgang staat tussen Terug en Volgende, zoals in het ontwerp; in het droogplan is daar de boekknop. */}
-              {stap < 4 && !volgende.melding && (
+              {stap < 4 && !melding && (
                 <ol className="ds-bar" aria-label={soort === "werf"
                   ? t.stapVan(stapNr + (vraagPc ? 1 : 0), zichtbareStappen.length + 1, vraagPc ? t.pcStap : STAPPEN[stap])
                   : t.stapVan(stapNr, zichtbareStappen.length, STAPPEN[stap])}>
@@ -1626,9 +1644,10 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
               {/* De knop blijft staan, ook op de eerste stap: de keuze stuurt zelf door,
                   maar wie de knop zoekt moet hem op elke stap op dezelfde plek vinden. */}
               {stap < 4 ? (
-                <button className="ds-next" type="button" disabled={!volgende.ok}
+                <button className={`ds-next${volgende.ok ? "" : " ds-next--mist"}`} type="button"
                   onClick={() =>
-                    vraagPc ? (pcProef && (setZone(pcProef), naar(4, true)))
+                    !volgende.ok ? setTeVroeg(true)
+                    : vraagPc ? (pcProef && (setZone(pcProef), naar(4, true)))
                     : gsm && stap === 1 && deel === 0 ? setDeel(1)
                     : gsm && stap === 3 && deel3 < faseLagen.length + 1 ? setDeel3(deel3 + 1)
                     : naar(verder)
