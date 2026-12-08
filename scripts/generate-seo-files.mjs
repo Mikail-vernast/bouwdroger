@@ -164,7 +164,6 @@ const ROUTE_SOURCES = {
   "/waterschade": "src/pages/WaterschadePage.tsx",
   "/waarom-bouwdroging": "src/pages/WaaromBouwdrogingPage.tsx",
   "/verhuur/afhalen": "src/pages/verhuur/VerhuurAfhalenPage.tsx",
-  "/verhuur/calculator": "src/pages/verhuur/VerhuurCalculatorPage.tsx",
   "/verhuur/pakket": "src/pages/verhuur/VerhuurPakketPage.tsx",
   "/verhuur/simulator": "src/pages/verhuur/VerhuurSimulatorPage.tsx",
   "/verhuur/waterschade-simulator": "src/pages/verhuur/VerhuurSimulatorPage.tsx",

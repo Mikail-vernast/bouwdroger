@@ -1559,7 +1559,8 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                         {t.maatwerkKnop}
                       </a>
                     ) : (
-                      <Link className="ds-book" to={lp("/verhuur/calculator")}>{t.naarCalculator}</Link>
+                      /* Zonder berekend pakket valt er niets voor te vullen: de boekingsaanvraag, en wij stellen het samen. */
+                      <Link className="ds-book" to={lp("/booking")}>{t.naarBoeking}</Link>
                     )}
                     <a className="ds-chip" href={`tel:${CONTACT.phoneE164}`}>{t.bel(CONTACT.phoneLocal)}</a>
                   </div>

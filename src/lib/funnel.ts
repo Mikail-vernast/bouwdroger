@@ -36,7 +36,7 @@ export type FunnelEventType = "view" | "step" | "submit";
 
 /**
  * Stapnummers over de hele flow. 0–4 zijn de vragen van de calculator (zie
- * `sequence()` in VerhuurCalculatorPage), daarna de pagina's die volgen. Een
+ * `sequence()` in de op 08-12-2026 verwijderde VerhuurCalculatorPage), daarna de pagina's die volgen. Een
  * vast nummer per stap, ook als de calculator er een overslaat: zo vergelijkt de
  * trechter dezelfde stap over alle bezoekers.
  */

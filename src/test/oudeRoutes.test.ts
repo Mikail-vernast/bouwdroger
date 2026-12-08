@@ -23,26 +23,41 @@
  */
 import { describe, expect, it } from "vitest";
 import { matchRedirect } from "../../worker/vercelRouting";
+import vercelConfig from "../../vercel.json";
 
 const redirect = (pad: string) => matchRedirect(new URL(`https://vernast-bouwdrogers.be${pad}`));
 
 describe("oude routes", () => {
   it.each([
-    ["/reserveren", "/verhuur/calculator"],
+    ["/reserveren", "/verhuur/simulator"],
     ["/shop", "/machines"],
+    // De calculator is op 08-12-2026 weg: de simulator is de enige ingang, in elke taal.
+    ["/verhuur/calculator", "/verhuur/simulator"],
+    ["/fr/location/calculateur", "/fr/location/simulateur"],
+    ["/en/rental/calculator", "/en/rental/simulator"],
   ])("%s → %s, permanent", (pad, doel) => {
     expect(redirect(pad)).toEqual({ location: doel, status: 308 });
   });
 
   it("houdt de querystring vast", () => {
     expect(redirect("/reserveren?utm_source=x")?.location).toBe(
-      "/verhuur/calculator?utm_source=x",
+      "/verhuur/simulator?utm_source=x",
     );
+    expect(redirect("/verhuur/calculator?gclid=abc")?.location).toBe(
+      "/verhuur/simulator?gclid=abc",
+    );
+  });
+
+  it("verwijst nergens meer naar de calculator door", () => {
+    for (const { destination } of vercelConfig.redirects) {
+      expect(destination).not.toMatch(/\/(verhuur\/calculator|location\/calculateur|rental\/calculator)\b/);
+    }
   });
 
   it("laat de opvolgers zelf ongemoeid", () => {
     expect(redirect("/verhuur/afhalen")).toBeNull();
-    expect(redirect("/verhuur/calculator")).toBeNull();
+    expect(redirect("/verhuur/simulator")).toBeNull();
+    expect(redirect("/fr/location/simulateur")).toBeNull();
     expect(redirect("/machines")).toBeNull();
   });
 
