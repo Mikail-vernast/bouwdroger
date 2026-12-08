@@ -71,6 +71,7 @@ import "@/styles/verhuur.css";
 import "@/styles/verhuur-fixes.css";
 import "@/styles/droogsimulator.css";
 import { useFunnelMeting } from "@/hooks/useFunnelMeting";
+import { simulatorDetail, simulatorStap } from "@/lib/funnel";
 
 /** The ground floor of the water damage house: four rooms you can see wet, no toilet. */
 const WS_GELIJKVLOERS: Programma = { Leefruimte: 1, Keuken: 1, Bureau: 1, Slaapkamer: 1 };
@@ -170,7 +171,6 @@ const TOEGANG_FOTO: Record<Access, string> = {
   geen: "/vernast/toegang-vernast-v3.webp",
 };
 
-const FUNNEL_STAPPEN = ["Woning", "Verdiepingen", "Bouwfase", "Materiaal", "Droogplan"];
 const GROOTSTE = MATEN[MATEN.length - 1] ?? 300;
 const KLEINSTE = MATEN[0] ?? 40;
 
@@ -241,10 +241,6 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   /** Wat de droogfilm neerzet, voor de samenvatting in het paneel. */
   const [wsPlan, setWsPlan] = useState<{ drogers: number; ventilatoren: number; pomp: boolean } | null>(null);
   const [stap, setStap] = useState(0);
-  // Marketing › Conversies in Vernast: de werfsimulator is de ingang van de huurflow
-  // ("Bouwdroger huren — droogsimulator"). De waterschadesimulator eindigt op een
-  // aanvraag, niet op een boeking, en telt hier niet mee.
-  useFunnelMeting({ step: stap, stepKey: FUNNEL_STAPPEN[stap], flow: "simulator", enabled: soort === "werf" });
   const [actief, setActief] = useState(0);
   /*
     De postcode van de werf, vóór elke andere vraag. Ze verandert het pakket
@@ -428,6 +424,23 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
     [wat, s.size, s.pd, s.cd, s.fase, s.verwarmt, woning, lagen, sleutelPlan],
   );
   const aantalToestellen = resultaat ? resultaat.items.reduce((n, it) => n + it.q, 0) : 0;
+  /*
+    Marketing › Conversies in Vernast: de werfsimulator is de ingang van de huurflow
+    ("Bouwdroger huren — droogsimulator"). De waterschadesimulator eindigt op een
+    aanvraag, niet op een boeking, en telt hier niet mee. Het startscherm is stap 0 en de
+    postcode een eigen stap (zie `simulatorStap`); bij het droogplan gaan de antwoorden en
+    de prijs mee, zodat Vernast per bezoeker ziet wat hij koos.
+  */
+  const funnelStap = simulatorStap(gestart, stap, vraagPc);
+  useFunnelMeting({
+    step: funnelStap?.index ?? null,
+    stepKey: funnelStap?.key,
+    flow: "simulator",
+    enabled: soort === "werf",
+    detail: resultaat && funnelStap?.index === 6
+      ? simulatorDetail({ woning: s.woning, verdiepingen: s.verdiepingen, fase: s.fase, wat, size: s.size, weken: resultaat.weken, prijs: resultaat.prijs })
+      : null,
+  });
   const plaatsingen = useMemo(
     () => (resultaat && stap === 4 ? plaatsToestellen(resultaat.items, kamers, plan.trappen) : []),
     [resultaat, kamers, plan.trappen, stap],
@@ -1027,6 +1040,10 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
               <p className="ds-pc-slot">
                 <svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2" /><path d="M7 9V6.5a3 3 0 0 1 6 0V9" /></svg>
                 {t.pcGeenVerplichting}
+              </p>
+              {/* Het contact gaat naar Vernast en hangt aan deze sessie (08-12-2026): dat staat er dus ook. */}
+              <p className="ds-pc-bewaren">
+                {t.pcBewaren} <Link to={lp("/privacy")}>{t.pcPrivacyLink}</Link>
               </p>
             </div>
             )}

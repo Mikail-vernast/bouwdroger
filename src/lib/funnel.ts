@@ -8,7 +8,7 @@
  * deze site doet nu hetzelfde, via `api/funnel.ts` en de poort
  * `bouwdroger-availability` (`action: "funnel"`), met het secret dat er al is.
  *
- * Eén sessie loopt over drie pagina's: calculator of simulator → pakket → boeking. Elke pagina
+ * Eén sessie loopt over drie pagina's: simulator → pakket → boeking. Elke pagina
  * stuurt een `view` (de database telt die één keer per sessie), zodat wie
  * rechtstreeks op /verhuur/boeking landt ook als bezoeker telt en de ratio nooit
  * boven 100% uitkomt.
@@ -25,39 +25,132 @@ export const CALCULATOR_CONVERSION_ID = "a8354178-b784-43e9-b275-b594b3c1e085";
  */
 export const SIMULATOR_CONVERSION_ID = "ded6ebf9-19b7-4077-962f-7bc6c37559be";
 
+/**
+ * `marketing_conversions.id` van "Bouwdroger huren — rechtstreeks" (08-12-2026): wie de pakket-
+ * of boekingspagina opent zonder eerst de simulator (een oude link, een advertentie, een
+ * gedeelde URL). Die sessies vielen terug op de calculator, die sinds 08-12-2026 niet meer
+ * bestaat, en vervuilden daar de trechter.
+ */
+export const RECHTSTREEKS_CONVERSION_ID = "5c0f9a3e-6d1b-4c8e-9a52-3f7d2b8e1c40";
+
 /** Langs welke ingang de sessie de huurflow begon; bepaalt de conversie. */
-export type FunnelFlow = "calculator" | "simulator";
+export type FunnelFlow = "calculator" | "simulator" | "rechtstreeks";
 
 export function conversionIdFor(flow: unknown): string {
-  return flow === "simulator" ? SIMULATOR_CONVERSION_ID : CALCULATOR_CONVERSION_ID;
+  if (flow === "simulator") return SIMULATOR_CONVERSION_ID;
+  if (flow === "calculator") return CALCULATOR_CONVERSION_ID;
+  return RECHTSTREEKS_CONVERSION_ID;
 }
 
-export type FunnelEventType = "view" | "step" | "submit";
+/** `ping` zegt alleen "nog hier" (tabblad verborgen): zo krijgt ook de laatste stap een duur. */
+export type FunnelEventType = "view" | "step" | "submit" | "ping";
 
 /**
- * Stapnummers over de hele flow. 0–4 zijn de vragen van de calculator (zie
- * `sequence()` in de op 08-12-2026 verwijderde VerhuurCalculatorPage), daarna de pagina's die volgen. Een
- * vast nummer per stap, ook als de calculator er een overslaat: zo vergelijkt de
- * trechter dezelfde stap over alle bezoekers.
+ * Stapnummers over de hele flow, in de volgorde waarin de bezoeker ze ziet (08-12-2026).
+ *
+ * Tot dan liepen de nummers niet gelijk met de flow: het startscherm telde als "Woning", de
+ * postcode werd niet gemeten, en de boeking stuurde 13 → 14 → 12 → 15 omdat haar delen van
+ * volgorde wisselden terwijl hun nummer bleef. De Vernast-trechter sorteert op nummer en telt
+ * "bereikt" als "minstens zo ver", dus wie bij Extra's (12) zat, telde als gestopt vóór de
+ * Datum (13) die hij al gehad had. Vernast negeert de oude nummers sinds de meetdatum
+ * (`marketing_conversions.measure_from`); een nummer betekent vanaf dan altijd deze stap.
  */
-export const FUNNEL_STEP_PAKKET = 10;
+export const FUNNEL_STAPPEN = [
+  "Startscherm", "Woning", "Verdiepingen", "Bouwfase", "Materiaal", "Postcode", "Droogplan",
+  "Pakket", "Datum", "Gegevens", "Extra's", "Betaling",
+] as const;
+
+export interface FunnelStap {
+  index: number;
+  key: string;
+}
+
+function stap(index: number): FunnelStap {
+  return { index, key: FUNNEL_STAPPEN[index] };
+}
+
+export const FUNNEL_STEP_PAKKET = 7;
 
 /**
- * Boekingsstap 1–4 (extra's … betaling) → 12–15. De bevestiging is de submit.
- *
- * De dekking had tot 04-12-2026 een eigen eerste stap en droeg index 11. Ze
- * staat nu boven de extra's in dezelfde stap, maar de indexen schuiven bewust
- * niet op: 12 blijft in Vernast "Extra's" betekenen, zodat de trechter van
- * vóór en ná de samenvoeging vergelijkbaar blijft. 11 wordt niet meer
- * verstuurd.
- *
- * Hetzelfde met de datum (13): die staat sinds 04-12-2026 bovenaan de
- * extra's-stap, dus 13 wordt ook niet meer verstuurd en Gegevens blijft 14.
+ * De stap van de simulator. `gestart` = het startscherm is voorbij, `stap` = 0–4
+ * (woning … droogplan), `vraagPc` = het postcodescherm dat binnen stap 3 vóór het droogplan staat.
  */
-export const BOEKING_STEP_KEYS = ["Extra's", "Datum", "Gegevens", "Betaling"] as const;
-export function boekingStep(step: number): { index: number; key: string } | null {
-  const key = BOEKING_STEP_KEYS[step - 1];
-  return key ? { index: 11 + step, key } : null;
+export function simulatorStap(gestart: boolean, simStap: number, vraagPc: boolean): FunnelStap | null {
+  if (!gestart) return stap(0);
+  if (simStap === 3 && vraagPc) return stap(5);
+  if (simStap >= 0 && simStap <= 3) return stap(simStap + 1);
+  if (simStap === 4) return stap(6);
+  return null;
+}
+
+/** De delen van de boeking, in de volgorde waarin ze voorbijkomen. */
+export type BoekingDeel = "datum" | "gegevens" | "extras" | "betaling";
+const BOEKING_INDEX: Record<BoekingDeel, number> = { datum: 8, gegevens: 9, extras: 10, betaling: 11 };
+
+export function boekingStap(deel: BoekingDeel): FunnelStap {
+  return stap(BOEKING_INDEX[deel]);
+}
+
+/**
+ * Wat de bezoeker bij een stap koos, voor het detail per bezoeker in Vernast: korte labels en
+ * het bedrag van het pakket. Klein gehouden; de database weigert alles boven 2000 tekens.
+ */
+export interface FunnelDetail {
+  chips?: string[];
+  amount?: number;
+}
+
+const WONING_NL: Record<string, string> = {
+  rijwoning: "Rijwoning", halfopen: "Halfopen woning", open: "Vrijstaande woning", appartement: "Appartement",
+};
+const FASE_NL: Record<string, string> = {
+  ruwbouw: "Ruwbouw", ramen: "Ramen erin", chape: "Chape gegoten", gepleisterd: "Gepleisterd",
+  tegels: "Tegels gelegd", afgewerkt: "Afgewerkt",
+};
+const WAT_NL: Record<string, string> = {
+  pleister: "Pleisterwerk", chape: "Chape", beide: "Pleister + chape", waterschade: "Waterschade",
+};
+
+/** Het detail van het droogplan: de antwoorden van de simulator in het Nederlands (Vernast is NL). */
+export function simulatorDetail(a: {
+  woning: string | null; verdiepingen: number; fase: string | null; wat: string | null;
+  size: string; weken: number; prijs: number;
+}): FunnelDetail {
+  const chips = [
+    a.woning ? WONING_NL[a.woning] ?? a.woning : null,
+    `${a.verdiepingen} ${a.verdiepingen === 1 ? "bouwlaag" : "bouwlagen"}`,
+    a.fase ? FASE_NL[a.fase] ?? a.fase : null,
+    a.wat ? WAT_NL[a.wat] ?? a.wat : null,
+    a.size === "custom" ? "Op maat" : `${a.size} m²`,
+    `${a.weken} ${a.weken === 1 ? "week" : "weken"}`,
+  ].filter((c): c is string => Boolean(c));
+  return { chips, amount: Math.round(a.prijs) };
+}
+
+/** Het detail van de pakketpagina. */
+export function pakketDetail(a: { size: string; wat: string; weken: number; prijs: number }): FunnelDetail {
+  return {
+    chips: [
+      a.size === "custom" ? "Pakket op maat" : `Pakket ${a.size} m²`,
+      WAT_NL[a.wat] ?? a.wat,
+      `${a.weken} ${a.weken === 1 ? "week" : "weken"}`,
+    ],
+    amount: Math.round(a.prijs),
+  };
+}
+
+/** Externe input: alleen wat op een detail lijkt, en ingekort. */
+export function cleanDetail(value: unknown): FunnelDetail | null {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return null;
+  const v = value as Record<string, unknown>;
+  const chips = Array.isArray(v.chips)
+    ? v.chips.filter((c): c is string => typeof c === "string" && c.trim() !== "").slice(0, 10).map((c) => c.slice(0, 60))
+    : [];
+  const amount = typeof v.amount === "number" && Number.isFinite(v.amount) && v.amount >= 0 && v.amount < 1_000_000
+    ? Math.round(v.amount * 100) / 100
+    : null;
+  if (!chips.length && amount === null) return null;
+  return { ...(chips.length ? { chips } : {}), ...(amount !== null ? { amount } : {}) };
 }
 
 export interface FunnelEvent {
@@ -76,6 +169,55 @@ export interface FunnelEvent {
   /** Klik-ID van de advertentie waarmee het bezoek binnenkwam (zie `readClickIds`). */
   gclid?: string | null;
   fbclid?: string | null;
+  detail?: FunnelDetail | null;
+  /** Het contact van het startscherm van de simulator (zie contactVooraf.ts). */
+  contact_email?: string | null;
+  contact_phone?: string | null;
+}
+
+/** Wat de server zelf over de bezoeker weet (Cloudflare `request.cf` en headers). */
+export interface VisitorInfo {
+  ip: string | null;
+  country: string | null;
+  region: string | null;
+  city: string | null;
+  postal_code: string | null;
+  isp: string | null;
+  user_agent: string | null;
+  language: string | null;
+}
+
+/** Browser en besturingssysteem in gewone taal, uit de user agent. Grof, en dat volstaat. */
+export function browserOs(ua: string | null): { browser: string | null; os: string | null } {
+  if (!ua) return { browser: null, os: null };
+  const os = /iPhone|iPad|iPod/.test(ua) ? "iOS"
+    : /Android/.test(ua) ? "Android"
+    : /Windows/.test(ua) ? "Windows"
+    : /Mac OS X|Macintosh/.test(ua) ? "macOS"
+    : /CrOS/.test(ua) ? "ChromeOS"
+    : /Linux/.test(ua) ? "Linux"
+    : null;
+  const browser = /Edg\//.test(ua) ? "Edge"
+    : /OPR\/|Opera/.test(ua) ? "Opera"
+    : /SamsungBrowser/.test(ua) ? "Samsung Internet"
+    : /FBAN|FBAV|FB_IAB/.test(ua) ? "Facebook-app"
+    : /Instagram/.test(ua) ? "Instagram-app"
+    : /CriOS|Chrome\//.test(ua) ? "Chrome"
+    : /FxiOS|Firefox\//.test(ua) ? "Firefox"
+    : /Safari\//.test(ua) ? "Safari"
+    : null;
+  return { browser, os };
+}
+
+const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
+const PHONE = /^[+\d\s()./-]{6,30}$/;
+
+function contactEmail(value: unknown): string | null {
+  return typeof value === "string" && value.length <= 200 && EMAIL.test(value.trim()) ? value.trim() : null;
+}
+
+function contactPhone(value: unknown): string | null {
+  return typeof value === "string" && PHONE.test(value.trim()) && /\d{6}/.test(value.replace(/\D/g, "")) ? value.trim() : null;
 }
 
 /**
@@ -140,7 +282,7 @@ export function cleanUrl(value: unknown, keepUtm: boolean): string | null {
  * klopt. Externe input: alles wordt hier genarrowd en ingekort, de RPC kort
  * daarna nog eens zelf in.
  */
-export function funnelArgs(body: unknown): Record<string, unknown> | null {
+export function funnelArgs(body: unknown, visitor?: VisitorInfo): Record<string, unknown> | null {
   if (typeof body !== "object" || body === null || Array.isArray(body)) return null;
   const b = body as Record<string, unknown>;
 
@@ -148,7 +290,7 @@ export function funnelArgs(body: unknown): Record<string, unknown> | null {
   if (!SESSION_ID.test(session)) return null;
 
   const type = b.event_type;
-  if (type !== "view" && type !== "step" && type !== "submit") return null;
+  if (type !== "view" && type !== "step" && type !== "submit" && type !== "ping") return null;
 
   let step = -1;
   if (type === "step") {
@@ -173,5 +315,25 @@ export function funnelArgs(body: unknown): Record<string, unknown> | null {
     p_device_type: device,
     p_gclid: clickId(b.gclid),
     p_fbclid: clickId(b.fbclid),
+    p_detail: type === "step" ? cleanDetail(b.detail) : null,
+    p_contact_email: contactEmail(b.contact_email),
+    p_contact_phone: contactPhone(b.contact_phone),
+    ...(visitor ? visitorArgs(visitor) : {}),
+  };
+}
+
+function visitorArgs(v: VisitorInfo): Record<string, unknown> {
+  const { browser, os } = browserOs(v.user_agent);
+  return {
+    p_ip: v.ip && v.ip !== "onbekend" ? v.ip.slice(0, 64) : null,
+    p_country: text(v.country, 2),
+    p_region: text(v.region, 80),
+    p_city: text(v.city, 80),
+    p_postal_code: text(v.postal_code, 12),
+    p_isp: text(v.isp, 120),
+    p_user_agent: text(v.user_agent, 400),
+    p_browser: browser,
+    p_os: os,
+    p_language: text(v.language, 20),
   };
 }
