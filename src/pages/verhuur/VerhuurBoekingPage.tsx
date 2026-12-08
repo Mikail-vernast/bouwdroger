@@ -22,7 +22,6 @@ import {
   TruckIcon,
   CheckIcon,
   CrossIcon,
-  DropIcon,
   PulseIcon,
   ReportIcon,
   WarnIcon,
@@ -95,6 +94,7 @@ import { useFunnelMeting } from "@/hooks/useFunnelMeting";
 */
 const EXTRA_FOTO: Record<string, string> = {
   stroom: "/vernast/werfstroomkast-thumb.webp",
+  rapport: "/vernast/vochtrapport-thumb.webp",
 };
 const EXTRA_INFO: Record<string, { sleutel: "rapport" | "stroom"; foto: string }> = {
   rapport: { sleutel: "rapport", foto: "/vernast/vochtrapport-ipad-vernast-v4.webp" },
@@ -2308,8 +2308,8 @@ const VerhuurBoekingPage = () => {
                 {/* Geen inleiding meer (05-12-2026): de rij "Vochtmeting voor & na · inbegrepen" eronder zegt het al. */}
 
                 <div className="inc-row">
-                  <span className="exi">
-                    <DropIcon />
+                  <span className="exi foto">
+                    <img src="/vernast/vochtmeting-thumb.webp" alt="" loading="lazy" decoding="async" />
                   </span>
                   <span className="ext">
                     <b className="ext-naam">
