@@ -17,6 +17,7 @@ import { isReference } from "../src/lib/booking.js";
 import { clientIp, gate, tooManyRequests } from "../src/lib/rateLimit.js";
 import { deviceLineLabel, parseDeviceLines } from "../src/lib/verhuur.js";
 import { deliverOrder } from "../src/lib/vernastOrder.js";
+import { sluitQrNaStripe } from "../src/lib/bancontactAfhandeling.js";
 
 /** Stripe-sessie-ID's zijn `cs_` gevolgd door alfanumerieke tekens. */
 const SESSION_ID = /^cs_[A-Za-z0-9_]{1,255}$/;
@@ -131,6 +132,8 @@ export async function GET(request: Request): Promise<Response> {
       alsnog opnieuw aan.
     */
     if (paid) await deliverOrder(stripe, session, "terugkeer");
+    // Paid with Stripe: the KBC QR that stood above the form must not be payable any more.
+    if (paid) await sluitQrNaStripe(reference, session.id);
 
     // De bestelling zelf hoort alleen bij een betaalde sessie: een afgebroken
     // poging heeft niets om te tonen, en de pagina stuurt die bezoeker terug

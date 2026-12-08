@@ -21,6 +21,9 @@ import { bereidBoekingVoor, HOLD_MINUTES, json, trim } from "../src/lib/boekingA
 import { releaseSession } from "../src/lib/checkoutSession.js";
 import { clientIp } from "../src/lib/rateLimit.js";
 import { packageTitle } from "../src/lib/verhuur.js";
+import { bancontactApi, bancontactOmgeving } from "../src/lib/bancontactPro.js";
+import { heeftOpslag } from "../src/lib/bancontactOpslag.js";
+import { startBancontact } from "../src/lib/bancontactStart.js";
 
 /**
  * Label waarmee Stripe deze integratie in het dashboard groepeert, zodat de
@@ -55,6 +58,8 @@ export async function POST(request: Request): Promise<Response> {
   const stripe = new Stripe(key);
   const gevraagd = new URL(request.url).searchParams.get("methode");
   const methode = gevraagd === "bancontact" || gevraagd === "card" ? gevraagd : null;
+  // `?qr=1`: computer checkout with the KBC Bancontact QR on the same page.
+  const metQr = new URL(request.url).searchParams.get("qr") === "1";
 
   /*
     Validatie, prijs, beschikbaarheid en metadata: gedeeld met de Bancontact-weg
@@ -70,7 +75,8 @@ export async function POST(request: Request): Promise<Response> {
   const { taal, email, reference, origin, query, config, options, summary, period, lines, metadata, refused } = boeking;
 
   try {
-    const session = await stripe.checkout.sessions.create({
+    const omgeving = metQr && heeftOpslag() ? bancontactOmgeving(new URL(request.url).hostname) : null;
+    const maakSessie = (zonderBancontact: boolean) => stripe.checkout.sessions.create({
       mode: "payment",
       /*
         Elements in plaats van het ingebedde formulier van Stripe. Beide draaien
@@ -152,7 +158,42 @@ export async function POST(request: Request): Promise<Response> {
         loopt gelijk met de hold hieronder, zodat er maar één vervaltermijn is.
       */
       expires_at: Math.floor(Date.now() / 1000) + HOLD_MINUTES * 60,
+      /*
+        With the KBC QR on the page, Bancontact is already covered: listing it a
+        second time in the Stripe tabs only confuses the customer.
+      */
+      ...(zonderBancontact ? { excluded_payment_method_types: ["bancontact" as const] } : {}),
     });
+
+    /*
+      Computer checkout (08-12-2026): the KBC Bancontact QR above the Stripe
+      form, on one page, without asking the customer to choose first. Same
+      reference, one hold: the Stripe hold covers the devices, and the
+      Bancontact booking remembers this session so it is expired before a
+      Bancontact payment is acknowledged.
+
+      The session leaves Bancontact out only while the QR stands next to it. If
+      the QR fails to start, that session is expired and replaced by a normal
+      one, so Bancontact is never missing from the page.
+    */
+    let session = await maakSessie(Boolean(omgeving));
+    let qr: { qrcode: string; token: string; cents: number; geldigTot: number } | null = null;
+    if (omgeving) {
+      const gestart = await startBancontact(omgeving, boeking, { stripeSessionId: session.id });
+      if ("reden" in gestart || !gestart.betaling.qrcode) {
+        console.error(`[checkout] QR voor ${reference} niet gestart: ${"reden" in gestart ? gestart.reden : "geen qrcode"}`);
+        if (!("reden" in gestart)) await bancontactApi(omgeving).annuleer(gestart.betaling.paymentId);
+        await stripe.checkout.sessions.expire(session.id).catch(() => undefined);
+        session = await maakSessie(false);
+      } else {
+        qr = {
+          qrcode: gestart.betaling.qrcode,
+          token: gestart.token,
+          cents: gestart.cents,
+          geldigTot: Date.now() + HOLD_MINUTES * 60_000,
+        };
+      }
+    }
 
     /*
       Vanaf hier liggen de toestellen apart tot de betaling rond is of de sessie
@@ -180,6 +221,7 @@ export async function POST(request: Request): Promise<Response> {
       sessionId: session.id,
       publishableKey,
       reference,
+      qr,
     });
   } catch (error: unknown) {
     /*

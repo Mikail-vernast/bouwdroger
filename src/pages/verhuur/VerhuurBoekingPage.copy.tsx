@@ -170,6 +170,17 @@ export interface BoekingTeksten {
   bcGeldigTot: (uur: string) => string;
   bcVerlopen: string;
   bcWacht: string;
+  /** Computer checkout (08-12-2026): the KBC QR above the Stripe form. */
+  qrKop: string;
+  qrOf: string;
+  /** One sentence next to the QR, instead of three numbered steps. */
+  qrUitleg: string;
+  /** Title of the payment step: the amount itself. */
+  betaalTitel: (bedrag: string) => string;
+  /** Under "Vandaag te betalen" when only the deposit is paid now. */
+  restBijLevering: (bedrag: string) => ReactNode;
+  qrVerlopen: string;
+  qrBetaald: string;
   bcTest: string;
   bcQrAlt: string;
   bcKaartKop: string;
@@ -189,6 +200,13 @@ export interface BoekingTeksten {
   mOverschrijving: string;
   mOverschrijvingSub: string;
   mOverschrijvingNoot: string;
+  /** Variant A (08-12-2026): label, voetregels en wat de klant bij overschrijving krijgt. */
+  mSnelst: string;
+  mOnlineNoot: string;
+  mOverschrijvingNee: string;
+  mOvRekening: string;
+  mOvMededeling: string;
+  mOvQr: string;
   knopBancontact: string;
   knopOverschrijven: string;
   ovBezig: string;
@@ -557,6 +575,13 @@ const nl: BoekingTeksten = {
   bcGeldigTot: (uur) => `Toestellen gereserveerd tot ${uur}`,
   bcVerlopen: "De reservatie is verlopen. Ga terug en start de betaling opnieuw.",
   bcWacht: "Wachten op uw betaling",
+  qrKop: "Scan met uw gsm",
+  qrOf: "of betaal op deze computer",
+  qrUitleg: "Open de Bancontact-app of de app van uw bank, scan de code en bevestig. Deze pagina gaat vanzelf verder.",
+  betaalTitel: (bedrag) => `Betaal ${bedrag}`,
+  restBijLevering: (bedrag) => <>Rest <b>{bedrag}</b> bij levering</>,
+  qrVerlopen: "Deze code is verlopen. Betaal hieronder op deze computer.",
+  qrBetaald: "Betaald via Bancontact. We bevestigen uw boeking.",
   bcTest: "Testomgeving: scan met de Bancontact-test-app, er wordt geen echt geld afgeschreven.",
   bcQrAlt: "Bancontact-betaalcode",
   bcKaartKop: "Liever op deze computer betalen?",
@@ -570,10 +595,16 @@ const nl: BoekingTeksten = {
   ovTeSnel: "Voor een levering binnen 3 werkdagen is een overschrijving te traag.",
   mKop: "Hoe betaalt u?",
   mOnline: "Online betalen",
-  mOnlineSub: "Met uw Bancontact-kaart, Visa of Mastercard. Uw boeking ligt meteen vast.",
+  mOnlineSub: "Met de Bancontact-app, uw bankkaart, Visa of Mastercard.",
   mOverschrijving: "Overschrijving",
-  mOverschrijvingSub: "Vanuit uw bank. Rekeningnummer, mededeling en QR-code op het scherm en per mail.",
-  mOverschrijvingNoot: "Bevestigd zodra het geld binnen is",
+  mOverschrijvingSub: "Vanuit uw eigen bank. U krijgt alles op het scherm en per mail.",
+  mOverschrijvingNoot: "Bevestigd zodra uw betaling binnen is",
+  mSnelst: "Snelst",
+  mOnlineNoot: "Uw levering ligt meteen vast",
+  mOverschrijvingNee: "Kan niet: uw levering is binnen 3 werkdagen",
+  mOvRekening: "Rekeningnummer",
+  mOvMededeling: "Mededeling",
+  mOvQr: "QR-code",
   knopBancontact: "Betaal met Bancontact",
   knopOverschrijven: "Boeken, ik schrijf over",
   ovBezig: "Even geduld…",
@@ -935,6 +966,13 @@ const fr: BoekingTeksten = {
   bcGeldigTot: (uur) => `Appareils réservés jusqu'à ${uur}`,
   bcVerlopen: "La réservation a expiré. Revenez en arrière et relancez le paiement.",
   bcWacht: "En attente de votre paiement",
+  qrKop: "Scannez avec votre smartphone",
+  qrOf: "ou payez sur cet ordinateur",
+  qrUitleg: "Ouvrez l'app Bancontact ou celle de votre banque, scannez le code et confirmez. Cette page continue automatiquement.",
+  betaalTitel: (bedrag) => `Payer ${bedrag}`,
+  restBijLevering: (bedrag) => <>Solde <b>{bedrag}</b> à la livraison</>,
+  qrVerlopen: "Ce code a expiré. Payez ci-dessous sur cet ordinateur.",
+  qrBetaald: "Payé via Bancontact. Nous confirmons votre réservation.",
   bcTest: "Environnement de test : scannez avec l'app de test Bancontact, aucun argent réel n'est débité.",
   bcQrAlt: "Code de paiement Bancontact",
   bcKaartKop: "Vous préférez payer sur cet ordinateur ?",
@@ -948,10 +986,16 @@ const fr: BoekingTeksten = {
   ovTeSnel: "Pour une livraison dans les 3 jours ouvrables, un virement est trop lent.",
   mKop: "Comment payez-vous ?",
   mOnline: "Payer en ligne",
-  mOnlineSub: "Avec votre carte Bancontact, Visa ou Mastercard. Votre réservation est confirmée immédiatement.",
+  mOnlineSub: "Avec l'app Bancontact, votre carte bancaire, Visa ou Mastercard.",
   mOverschrijving: "Virement",
-  mOverschrijvingSub: "Depuis votre banque. Numéro de compte, communication et code QR à l'écran et par e-mail.",
-  mOverschrijvingNoot: "Confirmé dès réception du paiement",
+  mOverschrijvingSub: "Depuis votre propre banque. Vous recevez tout à l'écran et par e-mail.",
+  mOverschrijvingNoot: "Confirmé dès réception de votre paiement",
+  mSnelst: "Le plus rapide",
+  mOnlineNoot: "Votre livraison est confirmée immédiatement",
+  mOverschrijvingNee: "Impossible : votre livraison a lieu dans les 3 jours ouvrables",
+  mOvRekening: "Numéro de compte",
+  mOvMededeling: "Communication",
+  mOvQr: "Code QR",
   knopBancontact: "Payer avec Bancontact",
   knopOverschrijven: "Réserver, je fais un virement",
   ovBezig: "Un instant…",
@@ -1311,6 +1355,13 @@ const en: BoekingTeksten = {
   bcGeldigTot: (uur) => `Equipment reserved until ${uur}`,
   bcVerlopen: "The reservation has expired. Go back and start the payment again.",
   bcWacht: "Waiting for your payment",
+  qrKop: "Scan with your phone",
+  qrOf: "or pay on this computer",
+  qrUitleg: "Open the Bancontact app or your banking app, scan the code and confirm. This page continues by itself.",
+  betaalTitel: (bedrag) => `Pay ${bedrag}`,
+  restBijLevering: (bedrag) => <>Remaining <b>{bedrag}</b> on delivery</>,
+  qrVerlopen: "This code has expired. Pay below on this computer.",
+  qrBetaald: "Paid via Bancontact. We are confirming your booking.",
   bcTest: "Test environment: scan with the Bancontact test app, no real money is charged.",
   bcQrAlt: "Bancontact payment code",
   bcKaartKop: "Rather pay on this computer?",
@@ -1324,10 +1375,16 @@ const en: BoekingTeksten = {
   ovTeSnel: "For a delivery within 3 working days a bank transfer is too slow.",
   mKop: "How would you like to pay?",
   mOnline: "Pay online",
-  mOnlineSub: "With your Bancontact card, Visa or Mastercard. Your booking is confirmed right away.",
+  mOnlineSub: "With the Bancontact app, your bank card, Visa or Mastercard.",
   mOverschrijving: "Bank transfer",
-  mOverschrijvingSub: "From your bank. Account number, reference and QR code on screen and by email.",
-  mOverschrijvingNoot: "Confirmed once the payment arrives",
+  mOverschrijvingSub: "From your own bank. You get everything on screen and by email.",
+  mOverschrijvingNoot: "Confirmed once your payment arrives",
+  mSnelst: "Fastest",
+  mOnlineNoot: "Your delivery is confirmed right away",
+  mOverschrijvingNee: "Not possible: your delivery is within 3 working days",
+  mOvRekening: "Account number",
+  mOvMededeling: "Reference",
+  mOvQr: "QR code",
   knopBancontact: "Pay with Bancontact",
   knopOverschrijven: "Book, I will pay by transfer",
   ovBezig: "One moment…",

@@ -117,6 +117,8 @@ export async function leverBancontactAf(reference: string, paymentId: string, be
     await bewaarBoeking(b);
     // De order neemt de toestellen over; de hold zou ze anders dubbel tellen.
     logAvailabilityFailure(`release ${holdId(reference)}`, await releaseHold(holdId(reference)));
+    // Computer checkout: the hold sat on the Stripe session under the QR.
+    if (b.stripeSessionId) logAvailabilityFailure(`release ${b.stripeSessionId}`, await releaseHold(b.stripeSessionId));
     if (meld) await notifyNewOrder({ payload, pickup: false, orderUrl: b.orderUrl });
     if (mail) await stuurBevestiging(b, payload);
     return true;

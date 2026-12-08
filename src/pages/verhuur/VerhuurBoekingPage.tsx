@@ -1,18 +1,18 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { CreditCard, Landmark } from "lucide-react";
 import { createPortal } from "react-dom";
 import { Link, useSearchParams } from "react-router-dom";
 import { CheckoutElementsProvider } from "@stripe/react-stripe-js/checkout";
 import type { Stripe as StripeJs } from "@stripe/stripe-js";
 import PageMeta from "@/components/PageMeta";
 import BancontactPaneel from "@/components/verhuur/BancontactPaneel";
+import BetaalQr, { type QrPaneel } from "@/components/verhuur/BetaalQr";
 import OverschrijvingPaneel, { type OverschrijvingGegevens } from "@/components/verhuur/OverschrijvingPaneel";
 import { overschrijvingMogelijk } from "@/lib/overschrijvingDatum";
 import BoekingBetaalformulier from "@/components/verhuur/BoekingBetaalformulier";
 import LeverplaatsZoeker from "@/components/verhuur/LeverplaatsZoeker";
 import LeverKalender from "@/components/verhuur/LeverKalender";
 import OptieInfo from "@/components/verhuur/OptieInfo";
-import { STRIPE_APPEARANCE } from "@/lib/stripeAppearance";
+import { STRIPE_APPEARANCE, STRIPE_FONTS } from "@/lib/stripeAppearance";
 import { isValidEmail, isValidPhone, maskBedrijf, maskBtw, maskEmail, maskName, maskPhone, maskStreet } from "@/lib/inputMask";
 import { controleerEmail, nepEmail, type MailOordeel } from "@/lib/emailControle";
 import {
@@ -1093,7 +1093,12 @@ const VerhuurBoekingPage = () => {
     Stripe (Bancontact-kaart met QR of kaartnummer, Visa, Mastercard) of
     overschrijving.
   */
-  const [methode, setMethode] = useState<"online" | "overschrijving">("online");
+  const [methode] = useState<"online" | "overschrijving">("online");
+  /**
+   * Computer checkout (08-12-2026): the KBC Bancontact QR above the Stripe form.
+   * No choice beforehand; whichever is paid first wins (see `api/checkout.ts`).
+   */
+  const [qrPaneel, setQrPaneel] = useState<QrPaneel | null>(null);
   // Pas na het laden: de pagina wordt vooraf gerenderd, zonder `window`.
   const [gsm, setGsm] = useState(false);
   useEffect(() => {
@@ -1202,6 +1207,53 @@ const VerhuurBoekingPage = () => {
     // Zie het Stripe-effect hierboven: `t` hoort bij de URL.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [bcToken]);
+
+  /*
+    Computer checkout: while the payment step shows the KBC QR, ask every two
+    seconds whether it was scanned and paid. Paid with Stripe instead? Then the
+    page leaves this step and the server cancels the QR.
+  */
+  const qrToken = step === STEP_PAY && qrPaneel?.status === "wacht" ? qrPaneel.token : null;
+  useEffect(() => {
+    if (!qrToken) return;
+    let active = true;
+    let timer = 0;
+    const vraag = () => {
+      fetch(`/api/bancontact-status?t=${encodeURIComponent(qrToken)}`)
+        .then(async (r) => {
+          if (!active) return;
+          if (r.status === 404) {
+            setQrPaneel(null);
+            return;
+          }
+          const data = (await r.json().catch(() => ({}))) as { status?: string; reference?: string; order?: OrderSummary };
+          if (!active) return;
+          if (data.status === "betaald" && data.reference) {
+            setQrPaneel((prev) => (prev ? { ...prev, status: "betaald" } : prev));
+            setReference(data.reference);
+            setOrdered(data.order ?? null);
+            trackSubmit();
+            sessionStorage.removeItem(STORAGE_KEY);
+            window.setTimeout(() => setStep(STEP_DONE), 900);
+            return;
+          }
+          if (data.status === "mislukt") {
+            setQrPaneel((prev) => (prev ? { ...prev, status: "verlopen" } : prev));
+            return;
+          }
+          timer = window.setTimeout(vraag, 2000);
+        })
+        .catch(() => {
+          if (active) timer = window.setTimeout(vraag, 4000);
+        });
+    };
+    timer = window.setTimeout(vraag, 2000);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [qrToken]);
 
   /**
    * Haalt `session_id` en `betaling` uit de adresbalk zodra we ze verwerkt
@@ -1360,7 +1412,9 @@ const VerhuurBoekingPage = () => {
 
     try {
       const response = await fetch(
-        metBancontact ? "/api/bancontact-checkout" : `/api/checkout${stripeMethode ? `?methode=${stripeMethode}` : ""}`,
+        metBancontact
+          ? "/api/bancontact-checkout"
+          : `/api/checkout${stripeMethode ? `?methode=${stripeMethode}` : bancontact && !gsm ? "?qr=1" : ""}`,
         {
         method: "POST",
         headers: { "content-type": "application/json" },
@@ -1387,6 +1441,8 @@ const VerhuurBoekingPage = () => {
         token?: string;
         cents?: number;
         geldigTot?: number;
+        /** Computer checkout: the KBC QR shown above the Stripe form. */
+        qr?: { qrcode: string; token: string; cents: number } | null;
       };
       /*
         Iemand is ons voor geweest tussen het kiezen van de datum en het klikken
@@ -1461,6 +1517,9 @@ const VerhuurBoekingPage = () => {
       // `locale`: de velden en foutmeldingen van het formulier in de taal van de pagina.
       setStripeJs(loadStripe(data.publishableKey, { locale: taal }));
       setSession({ id: data.sessionId, clientSecret: data.clientSecret, fingerprint });
+      setQrPaneel(
+        data.qr ? { qr: data.qr.qrcode, token: data.qr.token, cents: data.qr.cents, status: "wacht" } : null,
+      );
       // Meteen wegschrijven, niet pas bij een volgende poging: vanaf hier ligt er
       // een hold, en na de omweg langs Stripe is dit ID de enige weg om die weer
       // los te krijgen.
@@ -1580,6 +1639,15 @@ const VerhuurBoekingPage = () => {
    * een tweede reservatie op hetzelfde materieel te leggen.
    */
   const cancelPayment = () => {
+    // Back to the details: the QR must not stay payable while the customer changes things.
+    if (qrPaneel?.status === "wacht") {
+      void fetch(`/api/bancontact-checkout?t=${encodeURIComponent(qrPaneel.token)}`, { method: "DELETE" }).catch(
+        () => undefined,
+      );
+    }
+    setQrPaneel(null);
+    // A new attempt needs a new Stripe session (and a new QR).
+    setSession((prev) => (prev ? { ...prev, fingerprint: "" } : null));
     setDeel("betaling");
     goTo(STEP_OPTIONS);
   };
@@ -2431,50 +2499,6 @@ const VerhuurBoekingPage = () => {
                         )}
                       </button>
                     </div>
-                    {bancontact && !gsm && (
-                      <>
-                        <p className="bsub bmkop">{t.mKop}</p>
-                        <div className="mtiles" role="radiogroup" aria-label={t.mKop}>
-                          <button
-                            type="button"
-                            role="radio"
-                            aria-checked={methode === "online" || !overschrijvingMogelijk(startDate)}
-                            className={`mtile${methode === "online" || !overschrijvingMogelijk(startDate) ? " on" : ""}`}
-                            onClick={() => setMethode("online")}
-                          >
-                            <span className="mt-top">
-                              <span className="bradio" aria-hidden="true" />
-                              <CreditCard size={22} aria-hidden="true" />
-                            </span>
-                            <b>{t.mOnline}</b>
-                            <small>{t.mOnlineSub}</small>
-                            <span className="mt-logos" aria-hidden="true">
-                              <i className="bpill bc">Bancontact</i>
-                              <i className="bpill visa">VISA</i>
-                              <i className="bpill mc">Mastercard</i>
-                            </span>
-                          </button>
-                          <button
-                            type="button"
-                            role="radio"
-                            aria-checked={methode === "overschrijving" && overschrijvingMogelijk(startDate)}
-                            disabled={!overschrijvingMogelijk(startDate)}
-                            className={`mtile${methode === "overschrijving" && overschrijvingMogelijk(startDate) ? " on" : ""}`}
-                            onClick={() => setMethode("overschrijving")}
-                          >
-                            <span className="mt-top">
-                              <span className="bradio" aria-hidden="true" />
-                              <Landmark size={22} aria-hidden="true" />
-                            </span>
-                            <b>{t.mOverschrijving}</b>
-                            <small>{overschrijvingMogelijk(startDate) ? t.mOverschrijvingSub : t.ovTeSnel}</small>
-                            <span className="mt-logos">
-                              <span className="mt-note">{t.mOverschrijvingNoot}</span>
-                            </span>
-                          </button>
-                        </div>
-                      </>
-                    )}
                   </>
                 )}
 
@@ -2686,19 +2710,21 @@ const VerhuurBoekingPage = () => {
             {/* STAP 5 — betaling, formulier van Stripe binnen onze eigen pagina */}
             <div className={`pane${step === STEP_PAY ? " on" : ""}`}>
               <div className="blk">
+                {/* The amount is the title: no list of methods, the form shows them (08-12-2026). */}
                 <div className="blkh">
-                  <h2>{t.betaalKop}</h2>
+                  <h2>{t.betaalTitel(eur(summary.payableGross))}</h2>
                 </div>
-                <p className="bsub">{t.betaalSub(eur(summary.payableGross))}</p>
 
-                <div className="paybox">
+                {step === STEP_PAY && qrPaneel && <BetaalQr paneel={qrPaneel} test={bcTest} t={t} />}
+
+                <div className={`paybox${qrPaneel ? " paybox--qr" : ""}`}>
                   {step === STEP_PAY && session?.clientSecret && stripeJs && (
                     <CheckoutElementsProvider
                       key={session.clientSecret}
                       stripe={stripeJs}
                       options={{
                         clientSecret: session.clientSecret,
-                        elementsOptions: { appearance: STRIPE_APPEARANCE },
+                        elementsOptions: { appearance: STRIPE_APPEARANCE, fonts: STRIPE_FONTS },
                       }}
                     >
                       <BoekingBetaalformulier bedrag={eur(summary.payableGross)} />
@@ -2706,12 +2732,6 @@ const VerhuurBoekingPage = () => {
                   )}
                 </div>
 
-                <p className="paynote">
-                  <CheckIcon size={13} strokeWidth={3} />
-                  {/* De tekst hoort in één span: los in de flexbox wordt elk
-                      stukje een eigen kolom zodra de ruimte krap wordt. */}
-                  <span>{t.vastgelegd(start ? datumLang(start) : "", slot)}</span>
-                </p>
               </div>
               <div className="fnav">
                 <button className="btn btn-o" type="button" onClick={cancelPayment}>
@@ -3000,6 +3020,20 @@ const VerhuurBoekingPage = () => {
                     <span className="tlv">{eur(summary.grossTotal)}</span>
                   </div>
                   {/*
+                    On the payment step the amount that is charged now stands
+                    here too, so title, button and summary always agree. With a
+                    deposit that differs from the total (08-12-2026).
+                  */}
+                  {step === STEP_PAY && summary.payableGross < summary.grossTotal && (
+                    <>
+                      <div className="tl vandaag">
+                        <span className="tll">{t.vandaagTeBetalen}</span>
+                        <span className="tlv">{eur(summary.payableGross)}</span>
+                      </div>
+                      <div className="rest">{t.restBijLevering(eur(summary.grossTotal - summary.payableGross))}</div>
+                    </>
+                  )}
+                  {/*
                     Geen bedrag per week onder het totaal: een pakket huurt u
                     voor zijn vaste termijn, en een weekprijs naast het totaal
                     las als een tweede, lagere prijs.
@@ -3021,7 +3055,14 @@ const VerhuurBoekingPage = () => {
                 */}
                 {/* "Geen voorschot" stond hier naast een betaalstap die om
                     precies dat voorschot vraagt. */}
-                <div className="note">{t.noot}</div>
+                {step === STEP_PAY && start ? (
+                  <p className="sum-lever">
+                    <CheckIcon size={13} strokeWidth={3} />
+                    <span>{t.vastgelegd(datumLang(start), slot)}</span>
+                  </p>
+                ) : (
+                  <div className="note">{t.noot}</div>
+                )}
               </div>
             </div>
           </div>

@@ -17,13 +17,12 @@
  * Na betaling: order naar het portaal (sandbox als TEST), zie `src/lib/bancontactLevering.ts`.
  */
 import { holdForSession, logAvailabilityFailure } from "../src/lib/availability.js";
-import { toCents } from "../src/lib/booking.js";
-import { betaalPad, foutmelding } from "../src/lib/betaalTaal.js";
+import { foutmelding } from "../src/lib/betaalTaal.js";
 import { bereidBoekingVoor, HOLD_MINUTES, json } from "../src/lib/boekingAanvraag.js";
 import { annuleerVoorWissel } from "../src/lib/bancontactAfhandeling.js";
-import { bancontactApi, bancontactOmgeving, holdId, tekenToken, type BoekingSamenvatting } from "../src/lib/bancontactPro.js";
-import { bewaarBoeking, heeftOpslag } from "../src/lib/bancontactOpslag.js";
-import { deviceLineLabel } from "../src/lib/verhuur.js";
+import { bancontactOmgeving, holdId } from "../src/lib/bancontactPro.js";
+import { heeftOpslag } from "../src/lib/bancontactOpslag.js";
+import { startBancontact } from "../src/lib/bancontactStart.js";
 
 export async function GET(request: Request): Promise<Response> {
   const omgeving = bancontactOmgeving(new URL(request.url).hostname);
@@ -43,83 +42,17 @@ export async function POST(request: Request): Promise<Response> {
 
   const boeking = await bereidBoekingVoor(request, "checkout");
   if (boeking instanceof Response) return boeking;
-  const { taal, email, reference, origin, query, summary, period, lines, metadata, refused } = boeking;
-
-  const cents = toCents(summary.payableGross);
-  const samenvatting: BoekingSamenvatting = {
-    package: metadata.pakket,
-    devices: lines.map(deviceLineLabel),
-    deliveryDate: metadata.leverdatum,
-    deliverySlot: metadata.tijdslot,
-    rentalStart: period.start,
-    rentalEnd: period.end,
-    rentalDays: summary.days,
-    total: Number(metadata.totaal_incl_btw),
-    paid: Number(metadata.nu_betaald),
-    balance: Number(metadata.saldo_bij_levering),
-  };
-  // Langer geldig dan de hold: wie na een half uur terugkomt, moet nog horen of hij betaald heeft.
-  const token = await tekenToken({ r: reference, a: cents, e: Date.now() + 24 * 60 * 60_000, s: samenvatting }, omgeving.key);
-
-  const api = bancontactApi(omgeving);
-  let aangemaakt: Awaited<ReturnType<typeof api.maak>>;
-  try {
-    aangemaakt = await api.maak({
-      amount: cents,
-      currency: "EUR",
-      // `reference` (max 35) zien we terug in het portaal van Bancontact en in elke callback.
-      reference,
-      // Wat de klant in zijn app ziet (max 140).
-      description: `Vernast bouwdrogers ${reference}`,
-      callbackUrl: `${origin}/api/bancontact-callback?t=${encodeURIComponent(token)}`,
-      // Alleen de gehoste betaalpagina stuurt terug naar returnUrl (spec v3).
-      returnUrl: `${origin}${betaalPad("/verhuur/boeking", taal)}?${query}&bc=${encodeURIComponent(token)}`,
-    });
-  } catch (error: unknown) {
-    const message = error instanceof Error ? error.message : "onbekende fout";
-    console.error(`[bancontact-checkout] ${reference} niet aangemaakt: ${message}`);
-    return refused(
-      json({ error: foutmelding("Betaling kon niet gestart worden. Probeer het opnieuw of bel ons op 03 689 90 65.", taal) }, 502),
+  const gestart = await startBancontact(omgeving, boeking);
+  if ("reden" in gestart) {
+    console.error(`[bancontact-checkout] ${boeking.reference} niet gestart: ${gestart.reden}`);
+    return boeking.refused(
+      json({ error: foutmelding("Betaling kon niet gestart worden. Probeer het opnieuw of bel ons op 03 689 90 65.", boeking.taal) }, gestart.status),
       "stripe_fout",
-      `bancontact: ${message.slice(0, 180)}`,
+      gestart.reden.slice(0, 180),
     );
   }
-
-  const betaling = aangemaakt.betaling;
-  if (!aangemaakt.ok || !betaling?.checkout) {
-    console.error(`[bancontact-checkout] ${reference}: status ${aangemaakt.status}, geen betaalpagina`);
-    return refused(
-      json({ error: foutmelding("Betaling kon niet gestart worden. Probeer het opnieuw of bel ons op 03 689 90 65.", taal) }, 502),
-      "stripe_fout",
-      `bancontact http ${aangemaakt.status}`,
-    );
-  }
-
-  /*
-    De boeking bewaren vóór de klant kan betalen: de callback moet ze vinden om
-    er een order van te maken. Lukt dat niet, dan de betaling meteen annuleren —
-    een betaling die niemand kan afleveren hoort niet scanbaar te zijn.
-  */
-  try {
-    await bewaarBoeking({
-      reference,
-      paymentId: betaling.paymentId,
-      cents,
-      email,
-      metadata,
-      orderUrl: `${origin}${betaalPad("/verhuur/boeking", taal)}?${query}`,
-      createdAt: new Date().toISOString(),
-      test: omgeving.test,
-    });
-  } catch (error: unknown) {
-    console.error(`[bancontact-checkout] ${reference} niet bewaard: ${error instanceof Error ? error.message : error}`);
-    await api.annuleer(betaling.paymentId);
-    return refused(
-      json({ error: foutmelding("Betaling kon niet gestart worden. Probeer het opnieuw of bel ons op 03 689 90 65.", taal) }, 503),
-      "stripe_fout",
-      "bancontact: opslag",
-    );
-  }
+  const { betaling, token, cents } = gestart;
+  const { reference, summary, period, lines } = boeking;
 
   /*
     Zelfde hold als bij Stripe, met een eigen sleutel (`bc_<referentie>`), zodat

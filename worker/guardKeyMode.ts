@@ -27,6 +27,7 @@
  */
 
 import { stripeSleutels } from '../src/lib/stripeSleutels';
+import { echtGeldLokaal } from '../src/lib/bancontactPro';
 
 /** Domeinen waar echte klanten afrekenen. */
 const PRODUCTIE_HOSTS = [/^([a-z0-9-]+\.)*vernast-bouwdrogers\.be$/, /^([a-z0-9-]+\.)*bouwdrogerservice\.be$/];
@@ -75,6 +76,7 @@ export function controleerKeyMode(hostname: string, pathname: string): KeyModePr
   // een duidelijke 500 op ("Stripe is nog niet geconfigureerd").
   if (gevonden === 'onbekend' && !sleutel) return null;
 
-  const verwacht = PRODUCTIE_HOSTS.some((p) => p.test(hostname)) ? 'live' : 'test';
+  // `echtGeldLokaal`: a local live test on wrangler dev, never true in production.
+  const verwacht = echtGeldLokaal() || PRODUCTIE_HOSTS.some((p) => p.test(hostname)) ? 'live' : 'test';
   return gevonden === verwacht ? null : { hostname, verwacht, gevonden };
 }

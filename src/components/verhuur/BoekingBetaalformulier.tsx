@@ -21,10 +21,10 @@ import type {
 import { useCopy, type Copy } from "@/i18n/useTaal";
 
 const COPY = {
-  nl: { laden: "Betaalformulier laden…", of: "of betaal met", bezig: "Bezig met betalen…", betaal: "Betaal" },
-  fr: { laden: "Chargement du formulaire de paiement…", of: "ou payez par", bezig: "Paiement en cours…", betaal: "Payer" },
-  en: { laden: "Loading payment form…", of: "or pay with", bezig: "Processing payment…", betaal: "Pay" },
-} satisfies Copy<{ laden: string; of: string; bezig: string; betaal: string }>;
+  nl: { laden: "Betaalformulier laden…", of: "of betaal met", bezig: "Bezig met betalen…", betaal: "Betaal", veilig: "Beveiligd via Stripe · wij zien uw kaartgegevens nooit" },
+  fr: { laden: "Chargement du formulaire de paiement…", of: "ou payez par", bezig: "Paiement en cours…", betaal: "Payer", veilig: "Sécurisé par Stripe · nous ne voyons jamais vos données de carte" },
+  en: { laden: "Loading payment form…", of: "or pay with", bezig: "Processing payment…", betaal: "Pay", veilig: "Secured by Stripe · we never see your card details" },
+} satisfies Copy<{ laden: string; of: string; bezig: string; betaal: string; veilig: string }>;
 
 interface BoekingBetaalformulierProps {
   /** Bedrag dat nu afgerekend wordt, al opgemaakt als "€ 652,65". */
@@ -51,6 +51,13 @@ const EXPRESS_OPTIONS: StripeCheckoutExpressCheckoutElementOptions = {
   paymentMethods: {
     applePay: "always",
     googlePay: "auto",
+    /*
+      No "Veilig betalen met Link" bar and no second Klarna button: Klarna is a
+      tab in the form below, and Link only added a green bar most customers
+      never use (08-12-2026, checkout v3).
+    */
+    link: "never",
+    klarna: "never",
   },
   buttonTheme: { applePay: "black" },
   buttonHeight: 48,
@@ -128,7 +135,11 @@ export default function BoekingBetaalformulier({ bedrag }: BoekingBetaalformulie
         </div>
       )}
 
-      <PaymentElement options={{ layout: "accordion" }} />
+      {/*
+        Tabs instead of the long accordion list (checkout v3, 08-12-2026). Link
+        stays out here too; Apple Pay and Google Pay live in the button row above.
+      */}
+      <PaymentElement options={{ layout: "tabs", wallets: { link: "never" } }} />
 
       <button
         className="btn paysubmit paysubmit--groen"
@@ -142,6 +153,14 @@ export default function BoekingBetaalformulier({ bedrag }: BoekingBetaalformulie
       </button>
 
       {error && <p className="perr">{error}</p>}
+
+      <p className="payveilig">
+        <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" strokeWidth="2" />
+          <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" strokeWidth="2" />
+        </svg>
+        {t.veilig}
+      </p>
     </div>
   );
 }

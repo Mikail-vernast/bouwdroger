@@ -11,6 +11,7 @@
 
 import { withRetry } from "./retry.js";
 import type { DeviceLine } from "./verhuur.js";
+import { lokaleTestmodus } from "./lokaleTestmodus.js";
 
 export type VernastOrderSource = "booking" | "reservering" | "stripe";
 
@@ -134,6 +135,11 @@ export interface SyncResult {
 export function pushOrderToVernast(payload: VernastOrderPayload): Promise<SyncResult> {
   const url = process.env.VERNAST_WEBHOOK_URL;
   const secret = process.env.VERNAST_WEBHOOK_SECRET;
+
+  if (lokaleTestmodus()) {
+    console.warn(`[lokale testmodus] order ${payload.order_number ?? ""} niet naar Vernast gestuurd`);
+    return Promise.resolve({ ok: true, data: { testmodus: true } });
+  }
 
   if (!url || !secret) {
     return Promise.resolve({

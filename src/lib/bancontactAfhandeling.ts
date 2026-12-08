@@ -11,7 +11,9 @@
 import { logAvailabilityFailure, releaseHold } from "./availability.js";
 import { HOLD_MINUTES } from "./boekingAanvraag.js";
 import { leverBancontactAf } from "./bancontactLevering.js";
-import { bewaarBoeking, leesBoeking } from "./bancontactOpslag.js";
+import { bewaarBoeking, leesBoeking, type WachtendeBoeking } from "./bancontactOpslag.js";
+import Stripe from "stripe";
+import { stripeSleutels } from "./stripeSleutels.js";
 import {
   ACK_STATUS,
   bancontactApi,
@@ -22,6 +24,7 @@ import {
   isBetaald,
   leesToken,
   magErkennen,
+  omgevingVoorTest,
 } from "./bancontactPro.js";
 
 /**
@@ -72,6 +75,15 @@ export async function werkBetalingBij(omgeving: BancontactOmgeving, paymentId: s
       console.error(`[bancontact] ${paymentId}: niet erkend, hoort niet bij ${token.r}`);
       return "bezig";
     }
+    /*
+      QR next to Stripe (computer checkout): first make sure the Stripe session
+      can no longer be paid. Not closed, or already paid there? Then do not
+      acknowledge: Bancontact voids the payment and refunds the customer.
+    */
+    if (!(await stripeDicht(boeking))) {
+      console.error(`[bancontact] ${paymentId}: niet erkend, Stripe-sessie van ${token.r} is betaald of niet te sluiten`);
+      return "bezig";
+    }
     if (await api.erken(paymentId, token.a)) {
       remote = (await api.haal(paymentId)) ?? remote;
     }
@@ -111,4 +123,53 @@ export async function annuleerVoorWissel(
   if (uitkomst === "betaald" || uitkomst === "betaald_niet_afgeleverd") return "betaald";
   if (uitkomst === "mislukt") return "geannuleerd";
   return "bezig";
+}
+
+/** Stripe client for the environment of this booking: sandbox with test keys, live with live keys. */
+function stripeVoor(boeking: WachtendeBoeking): Stripe | null {
+  // A hostname only picks the key set: a non-production host gives the test keys.
+  const key = stripeSleutels(boeking.test ? "localhost" : "vernast-bouwdrogers.be").secret;
+  return key ? new Stripe(key) : null;
+}
+
+/**
+ * True when the Stripe session shown next to this QR can no longer be paid
+ * (expired now or before). False when it is paid, being paid, or unknown.
+ * Bookings without a Stripe session (phone flow) are always free to go.
+ */
+export async function stripeDicht(boeking: WachtendeBoeking): Promise<boolean> {
+  const id = boeking.stripeSessionId;
+  if (!id) return true;
+  const stripe = stripeVoor(boeking);
+  if (!stripe) return false;
+  try {
+    const sessie = await stripe.checkout.sessions.retrieve(id);
+    if (sessie.status === "expired") return true;
+    if (sessie.status !== "open" || sessie.payment_status !== "unpaid") return false;
+    try {
+      await stripe.checkout.sessions.expire(id);
+      return true;
+    } catch {
+      // Expiring fails while a payment is in progress: read again, and only proceed if it is really closed.
+      return (await stripe.checkout.sessions.retrieve(id)).status === "expired";
+    }
+  } catch (error: unknown) {
+    console.error(`[bancontact] Stripe-sessie ${id} niet nagekeken: ${error instanceof Error ? error.message : error}`);
+    return false;
+  }
+}
+
+/**
+ * Paid with Stripe on the computer: cancel the Bancontact QR that stood above
+ * the form. Called by the Stripe webhook and by the return page; both may run.
+ * Never touches a booking that was already paid via Bancontact.
+ */
+export async function sluitQrNaStripe(reference: string, stripeSessionId: string): Promise<void> {
+  const boeking = await leesBoeking(reference).catch(() => null);
+  if (!boeking || boeking.stripeSessionId !== stripeSessionId || boeking.betaald || boeking.afgesloten) return;
+  const omgeving = omgevingVoorTest(boeking.test);
+  if (!omgeving) return;
+  await bancontactApi(omgeving).annuleer(boeking.paymentId);
+  boeking.afgesloten = true;
+  await bewaarBoeking(boeking).catch(() => undefined);
 }

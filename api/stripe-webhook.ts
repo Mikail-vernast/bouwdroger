@@ -19,6 +19,7 @@ import {
   deliverOrderBalancePayment,
   ORDER_BALANCE_TYPE,
 } from "../src/lib/vernastOrder.js";
+import { sluitQrNaStripe } from "../src/lib/bancontactAfhandeling.js";
 
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -109,6 +110,7 @@ export async function POST(request: Request): Promise<Response> {
     Zie `src/lib/vernastOrder.ts` voor waarom er twee wegen zijn.
   */
   const delivered = await deliverOrder(stripe, session, "stripe");
+  await sluitQrNaStripe(session.client_reference_id, session.id);
 
   // Faalt de push, dan een 500 zodat Stripe het event opnieuw aanbiedt — de
   // webhook aan de andere kant is idempotent, dus een herhaling is ongevaarlijk.

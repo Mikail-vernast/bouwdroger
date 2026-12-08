@@ -28,7 +28,18 @@ export const BANCONTACT_PROD_API = "https://merchant.api.bancontact.net";
 /** Domeinen waar echte klanten afrekenen — dezelfde lijst als `worker/guardKeyMode.ts`. */
 const PRODUCTIE_HOSTS = [/^([a-z0-9-]+\.)*vernast-bouwdrogers\.be$/, /^([a-z0-9-]+\.)*bouwdrogerservice\.be$/];
 
+/**
+ * Local live test (08-12-2026): `ECHT_GELD_LOKAAL=1` in `.dev.vars` makes
+ * `wrangler dev` behave like a production host: live Stripe keys, the live
+ * Bancontact API, real money. Only honoured with DEPLOY_ENV=development, which
+ * production never has (wrangler.jsonc pins it to "production").
+ */
+export function echtGeldLokaal(): boolean {
+  return process.env.DEPLOY_ENV === "development" && process.env.ECHT_GELD_LOKAAL === "1";
+}
+
 export function isProductieHost(hostname: string): boolean {
+  if (echtGeldLokaal()) return true;
   // "vernast-bouwdrogers.be." (met punt) is dezelfde site: eerst normaliseren.
   const host = hostname.toLowerCase().replace(/\.+$/, "");
   return PRODUCTIE_HOSTS.some((p) => p.test(host));

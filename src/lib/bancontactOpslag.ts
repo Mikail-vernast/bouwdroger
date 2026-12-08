@@ -43,6 +43,12 @@ export interface WachtendeBoeking {
   createdAt: string;
   /** Sandbox: geen echt geld, order als TEST. Live: een gewone order. */
   test: boolean;
+  /**
+   * Computer checkout (08-12-2026): the Stripe session shown under this QR on
+   * the same page. Expired before we acknowledge Bancontact, so only one of the
+   * two can ever be paid.
+   */
+  stripeSessionId?: string;
   /** Herinneringen (`api/reminders.ts`), zelfde rol als de vlaggen op een Stripe-sessie. */
   mailLevering?: boolean;
   mailVerlengen?: boolean;

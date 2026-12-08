@@ -13,6 +13,13 @@ export default defineConfig(() => ({
   },
   plugins: [react()],
   /*
+    `SSG_ALLEEN_NL=1 npx vite-react-ssg build`: only the Dutch pages, for a
+    quick local test build. Never for a deploy: /fr and /en would be missing.
+  */
+  ssgOptions: process.env.SSG_ALLEEN_NL === "1"
+    ? { includedRoutes: (paths: string[]) => paths.filter((p) => !/^\/(fr|en)(\/|$)/.test(p)) }
+    : {},
+  /*
     De routes worden lazy geladen, dus Vite ontdekte een deel van de packages
     pas wanneer je zo'n pagina voor het eerst opende. Zo'n her-optimalisatie
     midden in een sessie leverde een tweede kopie van React op: de nieuwe pagina
