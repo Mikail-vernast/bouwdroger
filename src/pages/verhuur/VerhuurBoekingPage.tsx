@@ -79,7 +79,7 @@ import "@/styles/verhuur-fixes.css";
 import "@/styles/verhuur-betaling.css";
 import { reportBookingEvent } from "@/lib/reportBookingEvent";
 import { herkomstVoorCheckout } from "@/lib/herkomstBrowser";
-import { boekingStep } from "@/lib/funnel";
+import { boekingStap } from "@/lib/funnel";
 import { leesContact } from "@/lib/contactVooraf";
 import { useFunnelMeting } from "@/hooks/useFunnelMeting";
 
@@ -116,8 +116,8 @@ const EXTRA_ICONS: Record<string, (props: { size?: number }) => JSX.Element> = {
  *
  * Sinds 04-12-2026 staat ook de leverdatum in stap 1, helemaal bovenaan: de
  * klant kiest eerst zijn dag en scrolt dan door dekking en extra's. Nummer 2
- * wordt daarom niet meer gebruikt. De nummers schuiven bewust niet op, want ze
- * zijn ook de funnelindex in Vernast (zie `boekingStep`).
+ * wordt daarom niet meer gebruikt. De trechter in Vernast telt niet met deze
+ * nummers maar met de delen (zie `boekingStap`).
  */
 const STEP_OPTIONS = 1;
 const STEP_DETAILS = 3;
@@ -141,8 +141,8 @@ const STEP_VERIFY = 0;
  * Alles stond onder elkaar op één lange pagina: kalender, dekking, extra's,
  * condenspomp en verdiepingen. Wie onderaan de knop zocht, scrolde langs vijf
  * vragen tegelijk. Nu toont de pagina één vraag; de stappenrij bovenaan zegt
- * hoeveel er nog komen. De stapnummers hierboven blijven ongemoeid — ze zijn
- * de funnelindex in Vernast — dit is een indeling binnen stap 1.
+ * hoeveel er nog komen. Dit is een indeling binnen stap 1; elk deel is wel een
+ * eigen stap in de Vernast-trechter (zie `boekingStap`).
  *
  * Sinds 05-12-2026 in deze volgorde: eerst de gegevens (met de vraag hoe we
  * boven geraken), dan de leverdatum, dan de extra's met meteen de betaalknop.
@@ -379,15 +379,17 @@ const VerhuurBoekingPage = () => {
   /* Telefoonfout pas na het verlaten van het veld, niet bij het eerste cijfer. */
   const [telGezien, setTelGezien] = useState(false);
   /*
-    De delen van stap 1 houden hun vaste trechterindex (zie `boekingStep`):
-    Extra's 12, Datum 13, Gegevens 14, Betaling 15. Sinds 05-12-2026 komen ze
-    in een andere volgorde voorbij — gegevens eerst — maar een index blijft
-    in Vernast dezelfde stap betekenen.
+    Elk deel van stap 1 is een eigen trechterstap, in de volgorde waarin het voorbijkomt
+    (datum → gegevens → extra's → betaling, zie `boekingStap`). Tot 08-12-2026 hielden de
+    delen een oud nummer (13 → 14 → 12 → 15) en las Vernast wie bij de extra's zat als
+    gestopt vóór de datum die hij al gekozen had.
   */
   const funnelStep =
-    step === STEP_OPTIONS
-      ? boekingStep(deel === "gegevens" ? STEP_DETAILS : deel === "datum" ? 2 : deel === "betaling" ? STEP_PAY : STEP_OPTIONS)
-      : boekingStep(step);
+    // De dekking staat boven de extra's en telt als dezelfde stap.
+    step === STEP_OPTIONS ? boekingStap(deel === "dekking" ? "extras" : deel)
+      : step === STEP_DETAILS ? boekingStap("gegevens")
+      : step === STEP_PAY ? boekingStap("betaling")
+      : null;
   const { trackSubmit } = useFunnelMeting({ step: funnelStep?.index ?? null, stepKey: funnelStep?.key });
   /*
     De dekkingsstap is voorlopig weg (05-12-2026): de keuze riep twijfel op —

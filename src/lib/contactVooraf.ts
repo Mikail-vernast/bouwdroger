@@ -1,9 +1,11 @@
 /**
  * Het contact dat de bezoeker op het startscherm van de simulator kan geven
- * (07-12-2026). Het blijft in deze browser, in `sessionStorage`, en vult in de
- * boeking het e-mail- of telefoonveld vooraf in. Er gaat niets naar de server:
- * wie het veld invult, belooft de pagina alleen dat hij het straks niet nog
- * eens hoeft te typen.
+ * (07-12-2026). Het staat in deze browser, in `sessionStorage`, en vult in de
+ * boeking het e-mail- of telefoonveld vooraf in.
+ *
+ * Sinds 08-12-2026 gaat het ook naar Vernast: `useFunnelMeting` stuurt het mee
+ * met elk trechterevent, gekoppeld aan de sessie (Marketing › Conversies ›
+ * Bezoekers). Het startscherm zegt dat we het bewaren (`pcBewaren`).
  */
 import { nepEmail } from "./emailControle.js";
 import { isValidEmail, isValidPhone, maskEmail, maskPhone } from "./inputMask.js";

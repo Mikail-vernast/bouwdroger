@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useRef } from "react";
-import { cleanUrl, clickId, readClickIds, type FunnelEvent, type FunnelEventType, type FunnelFlow } from "@/lib/funnel";
+import { cleanUrl, clickId, readClickIds, type FunnelDetail, type FunnelEvent, type FunnelEventType, type FunnelFlow } from "@/lib/funnel";
+import { leesContact } from "@/lib/contactVooraf";
 
 /**
  * Meet de huurflow voor Vernast › Marketing › Conversies: `view` bij het openen
- * van een pagina, `step` per stap in beeld, `submit` bij een betaalde boeking.
+ * van een pagina, `step` per stap in beeld, `submit` bij een betaalde boeking,
+ * `ping` wanneer het tabblad verborgen wordt.
  * Zie `src/lib/funnel.ts` voor waarom en `api/funnel.ts` voor de doorgifte.
  *
  * Alles is fire-and-forget: een mislukte meting mag de flow nooit blokkeren.
@@ -78,15 +80,20 @@ function rememberFlow(flow: FunnelFlow): void {
   try {
     window.sessionStorage.setItem(FLOW_KEY, flow);
   } catch {
-    /* geen opslag: dan telt het als calculator */
+    /* geen opslag: dan telt het als rechtstreeks */
   }
 }
 
+/**
+ * Zonder opgeslagen ingang begon de sessie niet in de simulator: wie rechtstreeks op de pakket-
+ * of boekingspagina landt. Tot 08-12-2026 telde dat als calculator, die er niet meer is.
+ */
 function currentFlow(): FunnelFlow {
   try {
-    return window.sessionStorage.getItem(FLOW_KEY) === "simulator" ? "simulator" : "calculator";
+    const flow = window.sessionStorage.getItem(FLOW_KEY);
+    return flow === "simulator" || flow === "calculator" ? flow : "rechtstreeks";
   } catch {
-    return "calculator";
+    return "rechtstreeks";
   }
 }
 
@@ -124,12 +131,15 @@ function isRealVisitor(): boolean {
   return host !== "localhost" && host !== "127.0.0.1" && !host.endsWith(".local");
 }
 
-function send(type: FunnelEventType, step?: number, stepKey?: string): void {
+function send(type: FunnelEventType, step?: number, stepKey?: string, detail?: FunnelDetail): void {
   if (typeof window === "undefined" || !isRealVisitor()) return;
   const url = new URL(window.location.href);
   captureClickIds();
   const clicks = storedClickIds();
   const internal = isInternal();
+  // Het contact van het startscherm gaat mee met elk event (de bezoeker kreeg te lezen dat we het
+  // bewaren); Vernast koppelt het aan deze sessie.
+  const contact = leesContact();
   const event: FunnelEvent = {
     session_id: sessionId(),
     event_type: type,
@@ -145,6 +155,9 @@ function send(type: FunnelEventType, step?: number, stepKey?: string): void {
     flow: currentFlow(),
     gclid: clicks.gclid,
     fbclid: clicks.fbclid,
+    detail: detail ?? null,
+    contact_email: contact.mail ?? null,
+    contact_phone: contact.tel ?? null,
   };
   // keepalive: de submit valt vlak voor een navigatie, en die mag hem niet afbreken.
   void fetch("/api/funnel", {
@@ -163,22 +176,28 @@ interface Options {
   flow?: FunnelFlow;
   /** false = deze pagina meet niet (bv. de waterschadesimulator, geen boeking). */
   enabled?: boolean;
+  /** Wat de bezoeker bij deze stap koos; gaat mee met het step-event. */
+  detail?: FunnelDetail | null;
 }
 
-export function useFunnelMeting({ step, stepKey, flow, enabled = true }: Options) {
+export function useFunnelMeting({ step, stepKey, flow, enabled = true, detail }: Options) {
   // Een re-render of terugklikken mag niet opnieuw tellen; de database vangt
   // het ook af, maar dan na een netwerkrondje.
   const sent = useRef<Set<string>>(new Set());
 
-  const once = useCallback((type: FunnelEventType, s?: number, key?: string) => {
+  const once = useCallback((type: FunnelEventType, s?: number, key?: string, d?: FunnelDetail | null) => {
     if (!enabled) return;
     // Vóór het eerste event, zodat ook de view van deze pagina bij de juiste conversie telt.
     if (flow) rememberFlow(flow);
     const k = `${type}:${s ?? -1}`;
     if (sent.current.has(k)) return;
     sent.current.add(k);
-    send(type, s, key);
+    send(type, s, key, d ?? undefined);
   }, [enabled, flow]);
+
+  // The detail travels with the step event, but must not re-fire it when it changes.
+  const detailRef = useRef(detail);
+  detailRef.current = detail;
 
   useEffect(() => {
     once("view");
@@ -186,8 +205,22 @@ export function useFunnelMeting({ step, stepKey, flow, enabled = true }: Options
 
   useEffect(() => {
     if (step === null || step < 0) return;
-    once("step", step, stepKey);
+    once("step", step, stepKey, detailRef.current);
   }, [once, step, stepKey]);
+
+  /*
+    "Nog hier" bij het verbergen van het tabblad. Zonder dat weet Vernast niet hoe lang
+    iemand op zijn laatste stap bleef: na die stap komt er geen event meer. Niet ontdubbeld —
+    elk vertrek telt, de database schuift alleen `last_seen` op.
+  */
+  useEffect(() => {
+    if (!enabled) return;
+    const ping = () => {
+      if (document.visibilityState === "hidden") send("ping");
+    };
+    document.addEventListener("visibilitychange", ping);
+    return () => document.removeEventListener("visibilitychange", ping);
+  }, [enabled]);
 
   /** Aanroepen als de boeking écht betaald is, niet bij het klikken op betalen. */
   const trackSubmit = useCallback(() => once("submit"), [once]);

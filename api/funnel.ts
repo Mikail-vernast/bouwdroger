@@ -11,7 +11,7 @@
  * bezoeker nooit iets laten zien.
  */
 import { clientIp, rateLimit, tooManyRequests } from "../src/lib/rateLimit.js";
-import { funnelArgs } from "../src/lib/funnel.js";
+import { funnelArgs, type VisitorInfo } from "../src/lib/funnel.js";
 import { sendFunnelEvent } from "../src/lib/availability.js";
 
 const noContent = () => new Response(null, { status: 204, headers: { "cache-control": "no-store" } });
@@ -31,10 +31,39 @@ export async function POST(request: Request): Promise<Response> {
     return new Response(null, { status: 400 });
   }
 
-  const args = funnelArgs(body);
+  const args = funnelArgs(body, visitorInfo(request));
   if (!args) return new Response(null, { status: 400 });
 
   const result = await sendFunnelEvent(args);
   if (!result.ok) console.warn("[funnel] event niet geregistreerd:", result.reason);
   return noContent();
+}
+
+/** Cloudflare's view of the request (`request.cf`); absent in tests and outside Workers. */
+interface CfProperties {
+  country?: string;
+  region?: string;
+  city?: string;
+  postalCode?: string;
+  asOrganization?: string;
+}
+
+/**
+ * Wat de server over de bezoeker weet, voor Marketing › Conversies › Bezoekers in Vernast:
+ * het IP (Vernast wist het na 90 dagen), de plaats en provider volgens Cloudflare, en de
+ * browser. Niets hiervan komt uit de aanvraag zelf, dus de bezoeker kan het niet invullen.
+ */
+function visitorInfo(request: Request): VisitorInfo {
+  const cf = (request as Request & { cf?: CfProperties }).cf;
+  const language = request.headers.get("accept-language")?.split(",")[0]?.split(";")[0]?.trim() || null;
+  return {
+    ip: clientIp(request),
+    country: cf?.country ?? null,
+    region: cf?.region ?? null,
+    city: cf?.city ?? null,
+    postal_code: cf?.postalCode ?? null,
+    isp: cf?.asOrganization ?? null,
+    user_agent: request.headers.get("user-agent"),
+    language,
+  };
 }

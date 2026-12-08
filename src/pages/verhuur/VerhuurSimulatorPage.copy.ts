@@ -86,6 +86,9 @@ export interface SimCopy {
   mailBedoelt: string;
   mailControleren: string;
   pcGeenVerplichting: string;
+  /** Onder het contactveld: dat we het contact bewaren, met een link naar de privacyverklaring. */
+  pcBewaren: string;
+  pcPrivacyLink: string;
   /** De postcodevraag vlak vóór het droogplan. */
   pcWerfSub: string;
   /** De kop van het postcodevak in de extra stap. */
@@ -395,6 +398,8 @@ export const COPY: Copy<SimCopy> = {
     pcWerfSub: "Laatste vraag: zo rekenen we levering en ophaling meteen mee in uw prijs.",
     pcTerug: "Terug",
     pcGeenVerplichting: "Geen aankoopverplichting",
+    pcBewaren: "We bewaren uw e-mailadres of telefoonnummer om u uw droogplan te bezorgen en u op te volgen.",
+    pcPrivacyLink: "Privacyverklaring",
     pcBalkKop: "Gecertificeerde droogexperts",
     pcBalkSub: "100% drooggarantie",
     pcVoet: ["Incl. levering & ophaling", "Vaste prijs", "Drooggarantie"],
@@ -659,6 +664,8 @@ export const COPY: Copy<SimCopy> = {
     pcWerfSub: "Dernière question : ainsi la livraison et l'enlèvement sont directement compris dans votre prix.",
     pcTerug: "Retour",
     pcGeenVerplichting: "Sans obligation d'achat",
+    pcBewaren: "Nous conservons votre e-mail ou numéro de téléphone pour vous envoyer votre plan de séchage et assurer le suivi.",
+    pcPrivacyLink: "Politique de confidentialité",
     pcBalkKop: "Experts en séchage certifiés",
     pcBalkSub: "Garantie de séchage 100 %",
     pcVoet: ["Livraison et reprise incluses", "Prix fixe", "Garantie de séchage"],
@@ -922,6 +929,8 @@ export const COPY: Copy<SimCopy> = {
     pcWerfSub: "Last question: that way delivery and collection are included in your price straight away.",
     pcTerug: "Back",
     pcGeenVerplichting: "No obligation to buy",
+    pcBewaren: "We keep your email or phone number to send you your drying plan and follow up.",
+    pcPrivacyLink: "Privacy policy",
     pcBalkKop: "Certified drying experts",
     pcBalkSub: "100% drying guarantee",
     pcVoet: ["Delivery & collection included", "Fixed price", "Drying guarantee"],

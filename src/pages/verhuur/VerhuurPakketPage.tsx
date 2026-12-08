@@ -35,7 +35,7 @@ import {
   totalCapacity,
 } from "@/lib/verhuur";
 import { breadcrumbSchema } from "@/lib/schema";
-import { FUNNEL_STEP_PAKKET } from "@/lib/funnel";
+import { FUNNEL_STEP_PAKKET, pakketDetail } from "@/lib/funnel";
 import { useFunnelMeting } from "@/hooks/useFunnelMeting";
 import "@/styles/verhuur.css";
 import "@/styles/verhuur-fixes.css";
@@ -581,7 +581,6 @@ const COPY = {
 
 
 const VerhuurPakketPage = () => {
-  useFunnelMeting({ step: FUNNEL_STEP_PAKKET, stepKey: "Pakket" });
   const t = useCopy(COPY);
   const taal = useTaal();
   const lp = useLokaalPad();
@@ -715,6 +714,12 @@ const VerhuurPakketPage = () => {
     die het bedrag voor Stripe uitrekent. De besparing is het verschil van de
     twee getoonde bedragen, zodat ze op het scherm altijd op de cent sluit.
   */
+  // Vernast › Conversies › Bezoekers: welk pakket en voor hoeveel, ook als er nooit besteld wordt.
+  useFunnelMeting({
+    step: FUNNEL_STEP_PAKKET,
+    stepKey: "Pakket",
+    detail: pakketDetail({ size: config.size, wat: config.wat, weken: weeks, prijs: total }),
+  });
   const volPrijs = toon(total);
   const onlinePrijs = toon(total - onlineKorting(total, transport ?? 0));
   /*
