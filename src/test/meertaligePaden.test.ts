@@ -32,7 +32,7 @@ describe("meertalige paden", () => {
     expect(naarNl("/fr/sechage-chape")).toBe("/chape-drogen");
     expect(naarNl("/fr/location/deshumidificateur/70-litres")).toBe("/verhuur/bouwdroger/70-liter");
     expect(naarNl("/en/rental/heater/20-kw")).toBe("/verhuur/kachel/20-kw");
-    expect(naarNl("/fr/location/calculateur?m2=40")).toBe("/verhuur/calculator?m2=40");
+    expect(naarNl("/fr/location/simulateur?m2=40")).toBe("/verhuur/simulator?m2=40");
   });
 
   it("stuurt de taalwissel naar de homepage van die taal als de pagina daar niet bestaat", () => {

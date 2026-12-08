@@ -20,7 +20,7 @@ import { ArrowRightIcon, GoogleIcon } from "./icons";
  */
 const ICONS = [
   {
-    pad: "/verhuur/calculator",
+    pad: "/verhuur/simulator",
     icon: (
       <>
         <rect x="4" y="3" width="16" height="18" rx="2" />
