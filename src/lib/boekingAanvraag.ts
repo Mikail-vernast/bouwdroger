@@ -22,6 +22,7 @@ import { bookingSummary, newReference, normalizeOptions } from "./booking.js";
 import { type BookingEvent, type BookingEventCode, type BookingRoute, recordBookingEvent } from "./bookingEvents.js";
 import { betaalTaal, foutmelding } from "./betaalTaal.js";
 import { safeOrigin } from "./origin.js";
+import { normalizePhone } from "./inputMask.js";
 import { herkomstToMetadata, parseHerkomst } from "./herkomst.js";
 import { customerType } from "./orderIntake.js";
 import { clientIp, gate, rateLimit, tooManyRequests } from "./rateLimit.js";
@@ -340,7 +341,8 @@ export async function bereidBoekingVoor(
     klanttype: type,
     bedrijf: company,
     btw_nummer: vatNumber,
-    telefoon: trim(customer.tel, 40),
+    // Zonder de spaties van het invoermasker: "0470 12 34 56" → "0470123456".
+    telefoon: trim(normalizePhone(customer.tel ?? ""), 40),
     werfadres: trim(
       `${customer.addr ?? ""} ${customer.post ?? ""} ${customer.city ?? ""}`.trim(),
       200,

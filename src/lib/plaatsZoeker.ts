@@ -10,6 +10,7 @@
  * deze module klein én testbaar zonder die lijst.
  */
 import type { Land } from "./levering.js";
+import { HOOFDGEMEENTEN } from "../data/hoofdgemeenten.js";
 
 /** `[plaatsnaam, postcode]`, zoals `src/data/plaatsen.ts` ze levert. */
 export type PlaatsRegel = readonly [string, string];
@@ -49,14 +50,30 @@ function gewicht(lijst: readonly PlaatsRegel[], naam: string): number {
   return m.get(naam) ?? 0;
 }
 
-/** De bekendste naam op een postcode, voor wie cijfers typt. */
-function hoofdnaam(lijst: readonly PlaatsRegel[], postcode: string): string | null {
-  let beste: string | null = null;
-  for (const [n, p] of lijst) {
-    if (p !== postcode) continue;
-    if (beste === null || gewicht(lijst, n) > gewicht(lijst, beste)) beste = n;
-  }
-  return beste;
+/**
+  Is dit de gemeente zelf, en geen deelgemeente op dezelfde postcode? Op 2500
+  liggen Koningshooikt en Lier, elk met één postcode: het gewicht maakte geen
+  verschil en het alfabet koos Koningshooikt. Alleen voor België bekend; in
+  Nederland beslist het gewicht.
+*/
+function isHoofdgemeente(land: Land, postcode: string, naam: string): boolean {
+  return land === "BE" && HOOFDGEMEENTEN.has(`${postcode}|${naam}`);
+}
+
+/**
+ * Alle plaatsnamen op één postcode, de gemeente zelf eerst: eerst de
+ * hoofdgemeente, dan de naam met de meeste postcodes, dan alfabetisch.
+ * `2500` → `["Lier", "Koningshooikt"]`.
+ */
+export function plaatsenOpPostcode(lijst: PlaatsLijst, land: Land, postcode: string): string[] {
+  const regels = lijst[land] ?? [];
+  const namen = [...new Set(regels.filter(([, p]) => p === postcode).map(([n]) => n))];
+  return namen.sort(
+    (a, b) =>
+      Number(isHoofdgemeente(land, postcode, b)) - Number(isHoofdgemeente(land, postcode, a)) ||
+      gewicht(regels, b) - gewicht(regels, a) ||
+      a.localeCompare(b, "nl"),
+  );
 }
 
 /**
@@ -79,14 +96,20 @@ export function zoekPlaatsen(lijst: PlaatsLijst, invoer: string, max = 7): Plaat
       regel per naam per land: Gouda beslaat 2801 t/m 2804 en vulde op "28" de
       halve lijst met zichzelf, waardoor de Belgische gemeenten eruit vielen.
     */
-    const perNaam = new Map<string, Plaats & { gewicht: number }>();
+    const perNaam = new Map<string, Plaats & { gewicht: number; hoofd: boolean }>();
     for (const land of LANDEN) {
       for (const [naam, p] of lijst[land]) {
         if (!p.startsWith(q)) continue;
         const sleutel = `${land}|${naam}`;
         const bestaand = perNaam.get(sleutel);
         if (!bestaand || p < bestaand.postcode) {
-          perNaam.set(sleutel, { land, postcode: p, naam, gewicht: gewicht(lijst[land], naam) });
+          perNaam.set(sleutel, {
+            land,
+            postcode: p,
+            naam,
+            gewicht: gewicht(lijst[land], naam),
+            hoofd: isHoofdgemeente(land, p, naam),
+          });
         }
       }
     }
@@ -102,6 +125,7 @@ export function zoekPlaatsen(lijst: PlaatsLijst, invoer: string, max = 7): Plaat
         (a, b) =>
           a.land.localeCompare(b.land) ||
           a.postcode.localeCompare(b.postcode) ||
+          Number(b.hoofd) - Number(a.hoofd) ||
           b.gewicht - a.gewicht ||
           a.naam.localeCompare(b.naam, "nl"),
       )
@@ -159,7 +183,7 @@ export function herkenPlaats(lijst: PlaatsLijst, invoer: string): Plaats | null 
   if (/^\d{4}$/.test(q)) {
     const land = LANDEN.find((l) => lijst[l].some(([, p]) => p === q));
     if (!land) return null;
-    return { land, postcode: q, naam: hoofdnaam(lijst[land], q) ?? "" };
+    return { land, postcode: q, naam: plaatsenOpPostcode(lijst, land, q)[0] ?? "" };
   }
 
   let beste: (Plaats & { gewicht: number }) | null = null;

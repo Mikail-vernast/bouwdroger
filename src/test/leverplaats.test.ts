@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PLAATSEN } from "@/data/plaatsen";
-import { herkenPlaats, normaliseer, plaatsLabel, zoekPlaatsen } from "@/lib/plaatsZoeker";
+import { herkenPlaats, normaliseer, plaatsenOpPostcode, plaatsLabel, zoekPlaatsen } from "@/lib/plaatsZoeker";
 import { inWerkgebiedNL, zoneVoor } from "@/lib/levering";
 
 describe("herkenPlaats", () => {
@@ -52,6 +52,44 @@ describe("herkenPlaats", () => {
     for (const land of ["BE", "NL"] as const) {
       for (const [, pc] of PLAATSEN[land]) expect(zoneVoor(land, pc), `${land} ${pc}`).not.toBeNull();
     }
+  });
+});
+
+describe("hoofdgemeente op een postcode", () => {
+  it("2500 is Lier, niet Koningshooikt", () => {
+    expect(plaatsenOpPostcode(PLAATSEN, "BE", "2500")).toEqual(["Lier", "Koningshooikt"]);
+    expect(herkenPlaats(PLAATSEN, "2500")).toEqual({ land: "BE", postcode: "2500", naam: "Lier" });
+    expect(zoekPlaatsen(PLAATSEN, "2500")[0].naam).toBe("Lier");
+  });
+
+  it("kiest overal de gemeente zelf vóór haar deelgemeenten", () => {
+    for (const [pc, naam] of [
+      ["2800", "Mechelen"],
+      ["9000", "Gent"],
+      ["3000", "Leuven"],
+      ["2000", "Antwerpen"],
+      ["8000", "Brugge"],
+      ["2840", "Rumst"],
+      ["3500", "Hasselt"],
+    ] as const) {
+      expect(plaatsenOpPostcode(PLAATSEN, "BE", pc)[0], pc).toBe(naam);
+      expect(herkenPlaats(PLAATSEN, pc)?.naam, pc).toBe(naam);
+      expect(zoekPlaatsen(PLAATSEN, pc)[0].naam, pc).toBe(naam);
+    }
+  });
+
+  it("houdt de deelgemeenten als keuze", () => {
+    expect(plaatsenOpPostcode(PLAATSEN, "BE", "2800")).toContain("Walem");
+    expect(plaatsenOpPostcode(PLAATSEN, "BE", "2840")).toEqual(expect.arrayContaining(["Reet", "Terhagen"]));
+  });
+
+  it("kent de delen van een fusiegemeente", () => {
+    // Tongeren-Borgloon staat niet in GeoNames, Tongeren wel.
+    expect(plaatsenOpPostcode(PLAATSEN, "BE", "3700")[0]).toBe("Tongeren");
+  });
+
+  it("geeft niets voor een onbekende postcode", () => {
+    expect(plaatsenOpPostcode(PLAATSEN, "BE", "0000")).toEqual([]);
   });
 });
 

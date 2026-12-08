@@ -67,7 +67,7 @@ import {
   zoneVoor,
   type Land,
 } from "@/lib/levering";
-import type { Plaats } from "@/lib/plaatsZoeker";
+import { plaatsenOpPostcode, type Plaats } from "@/lib/plaatsZoeker";
 import { CONTACT } from "@/lib/site";
 import { useSeo } from "@/data/seo";
 import { coverInTaal, extrasInTaal, packageSpecLineInTaal } from "@/data/verhuur.fr";
@@ -526,9 +526,8 @@ const VerhuurBoekingPage = () => {
     let weg = false;
     void import("@/data/plaatsen").then(({ PLAATSEN }) => {
       if (weg) return;
-      const lijst = (PLAATSEN[customer.land === "NL" ? "NL" : "BE"] ?? [])
-        .filter(([, pc]) => pc === customer.post)
-        .map(([naam]) => naam);
+      // De gemeente zelf eerst (2500 → Lier, niet Koningshooikt), deelgemeenten erna.
+      const lijst = plaatsenOpPostcode(PLAATSEN, customer.land === "NL" ? "NL" : "BE", customer.post);
       setGemeenten(lijst);
       if (lijst.length) setCustomer((c) => (c.city.trim() ? c : { ...c, city: lijst[0] }));
     });

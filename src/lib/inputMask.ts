@@ -22,44 +22,89 @@ function group(digits: string, sizes: readonly number[]): string {
   return parts.join(" ");
 }
 
+/**
+ * A national number (with its leading 0) in the groups people write.
+ *
+ * Belgian numbers are 9 digits, mobiles 10. A 10-digit number that is no
+ * Belgian mobile is Dutch: `06 12 34 56 78` for a mobile, `010 123 4567` for a
+ * landline. While typing, the 10th digit decides — up to 9 digits a `06…`
+ * reads as a Belgian 3-digit zone (061 Libramont), which it might well be.
+ */
 function groupNational(digits: string): string {
   if (MOBILE_PREFIX.test(digits)) return group(digits.slice(0, 10), [4, 2, 2, 2]);
-  if (TWO_DIGIT_ZONE.test(digits)) return group(digits.slice(0, 9), [2, 3, 2, 2]);
-  return group(digits.slice(0, 9), [3, 2, 2, 2]);
+  if (digits.length >= 10) {
+    const nl = digits.slice(0, 10);
+    return nl.startsWith("06") ? group(nl, [2, 2, 2, 2, 2]) : group(nl, [3, 3, 4]);
+  }
+  if (TWO_DIGIT_ZONE.test(digits)) return group(digits, [2, 3, 2, 2]);
+  return group(digits, [3, 2, 2, 2]);
+}
+
+/** Belgian number after `+32`, without its 0: `470 12 34 56`, `3 123 45 67`. */
+function groupBelgianIntl(national: string): string {
+  if (/^4[5-9]/.test(national)) return group(national.slice(0, 9), [3, 2, 2, 2]);
+  if (/^[2349]/.test(national)) return group(national.slice(0, 8), [1, 3, 2, 2]);
+  return group(national.slice(0, 8), [2, 2, 2, 2]);
+}
+
+/** Dutch number after `+31`, without its 0: `6 12 34 56 78`, `10 123 4567`. */
+function groupDutchIntl(national: string): string {
+  const n = national.slice(0, 9);
+  return n.startsWith("6") ? group(n, [1, 2, 2, 2, 2]) : group(n, [2, 3, 4]);
 }
 
 /**
- * Formats what someone types into a Belgian phone number.
+ * Formats what someone types into a phone number, while they type.
  *
- * - `473439950` → `0473 43 99 50` (the leading zero people leave out)
- * - `036899065` → `03 689 90 65`
- * - `+32473439950` / `32473439950` → `+32 473 43 99 50`
- * - a `+` with any other country code is left alone apart from stray characters
+ * - `0470123456` → `0470 12 34 56` (mobile), `031234567` → `03 123 45 67`
+ *   (2-digit zones 02, 03, 04, 09), `011123456` → `011 12 34 56`
+ * - `470123456` → `0470 12 34 56` (the leading zero people leave out)
+ * - `+32470123456`, `32470123456`, `0032470123456` → `+32 470 12 34 56`
+ * - `+31612345678`, `0031612345678` → `+31 6 12 34 56 78`; `0612345678` → `06 12 34 56 78`
+ * - a `+` with any other country code keeps its digits, ungrouped
+ *
+ * The spaces are only for the eye: `normalizePhone` strips them again.
  */
 export function maskPhone(raw: string): string {
   const trimmed = raw.trimStart();
-  const hasPlus = trimmed.startsWith("+");
-  const digits = trimmed.replace(/\D/g, "");
+  let digits = trimmed.replace(/\D/g, "");
+  // "0032 …" is how a Belgian writes "+32 …".
+  let hasPlus = trimmed.startsWith("+");
+  if (!hasPlus && digits.startsWith("00")) {
+    // "0", "00" and "003" are still on their way to a country code: leave them.
+    if (digits.length < 4) return digits;
+    hasPlus = true;
+    digits = digits.slice(2);
+  }
 
   if (!digits) return hasPlus ? "+" : "";
 
-  const isBelgianIntl = digits.startsWith("32") && (hasPlus || digits.length > 9);
-  if (isBelgianIntl) {
+  // Without a plus, only more digits than any national number makes it international.
+  const country = hasPlus || (digits.length > 9 && !digits.startsWith("0")) ? digits.slice(0, 2) : "";
+  if (country === "32") {
     const national = digits.slice(2).replace(/^0+/, "");
-    return national ? `+32 ${groupNational(`0${national}`).slice(1).trimStart()}` : "+32";
+    return national ? `+32 ${groupBelgianIntl(national)}` : "+32";
+  }
+  if (country === "31") {
+    const national = digits.slice(2).replace(/^0+/, "");
+    return national ? `+31 ${groupDutchIntl(national)}` : "+31";
   }
 
-  // A foreign country code: keep the digits, we only know how to group Belgian ones.
-  if (hasPlus) return `+${digits}`;
+  // A foreign country code: keep the digits, we only know how to group BE and NL.
+  if (hasPlus) return `+${digits.slice(0, 15)}`;
 
   return groupNational(digits.startsWith("0") ? digits : `0${digits}`);
 }
 
-/** Digits-only form used for storage and validation (`0473439950`). */
+/**
+ * Digits-only form used for storage and validation: `0473439950`,
+ * `+32473439950`. `0032…` becomes `+32…`.
+ */
 export function normalizePhone(raw: string): string {
   const digits = raw.replace(/\D/g, "");
   if (raw.trimStart().startsWith("+")) return `+${digits}`;
-  if (digits.startsWith("32") && digits.length > 9) return `+${digits}`;
+  if (digits.startsWith("00") && digits.length > 4) return `+${digits.slice(2)}`;
+  if (/^3[12]/.test(digits) && digits.length > 9) return `+${digits}`;
   if (!digits) return "";
   return digits.startsWith("0") ? digits : `0${digits}`;
 }
