@@ -88,6 +88,14 @@ import { useFunnelMeting } from "@/hooks/useFunnelMeting";
   Welke uitleg en foto achter het i'tje van een extra hangt. De extra's zelf
   komen uit het portaal; een extra die hier niet staat, krijgt gewoon geen i.
 */
+/*
+  Een foto in plaats van een icoon, waar er een is (08-12-2026): de klant
+  herkent een werfstroomkast sneller aan het toestel dan aan een bliksem.
+  Een extra zonder foto houdt zijn icoon.
+*/
+const EXTRA_FOTO: Record<string, string> = {
+  stroom: "/vernast/werfstroomkast-thumb.webp",
+};
 const EXTRA_INFO: Record<string, { sleutel: "rapport" | "stroom"; foto: string }> = {
   rapport: { sleutel: "rapport", foto: "/vernast/vochtrapport-ipad-vernast-v4.webp" },
   stroom: { sleutel: "stroom", foto: "/vernast/werfstroomkast-zwart-vernast-v4.webp" },
@@ -2366,7 +2374,13 @@ const VerhuurBoekingPage = () => {
                     const Icon = EXTRA_ICONS[x.k];
                     return (
                       <div className="ex" key={x.k}>
-                        <span className="exi">{Icon && <Icon />}</span>
+                        {EXTRA_FOTO[x.k] ? (
+                          <span className="exi foto">
+                            <img src={EXTRA_FOTO[x.k]} alt="" loading="lazy" decoding="async" />
+                          </span>
+                        ) : (
+                          <span className="exi">{Icon && <Icon />}</span>
+                        )}
                         <span className="ext">
                           <b className="ext-naam">
                             {x.name}

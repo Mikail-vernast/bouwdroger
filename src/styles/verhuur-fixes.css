@@ -2803,3 +2803,12 @@
   object-fit: cover;
   object-position: center 40%;
 }
+/* Productfoto's bij de extra's vullen hun tegel; op desktop iets groter (08-12-2026, op vraag). */
+.vh-book .ex .exi.foto { padding: 0; overflow: hidden; }
+.vh-book .ex .exi.foto img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 761px) {
+  /* Ook de tegels met een icoon, anders springt de tekst per rij in. */
+  .vh-book .ex .exi,
+  .vh-book .inc-row .exi,
+  .vh-book .ex .exi:has(img) { width: 76px; height: 76px; border-radius: 14px; }
+}
