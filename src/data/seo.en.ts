@@ -197,6 +197,21 @@ export const SEO_EN: Record<SeoSleutel, SeoEntry> = {
     description:
       "Hire individual dehumidifiers, fans and heaters at lower collection prices and pick them up at our depot in Aartselaar. Book online with a 5% discount.",
   },
+  verhuurAfhalenWinkelwagen: {
+    title: "Your basket | Collection | Vernast",
+    description: "Your chosen units, hire period and total price for a collection in Aartselaar.",
+    noindex: true,
+  },
+  verhuurAfhalenBoeking: {
+    title: "Collection time and details | Vernast",
+    description: "Choose your collection time, enter your details and pay for your reservation.",
+    noindex: true,
+  },
+  verhuurAfhalenBevestiging: {
+    title: "Your collection booking | Vernast",
+    description: "Confirmation and collection instructions for your reservation.",
+    noindex: true,
+  },
   toebehorenCondenspomp: {
     title: "Condensate pump hire for your dehumidifier | Vernast",
     description:

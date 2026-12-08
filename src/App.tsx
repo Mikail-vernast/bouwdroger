@@ -307,6 +307,43 @@ const NL_ROUTES: RouteRecord[] = [
         lazy: async () => ({
           Component: (await import("./pages/verhuur/VerhuurAfhalenPage")).default,
         }),
+        /*
+          De afhaalwebshop is voorlopig alleen Nederlands. Wie in het Frans of
+          Engels binnenkomt, krijgt de vorige afhaalpagina, die wel vertaald is.
+        */
+        handle: {
+          perTaal: {
+            fr: async () => ({
+              Component: (await import("./pages/verhuur/VerhuurAfhalenVertaaldPage")).default,
+            }),
+            en: async () => ({
+              Component: (await import("./pages/verhuur/VerhuurAfhalenVertaaldPage")).default,
+            }),
+          },
+        } satisfies RouteHandle,
+      },
+      /*
+        De afhaalwebshop: producten → winkelwagen → boeking → bevestiging. Alle
+        drie op noindex (zie `seo.ts`) en zonder regel in `i18n/paden.ts`, dus
+        alleen in het Nederlands; de geïndexeerde ingang blijft /verhuur/afhalen.
+      */
+      {
+        path: "verhuur/afhalen/winkelwagen",
+        lazy: async () => ({
+          Component: (await import("./pages/verhuur/afhalen/AfhaalWinkelwagenPage")).default,
+        }),
+      },
+      {
+        path: "verhuur/afhalen/boeking",
+        lazy: async () => ({
+          Component: (await import("./pages/verhuur/afhalen/AfhaalBoekingPage")).default,
+        }),
+      },
+      {
+        path: "verhuur/afhalen/bevestiging",
+        lazy: async () => ({
+          Component: (await import("./pages/verhuur/afhalen/AfhaalBevestigingPage")).default,
+        }),
       },
       {
         path: "verhuur/boeking",

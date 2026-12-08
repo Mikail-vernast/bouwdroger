@@ -32,6 +32,8 @@ export interface PickupProduct {
   specs: string[];
   /** Afhaalprijs per dag, excl. btw. Komt uit het portaal. */
   day: number;
+  /** Korte toepassing uit het portaal ("Kleine ruimtes"), als pil op de foto. */
+  badge?: string;
   kind: PickupKind;
   /**
    * Het hoogste aantal dat iemand van dit toestel kan reserveren: onze vloot,
@@ -42,7 +44,7 @@ export interface PickupProduct {
 }
 
 /** Wat niet uit de tarieven komt: indeling, specs en de koppeling met het depot. */
-const META: Record<string, Omit<PickupProduct, "key" | "name" | "short" | "sub" | "image" | "day" | "max">> = {
+const META: Record<string, Omit<PickupProduct, "key" | "name" | "short" | "sub" | "image" | "day" | "max" | "badge">> = {
   ttk170: {
     group: "Bouwdrogers",
     specs: ["50 l / 24 u", "tot 250 m³", "0,75 kW", "reservoir"],
@@ -137,6 +139,7 @@ export const PICKUP_PRODUCTS: PickupProduct[] = PICKUP_ORDER.map((key) => {
     sub: t.sum,
     image: t.img[0],
     day: Number(t.day),
+    badge: "badge" in t && t.badge ? String(t.badge) : undefined,
     max: Math.max(0, Math.min(MAX_PER_PRODUCT, stock)),
   };
 });

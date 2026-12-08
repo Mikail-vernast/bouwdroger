@@ -98,6 +98,26 @@ Daardoor zijn er ook twee wegen naar een bestelling: `/verhuur/boeking` → `api
 `/booking`- en `/afhalen`-pagina's die via `api/order.ts` gaan (order zonder online
 betaling). Verander je iets aan de prijs- of orderlogica, controleer dan beide.
 
+### Afhalen is een webshop
+
+`/verhuur/afhalen` toont het assortiment, `/verhuur/afhalen/winkelwagen` de aantallen en
+huurperiode, `/verhuur/afhalen/boeking` afhaalmoment, gegevens en betaling, en
+`/verhuur/afhalen/bevestiging` is de `return_url` van `api/afhaal-checkout.ts`. Vóór de
+winkelwagen wordt niets gevraagd: geen contactgegevens, geen calculator.
+
+De winkelwagen staat in `localStorage` (`src/hooks/useAfhaalWagen.ts`) en gaat altijd door
+`parseSelection` — wat erin staat is een voorkeur, de server rekent opnieuw. Links met
+`?d=…&days=…&pomp=1` (toestelpagina, condenspompfiche) vullen de wagen aan en worden daarna
+uit de URL gehaald. De pagina's dragen `className="v3c as"`: `.v3c` voor de opmaak van
+`V3Header`, `.as` (`src/styles/afhaalshop.css`) voor de rest. Een huurperiode is altijd een
+hele week uit `PICKUP_PERIODS`; een vrij aantal dagen valt server-side terug op één week.
+
+De webshop is voorlopig **alleen Nederlands**. `/fr/location/enlevement` en
+`/en/rental/collection` laden via `handle.perTaal` nog de vorige, vertaalde afhaalpagina
+(`VerhuurAfhalenVertaaldPage.tsx`); `api/afhaal-checkout.ts` stuurt een Nederlandse betaler
+daarom terug naar `/verhuur/afhalen/bevestiging` en een Franse of Engelse naar de vertaalde
+pagina. Wie de webshop vertaalt, haalt die oude pagina en dat onderscheid weg.
+
 ### SEO-metadata staat op één plek
 
 Titel en beschrijving van elke route staan in `src/data/seo.ts`, niet in de pagina zelf —

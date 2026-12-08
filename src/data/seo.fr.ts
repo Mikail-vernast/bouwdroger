@@ -197,6 +197,21 @@ export const SEO_FR: Record<SeoSleutel, SeoEntry> = {
     description:
       "Louez déshumidificateurs, ventilateurs et chauffages à prix d'enlèvement réduits et enlevez-les à notre dépôt d'Aartselaar. Réservation en ligne, 5 % de remise.",
   },
+  verhuurAfhalenWinkelwagen: {
+    title: "Votre panier | Enlèvement | Vernast",
+    description: "Vos appareils, votre période de location et votre prix total pour un enlèvement à Aartselaar.",
+    noindex: true,
+  },
+  verhuurAfhalenBoeking: {
+    title: "Moment d'enlèvement et coordonnées | Vernast",
+    description: "Choisissez votre moment d'enlèvement, complétez vos coordonnées et payez votre réservation.",
+    noindex: true,
+  },
+  verhuurAfhalenBevestiging: {
+    title: "Votre réservation d'enlèvement | Vernast",
+    description: "Confirmation et instructions d'enlèvement de votre réservation.",
+    noindex: true,
+  },
   toebehorenCondenspomp: {
     title: "Location pompe à condensats pour déshumidificateur | Vernast",
     description:

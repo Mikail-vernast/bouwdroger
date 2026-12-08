@@ -254,6 +254,22 @@ export const SEO = {
     description:
       "Huur losse bouwdrogers, ventilatoren en kachels tegen lagere afhaalprijzen en haal ze op in ons magazijn in Aartselaar. Online reserveren met 5% korting.",
   },
+  /* De stappen ná de productenpagina: persoonlijk, zonder eigen zoekintentie. */
+  verhuurAfhalenWinkelwagen: {
+    title: "Uw winkelwagen | Zelf afhalen | Vernast",
+    description: "Uw gekozen toestellen, huurperiode en totaalprijs voor een afhaling in Aartselaar.",
+    noindex: true,
+  },
+  verhuurAfhalenBoeking: {
+    title: "Afhaalmoment en gegevens | Zelf afhalen | Vernast",
+    description: "Kies uw afhaalmoment, vul uw gegevens in en reken uw afhaalreservatie af.",
+    noindex: true,
+  },
+  verhuurAfhalenBevestiging: {
+    title: "Uw afhaalreservatie | Vernast",
+    description: "Bevestiging en afhaalinstructies van uw reservatie.",
+    noindex: true,
+  },
   /* De fiche van een toebehoren. Mikt op "condenspomp huren" en niet op
      "bouwdroger huren": dat laatste is de homepage, en wie een pomp zoekt
      heeft het toestel meestal al. */

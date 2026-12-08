@@ -1,0 +1,113 @@
+import type React from "react";
+import { Link } from "react-router-dom";
+import { AFHAAL, euro } from "./afhaal";
+
+/**
+ * Wat de vier pagina's van de afhaalwebshop delen: bedragweergave, de
+ * stappenbalk en de winkelwagenbalk onderaan op mobiel.
+ */
+
+const STAPPEN = [
+  { label: "Producten", to: AFHAAL.shop },
+  { label: "Winkelwagen", to: AFHAAL.wagen },
+  { label: "Afhaalmoment" },
+  { label: "Gegevens" },
+  { label: "Betaling" },
+];
+
+/** De stappenbalk; afgeronde stappen met een pad zijn klikbaar. */
+export function Stappen({ huidig }: { huidig: number }) {
+  return (
+    <ol className="steps" aria-label="Stappen van uw afhaalreservatie">
+      {STAPPEN.map((stap, i) => {
+        const klasse = i < huidig ? "done" : i === huidig ? "cur" : undefined;
+        return (
+          <li key={stap.label} className={klasse} aria-current={i === huidig ? "step" : undefined}>
+            {i < huidig && stap.to ? <Link to={stap.to}>{stap.label}</Link> : stap.label}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+export function WagenIcoon({ size = 18 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="9" cy="20" r="1.4" />
+      <circle cx="18" cy="20" r="1.4" />
+      <path d="M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L21 7.5H6.3" />
+    </svg>
+  );
+}
+
+/**
+ * De compacte winkelwagenbalk onderaan het scherm, op mobiel.
+ *
+ * Verschijnt pas zodra er iets in de wagen ligt: een lege balk neemt enkel
+ * schermruimte in. Op desktop staat de mini-winkelwagen rechts (zie CSS).
+ */
+export function WagenBalk({ units, perDag }: { units: number; perDag: number }) {
+  return (
+    <div className={`bar${units > 0 ? " on" : ""}`} aria-hidden={units === 0}>
+      <div>
+        <b>
+          {units} toestel{units === 1 ? "" : "len"} · {euro(perDag)} / dag
+        </b>
+        <small>Inclusief btw</small>
+      </div>
+      <Link className="btn" to={AFHAAL.wagen} tabIndex={units === 0 ? -1 : undefined}>
+        <WagenIcoon /> Winkelwagen
+      </Link>
+    </div>
+  );
+}
+
+/**
+ * De rode hero van de afhaalwebshop, met het team erin.
+ *
+ * De eerste versie van de webshop opende op een kale grijze kop, en daarmee
+ * verdween het enige beeld van de mensen die de toestellen klaarzetten — wat
+ * de vroegere afhaalpagina wél had. Op de productenpagina staat hij voluit;
+ * op winkelwagen, boeking en bevestiging compacter, met de stappenbalk erin,
+ * zodat het formulier niet onder de vouw verdwijnt.
+ *
+ * `V3Header` krijgt `darkUntil=".as-hero"` en staat dus wit zolang hij boven
+ * dit rode blok hangt.
+ */
+export function AfhaalHero({
+  chip,
+  titel,
+  stap,
+  compact = false,
+  children,
+}: {
+  chip: string;
+  titel: string;
+  stap?: number;
+  compact?: boolean;
+  children?: React.ReactNode;
+}) {
+  return (
+    <section className={`as-hero${compact ? " compact" : ""}`}>
+      <div className="wrap hero-grid">
+        <div className="hero-copy">
+          {stap !== undefined && <Stappen huidig={stap} />}
+          <span className="chip">{chip}</span>
+          <h1>{titel}</h1>
+          {children}
+        </div>
+        <div className="hero-vis">
+          <img
+            src="/vernast/team-tools.webp"
+            alt="Het Vernast-team met bouwdrogers en ventilatoren"
+            width={1400}
+            height={859}
+            fetchPriority="high"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}

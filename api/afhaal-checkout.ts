@@ -295,8 +295,12 @@ export async function POST(request: Request): Promise<Response> {
         },
       ],
       // Bancontact, iDEAL en Klarna sturen de bezoeker even naar hun eigen app
-      // of bank; hierlangs komt die terug op de afhaalpagina.
-      return_url: `${origin}${betaalPad("/verhuur/afhalen", taal)}?${query}&session_id={CHECKOUT_SESSION_ID}`,
+      // of bank; hierlangs komt die terug. In het Nederlands is dat sinds de
+      // afhaalwebshop een eigen bevestigingsroute; de winkelwagen staat in de
+      // browser, maar de selectie reist mee voor wie op een ander toestel
+      // terugkomt. Frans en Engels houden voorlopig de vorige afhaalpagina,
+      // die de terugkeer zelf afhandelt.
+      return_url: `${origin}${betaalPad(taal === "nl" ? "/verhuur/afhalen/bevestiging" : "/verhuur/afhalen", taal)}?${query}&session_id={CHECKOUT_SESSION_ID}`,
       /*
         Wat de webhook en de terugkeerpagina nodig hebben om hier een order van
         te maken. `type: afhaal` is het onderscheid: zonder die sleutel zou
