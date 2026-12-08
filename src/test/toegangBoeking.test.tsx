@@ -26,13 +26,16 @@ describe("toegang kiezen bij de boeking", () => {
     expect(screen.queryByRole("button", { name: "Eén verdieping meer" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Eén verdieping minder" })).toBeNull();
     const choices = within(screen.getByRole("group", { name: "Hoe bereiken we de verdiepingen?" }));
-    const buttons = choices.getAllByRole("button");
+    // Vier keuzes, plus een i-knop bij de twee betalende (Ladder, Niets voorzien).
+    const buttons = choices.getAllByRole("button").filter((b) => b.hasAttribute("aria-pressed"));
     expect(buttons).toHaveLength(4);
+    expect(choices.getByRole("button", { name: "Meer uitleg over Ladder" })).toBeTruthy();
+    expect(choices.getByRole("button", { name: "Meer uitleg over Niets voorzien" })).toBeTruthy();
     expect(choices.getByRole("button", { name: /^Trap/ }).textContent).toContain("Inbegrepen");
     expect(choices.getByRole("button", { name: /^Lift/ }).textContent).toContain("Inbegrepen");
     expect(choices.getByRole("button", { name: /^Ladder/ }).textContent).toContain("+ € 39 eenmalig");
-    expect(choices.getByRole("button", { name: /Niets voorzien/ }).textContent).toContain("+ € 115 eenmalig");
-    for (const label of [/^Trap/, /^Lift/, /^Ladder/, /Niets voorzien/]) {
+    expect(choices.getByRole("button", { name: /^Niets voorzien/ }).textContent).toContain("+ € 115 eenmalig");
+    for (const label of [/^Trap/, /^Lift/, /^Ladder/, /^Niets voorzien/]) {
       const button = choices.getByRole("button", { name: label });
       expect(button.querySelector("img")?.getAttribute("src")).toMatch(/\.webp$/);
       fireEvent.click(button);
