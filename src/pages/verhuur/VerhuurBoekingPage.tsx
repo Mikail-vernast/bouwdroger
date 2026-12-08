@@ -333,8 +333,6 @@ function isComplete(c: Customer, type: CustomerType, leverbaar: boolean): boolea
     !nepEmail(c.mail) &&
     isValidPhone(c.tel) &&
     c.addr.trim().length > 3 &&
-    // Een huisnummer hoort erbij: zonder kan de technieker de werf niet vinden.
-    /\d/.test(c.addr) &&
     c.post.trim().length === 4 &&
     c.city.trim().length > 1 &&
     proOk &&
@@ -546,28 +544,13 @@ const VerhuurBoekingPage = () => {
   */
   const gemeenteBekend = gemeenten.length > 0 && gemeenten.includes(customer.city);
 
-  /* Straat en nummer apart in beeld, samen in `customer.addr`. */
-  const splitsAdres = (addr: string): [string, string] => {
-    const m = /^(.*?[^\d\s])\s+(\d+[0-9A-Za-z/ -]*)$/.exec(addr.trim());
-    return m ? [m[1], m[2].trim()] : [addr, ""];
-  };
-  const [[straat, huisnr], setAdresDelen] = useState<[string, string]>(() => splitsAdres(customer.addr));
-  const zetAdres = (s: string, n: string) => {
-    // Autofill of plakken zet "Kerkstraat 12" in één keer in het straatveld: splits
-    // het dan. Wie zelf letter per letter typt, wordt niet onder de hand verplaatst.
-    const ingevuld = s.length - straat.length > 1;
-    const [s2, n2] = !n && ingevuld && /\s\d/.test(s) ? splitsAdres(s) : [s, n];
-    setAdresDelen([s2, n2]);
-    setCustomer((c) => ({ ...c, addr: `${s2.trim()} ${n2.trim()}`.trim() }));
-  };
-
   /*
     Straatvoorstellen via api/straten (OpenStreetMap), zolang er nog geen
     huisnummer staat: daarna weet de klant zijn straat al.
   */
   const [straten, setStraten] = useState<string[]>([]);
   useEffect(() => {
-    const q = straat.trim();
+    const q = customer.addr.trim();
     if (q.length < 3 || /\d/.test(q) || !/^\d{4}$/.test(customer.post)) {
       setStraten([]);
       return;
@@ -588,7 +571,7 @@ const VerhuurBoekingPage = () => {
       window.clearTimeout(timer);
       ctrl.abort();
     };
-  }, [straat, customer.post, customer.city, customer.land]);
+  }, [customer.addr, customer.post, customer.city, customer.land]);
 
   const [fotoGroot, setFotoGroot] = useState(false);
   // Escape sluit de vergrote foto, en de pagina scrolt er niet onder mee.
@@ -675,7 +658,12 @@ const VerhuurBoekingPage = () => {
     Beide betaalwijzen naast elkaar in de stap Betaling: elk zijn eigen bedrag,
     uit dezelfde berekening als Stripe — geen eigen 5% hier.
   */
-  const totaalOnline = useMemo(() => bookingSummary(config, { ...options, payment: "online" }).grossTotal, [config, options]);
+  /* Wat de pompen samen kosten als ze op elke bouwdroger staan — zelfde som als de orderregel. */
+  const pompTotaal = useMemo(() => {
+    const met = bookingSummary(config, { ...options, pumps: 99 });
+    return met.lines.filter((r) => r.l.includes("condenspomp")).reduce((som, r) => som + r.v, 0);
+  }, [config, options]);
+    const totaalOnline = useMemo(() => bookingSummary(config, { ...options, payment: "online" }).grossTotal, [config, options]);
   const totaalLevering = useMemo(() => bookingSummary(config, { ...options, payment: "levering" }).grossTotal, [config, options]);
   const {
     base: pakketPrijs,
@@ -1990,38 +1978,20 @@ const VerhuurBoekingPage = () => {
                       {/* De gemeente staat er al bij: wie een postcode gaf, hoeft ze niet opnieuw te typen. */}
                       {gemeenteBekend ? ` · ${customer.post} ${customer.city}` : ""}
                     </label>
-                    {/*
-                      Straat en huisnummer apart (07-12-2026, op vraag): in één veld
-                      liepen ze in elkaar ("Ballaarstraat 99003"). Ze worden samen
-                      bewaard als `addr`, zodat order en portaal niets merken. Vult
-                      de browser "Kerkstraat 12" in het straatveld, dan splitst het.
-                    */}
-                    <div className="vb-adres">
-                      <input
-                        type="text"
-                        id="fAddr"
-                        name="address-line1"
-                        autoComplete="address-line1"
-                        list={straten.length ? "fAddrLijst" : undefined}
-                        placeholder={t.adresPlaceholder}
-                        value={straat}
-                        onChange={(e) => zetAdres(maskStreet(e.target.value), huisnr)}
-                      />
-                      <input
-                        type="text"
-                        id="fNr"
-                        aria-label={t.huisnummer}
-                        inputMode="text"
-                        autoComplete="off"
-                        placeholder={t.huisnummer}
-                        value={huisnr}
-                        onChange={(e) => zetAdres(straat, e.target.value.replace(/[^0-9A-Za-z/ -]/g, "").slice(0, 10))}
-                      />
-                    </div>
+                    <input
+                      type="text"
+                      id="fAddr"
+                      name="address-line1"
+                      autoComplete="address-line1"
+                      list={straten.length ? "fAddrLijst" : undefined}
+                      placeholder={t.adresPlaceholder}
+                      value={customer.addr}
+                      onChange={(e) => setCustomer({ ...customer, addr: maskStreet(e.target.value) })}
+                    />
                     {straten.length > 0 && (
                       <datalist id="fAddrLijst">
                         {straten.map((s) => (
-                          <option key={s} value={s} />
+                          <option key={s} value={`${s} `} />
                         ))}
                       </datalist>
                     )}
@@ -2361,13 +2331,21 @@ const VerhuurBoekingPage = () => {
                     {/* Geen uitlegregels meer bij de extra's (07-12-2026, op vraag): de i-knop vertelt het. */}
                   </span>
                   <span className="exp">
-                    {/* "€ 2" in plaats van "€ 2,00": een rond dagbedrag leest lichter. Zelfde aanpak als `ladderFee`. */}
-                    {Number.isInteger(PUMP.price)
-                      ? taal === "nl"
-                        ? `€ ${PUMP.price}`
-                        : formatEuro(PUMP.price, taal, 0)
-                      : eur(PUMP.price)}
-                    <small>{t.perPompDag}</small>
+                    {/*
+                      Het volledige bedrag voor de hele huurtermijn bovenaan, het
+                      dagtarief eronder (08-12-2026, op vraag): "€ 2" las als de
+                      prijs, terwijl de klant voor drie toestellen en vier weken
+                      betaalt. Uit dezelfde berekening als het besteloverzicht.
+                    */}
+                    {eur(pompTotaal)}
+                    <small>
+                      {Number.isInteger(PUMP.price)
+                        ? taal === "nl"
+                          ? `€ ${PUMP.price}`
+                          : formatEuro(PUMP.price, taal, 0)
+                        : eur(PUMP.price)}{" "}
+                      {t.perPompDag}
+                    </small>
                   </span>
                   {/*
                     Eén knop zoals bij de andere extra's, geen teller: een pomp
