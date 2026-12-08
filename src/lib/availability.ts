@@ -14,6 +14,7 @@ import { rateLimit } from "./rateLimit.js";
 import { withRetry } from "./retry.js";
 import { notifyAvailabilityFailure } from "./slack.js";
 import type { DeviceLine } from "./verhuur.js";
+import { lokaleTestmodus } from "./lokaleTestmodus.js";
 
 /*
   Krapper dan bij de order-webhook, want hier staat een bezoeker te wachten. Met
@@ -55,6 +56,13 @@ function endpoint(): string | null {
 function call(body: Record<string, unknown>): Promise<AvailabilityResult> {
   const url = endpoint();
   const secret = process.env.VERNAST_WEBHOOK_SECRET;
+  if (lokaleTestmodus()) {
+    // Local test mode: no portal, so every date is free and holds are no-ops.
+    return Promise.resolve({
+      ok: true,
+      answer: { capacity: {}, peak: {}, blocked_start_dates: [], available: true },
+    });
+  }
   if (!url || !secret) {
     return Promise.resolve({
       ok: false,

@@ -16,6 +16,7 @@
  * beide delen `releaseSession`. Deze route bestaat voor het moment dat er
  * helemaal geen nieuwe sessie komt.
  */
+import { stripeSleutels } from "../src/lib/stripeSleutels.js";
 import Stripe from "stripe";
 import { releaseSession } from "../src/lib/checkoutSession.js";
 import { clientIp, gate, tooManyRequests } from "../src/lib/rateLimit.js";
@@ -47,7 +48,7 @@ export async function POST(request: Request): Promise<Response> {
   const attempt = limit.attempt();
   if (!attempt.allowed) return tooManyRequests(attempt.retryAfter);
 
-  const key = process.env.STRIPE_SECRET_KEY;
+  const key = stripeSleutels(request).secret;
   if (!key) return json({ error: "Stripe is nog niet geconfigureerd op deze omgeving." }, 500);
 
   let body: Body;

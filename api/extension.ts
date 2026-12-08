@@ -17,6 +17,8 @@
  * en terugbelt.
  */
 import Stripe from "stripe";
+import { leesBoekingOpBetaling } from "../src/lib/bancontactOpslag.js";
+import { alsSessie, paymentIdUit } from "../src/lib/bancontactLevering.js";
 import { betaalTaal, foutmelding } from "../src/lib/betaalTaal.js";
 import { isReference } from "../src/lib/booking.js";
 import { alertExtensionFailure, sendExtensionRequest } from "../src/lib/mail.js";
@@ -28,7 +30,11 @@ import {
   type VernastExtensionPayload,
 } from "../src/lib/vernastExtension.js";
 
-const SESSION_ID = /^cs_[A-Za-z0-9_]{1,255}$/;
+/**
+ * Een Stripe-sessie (`cs_…`) of een Bancontact Pro-betaling (`bc_<paymentId>`):
+ * de verlenglink van een Bancontact-boeking draagt die laatste.
+ */
+const SESSION_ID = /^(cs_[A-Za-z0-9_]{1,255}|bc_(?:test_)?[A-Za-z0-9]{10,64})$/;
 
 /** Hoeveel dagen een klant in één keer kan bijvragen. */
 const MAX_EXTRA_DAGEN = 56;
@@ -45,6 +51,16 @@ function meta(session: Stripe.Checkout.Session, key: string): string {
 }
 
 async function loadSession(id: string): Promise<Stripe.Checkout.Session | null> {
+  /*
+    Bancontact: de boeking staat in onze eigen opslag. Alleen een afgeleverde
+    (= betaalde) boeking kan verlengd worden, net als hieronder bij Stripe.
+  */
+  if (id.startsWith("bc_")) {
+    const paymentId = paymentIdUit(id);
+    const b = paymentId ? await leesBoekingOpBetaling(paymentId) : null;
+    // De link moet ook de juiste vorm hebben: een sandboxboeking is `bc_test_…`.
+    return b?.afgeleverd && alsSessie(b).id === id ? alsSessie(b) : null;
+  }
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) return null;
 

@@ -24,11 +24,16 @@
 import { controleerKeyMode } from './guardKeyMode';
 import { headersFor, matchRedirect } from './vercelRouting';
 import { setPlatformWaitUntil } from '../src/lib/platformWaitUntil';
+import { setBancontactOpslag } from '../src/lib/bancontactOpslag';
 
 import * as aanvraag from '../api/aanvraag';
 import * as pakketMail from '../api/pakket-mail';
 import * as afhaalCheckout from '../api/afhaal-checkout';
 import * as availability from '../api/availability';
+import * as bancontactCallback from '../api/bancontact-callback';
+import * as bancontactCheckout from '../api/bancontact-checkout';
+import * as bancontactStatus from '../api/bancontact-status';
+import * as overschrijving from '../api/overschrijving';
 import * as bookingEvent from '../api/booking-event';
 import * as bookingRelease from '../api/booking-release';
 import * as checkout from '../api/checkout';
@@ -92,6 +97,10 @@ const ROUTES: Record<string, RouteModule> = {
   '/api/pakket-mail': pakketMail,
   '/api/afhaal-checkout': afhaalCheckout,
   '/api/availability': availability,
+  '/api/bancontact-callback': bancontactCallback,
+  '/api/bancontact-checkout': bancontactCheckout,
+  '/api/bancontact-status': bancontactStatus,
+  '/api/overschrijving': overschrijving,
   '/api/booking-event': bookingEvent,
   '/api/booking-release': bookingRelease,
   '/api/checkout': checkout,
@@ -121,6 +130,8 @@ export interface Env {
   CRON_OWNER?: string;
   /** De hostnaam waar deze site op hoort te staan. Zie `normalizeHost()`. */
   CANONICAL_HOST?: string;
+  /** Bancontact Pro: wachtende boekingen. Zie `src/lib/bancontactOpslag.ts`. */
+  BANCONTACT_BOEKINGEN?: KVNamespace;
 }
 
 /**
@@ -159,6 +170,7 @@ export default {
     // de request hangen, anders breekt de runtime het af zodra het antwoord
     // vertrokken is. Zie src/lib/platformWaitUntil.ts.
     setPlatformWaitUntil((task) => ctx.waitUntil(task));
+    setBancontactOpslag(env.BANCONTACT_BOEKINGEN ?? null);
 
     const url = new URL(request.url);
 
@@ -236,6 +248,7 @@ export default {
    */
   async scheduled(event: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
     setPlatformWaitUntil((task) => ctx.waitUntil(task));
+    setBancontactOpslag(env.BANCONTACT_BOEKINGEN ?? null);
 
     const eigenaar = env.CRON_OWNER ?? 'vercel';
     if (eigenaar !== 'cloudflare') {

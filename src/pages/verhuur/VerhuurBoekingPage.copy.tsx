@@ -163,6 +163,72 @@ export interface BoekingTeksten {
   /* Controle en bevestiging */
   geduldKop: string;
   geduldSub: string;
+  /** Bancontact op een computer: het betaalpaneel met de QR. */
+  bcKop: string;
+  bcTeBetalen: string;
+  bcStappen: [string, string, string];
+  bcGeldigTot: (uur: string) => string;
+  bcVerlopen: string;
+  bcWacht: string;
+  /** Computer checkout (08-12-2026): the KBC QR above the Stripe form. */
+  qrKop: string;
+  qrOf: string;
+  /** One sentence next to the QR, instead of three numbered steps. */
+  qrUitleg: string;
+  /** Title of the payment step: the amount itself. */
+  betaalTitel: (bedrag: string) => string;
+  /** Under "Vandaag te betalen" when only the deposit is paid now. */
+  restBijLevering: (bedrag: string) => ReactNode;
+  qrVerlopen: string;
+  qrBetaald: string;
+  bcTest: string;
+  bcQrAlt: string;
+  bcKaartKop: string;
+  bcKaartSub: string;
+  bcKaartKnop: string;
+  bcKaartBezig: string;
+  bcKaartAlBetaald: string;
+  bcKaartNogBezig: string;
+  /** Betalen via overschrijving (vanuit het Bancontact-paneel). */
+  ovKnop: string;
+  ovSub: string;
+  ovTeSnel: string;
+  /** Pc: online (Stripe) of overschrijving. Gsm: alleen Bancontact, zonder keuze. */
+  mKop: string;
+  mOnline: string;
+  mOnlineSub: string;
+  mOverschrijving: string;
+  mOverschrijvingSub: string;
+  mOverschrijvingNoot: string;
+  /** Variant A (08-12-2026): label, voetregels en wat de klant bij overschrijving krijgt. */
+  mSnelst: string;
+  mOnlineNoot: string;
+  mOverschrijvingNee: string;
+  mOvRekening: string;
+  mOvMededeling: string;
+  mOvQr: string;
+  knopBancontact: string;
+  knopOverschrijven: string;
+  ovBezig: string;
+  ovKop: string;
+  ovLead: (bedrag: string, uiterlijk: string) => string;
+  ovBedrag: string;
+  ovRekening: string;
+  ovMededeling: string;
+  ovMededelingNoot: string;
+  ovKopieer: string;
+  ovGekopieerd: string;
+  ovMail: string;
+  ovReferentie: string;
+  ovTest: string;
+  ovMislukt: string;
+  ovOntvangen: string;
+  ovSchrijf: (bedrag: string) => string;
+  ovVast: string;
+  ovBegunstigde: string;
+  ovUiterlijk: string;
+  ovScan: string;
+  ovScanSub: string;
   vastKop: string;
   vastSub: (voorschot: string) => string;
   referentie: string;
@@ -499,6 +565,68 @@ const nl: BoekingTeksten = {
 
   geduldKop: "Even geduld",
   geduldSub: "We bevestigen uw betaling. Sluit dit venster niet.",
+  bcKop: "Betaal met Bancontact op uw gsm",
+  bcTeBetalen: "Te betalen",
+  bcStappen: [
+    "Open de Bancontact-app of de app van uw bank op uw gsm.",
+    "Scan de code hiernaast.",
+    "Bevestig de betaling. Deze pagina gaat vanzelf verder.",
+  ],
+  bcGeldigTot: (uur) => `Toestellen gereserveerd tot ${uur}`,
+  bcVerlopen: "De reservatie is verlopen. Ga terug en start de betaling opnieuw.",
+  bcWacht: "Wachten op uw betaling",
+  qrKop: "Scan met uw gsm",
+  qrOf: "of betaal op deze computer",
+  qrUitleg: "Open de Bancontact-app of de app van uw bank, scan de code en bevestig. Deze pagina gaat vanzelf verder.",
+  betaalTitel: (bedrag) => `Betaal ${bedrag}`,
+  restBijLevering: (bedrag) => <>Rest <b>{bedrag}</b> bij levering</>,
+  qrVerlopen: "Deze code is verlopen. Betaal hieronder op deze computer.",
+  qrBetaald: "Betaald via Bancontact. We bevestigen uw boeking.",
+  bcTest: "Testomgeving: scan met de Bancontact-test-app, er wordt geen echt geld afgeschreven.",
+  bcQrAlt: "Bancontact-betaalcode",
+  bcKaartKop: "Liever op deze computer betalen?",
+  bcKaartSub: "Met de kaart (Visa, Mastercard, Bancontact) of via overschrijving. Zelfde bedrag.",
+  bcKaartKnop: "Betaal met kaart",
+  bcKaartBezig: "Even wisselen…",
+  bcKaartAlBetaald: "Uw betaling met Bancontact is al binnen. We bevestigen uw boeking.",
+  bcKaartNogBezig: "Uw Bancontact-betaling is nog bezig. Rond ze af in de app, of probeer het zo meteen opnieuw.",
+  ovKnop: "Betaal via overschrijving",
+  ovSub: "Vanuit uw bank op de computer, zonder app of kaart.",
+  ovTeSnel: "Voor een levering binnen 3 werkdagen is een overschrijving te traag.",
+  mKop: "Hoe betaalt u?",
+  mOnline: "Online betalen",
+  mOnlineSub: "Met de Bancontact-app, uw bankkaart, Visa of Mastercard.",
+  mOverschrijving: "Overschrijving",
+  mOverschrijvingSub: "Vanuit uw eigen bank. U krijgt alles op het scherm en per mail.",
+  mOverschrijvingNoot: "Bevestigd zodra uw betaling binnen is",
+  mSnelst: "Snelst",
+  mOnlineNoot: "Uw levering ligt meteen vast",
+  mOverschrijvingNee: "Kan niet: uw levering is binnen 3 werkdagen",
+  mOvRekening: "Rekeningnummer",
+  mOvMededeling: "Mededeling",
+  mOvQr: "QR-code",
+  knopBancontact: "Betaal met Bancontact",
+  knopOverschrijven: "Boeken, ik schrijf over",
+  ovBezig: "Even geduld…",
+  ovKop: "Uw boeking staat klaar",
+  ovLead: (bedrag, uiterlijk) => `Schrijf ${bedrag} over vóór ${uiterlijk}. Zodra het geld binnen is, ligt uw levering vast en krijgt u een bevestiging.`,
+  ovBedrag: "Bedrag",
+  ovRekening: "Rekening",
+  ovMededeling: "Gestructureerde mededeling",
+  ovMededelingNoot: "Gebruik exact deze mededeling: zo koppelen we uw betaling automatisch aan uw boeking.",
+  ovKopieer: "Kopieer",
+  ovGekopieerd: "Gekopieerd",
+  ovMail: "U krijgt deze gegevens ook per mail, met een knop om toch meteen online te betalen.",
+  ovReferentie: "Uw referentie",
+  ovTest: "Testomgeving: dit is een TEST-boeking, er wordt niets geleverd.",
+  ovMislukt: "Uw boeking kon niet bewaard worden. Probeer het opnieuw of bel ons op 03 689 90 65.",
+  ovOntvangen: "Boeking ontvangen",
+  ovSchrijf: (b) => `Schrijf ${b} over`,
+  ovVast: "Uw toestellen liggen vast. Zodra uw betaling binnen is, bevestigen we uw levering. U kreeg deze gegevens ook per mail.",
+  ovBegunstigde: "Begunstigde",
+  ovUiterlijk: "Betaal uiterlijk",
+  ovScan: "Scan met uw bank-app",
+  ovScanSub: "KBC, Belfius, ING, BNP Paribas Fortis, Argenta … vullen alles zelf in.",
   vastKop: "Uw boeking staat vast",
   vastSub: (voorschot) =>
     `Wij bevestigen uw levering telefonisch binnen één werkdag. Betaalde u volledig online, dan staat uw factuur meteen in uw mailbox, met 5% korting. Koos u voor ${voorschot} bevestiging, dan betaalt u het saldo bij levering.`,
@@ -828,6 +956,68 @@ const fr: BoekingTeksten = {
 
   geduldKop: "Un instant",
   geduldSub: "Nous confirmons votre paiement. Ne fermez pas cette fenêtre.",
+  bcKop: "Payez avec Bancontact sur votre smartphone",
+  bcTeBetalen: "À payer",
+  bcStappen: [
+    "Ouvrez l'app Bancontact ou l'app de votre banque sur votre smartphone.",
+    "Scannez le code ci-contre.",
+    "Confirmez le paiement. Cette page continue automatiquement.",
+  ],
+  bcGeldigTot: (uur) => `Appareils réservés jusqu'à ${uur}`,
+  bcVerlopen: "La réservation a expiré. Revenez en arrière et relancez le paiement.",
+  bcWacht: "En attente de votre paiement",
+  qrKop: "Scannez avec votre smartphone",
+  qrOf: "ou payez sur cet ordinateur",
+  qrUitleg: "Ouvrez l'app Bancontact ou celle de votre banque, scannez le code et confirmez. Cette page continue automatiquement.",
+  betaalTitel: (bedrag) => `Payer ${bedrag}`,
+  restBijLevering: (bedrag) => <>Solde <b>{bedrag}</b> à la livraison</>,
+  qrVerlopen: "Ce code a expiré. Payez ci-dessous sur cet ordinateur.",
+  qrBetaald: "Payé via Bancontact. Nous confirmons votre réservation.",
+  bcTest: "Environnement de test : scannez avec l'app de test Bancontact, aucun argent réel n'est débité.",
+  bcQrAlt: "Code de paiement Bancontact",
+  bcKaartKop: "Vous préférez payer sur cet ordinateur ?",
+  bcKaartSub: "Par carte (Visa, Mastercard, Bancontact) ou par virement. Même montant.",
+  bcKaartKnop: "Payer par carte",
+  bcKaartBezig: "Un instant…",
+  bcKaartAlBetaald: "Votre paiement Bancontact est déjà reçu. Nous confirmons votre réservation.",
+  bcKaartNogBezig: "Votre paiement Bancontact est encore en cours. Terminez-le dans l'app, ou réessayez dans un instant.",
+  ovKnop: "Payer par virement",
+  ovSub: "Depuis votre banque sur l'ordinateur, sans app ni carte.",
+  ovTeSnel: "Pour une livraison dans les 3 jours ouvrables, un virement est trop lent.",
+  mKop: "Comment payez-vous ?",
+  mOnline: "Payer en ligne",
+  mOnlineSub: "Avec l'app Bancontact, votre carte bancaire, Visa ou Mastercard.",
+  mOverschrijving: "Virement",
+  mOverschrijvingSub: "Depuis votre propre banque. Vous recevez tout à l'écran et par e-mail.",
+  mOverschrijvingNoot: "Confirmé dès réception de votre paiement",
+  mSnelst: "Le plus rapide",
+  mOnlineNoot: "Votre livraison est confirmée immédiatement",
+  mOverschrijvingNee: "Impossible : votre livraison a lieu dans les 3 jours ouvrables",
+  mOvRekening: "Numéro de compte",
+  mOvMededeling: "Communication",
+  mOvQr: "Code QR",
+  knopBancontact: "Payer avec Bancontact",
+  knopOverschrijven: "Réserver, je fais un virement",
+  ovBezig: "Un instant…",
+  ovKop: "Votre réservation est prête",
+  ovLead: (bedrag, uiterlijk) => `Virez ${bedrag} avant le ${uiterlijk}. Dès réception, votre livraison est confirmée et vous recevez une confirmation.`,
+  ovBedrag: "Montant",
+  ovRekening: "Compte",
+  ovMededeling: "Communication structurée",
+  ovMededelingNoot: "Utilisez exactement cette communication : nous relions ainsi automatiquement votre paiement à votre réservation.",
+  ovKopieer: "Copier",
+  ovGekopieerd: "Copié",
+  ovMail: "Vous recevez aussi ces données par e-mail, avec un bouton pour payer en ligne immédiatement.",
+  ovReferentie: "Votre référence",
+  ovTest: "Environnement de test : réservation TEST, rien ne sera livré.",
+  ovMislukt: "Votre réservation n'a pas pu être enregistrée. Réessayez ou appelez-nous au 03 689 90 65.",
+  ovOntvangen: "Réservation reçue",
+  ovSchrijf: (b) => `Virez ${b}`,
+  ovVast: "Vos appareils sont réservés. Dès réception de votre paiement, nous confirmons votre livraison. Vous avez aussi reçu ces données par e-mail.",
+  ovBegunstigde: "Bénéficiaire",
+  ovUiterlijk: "Payer au plus tard",
+  ovScan: "Scannez avec votre app bancaire",
+  ovScanSub: "KBC, Belfius, ING, BNP Paribas Fortis, Argenta … remplissent tout automatiquement.",
   vastKop: "Votre réservation est confirmée",
   vastSub: (voorschot) =>
     `Nous confirmons votre livraison par téléphone dans un délai d'un jour ouvrable. Si vous avez tout payé en ligne, votre facture se trouve déjà dans votre boîte mail, avec 5 % de réduction. Si vous avez choisi la confirmation de ${voorschot}, vous payez le solde à la livraison.`,
@@ -1155,6 +1345,68 @@ const en: BoekingTeksten = {
 
   geduldKop: "One moment",
   geduldSub: "We are confirming your payment. Please don't close this window.",
+  bcKop: "Pay with Bancontact on your phone",
+  bcTeBetalen: "To pay",
+  bcStappen: [
+    "Open the Bancontact app or your banking app on your phone.",
+    "Scan the code shown here.",
+    "Confirm the payment. This page continues by itself.",
+  ],
+  bcGeldigTot: (uur) => `Equipment reserved until ${uur}`,
+  bcVerlopen: "The reservation has expired. Go back and start the payment again.",
+  bcWacht: "Waiting for your payment",
+  qrKop: "Scan with your phone",
+  qrOf: "or pay on this computer",
+  qrUitleg: "Open the Bancontact app or your banking app, scan the code and confirm. This page continues by itself.",
+  betaalTitel: (bedrag) => `Pay ${bedrag}`,
+  restBijLevering: (bedrag) => <>Remaining <b>{bedrag}</b> on delivery</>,
+  qrVerlopen: "This code has expired. Pay below on this computer.",
+  qrBetaald: "Paid via Bancontact. We are confirming your booking.",
+  bcTest: "Test environment: scan with the Bancontact test app, no real money is charged.",
+  bcQrAlt: "Bancontact payment code",
+  bcKaartKop: "Rather pay on this computer?",
+  bcKaartSub: "By card (Visa, Mastercard, Bancontact) or by bank transfer. Same amount.",
+  bcKaartKnop: "Pay by card",
+  bcKaartBezig: "Switching…",
+  bcKaartAlBetaald: "Your Bancontact payment has already arrived. We are confirming your booking.",
+  bcKaartNogBezig: "Your Bancontact payment is still in progress. Finish it in the app, or try again in a moment.",
+  ovKnop: "Pay by bank transfer",
+  ovSub: "From your bank on the computer, no app or card needed.",
+  ovTeSnel: "For a delivery within 3 working days a bank transfer is too slow.",
+  mKop: "How would you like to pay?",
+  mOnline: "Pay online",
+  mOnlineSub: "With the Bancontact app, your bank card, Visa or Mastercard.",
+  mOverschrijving: "Bank transfer",
+  mOverschrijvingSub: "From your own bank. You get everything on screen and by email.",
+  mOverschrijvingNoot: "Confirmed once your payment arrives",
+  mSnelst: "Fastest",
+  mOnlineNoot: "Your delivery is confirmed right away",
+  mOverschrijvingNee: "Not possible: your delivery is within 3 working days",
+  mOvRekening: "Account number",
+  mOvMededeling: "Reference",
+  mOvQr: "QR code",
+  knopBancontact: "Pay with Bancontact",
+  knopOverschrijven: "Book, I will pay by transfer",
+  ovBezig: "One moment…",
+  ovKop: "Your booking is ready",
+  ovLead: (bedrag, uiterlijk) => `Transfer ${bedrag} before ${uiterlijk}. Once the money arrives, your delivery is confirmed and you receive a confirmation.`,
+  ovBedrag: "Amount",
+  ovRekening: "Account",
+  ovMededeling: "Structured reference",
+  ovMededelingNoot: "Use exactly this reference: that is how we link your payment to your booking automatically.",
+  ovKopieer: "Copy",
+  ovGekopieerd: "Copied",
+  ovMail: "You also receive these details by e-mail, with a button to pay online right away.",
+  ovReferentie: "Your reference",
+  ovTest: "Test environment: this is a TEST booking, nothing will be delivered.",
+  ovMislukt: "Your booking could not be saved. Please try again or call us on 03 689 90 65.",
+  ovOntvangen: "Booking received",
+  ovSchrijf: (b) => `Transfer ${b}`,
+  ovVast: "Your equipment is reserved. As soon as your payment arrives, we confirm your delivery. You also received these details by email.",
+  ovBegunstigde: "Beneficiary",
+  ovUiterlijk: "Pay by",
+  ovScan: "Scan with your banking app",
+  ovScanSub: "KBC, Belfius, ING, BNP Paribas Fortis, Argenta … fill in everything for you.",
   vastKop: "Your booking is confirmed",
   vastSub: (voorschot) =>
     `We will confirm your delivery by phone within one working day. If you paid in full online, your invoice is already in your inbox, with a 5% discount. If you chose the ${voorschot} confirmation, you pay the balance on delivery.`,

@@ -99,6 +99,7 @@ function customerCard(p: Params): string {
 const PAYMENT_LABEL: Record<string, string> = {
   card: "Kaart",
   bancontact: "Bancontact",
+  bancontact_pro: "Bancontact",
   ideal: "iDEAL",
   apple_pay: "Apple Pay",
   google_pay: "Google Pay",

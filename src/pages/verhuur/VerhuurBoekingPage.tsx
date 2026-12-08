@@ -4,11 +4,15 @@ import { Link, useSearchParams } from "react-router-dom";
 import { CheckoutElementsProvider } from "@stripe/react-stripe-js/checkout";
 import type { Stripe as StripeJs } from "@stripe/stripe-js";
 import PageMeta from "@/components/PageMeta";
+import BancontactPaneel from "@/components/verhuur/BancontactPaneel";
+import BetaalQr, { type QrPaneel } from "@/components/verhuur/BetaalQr";
+import OverschrijvingPaneel, { type OverschrijvingGegevens } from "@/components/verhuur/OverschrijvingPaneel";
+import { overschrijvingMogelijk } from "@/lib/overschrijvingDatum";
 import BoekingBetaalformulier from "@/components/verhuur/BoekingBetaalformulier";
 import LeverplaatsZoeker from "@/components/verhuur/LeverplaatsZoeker";
 import LeverKalender from "@/components/verhuur/LeverKalender";
 import OptieInfo from "@/components/verhuur/OptieInfo";
-import { STRIPE_APPEARANCE } from "@/lib/stripeAppearance";
+import { STRIPE_APPEARANCE, STRIPE_FONTS } from "@/lib/stripeAppearance";
 import { isValidEmail, isValidPhone, maskBedrijf, maskBtw, maskEmail, maskName, maskPhone, maskStreet } from "@/lib/inputMask";
 import { controleerEmail, nepEmail, type MailOordeel } from "@/lib/emailControle";
 import {
@@ -63,7 +67,7 @@ import {
   zoneVoor,
   type Land,
 } from "@/lib/levering";
-import type { Plaats } from "@/lib/plaatsZoeker";
+import { plaatsenOpPostcode, type Plaats } from "@/lib/plaatsZoeker";
 import { CONTACT } from "@/lib/site";
 import { useSeo } from "@/data/seo";
 import { coverInTaal, extrasInTaal, packageSpecLineInTaal } from "@/data/verhuur.fr";
@@ -193,6 +197,31 @@ interface StoredBooking {
 }
 
 const STORAGE_KEY = "vernast-boeking";
+/** Het betaalpaneel van een lopende Bancontact-betaling (desktop), voor na een herlaadbeurt. */
+const BC_STORAGE_KEY = "vernast-boeking-bc";
+
+/** Wat het Bancontact-paneel op een computer toont. */
+interface BcPaneel {
+  /** De QR-afbeelding van Bancontact. */
+  qr: string;
+  /** Het bedrag dat Bancontact vraagt, in centen (van de server, nooit herberekend). */
+  cents: number;
+  /** Tot wanneer de toestellen vastliggen (ms sinds epoch). */
+  tot: number;
+}
+
+function leesBcPaneel(raw: string | null): BcPaneel | null {
+  if (!raw) return null;
+  try {
+    const p = JSON.parse(raw) as Partial<BcPaneel>;
+    if (typeof p.qr === "string" && p.qr.startsWith("https://") && typeof p.cents === "number" && typeof p.tot === "number") {
+      return { qr: p.qr, cents: p.cents, tot: p.tot };
+    }
+  } catch {
+    // Oude vorm of iets onleesbaars: geen paneel, de navraag loopt gewoon door.
+  }
+  return null;
+}
 
 function readStored(): StoredBooking | null {
   if (typeof sessionStorage === "undefined") return null;
@@ -342,7 +371,9 @@ const VerhuurBoekingPage = () => {
     Bewust in de initializer: één render later is te laat, dan heeft hij de
     dekkingsstap al zien staan.
   */
-  const [step, setStep] = useState(() => (searchParams.get("session_id") ? STEP_VERIFY : STEP_OPTIONS));
+  const [step, setStep] = useState(() =>
+    searchParams.get("session_id") || searchParams.get("bc") ? STEP_VERIFY : STEP_OPTIONS,
+  );
   const [deel, setDeel] = useState<Deel>("datum");
   const [toonGegevensFout, setToonGegevensFout] = useState(false);
   /* Telefoonfout pas na het verlaten van het veld, niet bij het eerste cijfer. */
@@ -495,9 +526,8 @@ const VerhuurBoekingPage = () => {
     let weg = false;
     void import("@/data/plaatsen").then(({ PLAATSEN }) => {
       if (weg) return;
-      const lijst = (PLAATSEN[customer.land === "NL" ? "NL" : "BE"] ?? [])
-        .filter(([, pc]) => pc === customer.post)
-        .map(([naam]) => naam);
+      // De gemeente zelf eerst (2500 → Lier, niet Koningshooikt), deelgemeenten erna.
+      const lijst = plaatsenOpPostcode(PLAATSEN, customer.land === "NL" ? "NL" : "BE", customer.post);
       setGemeenten(lijst);
       if (lijst.length) setCustomer((c) => (c.city.trim() ? c : { ...c, city: lijst[0] }));
     });
@@ -786,7 +816,19 @@ const VerhuurBoekingPage = () => {
       naarDeelEnScroll("datum", "stap1-datum", "start");
       return;
     }
-    void payAndConfirm();
+    if (!bancontact) {
+      void payAndConfirm();
+      return;
+    }
+    if (gsm) {
+      void payAndConfirm();
+      return;
+    }
+    if (methode === "overschrijving" && overschrijvingMogelijk(startDate)) {
+      void betaalViaOverschrijving();
+      return;
+    }
+    void payAndConfirm("kaart");
   };
 
   /*
@@ -1021,6 +1063,196 @@ const VerhuurBoekingPage = () => {
 
   const sessionId = searchParams.get("session_id");
   const cancelled = searchParams.get("betaling") === "geannuleerd";
+  /** Terug van de betaalpagina van Bancontact Pro (sandbox): het ondertekende token. */
+  const bcToken = searchParams.get("bc");
+
+  /*
+    Bancontact Pro (zie `src/lib/bancontactPro.ts`): op een productiedomein de
+    echte omgeving, elders de sandbox. De server zegt of ze hier aanstaat; dan
+    gaat "betalen" langs Bancontact, met Stripe als keuze "betaal met kaart".
+  */
+  const [bancontact, setBancontact] = useState(false);
+  const [bcTest, setBcTest] = useState(false);
+  /** Op een computer: het betaalpaneel met de QR, op onze eigen pagina. */
+  const [bcPaneel, setBcPaneel] = useState<BcPaneel | null>(null);
+  /** "Betaal met kaart": bezig met wisselen, of waarom het niet lukte. */
+  const [bcKaart, setBcKaart] = useState<"" | "bezig" | "betaald" | "nogBezig">("");
+  /** "Betaal via overschrijving": bezig, mislukt, of de gegevens om over te schrijven. */
+  const [ov, setOv] = useState<"" | "bezig" | "fout">("");
+  const [ovGegevens, setOvGegevens] = useState<OverschrijvingGegevens | null>(null);
+  /**
+   * De klant wisselt van Bancontact naar kaart of overschrijving. De server annuleert
+   * dan zelf de Bancontact-betaling; de navraag mag die annulering niet als "de klant
+   * heeft geannuleerd" lezen, anders springt de pagina terug terwijl de order er al is.
+   */
+  const wisselRef = useRef(false);
+  /*
+    Hoe betaald wordt. Op gsm geen keuze: één knop "Betaal met Bancontact", die de
+    bank-app opent (Bancontact Pro). Op een computer twee tegels: online via
+    Stripe (Bancontact-kaart met QR of kaartnummer, Visa, Mastercard) of
+    overschrijving.
+  */
+  const [methode] = useState<"online" | "overschrijving">("online");
+  /**
+   * Computer checkout (08-12-2026): the KBC Bancontact QR above the Stripe form.
+   * No choice beforehand; whichever is paid first wins (see `api/checkout.ts`).
+   */
+  const [qrPaneel, setQrPaneel] = useState<QrPaneel | null>(null);
+  // Pas na het laden: de pagina wordt vooraf gerenderd, zonder `window`.
+  const [gsm, setGsm] = useState(false);
+  useEffect(() => {
+    setGsm(window.matchMedia("(pointer: coarse)").matches);
+  }, []);
+  /** Klok voor "gereserveerd tot": om de halve minuut opnieuw tekenen. */
+  const [nu, setNu] = useState(() => Date.now());
+  useEffect(() => {
+    if (!bcPaneel) return;
+    const id = window.setInterval(() => setNu(Date.now()), 30_000);
+    return () => window.clearInterval(id);
+  }, [bcPaneel]);
+  useEffect(() => {
+    let active = true;
+    fetch("/api/bancontact-checkout")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { enabled?: boolean; test?: boolean | null } | null) => {
+        if (!active) return;
+        setBancontact(Boolean(data?.enabled));
+        setBcTest(data?.test === true);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  /*
+    Terug van Bancontact: om de twee seconden navragen tot de betaling vastligt.
+    Bancontact meldt het ook via de callback, maar die bereikt localhost niet en
+    kan laat komen; deze navraag erkent en bevestigt dan zelf.
+  */
+  useEffect(() => {
+    if (!bcToken) return;
+    // Een nieuwe Bancontact-betaling: een eerdere wissel telt niet meer.
+    wisselRef.current = false;
+    let active = true;
+    let pogingen = 0;
+    const stop = (fout: string) => {
+      setBcPaneel(null);
+      sessionStorage.removeItem(BC_STORAGE_KEY);
+      setStep(STEP_OPTIONS);
+      setDeel("extras");
+      setPayError(fout);
+      setSearchParams((prev) => {
+        const next = new URLSearchParams(prev);
+        next.delete("bc");
+        return next;
+      }, { replace: true });
+    };
+    // Na een herlaadbeurt op de computer: het paneel terug op het scherm.
+    const bewaard = leesBcPaneel(sessionStorage.getItem(BC_STORAGE_KEY));
+    if (bewaard) setBcPaneel(bewaard);
+    const vraag = () => {
+      fetch(`/api/bancontact-status?t=${encodeURIComponent(bcToken)}`)
+        .then((r) => {
+          // Onbekend token of boeking verlopen: niet blijven vragen.
+          if (r.status === 404) throw new Error("niet gevonden");
+          return r;
+        })
+        .then((r) => r.json())
+        .then((data: { status?: string; reference?: string; order?: OrderSummary }) => {
+          if (!active) return;
+          if (data.status === "betaald" && data.reference) {
+            setReference(data.reference);
+            setOrdered(data.order ?? null);
+            setStep(STEP_DONE);
+            setBcPaneel(null);
+            trackSubmit();
+            sessionStorage.removeItem(STORAGE_KEY);
+            sessionStorage.removeItem(BC_STORAGE_KEY);
+            setSearchParams((prev) => {
+              const next = new URLSearchParams(prev);
+              next.delete("bc");
+              return next;
+            }, { replace: true });
+            return;
+          }
+          if (data.status === "mislukt" && wisselRef.current) {
+            window.setTimeout(vraag, 2000);
+            return;
+          }
+          if (data.status === "mislukt") {
+            sessionStorage.removeItem(BC_STORAGE_KEY);
+            stop(t.geannuleerd);
+            return;
+          }
+          // Twintig minuten: zo lang blijft een Bancontact-betaling geldig.
+          if (++pogingen >= 600) {
+            stop(t.statusNietOpgehaald);
+            return;
+          }
+          window.setTimeout(vraag, 2000);
+        })
+        .catch((e: unknown) => {
+          if (!active) return;
+          if (e instanceof Error && e.message === "niet gevonden") stop(t.nietTeruggevonden);
+          else if (++pogingen >= 600) stop(t.statusNietOpgehaald);
+          else window.setTimeout(vraag, 2000);
+        });
+    };
+    vraag();
+    return () => {
+      active = false;
+    };
+    // Zie het Stripe-effect hierboven: `t` hoort bij de URL.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [bcToken]);
+
+  /*
+    Computer checkout: while the payment step shows the KBC QR, ask every two
+    seconds whether it was scanned and paid. Paid with Stripe instead? Then the
+    page leaves this step and the server cancels the QR.
+  */
+  const qrToken = step === STEP_PAY && qrPaneel?.status === "wacht" ? qrPaneel.token : null;
+  useEffect(() => {
+    if (!qrToken) return;
+    let active = true;
+    let timer = 0;
+    const vraag = () => {
+      fetch(`/api/bancontact-status?t=${encodeURIComponent(qrToken)}`)
+        .then(async (r) => {
+          if (!active) return;
+          if (r.status === 404) {
+            setQrPaneel(null);
+            return;
+          }
+          const data = (await r.json().catch(() => ({}))) as { status?: string; reference?: string; order?: OrderSummary };
+          if (!active) return;
+          if (data.status === "betaald" && data.reference) {
+            setQrPaneel((prev) => (prev ? { ...prev, status: "betaald" } : prev));
+            setReference(data.reference);
+            setOrdered(data.order ?? null);
+            trackSubmit();
+            sessionStorage.removeItem(STORAGE_KEY);
+            window.setTimeout(() => setStep(STEP_DONE), 900);
+            return;
+          }
+          if (data.status === "mislukt") {
+            setQrPaneel((prev) => (prev ? { ...prev, status: "verlopen" } : prev));
+            return;
+          }
+          timer = window.setTimeout(vraag, 2000);
+        })
+        .catch(() => {
+          if (active) timer = window.setTimeout(vraag, 4000);
+        });
+    };
+    timer = window.setTimeout(vraag, 2000);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [qrToken]);
 
   /**
    * Haalt `session_id` en `betaling` uit de adresbalk zodra we ze verwerkt
@@ -1142,7 +1374,8 @@ const VerhuurBoekingPage = () => {
   };
 
   /** Maakt een Stripe-sessie aan en toont het betaalformulier in stap 5. */
-  const payAndConfirm = async () => {
+  const payAndConfirm = async (via: "standaard" | "kaart" = "standaard", stripeMethode?: "bancontact" | "card") => {
+    const metBancontact = bancontact && via !== "kaart";
     setPaying(true);
     setPayError("");
     const booking: StoredBooking = {
@@ -1162,7 +1395,8 @@ const VerhuurBoekingPage = () => {
       customer: { ...customer, type: customerType },
       delivery: { date: startDate, slot, endSlot },
     };
-    const fingerprint = bookingFingerprint(payload);
+    // Een andere methode (Bancontact ↔ kaart) is een andere Stripe-sessie.
+    const fingerprint = `${bookingFingerprint(payload)}|${stripeMethode ?? ""}`;
 
     /*
       Niets gewijzigd sinds de vorige keer: terug naar het betaalformulier dat er
@@ -1176,7 +1410,11 @@ const VerhuurBoekingPage = () => {
     }
 
     try {
-      const response = await fetch("/api/checkout", {
+      const response = await fetch(
+        metBancontact
+          ? "/api/bancontact-checkout"
+          : `/api/checkout${stripeMethode ? `?methode=${stripeMethode}` : bancontact && !gsm ? "?qr=1" : ""}`,
+        {
         method: "POST",
         headers: { "content-type": "application/json" },
         // De vorige sessie gaat mee zodat de server haar laat vervallen en de
@@ -1186,7 +1424,8 @@ const VerhuurBoekingPage = () => {
         // `herkomst`: hoe deze bezoeker binnenkwam, voor de SEO-cijfers in het
         // portaal. Niet in de vingerafdruk — het verandert niets aan de boeking.
         body: JSON.stringify({ ...payload, previousSessionId: session?.id, taal, herkomst: herkomstVoorCheckout() }),
-      });
+        },
+      );
       const data = (await response.json()) as {
         clientSecret?: string;
         sessionId?: string;
@@ -1194,6 +1433,15 @@ const VerhuurBoekingPage = () => {
         error?: string;
         code?: string;
         blocked_start_dates?: string[];
+        /** Alleen Bancontact: de betaalpagina waar de browser heen gaat. */
+        checkoutUrl?: string;
+        qrcode?: string | null;
+        paymentId?: string;
+        token?: string;
+        cents?: number;
+        geldigTot?: number;
+        /** Computer checkout: the KBC QR shown above the Stripe form. */
+        qr?: { qrcode: string; token: string; cents: number } | null;
       };
       /*
         Iemand is ons voor geweest tussen het kiezen van de datum en het klikken
@@ -1219,6 +1467,42 @@ const VerhuurBoekingPage = () => {
         goTo(STEP_OPTIONS);
         return;
       }
+      if (metBancontact) {
+        if (!response.ok || !data.checkoutUrl || !data.paymentId) {
+          setPayError(response.status === 429 ? t.teVeel : (data.error ?? t.nietGestart));
+          setPaying(false);
+          return;
+        }
+        /*
+          Op gsm naar de betaalpagina, die opent de app en stuurt terug. Op een
+          computer laadt die pagina in preprod geen QR; dan tonen wij de QR hier
+          en vraagt dezelfde navraag als na de terugkeer om de twee seconden of
+          er betaald is (het `bc`-token in de adresbalk start ze).
+        */
+        const gsm = window.matchMedia("(pointer: coarse)").matches;
+        if (gsm || !data.qrcode || !data.token) {
+          window.location.assign(data.checkoutUrl);
+          return;
+        }
+        const bc = data.token;
+        const paneel: BcPaneel = {
+          qr: data.qrcode,
+          cents: data.cents ?? 0,
+          tot: data.geldigTot ?? Date.now() + 30 * 60_000,
+        };
+        sessionStorage.setItem(BC_STORAGE_KEY, JSON.stringify(paneel));
+        setBcPaneel(paneel);
+        setBcKaart("");
+        setNu(Date.now());
+        setPaying(false);
+        goTo(STEP_VERIFY);
+        setSearchParams((prev) => {
+          const next = new URLSearchParams(prev);
+          next.set("bc", bc);
+          return next;
+        });
+        return;
+      }
       if (!response.ok || !data.clientSecret || !data.publishableKey || !data.sessionId) {
         // Een 429 valt vóór de server de taal kent; die tekst vertalen we hier.
         setPayError(response.status === 429 ? t.teVeel : (data.error ?? t.nietGestart));
@@ -1232,6 +1516,9 @@ const VerhuurBoekingPage = () => {
       // `locale`: de velden en foutmeldingen van het formulier in de taal van de pagina.
       setStripeJs(loadStripe(data.publishableKey, { locale: taal }));
       setSession({ id: data.sessionId, clientSecret: data.clientSecret, fingerprint });
+      setQrPaneel(
+        data.qr ? { qr: data.qr.qrcode, token: data.qr.token, cents: data.qr.cents, status: "wacht" } : null,
+      );
       // Meteen wegschrijven, niet pas bij een volgende poging: vanaf hier ligt er
       // een hold, en na de omweg langs Stripe is dit ID de enige weg om die weer
       // los te krijgen.
@@ -1245,11 +1532,121 @@ const VerhuurBoekingPage = () => {
   };
 
   /**
+   * "Betaal met kaart" vanuit het Bancontact-paneel. Eerst de Bancontact-betaling
+   * annuleren: zo komt de hold vrij en kan de Stripe-sessie dezelfde toestellen
+   * vastleggen (anders weigert ze de eigen datum van de klant), en kan de klant
+   * nooit twee keer betalen. Was er intussen toch al betaald, dan blijft de
+   * navraag lopen en volgt de bevestiging vanzelf.
+   */
+  const betaalMetKaart = async () => {
+    if (!bcToken || bcKaart === "bezig") return;
+    wisselRef.current = true;
+    setBcKaart("bezig");
+    let status = "";
+    try {
+      const r = await fetch(`/api/bancontact-checkout?t=${encodeURIComponent(bcToken)}`, { method: "DELETE" });
+      status = ((await r.json().catch(() => ({}))) as { status?: string }).status ?? "";
+    } catch {
+      status = "";
+    }
+    if (status === "betaald") {
+      setBcKaart("betaald");
+      return;
+    }
+    if (status !== "geannuleerd") {
+      wisselRef.current = false;
+      setBcKaart("nogBezig");
+      return;
+    }
+    sessionStorage.removeItem(BC_STORAGE_KEY);
+    setBcPaneel(null);
+    setBcKaart("");
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      next.delete("bc");
+      return next;
+    }, { replace: true });
+    // Terug naar de laatste stap: lukt Stripe niet, dan staat de fout naast de betaalknop.
+    setStep(STEP_OPTIONS);
+    setDeel("extras");
+    await payAndConfirm("kaart");
+  };
+
+  /**
+   * "Betaal via overschrijving" vanuit het Bancontact-paneel. De server annuleert
+   * eerst de Bancontact-betaling (al betaald? dan niets), zet de order onbetaald
+   * in het portaal en geeft rekening + mededeling terug. Het portaal mailt ze ook.
+   */
+  const betaalViaOverschrijving = async () => {
+    if (ov === "bezig" || bcKaart === "bezig") return;
+    wisselRef.current = true;
+    setOv("bezig");
+    const payload = {
+      config: Object.fromEntries(new URLSearchParams(configToQuery(config))),
+      options,
+      customer: { ...customer, type: customerType },
+      delivery: { date: startDate, slot, endSlot },
+      taal,
+      herkomst: herkomstVoorCheckout(),
+    };
+    try {
+      const r = await fetch(`/api/overschrijving${bcToken ? `?t=${encodeURIComponent(bcToken)}` : ""}`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = (await r.json().catch(() => ({}))) as Partial<OverschrijvingGegevens> & { status?: string };
+      if (data.status === "betaald") {
+        setOv("");
+        setBcKaart("betaald");
+        return;
+      }
+      if (!r.ok || data.status !== "aangemaakt" || !data.reference || !data.mededeling) {
+        wisselRef.current = false;
+        setOv("fout");
+        return;
+      }
+      setOvGegevens({
+        reference: data.reference,
+        cents: data.cents ?? 0,
+        iban: data.iban ?? "",
+        bic: data.bic ?? "",
+        mededeling: data.mededeling,
+        betaalUiterlijk: data.betaalUiterlijk ?? startDate,
+        test: data.test === true,
+      });
+      setOv("");
+      setBcPaneel(null);
+      goTo(STEP_VERIFY);
+      sessionStorage.removeItem(BC_STORAGE_KEY);
+      sessionStorage.removeItem(STORAGE_KEY);
+      setSearchParams((prev) => {
+        const next = new URLSearchParams(prev);
+        next.delete("bc");
+        return next;
+      }, { replace: true });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch {
+      wisselRef.current = false;
+      setOv("fout");
+    }
+  };
+
+  /**
    * Terug naar de gegevens. De sessie blijft staan: komt de bezoeker zonder
    * wijzigingen terug, dan gebruikt `payAndConfirm` haar opnieuw in plaats van
    * een tweede reservatie op hetzelfde materieel te leggen.
    */
   const cancelPayment = () => {
+    // Back to the details: the QR must not stay payable while the customer changes things.
+    if (qrPaneel?.status === "wacht") {
+      void fetch(`/api/bancontact-checkout?t=${encodeURIComponent(qrPaneel.token)}`, { method: "DELETE" }).catch(
+        () => undefined,
+      );
+    }
+    setQrPaneel(null);
+    // A new attempt needs a new Stripe session (and a new QR).
+    setSession((prev) => (prev ? { ...prev, fingerprint: "" } : null));
     setDeel("betaling");
     goTo(STEP_OPTIONS);
   };
@@ -1271,7 +1668,7 @@ const VerhuurBoekingPage = () => {
         (05-12-2026): die zei hoe ver je was, niet wat er nog kwam. Afgeronde
         stappen zijn klikbaar zolang er nog geen betaling openstaat.
       */}
-      {step !== STEP_DONE && step !== STEP_VERIFY && step !== STEP_DETAILS && (() => {
+      {step !== STEP_DONE && step !== STEP_DETAILS && (() => {
         const rij = [
           ...delen.map((d) => ({ sleutel: d, label: t.stappen[d] })),
         ];
@@ -2203,6 +2600,7 @@ const VerhuurBoekingPage = () => {
                 )}
 
                 {payError && <p className="perr">{payError}</p>}
+                {ov === "fout" && !bcPaneel && <p className="perr">{t.ovMislukt}</p>}
                 {!offerte && <p className="bveilig">{t.veiligBetalen}</p>}
               </div>
               </>
@@ -2239,15 +2637,18 @@ const VerhuurBoekingPage = () => {
                     className="btn btn-g"
                     type="button"
                     /* De betaalknop wacht op de beschikbaarheid: een volle dag stuurt `afrekenen` terug. */
-                    disabled={!isComplete(customer, customerType, leverbaar) || paying || nextBlocked === "laden"}
+                    disabled={!isComplete(customer, customerType, leverbaar) || paying || ov === "bezig" || nextBlocked === "laden"}
                     onClick={afrekenen}
                   >
                     {nextBlocked === "laden"
                       ? t.beschikbaarheidLaden
-                      : paying
+                      : paying || ov === "bezig"
                         ? t.voorbereiden
-                        : /* Alleen "Boeken" (07-12-2026, op vraag): het bedrag staat net erboven bij "Vandaag te betalen". */
-                          t.boekenBetalen(eur(summary.payableGross))}
+                        : bancontact && gsm
+                          ? t.knopBancontact
+                          : bancontact && methode === "overschrijving" && overschrijvingMogelijk(startDate)
+                            ? t.knopOverschrijven
+                            : t.boekenBetalen(eur(summary.payableGross))}
                     <ArrowRightIcon />
                   </button>
                 )}
@@ -2308,19 +2709,21 @@ const VerhuurBoekingPage = () => {
             {/* STAP 5 — betaling, formulier van Stripe binnen onze eigen pagina */}
             <div className={`pane${step === STEP_PAY ? " on" : ""}`}>
               <div className="blk">
+                {/* The amount is the title: no list of methods, the form shows them (08-12-2026). */}
                 <div className="blkh">
-                  <h2>{t.betaalKop}</h2>
+                  <h2>{t.betaalTitel(eur(summary.payableGross))}</h2>
                 </div>
-                <p className="bsub">{t.betaalSub(eur(summary.payableGross))}</p>
 
-                <div className="paybox">
+                {step === STEP_PAY && qrPaneel && <BetaalQr paneel={qrPaneel} test={bcTest} t={t} />}
+
+                <div className={`paybox${qrPaneel ? " paybox--qr" : ""}`}>
                   {step === STEP_PAY && session?.clientSecret && stripeJs && (
                     <CheckoutElementsProvider
                       key={session.clientSecret}
                       stripe={stripeJs}
                       options={{
                         clientSecret: session.clientSecret,
-                        elementsOptions: { appearance: STRIPE_APPEARANCE },
+                        elementsOptions: { appearance: STRIPE_APPEARANCE, fonts: STRIPE_FONTS },
                       }}
                     >
                       <BoekingBetaalformulier bedrag={eur(summary.payableGross)} />
@@ -2328,12 +2731,6 @@ const VerhuurBoekingPage = () => {
                   )}
                 </div>
 
-                <p className="paynote">
-                  <CheckIcon size={13} strokeWidth={3} />
-                  {/* De tekst hoort in één span: los in de flexbox wordt elk
-                      stukje een eigen kolom zodra de ruimte krap wordt. */}
-                  <span>{t.vastgelegd(start ? datumLang(start) : "", slot)}</span>
-                </p>
               </div>
               <div className="fnav">
                 <button className="btn btn-o" type="button" onClick={cancelPayment}>
@@ -2351,8 +2748,27 @@ const VerhuurBoekingPage = () => {
             */}
             <div className={`pane${step === STEP_VERIFY ? " on" : ""}`}>
               <div className="done">
-                <h2>{t.geduldKop}</h2>
-                <p>{t.geduldSub}</p>
+                {ovGegevens ? (
+                  <OverschrijvingPaneel g={ovGegevens} taal={taal} t={t} />
+                ) : bcPaneel ? (
+                  <BancontactPaneel
+                    paneel={bcPaneel}
+                    nu={nu}
+                    test={bcTest}
+                    taal={taal}
+                    t={t}
+                    kaart={bcKaart}
+                    onKaart={() => void betaalMetKaart()}
+                    ovMogelijk={overschrijvingMogelijk(startDate)}
+                    ov={ov}
+                    onOverschrijving={() => void betaalViaOverschrijving()}
+                  />
+                ) : (
+                  <>
+                    <h2>{t.geduldKop}</h2>
+                    <p>{t.geduldSub}</p>
+                  </>
+                )}
               </div>
             </div>
 
@@ -2603,6 +3019,20 @@ const VerhuurBoekingPage = () => {
                     <span className="tlv">{eur(summary.grossTotal)}</span>
                   </div>
                   {/*
+                    On the payment step the amount that is charged now stands
+                    here too, so title, button and summary always agree. With a
+                    deposit that differs from the total (08-12-2026).
+                  */}
+                  {step === STEP_PAY && summary.payableGross < summary.grossTotal && (
+                    <>
+                      <div className="tl vandaag">
+                        <span className="tll">{t.vandaagTeBetalen}</span>
+                        <span className="tlv">{eur(summary.payableGross)}</span>
+                      </div>
+                      <div className="rest">{t.restBijLevering(eur(summary.grossTotal - summary.payableGross))}</div>
+                    </>
+                  )}
+                  {/*
                     Geen bedrag per week onder het totaal: een pakket huurt u
                     voor zijn vaste termijn, en een weekprijs naast het totaal
                     las als een tweede, lagere prijs.
@@ -2624,7 +3054,14 @@ const VerhuurBoekingPage = () => {
                 */}
                 {/* "Geen voorschot" stond hier naast een betaalstap die om
                     precies dat voorschot vraagt. */}
-                <div className="note">{t.noot}</div>
+                {step === STEP_PAY && start ? (
+                  <p className="sum-lever">
+                    <CheckIcon size={13} strokeWidth={3} />
+                    <span>{t.vastgelegd(datumLang(start), slot)}</span>
+                  </p>
+                ) : (
+                  <div className="note">{t.noot}</div>
+                )}
               </div>
             </div>
           </div>

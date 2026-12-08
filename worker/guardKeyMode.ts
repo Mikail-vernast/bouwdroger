@@ -26,6 +26,9 @@
  * is een migratierisico, dus het hoort in de migratielaag.
  */
 
+import { stripeSleutels } from '../src/lib/stripeSleutels';
+import { echtGeldLokaal } from '../src/lib/bancontactPro';
+
 /** Domeinen waar echte klanten afrekenen. */
 const PRODUCTIE_HOSTS = [/^([a-z0-9-]+\.)*vernast-bouwdrogers\.be$/, /^([a-z0-9-]+\.)*bouwdrogerservice\.be$/];
 
@@ -41,6 +44,9 @@ const BETAALROUTES = new Set([
   '/api/reconcile-orders',
 ]);
 
+/** Routes die niet per host kiezen, maar altijd `STRIPE_SECRET_KEY` gebruiken. */
+const VASTE_SLEUTEL = new Set(['/api/stripe-webhook', '/api/reconcile-orders', '/api/extension']);
+
 export interface KeyModeProbleem {
   hostname: string;
   verwacht: 'live' | 'test';
@@ -54,7 +60,12 @@ export interface KeyModeProbleem {
 export function controleerKeyMode(hostname: string, pathname: string): KeyModeProbleem | null {
   if (!BETAALROUTES.has(pathname)) return null;
 
-  const sleutel = process.env.STRIPE_SECRET_KEY ?? '';
+  /*
+    Controleer de sleutel die de route echt gebruikt. De meeste routes kiezen per
+    host (`stripeSleutels`: buiten productie de `_TEST`-sleutel). De webhook en de
+    nachtelijke afstemming draaien altijd met de gewone sleutel.
+  */
+  const sleutel = (VASTE_SLEUTEL.has(pathname) ? process.env.STRIPE_SECRET_KEY : stripeSleutels(hostname).secret) ?? '';
   const gevonden = sleutel.startsWith('sk_live_')
     ? 'live'
     : sleutel.startsWith('sk_test_')
@@ -65,6 +76,7 @@ export function controleerKeyMode(hostname: string, pathname: string): KeyModePr
   // een duidelijke 500 op ("Stripe is nog niet geconfigureerd").
   if (gevonden === 'onbekend' && !sleutel) return null;
 
-  const verwacht = PRODUCTIE_HOSTS.some((p) => p.test(hostname)) ? 'live' : 'test';
+  // `echtGeldLokaal`: a local live test on wrangler dev, never true in production.
+  const verwacht = echtGeldLokaal() || PRODUCTIE_HOSTS.some((p) => p.test(hostname)) ? 'live' : 'test';
   return gevonden === verwacht ? null : { hostname, verwacht, gevonden };
 }

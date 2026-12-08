@@ -11,11 +11,13 @@
  * Stripe-sleutel het volledige account ziet, wordt enkel een sessie beantwoord
  * die door `POST /api/checkout` is aangemaakt.
  */
+import { stripeSleutels } from "../src/lib/stripeSleutels.js";
 import Stripe from "stripe";
 import { isReference } from "../src/lib/booking.js";
 import { clientIp, gate, tooManyRequests } from "../src/lib/rateLimit.js";
 import { deviceLineLabel, parseDeviceLines } from "../src/lib/verhuur.js";
 import { deliverOrder } from "../src/lib/vernastOrder.js";
+import { sluitQrNaStripe } from "../src/lib/bancontactAfhandeling.js";
 
 /** Stripe-sessie-ID's zijn `cs_` gevolgd door alfanumerieke tekens. */
 const SESSION_ID = /^cs_[A-Za-z0-9_]{1,255}$/;
@@ -80,7 +82,7 @@ export async function GET(request: Request): Promise<Response> {
   const attempt = limit.attempt();
   if (!attempt.allowed) return tooManyRequests(attempt.retryAfter);
 
-  const key = process.env.STRIPE_SECRET_KEY;
+  const key = stripeSleutels(request).secret;
   if (!key) return json({ error: "Stripe is nog niet geconfigureerd op deze omgeving." }, 500);
 
   const id = new URL(request.url).searchParams.get("id");
@@ -130,6 +132,8 @@ export async function GET(request: Request): Promise<Response> {
       alsnog opnieuw aan.
     */
     if (paid) await deliverOrder(stripe, session, "terugkeer");
+    // Paid with Stripe: the KBC QR that stood above the form must not be payable any more.
+    if (paid) await sluitQrNaStripe(reference, session.id);
 
     // De bestelling zelf hoort alleen bij een betaalde sessie: een afgebroken
     // poging heeft niets om te tonen, en de pagina stuurt die bezoeker terug

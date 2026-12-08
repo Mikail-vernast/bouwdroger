@@ -11,6 +11,7 @@
 
 import { withRetry } from "./retry.js";
 import type { DeviceLine } from "./verhuur.js";
+import { lokaleTestmodus } from "./lokaleTestmodus.js";
 
 export type VernastOrderSource = "booking" | "reservering" | "stripe";
 
@@ -121,6 +122,8 @@ export interface SyncResult {
   ok: boolean;
   /** Reden waarom het niet lukte — voor de logs, nooit voor de bezoeker. */
   reason?: string;
+  /** Het antwoord van het portaal (o.a. `payment_reference`), als het JSON was. */
+  data?: Record<string, unknown>;
 }
 
 /**
@@ -132,6 +135,11 @@ export interface SyncResult {
 export function pushOrderToVernast(payload: VernastOrderPayload): Promise<SyncResult> {
   const url = process.env.VERNAST_WEBHOOK_URL;
   const secret = process.env.VERNAST_WEBHOOK_SECRET;
+
+  if (lokaleTestmodus()) {
+    console.warn(`[lokale testmodus] order ${payload.order_number ?? ""} niet naar Vernast gestuurd`);
+    return Promise.resolve({ ok: true, data: { testmodus: true } });
+  }
 
   if (!url || !secret) {
     return Promise.resolve({
@@ -169,7 +177,8 @@ async function postOrder(
       return { ok: false, reason: `HTTP ${response.status}: ${body.slice(0, 200)}` };
     }
 
-    return { ok: true };
+    const data = (await response.json().catch(() => null)) as Record<string, unknown> | null;
+    return data && typeof data === "object" ? { ok: true, data } : { ok: true };
   } catch (error: unknown) {
     const message = error instanceof Error ? error.message : "onbekende fout";
     return { ok: false, reason: message };

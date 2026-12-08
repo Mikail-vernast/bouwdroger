@@ -24,6 +24,7 @@
  * De betaling zelf landt via `api/stripe-webhook.ts` (`metadata.type ===
  * "saldo_order"`) bij de zusterfunctie `bouwdroger-saldo-paid`.
  */
+import { stripeSleutels } from "../src/lib/stripeSleutels.js";
 import Stripe from "stripe";
 import { betaalPad, betaalTaal, type BetaalTaal } from "../src/lib/betaalTaal.js";
 import { safeOrigin } from "../src/lib/origin.js";
@@ -133,7 +134,7 @@ function parse(body: unknown): SaldoOrderRequest | null {
 }
 
 export async function POST(request: Request): Promise<Response> {
-  const key = process.env.STRIPE_SECRET_KEY;
+  const key = stripeSleutels(request).secret;
   const secret = process.env.VERNAST_WEBHOOK_SECRET;
   if (!key || !secret) {
     console.error("[saldo-order] STRIPE_SECRET_KEY of VERNAST_WEBHOOK_SECRET ontbreekt.");

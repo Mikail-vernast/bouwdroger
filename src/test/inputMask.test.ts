@@ -39,8 +39,45 @@ describe("maskPhone", () => {
     expect(maskPhone("+32")).toBe("+32");
   });
 
-  it("laat buitenlandse nummers ongemoeid", () => {
-    expect(maskPhone("+31612345678")).toBe("+31612345678");
+  it("laat nummers uit andere landen ongegroepeerd", () => {
+    expect(maskPhone("+4915112345678")).toBe("+4915112345678");
+  });
+
+  it("groepeert de voorbeelden uit de boeking", () => {
+    expect(maskPhone("0470123456")).toBe("0470 12 34 56");
+    expect(maskPhone("031234567")).toBe("03 123 45 67");
+    expect(maskPhone("021234567")).toBe("02 123 45 67");
+    expect(maskPhone("091234567")).toBe("09 123 45 67");
+    expect(maskPhone("011123456")).toBe("011 12 34 56");
+    expect(maskPhone("+32470123456")).toBe("+32 470 12 34 56");
+  });
+
+  it("schrijft 0032 als +32", () => {
+    expect(maskPhone("0")).toBe("0");
+    expect(maskPhone("00")).toBe("00");
+    expect(maskPhone("003")).toBe("003");
+    expect(maskPhone("0032")).toBe("+32");
+    expect(maskPhone("0032470123456")).toBe("+32 470 12 34 56");
+    expect(maskPhone("0032 3 123 45 67")).toBe("+32 3 123 45 67");
+  });
+
+  it("groepeert +32 met een vast nummer", () => {
+    expect(maskPhone("+3231234567")).toBe("+32 3 123 45 67");
+    expect(maskPhone("+3211123456")).toBe("+32 11 12 34 56");
+  });
+
+  it("groepeert Nederlandse nummers", () => {
+    expect(maskPhone("+31612345678")).toBe("+31 6 12 34 56 78");
+    expect(maskPhone("0031612345678")).toBe("+31 6 12 34 56 78");
+    expect(maskPhone("+31101234567")).toBe("+31 10 123 4567");
+    expect(maskPhone("0612345678")).toBe("06 12 34 56 78");
+    expect(maskPhone("0101234567")).toBe("010 123 4567");
+  });
+
+  it("formatteert opnieuw wat al geformatteerd is (plakken, autofill)", () => {
+    for (const v of ["0470 12 34 56", "03 123 45 67", "011 12 34 56", "+32 470 12 34 56", "+31 6 12 34 56 78"]) {
+      expect(maskPhone(v)).toBe(v);
+    }
   });
 
   it("negeert wat geen cijfer is en kapt af op de maximale lengte", () => {
@@ -55,6 +92,9 @@ describe("normalizePhone", () => {
     expect(normalizePhone("0473 43 99 50")).toBe("0473439950");
     expect(normalizePhone("473439950")).toBe("0473439950");
     expect(normalizePhone("+32 473 43 99 50")).toBe("+32473439950");
+    expect(normalizePhone("0032 470 12 34 56")).toBe("+32470123456");
+    expect(normalizePhone("+31 6 12 34 56 78")).toBe("+31612345678");
+    expect(normalizePhone("03 123 45 67")).toBe("031234567");
   });
 });
 
@@ -68,6 +108,12 @@ describe("isValidPhone", () => {
   it("weigert te korte invoer", () => {
     expect(isValidPhone("0473 43")).toBe(false);
     expect(isValidPhone("")).toBe(false);
+  });
+
+  it("aanvaardt de gemaskeerde vorm, ook 0032 en +31", () => {
+    expect(isValidPhone(maskPhone("0032470185296"))).toBe(true);
+    expect(isValidPhone(maskPhone("0470185296"))).toBe(true);
+    expect(isValidPhone(maskPhone("+31612487395"))).toBe(true);
   });
 
   it("aanvaardt ook +32 met een vast nummer en Nederlandse nummers", () => {

@@ -2623,6 +2623,63 @@
 }
 
 /*
+  Betaalmethode (07-12-2026), zoals bij de NMBS: eerst kiezen, dan één knop.
+  Zelfde rijen als de betaalwijze erboven, iets compacter; rechts een label
+  van de methode in plaats van een bedrag.
+*/
+.vh-book .bmeth .bopt {
+  padding: 13px 18px;
+  align-items: center;
+}
+.vh-book .bmeth .bopt.on {
+  padding: 12.5px 17.5px;
+}
+.vh-book .bmeth .bradio {
+  margin-top: 0;
+}
+.vh-book .bmeth .bopt:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.vh-book .bmeth .bopt:disabled:hover {
+  border-color: var(--line-2, #dedad6);
+}
+.vh-book .bopt-ic {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--txt-mid);
+}
+.vh-book .bpill {
+  font-style: normal;
+  font-family: var(--fb);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--line-2, #dedad6);
+  background: #fff;
+  white-space: nowrap;
+}
+.vh-book .bpill.bc {
+  color: #005498;
+}
+.vh-book .bpill.visa {
+  color: #1a1f71;
+  font-style: italic;
+}
+.vh-book .bpill.mc {
+  color: #141414;
+}
+@media (max-width: 560px) {
+  .vh-book .bpill.mc {
+    display: none;
+  }
+}
+
+/*
   Boeking zonder menu (07-12-2026): een smalle balk met alleen het logo, de
   stappen er meteen onder. De oude marge rekende op de vaste V3-header.
 */
@@ -2688,3 +2745,47 @@
 /* Straat en huisnummer naast elkaar; het nummer smal. */
 .vh-book .vb-adres { display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 10px; }
 @media (max-width: 560px) { .vh-book .vb-adres { grid-template-columns: minmax(0, 1fr) 78px; } }
+
+/*
+  Computer checkout (08-12-2026): de KBC Bancontact-QR boven het Stripe-formulier,
+  zonder keuze vooraf. Zie BetaalQr.tsx.
+*/
+/* Checkout v3 (08-12-2026): one column, the QR on a soft surface instead of a
+   second frame, the Stripe form flat below it, the amount as the title. */
+.vh-book .bqr{display:flex;gap:24px;align-items:center;background:#f7f5f4;border-radius:16px;padding:18px 22px 18px 18px;margin:4px 0 0;transition:background .3s}
+.vh-book .bqr-code{flex:none;width:156px;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.vh-book .bqr-code img{display:block;width:156px;height:156px;padding:10px;box-sizing:border-box}
+.vh-book .bqr-merk{display:flex;align-items:center;justify-content:center;gap:7px;height:30px;background:#005498;color:#fff;font-size:12.5px;font-weight:700}
+.vh-book .bqr-tekst{flex:1;min-width:0}
+.vh-book .bqr-tekst b{display:block;font-size:17px;font-weight:800;letter-spacing:-.01em}
+.vh-book .bqr-uitleg{margin:6px 0 0;color:var(--txt-mid);font-size:14px;line-height:1.5;max-width:42ch}
+.vh-book .bqr-status{margin:14px 0 0;display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:#005498;background:#fff;border-radius:999px;padding:6px 11px 6px 9px}
+.vh-book .bqr-status span{flex:none;width:8px;height:8px;border-radius:50%;background:#005498;animation:bqr-puls 1.6s infinite}
+@keyframes bqr-puls{0%{box-shadow:0 0 0 0 rgba(0,84,152,.45)}70%,100%{box-shadow:0 0 0 8px rgba(0,84,152,0)}}
+.vh-book .bqr-test{margin:8px 0 0;font-size:12px;color:var(--txt-dim)}
+.vh-book .bqr--betaald{background:rgba(18,165,88,.08)}
+.vh-book .bqr--betaald .bqr-status{color:#0b7a40}
+.vh-book .bqr--betaald .bqr-status span{background:var(--ok,#12a558);animation:none}
+.vh-book .bqr--verlopen .bqr-code{opacity:.35}
+.vh-book .bqr--verlopen .bqr-status{color:var(--txt-mid)}
+.vh-book .bqr--verlopen .bqr-status span{background:rgba(20,20,20,.35);animation:none}
+.vh-book .bqr-of{display:flex;align-items:center;gap:14px;margin:22px 0 16px;color:rgba(20,20,20,.45);font-size:12.5px;font-weight:600}
+.vh-book .bqr-of:before,.vh-book .bqr-of:after{content:"";flex:1;height:1px;background:var(--line,#e7e3e1)}
+/* No frame around the Stripe form: it sits in the same card as the QR. The extra .blk outranks verhuur-betaling.css, which loads after this file. */
+.vh-book .blk .paybox{max-width:none;min-height:320px;margin:16px 0 0;padding:0;border:0;border-radius:0;box-shadow:none;background:none}
+.vh-book .blk .paybox--qr{margin-top:0}
+.vh-book .paysubmit{height:54px;border-radius:999px;font-size:16px;box-shadow:0 8px 20px rgba(18,165,88,.25)}
+.vh-book .payveilig{margin:12px 0 0;display:flex;justify-content:center;align-items:center;gap:6px;font-size:12px;color:var(--txt-dim)}
+/* Sidebar on the payment step: what is charged now, and when the delivery is fixed. */
+.vh-book .stot .tl.vandaag{margin-top:10px;align-items:flex-end}
+.vh-book .stot .tl.vandaag .tll{font-weight:700;color:#fff}
+.vh-book .stot .tl.vandaag .tlv{font-size:26px;font-weight:800;letter-spacing:-.02em;color:#fff}
+.vh-book .stot:has(.vandaag) .tl.totaal .tlv{font-size:16px}
+.vh-book .stot .rest{margin-top:2px;text-align:right;font-size:12.5px;color:rgba(255,255,255,.55)}
+.vh-book .stot .rest b{color:rgba(255,255,255,.85);font-weight:600}
+.vh-book .sum .sum-lever{display:flex;gap:10px;align-items:flex-start;margin:0;border-radius:12px;background:rgba(255,255,255,.07);padding:12px 14px;font-size:13px;line-height:1.5;color:rgba(255,255,255,.78)}
+.vh-book .sum .sum-lever svg{flex:none;margin-top:3px;color:#3ddc84}
+.vh-book .sum .sum-lever b{color:#fff}
+@media (max-width:640px){
+  .vh-book .bqr{flex-direction:column;align-items:flex-start}
+}
