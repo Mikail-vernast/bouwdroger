@@ -2817,3 +2817,46 @@
 .vh-book .toegang-keuze-wrap > .oi-knop { position: absolute; top: 8px; right: 8px; margin: 0; z-index: 1; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
 .vh-book .inc-row .exi.foto { padding: 0; overflow: hidden; background: #ece9e5; }
 .vh-book .inc-row .exi.foto img { width: 100%; height: 100%; object-fit: cover; }
+/* "Reserveer vandaag voor € 50": in een zacht groen vak, het bedrag groen en vet. */
+.vh-book .bopt-t small.bopt-voorschot {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #eef8f2;
+  border: 1px solid rgba(18, 165, 88, 0.28);
+  color: #0d7a42;
+}
+.vh-book .bopt-t small.bopt-voorschot b { color: #0d7a42; font-weight: 800; }
+/* Het pijltje dat de regels van de samenvatting openklapt. */
+.vh-book .sum .sdetail {
+  display: flex; align-items: center; gap: 6px; width: 100%;
+  margin: 0; padding: 12px 20px; border: 0; border-top: 1px solid rgba(255,255,255,.1);
+  background: none; color: inherit; font: inherit; font-size: 13px; font-weight: 600; opacity: .8; cursor: pointer;
+}
+.vh-book .sum .sdetail:hover { opacity: 1; }
+.vh-book .sum .sdetail svg { transition: transform .2s ease; }
+.vh-book .sum .sdetail.open svg { transform: rotate(180deg); }
+.vh-book .sum .sb[hidden] { display: none; }
+/*
+  Belblok op de pakketpagina (08-12-2026): klein, in de rode huisstijl van de
+  "Liever niet zelf puzzelen"-balk, met de man ernaast. Op gsm valt de foto weg.
+*/
+.vh-pkg .pk-bel { padding: 8px 0 28px; }
+.vh-pkg .pk-bel-kaart {
+  position: relative; overflow: hidden;
+  display: grid; grid-template-columns: 130px minmax(0, 1fr) auto; align-items: center; gap: 24px;
+  padding: 0 32px 0 12px; min-height: 150px; border-radius: 22px;
+  background: radial-gradient(120% 140% at 85% -20%, #a8001a 0 38%, transparent 39%), #6e0010;
+  color: #fff;
+}
+.vh-pkg .pk-bel-man { align-self: end; width: 130px; height: 150px; object-fit: cover; object-position: top; }
+.vh-pkg .pk-bel-tekst h3 { margin: 0 0 6px; font-weight: 800; font-size: 22px; line-height: 1.15; letter-spacing: -.01em; color: #fff; }
+.vh-pkg .pk-bel-tekst p { margin: 0; font-size: 14.5px; line-height: 1.5; opacity: .88; }
+.vh-pkg .pk-bel-knop { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; background: #fff; color: #141414; border-radius: 10px; padding: 13px 20px; font-weight: 700; text-decoration: none; }
+@media (max-width: 760px) {
+  .vh-pkg .pk-bel-kaart { grid-template-columns: 1fr; gap: 14px; padding: 22px 20px; min-height: 0; }
+  .vh-pkg .pk-bel-man { display: none; }
+  .vh-pkg .pk-bel-knop { justify-content: center; }
+}

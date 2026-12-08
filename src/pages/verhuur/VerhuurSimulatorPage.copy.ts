@@ -85,6 +85,8 @@ export interface SimCopy {
   contactLeeg: string;
   /** Te vroeg op Volgende, op een vraag zonder eigen melding. */
   maakKeuze: string;
+  /** Klein rood label boven een leeg blok. */
+  vulDitIn: string;
   mailBestaatNiet: string;
   mailNep: string;
   mailBedoelt: string;
@@ -385,6 +387,7 @@ export const COPY: Copy<SimCopy> = {
     contactOngeldig: "Vul een geldig e-mailadres of telefoonnummer in, bv. 0470 18 52 96.",
     contactLeeg: "Vul uw e-mailadres of telefoonnummer in om te starten.",
     maakKeuze: "Maak eerst een keuze.",
+    vulDitIn: "Vul dit in",
     mailBestaatNiet: "Op dit e-mailadres kan geen mail aankomen. Controleer het even.",
     mailNep: "Vul uw echte e-mailadres in, dan sturen we u uw droogplan.",
     mailBedoelt: "Bedoelt u",
@@ -653,6 +656,7 @@ export const COPY: Copy<SimCopy> = {
     contactOngeldig: "Indiquez une adresse e-mail ou un numéro de téléphone valide, p. ex. 0470 18 52 96.",
     contactLeeg: "Indiquez votre adresse e-mail ou votre numéro de téléphone pour commencer.",
     maakKeuze: "Faites d'abord un choix.",
+    vulDitIn: "À compléter",
     mailBestaatNiet: "Aucun e-mail ne peut arriver à cette adresse. Vérifiez-la.",
     mailNep: "Indiquez votre vraie adresse e-mail pour recevoir votre plan de séchage.",
     mailBedoelt: "Vouliez-vous dire",
@@ -920,6 +924,7 @@ export const COPY: Copy<SimCopy> = {
     contactOngeldig: "Enter a valid email address or phone number, e.g. 0470 18 52 96.",
     contactLeeg: "Enter your email address or phone number to start.",
     maakKeuze: "Make a choice first.",
+    vulDitIn: "Please fill in",
     mailBestaatNiet: "No email can arrive at this address. Please check it.",
     mailNep: "Enter your real email address and we'll send you your drying plan.",
     mailBedoelt: "Did you mean",

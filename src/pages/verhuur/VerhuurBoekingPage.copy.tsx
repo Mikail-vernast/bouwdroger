@@ -172,6 +172,8 @@ export interface BoekingTeksten {
   bcGeldigTot: (uur: string) => string;
   bcVerlopen: string;
   bcWacht: string;
+  toonDetails: string;
+  verbergDetails: string;
   /** Computer checkout (08-12-2026): the KBC QR above the Stripe form. */
   qrKop: string;
   qrOf: string;
@@ -354,7 +356,7 @@ const nl: BoekingTeksten = {
   optieInfo: {
     vochtmeting: {
       titel: "Wat meten we, en waarom?",
-      alt: "Technieker van Vernast meet het vocht in een muur, met een bouwdroger op de werf",
+      alt: "Vochtmeter van Vernast tegen een gepleisterde muur, met een meetwaarde op het scherm",
       tekst: (
         <>
           <p>
@@ -371,7 +373,7 @@ const nl: BoekingTeksten = {
     },
     rapport: {
       titel: "Wanneer heeft u een officieel vochtrapport nodig?",
-      alt: "Technieker van Vernast registreert de meetwaarden op een iPad",
+      alt: "Voorbeeld van een vochtrapport op een tablet, met meetpunten en het verloop van het vochtgehalte",
       tekst: (
         <>
           <p>
@@ -530,7 +532,7 @@ const nl: BoekingTeksten = {
   stappenLabel: "Stappen van uw boeking",
   gegevensOnvolledig: "Vul uw naam, telefoon, e-mail en het volledige adres van de werf in.",
   stapVan: (n, totaal) => `Stap ${n} van ${totaal}`,
-  vorige: "Vorige stap",
+  vorige: "Terug",
 
   gegevensKop: "Uw gegevens",
   gegevensSub: "Wij gebruiken dit om de levering te plannen en u de bevestiging te sturen.",
@@ -584,7 +586,7 @@ const nl: BoekingTeksten = {
       is.
     </>
   ),
-  terugGegevens: "Terug naar mijn gegevens",
+  terugGegevens: "Terug",
 
   geduldKop: "Even geduld",
   geduldSub: "We bevestigen uw betaling. Sluit dit venster niet.",
@@ -597,7 +599,9 @@ const nl: BoekingTeksten = {
   ],
   bcGeldigTot: (uur) => `Toestellen gereserveerd tot ${uur}`,
   bcVerlopen: "De reservatie is verlopen. Ga terug en start de betaling opnieuw.",
-  bcWacht: "Wachten op uw betaling",
+  bcWacht: "Veilig betalen via uw bank",
+  toonDetails: "Bekijk details",
+  verbergDetails: "Verberg details",
   qrKop: "Scan met uw gsm",
   qrOf: "of betaal op deze computer",
   qrUitleg: "Open de Bancontact-app of de app van uw bank, scan de code en bevestig. Deze pagina gaat vanzelf verder.",
@@ -766,7 +770,7 @@ const fr: BoekingTeksten = {
   optieInfo: {
     vochtmeting: {
       titel: "Que mesurons-nous, et pourquoi ?",
-      alt: "Technicien Vernast mesurant l'humidité d'un mur, avec un déshumidificateur sur le chantier",
+      alt: "Humidimètre Vernast contre un mur enduit, avec une mesure à l'écran",
       tekst: (
         <>
           <p>
@@ -782,7 +786,7 @@ const fr: BoekingTeksten = {
     },
     rapport: {
       titel: "Quand avez-vous besoin d'un rapport d'humidité officiel ?",
-      alt: "Technicien Vernast enregistrant les mesures sur un iPad",
+      alt: "Exemple de rapport d'humidité sur une tablette, avec les points de mesure et l'évolution",
       tekst: (
         <>
           <p>
@@ -942,7 +946,7 @@ const fr: BoekingTeksten = {
   stappenLabel: "Étapes de votre réservation",
   gegevensOnvolledig: "Indiquez votre nom, téléphone, e-mail et l'adresse complète du chantier.",
   stapVan: (n, totaal) => `Étape ${n} sur ${totaal}`,
-  vorige: "Étape précédente",
+  vorige: "Retour",
 
   gegevensKop: "Vos coordonnées",
   gegevensSub: "Nous les utilisons pour planifier la livraison et vous envoyer la confirmation.",
@@ -996,7 +1000,7 @@ const fr: BoekingTeksten = {
       confirmé.
     </>
   ),
-  terugGegevens: "Retour à mes coordonnées",
+  terugGegevens: "Retour",
 
   geduldKop: "Un instant",
   geduldSub: "Nous confirmons votre paiement. Ne fermez pas cette fenêtre.",
@@ -1009,7 +1013,9 @@ const fr: BoekingTeksten = {
   ],
   bcGeldigTot: (uur) => `Appareils réservés jusqu'à ${uur}`,
   bcVerlopen: "La réservation a expiré. Revenez en arrière et relancez le paiement.",
-  bcWacht: "En attente de votre paiement",
+  bcWacht: "Paiement sécurisé via votre banque",
+  toonDetails: "Voir le détail",
+  verbergDetails: "Masquer le détail",
   qrKop: "Scannez avec votre smartphone",
   qrOf: "ou payez sur cet ordinateur",
   qrUitleg: "Ouvrez l'app Bancontact ou celle de votre banque, scannez le code et confirmez. Cette page continue automatiquement.",
@@ -1178,7 +1184,7 @@ const en: BoekingTeksten = {
   optieInfo: {
     vochtmeting: {
       titel: "What do we measure, and why?",
-      alt: "Vernast technician measuring moisture in a wall, with a dehumidifier on site",
+      alt: "Vernast moisture meter against a plastered wall, with a reading on screen",
       tekst: (
         <>
           <p>
@@ -1194,7 +1200,7 @@ const en: BoekingTeksten = {
     },
     rapport: {
       titel: "When do you need an official moisture report?",
-      alt: "Vernast technician recording moisture measurements on an iPad",
+      alt: "Example moisture report on a tablet, with measuring points and the trend",
       tekst: (
         <>
           <p>
@@ -1352,7 +1358,7 @@ const en: BoekingTeksten = {
   stappenLabel: "Steps of your booking",
   gegevensOnvolledig: "Fill in your name, phone, email and the full site address.",
   stapVan: (n, totaal) => `Step ${n} of ${totaal}`,
-  vorige: "Previous step",
+  vorige: "Back",
 
   gegevensKop: "Your details",
   gegevensSub: "We use these to schedule the delivery and send you the confirmation.",
@@ -1406,7 +1412,7 @@ const en: BoekingTeksten = {
       is confirmed.
     </>
   ),
-  terugGegevens: "Back to my details",
+  terugGegevens: "Back",
 
   geduldKop: "One moment",
   geduldSub: "We are confirming your payment. Please don't close this window.",
@@ -1419,7 +1425,9 @@ const en: BoekingTeksten = {
   ],
   bcGeldigTot: (uur) => `Equipment reserved until ${uur}`,
   bcVerlopen: "The reservation has expired. Go back and start the payment again.",
-  bcWacht: "Waiting for your payment",
+  bcWacht: "Pay securely with your bank",
+  toonDetails: "Show details",
+  verbergDetails: "Hide details",
   qrKop: "Scan with your phone",
   qrOf: "or pay on this computer",
   qrUitleg: "Open the Bancontact app or your banking app, scan the code and confirm. This page continues by itself.",

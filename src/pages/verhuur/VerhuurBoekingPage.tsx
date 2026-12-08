@@ -97,7 +97,7 @@ const EXTRA_FOTO: Record<string, string> = {
   rapport: "/vernast/vochtrapport-thumb.webp",
 };
 const EXTRA_INFO: Record<string, { sleutel: "rapport" | "stroom"; foto: string }> = {
-  rapport: { sleutel: "rapport", foto: "/vernast/vochtrapport-ipad-vernast-v4.webp" },
+  rapport: { sleutel: "rapport", foto: "/vernast/vochtrapport-vernast-v5.webp" },
   stroom: { sleutel: "stroom", foto: "/vernast/werfstroomkast-zwart-vernast-v4.webp" },
 };
 
@@ -582,6 +582,7 @@ const VerhuurBoekingPage = () => {
   }, [customer.addr, customer.post, customer.city, customer.land]);
 
   const [fotoGroot, setFotoGroot] = useState(false);
+  const [detailsOpen, setDetailsOpen] = useState(false);
   // Escape sluit de vergrote foto, en de pagina scrolt er niet onder mee.
   useEffect(() => {
     if (!fotoGroot) return;
@@ -2317,7 +2318,7 @@ const VerhuurBoekingPage = () => {
                       <OptieInfo
                         knopLabel={t.infoKnop(t.vochtmetingKop)}
                         titel={t.optieInfo.vochtmeting.titel}
-                        foto="/vernast/vochtmeting-vernast-v3.webp"
+                        foto="/vernast/vochtmeting-vernast-v5.webp"
                         fotoAlt={t.optieInfo.vochtmeting.alt}
                         sluiten={t.fotoSluiten}
                       >
@@ -2491,7 +2492,8 @@ const VerhuurBoekingPage = () => {
                         <span className="bradio" aria-hidden="true" />
                         <span className="bopt-t">
                           <b>{t.betalenBijInstallatie}</b>
-                          <small>{t.reserveerVandaag(eur(DEPOSIT_GROSS))}</small>
+                          {/* Het voorschot in een eigen groen vak (08-12-2026, op vraag): dat is wat vandaag betaald wordt. */}
+                          <small className="bopt-voorschot">{t.reserveerVandaag(eur(DEPOSIT_GROSS))}</small>
                         </span>
                         <span className="bopt-p">
                           <b>{eur(totaalLevering)}</b>
@@ -2870,7 +2872,8 @@ const VerhuurBoekingPage = () => {
           {toonOverzicht && (
           <div>
             <div className="sum licht">
-              <div className="sh" hidden>
+              {/* De pakketfoto weer bovenaan (08-12-2026, op vraag): de klant ziet wat hij betaalt. */}
+              <div className="sh">
                 {/* Met de bijgezette toestellen erbij: de banner draagt zijn
                     tellingen in het beeld, dus die moet meebewegen. */}
                 {/*
@@ -2927,7 +2930,21 @@ const VerhuurBoekingPage = () => {
                     Frans tonen we dezelfde opsomming uit verhuur.fr.ts. */}
                 <h3>{taal === "nl" ? packageTitle(config) : packageSpecLineInTaal(config, taal)}</h3>
               </div>
-              <div className="sb">
+              {/*
+                Ingeklapt tot een klik op het pijltje (08-12-2026, op vraag): het
+                totaal en wat vandaag betaald wordt blijven altijd staan; de
+                regels erachter zijn voor wie ze wil nakijken.
+              */}
+              <button
+                type="button"
+                className={`sdetail${detailsOpen ? " open" : ""}`}
+                aria-expanded={detailsOpen}
+                onClick={() => setDetailsOpen((o) => !o)}
+              >
+                {detailsOpen ? t.verbergDetails : t.toonDetails}
+                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5" /></svg>
+              </button>
+              <div className="sb" hidden={!detailsOpen}>
                 {/*
                   Deze regel ging over het plaatsen en afstellen, niet over de
                   rit — maar naast een transportregel las "Inbegrepen" als een
@@ -2998,6 +3015,7 @@ const VerhuurBoekingPage = () => {
                   afgetrokken.
                 */}
                 <div className="stot">
+                  {detailsOpen && (<>
                   <div className="tl" style={{ fontSize: 13 }}>
                     <span className="tll" style={{ fontWeight: 400 }}>
                       {t.huurprijsExcl}
@@ -3020,6 +3038,7 @@ const VerhuurBoekingPage = () => {
                     </span>
                     <span className="tlv" style={{ fontSize: 14 }}>{eur(summary.vat)}</span>
                   </div>
+                  </>)}
                   {/*
                     Het brutobedrag is wat er effectief afgerekend wordt, dus dat
                     is het bedrag dat groot mag staan. Stond hier lang het bedrag

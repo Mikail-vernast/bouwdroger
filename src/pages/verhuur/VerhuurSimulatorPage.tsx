@@ -641,6 +641,8 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   const [geraakt, setGeraakt] = useState<number[]>([]);
   const [kamerTekst, setKamerTekst] = useState<{ v: number; tekst: string } | null>(null);
   const [zelfOpp, setZelfOpp] = useState(false);
+  /* Of de bezoeker het aantal verdiepingen zelf koos: de standaard telt niet als antwoord. */
+  const [lagenGezet, setLagenGezet] = useState(false);
   const zetOpp = (n: number, eigen = false) => {
     const g = Math.min(GROOTSTE, Math.max(KLEINSTE, Math.round(n / 10) * 10));
     setM2(g);
@@ -671,6 +673,8 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
     // appartement); anders bleef het platte dak van een appartement hangen op elk huis
     // dat je daarna koos. En de oppervlakte begint op de schatting voor dít type.
     zetOpp(geschatteOppervlakte(w, verdiepingen));
+    setLagenGezet(false);
+    setGeraakt([]);
     // Een ander woningtype heeft een andere indeling: de kamers beginnen opnieuw.
     setS((prev) => ({ ...prev, woning: w, verdiepingen, dak: WONING[w].dakToegelaten[0], kamers: [] }));
   };
@@ -686,6 +690,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
     );
 
   const zetLagen = (n: number) => {
+    setLagenGezet(true);
     setToonPlan(false);
     setActief((a) => Math.min(a, n - 1));
     // De schatting hoort bij het nieuwe aantal bouwlagen, maar nooit over een maat
@@ -829,7 +834,18 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   const pcTarief = pcProef ? transportTarief(pcProef.zone) : null;
 
   /* ── de volgende-knop per stap ── */
-  const volgende: { ok: boolean; label: string; melding?: string } =
+  /*
+    Welke blokken nog leeg zijn (08-12-2026, op vraag): na een klik op Volgende
+    krijgen die een rode rand met "Vul dit in", in plaats van één regel onderaan
+    waar men niet keek. Oppervlakte en verdiepingen tellen pas als de bezoeker ze
+    zelf aanraakte — de schatting staat er al, maar is zijn antwoord niet.
+  */
+  const mistStap1 = [
+    ...(!(gsm && deel === 1) && !zelfOpp ? ["opp"] : []),
+    ...(!(gsm && deel === 1) && !lagenGezet ? ["lagen"] : []),
+    ...(!(gsm && deel === 0) && geraakt.length === 0 ? ["kamers"] : []),
+  ];
+  const volgende: { ok: boolean; label: string; melding?: string; mist?: string[] } =
     stap === 0 ? { ok: !!s.woning, label: t.volgende }
     /*
       De kamers moeten aangeraakt zijn (07-12-2026, op vraag): met de
@@ -837,8 +853,8 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
       bepaalt mee hoeveel toestellen er komen. Op gsm geldt dat pas op het
       kamerscherm; het eerste deelscherm (oppervlakte, verdiepingen) mag door.
     */
-    : stap === 1 && !(gsm && deel === 0)
-      ? { ok: geraakt.length > 0, label: t.volgende, melding: geraakt.length > 0 ? undefined : t.pasKamersAan }
+    : stap === 1
+      ? { ok: mistStap1.length === 0, label: t.volgende, mist: mistStap1 }
     /*
       Alleen de fase is verplicht. De verwarmingsvraag heeft al een antwoord: `verwarmd` valt terug op wat bij
       die fase hoort (bij gepleisterd draait de verwarming meestal al). Eisen
@@ -879,6 +895,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
         const warmGezet = !(samen || deel3 === faseLagen.length) || s.verwarmt !== null;
         const stroomGezet = !(samen || deel3 === faseLagen.length + 1) || stroom !== null;
         return {
+          mist: [...(!warmGezet ? ["warm"] : []), ...(!stroomGezet ? ["stroom"] : [])],
           ok: !!wat && diktesGezet && warmGezet && stroomGezet,
           label: gsm && deel3 < faseLagen.length + 1 ? t.volgende : t.toonPlan,
           melding: !wat
@@ -923,7 +940,11 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   */
   // Een nieuwe vraag begint weer rustig; een ingevulde vraag hoeft niet meer rood.
   useEffect(() => setTeVroeg(false), [stap, deel, deel3, vraagPc, volgende.ok]);
-  const melding = volgende.melding ?? (teVroeg && !volgende.ok ? t.maakKeuze : undefined);
+  const rood = (k: string) => teVroeg && !!volgende.mist?.includes(k);
+  const mistLabel = (k: string) => rood(k) ? <span className="ds-mist-label" role="alert">{t.vulDitIn}</span> : null;
+  // Staat het rood al op een blok, dan hoeft er onderaan niets meer bij.
+  const blokRood = teVroeg && (volgende.mist?.length ?? 0) > 0;
+  const melding = blokRood ? undefined : volgende.melding ?? (teVroeg && !volgende.ok ? t.maakKeuze : undefined);
 
   if (soort === "werf" && !gestart) {
     return (
@@ -1154,7 +1175,8 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                     Invullen én schuiven — wie zijn maat kent zoekt ze niet op een balk,
                     wie ze niet kent heeft aan de balk met maten meer dan aan een leeg veld.
                   */}
-                  <div className={`ds-kaart ds-opp${zelfOpp ? " ds-opp--gezet" : ""}`}>
+                  <div className={`ds-kaart ds-opp${zelfOpp ? " ds-opp--gezet" : ""}${rood("opp") ? " ds-kaart--mist" : ""}`}>
+                    {mistLabel("opp")}
                     <div className="ds-opp-kop">
                       <span><b>{t.s2Kop}</b></span>
                       <label className="ds-opp-invul">
@@ -1203,11 +1225,12 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                     </div>
                   </div>
 
-                  <div className="ds-kaart">
+                  <div className={`ds-kaart${rood("lagen") ? " ds-kaart--mist" : ""}`}>
+                    {mistLabel("lagen")}
                     <div className="ds-kaart-kop ds-kaart-kop--lagen">{t.verdiepen}</div>
                     <div className="ds-lagenkeuze" role="radiogroup" aria-label={t.verdiepen}>
                       {Array.from({ length: MAX_VERDIEPINGEN }, (_, i) => i + 1).map((n) => (
-                        <button key={n} type="button" role="radio" aria-checked={lagen === n} aria-label={woningLagen(n, dak, t)} disabled={n > maxLagen} className={`ds-laagtegel${lagen === n ? " on" : ""}${n === 1 ? " ds-laagtegel--gv" : ""}`} onClick={() => zetLagen(n)}>
+                        <button key={n} type="button" role="radio" aria-checked={lagenGezet && lagen === n} aria-label={woningLagen(n, dak, t)} disabled={n > maxLagen} className={`ds-laagtegel${lagenGezet && lagen === n ? " on" : ""}${n === 1 ? " ds-laagtegel--gv" : ""}`} onClick={() => zetLagen(n)}>
                           <TrapIcoon lagen={n} />
                           {/* Alleen het getal: "+1 verdiep" naast "+2 verdiepen" las als vier verschillende vragen. */}
                           <b>{n === 1 ? t.gelijkvloers : `+${n - 1}`}</b>
@@ -1221,7 +1244,8 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
 
                   {/* De ruimtes: op gsm een eigen scherm (zie ruimteScherm), op desktop gewoon de derde kaart. */}
                   {(!gsm || deel === 1) && (
-                  <div className="ds-kaart ds-ruimtes">
+                  <div className={`ds-kaart ds-ruimtes${rood("kamers") ? " ds-kaart--mist" : ""}`}>
+                    {mistLabel("kamers")}
                     <div className="ds-kaart-kop ds-kaart-kop--rij">
                       <span>{t.kamersPerVerdieping}</span>
                       <span>{t.inTotaal(totaalKamers)}</span>
@@ -1445,7 +1469,8 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                     `verwarmd` met wat bij die fase hoort.
                   */}
                   {(samen || deel3 === faseLagen.length) && (
-                  <div className="ds-kaart ds-stroom">
+                  <div className={`ds-kaart ds-stroom${rood("warm") ? " ds-kaart--mist" : ""}`}>
+                    {mistLabel("warm")}
                     <div className="ds-dikte-kop">{t.warmKop}</div>
                     {/*
                       Het i-knopje staat náást de keuzeknop, niet erin: een knop
@@ -1477,7 +1502,8 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                   </div>
                   )}
                   {(samen || deel3 === faseLagen.length + 1) && (
-                  <div className="ds-kaart ds-stroom">
+                  <div className={`ds-kaart ds-stroom${rood("stroom") ? " ds-kaart--mist" : ""}`}>
+                    {mistLabel("stroom")}
                     <div className="ds-dikte-kop">{t.stroomKop}</div>
                     {/*
                       Vier rijen met een foto: een werfkast en een paddenstoel herkent
