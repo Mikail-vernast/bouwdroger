@@ -103,7 +103,7 @@ export interface BoekingTeksten {
   bespaarPct: (bedrag: string) => string;
   allesGeregeld: string;
   betalenBijInstallatie: string;
-  reserveerVandaag: (bedrag: string) => string;
+  reserveerVandaag: (bedrag: string) => ReactNode;
   vandaagBetalen: string;
   bijInstallatieRest: string;
   besteloverzicht: string;
@@ -131,11 +131,19 @@ export interface BoekingTeksten {
   bedrijfPlaceholder: string;
   btwNummer: string;
   adresWerf: string;
+  /** Voor een professional: de werf heet vaak een project. */
+  adresWerfPro: string;
   adresPlaceholder: string;
+  huisnummer: string;
   postcode: string;
   postcodePlaceholder: string;
   gemeente: string;
   gemeentePlaceholder: string;
+  /** Onder het telefoonveld zodra wat er staat geen bestaand nummer kan zijn. */
+  telOngeldig: string;
+  mailBestaatNiet: string;
+  mailNep: string;
+  mailBedoelt: string;
   betalenKop: string;
   korting: string;
   volledigOnline: string;
@@ -250,7 +258,7 @@ const nl: BoekingTeksten = {
   inPakketprijs: "zit in uw pakketprijs",
   gekozen: "Gekozen",
   selecteer: "Selecteer",
-  terugNaarPakket: "Terug naar het pakket",
+  terugNaarPakket: "Terug",
 
   extrasKop: "Standaard inbegrepen & extra zekerheid",
   extrasSub: (
@@ -462,13 +470,13 @@ const nl: BoekingTeksten = {
   verderNaarGegevens: "Verder naar uw gegevens",
   verderNaarExtras: "Verder naar extra's",
   verderNaarBetaling: "Verder naar betaling",
-  boekenBetalen: (b) => `Boeken & ${b} betalen`,
+  boekenBetalen: () => "Boeken",
   bijnaKlaar: "Bijna klaar!",
   kiesBetaalwijze: "Kies hoe u uw droogpakket wilt betalen.",
-  bespaarPct: (b) => `Bespaar ${b} (5%)`,
+  bespaarPct: (b) => `Bespaar ${b}`,
   allesGeregeld: "Alles geregeld vóór de levering.",
   betalenBijInstallatie: "Betalen bij installatie",
-  reserveerVandaag: (b) => `Reserveer vandaag voor ${b}.`,
+  reserveerVandaag: (b) => <>Reserveer vandaag voor <b>{b}</b>.</>,
   vandaagBetalen: "Vandaag betalen",
   bijInstallatieRest: "Bij installatie",
   besteloverzicht: "Uw besteloverzicht",
@@ -496,11 +504,17 @@ const nl: BoekingTeksten = {
   bedrijfPlaceholder: "Bouwbedrijf bv",
   btwNummer: "Btw-nummer",
   adresWerf: "Adres werf",
-  adresPlaceholder: "Straat en nummer",
+  adresWerfPro: "Werf- of projectadres",
+  adresPlaceholder: "Straat",
+  huisnummer: "Nr.",
   postcode: "Postcode",
   postcodePlaceholder: "2630",
   gemeente: "Gemeente",
-  gemeentePlaceholder: "Aartselaar",
+  gemeentePlaceholder: "Gemeente",
+  telOngeldig: "Dit nummer klopt niet. Bv. 0470 18 52 96 of +32 470 18 52 96.",
+  mailBestaatNiet: "Op dit e-mailadres kan geen mail aankomen. Controleer het even.",
+  mailNep: "Vul uw echte e-mailadres in: daar sturen we uw bevestiging en factuur naartoe.",
+  mailBedoelt: "Bedoelt u",
   betalenKop: "Hoe wilt u betalen?",
   korting: "5% korting",
   volledigOnline: "Volledig online betalen",
@@ -606,7 +620,7 @@ const nl: BoekingTeksten = {
   transportRegel: (band) => `Transport ${band}`,
   opMaat: "Op maat",
   huurprijsExcl: "Huurprijs excl. btw",
-  kortingOnline: "Korting online betalen (5%)",
+  kortingOnline: "Korting online betalen",
   btw: "Btw 21%",
   totaalIncl: "Totaal incl. btw",
   noot: "5% korting bij online betalen · dagelijks opzegbaar",
@@ -631,7 +645,7 @@ const fr: BoekingTeksten = {
   inPakketprijs: "compris dans le prix de votre pack",
   gekozen: "Choisi",
   selecteer: "Choisir",
-  terugNaarPakket: "Retour au pack",
+  terugNaarPakket: "Retour",
 
   extrasKop: "Inclus d'office & sécurité supplémentaire",
   extrasSub: (
@@ -834,13 +848,13 @@ const fr: BoekingTeksten = {
   verderNaarGegevens: "Continuer vers vos coordonnées",
   verderNaarExtras: "Continuer vers les options",
   verderNaarBetaling: "Continuer vers le paiement",
-  boekenBetalen: (b) => `Réserver & payer ${b}`,
+  boekenBetalen: () => "Réserver",
   bijnaKlaar: "Presque terminé !",
   kiesBetaalwijze: "Choisissez comment payer votre pack de séchage.",
-  bespaarPct: (b) => `Économisez ${b} (5 %)`,
+  bespaarPct: (b) => `Économisez ${b}`,
   allesGeregeld: "Tout est réglé avant la livraison.",
   betalenBijInstallatie: "Payer à l'installation",
-  reserveerVandaag: (b) => `Réservez aujourd'hui pour ${b}.`,
+  reserveerVandaag: (b) => <>Réservez aujourd'hui pour <b>{b}</b>.</>,
   vandaagBetalen: "À payer aujourd'hui",
   bijInstallatieRest: "À l'installation",
   besteloverzicht: "Récapitulatif de votre commande",
@@ -868,11 +882,17 @@ const fr: BoekingTeksten = {
   bedrijfPlaceholder: "Construction srl",
   btwNummer: "Numéro de TVA",
   adresWerf: "Adresse du chantier",
-  adresPlaceholder: "Rue et numéro",
+  adresWerfPro: "Adresse du chantier ou du projet",
+  adresPlaceholder: "Rue",
+  huisnummer: "N°",
   postcode: "Code postal",
   postcodePlaceholder: "1300",
   gemeente: "Commune",
-  gemeentePlaceholder: "Wavre",
+  gemeentePlaceholder: "Commune",
+  telOngeldig: "Ce numéro n'est pas valide. P. ex. 0470 18 52 96 ou +32 470 18 52 96.",
+  mailBestaatNiet: "Aucun e-mail ne peut arriver à cette adresse. Vérifiez-la.",
+  mailNep: "Indiquez votre vraie adresse e-mail : nous y envoyons votre confirmation et votre facture.",
+  mailBedoelt: "Vouliez-vous dire",
   betalenKop: "Comment souhaitez-vous payer ?",
   korting: "5 % de réduction",
   volledigOnline: "Tout payer en ligne",
@@ -978,7 +998,7 @@ const fr: BoekingTeksten = {
   transportRegel: (band) => `Transport ${band}`,
   opMaat: "Sur mesure",
   huurprijsExcl: "Prix de location HTVA",
-  kortingOnline: "Réduction paiement en ligne (5 %)",
+  kortingOnline: "Réduction paiement en ligne",
   btw: "TVA 21 %",
   totaalIncl: "Total TVAC",
   noot: "5 % de réduction en cas de paiement en ligne · résiliable chaque jour",
@@ -1003,7 +1023,7 @@ const en: BoekingTeksten = {
   inPakketprijs: "included in your package price",
   gekozen: "Selected",
   selecteer: "Select",
-  terugNaarPakket: "Back to the package",
+  terugNaarPakket: "Back",
 
   extrasKop: "Included as standard & extra peace of mind",
   extrasSub: (
@@ -1204,13 +1224,13 @@ const en: BoekingTeksten = {
   verderNaarGegevens: "Continue to your details",
   verderNaarExtras: "Continue to extras",
   verderNaarBetaling: "Continue to payment",
-  boekenBetalen: (b) => `Book & pay ${b}`,
+  boekenBetalen: () => "Book",
   bijnaKlaar: "Almost done!",
   kiesBetaalwijze: "Choose how you want to pay for your drying package.",
-  bespaarPct: (b) => `Save ${b} (5%)`,
+  bespaarPct: (b) => `Save ${b}`,
   allesGeregeld: "Everything settled before delivery.",
   betalenBijInstallatie: "Pay at installation",
-  reserveerVandaag: (b) => `Reserve today for ${b}.`,
+  reserveerVandaag: (b) => <>Reserve today for <b>{b}</b>.</>,
   vandaagBetalen: "Pay today",
   bijInstallatieRest: "At installation",
   besteloverzicht: "Your order summary",
@@ -1238,11 +1258,17 @@ const en: BoekingTeksten = {
   bedrijfPlaceholder: "Construction Ltd",
   btwNummer: "VAT number",
   adresWerf: "Site address",
-  adresPlaceholder: "Street and number",
+  adresWerfPro: "Site or project address",
+  adresPlaceholder: "Street",
+  huisnummer: "No.",
   postcode: "Postcode",
   postcodePlaceholder: "2630",
   gemeente: "Town",
-  gemeentePlaceholder: "Aartselaar",
+  gemeentePlaceholder: "Town",
+  telOngeldig: "This number doesn't look right. E.g. 0470 18 52 96 or +32 470 18 52 96.",
+  mailBestaatNiet: "No email can arrive at this address. Please check it.",
+  mailNep: "Enter your real email address: we send your confirmation and invoice there.",
+  mailBedoelt: "Did you mean",
   betalenKop: "How would you like to pay?",
   korting: "5% discount",
   volledigOnline: "Pay in full online",
@@ -1348,7 +1374,7 @@ const en: BoekingTeksten = {
   transportRegel: (band) => `Transport ${band}`,
   opMaat: "On request",
   huurprijsExcl: "Hire price excl. VAT",
-  kortingOnline: "Online payment discount (5%)",
+  kortingOnline: "Online payment discount",
   btw: "VAT 21%",
   totaalIncl: "Total incl. VAT",
   noot: "5% discount when paying online · cancellable daily",

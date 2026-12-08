@@ -94,8 +94,54 @@ async function post(
   }
 }
 
+/*
+  VASTE WACHTTIJD — sinds 07-12-2026, op uitdrukkelijke vraag van de zaakvoerder.
+
+  Het portaal meldde december en januari als volgeboekt terwijl de planning in
+  werkelijkheid nog plaats had. Tot dat in het portaal rechtgezet is, beslist
+  niet de voorraad maar een vaste regel: de eerstvolgende WACHTDAGEN dagen
+  (vandaag meegerekend) zijn vol, alles daarna is vrij. Dat geldt voor de
+  kalender in de wizard (`blockedStartDates`) én voor de harde controle bij het
+  afrekenen (`checkOne`), zodat een gekozen dag nooit alsnog een 409 geeft.
+
+  Let op: zolang dit aan staat, beschermt niets tegen overboeking boven de
+  echte voorraad. Zet de omgevingsvariabele VASTE_WACHTTIJD op "0" (of de
+  standaard hieronder op false) om de voorraadcontrole van het portaal terug te
+  krijgen. Holds en vrijgaven gaan intussen gewoon door naar het portaal.
+*/
+const VASTE_WACHTTIJD_STANDAARD = true;
+export function vasteWachttijd(): boolean {
+  const env = typeof process !== "undefined" ? process.env.VASTE_WACHTTIJD : undefined;
+  if (env === "0") return false;
+  if (env === "1") return true;
+  return VASTE_WACHTTIJD_STANDAARD;
+}
+export const WACHTDAGEN = 3;
+
+/** Vandaag in België als YYYY-MM-DD, plus `n` dagen. */
+function belgischeDag(n = 0): string {
+  const nu = new Date(Date.now() + n * 86_400_000);
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Brussels" }).format(nu);
+}
+
+/** De dagen die volgens de vaste wachttijd vol zijn: vandaag en de volgende. */
+export function wachtdagen(): string[] {
+  return Array.from({ length: WACHTDAGEN }, (_, i) => belgischeDag(i));
+}
+
+function vastAntwoord(extra: Partial<AvailabilityAnswer>): AvailabilityResult {
+  return {
+    ok: true,
+    answer: { capacity: {}, peak: {}, blocked_start_dates: [], available: null, ...extra },
+  };
+}
+
 /** Harde ja/nee voor één boeking. */
 export function checkOne(start: string, days: number, items: DeviceLine[]): Promise<AvailabilityResult> {
+  if (vasteWachttijd()) {
+    // ISO-datums vergelijken als tekst: vóór de eerste vrije dag is vol.
+    return Promise.resolve(vastAntwoord({ available: start >= belgischeDag(WACHTDAGEN) }));
+  }
   return call({ start, days, items });
 }
 
@@ -106,6 +152,9 @@ export function blockedStartDates(
   days: number,
   items: DeviceLine[],
 ): Promise<AvailabilityResult> {
+  if (vasteWachttijd()) {
+    return Promise.resolve(vastAntwoord({ blocked_start_dates: wachtdagen().filter((d) => d >= from && d <= to) }));
+  }
   return call({ from, to, days, items });
 }
 

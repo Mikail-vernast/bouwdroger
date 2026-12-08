@@ -1,13 +1,13 @@
 import { useState, useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { naarNl } from "@/i18n/paden";
-import { useCopy } from "@/i18n/useTaal";
+import { useCopy, useLokaalPad } from "@/i18n/useTaal";
 import { CONTACT } from "@/lib/site";
 
 const COPY = {
-  nl: { label: "WhatsApp ons", contact: "Contact", sluiten: "Sluiten", bel: "Bellen", mail: "E-mail" },
-  fr: { label: "Écrivez-nous sur WhatsApp", contact: "Contact", sluiten: "Fermer", bel: "Appeler", mail: "E-mail" },
-  en: { label: "WhatsApp us", contact: "Contact", sluiten: "Close", bel: "Call", mail: "Email" },
+  nl: { label: "WhatsApp ons", contact: "Contact", sluiten: "Sluiten", bel: "Bellen", mail: "E-mail", pakket: "Bereken uw pakket", formulier: "Contactformulier" },
+  fr: { label: "Écrivez-nous sur WhatsApp", contact: "Contact", sluiten: "Fermer", bel: "Appeler", mail: "E-mail", pakket: "Calculez votre pack", formulier: "Formulaire de contact" },
+  en: { label: "WhatsApp us", contact: "Contact", sluiten: "Close", bel: "Call", mail: "Email", pakket: "Calculate your package", formulier: "Contact form" },
 };
 
 const BelGlyph = () => (
@@ -21,9 +21,16 @@ const MailGlyph = () => (
     <path d="m22 7-10 6L2 7" />
   </svg>
 );
-const ContactGlyph = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6" aria-hidden="true">
-    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+const RekenGlyph = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true">
+    <rect x="4" y="2" width="16" height="20" rx="2" />
+    <path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8" />
+  </svg>
+);
+const FormGlyph = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true">
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+    <path d="M14 2v6h6M8 13h8M8 17h5" />
   </svg>
 );
 
@@ -44,6 +51,11 @@ const WhatsAppGlyph = ({ className }: { className?: string }) => (
 );
 
 /*
+ * Sinds 07-12-2026 (tweede ronde, op vraag): de gesloten knop draagt het echte
+ * WhatsApp-merk — met een algemeen tekstballonnetje herkende niemand hem — en
+ * vijf keuzes klappen er van onderaan uit open, terwijl de rest van de pagina
+ * wazig wordt zodat het oog bij de keuzes blijft. Een tik op het waas sluit.
+ *
  * Eén contactknop rechtsonder (07-12-2026, op vraag). Eerst stonden er twee
  * rondjes — WhatsApp en "naar boven" — en kon je alleen WhatsApp kiezen. Nu
  * klapt één knop open naar bellen, WhatsApp en e-mail: wie liever belt, hoeft
@@ -53,6 +65,7 @@ const FloatingWhatsApp = () => {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   const t = useCopy(COPY);
+  const lp = useLokaalPad();
   // De uitzonderingen hieronder staan op het Nederlandse pad; `naarNl` maakt
   // dat ze ook op /fr/degats-des-eaux en /fr/location/simulateur gelden.
   const nlPad = naarNl(pathname) ?? pathname;
@@ -88,12 +101,23 @@ const FloatingWhatsApp = () => {
   // rechtsonder — net waar deze knop zweeft. Zijn eigen kop heeft al een
   // belknop, dus hier blijft hij weg.
   if (nlPad === "/verhuur/simulator" || nlPad === "/verhuur/waterschade-simulator") return null;
+  // De boeking is afgesloten (geen menu, geen footer) en op gsm lag de knop
+  // over het e-mail- en adresveld — en een uitweg naar andere pagina's hoort hier niet.
+  if (nlPad === "/verhuur/boeking") return null;
 
   const keuze =
     "flex items-center gap-3 rounded-full bg-white pl-2 pr-4 py-2 text-sm font-semibold text-[#141414] shadow-lg hover:shadow-xl transition-shadow";
   const rond = "grid h-9 w-9 place-items-center rounded-full text-white";
 
   return (
+    <>
+    {open && (
+      <div
+        className="fixed inset-0 z-30 bg-black/25 backdrop-blur-[3px] animate-fade-in"
+        aria-hidden="true"
+        onClick={() => setOpen(false)}
+      />
+    )}
     <div
       /* Zie ScrollToTop: `cn()` zou tailwind-merge in de gedeelde bundle houden. */
       className={[
@@ -103,9 +127,21 @@ const FloatingWhatsApp = () => {
       ].join(" ")}
     >
       {open && (
-        <div className="flex flex-col items-end gap-2 animate-fade-in" id="contact-keuzes">
-          <a className={keuze} href={`tel:${CONTACT.phoneE164}`}>
+        <div className="flex flex-col items-end gap-2 animate-fade-in origin-bottom-right" id="contact-keuzes">
+          <Link className={keuze} to={lp("/verhuur/simulator")} onClick={() => setOpen(false)}>
             <span className={`${rond} bg-[#141414]`}>
+              <RekenGlyph />
+            </span>
+            {t.pakket}
+          </Link>
+          <Link className={keuze} to={lp("/contact")} onClick={() => setOpen(false)}>
+            <span className={`${rond} bg-[#6b7280]`}>
+              <FormGlyph />
+            </span>
+            {t.formulier}
+          </Link>
+          <a className={keuze} href={`tel:${CONTACT.phoneE164}`}>
+            <span className={`${rond} bg-[#0f766e]`}>
               <BelGlyph />
             </span>
             {t.bel} · {CONTACT.phoneLocal}
@@ -136,9 +172,10 @@ const FloatingWhatsApp = () => {
           open ? "bg-[#141414]" : "bg-[#25D366] hover:bg-[#1DA851]",
         ].join(" ")}
       >
-        {open ? <span className="text-2xl leading-none" aria-hidden="true">×</span> : <ContactGlyph />}
+        {open ? <span className="text-2xl leading-none" aria-hidden="true">×</span> : <WhatsAppGlyph className="h-7 w-7" />}
       </button>
     </div>
+    </>
   );
 };
 

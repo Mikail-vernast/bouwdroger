@@ -2761,3 +2761,70 @@
   border-radius: 6px;
   padding: 6px 8px;
 }
+
+/*
+  Boeking zonder menu (07-12-2026): een smalle balk met alleen het logo, de
+  stappen er meteen onder. De oude marge rekende op de vaste V3-header.
+*/
+.vh-book .vb-kop{display:flex;justify-content:center;align-items:center;padding:22px 20px 6px}
+.vh-book .vb-kop img{display:block;width:auto;height:30px}
+@media (min-width: 901px) {
+  .vh-book .vstappen { margin-top: 18px; }
+}
+@media (max-width: 900px) {
+  .vh-book .vb-kop{padding:16px 16px 2px}
+  .vh-book .vb-kop img{height:24px}
+}
+
+/*
+  Tegels even breed (07-12-2026, op vraag): met "auto auto 1fr" kreeg
+  "Pleisterwerk" een brede tegel vol lege ruimte. Nu drie gelijke kolommen;
+  alleen de toepassing mag op twee regels ("Chape +" / "pleister").
+*/
+.vh-pkg .pk-tegels {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.vh-pkg .pk-tegels > div:last-child b {
+  white-space: normal;
+  line-height: 1.15;
+}
+
+/* 07-12-2026, op vraag: "Vochtmeting voor & na" en "Inbegrepen" staan ook op
+   gsm naast elkaar — zonder uitlegregel is daar plaats genoeg. En de i-knoppen
+   in de boeking zijn rood: grijs zag niemand ze als iets om op te tikken. */
+@media (max-width: 560px) {
+  .vh-book .inc-row .ext { grid-column: 2; grid-row: 1; align-self: center; }
+  .vh-book .inc-row .inc-tag { grid-column: 3; grid-row: 1; justify-self: end; margin-left: 0; padding: 5px 8px !important; font-size: 9.5px !important; letter-spacing: .02em !important; }
+  .vh-book .inc-row .ext b { font-size: 14px; }
+  .vh-book .inc-row .exi { align-self: center; }
+}
+.vh-book .oi-knop { border-color: var(--red, #e30613); background: var(--red, #e30613); color: #fff; }
+.vh-book .oi-knop:hover, .vh-book .oi-knop.on, .vh-book .oi-knop:focus-visible { background: #b8000f; border-color: #b8000f; }
+/* Het voorschot in "Reserveer vandaag voor € 50" staat vet, maar blijft in de regel. */
+.vh-book .bopt-t small b { display: inline; font-size: inherit; font-weight: 800; color: var(--ink, #141414); margin: 0; }
+
+/* Betaalknop in de Stripe-stap: groen in plaats van rood (07-12-2026, op vraag).
+   Dieper dan het groen van links en "Inbegrepen", zodat hij als knop leest, met
+   een witte glans die er om de paar seconden overheen schuift. */
+.vh-book .paysubmit--groen {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: linear-gradient(180deg, #0f8a4c, #0a6e3b); color: #fff; border: 0;
+  box-shadow: 0 6px 18px rgba(10, 110, 59, .28);
+}
+.vh-book .paysubmit--groen:hover:not(:disabled) { background: linear-gradient(180deg, #0c7d44, #085f33); }
+.vh-book .paysubmit--groen::after {
+  content: ""; position: absolute; inset: 0 auto 0 -60%; width: 45%; z-index: -1;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent);
+  transform: skewX(-18deg); animation: vb-glans 2.8s ease-in-out infinite;
+}
+.vh-book .paysubmit--groen:disabled::after { animation: none; opacity: 0; }
+@keyframes vb-glans { 0% { left: -60%; } 55%, 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) { .vh-book .paysubmit--groen::after { animation: none; opacity: 0; } }
+
+/* Foutregel onder een veld in de boeking (telefoon). */
+.vh-book .fld .veldfout { display: block; margin-top: 6px; font-size: 12.5px; line-height: 1.4; color: #c8102e; }
+.vh-book .fld input[aria-invalid="true"] { border-color: #c8102e; }
+.vh-book .fld .veldsuggestie { padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: #c8102e; text-decoration: underline; cursor: pointer; }
+/* Straat en huisnummer naast elkaar; het nummer smal. */
+.vh-book .vb-adres { display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 10px; }
+@media (max-width: 560px) { .vh-book .vb-adres { grid-template-columns: minmax(0, 1fr) 78px; } }

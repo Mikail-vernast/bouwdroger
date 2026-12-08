@@ -2325,6 +2325,16 @@
 .ds-plan-chips i{font-style:normal;font-weight:800;color:var(--ok)}
 @keyframes ds-chip{from{opacity:0;transform:translateY(7px) scale(.92)}to{opacity:1;transform:none}}
 .ds-plan-onder{padding:clamp(12px,2dvh,18px) 18px 0;text-align:center}
+/* De toestellen als rekensom: naam links, aantal rechts, een totaalregel onderaan. */
+.ds-plan-lijst{margin:0;padding:clamp(10px,1.8dvh,16px) 20px 0;list-style:none}
+.ds-plan-lijst li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:7px 0;
+  border-bottom:1px solid rgba(18,82,47,.1);font-size:14px;font-weight:600;color:var(--ink);
+  animation:ds-chip .34s cubic-bezier(.2,1.4,.4,1) both}
+.ds-plan-lijst li b{font-weight:800;color:#12522F;font-variant-numeric:tabular-nums}
+.ds-sim .ds-plan-lijst .ds-plan-totaal{border-bottom:0;border-top:2px solid #12522F;margin-top:2px;padding-top:9px;
+  font-weight:800;animation:none}
+@media (max-width:899px){.ds-plan-lijst{padding:10px 16px 0}.ds-plan-lijst li{padding:5px 0;font-size:13px}}
+@media (prefers-reduced-motion:reduce){.ds-plan-lijst li{animation:none}}
 .ds-plan-titel{display:block;font-size:clamp(16px,2.3dvh,20px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
 .ds-plan-sub{display:block;margin-top:4px;font-size:12px;color:var(--mid)}
 /* De knop staat er vanaf de start en is zelf de voortgangsbalk (07-12-2026): een
@@ -3890,3 +3900,218 @@
 .ds-pc-start .ds-pc-uitleg{margin:6px 0 0;font-size:12.5px;color:var(--mid)}
 .ds-sim .ds-pc-start .ds-pc-knop{width:100%;margin-top:16px;padding:15px 22px;font-size:15.5px}
 .ds-pc-start .ds-pc-slot{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 0 0;font-size:12.5px;color:var(--mid)}
+
+/*
+  Startscherm met foto (07-12-2026): links een vakman aan het werk, het rood
+  vloeit erover uit naar rechts zodat de kaart op het effen rood blijft staan.
+  De tekstkolom is weg; de h1 blijft alleen voor schermlezers.
+*/
+.ds-sim--pc{position:relative;overflow:hidden}
+.ds-pc{position:relative;z-index:1}
+.ds-pc-zij{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/*
+  Vrijstaande vakman op het rood (07-12-2026, op vraag): geen foto over het
+  hele scherm maar een figuur die op de achtergrond staat. Een zachte lichtvlek
+  erachter tilt hem van het rood; onderaan loopt hij scherp in het rood over.
+*/
+.ds-pc-foto{position:absolute;left:clamp(0px,4vw,80px);bottom:0;width:min(52vw,760px);height:92%;z-index:0;pointer-events:none;
+  display:flex;align-items:flex-end;justify-content:center}
+.ds-pc-foto::before{content:"";position:absolute;left:8%;right:8%;top:14%;bottom:6%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,120,120,.42),rgba(255,80,90,.14) 60%,transparent);filter:blur(10px)}
+.ds-pc-foto img{position:relative;width:auto;height:100%;max-width:100%;object-fit:contain;object-position:bottom center;
+  filter:drop-shadow(0 30px 40px rgba(40,0,6,.45));
+  -webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 70%,transparent 100%)}
+.ds-pc-foto::after{content:none}
+@media (min-width:900px){
+  .ds-pc{grid-template-columns:minmax(0,1fr) minmax(0,520px)}
+  .ds-pc-kaart{grid-column:2}
+}
+/* Gsm: de vakman klein bovenaan, half achter de kaart. */
+@media (max-width:899px){
+  .ds-pc-foto{left:50%;transform:translateX(-50%);top:0;bottom:auto;width:100%;height:34vh}
+  .ds-pc-foto img{object-position:top center}
+  .ds-pc{padding-top:26vh}
+}
+/* De foto hangt aan het hele scherm, niet aan de gecentreerde kolom, en de kaart ligt erboven. */
+.ds-sim--pc .ds-pc{position:static}
+.ds-pc-kaart{position:relative;z-index:2}
+.ds-pc-start .ds-pc-velden{display:flex;flex-direction:column}
+.ds-sim .ds-pc-terug{margin:10px auto 0;background:none;border:0;font:inherit;font-size:13px;font-weight:600;color:var(--mid);cursor:pointer}
+.ds-sim .ds-pc-terug:hover{color:var(--ink)}
+
+/*
+  De kamerkaart (07-12-2026): `.ds-ruimtes` hierboven is ook de klasse van de
+  labels in de huistekening (flex, gecentreerd, overflow:hidden). Op de kaart
+  maakte dat de rijen zo smal als hun inhoud. Hier dus blok en volle breedte,
+  met rijen die de kaart vullen op elk scherm.
+*/
+.ds-kaart.ds-ruimtes{display:block;flex:none;overflow:visible}
+.ds-kaart.ds-ruimtes .ds-laagrijen{width:100%}
+.ds-laagrij{width:100%;box-sizing:border-box;gap:12px;padding:10px 10px 10px 16px;border-radius:14px}
+.ds-laagrij-naam b{font-size:15px}
+.ds-sim .ds-laagrij .ds-kteller button{width:38px;height:38px;font-size:20px}
+.ds-laagrij .ds-kteller output{min-width:32px;font-size:21px}
+@media (max-width:899px){
+  .ds-kaart.ds-ruimtes{padding:8px}
+  .ds-laagrijen{gap:6px}
+  .ds-laagrij{gap:10px;padding:8px 8px 8px 14px;border-radius:12px}
+  .ds-laagrij-naam b{font-size:14.5px}
+  .ds-sim .ds-laagrij .ds-kteller button{width:40px;height:40px;font-size:20px}
+  .ds-laagrij .ds-kteller output{min-width:30px;font-size:20px}
+}
+/* Desktop: de vakman groot links, tot aan de onderrand. Het beeld heeft lege zijkanten, dus breed mag. */
+@media (min-width:900px){
+  .ds-pc-foto{left:clamp(-120px,-4vw,0px);width:min(64vw,1100px);height:96%}
+  .ds-pc-foto img{width:100%;height:100%;object-position:bottom left}
+}
+
+/*
+  Fotopaneel (07-12-2026, tweede versie): een scènefoto op de linkerhelft,
+  zonder rode waas over de vakman, met een korte, harde overgang naar het rood
+  aan de rechterrand. Overschrijft de vrijstaande versie hierboven.
+*/
+.ds-pc-foto{left:0!important;top:0;bottom:0;width:56vw!important;height:auto!important;transform:none!important;display:block}
+.ds-pc-foto::before{content:none}
+.ds-pc-foto img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;object-position:35% 45%!important;filter:none;
+  -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 72%,transparent 100%);
+  mask-image:linear-gradient(90deg,#000 0%,#000 72%,transparent 100%)}
+/* Alleen een lichte rand aan boven- en onderkant, zodat het paneel in de pagina valt. */
+.ds-pc-foto::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent 0%,transparent 70%,rgba(110,0,16,.55) 92%,#6e0010 100%),
+    linear-gradient(180deg,rgba(110,0,16,.35) 0%,transparent 18%,transparent 82%,rgba(110,0,16,.45) 100%)}
+@media (max-width:899px){
+  .ds-pc-foto{width:100%!important;bottom:auto;height:38vh!important}
+  .ds-pc-foto img{object-position:40% 30%!important;
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 65%,transparent 100%);
+    mask-image:linear-gradient(180deg,#000 0%,#000 65%,transparent 100%)}
+  .ds-pc-foto::after{background:linear-gradient(180deg,transparent 0%,transparent 60%,#6e0010 100%)}
+  .ds-pc{padding-top:28vh}
+}
+/*
+  Installatiefoto (07-12-2026, op vraag): de vochtmeting-foto stond met zijn
+  rug naar de kaart, en net zijn meter en de muur verdwenen in de overgang naar
+  het rood. Deze vakman kijkt de bezoeker aan en zit links in beeld; de
+  ventilator mag in de overgang vallen, het gezicht niet.
+*/
+.ds-pc-foto img{object-position:22% 50%!important}
+@media (max-width:899px){.ds-pc-foto img{object-position:30% 40%!important}}
+
+/*
+  Foto en kaart raken elkaar niet meer (07-12-2026). Bij 940–1100 px breed lag
+  de foto half achter de kaart en zag je alleen een uitvergrote bouwdroger. Nu
+  eindigt het paneel waar de kaart begint (zelfde rekensom als de grid: max.
+  1340 px gecentreerd, zijmarge, kaart 520 px), en staat de focus tussen
+  bouwdroger en vakman in. Is er links te weinig plaats, dan gaat de foto
+  bovenaan, zoals op gsm.
+*/
+@media (min-width:1180px){
+  .ds-pc-foto{width:calc(100vw - max(0px, (100vw - 1340px) / 2) - clamp(28px,6vw,80px) - 520px - 24px)!important}
+  .ds-pc-foto img{object-position:30% 50%!important;
+    -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 78%,transparent 100%);
+    mask-image:linear-gradient(90deg,#000 0%,#000 78%,transparent 100%)}
+  .ds-pc-foto::after{background:linear-gradient(90deg,transparent 0%,transparent 76%,rgba(110,0,16,.5) 94%,#6e0010 100%),
+    linear-gradient(180deg,rgba(110,0,16,.3) 0%,transparent 16%,transparent 84%,rgba(110,0,16,.4) 100%)}
+}
+@media (min-width:900px) and (max-width:1179px){
+  .ds-pc{grid-template-columns:minmax(0,1fr)!important;padding-top:34vh}
+  .ds-pc-kaart{grid-column:1!important;justify-self:center}
+  .ds-pc-foto{width:100%!important;height:44vh!important;bottom:auto}
+  .ds-pc-foto img{object-position:30% 40%!important;
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 62%,transparent 100%);
+    mask-image:linear-gradient(180deg,#000 0%,#000 62%,transparent 100%)}
+  .ds-pc-foto::after{background:linear-gradient(180deg,transparent 0%,transparent 58%,#6e0010 100%)}
+}
+
+/* De postcodestap in de simulator: zelfde grijze vak als de stroomvraag, het veld wit erin. */
+.ds-pcstap{padding:16px}
+.ds-pcstap .ds-pc-veld{margin-top:10px}
+.ds-pcstap .ds-pc-veld .lpz{max-width:none;margin:0}
+.ds-sim .ds-pcstap .ds-pc-veld .lpz input{width:100%;box-sizing:border-box;padding:16px 18px;border-radius:14px;background:#fff;
+  box-shadow:inset 0 0 0 1px var(--wl);font-size:16px;text-align:left}
+.ds-pcstap .ds-pc-uitslag{margin:10px 2px 0!important;font-weight:500;color:var(--mid)!important}
+/* 900–1179 px: de foto bovenaan, met het hoofd van de vakman in beeld. */
+@media (min-width:900px) and (max-width:1179px){
+  .ds-pc-foto img{object-position:42% 12%!important}
+}
+
+/* Toegangsvraag onder de postcode: dezelfde kaartjes als de stroomvraag. */
+.ds-sim .ds-toegang{margin-top:12px}
+/* Postcode én toegang op één scherm: wat niet past scrolt, de knoppen onderaan blijven staan. */
+.ds-sim[data-stap="3"] .ds-body:has(.ds-pcstap){overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.ds-sim[data-stap="3"] .ds-body:has(.ds-pcstap) > *{flex-shrink:0}
+/* Gsm: de vier toegangen als 2×2, foto boven, zodat postcode en toegang samen in beeld staan. */
+@media (max-width:899px){
+  .ds-sim .ds-pcstap{padding:10px 12px}
+  .ds-sim .ds-pcstap .ds-pc-veld .lpz input{padding:12px 14px;font-size:16px}
+  .ds-sim .ds-toegang{margin-top:8px;padding:10px 12px}
+  .ds-sim .ds-toegang .ds-stroomset{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .ds-sim .ds-toegang .ds-stroomk{flex-direction:column;align-items:stretch;gap:6px;padding:6px;text-align:left;position:relative}
+  .ds-sim .ds-toegang .ds-stroom-beeld{width:100%;height:58px}
+  .ds-sim .ds-toegang .ds-stroom-t{padding:0 4px 2px}
+  .ds-sim .ds-toegang .ds-stroom-t b{font-size:13.5px}
+  .ds-sim .ds-toegang .ds-stroom-t small{font-size:11.5px}
+  .ds-sim .ds-toegang .ds-stroom-v{position:absolute;top:10px;right:10px}
+}
+
+/*
+  Gsm: het vragenpaneel was één vaste hoogte (max. 420 px) voor elke stap. De
+  vraag "oppervlakte + verdiepingen" is hoger dan dat: de tegels schoven over
+  de Volgende-knop en de kaart erboven werd afgeknipt (scherpe hoeken). Nu is
+  het paneel wat hoger en de tekening wat kleiner, met een kleine extra voor
+  stap 1; wat dan nog niet past, scrolt binnen het vak. De knoppen onderaan
+  blijven altijd vrij.
+*/
+@media (max-width:899px){
+  .ds-sim[data-soort="werf"] .ds-main{grid-template-rows:minmax(0,1fr) clamp(380px,calc(56dvh - 10px),470px)}
+  .ds-sim[data-soort="werf"][data-stap="1"] .ds-main{grid-template-rows:minmax(0,1fr) clamp(410px,calc(60dvh - 10px),490px)}
+  .ds-sim[data-soort="werf"]:not([data-stap="4"]) .ds-body{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+  .ds-sim[data-soort="werf"]:not([data-stap="4"]) .ds-body::-webkit-scrollbar{display:none}
+  .ds-sim[data-soort="werf"]:not([data-stap="4"]) .ds-body > *{flex-shrink:0}
+  /* Het i-knopje hoort bij het beeld (vlam, ijsblok), niet op de titel. */
+  .ds-keuze .ds-info{left:9px;top:7px}
+}
+/* Volgorde sinds 07-12-2026: eerst de toegang, dan de werf. Het postcodevak strak rond het veld. */
+.ds-sim .ds-toegang{margin-top:0}
+.ds-sim .ds-pcstap{margin-top:12px;padding:14px 16px 16px}
+.ds-sim .ds-pcstap .ds-dikte-kop{margin:0 0 8px}
+.ds-sim .ds-pcstap .ds-pc-veld{margin-top:0}
+.ds-sim .ds-pcstap .lpz,.ds-sim .ds-pcstap .lpz-veld{display:block;margin:0;padding:0}
+@media (max-width:899px){
+  .ds-sim .ds-pcstap{margin-top:8px;padding:10px 12px 12px}
+  .ds-sim .ds-pcstap .ds-dikte-kop{margin-bottom:6px}
+}
+
+/* Droogplan: de pakketknop in de voet bestaat alleen op gsm; op desktop staat hij in de kaart. */
+.ds-sim .ds-plan-knop--voet{display:none}
+@media (max-width:899px){
+  .ds-sim[data-stap="4"] .ds-plan-actie{display:none}
+  .ds-sim[data-stap="4"] .ds-foot{display:flex;align-items:center;gap:10px}
+  .ds-sim .ds-plan-knop--voet{display:flex;flex:1;min-width:0;margin:0;padding:13px 12px;font-size:14.5px}
+  .ds-sim[data-stap="4"] .ds-foot .ds-rond{flex:none}
+}
+/* De plaatsenlijst onder het postcodeveld schuift mee in het vak in plaats van eruit te vallen. */
+@media (max-width:899px){
+  .ds-sim .ds-pcstap .lpz-lijst{position:static;margin-top:6px;max-height:none}
+}
+
+/* Startscherm: wat er mis is met het contact, onder het veld (07-12-2026). */
+.ds-pc-start .ds-pc-fout{margin:8px 2px 0;font-size:13.5px;font-weight:600;line-height:1.4;color:#c8102e;text-align:left}
+.ds-pc-start .ds-pc-fout:empty{display:none}
+.ds-pc-start .ds-pc-suggestie{padding:0;border:0;background:none;color:#141414;font:inherit;font-weight:800;text-decoration:underline;cursor:pointer}
+.ds-pc-start .ds-pc-contact[aria-invalid="true"]{box-shadow:0 0 0 2px #c8102e inset}
+.ds-pc-start .ds-pc-velden .ds-pc-fout{margin:0 2px 2px}
+
+/*
+  Droogplan, ook op desktop (07-12-2026, op vraag): de pakketknop staat in de
+  voet tussen terug en opnieuw, niet meer in de kaart — en de kaart zelf heeft
+  geen schaduw meer, zodat het geen blok in een blok is.
+*/
+.ds-sim[data-stap="4"] .ds-plan-actie{display:none}
+.ds-sim[data-stap="4"] .ds-foot{display:flex;align-items:center;gap:10px}
+.ds-sim[data-stap="4"] .ds-foot .ds-rond{flex:none}
+.ds-sim .ds-plan-knop--voet{display:flex;flex:1;min-width:0;margin:0;padding:13px 12px;font-size:14.5px}
+.ds-sim .ds-plan{box-shadow:none;border:0;border-radius:16px}
+/* Het i-knopje zit links bovenaan op het beeld (vlam, ijsblok), op elke breedte. */
+.ds-keuze .ds-info{left:12px;top:12px}
+@media (max-width:899px){.ds-keuze .ds-info{left:9px;top:7px}}

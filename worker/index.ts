@@ -42,6 +42,8 @@ import * as contact from '../api/contact';
 import * as extension from '../api/extension';
 import * as funnel from '../api/funnel';
 import * as land from '../api/land';
+import * as emailCheck from '../api/email-check';
+import * as straten from '../api/straten';
 import * as order from '../api/order';
 import * as ozon from '../api/ozon';
 import * as reconcileOrders from '../api/reconcile-orders';
@@ -107,6 +109,8 @@ const ROUTES: Record<string, RouteModule> = {
   '/api/extension': extension,
   '/api/funnel': funnel,
   '/api/land': land,
+  '/api/email-check': emailCheck,
+  '/api/straten': straten,
   '/api/order': order,
   '/api/ozon': ozon,
   '/api/reconcile-orders': reconcileOrders,

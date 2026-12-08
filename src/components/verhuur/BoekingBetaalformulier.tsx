@@ -131,7 +131,7 @@ export default function BoekingBetaalformulier({ bedrag }: BoekingBetaalformulie
       <PaymentElement options={{ layout: "accordion" }} />
 
       <button
-        className="btn btn-r paysubmit"
+        className="btn paysubmit paysubmit--groen"
         type="button"
         disabled={busy}
         onClick={() => {

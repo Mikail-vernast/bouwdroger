@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { CreditCard, Landmark } from "lucide-react";
 import { createPortal } from "react-dom";
 import { Link, useSearchParams } from "react-router-dom";
@@ -13,8 +13,8 @@ import LeverplaatsZoeker from "@/components/verhuur/LeverplaatsZoeker";
 import LeverKalender from "@/components/verhuur/LeverKalender";
 import OptieInfo from "@/components/verhuur/OptieInfo";
 import { STRIPE_APPEARANCE } from "@/lib/stripeAppearance";
-import V3Header from "@/components/home-v3/V3Header";
 import { isValidEmail, isValidPhone, maskBedrijf, maskBtw, maskEmail, maskName, maskPhone, maskStreet } from "@/lib/inputMask";
+import { controleerEmail, nepEmail, type MailOordeel } from "@/lib/emailControle";
 import {
   ArrowRightIcon,
   BoltIcon,
@@ -49,6 +49,7 @@ import {
 } from "@/lib/verhuur";
 import {
   normalizeOptions,
+  toegangUitQuery,
   extraNaarQuery,
   extraUitQuery,
   bookingFingerprint,
@@ -329,8 +330,11 @@ function isComplete(c: Customer, type: CustomerType, leverbaar: boolean): boolea
     leverbaar &&
     c.name.trim().length > 1 &&
     isValidEmail(c.mail) &&
+    !nepEmail(c.mail) &&
     isValidPhone(c.tel) &&
     c.addr.trim().length > 3 &&
+    // Een huisnummer hoort erbij: zonder kan de technieker de werf niet vinden.
+    /\d/.test(c.addr) &&
     c.post.trim().length === 4 &&
     c.city.trim().length > 1 &&
     proOk &&
@@ -372,6 +376,8 @@ const VerhuurBoekingPage = () => {
   );
   const [deel, setDeel] = useState<Deel>("datum");
   const [toonGegevensFout, setToonGegevensFout] = useState(false);
+  /* Telefoonfout pas na het verlaten van het veld, niet bij het eerste cijfer. */
+  const [telGezien, setTelGezien] = useState(false);
   /*
     De delen van stap 1 houden hun vaste trechterindex (zie `boekingStep`):
     Extra's 12, Datum 13, Gegevens 14, Betaling 15. Sinds 05-12-2026 komen ze
@@ -405,7 +411,12 @@ const VerhuurBoekingPage = () => {
   // null = de klant liet het standaardaantal staan: één pomp per bouwdroger.
   const [pumps, setPumps] = useState<number | null>(stored?.options.pumps ?? null);
   const floors = config.floors ?? normalizeOptions(stored?.options).floors;
-  const [access, setAccess] = useState<Access>(() => normalizeOptions(stored?.options).access);
+  /*
+    Komt de toegang uit de simulator (`&toegang=`), dan is ze beantwoord en
+    vragen we ze hier niet opnieuw tussen de contactgegevens.
+  */
+  const toegangUitLink = useMemo(() => toegangUitQuery(searchParams), [searchParams]);
+  const [access, setAccess] = useState<Access>(() => toegangUitLink ?? normalizeOptions(stored?.options).access);
   /*
     Vast op de enige leverwijze uit `DELIVERY`: de keuzekaart is weg, maar de
     waarde blijft meereizen naar de order en de prijsberekening.
@@ -501,6 +512,83 @@ const VerhuurBoekingPage = () => {
         : { ...c, post: "" },
     );
   }, []);
+  /*
+    Gemeente uit de postcode (07-12-2026, op vraag): de simulator geeft alleen
+    de postcode door, dus het veld stond leeg terwijl we de plaats al kennen.
+    Eén plaats → meteen ingevuld; meerdere deelgemeenten → keuzelijst.
+  */
+  const [gemeenten, setGemeenten] = useState<string[]>([]);
+  useEffect(() => {
+    if (!/^\d{4}$/.test(customer.post)) {
+      setGemeenten([]);
+      return;
+    }
+    let weg = false;
+    void import("@/data/plaatsen").then(({ PLAATSEN }) => {
+      if (weg) return;
+      const lijst = (PLAATSEN[customer.land === "NL" ? "NL" : "BE"] ?? [])
+        .filter(([, pc]) => pc === customer.post)
+        .map(([naam]) => naam);
+      setGemeenten(lijst);
+      if (lijst.length) setCustomer((c) => (c.city.trim() ? c : { ...c, city: lijst[0] }));
+    });
+    return () => {
+      weg = true;
+    };
+  }, [customer.post, customer.land]);
+
+  const telFout = (telGezien || toonGegevensFout) && customer.tel.trim() !== "" && !isValidPhone(customer.tel);
+  /*
+    Is de gemeente uit de postcode bekend? Dan geen gemeenteveld meer (07-12-2026,
+    op vraag): ze staat bij het adres. `gemeenten` bevat ze, en de stad in het
+    formulier is er een van — tik je zelf iets anders, dan blijft het veld.
+  */
+  const gemeenteBekend = gemeenten.length > 0 && gemeenten.includes(customer.city);
+
+  /* Straat en nummer apart in beeld, samen in `customer.addr`. */
+  const splitsAdres = (addr: string): [string, string] => {
+    const m = /^(.*?[^\d\s])\s+(\d+[0-9A-Za-z/ -]*)$/.exec(addr.trim());
+    return m ? [m[1], m[2].trim()] : [addr, ""];
+  };
+  const [[straat, huisnr], setAdresDelen] = useState<[string, string]>(() => splitsAdres(customer.addr));
+  const zetAdres = (s: string, n: string) => {
+    // Autofill of plakken zet "Kerkstraat 12" in één keer in het straatveld: splits
+    // het dan. Wie zelf letter per letter typt, wordt niet onder de hand verplaatst.
+    const ingevuld = s.length - straat.length > 1;
+    const [s2, n2] = !n && ingevuld && /\s\d/.test(s) ? splitsAdres(s) : [s, n];
+    setAdresDelen([s2, n2]);
+    setCustomer((c) => ({ ...c, addr: `${s2.trim()} ${n2.trim()}`.trim() }));
+  };
+
+  /*
+    Straatvoorstellen via api/straten (OpenStreetMap), zolang er nog geen
+    huisnummer staat: daarna weet de klant zijn straat al.
+  */
+  const [straten, setStraten] = useState<string[]>([]);
+  useEffect(() => {
+    const q = straat.trim();
+    if (q.length < 3 || /\d/.test(q) || !/^\d{4}$/.test(customer.post)) {
+      setStraten([]);
+      return;
+    }
+    const ctrl = new AbortController();
+    const timer = window.setTimeout(() => {
+      const qs = new URLSearchParams({ q, pc: customer.post, gem: customer.city, land: customer.land === "NL" ? "NL" : "BE" });
+      fetch(`/api/straten?${qs}`, { signal: ctrl.signal })
+        .then((r) => (r.ok ? r.json() : { straten: [] }))
+        .then((d: { straten?: unknown }) => {
+          const lijst = Array.isArray(d.straten) ? d.straten.filter((s): s is string => typeof s === "string") : [];
+          // Staat de volledige straatnaam er al, dan hoeft de lijst niet meer.
+          setStraten(lijst.some((s) => s.toLowerCase() === q.toLowerCase()) ? [] : lijst);
+        })
+        .catch(() => undefined);
+    }, 220);
+    return () => {
+      window.clearTimeout(timer);
+      ctrl.abort();
+    };
+  }, [straat, customer.post, customer.city, customer.land]);
+
   const [fotoGroot, setFotoGroot] = useState(false);
   // Escape sluit de vergrote foto, en de pagina scrolt er niet onder mee.
   useEffect(() => {
@@ -589,8 +677,8 @@ const VerhuurBoekingPage = () => {
   const totaalOnline = useMemo(() => bookingSummary(config, { ...options, payment: "online" }).grossTotal, [config, options]);
   const totaalLevering = useMemo(() => bookingSummary(config, { ...options, payment: "levering" }).grossTotal, [config, options]);
   const {
-    base,
-    lines: rows,
+    base: pakketPrijs,
+    lines: alleRegels,
     total,
     discount,
     netTotal,
@@ -599,6 +687,15 @@ const VerhuurBoekingPage = () => {
     leverzone,
     leverbaar,
   } = summary;
+  /*
+    Het transport staat niet als aparte regel in beeld (07-12-2026, op vraag),
+    maar zit in het bedrag van het pakket. Verbergen zonder meetellen zou een
+    optelsom geven die niet klopt; zo blijft het totaal tot op de cent gelijk aan
+    wat Stripe int. De berekening zelf (en de Stripe-metadata) verandert niet.
+  */
+  const isTransport = (r: { l: string }) => r.l.startsWith("Transport zone");
+  const base = pakketPrijs + alleRegels.filter(isTransport).reduce((som, r) => som + r.v, 0);
+  const rows = alleRegels.filter((r) => !isTransport(r));
 
   /*
     Boven 200 km ligt er geen vast tarief. De bezoeker wordt daar niet
@@ -608,10 +705,7 @@ const VerhuurBoekingPage = () => {
   */
   const offerte = leverzone !== null && !leverbaar;
 
-  const goTo = (n: number) => {
-    setStep(n);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+  const goTo = (n: number) => setStep(n);
 
   /*
     Zonder werf geen transport en dus geen juist totaal. Alleen wie het veld te
@@ -632,10 +726,23 @@ const VerhuurBoekingPage = () => {
   // De stap Betaling heeft zijn eigen besteloverzicht; de zijkolom alleen nog bij het betaalformulier.
   const toonOverzicht = step === STEP_PAY;
 
-  const naarDeel = (d: Deel) => {
-    setDeel(d);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+  const naarDeel = (d: Deel) => setDeel(d);
+
+  /*
+    Elke stap begint bovenaan (07-12-2026). Het zachte scrollen gebeurde vóór
+    de nieuwe stap er stond: de pagina werd intussen korter of langer, de
+    animatie brak af en op gsm landde "Verder naar betaling" halverwege. Nu
+    springt het meteen, ná de render en vóór de paint. Wie naar een fout
+    gestuurd wordt (`naarDeelEnScroll`) scrolt 60 ms later alsnog door.
+  */
+  const eersteRender = useRef(true);
+  useLayoutEffect(() => {
+    if (eersteRender.current) {
+      eersteRender.current = false;
+      return;
+    }
+    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+  }, [deel, step]);
 
   /*
     Het blok met de fout staat misschien niet op het scherm: eerst terug naar
@@ -656,10 +763,30 @@ const VerhuurBoekingPage = () => {
   // `isComplete` haar wel.
   const gegevensOk = isComplete({ ...customer, ok: true, post: customer.post || "0000" }, customerType, true);
 
+  /*
+    Het oordeel over het e-mailadres (zie emailControle.ts): bij het verlaten
+    van het veld, en nog eens bij "Verder" als dat nog niet gebeurde. Het hoort
+    bij één adres; wie het aanpast, wist het.
+  */
+  const [mailOordeel, setMailOordeel] = useState<{ voor: string; oordeel: MailOordeel } | null>(null);
+  const mailFout = mailOordeel && mailOordeel.voor === customer.mail && !mailOordeel.oordeel.ok ? mailOordeel.oordeel : null;
+  const controleerMail = useCallback(async (mail: string): Promise<boolean> => {
+    if (!isValidEmail(mail)) return false;
+    const oordeel = await controleerEmail(mail);
+    setMailOordeel({ voor: mail, oordeel });
+    return oordeel.ok;
+  }, []);
+
   /** "Verder" onder een deel: controleer alleen wat dat deel vroeg. */
   const verderNaDeel = () => {
     if (deel === "gegevens" && !gegevensOk) {
       setToonGegevensFout(true);
+      return;
+    }
+    if (deel === "gegevens" && !(mailOordeel?.voor === customer.mail && mailOordeel.oordeel.ok)) {
+      void controleerMail(customer.mail).then((ok) => {
+        if (ok) naarDeel(delen[deelIndex + 1]);
+      });
       return;
     }
     // Zonder werf geen transport en geen juist totaal: eerst de plaats kiezen.
@@ -1460,7 +1587,14 @@ const VerhuurBoekingPage = () => {
   return (
     <div className="vh-book">
       <PageMeta {...seo} path={lp("/verhuur/boeking")} />
-      <V3Header lightAfter={-1} />
+      {/*
+        Geen menu en geen footer meer in de boeking (07-12-2026, op vraag): wie
+        een pakket koos, blijft in de stappen. Alleen het logo, en dat is
+        bewust geen link. Terug kan nog met de knoppen van de stappen zelf.
+      */}
+      <header className="vb-kop">
+        <img src="/vernast/logo-horizontal-black.webp" alt="Vernast" width={1600} height={268} decoding="async" />
+      </header>
 
       {/*
         Genummerde stappen in plaats van de dunne rode voortgangsbalk
@@ -1644,7 +1778,13 @@ const VerhuurBoekingPage = () => {
 
               {deel === "gegevens" && (
               <>
-              <div className="blk">
+              {/*
+                Een echt <form> met `name`-attributen (07-12-2026, op vraag): Safari
+                biedt automatisch invullen met Face ID pas aan in een formulier
+                waarvan het de velden herkent. Verzenden doet het nooit — de
+                knoppen zijn type="button" en Enter wordt hier opgevangen.
+              */}
+              <form className="blk" autoComplete="on" noValidate onSubmit={(e) => e.preventDefault()}>
                 <div className="blkh">
                   <h2>{t.gegevensKop}</h2>
                 </div>
@@ -1673,6 +1813,7 @@ const VerhuurBoekingPage = () => {
                     <input
                       type="text"
                       id="fName"
+                      name="name"
                       autoComplete="name"
                       placeholder={t.naamPlaceholder}
                       value={customer.name}
@@ -1684,12 +1825,21 @@ const VerhuurBoekingPage = () => {
                     <input
                       type="tel"
                       id="fTel"
+                      name="tel"
                       inputMode="tel"
                       autoComplete="tel"
-                      placeholder="0470 00 00 00"
+                      placeholder="0470 18 52 96"
+                      aria-invalid={telFout || undefined}
+                      aria-describedby={telFout ? "fTelFout" : undefined}
                       value={customer.tel}
+                      onBlur={() => setTelGezien(true)}
                       onChange={(e) => setCustomer({ ...customer, tel: maskPhone(e.target.value) })}
                     />
+                    {telFout && (
+                      <small id="fTelFout" className="veldfout" role="alert">
+                        {t.telOngeldig}
+                      </small>
+                    )}
                   </div>
                 </div>
 
@@ -1699,14 +1849,41 @@ const VerhuurBoekingPage = () => {
                     <input
                       type="email"
                       id="fMail"
+                      name="email"
                       inputMode="email"
                       autoComplete="email"
                       autoCapitalize="none"
                       spellCheck={false}
                       placeholder={t.emailPlaceholder}
                       value={customer.mail}
+                      aria-invalid={mailFout ? true : undefined}
+                      aria-describedby={mailFout ? "fMailFout" : undefined}
+                      onBlur={() => {
+                        if (isValidEmail(customer.mail)) void controleerMail(customer.mail);
+                      }}
                       onChange={(e) => setCustomer({ ...customer, mail: maskEmail(e.target.value) })}
                     />
+                    {(mailFout || (toonGegevensFout && customer.mail && nepEmail(customer.mail))) && (
+                      <small id="fMailFout" className="veldfout" role="alert">
+                        {mailFout?.suggestie ? (
+                          <>
+                            {t.mailBedoelt}{" "}
+                            <button
+                              type="button"
+                              className="veldsuggestie"
+                              onClick={() => setCustomer({ ...customer, mail: mailFout.suggestie ?? customer.mail })}
+                            >
+                              {mailFout.suggestie}
+                            </button>
+                            ?
+                          </>
+                        ) : mailFout?.reden === "domein" ? (
+                          t.mailBestaatNiet
+                        ) : (
+                          t.mailNep
+                        )}
+                      </small>
+                    )}
                   </div>
                 </div>
 
@@ -1717,6 +1894,7 @@ const VerhuurBoekingPage = () => {
                       <input
                         type="text"
                         id="fComp"
+                        name="organization"
                         autoComplete="organization"
                         placeholder={t.bedrijfPlaceholder}
                         value={customer.company}
@@ -1738,15 +1916,46 @@ const VerhuurBoekingPage = () => {
 
                 <div className="frow" style={{ marginTop: 14 }}>
                   <div className="fld" style={{ gridColumn: "span 3" }}>
-                    <label htmlFor="fAddr">{t.adresWerf}</label>
-                    <input
-                      type="text"
-                      id="fAddr"
-                      autoComplete="address-line1"
-                      placeholder={t.adresPlaceholder}
-                      value={customer.addr}
-                      onChange={(e) => setCustomer({ ...customer, addr: maskStreet(e.target.value) })}
-                    />
+                    <label htmlFor="fAddr">
+                      {customerType === "pro" ? t.adresWerfPro : t.adresWerf}
+                      {/* De gemeente staat er al bij: wie een postcode gaf, hoeft ze niet opnieuw te typen. */}
+                      {gemeenteBekend ? ` · ${customer.post} ${customer.city}` : ""}
+                    </label>
+                    {/*
+                      Straat en huisnummer apart (07-12-2026, op vraag): in één veld
+                      liepen ze in elkaar ("Ballaarstraat 99003"). Ze worden samen
+                      bewaard als `addr`, zodat order en portaal niets merken. Vult
+                      de browser "Kerkstraat 12" in het straatveld, dan splitst het.
+                    */}
+                    <div className="vb-adres">
+                      <input
+                        type="text"
+                        id="fAddr"
+                        name="address-line1"
+                        autoComplete="address-line1"
+                        list={straten.length ? "fAddrLijst" : undefined}
+                        placeholder={t.adresPlaceholder}
+                        value={straat}
+                        onChange={(e) => zetAdres(maskStreet(e.target.value), huisnr)}
+                      />
+                      <input
+                        type="text"
+                        id="fNr"
+                        aria-label={t.huisnummer}
+                        inputMode="text"
+                        autoComplete="off"
+                        placeholder={t.huisnummer}
+                        value={huisnr}
+                        onChange={(e) => zetAdres(straat, e.target.value.replace(/[^0-9A-Za-z/ -]/g, "").slice(0, 10))}
+                      />
+                    </div>
+                    {straten.length > 0 && (
+                      <datalist id="fAddrLijst">
+                        {straten.map((s) => (
+                          <option key={s} value={s} />
+                        ))}
+                      </datalist>
+                    )}
                   </div>
                 </div>
                 {/*
@@ -1756,6 +1965,30 @@ const VerhuurBoekingPage = () => {
                   dubbel werk — en een andere waarde dan die van het tarief.
                   Ze staat wel bij de gemeente, zodat de klant ziet welke het is.
                 */}
+                {/* Meerdere deelgemeenten op één postcode: één tik in een keuzelijst. */}
+                {gemeenteBekend && gemeenten.length > 1 && (
+                  <div className="frow" style={{ marginTop: 14 }}>
+                    <div className="fld" style={{ gridColumn: "span 3" }}>
+                      <label htmlFor="fCityKies">{t.gemeente} · {customer.post}</label>
+                      <select
+                        id="fCityKies"
+                        value={customer.city}
+                        onChange={(e) => setCustomer({ ...customer, city: e.target.value })}
+                      >
+                        {gemeenten.map((g) => (
+                          <option key={g} value={g}>
+                            {g}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                )}
+                {/* Voor de browser die met Face ID invult: de gemeente bestaat als veld, ook als ze verborgen is. */}
+                {gemeenteBekend && (
+                  <input type="hidden" name="address-level2" autoComplete="address-level2" value={customer.city} readOnly />
+                )}
+                {!gemeenteBekend && (
                 <div className="frow" style={{ marginTop: 14 }}>
                   <div className="fld" style={{ gridColumn: "span 3" }}>
                     <label htmlFor="fCity">
@@ -1765,27 +1998,38 @@ const VerhuurBoekingPage = () => {
                     <input
                       type="text"
                       id="fCity"
+                      name="address-level2"
                       autoComplete="address-level2"
+                      list={gemeenten.length > 1 ? "fCityLijst" : undefined}
                       placeholder={t.gemeentePlaceholder}
                       value={customer.city}
                       onChange={(e) => setCustomer({ ...customer, city: maskName(e.target.value) })}
                     />
+                    {/* Meerdere deelgemeenten op één postcode: kies er een in plaats van te typen. */}
+                    {gemeenten.length > 1 && (
+                      <datalist id="fCityLijst">
+                        {gemeenten.map((g) => (
+                          <option key={g} value={g} />
+                        ))}
+                      </datalist>
+                    )}
                   </div>
                 </div>
+                )}
 
                 {toonGegevensFout && !gegevensOk && (
                   <p className="stap1fout" role="alert">
                     {t.gegevensOnvolledig}
                   </p>
                 )}
-              </div>
+              </form>
               {/*
                 Een woning die volgens de simulator alleen een gelijkvloers
                 heeft, krijgt de vraag niet: er valt niets naar boven te dragen,
                 en een kaart met "+ € 39" die het totaal niet beweegt leest als
                 een defect.
               */}
-              {config.floors !== 0 && (
+              {config.floors !== 0 && !toegangUitLink && (
                 <div className="blk toegang-klein">
                   <div className="blkh toegang-kop">
                     <h2>{t.verdiepingKop}</h2>
@@ -1888,17 +2132,11 @@ const VerhuurBoekingPage = () => {
                   </div>
                 )}
 
-                {!dateBlocked && shiftedDate && shiftedDate.to === startDate && (
-                  <div className="plan pw" role="status">
-                    <WarnIcon />
-                    <div className="pt2">
-                      {t.datumVerschoven(
-                        datumLang(new Date(shiftedDate.from)),
-                        datumLang(new Date(shiftedDate.to)),
-                      )}
-                    </div>
-                  </div>
-                )}
+                {/*
+                  Geen melding meer dat de datum verzet werd (07-12-2026, op vraag): de
+                  kalender toont de eerstvolgende vrije dag al als gekozen, en een
+                  waarschuwingsblok over "al ingepland" schrikte klanten af.
+                */}
 
                 {/*
                   De zin "wij brengen alles mee, plaatsen het en halen het na X
@@ -2021,7 +2259,7 @@ const VerhuurBoekingPage = () => {
                         {t.optieInfo.vochtmeting.tekst}
                       </OptieInfo>
                     </b>
-                    <small>{t.vochtmetingSub}</small>
+                    {/* Geen uitleg meer onder de naam (07-12-2026, op vraag): de i-knop vertelt het. */}
                   </span>
                   <span className="inc-tag">{t.inbegrepenTag}</span>
                 </div>
@@ -2051,9 +2289,7 @@ const VerhuurBoekingPage = () => {
                         {t.pompInfo}
                       </OptieInfo>
                     </b>
-                    <small>
-                      {pumpCount > 0 ? t.pompAantal(pumpCount, dryerCount) : t.pompUit(dryerCount)}
-                    </small>
+                    {/* Geen uitlegregels meer bij de extra's (07-12-2026, op vraag): de i-knop vertelt het. */}
                   </span>
                   <span className="exp">
                     {/* "€ 2" in plaats van "€ 2,00": een rond dagbedrag leest lichter. Zelfde aanpak als `ladderFee`. */}
@@ -2099,7 +2335,6 @@ const VerhuurBoekingPage = () => {
                               </OptieInfo>
                             )}
                           </b>
-                          <small>{x.sub}</small>
                         </span>
                         <span className="exp">
                           {eur(x.price)}
@@ -2116,34 +2351,7 @@ const VerhuurBoekingPage = () => {
                     );
                   })}
 
-                  <div className="ex" style={{ opacity: 0.72 }}>
-                    <span className="exi">
-                      <PulseIcon />
-                    </span>
-                    <span className="ext">
-                      <b className="ext-naam">
-                        {t.monitoringKop}<span className="soon-tag">{t.binnenkort}</span>
-                        <OptieInfo
-                          knopLabel={t.infoKnop(t.monitoringKop)}
-                          titel={t.optieInfo.monitoring.titel}
-                          foto="/vernast/droogmonitor-vernast-v4.webp"
-                          fotoAlt={t.optieInfo.monitoring.alt}
-                          sluiten={t.fotoSluiten}
-                        >
-                          {t.optieInfo.monitoring.tekst}
-                        </OptieInfo>
-                      </b>
-                      <small>{t.monitoringSub}</small>
-                    </span>
-                    <button
-                      type="button"
-                      className="exadd"
-                      disabled
-                      style={{ opacity: 0.5, cursor: "default" }}
-                    >
-                      {t.binnenkort}
-                    </button>
-                  </div>
+                  {/* "Digitale monitoring · binnenkort" weg (07-12-2026, op vraag): het bestaat nog niet. */}
                 </div>
               </div>
 
@@ -2187,7 +2395,7 @@ const VerhuurBoekingPage = () => {
                               )}
                             </span>
                           )}
-                          <small>{t.allesGeregeld}</small>
+                          {/* "Alles geregeld vóór de levering" en "(5%)" weg (07-12-2026, op vraag): het bedrag dat u bespaart zegt genoeg. */}
                         </span>
                         <span className="bopt-p">
                           {totaalLevering > totaalOnline && <s>{eur(totaalLevering)}</s>}
@@ -2278,6 +2486,13 @@ const VerhuurBoekingPage = () => {
                 */}
                 <div className="boverz">
                   <h3>{t.besteloverzicht}</h3>
+                  {/* Levering bovenaan (07-12-2026, op vraag): ze is inbegrepen, dus dat mag men eerst lezen. */}
+                  {!offerte && summary.transport === 0 && (
+                    <div className="brij">
+                      <span>{t.leveringRegel}</span>
+                      <b className="groen">{t.inbegrepen}</b>
+                    </div>
+                  )}
                   <div className="brij">
                     <span>{t.pakketRegel(summary.deviceCount, summary.weeks)}</span>
                     <b>{eur(base)}</b>
@@ -2290,12 +2505,6 @@ const VerhuurBoekingPage = () => {
                         <b>{eur(r.v)}</b>
                       </div>
                     ))}
-                  {!offerte && summary.transport === 0 && (
-                    <div className="brij">
-                      <span>{t.leveringRegel}</span>
-                      <b className="groen">{t.inbegrepen}</b>
-                    </div>
-                  )}
                   {discount > 0 && (
                     <div className="brij groen">
                       <span>{t.kortingOnline}</span>
@@ -2820,6 +3029,8 @@ const VerhuurBoekingPage = () => {
         </div>
       </section>
 
+      {/* Geen footer meer in de boeking (07-12-2026, op vraag): wie een pakket
+          koos, krijgt alleen nog de stappen, geen uitwegen naar de rest van de site. */}
     </div>
   );
 };
