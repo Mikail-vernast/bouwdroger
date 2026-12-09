@@ -84,7 +84,9 @@ const AfhaalWinkelwagenPage = () => {
     <div className="v3c as">
       <PageMeta {...SEO.verhuurAfhalenWinkelwagen} />
       <V3Header darkUntil=".as-hero" />
-      <AfhaalHero compact stap={1} chip="Zelf afhalen · Aartselaar" titel="Uw winkelwagen">
+      {/* Geen stappenbalk en geen label: op de winkelwagen leidde dat af van wat er
+          gekozen moet worden. */}
+      <AfhaalHero compact titel="Uw winkelwagen">
         <p className="sub">Controleer uw toestellen en kies wanneer u huurt.</p>
       </AfhaalHero>
 

@@ -82,7 +82,8 @@ export function AfhaalHero({
   compact = false,
   children,
 }: {
-  chip: string;
+  /** Het label boven de titel; weg op de winkelwagen, waar de titel volstaat. */
+  chip?: string;
   titel: string;
   stap?: number;
   compact?: boolean;
@@ -93,7 +94,7 @@ export function AfhaalHero({
       <div className="wrap hero-grid">
         <div className="hero-copy">
           {stap !== undefined && <Stappen huidig={stap} />}
-          <span className="chip">{chip}</span>
+          {chip && <span className="chip">{chip}</span>}
           <h1>{titel}</h1>
           {children}
         </div>
