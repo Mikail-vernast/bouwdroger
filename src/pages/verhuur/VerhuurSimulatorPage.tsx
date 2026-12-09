@@ -1,5 +1,5 @@
 import { Fragment, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useNavigationType } from "react-router-dom";
 import PageMeta from "@/components/PageMeta";
 import IsoHouse from "@/components/simulator/IsoHouse";
 import IsoHouseAuto from "@/components/simulator/IsoHouseAuto";
@@ -72,6 +72,9 @@ import "@/styles/verhuur-fixes.css";
 import "@/styles/droogsimulator.css";
 import { useFunnelMeting } from "@/hooks/useFunnelMeting";
 import { simulatorDetail, simulatorStap } from "@/lib/funnel";
+
+/** Waar de simulator zijn antwoorden bewaart tot de bezoeker van het pakket terugkeert. */
+const STAND_SLEUTEL = "vernast-simulator-stand";
 
 /** The ground floor of the water damage house: four rooms you can see wet, no toilet. */
 const WS_GELIJKVLOERS: Programma = { Leefruimte: 1, Keuken: 1, Bureau: 1, Slaapkamer: 1 };
@@ -643,6 +646,48 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   const [zelfOpp, setZelfOpp] = useState(false);
   /* Of de bezoeker het aantal verdiepingen zelf koos: de standaard telt niet als antwoord. */
   const [lagenGezet, setLagenGezet] = useState(false);
+
+  /*
+    De antwoorden onthouden voor wie van het pakket terugkeert (09-12-2026, op
+    vraag). De simulator hield alles in het geheugen van de pagina: wie op het
+    pakket "terug" drukte, begon van nul en moest zelfs zijn postcode opnieuw
+    geven. Bij de klik naar het pakket gaat de stand naar sessionStorage; komt
+    de bezoeker via de terugknop (POP) terug, dan staat zijn droogplan er weer.
+    Wie de simulator via een link opent (PUSH), begint gewoon opnieuw.
+  */
+  const navType = useNavigationType();
+  const bewaarStand = () => {
+    try {
+      sessionStorage.setItem(STAND_SLEUTEL, JSON.stringify({
+        s, zone, plaats, contact, toegang, m2, laagGezet, achtCm, stroom, drogen, geraakt, zelfOpp, lagenGezet,
+      }));
+    } catch { /* privémodus of vol: dan begint men opnieuw, zoals voorheen */ }
+  };
+  useEffect(() => {
+    if (soort !== "werf" || navType !== "POP") return;
+    let st: Record<string, unknown> | null = null;
+    try { st = JSON.parse(sessionStorage.getItem(STAND_SLEUTEL) ?? "null"); } catch { st = null; }
+    if (!st || typeof st !== "object" || !st.s || !st.zone) return;
+    setS(st.s as State);
+    setZone(st.zone as Leverzone);
+    setPlaats((st.plaats as Plaats) ?? null);
+    setContact(typeof st.contact === "string" ? st.contact : "");
+    setToegang((st.toegang as Access) ?? null);
+    if (typeof st.m2 === "number") setM2(st.m2);
+    setLaagGezet(Array.isArray(st.laagGezet) ? (st.laagGezet as string[]) : []);
+    setAchtCm(st.achtCm === true);
+    setStroom((st.stroom as Stroom) ?? null);
+    setDrogen((st.drogen as Drogen) ?? null);
+    setGeraakt(Array.isArray(st.geraakt) ? (st.geraakt as number[]) : []);
+    setZelfOpp(st.zelfOpp === true);
+    setLagenGezet(st.lagenGezet === true);
+    setGestart(true);
+    setVraagPc(false);
+    setStap(4);
+    setFilmKlaar(true);
+    // Alleen bij het openen: een latere wijziging van de navigatie mag de stand niet terugzetten.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const zetOpp = (n: number, eigen = false) => {
     const g = Math.min(GROOTSTE, Math.max(KLEINSTE, Math.round(n / 10) * 10));
     setM2(g);
@@ -844,7 +889,10 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   const mistStap1 = [
     ...(!(gsm && deel === 1) && !zelfOpp ? ["opp"] : []),
     ...(!(gsm && deel === 1) && !lagenGezet ? ["lagen"] : []),
-    ...(!(gsm && deel === 0) && geraakt.length === 0 ? ["kamers"] : []),
+    /* Elke verdieping zelf aanpassen, niet één (09-12-2026, op vraag): bij twee
+       bouwlagen gaf het 1e verdiep alleen al groen licht, en het gelijkvloers
+       stond dan nog op onze schatting. */
+    ...(!(gsm && deel === 0) && programmas.some((_, v) => !geraakt.includes(v)) ? ["kamers"] : []),
   ];
   const volgende: { ok: boolean; label: string; melding?: string; mist?: string[] } =
     stap === 0 ? { ok: !!s.woning, label: t.volgende }
@@ -951,7 +999,13 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   const mistLabel = (k: string) => rood(k) ? <span className="ds-mist-label" role="alert">{t.vulDitIn}</span> : null;
   // Staat het rood al op een blok, dan hoeft er onderaan niets meer bij.
   const blokRood = teVroeg && (volgende.mist?.length ?? 0) > 0;
-  const melding = blokRood ? undefined : volgende.melding ?? (teVroeg && !volgende.ok ? t.maakKeuze : undefined);
+  /*
+    Geen grijze uitleg onderaan vóór er geklikt is (09-12-2026, op vraag): "Kies
+    een dikte, of zeg dat u het nog niet weet" stond er al terwijl de bezoeker
+    nog aan het kiezen was. Pas na een te vroege klik, en alleen als er geen
+    blok rood staat.
+  */
+  const melding = teVroeg && !blokRood && !volgende.ok ? volgende.melding ?? t.maakKeuze : undefined;
 
   if (soort === "werf" && !gestart) {
     return (
@@ -1263,7 +1317,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                         const naam = verdiepingNaam(v, lagen, dak, taal);
                         const toont = toonPlan && verd === v;
                         return (
-                          <li key={v} className={`ds-laagrij${toont ? " on" : ""}${geraakt.includes(v) ? " gezet" : ""}`}>
+                          <li key={v} className={`ds-laagrij${toont ? " on" : ""}${geraakt.includes(v) ? " gezet" : ""}${rood("kamers") && !geraakt.includes(v) ? " ds-laagrij--mist" : ""}`}>
                             {/*
                               Geen verzonnen kamernamen meer ("Leefruimte, keuken, toilet"):
                               de simulator weet niet wat er in uw huis staat, en dat voorstel
@@ -1610,6 +1664,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                           className={`ds-plan-knop${klaar ? " klaar" : ""}`}
                           style={{ "--v": klaar ? 1 : filmDeel } as CSSProperties}
                           to={planHref}
+                          onClick={bewaarStand}
                         >
                           <span>{t.planKnop}</span> <span className="ds-plan-pijl" aria-hidden="true">→</span>
                         </Link>
@@ -1705,10 +1760,11 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                   className={`ds-plan-knop ds-plan-knop--voet${planKlaar ? " klaar" : ""}`}
                   style={{ "--v": planKlaar ? 1 : filmDeel } as CSSProperties}
                   to={planHref}
+                  onClick={bewaarStand}
                 >
                   <span>{t.planKnop}</span> <span className="ds-plan-pijl" aria-hidden="true">→</span>
                 </Link>
-                <button className="ds-rond ds-rond--rechts" type="button" aria-label={t.opnieuwBeginnen} title={t.opnieuw} onClick={() => { setS(START); setDrogen(null); setLaagGezet([]); naar(0); }}>
+                <button className="ds-rond ds-rond--rechts" type="button" aria-label={t.opnieuwBeginnen} title={t.opnieuw} onClick={() => { try { sessionStorage.removeItem(STAND_SLEUTEL); } catch { /* niets te wissen */ } setS(START); setDrogen(null); setLaagGezet([]); naar(0); }}>
                   <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5M4 3v3.5h3.5" /></svg>
                 </button>
                 </>
