@@ -89,7 +89,7 @@ const AfhaalWinkelwagenPage = () => {
       <PageMeta {...SEO.verhuurAfhalenWinkelwagen} />
       <V3Header darkUntil=".as-hero" />
       <AfhaalHero compact stap={1} chip="Zelf afhalen · Aartselaar" titel="Uw winkelwagen">
-        <p className="sub">Controleer uw toestellen en kies hoelang u wilt huren.</p>
+        <p className="sub">Controleer uw toestellen en kies wanneer u huurt.</p>
       </AfhaalHero>
 
       <main className="page">
@@ -159,13 +159,6 @@ const AfhaalWinkelwagenPage = () => {
                 )}
               </section>
 
-              <SamenGehuurd
-                lijnen={summary.lines}
-                days={wagen.days}
-                periode={periodeLabel}
-                onAdd={(key) => stap(key, 1)}
-              />
-
               <section className="blk" aria-labelledby="periode-titel">
                 <h2 id="periode-titel">Wanneer wilt u huren?</h2>
                 <p className="bs">
@@ -214,6 +207,13 @@ const AfhaalWinkelwagenPage = () => {
                   </div>
                 )}
               </section>
+
+              <SamenGehuurd
+                lijnen={summary.lines}
+                days={wagen.days}
+                periode={periodeLabel}
+                onAdd={(key) => stap(key, 1)}
+              />
             </div>
 
             <aside className="ovz" aria-label="Besteloverzicht">
