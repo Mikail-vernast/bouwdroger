@@ -25,8 +25,8 @@ import "@/styles/afhaalshop.css";
  * kiest.
  *
  * De huurperiode kiest de klant in een agenda (`AfhaalAgenda`): afhaaldag en
- * terugbrengdag, met bij elke mogelijke terugbrengdag de totaalprijs. De
- * boeking vraagt daarna alleen nog het tijdsblok.
+ * terugbrengdag. De bedragen bij de toestellen en in het overzicht volgen
+ * meteen. De boeking vraagt daarna alleen nog het tijdsblok.
  */
 
 const datumLang = (iso: string) =>
@@ -79,10 +79,6 @@ const AfhaalWinkelwagenPage = () => {
   const { blocked, horizonDays, loading: checkingDates } = usePickupAvailability(selectie, wagen.days);
   const startVol = Boolean(start) && blocked.includes(start);
   const voorstel = startVol ? firstFreeDate(start, blocked, horizonDays) : null;
-
-  // Wat de huur kost bij elke mogelijke terugbrengdag: dezelfde berekening als hieronder.
-  const prijsVoor = (dagen: number) =>
-    summary.lines.length ? pickupTotals(pickupSummary(summary.lines, dagen).net, "afhaling").gross : null;
 
   return (
     <div className="v3c as">
@@ -162,16 +158,14 @@ const AfhaalWinkelwagenPage = () => {
               <section className="blk" aria-labelledby="periode-titel">
                 <h2 id="periode-titel">Wanneer wilt u huren?</h2>
                 <p className="bs">
-                  Klik de dag waarop u afhaalt, en daarna de dag waarop u terugbrengt. Bij elke
-                  terugbrengdag ziet u meteen wat de huur in totaal kost. Vanaf vier weken krijgt u
-                  langhuurkorting.
+                  Klik de dag waarop u afhaalt, en daarna de dag waarop u terugbrengt. Huren gaat per
+                  week; vanaf vier weken krijgt u langhuurkorting.
                 </p>
                 <AfhaalAgenda
                   start={start}
                   days={wagen.days}
                   min={minDate}
                   blocked={blocked}
-                  prijs={prijsVoor}
                   onStart={(iso) => zet({ date: iso })}
                   onDays={(dagen) => zet({ days: dagen })}
                 />
@@ -210,8 +204,6 @@ const AfhaalWinkelwagenPage = () => {
 
               <SamenGehuurd
                 lijnen={summary.lines}
-                days={wagen.days}
-                periode={periodeLabel}
                 onAdd={(key) => stap(key, 1)}
               />
             </div>

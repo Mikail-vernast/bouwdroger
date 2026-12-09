@@ -1,5 +1,5 @@
 import { PICKUP_PRODUCTS, type PickupProduct } from "@/data/afhalen";
-import { pickupSummary, type PickupLine } from "@/lib/afhalen";
+import type { PickupLine } from "@/lib/afhalen";
 import { euro, inclBtw } from "./afhaal";
 
 /**
@@ -8,8 +8,10 @@ import { euro, inclBtw } from "./afhaal";
  * Naar het voorbeeld van de grote verhuurders, maar zonder hun zwakte: daar
  * staat een carrousel met "vanaf € … / dag excl. btw" die niets met het mandje
  * te maken heeft. Hier staan hoogstens drie toestellen die passen bij wat er al
- * in de wagen ligt, met wat ze extra kosten voor de gekozen periode — hetzelfde
- * bedrag dat er na het toevoegen bij het totaal komt.
+ * in de wagen ligt, met hun dagprijs incl. btw zoals op de productkaarten.
+ * Een bedrag "voor 3 weken" stond hier eerst, maar las als een tweede
+ * totaal naast het overzicht; wat het samen kost, toont dat overzicht na het
+ * toevoegen.
  *
  * Wat past: bij een bouwdroger eerst een ventilator (luchtbeweging versnelt de
  * droging, zie /hoe-drogen-werkt), dan een kachel (warme lucht neemt meer vocht
@@ -36,13 +38,9 @@ function suggesties(lijnen: PickupLine[], max = 3): PickupProduct[] {
 
 export default function SamenGehuurd({
   lijnen,
-  days,
-  periode,
   onAdd,
 }: {
   lijnen: PickupLine[];
-  days: number;
-  periode: string;
   onAdd: (key: string) => void;
 }) {
   const lijst = suggesties(lijnen);
@@ -57,7 +55,7 @@ export default function SamenGehuurd({
             <div>
               <b>{p.name}</b>
               <small>
-                + {euro(inclBtw(pickupSummary([{ product: p, qty: 1 }], days).net))} voor {periode}
+                {euro(inclBtw(p.day))} per dag incl. btw
               </small>
             </div>
             <button type="button" className="btn add" onClick={() => onAdd(p.key)} aria-label={`${p.name} toevoegen`}>

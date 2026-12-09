@@ -116,15 +116,21 @@ describe("de winkelwagen", () => {
     expect(wagen().days).toBe(28);
   });
 
-  it("toont bij elke terugbrengdag de totaalprijs voor die periode", () => {
+  it("past het totaal aan wanneer een andere terugbrengdag gekozen wordt", () => {
     toon("/verhuur/afhalen?d=ttk170%3A1&days=14");
     fireEvent.click(screen.getAllByRole("link", { name: /naar winkelwagen/i })[0]);
+    fireEvent.click(zoekTerugbrengdag(/3 weken/i));
     const prijs = pickupTotals(pickupSummary(parseSelection("ttk170:1"), 21).net, "afhaling").gross;
-    const knop = zoekTerugbrengdag(/3 weken/i);
-    expect(knop.getAttribute("aria-label")).toContain(euro(prijs));
+    expect(screen.getAllByText(euro(prijs)).length).toBeGreaterThan(0);
   });
 
-  it("stelt toestellen voor die bij de wagen passen, met hun prijs voor de periode", () => {
+  it("toont geen bedragen in de agenda", () => {
+    toon("/verhuur/afhalen?d=ttk170%3A1&days=14");
+    fireEvent.click(screen.getAllByRole("link", { name: /naar winkelwagen/i })[0]);
+    expect(document.querySelector(".agenda")?.textContent).not.toMatch(/€/);
+  });
+
+  it("stelt toestellen voor die bij de wagen passen", () => {
     toon("/verhuur/afhalen?d=ttk170%3A1&days=14");
     fireEvent.click(screen.getAllByRole("link", { name: /naar winkelwagen/i })[0]);
     expect(screen.getByText(/vaak samen gehuurd/i)).toBeTruthy();

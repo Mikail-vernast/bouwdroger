@@ -2,17 +2,18 @@ import { useEffect, useMemo, useState } from "react";
 import { PICKUP_PERIODS } from "@/data/afhalen";
 import { addDays, isoDate } from "@/lib/verhuur";
 import { isPickupDay } from "@/lib/afhalen";
-import { euro } from "./afhaal";
 
 /**
  * De agenda in de winkelwagen: afhaaldag en terugbrengdag aanklikken.
  *
  * Hier stonden eerst vier knoppen "1 week … 4 weken" en een keuzelijst, en de
  * datum kwam pas een stap later. De klant moest zelf uitrekenen wanneer hij
- * terug moest, en zag de prijs van een langere periode pas na het klikken —
- * het euvel van de grote verhuurders, waar de prijs in het mandje niet
- * meebeweegt. Nu staat bij elke mogelijke terugbrengdag wat de huur dan in
- * totaal kost.
+ * terug moest. Nu zegt hij hier gewoon van wanneer tot wanneer.
+ *
+ * Geen bedragen in de vakjes: die stonden er eerst bij elke mogelijke
+ * terugbrengdag, maar de agenda werd er druk van en de klant las prijzen in
+ * plaats van data. Het bedrag staat bij de toestellen en in het
+ * besteloverzicht, en beweegt daar mee met elke klik.
  *
  * Alleen dagen op hele weken na de afhaling zijn terugbrengdagen: de server
  * rekent in hele weken (`PICKUP_PERIODS`, `normalizeDays`), en een vrije dag
@@ -32,8 +33,6 @@ export interface AfhaalAgendaProps {
   min: string;
   /** Afhaaldagen die voor deze selectie en periode vol zitten. */
   blocked: string[];
-  /** Totaalprijs incl. btw voor een periode, of null zonder toestellen. */
-  prijs: (days: number) => number | null;
   onStart: (iso: string) => void;
   onDays: (days: number) => void;
 }
@@ -66,7 +65,6 @@ const AfhaalAgenda = ({
   days,
   min,
   blocked,
-  prijs,
   onStart,
   onDays,
 }: AfhaalAgendaProps) => {
@@ -100,8 +98,8 @@ const AfhaalAgenda = ({
 
   /*
     Twee maanden tegelijk: een terugbrengdag na drie of vier weken valt bijna
-    altijd in de volgende maand, en wie moest doorbladeren om de prijs van een
-    langere huur te zien, zag ze niet.
+    altijd in de volgende maand, en wie eerst moest doorbladeren, zag niet
+    dat hij die kon kiezen.
   */
   const maanden = useMemo(
     () =>
@@ -181,7 +179,6 @@ const AfhaalAgenda = ({
                   start && eind && iso > start && iso < eind,
                 );
                 const periode = terugDagen.get(iso);
-                const bedrag = periode ? prijs(periode) : null;
 
                 /*
                   Een terugbrengdag kiest de periode; elke andere vrije werkdag wordt
@@ -195,17 +192,11 @@ const AfhaalAgenda = ({
                       key={iso}
                       className={`ag-dag retour${isEind ? " eind" : ""}${inReeks ? " reeks" : ""}`}
                       aria-pressed={isEind}
-                      aria-label={`Terugbrengen op ${d.getDate()} ${MAANDEN[d.getMonth()]}: ${label(periode)}${
-                        bedrag !== null ? `, ${euro(bedrag)}` : ""
-                      }`}
+                      aria-label={`Terugbrengen op ${d.getDate()} ${MAANDEN[d.getMonth()]}: ${label(periode)}`}
                       onClick={() => onDays(periode)}
                     >
                       <span className="n">{d.getDate()}</span>
-                      {bedrag !== null && (
-                        <span className="p">
-                          {euro(bedrag).replace(",00", "")}
-                        </span>
-                      )}
+                      {isEind && <span className="p">terug</span>}
                     </button>
                   );
                 }
@@ -249,8 +240,7 @@ const AfhaalAgenda = ({
           <i className="ag-stip start" /> Afhalen
         </span>
         <span>
-          <i className="ag-stip retour" /> Mogelijke terugbrengdag, met de
-          totaalprijs
+          <i className="ag-stip retour" /> Mogelijke terugbrengdag
         </span>
         <span>
           <i className="ag-stip vol" /> Niet vrij
