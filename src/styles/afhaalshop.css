@@ -433,3 +433,62 @@
 /* De hero draagt de h1; de bevestiging zelf is een h2, maar oogt als kop. */
 .as .done > h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; margin-bottom: 10px; }
 .as .done .instr h2 { margin-bottom: 12px; }
+
+/* ---------- agenda in de winkelwagen (AfhaalAgenda) ----------
+   Inline, met de totaalprijs in elke mogelijke terugbrengdag. */
+.as .agenda { margin-top: 14px; border: 1px solid var(--line); border-radius: 18px; padding: 16px; background: #fff; }
+.as .ag-kop { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.as .ag-kop strong { font-size: 17px; font-weight: 800; text-transform: capitalize; }
+.as .ag-nav { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line-2); background: #fff; font-size: 22px; line-height: 1; cursor: pointer; color: var(--txt); }
+.as .ag-nav:disabled { opacity: 0.3; cursor: default; }
+.as .ag-dagen, .as .ag-raster { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.as .ag-dagen span { text-align: center; font-size: 12px; font-weight: 700; color: var(--txt-dim); text-transform: uppercase; padding: 4px 0; }
+.as .ag-dag {
+  min-height: 58px; border: 0; border-radius: 12px; background: #f7f6f6; color: var(--txt);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  font: inherit; cursor: pointer; padding: 4px 2px; transition: background 0.15s, box-shadow 0.15s;
+}
+.as .ag-dag .n { font-size: 15px; font-weight: 700; }
+.as .ag-dag .p { font-size: 11px; font-weight: 700; white-space: nowrap; }
+.as .ag-dag:hover:not(:disabled) { box-shadow: inset 0 0 0 2px var(--red); }
+.as .ag-dag.buiten { background: none; }
+.as .ag-dag.uit { background: none; color: var(--txt-dim); cursor: default; }
+.as .ag-dag.vol { background: repeating-linear-gradient(135deg, #f3e3e5 0 6px, #fff 6px 12px); color: var(--txt-dim); text-decoration: line-through; }
+.as .ag-dag.reeks { background: #fbe9eb; border-radius: 0; }
+.as .ag-dag.start { background: var(--red); color: #fff; }
+.as .ag-dag.retour { background: #fff; box-shadow: inset 0 0 0 1px var(--line-2); }
+.as .ag-dag.retour .p { color: var(--red); }
+.as .ag-dag.retour.reeks { background: #fbe9eb; box-shadow: inset 0 0 0 1px rgba(200, 16, 46, 0.25); }
+.as .ag-dag.retour.eind { background: var(--maroon); color: #fff; box-shadow: none; }
+.as .ag-dag.retour.eind .p { color: #fff; }
+.as .ag-legende { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: 12.5px; color: var(--txt-mid); }
+.as .ag-legende span { display: inline-flex; align-items: center; gap: 6px; }
+.as .ag-stip { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+.as .ag-stip.start { background: var(--red); }
+.as .ag-stip.retour { background: #fff; box-shadow: inset 0 0 0 1px var(--line-2); }
+.as .ag-stip.vol { background: repeating-linear-gradient(135deg, #f3e3e5 0 3px, #fff 3px 6px); box-shadow: inset 0 0 0 1px var(--line); }
+
+/* ---------- vaak samen gehuurd ---------- */
+.as .samen ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+.as .samen li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 14px; }
+.as .samen img { width: 56px; height: 56px; object-fit: cover; border-radius: 10px; }
+.as .samen b { display: block; font-weight: 800; font-size: 15px; }
+.as .samen small { display: block; font-size: 13px; color: var(--txt-mid); margin-top: 2px; }
+.as .samen .btn.add { width: auto; padding: 0 16px; height: 40px; font-size: 14px; }
+
+@media (max-width: 640px) {
+  .as .agenda { padding: 10px; }
+  .as .ag-dagen, .as .ag-raster { gap: 2px; }
+  .as .ag-dag { min-height: 50px; border-radius: 8px; }
+  .as .ag-dag .n { font-size: 14px; }
+  .as .ag-dag .p { font-size: 9.5px; letter-spacing: -0.02em; }
+  .as .samen li { grid-template-columns: 48px minmax(0, 1fr); }
+  .as .samen img { width: 48px; height: 48px; }
+  .as .samen .btn.add { grid-column: 1 / -1; width: 100%; }
+}
+.as .ag-maanden { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.as .ag-titel { display: block; text-align: center; font-weight: 800; font-size: 15px; text-transform: capitalize; margin-bottom: 6px; }
+.as .ag-kop strong { font-size: 14px; color: var(--txt-mid); font-weight: 700; }
+@media (max-width: 760px) {
+  .as .ag-maanden { grid-template-columns: 1fr; }
+}

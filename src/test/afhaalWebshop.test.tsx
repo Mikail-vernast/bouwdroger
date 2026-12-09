@@ -42,6 +42,18 @@ const wagen = () =>
 
 beforeEach(verseOpslag);
 
+/** De agenda toont twee maanden; ligt de dag verder, blader dan door. */
+function zoekTerugbrengdag(periode: RegExp): HTMLElement {
+  for (let i = 0; i < 3; i++) {
+    const knop = screen
+      .queryAllByRole("button", { name: /^terugbrengen op/i })
+      .find((b) => periode.test(b.getAttribute("aria-label") ?? ""));
+    if (knop) return knop;
+    fireEvent.click(screen.getByRole("button", { name: "Volgende maand" }));
+  }
+  throw new Error(`geen terugbrengdag voor ${periode}`);
+}
+
 /*
   Node 22+ zet een eigen, onbruikbare `localStorage` op globalThis die die van
   jsdom schaduwt (zie conversieMelding.test.ts). Een eigen opslag per test
@@ -99,8 +111,26 @@ describe("de winkelwagen", () => {
   it("past de huurperiode aan", () => {
     toon("/verhuur/afhalen?d=ttk170%3A1&days=14");
     fireEvent.click(screen.getAllByRole("link", { name: /naar winkelwagen/i })[0]);
-    fireEvent.click(screen.getByRole("button", { name: /4 weken/i }));
+    // De periode kiest men met de terugbrengdag in de agenda.
+    fireEvent.click(zoekTerugbrengdag(/4 weken/i));
     expect(wagen().days).toBe(28);
+  });
+
+  it("toont bij elke terugbrengdag de totaalprijs voor die periode", () => {
+    toon("/verhuur/afhalen?d=ttk170%3A1&days=14");
+    fireEvent.click(screen.getAllByRole("link", { name: /naar winkelwagen/i })[0]);
+    const prijs = pickupTotals(pickupSummary(parseSelection("ttk170:1"), 21).net, "afhaling").gross;
+    const knop = zoekTerugbrengdag(/3 weken/i);
+    expect(knop.getAttribute("aria-label")).toContain(euro(prijs));
+  });
+
+  it("stelt toestellen voor die bij de wagen passen, met hun prijs voor de periode", () => {
+    toon("/verhuur/afhalen?d=ttk170%3A1&days=14");
+    fireEvent.click(screen.getAllByRole("link", { name: /naar winkelwagen/i })[0]);
+    expect(screen.getByText(/vaak samen gehuurd/i)).toBeTruthy();
+    const voor = Object.keys(wagen().qty ?? {}).length;
+    fireEvent.click(screen.getAllByRole("button", { name: /toevoegen$/i })[0]);
+    expect(Object.keys(wagen().qty ?? {}).filter((k) => (wagen().qty ?? {})[k] > 0).length).toBe(voor + 1);
   });
 
   it("toont een lege staat zonder toestellen", () => {

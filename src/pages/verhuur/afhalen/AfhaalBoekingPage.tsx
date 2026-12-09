@@ -7,7 +7,6 @@ import V3Header from "@/components/home-v3/V3Header";
 import V3Footer from "@/components/home-v3/V3Footer";
 import BoekingBetaalformulier from "@/components/verhuur/BoekingBetaalformulier";
 import { CheckIcon, PinIcon } from "@/components/home-v3/icons";
-import Datumkiezer from "@/components/Datumkiezer";
 import { AfhaalHero } from "@/components/afhalen/delen";
 import { AFHAAL, BETAAL_KEY as STORAGE_KEY, euro } from "@/components/afhalen/afhaal";
 import { PICKUP_PERIODS, PICKUP_SLOTS } from "@/data/afhalen";
@@ -308,26 +307,12 @@ const AfhaalBoekingPage = () => {
             <div>
               {stap === "afhalen" && (
                 <section className="blk">
-                  <h2>Wanneer wilt u uw toestellen afhalen?</h2>
-                  <p className="bs">Wij zetten uw bestelling klaar op het gekozen moment.</p>
-
-                  <div className="fld">
-                    <label htmlFor="aDate">Afhaaldatum</label>
-                    {/* Weekend en volle dagen staan uit; de kalender toont de
-                        hele huurperiode en zegt waarom een dag niet kan. */}
-                    <Datumkiezer
-                      id="aDate"
-                      value={date}
-                      min={minDate}
-                      blocked={blocked}
-                      rangeDays={days}
-                      rangeLabel={periodeLabel}
-                      invalid={dateBlocked}
-                      describedBy={dateBlocked ? "aDateWarn" : undefined}
-                      onChange={(iso) => zet({ date: iso })}
-                    />
-                    {checkingDates && <p className="hint">Beschikbaarheid nakijken…</p>}
-                  </div>
+                  <h2>Hoe laat komt u uw toestellen halen?</h2>
+                  <p className="bs">
+                    De dagen koos u in de winkelwagen. Wij zetten uw bestelling klaar in het gekozen
+                    tijdsblok.
+                  </p>
+                  {checkingDates && <p className="hint">Beschikbaarheid nakijken…</p>}
                   {dateBlocked && (
                     <div className="warn" id="aDateWarn" role="status">
                       <b>Op deze datum is uw selectie niet voor de hele periode vrij.</b>{" "}
@@ -348,6 +333,18 @@ const AfhaalBoekingPage = () => {
                     </div>
                   )}
 
+                  <div className="terug">
+                    <div>
+                      <small>Afhalen</small>
+                      <b>{periode ? longDate(periode.start) : ""}</b> ·{" "}
+                      <Link to={AFHAAL.wagen}>wijzig</Link>
+                    </div>
+                    <div>
+                      <small>Terugbrengen · {periodeLabel}</small>
+                      <b>{periode ? longDate(periode.end) : ""}</b>
+                    </div>
+                  </div>
+
                   <div className="fld" style={{ marginTop: 18 }}>
                     <label id="slotLabel">Tijdsblok</label>
                     <div className="slots" role="group" aria-labelledby="slotLabel">
@@ -361,20 +358,6 @@ const AfhaalBoekingPage = () => {
                           {option}
                         </button>
                       ))}
-                    </div>
-                  </div>
-
-                  <div className="terug">
-                    <div>
-                      <small>Huurperiode</small>
-                      <b>
-                        {periodeLabel} ({days} dagen)
-                      </b>{" "}
-                      · <Link to={AFHAAL.wagen}>wijzig</Link>
-                    </div>
-                    <div>
-                      <small>Terugbrengdatum</small>
-                      <b>{periode ? longDate(periode.end) : "Automatisch berekend"}</b>
                     </div>
                   </div>
 

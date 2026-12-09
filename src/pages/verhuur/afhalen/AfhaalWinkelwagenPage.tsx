@@ -1,16 +1,19 @@
-import { useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import PageMeta from "@/components/PageMeta";
 import V3Header from "@/components/home-v3/V3Header";
 import V3Footer from "@/components/home-v3/V3Footer";
 import { AfhaalHero } from "@/components/afhalen/delen";
+import AfhaalAgenda from "@/components/afhalen/AfhaalAgenda";
+import SamenGehuurd from "@/components/afhalen/SamenGehuurd";
 import { AFHAAL, euro, inclBtw } from "@/components/afhalen/afhaal";
 import { PICKUP_PERIODS } from "@/data/afhalen";
 import { SEO } from "@/data/seo";
-import { langhuurKorting, parseSelection, pickupSummary, pickupTotals } from "@/lib/afhalen";
+import { earliestPickupDate, langhuurKorting, parseSelection, pickupSummary, pickupTotals } from "@/lib/afhalen";
 import { ONLINE_DISCOUNT } from "@/lib/booking";
 import { isValidEmail, maskEmail } from "@/lib/inputMask";
 import { useAfhaalWagen, wagenSelectie } from "@/hooks/useAfhaalWagen";
+import { firstFreeDate, usePickupAvailability } from "@/hooks/usePickupAvailability";
 import "@/styles/v3-content.css";
 import "@/styles/afhaalshop.css";
 
@@ -21,15 +24,15 @@ import "@/styles/afhaalshop.css";
  * dan zou de klant twee keer vrijwel hetzelfde bekijken voor hij een datum
  * kiest.
  *
- * Een vrij aantal dagen staat hier bewust niet. `normalizeDays` aanvaardt enkel
- * hele weken (zie `PICKUP_PERIODS` voor waarom), en een veld dat 10 dagen
- * toelaat zou server-side stil terugvallen op één week — met een ander bedrag
- * bij Stripe dan op dit scherm. Langer dan vier weken kiest u in de keuzelijst.
+ * De huurperiode kiest de klant in een agenda (`AfhaalAgenda`): afhaaldag en
+ * terugbrengdag, met bij elke mogelijke terugbrengdag de totaalprijs. De
+ * boeking vraagt daarna alleen nog het tijdsblok.
  */
 
-/** De vier snelkeuzes uit het ontwerp; de rest van de lijst zit onder "Langer huren". */
-const SNEL = PICKUP_PERIODS.filter(([dagen]) => dagen <= 28);
-const LANG = PICKUP_PERIODS.filter(([dagen]) => dagen > 28);
+const datumLang = (iso: string) =>
+  iso
+    ? new Date(`${iso}T00:00:00`).toLocaleDateString("nl-BE", { weekday: "short", day: "numeric", month: "short" })
+    : "";
 
 const AfhaalWinkelwagenPage = () => {
   const navigate = useNavigate();
@@ -51,6 +54,35 @@ const AfhaalWinkelwagenPage = () => {
 
   const langhuur = Math.round(langhuurKorting(wagen.days) * 100);
   const periodeLabel = PICKUP_PERIODS.find(([d]) => d === wagen.days)?.[1] ?? `${wagen.days} dagen`;
+
+  /*
+    Morgen en niet vandaag — zie `earliestPickupDate`. Pas na mount berekend:
+    "vandaag" is bij de build een andere dag dan bij de bezoeker.
+  */
+  const [minDate, setMinDate] = useState("");
+  useEffect(() => {
+    const min = earliestPickupDate();
+    setMinDate(min);
+    if (!wagen.date || wagen.date < min) zet({ date: min });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const start = wagen.date && minDate && wagen.date >= minDate ? wagen.date : minDate;
+  const eind = start
+    ? (() => {
+        const d = new Date(`${start}T00:00:00`);
+        d.setDate(d.getDate() + wagen.days);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      })()
+    : "";
+
+  const selectie = wagenSelectie(wagen);
+  const { blocked, horizonDays, loading: checkingDates } = usePickupAvailability(selectie, wagen.days);
+  const startVol = Boolean(start) && blocked.includes(start);
+  const voorstel = startVol ? firstFreeDate(start, blocked, horizonDays) : null;
+
+  // Wat de huur kost bij elke mogelijke terugbrengdag: dezelfde berekening als hieronder.
+  const prijsVoor = (dagen: number) =>
+    summary.lines.length ? pickupTotals(pickupSummary(summary.lines, dagen).net, "afhaling").gross : null;
 
   return (
     <div className="v3c as">
@@ -84,9 +116,6 @@ const AfhaalWinkelwagenPage = () => {
                         <img src={line.product.image} alt="" loading="lazy" />
                         <div>
                           <b>{line.product.name}</b>
-                          <small>
-                            {euro(inclBtw(line.product.day))} per dag incl. btw · {line.product.group}
-                          </small>
                           <div className="ctl">
                             <span className="qty light">
                               <button
@@ -115,13 +144,10 @@ const AfhaalWinkelwagenPage = () => {
                             </button>
                           </div>
                         </div>
-                        <div className="lt">
-                          {euro(inclBtw(line.product.day * line.qty * wagen.days))}
-                          <small>
-                            <br />
-                            {wagen.days} dagen
-                          </small>
-                        </div>
+                        {/* De prijs van deze regel voor de gekozen periode, met
+                            de langhuurkorting erin; de periode zelf staat in de
+                            agenda en hoeft hier niet nog eens. */}
+                        <div className="lt">{euro(inclBtw(pickupSummary([line], wagen.days).net))}</div>
                       </li>
                     ))}
                   </ul>
@@ -133,43 +159,60 @@ const AfhaalWinkelwagenPage = () => {
                 )}
               </section>
 
+              <SamenGehuurd
+                lijnen={summary.lines}
+                days={wagen.days}
+                periode={periodeLabel}
+                onAdd={(key) => stap(key, 1)}
+              />
+
               <section className="blk" aria-labelledby="periode-titel">
-                <h2 id="periode-titel">Hoelang wilt u huren?</h2>
+                <h2 id="periode-titel">Wanneer wilt u huren?</h2>
                 <p className="bs">
-                  U brengt de toestellen terug op de laatste dag van de periode. Vanaf vier weken
-                  krijgt u langhuurkorting.
+                  Klik de dag waarop u afhaalt, en daarna de dag waarop u terugbrengt. Bij elke
+                  terugbrengdag ziet u meteen wat de huur in totaal kost. Vanaf vier weken krijgt u
+                  langhuurkorting.
                 </p>
-                <div className="periods" role="group" aria-label="Huurperiode">
-                  {SNEL.map(([dagen, label]) => {
-                    const pct = Math.round(langhuurKorting(dagen) * 100);
-                    return (
-                      <button
-                        key={dagen}
-                        type="button"
-                        aria-pressed={wagen.days === dagen}
-                        onClick={() => zet({ days: dagen })}
-                      >
-                        <b>{label}</b>
-                        <small>{dagen} dagen</small>
-                        {pct > 0 && <i>−{pct}% langhuur</i>}
-                      </button>
-                    );
-                  })}
-                </div>
-                <label className="langer">
-                  Langer huren?
-                  <select
-                    value={wagen.days > 28 ? wagen.days : ""}
-                    onChange={(event) => event.target.value && zet({ days: Number(event.target.value) })}
-                  >
-                    <option value="">Kies 5 tot 8 weken</option>
-                    {LANG.map(([dagen, label]) => (
-                      <option key={dagen} value={dagen}>
-                        {label} · −{Math.round(langhuurKorting(dagen) * 100)}%
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                <AfhaalAgenda
+                  start={start}
+                  days={wagen.days}
+                  min={minDate}
+                  blocked={blocked}
+                  prijs={prijsVoor}
+                  onStart={(iso) => zet({ date: iso })}
+                  onDays={(dagen) => zet({ days: dagen })}
+                />
+                {checkingDates && <p className="hint">Beschikbaarheid nakijken…</p>}
+                {startVol && (
+                  <div className="warn" role="status">
+                    <b>Op deze afhaaldag is uw selectie niet voor de hele periode vrij.</b>{" "}
+                    {voorstel ? (
+                      <>
+                        De eerstvolgende vrije afhaaldag is{" "}
+                        <button type="button" onClick={() => zet({ date: voorstel })}>
+                          {datumLang(voorstel)}
+                        </button>
+                        .
+                      </>
+                    ) : (
+                      <>De komende weken is er niets vrij. Bel ons op 03 689 90 65.</>
+                    )}
+                  </div>
+                )}
+                {start && (
+                  <div className="terug">
+                    <div>
+                      <small>Afhalen</small>
+                      <b>{datumLang(start)}</b>
+                    </div>
+                    <div>
+                      <small>Terugbrengen</small>
+                      <b>
+                        {datumLang(eind)} · {periodeLabel}
+                      </b>
+                    </div>
+                  </div>
+                )}
               </section>
             </div>
 
@@ -182,7 +225,7 @@ const AfhaalWinkelwagenPage = () => {
               <div className="row">
                 <span>Huurperiode</span>
                 <b>
-                  {periodeLabel} ({wagen.days} dagen)
+                  {start ? `${datumLang(start)} – ${datumLang(eind)}` : periodeLabel}
                 </b>
               </div>
               {summary.longStay > 0 && (
@@ -206,7 +249,7 @@ const AfhaalWinkelwagenPage = () => {
               <button
                 type="button"
                 className="btn full"
-                disabled={summary.units === 0}
+                disabled={summary.units === 0 || startVol}
                 onClick={() => navigate(AFHAAL.boeking)}
               >
                 Verder met mijn bestelling
