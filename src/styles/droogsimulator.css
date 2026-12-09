@@ -4152,3 +4152,6 @@
   foto en de titel zeggen het al, en op gsm en lage schermen stond ze er ook niet.
 */
 .ds-sim .ds-laagk-wat{display:none}
+
+/* Welke verdieping nog niet aangepast is: die rij zelf in het rood (09-12-2026). */
+.ds-sim .ds-laagrij.ds-laagrij--mist{box-shadow:0 0 0 2px #c8102e inset;background:#fff5f6}

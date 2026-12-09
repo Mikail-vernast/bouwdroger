@@ -594,6 +594,7 @@ const VerhuurBoekingPage = () => {
 
   const [fotoGroot, setFotoGroot] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
+  const [overzOpen, setOverzOpen] = useState(false);
   // Escape sluit de vergrote foto, en de pagina scrolt er niet onder mee.
   useEffect(() => {
     if (!fotoGroot) return;
@@ -2533,7 +2534,28 @@ const VerhuurBoekingPage = () => {
                   korting, btw, totaal.
                 */}
                 <div className="boverz">
-                  <h3>{t.besteloverzicht}</h3>
+                  {/*
+                    Pakketfoto en naam bovenaan, de regels ingeklapt (09-12-2026,
+                    op vraag): het totaal en wat vandaag betaald wordt blijven
+                    staan, de rest is voor wie het wil nakijken.
+                  */}
+                  <div className="boverz-kop">
+                    <img src={packageImage(config, allItems(config, dev))} alt="" loading="lazy" decoding="async" />
+                    <div>
+                      <span>{t.besteloverzicht}</span>
+                      <h3>{taal === "nl" ? packageTitle(config) : packageSpecLineInTaal(config, taal)}</h3>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    className={`boverz-detail${overzOpen ? " open" : ""}`}
+                    aria-expanded={overzOpen}
+                    onClick={() => setOverzOpen((o) => !o)}
+                  >
+                    {overzOpen ? t.verbergDetails : t.toonDetails}
+                    <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5" /></svg>
+                  </button>
+                  <div className="boverz-regels" hidden={!overzOpen}>
                   {/* Levering bovenaan (07-12-2026, op vraag): ze is inbegrepen, dus dat mag men eerst lezen. */}
                   {!offerte && summary.transport === 0 && (
                     <div className="brij">
@@ -2562,6 +2584,7 @@ const VerhuurBoekingPage = () => {
                   <div className="brij">
                     <span>{t.btw}</span>
                     <b>{eur(summary.vat)}</b>
+                  </div>
                   </div>
                   <div className="brij btot">
                     <span>{t.totaleBestelling}</span>
