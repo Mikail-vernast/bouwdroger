@@ -48,6 +48,7 @@ import {
 } from "@/lib/verhuur";
 import {
   normalizeOptions,
+  toegangNaarQuery,
   toegangUitQuery,
   extraNaarQuery,
   extraUitQuery,
@@ -62,6 +63,7 @@ import {
 } from "@/lib/booking";
 import {
   GRATIS_LEVERING_VOETNOOT,
+  leverzoneNaarQuery,
   leverzoneUitQuery,
   zoneVoor,
   type Land,
@@ -498,6 +500,15 @@ const VerhuurBoekingPage = () => {
     ...(typeof window !== "undefined" ? leesContact() : {}),
     ...stored?.customer,
   }));
+  /*
+    Terug naar het pakket mét de werf (09-12-2026): zonder postcode en toegang
+    in de adresbalk vroeg de pakketpagina — en daarna de boeking — de postcode
+    opnieuw, terwijl de bezoeker ze in de simulator al gaf.
+  */
+  const terugWerf = `${leverzoneNaarQuery(
+    uitQuery?.land ?? (customer.land || null),
+    uitQuery?.postcode ?? (customer.post || null),
+  )}${toegangNaarQuery(toegangUitLink ?? null)}`;
   /*
     De werf zoals de zoeker ze toont. De postcode blijft de waarheid voor het
     tarief; de gemeente gaat mee naar het leveradres in stap 3, zodat de
@@ -2622,7 +2633,7 @@ const VerhuurBoekingPage = () => {
 
               <div className="fnav">
                 {deelIndex === 0 ? (
-                  <Link className="btn btn-o" to={lp(`/verhuur/pakket?${configToQuery(config)}${extraNaarQuery(dev)}`)}>
+                  <Link className="btn btn-o" to={lp(`/verhuur/pakket?${configToQuery(config)}${extraNaarQuery(dev)}${terugWerf}`)}>
                     {t.terugNaarPakket}
                   </Link>
                 ) : (
@@ -2857,7 +2868,7 @@ const VerhuurBoekingPage = () => {
                 )}
 
                 <div className="fnav" style={{ justifyContent: "center" }}>
-                  <Link className="btn btn-o" to={lp(`/verhuur/pakket?${configToQuery(config)}${extraNaarQuery(dev)}`)}>
+                  <Link className="btn btn-o" to={lp(`/verhuur/pakket?${configToQuery(config)}${extraNaarQuery(dev)}${terugWerf}`)}>
                     {t.terugNaarPakket}
                   </Link>
                   <Link className="btn btn-d" to={lp("/")}>
