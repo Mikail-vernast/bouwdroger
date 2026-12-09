@@ -817,6 +817,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                       laag={laag}
                       solo={!samen && faseLagen.length === 1}
                       gezet={laagGezet.includes(laag)}
+                      mist={teVroeg && !laagGezet.includes(laag)}
                       gekozen={laag === "cd" && achtCm ? "8" : s[laag]}
                       onKies={(v) => {
                         setLaagGezet((g) => (g.includes(laag) ? g : [...g, laag]));
@@ -873,11 +874,17 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
         return {
           ok: samen ? !!drogen && !!wat && diktesGezet : !!drogen,
           label: t.volgende,
+          /* Ook hier een rode kader i.p.v. alleen een regel onderaan (09-12-2026, op vraag). */
+          mist: [...(!drogen ? ["drogen"] : []), ...(samen && !!drogen && !diktesGezet ? ["dikte"] : [])],
           melding: samen && !!drogen && !!wat && !diktesGezet ? t.kiesDikte : undefined,
         };
       })()
     /* Op gsm heeft stap 4 deelschermen: pas op het laatste staat "toon mijn droogplan". */
-    : stap === 3 && vraagPc ? { ok: !!pcProef && (!metToegang || !!toegang), label: t.toonPlan }
+    : stap === 3 && vraagPc ? {
+        ok: !!pcProef && (!metToegang || !!toegang),
+        label: t.toonPlan,
+        mist: [...(metToegang && !toegang ? ["toegang"] : []), ...(!pcProef ? ["pc"] : [])],
+      }
     : stap === 3 ? (() => {
         /*
           De dikte moet gezegd zijn, ook als ze "ik weet het nog niet" is. Elke
@@ -895,7 +902,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
         const warmGezet = !(samen || deel3 === faseLagen.length) || s.verwarmt !== null;
         const stroomGezet = !(samen || deel3 === faseLagen.length + 1) || stroom !== null;
         return {
-          mist: [...(!warmGezet ? ["warm"] : []), ...(!stroomGezet ? ["stroom"] : [])],
+          mist: [...(!samen && !diktesGezet ? ["dikte"] : []), ...(!warmGezet ? ["warm"] : []), ...(!stroomGezet ? ["stroom"] : [])],
           ok: !!wat && diktesGezet && warmGezet && stroomGezet,
           label: gsm && deel3 < faseLagen.length + 1 ? t.volgende : t.toonPlan,
           melding: !wat
@@ -1335,7 +1342,8 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                   </div>
                   {/* Vraag en keuze in één gebroken wit vak, zoals de kaarten van stap 2:
                       de vraag hoort bij de knoppen eronder, niet bij de foto erboven. */}
-                  <div className="ds-kaart ds-drogen-vak">
+                  <div className={`ds-kaart ds-drogen-vak${rood("drogen") ? " ds-kaart--mist" : ""}`}>
+                  {mistLabel("drogen")}
                   <div className="ds-drogen-vraag">
                     <h2>{t.s3Kop}</h2>
                   </div>
@@ -1358,7 +1366,8 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                   </div>
                   {/* Desktop: de centimeters verschijnen hier zodra er een keuze is. */}
                   {samen && drogen && (
-                    <div className="ds-kaart ds-drogen-dikte">
+                    <div className={`ds-kaart ds-drogen-dikte${rood("dikte") ? " ds-kaart--mist" : ""}`}>
+                      {mistLabel("dikte")}
                       {/* Eigen klasse: `.ds-lbl` wordt op deze stap door een containerregel
                           verborgen, en die regel hoort bij de oude fasevraag. */}
                       <div className="ds-dikte-kop">{t.diktesKop}</div>
@@ -1387,7 +1396,8 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                     valt er niets naar boven te dragen, dus dan geen vraag.
                   */}
                   {metToegang && (
-                  <div className="ds-kaart ds-stroom ds-toegang">
+                  <div className={`ds-kaart ds-stroom ds-toegang${rood("toegang") ? " ds-kaart--mist" : ""}`}>
+                    {mistLabel("toegang")}
                     <div className="ds-dikte-kop">{t.toegangKop}</div>
                     <div className="ds-stroomset" role="radiogroup" aria-label={t.toegangKop}>
                       {(["trap", "lift", "ladder", "geen"] as const).map((k) => (
@@ -1411,12 +1421,13 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                     </div>
                   </div>
                   )}
-                  <div className="ds-kaart ds-stroom ds-pcstap"
+                  <div className={`ds-kaart ds-stroom ds-pcstap${rood("pc") ? " ds-kaart--mist" : ""}`}
                     onInput={(e) => {
                       // Op gsm hangt de lijst met plaatsen onder het veld: schuif mee zodat ze zichtbaar is.
                       const el = e.currentTarget;
                       window.setTimeout(() => el.scrollIntoView({ block: "end", behavior: "smooth" }), 60);
                     }}>
+                    {mistLabel("pc")}
                     <div className="ds-dikte-kop">{t.pcVulIn}</div>
                     <div className="ds-pc-veld">
                       <LeverplaatsZoeker
@@ -2023,7 +2034,7 @@ const Vink = ({ grootte = 10 }: { grootte?: number }) => (
  * de keuzes Geen / de catalogusmaten / weet niet. "Geen" is een antwoord, geen
  * uitgeschakelde kaart: de laag is droog en telt niet mee.
  */
-function LaagKaart({ laag, gekozen, onKies, solo = false, gezet = false }: { laag: "pd" | "cd"; gekozen: string; onKies: (v: string) => void; solo?: boolean; gezet?: boolean }) {
+function LaagKaart({ laag, gekozen, onKies, solo = false, gezet = false, mist = false }: { laag: "pd" | "cd"; gekozen: string; onKies: (v: string) => void; solo?: boolean; gezet?: boolean; mist?: boolean }) {
   const t = useCopy(COPY);
   const [getypt, setGetypt] = useState<string | null>(null);
   const L = { ...LAAG[laag], ...t.laag[laag] };
@@ -2081,7 +2092,8 @@ function LaagKaart({ laag, gekozen, onKies, solo = false, gezet = false }: { laa
   // Solo (maar één laag in deze fase): de foto wordt een banner over de volle breedte die de vrije
   // hoogte opneemt, met naam en dikte erop; anders rekt één kaart uit tot gaten.
   return (
-    <section className={`ds-laagk${droog ? " uit" : ""}${solo ? " ds-laagk--solo" : ""}${gezet ? " gezet" : ""}`} aria-label={L.titel}>
+    <section className={`ds-laagk${droog ? " uit" : ""}${solo ? " ds-laagk--solo" : ""}${gezet ? " gezet" : ""}${mist ? " ds-laagk--mist" : ""}`} aria-label={L.titel}>
+      {mist && <span className="ds-mist-label" role="alert">{t.vulDitIn}</span>}
       <figure className="ds-laagk-foto">
         <img src={fotoKlein} srcSet={`${fotoKlein} 360w, ${foto.replace(/\.webp$/, "-640.webp")} 640w, ${foto} ${L.fotoBreedte}w`} sizes={solo ? "(max-width: 899px) 92vw, 640px" : "(max-width: 899px) 30vw, 260px"} alt="" style={{ objectPosition: L.fotoPositie }} loading="lazy" decoding="async" />
         {droog && <span className="ds-laagk-badge">{t.nietNatBadge}</span>}
