@@ -3,7 +3,7 @@ import type { PickupLine } from "@/lib/afhalen";
 import { euro, inclBtw } from "./afhaal";
 
 /**
- * "Vaak samen gehuurd" onder de toestellen in de winkelwagen.
+ * "Handig erbij" onder de toestellen in de winkelwagen: een rij kaartjes.
  *
  * Naar het voorbeeld van de grote verhuurders, maar zonder hun zwakte: daar
  * staat een carrousel met "vanaf € … / dag excl. btw" die niets met het mandje
@@ -46,21 +46,21 @@ export default function SamenGehuurd({
   const lijst = suggesties(lijnen);
   if (!lijst.length) return null;
   return (
-    <section className="blk samen" aria-labelledby="samen-titel">
-      <h2 id="samen-titel">Vaak samen gehuurd</h2>
+    <section className="samen" aria-labelledby="samen-titel">
+      <h2 id="samen-titel">Handig erbij</h2>
       <ul>
         {lijst.map((p) => (
           <li key={p.key}>
             <img src={p.image} alt="" loading="lazy" />
-            <div>
-              <b>{p.name}</b>
+            <b>{p.name}</b>
+            <div className="ft">
               <small>
-                {euro(inclBtw(p.day))} per dag incl. btw
+                <strong>{euro(inclBtw(p.day))}</strong> / dag
               </small>
+              <button type="button" className="btn add" onClick={() => onAdd(p.key)} aria-label={`${p.name} toevoegen`}>
+                +
+              </button>
             </div>
-            <button type="button" className="btn add" onClick={() => onAdd(p.key)} aria-label={`${p.name} toevoegen`}>
-              + Toevoegen
-            </button>
           </li>
         ))}
       </ul>

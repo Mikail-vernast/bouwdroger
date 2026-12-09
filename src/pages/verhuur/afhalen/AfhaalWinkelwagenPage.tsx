@@ -93,10 +93,38 @@ const AfhaalWinkelwagenPage = () => {
 
           <div className="two">
             <div>
+              <section className="blk" aria-labelledby="periode-titel">
+                <h2 id="periode-titel">Wanneer wilt u huren?</h2>
+                <p className="bs">Huren gaat per hele week; vanaf vier weken krijgt u langhuurkorting.</p>
+                <AfhaalAgenda
+                  start={start}
+                  days={wagen.days}
+                  min={minDate}
+                  blocked={blocked}
+                  onStart={(iso) => zet({ date: iso })}
+                  onDays={(dagen) => zet({ days: dagen })}
+                />
+                {checkingDates && <p className="hint">Beschikbaarheid nakijken…</p>}
+                {startVol && (
+                  <div className="warn" role="status">
+                    <b>Op deze afhaaldag is uw selectie niet voor de hele periode vrij.</b>{" "}
+                    {voorstel ? (
+                      <>
+                        De eerstvolgende vrije afhaaldag is{" "}
+                        <button type="button" onClick={() => zet({ date: voorstel })}>
+                          {datumLang(voorstel)}
+                        </button>
+                        .
+                      </>
+                    ) : (
+                      <>De komende weken is er niets vrij. Bel ons op 03 689 90 65.</>
+                    )}
+                  </div>
+                )}
+              </section>
+
               <section className="blk" aria-labelledby="wagen-titel">
-                <h2 id="wagen-titel" className="sr-only">
-                  Toestellen
-                </h2>
+                <h2 id="wagen-titel">Uw toestellen</h2>
                 {summary.lines.length === 0 ? (
                   <div className="empty">
                     <h2>Uw winkelwagen is nog leeg</h2>
@@ -155,52 +183,6 @@ const AfhaalWinkelwagenPage = () => {
                 )}
               </section>
 
-              <section className="blk" aria-labelledby="periode-titel">
-                <h2 id="periode-titel">Wanneer wilt u huren?</h2>
-                <p className="bs">
-                  Klik de dag waarop u afhaalt, en daarna de dag waarop u terugbrengt. Huren gaat per
-                  week; vanaf vier weken krijgt u langhuurkorting.
-                </p>
-                <AfhaalAgenda
-                  start={start}
-                  days={wagen.days}
-                  min={minDate}
-                  blocked={blocked}
-                  onStart={(iso) => zet({ date: iso })}
-                  onDays={(dagen) => zet({ days: dagen })}
-                />
-                {checkingDates && <p className="hint">Beschikbaarheid nakijken…</p>}
-                {startVol && (
-                  <div className="warn" role="status">
-                    <b>Op deze afhaaldag is uw selectie niet voor de hele periode vrij.</b>{" "}
-                    {voorstel ? (
-                      <>
-                        De eerstvolgende vrije afhaaldag is{" "}
-                        <button type="button" onClick={() => zet({ date: voorstel })}>
-                          {datumLang(voorstel)}
-                        </button>
-                        .
-                      </>
-                    ) : (
-                      <>De komende weken is er niets vrij. Bel ons op 03 689 90 65.</>
-                    )}
-                  </div>
-                )}
-                {start && (
-                  <div className="terug">
-                    <div>
-                      <small>Afhalen</small>
-                      <b>{datumLang(start)}</b>
-                    </div>
-                    <div>
-                      <small>Terugbrengen</small>
-                      <b>
-                        {datumLang(eind)} · {periodeLabel}
-                      </b>
-                    </div>
-                  </div>
-                )}
-              </section>
 
               <SamenGehuurd
                 lijnen={summary.lines}

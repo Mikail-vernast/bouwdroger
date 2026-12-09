@@ -1,28 +1,24 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { PICKUP_PERIODS } from "@/data/afhalen";
 import { addDays, isoDate } from "@/lib/verhuur";
 import { isPickupDay } from "@/lib/afhalen";
 
 /**
- * De agenda in de winkelwagen: afhaaldag en terugbrengdag aanklikken.
+ * Afhaal- en terugbrengdatum in de winkelwagen.
  *
  * Hier stonden eerst vier knoppen "1 week … 4 weken" en een keuzelijst, en de
- * datum kwam pas een stap later. De klant moest zelf uitrekenen wanneer hij
- * terug moest. Nu zegt hij hier gewoon van wanneer tot wanneer.
- *
- * Geen bedragen in de vakjes: die stonden er eerst bij elke mogelijke
- * terugbrengdag, maar de agenda werd er druk van en de klant las prijzen in
- * plaats van data. Het bedrag staat bij de toestellen en in het
- * besteloverzicht, en beweegt daar mee met elke klik.
+ * datum kwam pas een stap later: de klant moest zelf uitrekenen wanneer hij
+ * terug moest. Daarna stond er een agenda die altijd open lag, met bedragen
+ * in de vakjes — druk, en ze duwde de toestellen naar beneden. Nu zijn het
+ * twee velden zoals bij elke verhuurder: een klik opent twee maanden, de
+ * klant klikt van wanneer tot wanneer, en "Klaar" sluit. Het bedrag staat bij
+ * de toestellen en in het overzicht, en beweegt daar mee.
  *
  * Alleen dagen op hele weken na de afhaling zijn terugbrengdagen: de server
  * rekent in hele weken (`PICKUP_PERIODS`, `normalizeDays`), en een vrije dag
  * zou daar stil terugvallen op één week. Omdat elke periode een veelvoud van
  * zeven is, valt de terugbrengdag op dezelfde weekdag als de afhaling, dus
  * nooit op een gesloten zaterdag.
- *
- * Inline en niet in een pop-up zoals `Datumkiezer`: dit is de hoofdkeuze van
- * de pagina, niet een veld in een formulier.
  */
 export interface AfhaalAgendaProps {
   /** Afhaaldatum `YYYY-MM-DD`; leeg zolang de pagina "vandaag" nog niet kent. */
@@ -53,23 +49,25 @@ const MAANDEN = [
   "december",
 ];
 
-const parse = (iso: string) =>
-  /^\d{4}-\d{2}-\d{2}$/.test(iso) ? new Date(`${iso}T00:00:00`) : null;
+const parse = (iso: string) => (/^\d{4}-\d{2}-\d{2}$/.test(iso) ? new Date(`${iso}T00:00:00`) : null);
 /** Maandag = 0. */
 const kolom = (d: Date) => (d.getDay() + 6) % 7;
-const label = (dagen: number) =>
-  PICKUP_PERIODS.find(([d]) => d === dagen)?.[1] ?? `${dagen} dagen`;
+const label = (dagen: number) => PICKUP_PERIODS.find(([d]) => d === dagen)?.[1] ?? `${dagen} dagen`;
+const kort = (d: Date | null) =>
+  d ? d.toLocaleDateString("nl-BE", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) : "Kies een datum";
 
-const AfhaalAgenda = ({
-  start,
-  days,
-  min,
-  blocked,
-  onStart,
-  onDays,
-}: AfhaalAgendaProps) => {
+type Modus = "start" | "eind";
+
+const AfhaalAgenda = ({ start, days, min, blocked, onStart, onDays }: AfhaalAgendaProps) => {
   const startDatum = parse(start);
   const minDatum = parse(min);
+  const eindDatum = startDatum ? addDays(startDatum, days) : null;
+  const eind = eindDatum ? isoDate(eindDatum) : "";
+
+  const [open, setOpen] = useState(false);
+  const [modus, setModus] = useState<Modus>("start");
+  const wrap = useRef<HTMLDivElement>(null);
+  const paneelId = useId();
 
   const [maand, setMaand] = useState(() => {
     const basis = startDatum ?? minDatum ?? new Date();
@@ -83,171 +81,216 @@ const AfhaalAgenda = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [start]);
 
+  // Buiten klikken en Escape sluiten het venster.
+  useEffect(() => {
+    if (!open) return;
+    const buiten = (e: MouseEvent) => {
+      if (wrap.current && !wrap.current.contains(e.target as Node)) setOpen(false);
+    };
+    const toets = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", buiten);
+    document.addEventListener("keydown", toets);
+    return () => {
+      document.removeEventListener("mousedown", buiten);
+      document.removeEventListener("keydown", toets);
+    };
+  }, [open]);
+
   const vol = useMemo(() => new Set(blocked), [blocked]);
 
   /** Terugbrengdag → periode in dagen, voor de gekozen afhaaldag. */
   const terugDagen = useMemo(() => {
     const map = new Map<string, number>();
-    if (!startDatum) return map;
-    for (const [d] of PICKUP_PERIODS)
-      map.set(isoDate(addDays(startDatum, d)), d);
+    const s = parse(start);
+    if (!s) return map;
+    for (const [d] of PICKUP_PERIODS) map.set(isoDate(addDays(s, d)), d);
     return map;
-  }, [startDatum]);
-
-  const eind = startDatum ? isoDate(addDays(startDatum, days)) : "";
+  }, [start]);
 
   /*
     Twee maanden tegelijk: een terugbrengdag na drie of vier weken valt bijna
-    altijd in de volgende maand, en wie eerst moest doorbladeren, zag niet
-    dat hij die kon kiezen.
+    altijd in de volgende maand.
   */
   const maanden = useMemo(
     () =>
       [0, 1].map((plus) => {
-        const eerste = new Date(
-          maand.getFullYear(),
-          maand.getMonth() + plus,
-          1,
-        );
+        const eerste = new Date(maand.getFullYear(), maand.getMonth() + plus, 1);
         const begin = addDays(eerste, -kolom(eerste));
-        return {
-          eerste,
-          cellen: Array.from({ length: 42 }, (_, i) => addDays(begin, i)),
-        };
+        return { eerste, cellen: Array.from({ length: 42 }, (_, i) => addDays(begin, i)) };
       }),
     [maand],
   );
 
-  const vorigeKan =
-    !minDatum || new Date(maand.getFullYear(), maand.getMonth(), 1) > minDatum;
+  const vorigeKan = !minDatum || new Date(maand.getFullYear(), maand.getMonth(), 1) > minDatum;
+
+  const openen = (m: Modus) => {
+    setModus(m);
+    setOpen(true);
+  };
 
   return (
-    <div className="agenda">
-      <div className="ag-kop">
-        <button
-          type="button"
-          className="ag-nav"
-          aria-label="Vorige maand"
-          disabled={!vorigeKan}
-          onClick={() =>
-            setMaand((m) => new Date(m.getFullYear(), m.getMonth() - 1, 1))
-          }
-        >
-          ‹
-        </button>
-        <strong aria-live="polite">
-          {maanden
-            .map(
-              (m) =>
-                `${MAANDEN[m.eerste.getMonth()]} ${m.eerste.getFullYear()}`,
-            )
-            .join(" – ")}
-        </strong>
-        <button
-          type="button"
-          className="ag-nav"
-          aria-label="Volgende maand"
-          onClick={() =>
-            setMaand((m) => new Date(m.getFullYear(), m.getMonth() + 1, 1))
-          }
-        >
-          ›
-        </button>
+    <div className="agenda" ref={wrap}>
+      <div className="ag-velden">
+        <div className="ag-veld">
+          <span id={`${paneelId}-start`}>Afhaaldatum</span>
+          <button
+            type="button"
+            className={open && modus === "start" ? "actief" : ""}
+            aria-labelledby={`${paneelId}-start`}
+            aria-expanded={open}
+            aria-controls={open ? paneelId : undefined}
+            onClick={() => openen("start")}
+          >
+            <KalenderIcoon />
+            {kort(startDatum)}
+          </button>
+        </div>
+        <div className="ag-veld">
+          <span id={`${paneelId}-eind`}>Terugbrengdatum</span>
+          <button
+            type="button"
+            className={open && modus === "eind" ? "actief" : ""}
+            aria-labelledby={`${paneelId}-eind`}
+            aria-expanded={open}
+            aria-controls={open ? paneelId : undefined}
+            onClick={() => openen("eind")}
+          >
+            <KalenderIcoon />
+            {kort(eindDatum)}
+          </button>
+        </div>
       </div>
 
-      <div className="ag-maanden">
-        {maanden.map(({ eerste, cellen }) => (
-          <div className="ag-maand" key={eerste.getMonth()}>
-            <b className="ag-titel">
-              {MAANDEN[eerste.getMonth()]} {eerste.getFullYear()}
-            </b>
-            <div className="ag-dagen" aria-hidden="true">
-              {DAGEN.map((d) => (
-                <span key={d}>{d}</span>
-              ))}
-            </div>
+      {open && (
+        <div className="ag-paneel" id={paneelId} role="dialog" aria-label="Kies uw huurperiode">
+          <p className="ag-uitleg">
+            {modus === "start"
+              ? "Klik de dag waarop u de toestellen afhaalt."
+              : "Klik de dag waarop u terugbrengt. Huren gaat per hele week."}
+          </p>
+          <div className="ag-maanden">
+            <button
+              type="button"
+              className="ag-nav vorige"
+              aria-label="Vorige maand"
+              disabled={!vorigeKan}
+              onClick={() => setMaand((m) => new Date(m.getFullYear(), m.getMonth() - 1, 1))}
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              className="ag-nav volgende"
+              aria-label="Volgende maand"
+              onClick={() => setMaand((m) => new Date(m.getFullYear(), m.getMonth() + 1, 1))}
+            >
+              ›
+            </button>
+            {maanden.map(({ eerste, cellen }) => (
+              <div className="ag-maand" key={eerste.getMonth()}>
+                <b className="ag-titel">
+                  {MAANDEN[eerste.getMonth()]} {eerste.getFullYear()}
+                </b>
+                <div className="ag-dagen" aria-hidden="true">
+                  {DAGEN.map((d) => (
+                    <span key={d}>{d}</span>
+                  ))}
+                </div>
+                <div className="ag-raster">
+                  {cellen.map((d) => {
+                    const iso = isoDate(d);
+                    if (d.getMonth() !== eerste.getMonth()) return <span className="ag-dag buiten" key={iso} />;
 
-            <div className="ag-raster">
-              {cellen.map((d) => {
-                const iso = isoDate(d);
-                if (d.getMonth() !== eerste.getMonth())
-                  return <span className="ag-dag buiten" key={iso} />;
+                    const isStart = iso === start;
+                    const isEind = iso === eind;
+                    const inReeks = Boolean(start && eind && iso > start && iso < eind);
+                    const periode = terugDagen.get(iso);
 
-                const isStart = iso === start;
-                const isEind = iso === eind;
-                const inReeks = Boolean(
-                  start && eind && iso > start && iso < eind,
-                );
-                const periode = terugDagen.get(iso);
-
-                /*
-                  Een terugbrengdag kiest de periode; elke andere vrije werkdag wordt
-                  de nieuwe afhaaldag. Zo hoeft de klant geen modus te kennen: hij
-                  klikt wanneer hij komt, en dan wanneer hij terugbrengt.
-                */
-                if (periode) {
-                  return (
-                    <button
-                      type="button"
-                      key={iso}
-                      className={`ag-dag retour${isEind ? " eind" : ""}${inReeks ? " reeks" : ""}`}
-                      aria-pressed={isEind}
-                      aria-label={`Terugbrengen op ${d.getDate()} ${MAANDEN[d.getMonth()]}: ${label(periode)}`}
-                      onClick={() => onDays(periode)}
-                    >
-                      <span className="n">{d.getDate()}</span>
-                      {isEind && <span className="p">terug</span>}
-                    </button>
-                  );
-                }
-
-                const reden =
-                  minDatum && iso < min
-                    ? "Wij zetten uw toestellen minstens 24 uur op voorhand klaar"
-                    : !isPickupDay(d)
-                      ? "Het magazijn is in het weekend gesloten"
-                      : vol.has(iso)
-                        ? "Op deze dag is uw selectie niet vrij"
-                        : null;
-
-                return (
-                  <button
-                    type="button"
-                    key={iso}
-                    className={`ag-dag${isStart ? " start" : ""}${inReeks ? " reeks" : ""}${reden ? " uit" : ""}${
-                      vol.has(iso) && isPickupDay(d) ? " vol" : ""
-                    }`}
-                    disabled={Boolean(reden)}
-                    title={
-                      reden ??
-                      `Afhalen op ${d.getDate()} ${MAANDEN[d.getMonth()]}`
+                    /*
+                      In de stap "terugbrengen" kiest een terugbrengdag de
+                      periode. Een dag tussen twee terugbrengdagen staat uit:
+                      hem tot nieuwe afhaaldag maken zou verrassen. Een dag
+                      vóór de afhaling mag wel, dan schuift de afhaling op.
+                    */
+                    if (modus === "eind" && periode) {
+                      return (
+                        <button
+                          type="button"
+                          key={iso}
+                          className={`ag-dag retour${isEind ? " eind" : ""}${inReeks ? " reeks" : ""}`}
+                          aria-pressed={isEind}
+                          aria-label={`Terugbrengen op ${d.getDate()} ${MAANDEN[d.getMonth()]}: ${label(periode)}`}
+                          onClick={() => onDays(periode)}
+                        >
+                          {d.getDate()}
+                        </button>
+                      );
                     }
-                    aria-pressed={isStart}
-                    onClick={() => onStart(iso)}
-                  >
-                    <span className="n">{d.getDate()}</span>
-                    {isStart && <span className="p">afhalen</span>}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        ))}
-      </div>
 
-      <div className="ag-legende">
-        <span>
-          <i className="ag-stip start" /> Afhalen
-        </span>
-        <span>
-          <i className="ag-stip retour" /> Mogelijke terugbrengdag
-        </span>
-        <span>
-          <i className="ag-stip vol" /> Niet vrij
-        </span>
-      </div>
+                    const reden =
+                      minDatum && iso < min
+                        ? "Wij zetten uw toestellen minstens 24 uur op voorhand klaar"
+                        : !isPickupDay(d)
+                          ? "Het magazijn is in het weekend gesloten"
+                          : vol.has(iso)
+                            ? "Op deze dag is uw selectie niet vrij"
+                            : modus === "eind" && start && iso > start
+                              ? "Terugbrengen kan alleen na hele weken"
+                              : null;
+                    const uit = Boolean(reden);
+
+                    return (
+                      <button
+                        type="button"
+                        key={iso}
+                        className={`ag-dag${isStart ? " start" : ""}${isEind ? " eind" : ""}${inReeks ? " reeks" : ""}${
+                          uit ? " uit" : ""
+                        }${vol.has(iso) && isPickupDay(d) ? " vol" : ""}`}
+                        disabled={uit}
+                        title={reden ?? `Afhalen op ${d.getDate()} ${MAANDEN[d.getMonth()]}`}
+                        aria-pressed={isStart}
+                        onClick={() => {
+                          onStart(iso);
+                          setModus("eind");
+                        }}
+                      >
+                        {d.getDate()}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="ag-voet">
+            <span>
+              {startDatum && eindDatum
+                ? `${kort(startDatum)} – ${kort(eindDatum)} · ${label(days)}`
+                : "Kies uw afhaaldatum"}
+            </span>
+            <button type="button" className="ag-wis" onClick={() => setModus("start")}>
+              Andere afhaaldatum
+            </button>
+            <button type="button" className="btn ag-klaar" onClick={() => setOpen(false)}>
+              Klaar
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
+
+function KalenderIcoon() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+      <rect x="3" y="5" width="18" height="16" rx="3" stroke="currentColor" strokeWidth="1.7" />
+      <path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+    </svg>
+  );
+}
 
 export default AfhaalAgenda;

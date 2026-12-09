@@ -42,8 +42,9 @@ const wagen = () =>
 
 beforeEach(verseOpslag);
 
-/** De agenda toont twee maanden; ligt de dag verder, blader dan door. */
+/** Open het datumvenster bij "Terugbrengdatum"; ligt de dag verder dan twee maanden, blader door. */
 function zoekTerugbrengdag(periode: RegExp): HTMLElement {
+  if (!screen.queryByRole("dialog", { name: /huurperiode/i })) fireEvent.click(screen.getByRole("button", { name: /terugbrengdatum/i }));
   for (let i = 0; i < 3; i++) {
     const knop = screen
       .queryAllByRole("button", { name: /^terugbrengen op/i })
@@ -133,9 +134,9 @@ describe("de winkelwagen", () => {
   it("stelt toestellen voor die bij de wagen passen", () => {
     toon("/verhuur/afhalen?d=ttk170%3A1&days=14");
     fireEvent.click(screen.getAllByRole("link", { name: /naar winkelwagen/i })[0]);
-    expect(screen.getByText(/vaak samen gehuurd/i)).toBeTruthy();
+    expect(screen.getByText(/handig erbij/i)).toBeTruthy();
     const voor = Object.keys(wagen().qty ?? {}).length;
-    fireEvent.click(screen.getAllByRole("button", { name: /toevoegen$/i })[0]);
+    fireEvent.click(screen.getAllByRole("button", { name: / toevoegen$/i })[0]);
     expect(Object.keys(wagen().qty ?? {}).filter((k) => (wagen().qty ?? {})[k] > 0).length).toBe(voor + 1);
   });
 
