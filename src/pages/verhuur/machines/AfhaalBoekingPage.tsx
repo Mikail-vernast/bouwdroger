@@ -8,7 +8,7 @@ import V3Footer from "@/components/home-v3/V3Footer";
 import BoekingBetaalformulier from "@/components/verhuur/BoekingBetaalformulier";
 import { CheckIcon, PinIcon } from "@/components/home-v3/icons";
 import { AfhaalHero } from "@/components/afhalen/delen";
-import { AFHAAL, BETAAL_KEY as STORAGE_KEY, euro } from "@/components/afhalen/afhaal";
+import { AFHAAL, BETAAL_KEY as STORAGE_KEY, euro, inclBtw, wagenTransport, wijzeTekst } from "@/components/afhalen/afhaal";
 import { PICKUP_PERIODS, PICKUP_SLOTS } from "@/data/afhalen";
 import { SEO } from "@/data/seo";
 import {
@@ -36,8 +36,11 @@ import "@/styles/verhuur-betaling.css";
  * beschikbaarheidscontrole, dezelfde `api/afhaal-checkout.ts`, hetzelfde
  * Stripe-formulier — maar in drie stappen na elkaar in plaats van één lange
  * pagina. De toestellen en de periode komen uit de winkelwagen; hier staat
- * bewust geen productkeuze meer. Geen werfadres, geen projectvragen en geen
- * transport: dit is afhalen.
+ * bewust geen productkeuze meer.
+ *
+ * Sinds "Machines huren" (12-2026) zijn er twee funnels: afhalen vraagt een
+ * tijdsblok, leveren een leveradres. De transportprijs volgt die postcode en
+ * wordt server-side opnieuw berekend (`losseLevering`).
  */
 
 const longDate = (d: Date) =>
@@ -73,7 +76,6 @@ interface Missing {
 }
 
 type Stap = "afhalen" | "gegevens" | "betaling";
-const STAP_INDEX: Record<Stap, number> = { afhalen: 2, gegevens: 3, betaling: 4 };
 
 const AfhaalBoekingPage = () => {
   const navigate = useNavigate();
@@ -92,8 +94,15 @@ const AfhaalBoekingPage = () => {
   const [gemount, setGemount] = useState(false);
   useEffect(() => setGemount(true), []);
   useEffect(() => {
-    if (gemount && summary.units === 0) navigate(AFHAAL.wagen, { replace: true });
-  }, [gemount, summary.units, navigate]);
+    if (gemount && (summary.units === 0 || !wagen.wijze)) navigate(AFHAAL.wagen, { replace: true });
+  }, [gemount, summary.units, wagen.wijze, navigate]);
+
+  const leveren = wagen.wijze === "leveren";
+  const woord = wijzeTekst(wagen.wijze);
+  const [street, setStreet] = useState("");
+  const [city, setCity] = useState("");
+  const lever = wagenTransport(wagen.wijze, wagen.land, wagen.postcode);
+  const transport = leveren && lever && lever.transport !== null ? lever.transport : 0;
 
   const [customerType, setCustomerType] = useState<"part" | "pro">("part");
   const [name, setName] = useState("");
@@ -135,9 +144,9 @@ const AfhaalBoekingPage = () => {
   const dateBlocked = Boolean(date) && blocked.includes(date);
   const suggestion = dateBlocked ? firstFreeDate(date, blocked, horizonDays) : null;
 
-  const totals = useMemo(() => pickupTotals(summary.net, payment), [summary.net, payment]);
-  const onlineGross = pickupTotals(summary.net, "online").gross;
-  const fullGross = pickupTotals(summary.net, "afhaling").gross;
+  const totals = useMemo(() => pickupTotals(summary.net, payment, transport), [summary.net, payment, transport]);
+  const onlineGross = pickupTotals(summary.net, "online", transport).gross;
+  const fullGross = pickupTotals(summary.net, "afhaling", transport).gross;
   const savings = Math.round((fullGross - onlineGross) * 100) / 100;
 
   const periode = useMemo(() => {
@@ -152,14 +161,21 @@ const AfhaalBoekingPage = () => {
   const periodeLabel = PICKUP_PERIODS.find(([d]) => d === days)?.[1] ?? `${days} dagen`;
 
   const missingAfhalen: Missing[] = [];
-  if (!date) missingAfhalen.push({ field: "aDate", text: "Kies een afhaaldatum." });
+  if (!date) missingAfhalen.push({ field: "aDate", text: `Kies een ${woord.start.toLowerCase()}.` });
+  if (leveren) {
+    if (!street.trim()) missingAfhalen.push({ field: "lStraat", text: "Vul straat en huisnummer in." });
+    if (!lever?.zone) missingAfhalen.push({ field: "lPostcode", text: "Vul een geldige postcode in." });
+    else if (lever.transport === null)
+      missingAfhalen.push({ field: "lPostcode", text: "Voor deze postcode maken we een prijs op maat: bel 03 689 90 65." });
+    if (!city.trim()) missingAfhalen.push({ field: "lGemeente", text: "Vul de gemeente in." });
+  }
   if (dateBlocked) missingAfhalen.push({ field: "aDate", text: "Op die datum zijn deze toestellen niet vrij." });
 
   const missingGegevens: Missing[] = [];
   if (!name.trim()) missingGegevens.push({ field: "cNaam", text: "Vul uw naam in." });
   if (!isValidPhone(phone)) missingGegevens.push({ field: "cTel", text: "Vul een geldig telefoonnummer in." });
   if (!isValidEmail(mail)) missingGegevens.push({ field: "cMail", text: "Vul een geldig e-mailadres in." });
-  if (!address.trim()) missingGegevens.push({ field: "cAdres", text: "Vul uw facturatieadres in." });
+  if (!leveren && !address.trim()) missingGegevens.push({ field: "cAdres", text: "Vul uw facturatieadres in." });
   if (customerType === "pro" && !company.trim()) missingGegevens.push({ field: "cFirma", text: "Vul uw bedrijfsnaam in." });
   if (customerType === "pro" && !vat.trim()) missingGegevens.push({ field: "cBtw", text: "Vul uw btw-nummer in." });
 
@@ -228,14 +244,19 @@ const AfhaalBoekingPage = () => {
       name: name.trim(),
       phone,
       email: mail,
-      address: address.trim(),
+      // Bij een levering is het leveradres ook het facturatieadres, tenzij de
+      // klant er een opmerking over maakt.
+      address: leveren ? `${street.trim()}, ${wagen.postcode.trim()} ${city.trim()}` : address.trim(),
+      ...(leveren
+        ? { street: street.trim(), postcode: wagen.postcode.trim(), city: city.trim(), land: wagen.land }
+        : {}),
       company_name: company.trim(),
       vat_number: vat.trim(),
       notes: note.trim(),
     };
     // De betaalwijze zit mee in de vingerafdruk: wie wisselt, krijgt een
     // nieuwe sessie met het juiste bedrag in plaats van de vorige.
-    const fingerprint = bookingFingerprint({ ...order, payment });
+    const fingerprint = bookingFingerprint({ ...order, payment, wijze: wagen.wijze });
 
     // Niets gewijzigd: terug naar het formulier dat er al staat, geen tweede hold.
     if (session?.clientSecret && session.fingerprint === fingerprint && stripeJs) {
@@ -254,6 +275,7 @@ const AfhaalBoekingPage = () => {
         body: JSON.stringify({
           data: order,
           payment,
+          wijze: wagen.wijze,
           previousSessionId: session?.id,
           herkomst: herkomstVoorCheckout(),
         }),
@@ -296,8 +318,12 @@ const AfhaalBoekingPage = () => {
     <div className="v3c as">
       <PageMeta {...SEO.verhuurAfhalenBoeking} />
       <V3Header darkUntil=".as-hero" />
-      <AfhaalHero compact stap={STAP_INDEX[stap]} chip="Zelf afhalen · Aartselaar" titel="Uw afhaalreservatie">
-        <p className="sub">Geen werfadres, geen transport: u kiest een moment, wij zetten alles klaar.</p>
+      <AfhaalHero compact titel={leveren ? "Uw levering" : "Uw afhaalreservatie"}>
+        <p className="sub">
+          {leveren
+            ? "Wij brengen uw machines en halen ze na de huurperiode weer op."
+            : "U kiest een moment, wij zetten alles klaar in Aartselaar."}
+        </p>
       </AfhaalHero>
 
       <main className="page">
@@ -307,10 +333,11 @@ const AfhaalBoekingPage = () => {
             <div>
               {stap === "afhalen" && (
                 <section className="blk">
-                  <h2>Hoe laat komt u uw toestellen halen?</h2>
+                  <h2>{leveren ? "Waar leveren we?" : "Hoe laat komt u uw toestellen halen?"}</h2>
                   <p className="bs">
-                    De dagen koos u in de winkelwagen. Wij zetten uw bestelling klaar in het gekozen
-                    tijdsblok.
+                    {leveren
+                      ? "De dagen koos u in de winkelwagen. Wij nemen vooraf contact op om het levermoment af te spreken."
+                      : "De dagen koos u in de winkelwagen. Wij zetten uw bestelling klaar in het gekozen tijdsblok."}
                   </p>
                   {checkingDates && <p className="hint">Beschikbaarheid nakijken…</p>}
                   {dateBlocked && (
@@ -335,42 +362,95 @@ const AfhaalBoekingPage = () => {
 
                   <div className="terug">
                     <div>
-                      <small>Afhalen</small>
+                      <small>{woord.startKort}</small>
                       <b>{periode ? longDate(periode.start) : ""}</b> ·{" "}
                       <Link to={AFHAAL.wagen}>wijzig</Link>
                     </div>
                     <div>
-                      <small>Terugbrengen · {periodeLabel}</small>
+                      <small>
+                        {woord.eindKort} · {periodeLabel}
+                      </small>
                       <b>{periode ? longDate(periode.end) : ""}</b>
                     </div>
                   </div>
 
-                  <div className="fld" style={{ marginTop: 18 }}>
-                    <label id="slotLabel">Tijdsblok</label>
-                    <div className="slots" role="group" aria-labelledby="slotLabel">
-                      {PICKUP_SLOTS.map((option) => (
-                        <button
-                          key={option}
-                          type="button"
-                          aria-pressed={slot === option}
-                          onClick={() => zet({ slot: option })}
-                        >
-                          {option}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
+                  {leveren ? (
+                    <>
+                      <div className="frow" style={{ marginTop: 18 }}>
+                        <div className="fld">
+                          <label htmlFor="lStraat">Straat en huisnummer</label>
+                          <input id="lStraat" type="text" autoComplete="address-line1" placeholder="Kerkstraat 12" value={street} aria-invalid={fout("lStraat")} onChange={(e) => setStreet(e.target.value)} />
+                        </div>
+                        <div className="fld">
+                          <label htmlFor="lPostcode">Postcode</label>
+                          <input id="lPostcode" type="text" inputMode="numeric" autoComplete="postal-code" value={wagen.postcode} aria-invalid={fout("lPostcode")} onChange={(e) => zet({ postcode: e.target.value })} />
+                        </div>
+                      </div>
+                      <div className="frow">
+                        <div className="fld">
+                          <label htmlFor="lGemeente">Gemeente</label>
+                          <input id="lGemeente" type="text" autoComplete="address-level2" value={city} aria-invalid={fout("lGemeente")} onChange={(e) => setCity(e.target.value)} />
+                        </div>
+                        <div className="fld">
+                          <label htmlFor="lLand">Land</label>
+                          <select id="lLand" value={wagen.land} onChange={(e) => zet({ land: e.target.value === "NL" ? "NL" : "BE" })}>
+                            <option value="BE">België</option>
+                            <option value="NL">Nederland</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div className="adres">
+                        <PinIcon size={17} />
+                        <span>
+                          {lever?.zone && lever.transport !== null ? (
+                            <>
+                              <b>Levering en ophaling: {euro(inclBtw(lever.transport))} incl. btw</b>
+                              <br />
+                              {lever.zone.postcode} ligt {lever.zone.zone.band} van ons magazijn.
+                            </>
+                          ) : lever?.zone ? (
+                            <>
+                              <b>Transport op maat</b>
+                              <br />
+                              {lever.zone.postcode} ligt {lever.zone.zone.band} van ons magazijn. Bel 03 689 90 65.
+                            </>
+                          ) : (
+                            <b>Vul de postcode in; die bepaalt de transportprijs.</b>
+                          )}
+                        </span>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <div className="fld" style={{ marginTop: 18 }}>
+                        <label id="slotLabel">Tijdsblok</label>
+                        <div className="slots" role="group" aria-labelledby="slotLabel">
+                          {PICKUP_SLOTS.map((option) => (
+                            <button
+                              key={option}
+                              type="button"
+                              aria-pressed={slot === option}
+                              onClick={() => zet({ slot: option })}
+                            >
+                              {option}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
 
-                  <div className="adres">
-                    <PinIcon size={17} />
-                    <span>
-                      <b>Vernast-afhaalpunt</b>
-                      <br />
-                      Boomsesteenweg 12, Unit 11 · 2630 Aartselaar
-                      <br />
-                      Open op weekdagen van 7:30 tot 17:00.
-                    </span>
-                  </div>
+                      <div className="adres">
+                        <PinIcon size={17} />
+                        <span>
+                          <b>Vernast-afhaalpunt</b>
+                          <br />
+                          Boomsesteenweg 12, Unit 11 · 2630 Aartselaar
+                          <br />
+                          Open op weekdagen van 7:30 tot 17:00.
+                        </span>
+                      </div>
+
+                    </>
+                  )}
 
                   {showMissing && missingAfhalen.length > 0 && (
                     <ul className="miss">
@@ -394,8 +474,9 @@ const AfhaalBoekingPage = () => {
                 <section className="blk">
                   <h2>Uw gegevens</h2>
                   <p className="bs">
-                    Op naam van wie zetten we de reservatie en de factuur? Uw adres hebben we enkel
-                    voor de facturatie nodig.
+                    {leveren
+                      ? "Op naam van wie zetten we de bestelling en de factuur? Wij bellen dit nummer voor de levering."
+                      : "Op naam van wie zetten we de reservatie en de factuur? Uw adres hebben we enkel voor de facturatie nodig."}
                   </p>
                   <div className="seg" role="group" aria-label="Klanttype">
                     <button type="button" aria-pressed={customerType === "part"} onClick={() => setCustomerType("part")}>
@@ -420,10 +501,12 @@ const AfhaalBoekingPage = () => {
                       <label htmlFor="cMail">E-mail</label>
                       <input id="cMail" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} placeholder="naam@voorbeeld.be" value={mail} aria-invalid={fout("cMail")} onChange={(e) => setMail(maskEmail(e.target.value))} />
                     </div>
-                    <div className="fld">
-                      <label htmlFor="cAdres">Facturatieadres</label>
-                      <input id="cAdres" type="text" autoComplete="street-address" placeholder="Straat, nr, gemeente" value={address} aria-invalid={fout("cAdres")} onChange={(e) => setAddress(e.target.value)} />
-                    </div>
+                    {!leveren && (
+                      <div className="fld">
+                        <label htmlFor="cAdres">Facturatieadres</label>
+                        <input id="cAdres" type="text" autoComplete="street-address" placeholder="Straat, nr, gemeente" value={address} aria-invalid={fout("cAdres")} onChange={(e) => setAddress(e.target.value)} />
+                      </div>
+                    )}
                   </div>
                   {customerType === "pro" && (
                     <div className="frow">
@@ -451,7 +534,7 @@ const AfhaalBoekingPage = () => {
                   )}
                   <div className="nav">
                     <button className="btn ghost" type="button" onClick={() => setStap("afhalen")}>
-                      ← Afhaalmoment
+                      ← {leveren ? "Leveradres" : "Afhaalmoment"}
                     </button>
                     <button className="btn" type="button" onClick={() => verder("betaling")}>
                       Naar overzicht &amp; betaling →
@@ -466,8 +549,16 @@ const AfhaalBoekingPage = () => {
                   <p className="bs">Controleer uw reservatie en kies hoe u betaalt.</p>
                   <div className="recap">
                     <div>
-                      <small>Afhalen</small>
-                      {periode ? longDate(periode.start) : ""}, {slot}
+                      <small>{woord.startKort}</small>
+                      {periode ? longDate(periode.start) : ""}
+                      {leveren ? (
+                        <>
+                          <br />
+                          {street}, {wagen.postcode} {city}
+                        </>
+                      ) : (
+                        `, ${slot}`
+                      )}
                       <br />
                       <button type="button" className="lnk" onClick={() => setStap("afhalen")}>
                         Wijzig
@@ -497,8 +588,8 @@ const AfhaalBoekingPage = () => {
                     <button type="button" className="payopt" aria-pressed={payment === "afhaling"} onClick={() => setPayment("afhaling")}>
                       <b>Reserveren met {euro(DEPOSIT_GROSS)}</b>
                       <span>
-                        U zet uw reservatie vast met {euro(DEPOSIT_GROSS)}. Het saldo betaalt u bij de
-                        afhaling via QR-code: Bancontact, kaart of Apple Pay.
+                        U zet uw reservatie vast met {euro(DEPOSIT_GROSS)}. Het saldo betaalt u bij de{" "}
+                        {woord.saldoMoment} via QR-code: Bancontact, kaart of Apple Pay.
                       </span>
                       <span className="amt">{euro(Math.min(DEPOSIT_GROSS, fullGross))} nu</span>
                       <span>Totaal {euro(fullGross)}</span>
@@ -534,14 +625,14 @@ const AfhaalBoekingPage = () => {
 
               {stap === "betaling" && payOpen && (
                 <section className="blk">
-                  <h2>Betaal uw afhaalreservatie</h2>
+                  <h2>{leveren ? "Betaal uw bestelling" : "Betaal uw afhaalreservatie"}</h2>
                   <p className="bs">
                     U betaalt <b>{euro(totals.payableGross)}</b>. De betaling loopt beveiligd via
                     Stripe, wij zien uw kaartgegevens nooit.
                     {totals.balance > 0 && (
                       <>
                         {" "}
-                        Het saldo van <b>{euro(totals.balance)}</b> rekent u af bij de afhaling.
+                        Het saldo van <b>{euro(totals.balance)}</b> rekent u af bij de {woord.saldoMoment}.
                       </>
                     )}
                   </p>
@@ -562,8 +653,16 @@ const AfhaalBoekingPage = () => {
                   <p className="paynote">
                     <CheckIcon size={13} />
                     <span>
-                      Uw toestellen liggen klaar op <b>{periode ? longDate(periode.start) : ""}</b> tussen{" "}
-                      <b>{slot}</b> zodra de betaling bevestigd is.
+                      {leveren ? (
+                        <>
+                          Wij leveren op <b>{periode ? longDate(periode.start) : ""}</b> zodra de betaling bevestigd is.
+                        </>
+                      ) : (
+                        <>
+                          Uw toestellen liggen klaar op <b>{periode ? longDate(periode.start) : ""}</b> tussen{" "}
+                          <b>{slot}</b> zodra de betaling bevestigd is.
+                        </>
+                      )}
                     </span>
                   </p>
                   {error && <p className="perr">{error}</p>}
@@ -574,8 +673,8 @@ const AfhaalBoekingPage = () => {
               )}
             </div>
 
-            <aside className="ovz" aria-label="Uw afhaalreservatie">
-              <h2>Uw afhaalreservatie</h2>
+            <aside className="ovz" aria-label="Uw bestelling">
+              <h2>{leveren ? "Uw bestelling" : "Uw afhaalreservatie"}</h2>
               {summary.lines.length > 0 && (
                 <div className="thumbs">
                   {summary.lines.map((line) => (
@@ -600,7 +699,7 @@ const AfhaalBoekingPage = () => {
               </div>
               {periode && (
                 <div className="row">
-                  <span>Afhalen → terug</span>
+                  <span>{leveren ? "Levering → ophaling" : "Afhalen → terug"}</span>
                   <b>
                     {periode.start.toLocaleDateString("nl-BE", { day: "numeric", month: "short" })} →{" "}
                     {periode.end.toLocaleDateString("nl-BE", { day: "numeric", month: "short" })}
@@ -611,6 +710,12 @@ const AfhaalBoekingPage = () => {
                 <div className="row ok">
                   <span>Langhuurkorting ({Math.round(langhuurKorting(days) * 100)}%)</span>
                   <b>− {euro(summary.longStay)}</b>
+                </div>
+              )}
+              {leveren && transport > 0 && (
+                <div className="row">
+                  <span>Levering en ophaling</span>
+                  <b>{euro(transport)}</b>
                 </div>
               )}
               {totals.discount > 0 && (
@@ -629,7 +734,7 @@ const AfhaalBoekingPage = () => {
               </div>
               {totals.balance > 0 && (
                 <div className="row">
-                  <span>Nu te betalen · saldo bij afhaling</span>
+                  <span>Nu te betalen · saldo bij {woord.saldoMoment}</span>
                   <b>
                     {euro(totals.payableGross)} · {euro(totals.balance)}
                   </b>

@@ -31,6 +31,11 @@ export interface AfhaalAgendaProps {
   blocked: string[];
   onStart: (iso: string) => void;
   onDays: (days: number) => void;
+  /**
+   * Afhalen of leveren: dezelfde agenda, andere woorden. Bij een levering
+   * brengen wij en halen wij op; "terugbrengen" klopt daar niet.
+   */
+  leveren?: boolean;
 }
 
 const DAGEN = ["ma", "di", "wo", "do", "vr", "za", "zo"];
@@ -58,7 +63,7 @@ const kort = (d: Date | null) =>
 
 type Modus = "start" | "eind";
 
-const AfhaalAgenda = ({ start, days, min, blocked, onStart, onDays }: AfhaalAgendaProps) => {
+const AfhaalAgenda = ({ start, days, min, blocked, onStart, onDays, leveren = false }: AfhaalAgendaProps) => {
   const startDatum = parse(start);
   const minDatum = parse(min);
   const eindDatum = startDatum ? addDays(startDatum, days) : null;
@@ -134,7 +139,7 @@ const AfhaalAgenda = ({ start, days, min, blocked, onStart, onDays }: AfhaalAgen
     <div className="agenda" ref={wrap}>
       <div className="ag-velden">
         <div className="ag-veld">
-          <span id={`${paneelId}-start`}>Afhaaldatum</span>
+          <span id={`${paneelId}-start`}>{leveren ? "Leverdatum" : "Afhaaldatum"}</span>
           <button
             type="button"
             className={open && modus === "start" ? "actief" : ""}
@@ -148,7 +153,7 @@ const AfhaalAgenda = ({ start, days, min, blocked, onStart, onDays }: AfhaalAgen
           </button>
         </div>
         <div className="ag-veld">
-          <span id={`${paneelId}-eind`}>Terugbrengdatum</span>
+          <span id={`${paneelId}-eind`}>{leveren ? "Ophaaldatum" : "Terugbrengdatum"}</span>
           <button
             type="button"
             className={open && modus === "eind" ? "actief" : ""}
@@ -167,8 +172,12 @@ const AfhaalAgenda = ({ start, days, min, blocked, onStart, onDays }: AfhaalAgen
         <div className="ag-paneel" id={paneelId} role="dialog" aria-label="Kies uw huurperiode">
           <p className="ag-uitleg">
             {modus === "start"
-              ? "Klik de dag waarop u de toestellen afhaalt."
-              : "Klik de dag waarop u terugbrengt. Huren gaat per hele week."}
+              ? leveren
+                ? "Klik de dag waarop wij de machines leveren."
+                : "Klik de dag waarop u de toestellen afhaalt."
+              : leveren
+                ? "Klik de dag waarop wij ze weer ophalen. Huren gaat per hele week."
+                : "Klik de dag waarop u terugbrengt. Huren gaat per hele week."}
           </p>
           <div className="ag-maanden">
             <button
@@ -221,7 +230,7 @@ const AfhaalAgenda = ({ start, days, min, blocked, onStart, onDays }: AfhaalAgen
                           key={iso}
                           className={`ag-dag retour${isEind ? " eind" : ""}${inReeks ? " reeks" : ""}`}
                           aria-pressed={isEind}
-                          aria-label={`Terugbrengen op ${d.getDate()} ${MAANDEN[d.getMonth()]}: ${label(periode)}`}
+                          aria-label={`${leveren ? "Ophalen" : "Terugbrengen"} op ${d.getDate()} ${MAANDEN[d.getMonth()]}: ${label(periode)}`}
                           onClick={() => onDays(periode)}
                         >
                           {d.getDate()}
@@ -233,11 +242,11 @@ const AfhaalAgenda = ({ start, days, min, blocked, onStart, onDays }: AfhaalAgen
                       minDatum && iso < min
                         ? "Wij zetten uw toestellen minstens 24 uur op voorhand klaar"
                         : !isPickupDay(d)
-                          ? "Het magazijn is in het weekend gesloten"
+                          ? leveren ? "In het weekend leveren we niet" : "Het magazijn is in het weekend gesloten"
                           : vol.has(iso)
                             ? "Op deze dag is uw selectie niet vrij"
                             : modus === "eind" && start && iso > start
-                              ? "Terugbrengen kan alleen na hele weken"
+                              ? `${leveren ? "Ophalen" : "Terugbrengen"} kan alleen na hele weken`
                               : null;
                     const uit = Boolean(reden);
 
@@ -249,7 +258,7 @@ const AfhaalAgenda = ({ start, days, min, blocked, onStart, onDays }: AfhaalAgen
                           uit ? " uit" : ""
                         }${vol.has(iso) && isPickupDay(d) ? " vol" : ""}`}
                         disabled={uit}
-                        title={reden ?? `Afhalen op ${d.getDate()} ${MAANDEN[d.getMonth()]}`}
+                        title={reden ?? `${leveren ? "Levering" : "Afhalen"} op ${d.getDate()} ${MAANDEN[d.getMonth()]}`}
                         aria-pressed={isStart}
                         onClick={() => {
                           onStart(iso);
@@ -269,10 +278,12 @@ const AfhaalAgenda = ({ start, days, min, blocked, onStart, onDays }: AfhaalAgen
             <span>
               {startDatum && eindDatum
                 ? `${kort(startDatum)} – ${kort(eindDatum)} · ${label(days)}`
-                : "Kies uw afhaaldatum"}
+                : leveren
+                  ? "Kies uw leverdatum"
+                  : "Kies uw afhaaldatum"}
             </span>
             <button type="button" className="ag-wis" onClick={() => setModus("start")}>
-              Andere afhaaldatum
+              {leveren ? "Andere leverdatum" : "Andere afhaaldatum"}
             </button>
             <button type="button" className="btn ag-klaar" onClick={() => setOpen(false)}>
               Klaar

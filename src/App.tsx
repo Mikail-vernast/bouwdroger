@@ -303,7 +303,7 @@ const NL_ROUTES: RouteRecord[] = [
         }),
       },
       {
-        path: "verhuur/afhalen",
+        path: "verhuur/machines",
         lazy: async () => ({
           Component: (await import("./pages/verhuur/VerhuurAfhalenPage")).default,
         }),
@@ -325,24 +325,24 @@ const NL_ROUTES: RouteRecord[] = [
       /*
         De afhaalwebshop: producten → winkelwagen → boeking → bevestiging. Alle
         drie op noindex (zie `seo.ts`) en zonder regel in `i18n/paden.ts`, dus
-        alleen in het Nederlands; de geïndexeerde ingang blijft /verhuur/afhalen.
+        alleen in het Nederlands; de geïndexeerde ingang blijft /verhuur/machines.
       */
       {
-        path: "verhuur/afhalen/winkelwagen",
+        path: "verhuur/machines/winkelwagen",
         lazy: async () => ({
-          Component: (await import("./pages/verhuur/afhalen/AfhaalWinkelwagenPage")).default,
+          Component: (await import("./pages/verhuur/machines/AfhaalWinkelwagenPage")).default,
         }),
       },
       {
-        path: "verhuur/afhalen/boeking",
+        path: "verhuur/machines/boeking",
         lazy: async () => ({
-          Component: (await import("./pages/verhuur/afhalen/AfhaalBoekingPage")).default,
+          Component: (await import("./pages/verhuur/machines/AfhaalBoekingPage")).default,
         }),
       },
       {
-        path: "verhuur/afhalen/bevestiging",
+        path: "verhuur/machines/bevestiging",
         lazy: async () => ({
-          Component: (await import("./pages/verhuur/afhalen/AfhaalBevestigingPage")).default,
+          Component: (await import("./pages/verhuur/machines/AfhaalBevestigingPage")).default,
         }),
       },
       {

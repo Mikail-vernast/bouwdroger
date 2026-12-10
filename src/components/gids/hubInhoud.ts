@@ -86,7 +86,7 @@ export const SAMENVATTING: Record<string, string> = {
   /* Het gamma */
   "/machines":
     "Elk toestel dat wij verhuren, met zijn ontvochtigingscapaciteit, vermogen en het volume waarvoor het bedoeld is — bouwdrogers, ventilatoren en luchtreinigers.",
-  "/verhuur/afhalen":
+  "/verhuur/machines":
     "Een los toestel zelf ophalen in Aartselaar: wat er beschikbaar is, het afhaaltarief per dag en meteen online uw afhaalmoment vastleggen.",
 
   /* Prijzen & service */
@@ -143,7 +143,7 @@ export const SAMENVATTING_FR: Record<string, string> = {
   /* Het gamma */
   "/machines":
     "Chaque appareil que nous louons, avec sa capacité de déshumidification, sa puissance et le volume auquel il est destiné : déshumidificateurs, ventilateurs et purificateurs d'air.",
-  "/verhuur/afhalen":
+  "/verhuur/machines":
     "Enlever vous-même un appareil à Aartselaar : ce qui est disponible, le tarif d'enlèvement par jour et la réservation immédiate en ligne de votre moment d'enlèvement.",
 
   /* Prijzen & service */
@@ -200,7 +200,7 @@ export const SAMENVATTING_EN: Record<string, string> = {
   /* Het gamma */
   "/machines":
     "Every machine we hire out, with its dehumidifying capacity, power rating and the volume it is meant for: construction dehumidifiers, fans and air purifiers.",
-  "/verhuur/afhalen":
+  "/verhuur/machines":
     "Collecting a single machine yourself in Aartselaar: what is available, the daily collection rate and booking your collection slot online straight away.",
 
   /* Prijzen & service */
@@ -242,7 +242,7 @@ export const VRAAG: Record<string, string> = {
   "/ontschimmeling": "Hoe raak ik van de schimmel af, en blijft ze weg?",
 
   "/machines": "Welke toestellen verhuren jullie?",
-  "/verhuur/afhalen": "Wat kost een los toestel afhalen?",
+  "/verhuur/machines": "Wat kost een los toestel afhalen?",
 
   "/prijzen": "Wat kost een bouwdroger per dag?",
   "/levering": "Wat zit er bij een levering inbegrepen?",
@@ -272,7 +272,7 @@ export const VRAAG_FR: Record<string, string> = {
   "/ontschimmeling": "Comment me débarrasser des moisissures, et qu'elles ne reviennent pas ?",
 
   "/machines": "Quels appareils louez-vous ?",
-  "/verhuur/afhalen": "Combien coûte l'enlèvement d'un appareil ?",
+  "/verhuur/machines": "Combien coûte l'enlèvement d'un appareil ?",
 
   "/prijzen": "Combien coûte un déshumidificateur de chantier par jour ?",
   "/levering": "Qu'est-ce qui est compris dans une livraison ?",
@@ -302,7 +302,7 @@ export const VRAAG_EN: Record<string, string> = {
   "/ontschimmeling": "How do I get rid of mould, and keep it away?",
 
   "/machines": "Which machines do you hire out?",
-  "/verhuur/afhalen": "What does collecting a single machine cost?",
+  "/verhuur/machines": "What does collecting a single machine cost?",
 
   "/prijzen": "What does a construction dehumidifier cost per day?",
   "/levering": "What is included in a delivery?",
@@ -334,7 +334,7 @@ export const PICTOGRAM: Record<string, ComponentType<{ size?: number }>> = {
   "/ontschimmeling": WarnIcon,
 
   "/machines": GammaIcon,
-  "/verhuur/afhalen": DoosIcon,
+  "/verhuur/machines": DoosIcon,
 
   "/prijzen": PrijsIcon,
   "/levering": TruckIcon,

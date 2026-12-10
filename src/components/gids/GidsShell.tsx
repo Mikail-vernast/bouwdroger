@@ -83,7 +83,7 @@ const COPY = {
   nl: {
     kruimelpad: "Kruimelpad",
     bereken: "Bereken uw droogpakket",
-    afhalen: "Losse toestellen afhalen",
+    afhalen: "Losse machines huren",
     faqKick: "Veelgestelde vragen",
     faqTitel: "Kort beantwoord",
   },
@@ -251,7 +251,7 @@ const GidsShell = ({
                 {t.bereken}
                 <Arrow />
               </Link>
-              <Link className="btn btn-ghost" to={lp("/verhuur/afhalen")}>
+              <Link className="btn btn-ghost" to={lp("/verhuur/machines")}>
                 {t.afhalen}
               </Link>
             </div>

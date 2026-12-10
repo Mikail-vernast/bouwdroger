@@ -170,6 +170,12 @@ export function sessionToVernast(
     Zie `api/afhaal-checkout.ts` voor waar deze sleutel gezet wordt.
   */
   const pickup = meta(session, "type") === "afhaal";
+  /*
+    Losse machines die wij leveren: een gewone levering voor de chauffeur, maar
+    zonder pakket. Zonder dit onderscheid stond er een lege pakketnaam en
+    verdween de machinelijst. Zie `api/afhaal-checkout.ts`.
+  */
+  const losseMachines = pickup || meta(session, "type") === "losse_levering";
 
   return {
     source: "stripe",
@@ -188,8 +194,8 @@ export function sessionToVernast(
     city: meta(session, "werf_gemeente"),
     company_name: meta(session, "bedrijf"),
     vat_number: meta(session, "btw_nummer"),
-    package_tier: pickup ? null : meta(session, "pakket"),
-    machine: pickup ? meta(session, "machine") : null,
+    package_tier: losseMachines ? null : meta(session, "pakket"),
+    machine: losseMachines ? meta(session, "machine") : null,
     situatie: pickup ? "afhaling" : null,
     delivery_date: meta(session, "leverdatum"),
     delivery_slot: meta(session, "tijdslot"),

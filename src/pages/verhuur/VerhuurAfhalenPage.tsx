@@ -3,7 +3,8 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import PageMeta from "@/components/PageMeta";
 import V3Header from "@/components/home-v3/V3Header";
 import V3Footer from "@/components/home-v3/V3Footer";
-import { CheckIcon, PinIcon } from "@/components/home-v3/icons";
+import { CheckIcon } from "@/components/home-v3/icons";
+import { WijzeKeuze } from "@/components/afhalen/WijzeKeuze";
 import { AfhaalHero, WagenBalk, WagenIcoon } from "@/components/afhalen/delen";
 import { AFHAAL, euro, inclBtw, pompVraag } from "@/components/afhalen/afhaal";
 import { PICKUP_GROUPS, PICKUP_PRODUCTS } from "@/data/afhalen";
@@ -13,18 +14,25 @@ import { normalizeDays, normalizeSlot, parseSelection, pickupSummary } from "@/l
 import { ONLINE_DISCOUNT } from "@/lib/booking";
 import { breadcrumbSchema, offerCatalogSchema } from "@/lib/schema";
 import { useAfhaalWagen, wagenSelectie } from "@/hooks/useAfhaalWagen";
+import { bewaarVoorkeur, useKlant, useVoorkeur } from "@/i18n/useTaal";
 import "@/styles/v3-content.css";
 import "@/styles/afhaalshop.css";
 
 /**
- * Zelf afhalen — de productenpagina van de afhaalwebshop.
+ * Machines huren — de productenpagina van de webshop voor losse machines.
+ *
+ * Tot 12-2026 heette dit "Bouwdrogers afhalen" op /verhuur/afhalen. Maar de
+ * tweede knop op de homepage is dé ingang voor wie losse machines wil, en die
+ * wil ze net zo goed geleverd krijgen. Dus vraagt deze pagina als eerste:
+ * afhalen of leveren (`WijzeKeuze`). De rest van de webshop volgt die keuze.
+ * Het oude adres verwijst permanent door (vercel.json).
  *
  * Dit was één lange formulierpagina: toestellen, datum, gegevens en betalen
  * onder elkaar, met bovenaan een rode hero die de toestellen onder de vouw
  * duwde. Wie enkel wilde kijken wat een bouwdroger kost, moest eerst langs een
  * formulier scrollen. Nu werkt afhalen als een webshop: deze pagina toont het
- * assortiment, de winkelwagen (`/verhuur/afhalen/winkelwagen`) bepaalt de
- * huurperiode, en pas `/verhuur/afhalen/boeking` vraagt een datum en gegevens.
+ * assortiment, de winkelwagen (`/verhuur/machines/winkelwagen`) bepaalt de
+ * huurperiode, en pas `/verhuur/machines/boeking` vraagt een datum en gegevens.
  *
  * Bewust géén contactgegevens vooraf en géén automatische doorverwijzing na
  * "Toevoegen": wie vergelijkt, wil kunnen blijven kijken.
@@ -46,7 +54,7 @@ const VerhuurAfhalenPage = () => {
 
   /*
     Terug van Stripe op het oude adres: sessies die nog vóór deze webshop
-    gestart zijn, keren met `?session_id` naar /verhuur/afhalen terug. De
+    gestart zijn, keren met `?session_id` naar /verhuur/machines terug. De
     bevestiging staat nu op een eigen route.
   */
   useEffect(() => {
@@ -88,8 +96,20 @@ const VerhuurAfhalenPage = () => {
     () => pickupSummary(parseSelection(wagenSelectie(wagen)), wagen.days),
     [wagen],
   );
+  /*
+    Incl. of excl. btw, naar keuze bovenaan. Dezelfde klantkeuze als
+    "Particulier · Bedrijf" in de header en de schakelaar op de homepage
+    (`useKlant`): één voorkeur voor de hele site, niet een tweede ernaast.
+  */
+  const klant = useKlant();
+  const voorkeur = useVoorkeur();
+  const excl = klant === "bedrijf";
+  const kiesBtw = (k: "particulier" | "bedrijf") =>
+    bewaarVoorkeur({ taal: voorkeur?.taal ?? "nl", land: voorkeur?.land ?? "BE", klant: k });
+  const prijs = (net: number) => (excl ? net : inclBtw(net));
+  const btwLabel = excl ? "Exclusief btw" : "Inclusief btw";
   const perDag = useMemo(
-    () => inclBtw(summary.lines.reduce((sum, l) => sum + l.product.day * l.qty, 0)),
+    () => summary.lines.reduce((sum, l) => sum + l.product.day * l.qty, 0),
     [summary.lines],
   );
 
@@ -101,52 +121,55 @@ const VerhuurAfhalenPage = () => {
         {...SEO.verhuurAfhalen}
         jsonLd={[
           offerCatalogSchema(
-            "Afhaaltarieven losse toestellen, Aartselaar",
+            "Huurprijzen losse machines, afhalen of leveren",
             PICKUP_PRODUCTS.map((product) => ({
               name: product.name,
               description: product.sub,
-              path: "/verhuur/afhalen",
+              path: "/verhuur/machines",
               pricePerDay: product.day,
             })),
           ),
           breadcrumbSchema([
             { name: "Home", path: "/" },
-            { name: "Toestellen", path: "/verhuur/afhalen" },
+            { name: "Machines huren", path: "/verhuur/machines" },
           ]),
         ]}
       />
       <V3Header darkUntil=".as-hero" />
 
-      <AfhaalHero chip="Zelf afhalen · Aartselaar" titel="Bouwdrogers huren & zelf afhalen">
-        <p className="sub">Kies uw toestellen en huurperiode. Wij zetten alles voor u klaar.</p>
-        {/*
-          Over afhalen, niet over levering. "Geen transportkosten" stond hier
-          eerst, maar wie zelf afhaalt verwacht ook niets anders.
-        */}
+      <AfhaalHero titel="Machines huren">
+        <p className="sub">
+          Losse bouwdrogers, ventilatoren en kachels per week. Zelf afhalen in Aartselaar of laten
+          leveren.
+        </p>
         <ul className="usps">
           <li>
             <CheckIcon size={15} /> Klaar vanaf de volgende werkdag
           </li>
           <li>
-            <CheckIcon size={15} /> Afhaalpunt vlak bij de A12
+            <CheckIcon size={15} /> Afhalen of leveren
           </li>
           <li>
-            <CheckIcon size={15} /> Uitleg bij het afhalen
+            <CheckIcon size={15} /> Langhuurkorting vanaf vier weken
           </li>
           <li>
             <CheckIcon size={15} /> {Math.round(ONLINE_DISCOUNT * 100)}% korting bij online betalen
           </li>
         </ul>
-        <div className="afhaalpunt">
-          <PinIcon size={20} />
-          <span>
-            <b>Zelf afhalen</b>
-            <small>Vernast-afhaalpunt, Aartselaar · weekdagen 7:30–17:00</small>
-          </span>
-        </div>
       </AfhaalHero>
 
       <div className="wrap">
+        <WijzeKeuze />
+
+        <div className="cats-rij">
+        <div className="btw-knop" role="group" aria-label="Prijzen tonen">
+          <button type="button" aria-pressed={!excl} onClick={() => kiesBtw("particulier")}>
+            Incl. btw
+          </button>
+          <button type="button" aria-pressed={excl} onClick={() => kiesBtw("bedrijf")}>
+            Excl. btw
+          </button>
+        </div>
         <div className="cats" role="group" aria-label="Filter op categorie">
           {[ALLES, ...PICKUP_GROUPS].map((groep) => (
             <button
@@ -163,6 +186,8 @@ const VerhuurAfhalenPage = () => {
               </span>
             </button>
           ))}
+        </div>
+
         </div>
 
         <div className="shop">
@@ -198,20 +223,20 @@ const VerhuurAfhalenPage = () => {
                         </span>
                       ))}
                     </div>
-                    <dl className="prijzen" aria-label={`Huurprijs ${product.short}, incl. btw`}>
+                    <dl className="prijzen" aria-label={`Huurprijs ${product.short}, ${excl ? "excl." : "incl."} btw`}>
                       <div>
                         <dt>Dag</dt>
-                        <dd>{euro(inclBtw(product.day))}</dd>
+                        <dd>{euro(prijs(product.day))}</dd>
                       </div>
                       <div>
                         <dt>Week</dt>
-                        <dd>{euro(inclBtw(pickupSummary([{ product, qty: 1 }], 7).net))}</dd>
+                        <dd>{euro(prijs(pickupSummary([{ product, qty: 1 }], 7).net))}</dd>
                       </div>
                       <div>
                         {/* Vier weken: daar begint de langhuurkorting, en die
                             zit al in dit bedrag. */}
                         <dt>Maand</dt>
-                        <dd>{euro(inclBtw(pickupSummary([{ product, qty: 1 }], 28).net))}</dd>
+                        <dd>{euro(prijs(pickupSummary([{ product, qty: 1 }], 28).net))}</dd>
                       </div>
                     </dl>
                     <div className="ft">
@@ -265,7 +290,7 @@ const VerhuurAfhalenPage = () => {
                       <img src={line.product.image} alt="" loading="lazy" />
                       <span>
                         <b>{line.product.short}</b>
-                        <small>{euro(inclBtw(line.product.day))} / dag</small>
+                        <small>{euro(prijs(line.product.day))} / dag</small>
                       </span>
                       <span>{line.qty}×</span>
                     </li>
@@ -274,9 +299,9 @@ const VerhuurAfhalenPage = () => {
                 <div className="tot">
                   <span>
                     {summary.units} toestel{summary.units === 1 ? "" : "len"}
-                    <small>Inclusief btw</small>
+                    <small>{btwLabel}</small>
                   </span>
-                  <b>{euro(perDag)} / dag</b>
+                  <b>{euro(prijs(perDag))} / dag</b>
                 </div>
               </>
             )}
@@ -294,9 +319,14 @@ const VerhuurAfhalenPage = () => {
 
         <section className="info" aria-label="Praktisch">
           <div>
-            <h2>Waar haalt u af?</h2>
+            <h2>Zelf afhalen?</h2>
             Vernast Bouwdrogers, Boomsesteenweg 12, Unit 11, 2630 Aartselaar. Vlak bij de A12, met
             parking voor de deur. U krijgt bij afhaling korte uitleg over plaatsing en gebruik.
+          </div>
+          <div>
+            <h2>Laten leveren?</h2>
+            Wij brengen de machines op de dag die u kiest en halen ze na de huurperiode weer op. De
+            transportprijs hangt af van uw postcode en staat in de winkelwagen.
           </div>
           <div>
             <h2>Wanneer?</h2>
@@ -311,7 +341,7 @@ const VerhuurAfhalenPage = () => {
         </section>
       </div>
 
-      <WagenBalk units={summary.units} perDag={perDag} />
+      <WagenBalk units={summary.units} perDag={prijs(perDag)} btwLabel={btwLabel} />
       <V3Footer />
     </div>
   );

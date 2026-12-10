@@ -98,12 +98,20 @@ Daardoor zijn er ook twee wegen naar een bestelling: `/verhuur/boeking` → `api
 `/booking`- en `/afhalen`-pagina's die via `api/order.ts` gaan (order zonder online
 betaling). Verander je iets aan de prijs- of orderlogica, controleer dan beide.
 
-### Afhalen is een webshop
+### Machines huren is een webshop: afhalen of leveren
 
-`/verhuur/afhalen` toont het assortiment, `/verhuur/afhalen/winkelwagen` de aantallen en
-huurperiode, `/verhuur/afhalen/boeking` afhaalmoment, gegevens en betaling, en
-`/verhuur/afhalen/bevestiging` is de `return_url` van `api/afhaal-checkout.ts`. Vóór de
+`/verhuur/machines` (tot 12-2026 `/verhuur/afhalen`, dat permanent doorverwijst) toont
+het assortiment en vraagt als eerste: zelf afhalen of laten leveren (`WijzeKeuze`).
+`/verhuur/machines/winkelwagen` toont aantallen, huurperiode en transport,
+`/verhuur/machines/boeking` afhaalmoment of leveradres, gegevens en betaling, en
+`/verhuur/machines/bevestiging` is de `return_url` van `api/afhaal-checkout.ts`. Vóór de
 winkelwagen wordt niets gevraagd: geen contactgegevens, geen calculator.
+
+Leveren kost `LOSSE_LEVERING_BASIS` plus het zonetarief van de postcode (`losseLevering`
+in `src/lib/afhalen.ts`): de zonetarieven dekken enkel de meerkost boven de thuiszone, en
+bij losse machines zit die thuiszone niet in de huur. De online korting gaat niet over
+het transport. Een losse levering heeft `metadata.type = "losse_levering"`, een afhaling
+`"afhaal"`; `sessionToVernast` zet bij beide de machines in plaats van een pakketnaam.
 
 De winkelwagen staat in `localStorage` (`src/hooks/useAfhaalWagen.ts`) en gaat altijd door
 `parseSelection` — wat erin staat is een voorkeur, de server rekent opnieuw. Links met
@@ -111,12 +119,10 @@ De winkelwagen staat in `localStorage` (`src/hooks/useAfhaalWagen.ts`) en gaat a
 uit de URL gehaald. De pagina's dragen `className="v3c as"`: `.v3c` voor de opmaak van
 `V3Header`, `.as` (`src/styles/afhaalshop.css`) voor de rest. Een huurperiode is altijd een
 hele week uit `PICKUP_PERIODS`; een vrij aantal dagen valt server-side terug op één week.
+Incl./excl. btw volgt de sitebrede klantkeuze (`useKlant`), niet een eigen instelling.
 
-De webshop is voorlopig **alleen Nederlands**. `/fr/location/enlevement` en
-`/en/rental/collection` laden via `handle.perTaal` nog de vorige, vertaalde afhaalpagina
-(`VerhuurAfhalenVertaaldPage.tsx`); `api/afhaal-checkout.ts` stuurt een Nederlandse betaler
-daarom terug naar `/verhuur/afhalen/bevestiging` en een Franse of Engelse naar de vertaalde
-pagina. Wie de webshop vertaalt, haalt die oude pagina en dat onderscheid weg.
+De webshop is alleen Nederlands: FR/EN krijgen via `handle.perTaal` nog de vorige
+afhaalpagina (`VerhuurAfhalenVertaaldPage`) op hun bestaande adressen.
 
 ### SEO-metadata staat op één plek
 

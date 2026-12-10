@@ -57,7 +57,7 @@ const nl = {
   gammaNote: (lp: Lp): ReactNode => (
     <>
       <b>Losse toestellen haalt u af in Aartselaar</b>, tegen lagere afhaalprijzen, via de{" "}
-      <Link to={lp("/verhuur/afhalen")}>afhaal-checkout</Link>. Leveren, plaatsen en afstellen doen
+      <Link to={lp("/verhuur/machines")}>afhaal-checkout</Link>. Leveren, plaatsen en afstellen doen
       wij enkel per pakket: alleen dan kunnen we de <Link to={lp("/drooggarantie")}>drooggarantie</Link>{" "}
       waarmaken. De <Link to={lp("/verhuur/simulator")}>Calculator</Link> stelt dat pakket samen.
     </>
@@ -284,7 +284,7 @@ const fr: typeof nl = {
   gammaNote: (lp: Lp): ReactNode => (
     <>
       <b>Les appareils seuls s'enlèvent à Aartselaar</b>, à des prix d'enlèvement plus bas, via la{" "}
-      <Link to={lp("/verhuur/afhalen")}>réservation pour enlèvement</Link>. Livrer, placer et régler,
+      <Link to={lp("/verhuur/machines")}>réservation pour enlèvement</Link>. Livrer, placer et régler,
       nous le faisons uniquement par pack : ce n'est qu'ainsi que nous pouvons tenir la{" "}
       <Link to={lp("/drooggarantie")}>garantie de séchage</Link>. Le{" "}
       <Link to={lp("/verhuur/simulator")}>calculateur</Link> compose ce pack.
@@ -513,7 +513,7 @@ const en: typeof nl = {
   gammaNote: (lp: Lp): ReactNode => (
     <>
       <b>Individual machines are collected from Aartselaar</b>, at lower collection prices, via the{" "}
-      <Link to={lp("/verhuur/afhalen")}>collection checkout</Link>. We only deliver, install and
+      <Link to={lp("/verhuur/machines")}>collection checkout</Link>. We only deliver, install and
       set up as part of a package: that is the only way we can honour the{" "}
       <Link to={lp("/drooggarantie")}>drying guarantee</Link>. The{" "}
       <Link to={lp("/verhuur/simulator")}>Calculator</Link> puts that package together.

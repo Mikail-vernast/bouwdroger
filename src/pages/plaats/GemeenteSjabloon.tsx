@@ -753,7 +753,7 @@ const GemeenteSjabloon = ({ gemeente, beeld }: Props) => {
                 <br />
                 {g.levering.uren}
               </p>
-              <Link className="btn" to={lp("/verhuur/afhalen")} style={{ marginTop: "22px" }}>
+              <Link className="btn" to={lp("/verhuur/machines")} style={{ marginTop: "22px" }}>
                 {g.levering.afhalen}
                 <ArrowRightIcon />
               </Link>

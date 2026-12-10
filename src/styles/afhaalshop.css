@@ -1,5 +1,5 @@
 /* ============================================================
-   Afhaalwebshop — /verhuur/afhalen, /winkelwagen, /boeking, /bevestiging
+   Afhaalwebshop — /verhuur/machines, /winkelwagen, /boeking, /bevestiging
 
    Eigen scope `.as`, met dezelfde tokens als de verhuurfunnel (`.vh-pick`),
    zodat de webshop naast de boekingsflow als één site oogt. De wortel draagt
@@ -78,6 +78,43 @@
 }
 .as .cats button[aria-pressed="true"] { background: var(--txt); border-color: var(--txt); color: #fff; }
 .as .cats button span { opacity: 0.55; margin-left: 6px; font-weight: 500; }
+
+/* ---------- btw-schakelaar naast de categorieën ---------- */
+.as .cats-rij { display: flex; align-items: flex-start; gap: 16px; margin-top: 28px; }
+.as .cats-rij .cats { margin-top: 0; flex: 1; min-width: 0; order: 1; }
+.as .btw-knop {
+  order: 2; flex: none; display: inline-flex; background: #fff; border: 1px solid var(--line-2);
+  border-radius: 99px; padding: 3px; margin-top: 4px;
+}
+.as .btw-knop button {
+  border: 0; background: transparent; color: var(--txt-mid); font-weight: 700; font-size: 13px;
+  padding: 8px 14px; border-radius: 99px; cursor: pointer; white-space: nowrap;
+}
+.as .btw-knop button[aria-pressed="true"] { background: var(--txt); color: #fff; }
+
+/* ---------- eerste vraag: afhalen of leveren ---------- */
+.as .wijze { margin-top: 32px; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 22px; }
+.as .wijze h2 { font-size: 20px; font-weight: 800; margin-bottom: 14px; }
+.as .wijze-opties { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.as .wijze-opties button {
+  text-align: left; border: 1.5px solid var(--line-2); background: #fff; border-radius: 16px;
+  padding: 16px 18px; cursor: pointer; display: grid; gap: 4px; color: var(--txt);
+}
+.as .wijze-opties button b { font-size: 16px; }
+.as .wijze-opties button span { font-size: 13.5px; color: var(--txt-mid); line-height: 1.4; }
+.as .wijze-opties button[aria-pressed="true"] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); background: #fff7f8; }
+.as .wijze-pc { margin-top: 16px; display: grid; gap: 8px; }
+.as .wijze-pc label { font-size: 13px; font-weight: 700; }
+.as .wijze-pc-rij { display: flex; gap: 8px; max-width: 360px; }
+.as .wijze-pc select, .as .wijze-pc input {
+  font: inherit; font-size: 15px; padding: 11px 14px; border: 1.5px solid var(--line-2); border-radius: 12px; background: #fff;
+}
+.as .wijze-pc input { flex: 1; min-width: 0; }
+.as .wijze-prijs { font-size: 14px; color: var(--txt-mid); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.as .wijze-prijs b { color: var(--txt); }
+.as .wijze-prijs svg { color: var(--red); }
+.as .wijze.compact { margin: 0 0 18px; padding: 0; border: 0; background: none; }
+.as .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------- productraster ---------- */
 .as .shop { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start; padding-bottom: 72px; }
@@ -181,7 +218,7 @@
 .as .bar .btn { padding: 13px 22px; }
 
 /* ---------- informatieblok onder de shop ---------- */
-.as .info { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding-bottom: 80px; }
+.as .info { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; padding-bottom: 80px; }
 .as .info > div { background: #fff; border-radius: 22px; padding: 22px; border: 1px solid var(--line); font-size: 14px; line-height: 1.55; color: var(--txt-mid); }
 .as .info h2 { font-size: 16px; color: var(--txt); margin-bottom: 8px; font-weight: 800; }
 
@@ -342,6 +379,9 @@
 }
 @media (max-width: 640px) {
   .as .wrap { padding: 0 16px; }
+  .as .wijze-opties { grid-template-columns: 1fr; }
+  .as .cats-rij { flex-direction: column; gap: 0; }
+  .as .btw-knop { order: 0; margin-bottom: 8px; }
   .as .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
   .as .card .bd { padding: 12px; gap: 8px; }
   .as .card h3 { font-size: 15px; }

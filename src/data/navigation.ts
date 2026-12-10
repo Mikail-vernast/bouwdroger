@@ -225,7 +225,7 @@ export const KIEZEN: NavLinkItem[] = [
  */
 export const GAMMA: NavLinkItem[] = [
   { label: "Ons volledige gamma", path: "/machines" },
-  { label: "Losse toestellen afhalen", path: "/verhuur/afhalen" },
+  { label: "Losse machines huren", path: "/verhuur/machines" },
   ...TOEBEHOREN_LINKS,
 ];
 
@@ -402,7 +402,7 @@ export const LABEL_FR: Record<string, string> = {
   "Droogsimulator voor uw woning": "Simulateur de séchage pour votre logement",
   "Droogsimulator bij waterschade": "Simulateur de séchage dégâts des eaux",
   "Ons volledige gamma": "Toute notre gamme",
-  "Losse toestellen afhalen": "Appareils à enlever",
+  "Losse machines huren": "Appareils à enlever",
   /* Bedrijf */
   "Over Vernast": "À propos de Vernast",
   Realisaties: "Réalisations",
@@ -524,7 +524,7 @@ export const LABEL_EN: Record<string, string> = {
   "Droogsimulator voor uw woning": "Drying simulator for your home",
   "Droogsimulator bij waterschade": "Water damage drying simulator",
   "Ons volledige gamma": "Our full range",
-  "Losse toestellen afhalen": "Collect individual units",
+  "Losse machines huren": "Collect individual units",
   /* Bedrijf */
   "Over Vernast": "About Vernast",
   Realisaties: "Projects",

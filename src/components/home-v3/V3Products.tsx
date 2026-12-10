@@ -702,7 +702,7 @@ const V3Products = () => {
             <InfoIcon />
             <span>
               {t.pnote((tekst) => (
-                <Link to={lp("/verhuur/afhalen")} style={{ color: "var(--red)", fontWeight: 700 }}>
+                <Link to={lp("/verhuur/machines")} style={{ color: "var(--red)", fontWeight: 700 }}>
                   {tekst}
                 </Link>
               ))}

@@ -47,14 +47,22 @@ export function WagenIcoon({ size = 18 }: { size?: number }) {
  * Verschijnt pas zodra er iets in de wagen ligt: een lege balk neemt enkel
  * schermruimte in. Op desktop staat de mini-winkelwagen rechts (zie CSS).
  */
-export function WagenBalk({ units, perDag }: { units: number; perDag: number }) {
+export function WagenBalk({
+  units,
+  perDag,
+  btwLabel = "Inclusief btw",
+}: {
+  units: number;
+  perDag: number;
+  btwLabel?: string;
+}) {
   return (
     <div className={`bar${units > 0 ? " on" : ""}`} aria-hidden={units === 0}>
       <div>
         <b>
           {units} toestel{units === 1 ? "" : "len"} · {euro(perDag)} / dag
         </b>
-        <small>Inclusief btw</small>
+        <small>{btwLabel}</small>
       </div>
       <Link className="btn" to={AFHAAL.wagen} tabIndex={units === 0 ? -1 : undefined}>
         <WagenIcoon /> Winkelwagen

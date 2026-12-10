@@ -19,6 +19,7 @@ import {
   type PickupProduct,
 } from "../data/afhalen.js";
 import { DEPOSIT_GROSS, ONLINE_DISCOUNT } from "./booking.js";
+import { transportTarief, zoneVoor, type Leverzone } from "./levering.js";
 import { addDays, isoDate, type DeviceLine } from "./verhuur.js";
 
 /** Btw-tarief op verhuur in België; gelijk aan `booking.ts`. */
@@ -219,9 +220,11 @@ export interface PickupTotals {
  * goedkoper dan het voorschot, dan betaalt de klant gewoon het volledige bedrag
  * — een saldo dat negatief staat kan de saldopagina niet innen.
  */
-export function pickupTotals(netBeforeDiscount: number, payment: PickupPayment): PickupTotals {
+export function pickupTotals(netBeforeDiscount: number, payment: PickupPayment, transport = 0): PickupTotals {
+  // De korting gaat niet over het transport, net als bij een pakket
+  // (`onlineKorting` in booking.ts): rijden kost hetzelfde, hoe er ook betaald wordt.
   const discount = payment === "online" ? round(netBeforeDiscount * ONLINE_DISCOUNT) : 0;
-  const net = round(netBeforeDiscount - discount);
+  const net = round(netBeforeDiscount - discount + transport);
   const vat = round(net * VAT_RATE);
   const gross = round(net + vat);
   const payableGross = payment === "online" ? gross : Math.min(DEPOSIT_GROSS, gross);
@@ -266,4 +269,44 @@ export function pickupCounts(lines: PickupLine[]): {
 /** "2× TTK 170 S + 1× TTV 4500" — voor de werklijst en de bevestigingsmail. */
 export function pickupLabel(lines: PickupLine[]): string {
   return lines.map((l) => `${l.qty}× ${l.product.short}`).join(" + ");
+}
+
+/**
+ * Hoe de klant aan zijn machines komt. De webshop heette eerst "afhalen" en
+ * kende alleen het magazijn; sinds 12-2026 heet hij "Machines huren" en vraagt
+ * hij dit als eerste. `""` = nog niet gekozen.
+ */
+export type Wijze = "afhalen" | "leveren";
+
+export function normalizeWijze(raw: unknown): Wijze {
+  return raw === "leveren" ? "leveren" : "afhalen";
+}
+
+/**
+ * Wat het rijden kost om losse machines te leveren én na de huur op te halen,
+ * in de thuiszone (tot 50 km), excl. btw.
+ *
+ * De zonetarieven in `data/levering.ts` dekken alleen wat een rit méér kost dan
+ * de thuiszone, want bij een pakket zit die € 146 al in de huurprijs (zie de
+ * berekening bovenaan dat bestand). Een losse machine draagt hem niet: daar is
+ * de huur enkel de dagprijs. Zonder deze basis zou één droger tot 50 km gratis
+ * heen en terug gereden worden.
+ */
+export const LOSSE_LEVERING_BASIS = 146;
+
+export interface LosseLevering {
+  zone: Leverzone | null;
+  /** Transport excl. btw; `null` = geen vast tarief (onbekende postcode of boven 200 km). */
+  transport: number | null;
+}
+
+/**
+ * Transport voor losse machines naar deze postcode: de basis plus het
+ * zonetarief. Browser en `api/afhaal-checkout.ts` rekenen allebei hiermee.
+ */
+export function losseLevering(land: unknown, postcode: unknown): LosseLevering {
+  const zone = zoneVoor(land, postcode);
+  if (!zone) return { zone: null, transport: null };
+  const tarief = transportTarief(zone.zone);
+  return { zone, transport: tarief === null ? null : round(LOSSE_LEVERING_BASIS + tarief) };
 }

@@ -45,7 +45,7 @@ import "@/styles/verhuur-betaling.css";
  * `/en/rental/collection`).
  *
  * Tot de afhaalwebshop was dit ook de Nederlandse pagina. Die webshop
- * (`VerhuurAfhalenPage` en `pages/verhuur/afhalen/`) is voorlopig alleen
+ * (`VerhuurAfhalenPage` en `pages/verhuur/machines/`) is voorlopig alleen
  * Nederlands; tot hij vertaald is, houden Franstalige en Engelstalige
  * bezoekers deze pagina, die wél volledig in hun taal staat. Zie `perTaal` bij
  * de route in `App.tsx`. Verdwijnt zodra de webshop vertaald is.
@@ -524,13 +524,13 @@ const VerhuurAfhalenVertaaldPage = () => {
             PICKUP_PRODUCTS.map((product) => afhaalProductInTaal(product, taal)).map((product) => ({
               name: product.name,
               description: product.sub,
-              path: lp("/verhuur/afhalen"),
+              path: lp("/verhuur/machines"),
               pricePerDay: product.day,
             }))
           ),
           breadcrumbSchema([
             { name: t.kruimelHome, path: lp("/") },
-            { name: t.kruimelToestellen, path: lp("/verhuur/afhalen") },
+            { name: t.kruimelToestellen, path: lp("/verhuur/machines") },
           ]),
         ]}
       />

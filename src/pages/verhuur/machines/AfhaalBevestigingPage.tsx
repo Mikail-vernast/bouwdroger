@@ -27,6 +27,8 @@ const AfhaalBevestigingPage = () => {
   const [searchParams] = useSearchParams();
   const { leeg } = useAfhaalWagen();
   const sessionId = searchParams.get("session_id");
+  // De checkout zet de wijze mee in de return_url; de wagen is na betaling leeg.
+  const leveren = searchParams.get("wijze") === "leveren";
   const [reference, setReference] = useState<string | null>(null);
   const [balanceDue, setBalanceDue] = useState(0);
   const [error, setError] = useState<string | null>(null);
@@ -68,7 +70,7 @@ const AfhaalBevestigingPage = () => {
     <div className="v3c as">
       <PageMeta {...SEO.verhuurAfhalenBevestiging} />
       <V3Header darkUntil=".as-hero" />
-      <AfhaalHero compact chip="Zelf afhalen · Aartselaar" titel="Uw afhaalreservatie" />
+      <AfhaalHero compact titel={leveren ? "Uw bestelling" : "Uw afhaalreservatie"} />
       <main className="page">
         <div className="wrap">
           <div className="done">
@@ -82,14 +84,14 @@ const AfhaalBevestigingPage = () => {
                 <div className="ic">
                   <CheckIcon size={30} />
                 </div>
-                <h2>Uw afhaalreservatie staat vast</h2>
+                <h2>{leveren ? "Uw levering staat vast" : "Uw afhaalreservatie staat vast"}</h2>
                 <p>
                   Bedankt. U ontvangt zo een bevestiging per e-mail met alle details.
                   {balanceDue > 0 && (
                     <>
                       {" "}
-                      Het saldo van <b>{euro(balanceDue)}</b> betaalt u bij de afhaling via onze
-                      QR-code.
+                      Het saldo van <b>{euro(balanceDue)}</b> betaalt u bij de{" "}
+                      {leveren ? "levering" : "afhaling"} via onze QR-code.
                     </>
                   )}
                 </p>
@@ -97,6 +99,16 @@ const AfhaalBevestigingPage = () => {
                   <span>Reservatienummer</span>
                   <b>{reference}</b>
                 </div>
+                {leveren ? (
+                  <div className="blk instr">
+                    <h2>Zo verloopt de levering</h2>
+                    <ol>
+                      <li>Wij nemen vooraf contact op om het levermoment af te spreken.</li>
+                      <li>De chauffeur zet de machines af op het leveradres; vermeld uw reservatienummer.</li>
+                      <li>Na de huurperiode halen wij ze op dezelfde plek weer op.</li>
+                    </ol>
+                  </div>
+                ) : (
                 <div className="blk instr">
                   <h2>Afhaalinstructies</h2>
                   <ol>
@@ -109,6 +121,7 @@ const AfhaalBevestigingPage = () => {
                     <li>Breng de toestellen proper terug op de terugbrengdatum, op een weekdag tussen 7:30 en 17:00.</li>
                   </ol>
                 </div>
+                )}
               </>
             ) : (
               <>

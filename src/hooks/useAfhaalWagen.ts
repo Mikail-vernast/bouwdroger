@@ -25,12 +25,26 @@ export interface AfhaalWagen {
   slot: string;
   /** Opmerking die al klaarstaat, bv. de condenspomp van de toebehorenfiche. */
   note: string;
+  /** Afhalen of leveren; `""` tot de bezoeker kiest. Dat is de eerste vraag. */
+  wijze: "" | "afhalen" | "leveren";
+  /** Postcode en land van het leveradres, voor de transportprijs in de wagen. */
+  postcode: string;
+  land: "BE" | "NL";
 }
 
 const KEY = "vernast-afhaalwagen";
 
 /** Twee weken: de periode die de meeste afhalers nemen, en die het ontwerp toont. */
-const LEEG: AfhaalWagen = { qty: {}, days: 14, date: "", slot: normalizeSlot(""), note: "" };
+const LEEG: AfhaalWagen = {
+  qty: {},
+  days: 14,
+  date: "",
+  slot: normalizeSlot(""),
+  note: "",
+  wijze: "",
+  postcode: "",
+  land: "BE",
+};
 
 function zuiver(raw: Partial<AfhaalWagen> | null | undefined): AfhaalWagen {
   if (!raw || typeof raw !== "object") return LEEG;
@@ -43,6 +57,9 @@ function zuiver(raw: Partial<AfhaalWagen> | null | undefined): AfhaalWagen {
     date: typeof raw.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw.date) ? raw.date : "",
     slot: normalizeSlot(raw.slot),
     note: typeof raw.note === "string" ? raw.note.slice(0, 500) : "",
+    wijze: raw.wijze === "afhalen" || raw.wijze === "leveren" ? raw.wijze : "",
+    postcode: typeof raw.postcode === "string" ? raw.postcode.slice(0, 10) : "",
+    land: raw.land === "NL" ? "NL" : "BE",
   };
 }
 

@@ -177,7 +177,7 @@ const ToebehorenCondenspompPage = () => {
                   <span className="tb-k">{t.afhaalK}</span>
                   <b>{t.afhaalTitel}</b>
                   <p>{t.afhaalTekst(prijs)}</p>
-                  <Link className="btn btn-out" to={lp("/verhuur/afhalen?pomp=1")}>
+                  <Link className="btn btn-out" to={lp("/verhuur/machines?pomp=1")}>
                     {t.afhaalCta}
                     <ArrowRightIcon size={14} strokeWidth={2.4} />
                   </Link>

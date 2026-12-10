@@ -18,7 +18,7 @@ describe("VerhuurAfhalenPage", () => {
       <HelmetProvider>
         <MemoryRouter
           initialEntries={[
-            "/verhuur/afhalen?d=ttk170%3A2Cttv4500%3A1&days=7&date=2026-08-12&slot=08%3A00+-+10%3A00",
+            "/verhuur/machines?d=ttk170%3A2Cttv4500%3A1&days=7&date=2026-08-12&slot=08%3A00+-+10%3A00",
           ]}
         >
           <VerhuurAfhalenPage />

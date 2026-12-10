@@ -111,19 +111,19 @@ describe("de fiche van de condenspomp", () => {
     const container = toon(<ToebehorenCondenspompPage />);
     const paden = [...container.querySelectorAll("a[href]")].map((a) => a.getAttribute("href"));
     expect(paden).toContain("/verhuur/simulator");
-    expect(paden).toContain("/verhuur/afhalen?pomp=1");
+    expect(paden).toContain("/verhuur/machines?pomp=1");
   });
 });
 
 describe("de pomp meevragen op de vertaalde afhaalpagina", () => {
   it("zet de vraag als opmerking klaar op de afhaalpagina", () => {
-    toon(<VerhuurAfhalenVertaaldPage />, "/verhuur/afhalen?pomp=1");
+    toon(<VerhuurAfhalenVertaaldPage />, "/verhuur/machines?pomp=1");
     const opmerking = screen.getByLabelText(/opmerking/i) as HTMLInputElement;
     expect(opmerking.value).toMatch(/condenspomp/i);
   });
 
   it("laat het veld leeg zonder die vraag", () => {
-    toon(<VerhuurAfhalenVertaaldPage />, "/verhuur/afhalen");
+    toon(<VerhuurAfhalenVertaaldPage />, "/verhuur/machines");
     const opmerking = screen.getByLabelText(/opmerking/i) as HTMLInputElement;
     expect(opmerking.value).toBe("");
   });
@@ -154,12 +154,12 @@ describe("de pomp meevragen in de afhaalwebshop", () => {
   beforeEach(verseOpslag);
 
   it("zet de vraag als opmerking klaar in de winkelwagen", () => {
-    toon(<VerhuurAfhalenPage />, "/verhuur/afhalen?pomp=1");
+    toon(<VerhuurAfhalenPage />, "/verhuur/machines?pomp=1");
     expect(wagen().note).toMatch(/condenspomp/i);
   });
 
   it("laat de opmerking leeg zonder die vraag", () => {
-    toon(<VerhuurAfhalenPage />, "/verhuur/afhalen");
+    toon(<VerhuurAfhalenPage />, "/verhuur/machines");
     expect(wagen().note ?? "").toBe("");
   });
 });

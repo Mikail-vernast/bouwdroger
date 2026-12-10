@@ -59,7 +59,7 @@ const COPY = {
       "Bouwdroger huren als compleet pakket op maat van uw woning. Eén vaste prijs, levering en installatie inbegrepen. Het risico ligt bij ons, niet bij u.",
     introKort: "Bouwdroger huren als compleet pakket. Eén vaste prijs, het risico ligt bij ons.",
     cta: "Bereken uw bouwdroging",
-    afhalen: "Bouwdrogers afhalen",
+    afhalen: "Machines huren",
     alt: "Het Vernast-team met het volledige toestellengamma",
   },
   fr: {
@@ -151,7 +151,7 @@ const V3Hero = () => {
             witte ernaast blijft de eerste. `btn-dark` bestaat al in
             home-v3.css, inclusief hover naar puur zwart.
           */}
-          <Link className="btn btn-dark" to={lp("/verhuur/afhalen")}>
+          <Link className="btn btn-dark" to={lp("/verhuur/machines")}>
             {t.afhalen}
           </Link>
         </div>

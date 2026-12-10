@@ -1,4 +1,4 @@
-import { VAT_RATE } from "@/lib/afhalen";
+import { losseLevering, VAT_RATE } from "@/lib/afhalen";
 
 /**
  * Wat de pagina's van de afhaalwebshop delen dat geen component is: paden,
@@ -19,10 +19,10 @@ export const euro = (n: number) =>
 export const inclBtw = (net: number) => Math.round(net * (1 + VAT_RATE) * 100) / 100;
 
 export const AFHAAL = {
-  shop: "/verhuur/afhalen",
-  wagen: "/verhuur/afhalen/winkelwagen",
-  boeking: "/verhuur/afhalen/boeking",
-  bevestiging: "/verhuur/afhalen/bevestiging",
+  shop: "/verhuur/machines",
+  wagen: "/verhuur/machines/winkelwagen",
+  boeking: "/verhuur/machines/boeking",
+  bevestiging: "/verhuur/machines/bevestiging",
 } as const;
 
 /**
@@ -48,4 +48,23 @@ export function pompVraag(raw: string | null): string {
   return aantal === 1
     ? "Graag een condenspomp bij dit toestel."
     : `Graag ${aantal} condenspompen bij deze toestellen.`;
+}
+
+/**
+ * De woorden die per wijze verschillen. Eén plek, zodat winkelwagen, boeking
+ * en bevestiging niet elk hun eigen "terugbrengen" of "ophalen" kiezen.
+ */
+export function wijzeTekst(wijze: "" | "afhalen" | "leveren") {
+  return wijze === "leveren"
+    ? { start: "Leverdatum", eind: "Ophaaldatum", startKort: "Levering", eindKort: "Ophaling", saldoMoment: "levering" }
+    : { start: "Afhaaldatum", eind: "Terugbrengdatum", startKort: "Afhalen", eindKort: "Terugbrengen", saldoMoment: "afhaling" };
+}
+
+/**
+ * Transport voor de wagen: `undefined` zolang er geen postcode is, `null` als
+ * er geen vast tarief bestaat. Weergave; de server rekent het opnieuw.
+ */
+export function wagenTransport(wijze: string, land: string, postcode: string) {
+  if (wijze !== "leveren" || !postcode.trim()) return undefined;
+  return losseLevering(land, postcode);
 }

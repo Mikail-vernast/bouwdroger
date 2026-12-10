@@ -203,6 +203,15 @@ export interface AfhaalOrder {
   company: string;
   vatNumber: string;
   notes: string;
+  /**
+   * Het leveradres, enkel bij "leveren". `address` blijft het facturatieadres
+   * zoals bij een afhaling; bij een levering vult de pagina daar hetzelfde in.
+   */
+  street: string;
+  postcode: string;
+  city: string;
+  /** `BE` of `NL`; al de rest wordt `BE`, de zone controleert de postcode. */
+  land: "BE" | "NL";
 }
 
 function text(value: unknown, max: number): string {
@@ -272,6 +281,10 @@ export function afhaalOrder(data: Row): AfhaalOrder {
     company: text(data.company_name, 200),
     vatNumber: text(data.vat_number, 40),
     notes: text(data.notes, 2000),
+    street: text(data.street, 150),
+    postcode: text(data.postcode, 10),
+    city: text(data.city, 100),
+    land: data.land === "NL" ? "NL" : "BE",
   };
 }
 

@@ -251,7 +251,7 @@ export const AFHALEN_COPY = {
         <>
           Laat uw gewenste afhaaldatum en de toestellen weten, dan bevestigen wij uw tijdslot. U
           krijgt binnen één werkdag antwoord. Liever meteen zelf boeken?{" "}
-          <a href={lp("/verhuur/afhalen")}>Bekijk de beschikbaarheid online</a>.
+          <a href={lp("/verhuur/machines")}>Bekijk de beschikbaarheid online</a>.
         </>
       ),
       klaar: "Bedankt! Wij bevestigen uw afhaalmoment binnen één werkdag.",
@@ -437,7 +437,7 @@ export const AFHALEN_COPY = {
         <>
           Indiquez la date d'enlèvement souhaitée et les appareils, et nous confirmons votre créneau. Vous
           recevez une réponse dans un délai d'un jour ouvrable. Vous préférez réserver vous-même tout de suite ?{" "}
-          <a href={lp("/verhuur/afhalen")}>Consultez les disponibilités en ligne</a>.
+          <a href={lp("/verhuur/machines")}>Consultez les disponibilités en ligne</a>.
         </>
       ),
       klaar: "Merci ! Nous confirmons votre moment d'enlèvement dans un délai d'un jour ouvrable.",
@@ -628,7 +628,7 @@ export const AFHALEN_COPY = {
         <>
           Let us know your preferred collection date and the machines, and we will confirm your time
           slot. You will receive a reply within one working day. Rather book yourself straight away?{" "}
-          <a href={lp("/verhuur/afhalen")}>Check availability online</a>.
+          <a href={lp("/verhuur/machines")}>Check availability online</a>.
         </>
       ),
       klaar: "Thank you! We will confirm your collection time within one working day.",
