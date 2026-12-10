@@ -101,8 +101,8 @@ betaling). Verander je iets aan de prijs- of orderlogica, controleer dan beide.
 ### Machines huren is een webshop: afhalen of leveren
 
 `/verhuur/machines` (tot 12-2026 `/verhuur/afhalen`, dat permanent doorverwijst) toont
-het assortiment en vraagt als eerste: zelf afhalen of laten leveren (`WijzeKeuze`).
-`/verhuur/machines/winkelwagen` toont aantallen, huurperiode en transport,
+het assortiment, zonder vragen vooraf. `/verhuur/machines/winkelwagen` toont huurperiode,
+aantallen en daarna de keuze zelf afhalen of laten leveren (`WijzeKeuze`) met transport,
 `/verhuur/machines/boeking` afhaalmoment of leveradres, gegevens en betaling, en
 `/verhuur/machines/bevestiging` is de `return_url` van `api/afhaal-checkout.ts`. Vóór de
 winkelwagen wordt niets gevraagd: geen contactgegevens, geen calculator.

@@ -147,9 +147,11 @@ describe("de winkelwagen", () => {
 });
 
 describe("afhalen of leveren", () => {
-  it("vraagt de keuze als eerste op de productenpagina", () => {
-    toon("/verhuur/machines");
-    expect(screen.getByRole("heading", { name: /hoe krijgt u uw machines/i })).toBeTruthy();
+  it("vraagt de keuze pas in de winkelwagen, na de producten", () => {
+    toon("/verhuur/machines?d=ttk170%3A1&days=14");
+    expect(screen.queryByRole("heading", { name: /afhalen of leveren/i })).toBeNull();
+    fireEvent.click(screen.getAllByRole("link", { name: /naar winkelwagen/i })[0]);
+    expect(screen.getByRole("heading", { name: /afhalen of leveren/i })).toBeTruthy();
   });
 
   it("laat pas verder gaan na de keuze", () => {
