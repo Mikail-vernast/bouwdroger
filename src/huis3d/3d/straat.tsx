@@ -1,8 +1,8 @@
 import { Component, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
-import { BufferGeometry, DoubleSide, Float32BufferAttribute, type Mesh, type MeshBasicMaterial, Matrix4, Quaternion, SRGBColorSpace, Texture, TextureLoader, Vector3 } from "three";
+import { BufferGeometry, DoubleSide, Float32BufferAttribute, type Group, type Mesh, type MeshBasicMaterial, Matrix4, Quaternion, SRGBColorSpace, Texture, TextureLoader, Vector3 } from "three";
 import type { Periode } from "../periode";
-import { meld, straatBeelden, type StraatMaat, type StraatWoning } from "./bestanden";
+import { hoekSleutel, meld, straatBeelden, straatHoekEcht, type StraatMaat, type StraatWoning } from "./bestanden";
 import type { Hoek } from "../types";
 import { WONING, type Vak } from "../woning";
 import { muurMinGaten } from "./geo";
@@ -13,8 +13,9 @@ import { muurMinGaten } from "./geo";
   with scanned textures and path-traced light, which a phone cannot run live.
 
   It still lines up with the live house because the simulator camera is
-  orthographic and always looks from the same corner (KIJK). Blender rendered from
-  exactly that direction, so the picture is a flat plane perpendicular to the view:
+  orthographic and looks from a fixed corner (KIJK, or one of the damp simulator's other
+  three: `hoek`). Blender rendered from exactly that direction, so the picture is a flat plane
+  perpendicular to the view:
   under an orthographic camera such a plane maps pixel for pixel onto the screen,
   wherever the camera pans or zooms. Two layers:
 
@@ -68,11 +69,20 @@ interface Props {
   /** De straat staat er in haar eindmaat (of de scherpe lukte niet en de mini blijft). */
   onScherp?: () => void;
   /**
-   * The corner the camera looks from. Only front right was rendered; until the other
-   * corners are, the same picture stands in mirrored: front left mirrors x about the
-   * house, back right mirrors z, back left both (a half turn, no mirror).
+   * The corner the camera looks from. A street rendered from that corner (STRAAT_HOEKEN in
+   * bestanden.ts) stands as it is; otherwise the front-right picture stands in mirrored: front
+   * left mirrors x about the house, back right mirrors z, back left both (a half turn, no
+   * mirror). Mirrored, a semi-detached house's neighbour stood on the wrong side.
    */
   hoek?: Hoek;
+  /**
+   * While the camera turns to another corner: how far it has turned off `hoek` (radians round
+   * the vertical). The picture turns along about its centre, so it stays square to the view and
+   * lies on screen where it was, instead of sliding off sideways as a slanted plane.
+   */
+  draai?: { current: number };
+  /** Set to `hoek`'s key (hoekSleutel) once this corner's picture is on screen. */
+  hoekStaat?: { current: string };
   /**
    * Holes in the ground (the opened cellar's pit, kelder.ts). Then the picture is also laid on
    * the ground itself, at street level and writing depth, so the front garden covers the
@@ -216,14 +226,20 @@ function zetKleur(t: Texture) {
   on screen within seconds on any line. The sharp ones load in the background and
   replace them when they are in; if they fail, the mini street simply stays.
 */
-/** Where a plane of the front-right render goes for another corner, and whether its picture is mirrored. */
-function spiegel(p: Vector3, hoek: Hoek | undefined, w: number, l: number): { pos: Vector3; stand: Quaternion; gespiegeld: boolean } {
+/**
+ * Where a plane of the street picture goes for a corner: the front-right plane mirrored about
+ * the house. That is also exactly where straat.py puts the camera for that corner (HOEK), so a
+ * picture rendered from the corner itself (`echt`) takes the same place and orientation, only
+ * without the mirror.
+ */
+function spiegel(p: Vector3, hoek: Hoek | undefined, w: number, l: number, echt = false): { pos: Vector3; stand: Quaternion; gespiegeld: boolean } {
   const sx = hoek?.zij === "links" ? -1 : 1, sz = hoek?.kant === "achter" ? -1 : 1;
   const m = (v: Vector3) => new Vector3(v.x * sx, v.y, v.z * sz);
   const pos = new Vector3(w / 2 + (p.x - w / 2) * sx, p.y, l / 2 + (p.z - l / 2) * sz);
-  const gespiegeld = sx * sz < 0;
-  // One mirror makes the basis left-handed: flip the right axis back and let scale.x = -1 mirror the picture.
-  const rechts = m(RECHTS).multiplyScalar(gespiegeld ? -1 : 1);
+  const gespiegeld = !echt && sx * sz < 0;
+  // One mirror makes the basis left-handed: flip the right axis back (that is the corner's own
+  // right axis, IsoHouse3D zetAssen) and let scale.x = -1 mirror the picture, if it is mirrored.
+  const rechts = m(RECHTS).multiplyScalar(sx * sz);
   const stand = new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(rechts, m(OP), m(KIJK)));
   return { pos, stand, gespiegeld };
 }
@@ -235,7 +251,7 @@ function spiegel(p: Vector3, hoek: Hoek | undefined, w: number, l: number): { po
  * failed picture still throws to StraatVangnet.
  */
 export default function Straat3D(props: Props) {
-  const urls = straatBeelden(props.woning, props.w, "mini", props.lagen, props.periode);
+  const urls = straatBeelden(props.woning, props.w, "mini", props.lagen, props.periode, 0, props.hoek);
   const sleutel = urls.join("|");
   const [mini, setMini] = useState<{ sleutel: string; tex: [Texture, Texture] } | null>(null);
   const [fout, setFout] = useState<unknown>(null);
@@ -254,10 +270,16 @@ export default function Straat3D(props: Props) {
   useEffect(() => () => mini?.tex.forEach((t) => t.dispose()), [mini]);
   if (fout) throw fout;
   if (!mini || mini.sleutel !== sleutel) return null;
+  // Another corner with a render of its own is another picture: StraatBeeld mounts afresh for
+  // it (null above while it loads), so its sharp pair and cut street start over.
   return <StraatBeeld {...props} mini={mini.tex} />;
 }
 
-function StraatBeeld({ woning, w, l, lagen, periode, doel, open, snede = 0, plafond = snede + 1.5, vloer = snede - 1.1, zicht = HEEL, orde = 0, onKlaar, onScherp, hoek, gaten, mini, doorsnede = 0, doorsnedeNodig = false }: Props & { mini: [Texture, Texture] }) {
+function StraatBeeld({ woning, w, l, lagen, periode, doel, open, snede = 0, plafond = snede + 1.5, vloer = snede - 1.1, zicht = HEEL, orde = 0, onKlaar, onScherp, hoek, draai, hoekStaat, gaten, mini, doorsnede: doorsnedeVraag = 0, doorsnedeNodig = false }: Props & { mini: [Texture, Texture] }) {
+  const echt = straatHoekEcht(woning, w, periode, hoek);
+  // The cut street is rendered from front right only: mirrored over a corner's own render, its
+  // neighbours would jump sides as the house opens. There the whole street stays.
+  const doorsnede = echt ? 0 : doorsnedeVraag;
   const [scherp, setScherp] = useState<[Texture, Texture] | null>(null);
   const klaar = useRef(onKlaar);
   klaar.current = onKlaar;
@@ -274,7 +296,7 @@ function StraatBeeld({ woning, w, l, lagen, periode, doel, open, snede = 0, plaf
     let weg = false;
     // allSettled, geen all: lukt er maar één van de twee, dan moet die ene toch vrijgegeven
     // worden (achter op 2800 px is ~22 MB GPU-geheugen); met Promise.all bleef ze hangen.
-    Promise.allSettled(straatBeelden(woning, w, doel, lagen, periode).map(laadScherp)).then((r) => {
+    Promise.allSettled(straatBeelden(woning, w, doel, lagen, periode, 0, hoek).map(laadScherp)).then((r) => {
       const t = r.flatMap((x) => (x.status === "fulfilled" ? [x.value] : []));
       if (weg || t.length < 2) {
         t.forEach((x) => x.dispose());
@@ -298,7 +320,12 @@ function StraatBeeld({ woning, w, l, lagen, periode, doel, open, snede = 0, plaf
     return () => {
       weg = true;
     };
-  }, [mini, woning, w, lagen, periode, doel, invalidate, gl]);
+  }, [mini, woning, w, lagen, periode, doel, invalidate, gl]); // eslint-disable-line react-hooks/exhaustive-deps -- hoek: a corner that changes the picture remounts this (Straat3D)
+
+  useEffect(() => {
+    if (hoekStaat) hoekStaat.current = hoekSleutel(hoek);
+    invalidate();
+  }, [hoekStaat, hoek, invalidate]);
 
   // Free the sharp pair when the width changes or the street unmounts.
   useEffect(() => () => scherp?.forEach((t) => t.dispose()), [scherp]);
@@ -334,8 +361,13 @@ function StraatBeeld({ woning, w, l, lagen, periode, doel, open, snede = 0, plaf
 
   // The render is centred on this ground point (straat.py: DOEL).
   const midden = useMemo(() => new Vector3(w / 2, 0, l / 2 + 3), [w, l]);
-  const achter = useMemo(() => spiegel(midden.clone().addScaledVector(KIJK, -40), hoek, w, l), [midden, hoek, w, l]);
-  const voor = useMemo(() => spiegel(midden.clone().addScaledVector(KIJK, 40), hoek, w, l), [midden, hoek, w, l]);
+  const achter = useMemo(() => spiegel(midden.clone().addScaledVector(KIJK, -40), hoek, w, l, echt), [midden, hoek, w, l, echt]);
+  const voor = useMemo(() => spiegel(midden.clone().addScaledVector(KIJK, 40), hoek, w, l, echt), [midden, hoek, w, l, echt]);
+  // The pivot for `draai`: the house's vertical axis, the one the camera turns round. Everything
+  // on it stays where it belongs on the picture; the rest slips with the distance from it.
+  const spil = useMemo(() => new Vector3(w / 2, 0, l / 2), [w, l]);
+  const draaiRef = useRef<Group>(null);
+  const draaiVoorRef = useRef<Group>(null);
   const voorRef = useRef<Mesh>(null);
   const achterRef = useRef<Mesh>(null);
   const grondRef = useRef<Mesh>(null);
@@ -363,6 +395,7 @@ function StraatBeeld({ woning, w, l, lagen, periode, doel, open, snede = 0, plaf
   }, [voorU, snede, plafond, vloer, woning, w, l, hoek, invalidate]);
 
   useFrame(() => {
+    for (const g of [draaiRef.current, draaiVoorRef.current]) if (g) g.rotation.y = draai?.current ?? 0;
     // How far the cut street is blended in: with the house's lid, so the neighbours lose their
     // upper floors and roofs together with it. Only for the storey it was cut for.
     const k = cut && cut.n === doorsnede ? open.current : 0;
@@ -384,36 +417,44 @@ function StraatBeeld({ woning, w, l, lagen, periode, doel, open, snede = 0, plaf
     if (grondRef.current) grondRef.current.visible = zicht.current > 0.99;
   });
 
+  // The planes stand in a group round `spil`, which turns with the camera (`draai`).
+  const pa = useMemo(() => achter.pos.clone().sub(spil), [achter, spil]);
+  const pv = useMemo(() => voor.pos.clone().sub(spil), [voor, spil]);
+
   return (
     <>
+      <group ref={draaiRef} position={spil}>
       {/* Behind everything along the view axis: the house always covers it. */}
-      <mesh ref={achterRef} position={achter.pos} quaternion={achter.stand} scale={[achter.gespiegeld ? -1 : 1, 1, 1]} renderOrder={-12 + orde}>
+      <mesh ref={achterRef} position={pa} quaternion={achter.stand} scale={[achter.gespiegeld ? -1 : 1, 1, 1]} renderOrder={-12 + orde}>
         <planeGeometry args={[BREED, HOOG]} />
         <meshBasicMaterial map={achterTex} transparent depthWrite={false} toneMapped={false} side={DoubleSide} />
       </mesh>
       {cut && (
-        <mesh ref={(o) => { cutRef.current.achter = o; }} position={achter.pos} quaternion={achter.stand} scale={[achter.gespiegeld ? -1 : 1, 1, 1]} renderOrder={-11 + orde} visible={false}>
+        <mesh ref={(o) => { cutRef.current.achter = o; }} position={pa} quaternion={achter.stand} scale={[achter.gespiegeld ? -1 : 1, 1, 1]} renderOrder={-11 + orde} visible={false}>
           <planeGeometry args={[BREED, HOOG]} />
           <meshBasicMaterial map={cut.tex[0]} transparent opacity={0} depthWrite={false} toneMapped={false} side={DoubleSide} />
         </mesh>
       )}
+      </group>
       {grond && (
         // It casts the sun's shadow into the pit: the edge of the ground over the cellar is what makes it read as below ground.
         <mesh ref={grondRef} geometry={grond} visible={false} castShadow>
           <meshBasicMaterial map={achterTex} toneMapped={false} />
         </mesh>
       )}
+      <group ref={draaiVoorRef} position={spil}>
       {/* In front of the house: no depth test, drawn last. */}
-      <mesh ref={voorRef} position={voor.pos} quaternion={voor.stand} scale={[voor.gespiegeld ? -1 : 1, 1, 1]} renderOrder={8 + orde}>
+      <mesh ref={voorRef} position={pv} quaternion={voor.stand} scale={[voor.gespiegeld ? -1 : 1, 1, 1]} renderOrder={8 + orde}>
         <planeGeometry args={[BREED, HOOG]} />
         <meshBasicMaterial map={voorTex} transparent depthTest={false} depthWrite={false} toneMapped={false} side={DoubleSide} onBeforeCompile={voorCompile} />
       </mesh>
       {cut && (
-        <mesh ref={(o) => { cutRef.current.voor = o; }} position={voor.pos} quaternion={voor.stand} scale={[voor.gespiegeld ? -1 : 1, 1, 1]} renderOrder={9 + orde} visible={false}>
+        <mesh ref={(o) => { cutRef.current.voor = o; }} position={pv} quaternion={voor.stand} scale={[voor.gespiegeld ? -1 : 1, 1, 1]} renderOrder={9 + orde} visible={false}>
           <planeGeometry args={[BREED, HOOG]} />
           <meshBasicMaterial map={cut.tex[1]} transparent opacity={0} depthTest={false} depthWrite={false} toneMapped={false} side={DoubleSide} onBeforeCompile={voorCompile} />
         </mesh>
       )}
+      </group>
     </>
   );
 }
