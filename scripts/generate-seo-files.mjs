@@ -163,7 +163,7 @@ const ROUTE_SOURCES = {
   "/ontschimmeling": "src/pages/OntschimmelingPage.tsx",
   "/waterschade": "src/pages/WaterschadePage.tsx",
   "/waarom-bouwdroging": "src/pages/WaaromBouwdrogingPage.tsx",
-  "/verhuur/afhalen": "src/pages/verhuur/VerhuurAfhalenPage.tsx",
+  "/verhuur/machines": "src/pages/verhuur/VerhuurAfhalenPage.tsx",
   "/verhuur/pakket": "src/pages/verhuur/VerhuurPakketPage.tsx",
   "/verhuur/simulator": "src/pages/verhuur/VerhuurSimulatorPage.tsx",
   "/verhuur/waterschade-simulator": "src/pages/verhuur/VerhuurSimulatorPage.tsx",
@@ -494,7 +494,7 @@ const KEY_PAGES = [
   "/afhalen",
   // De informatiepagina legt de logistiek uit; deze route toont het actuele
   // gamma, de beschikbaarheid en de reservatieflow.
-  "/verhuur/afhalen",
+  "/verhuur/machines",
   "/luchtontvochtiger-huren",
   "/gids",
   "/gids/hoe-lang-moet-chape-drogen",

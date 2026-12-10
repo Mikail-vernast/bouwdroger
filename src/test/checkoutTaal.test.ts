@@ -166,7 +166,7 @@ describe("betaalTaal", () => {
 
   it("vertaalt de terugkeerpaden en laat ze in het Nederlands ongemoeid", () => {
     expect(betaalPad("/verhuur/boeking", "fr")).toBe("/fr/location/reservation");
-    expect(betaalPad("/verhuur/afhalen", "fr")).toBe("/fr/location/enlevement");
+    expect(betaalPad("/verhuur/machines", "fr")).toBe("/fr/location/enlevement");
     expect(betaalPad("/verhuur/saldo", "fr")).toBe("/fr/location/solde");
     expect(betaalPad("/verhuur/saldo/betaald", "fr")).toBe("/fr/location/solde/paye");
     expect(betaalPad("/verhuur/saldo/niet-betaald", "fr")).toBe("/fr/location/solde/non-paye");
@@ -175,7 +175,7 @@ describe("betaalTaal", () => {
 
   it("vertaalt de terugkeerpaden naar de Engelse pagina's", () => {
     expect(betaalPad("/verhuur/boeking", "en")).toBe("/en/rental/booking");
-    expect(betaalPad("/verhuur/afhalen", "en")).toBe("/en/rental/collection");
+    expect(betaalPad("/verhuur/machines", "en")).toBe("/en/rental/collection");
     expect(betaalPad("/verhuur/saldo", "en")).toBe("/en/rental/balance");
     expect(betaalPad("/verhuur/saldo/betaald", "en")).toBe("/en/rental/balance/paid");
     expect(betaalPad("/verhuur/saldo/niet-betaald", "en")).toBe("/en/rental/balance/unpaid");

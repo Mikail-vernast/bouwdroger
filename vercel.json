@@ -167,6 +167,8 @@
     { "source": "/fr/location/calculateur", "destination": "/fr/location/simulateur", "permanent": true },
     { "source": "/en/rental/calculator", "destination": "/en/rental/simulator", "permanent": true },
     { "source": "/shop", "destination": "/machines", "permanent": true },
+    { "source": "/verhuur/afhalen", "destination": "/verhuur/machines", "permanent": true },
+    { "source": "/verhuur/afhalen/:path*", "destination": "/verhuur/machines/:path*", "permanent": true },
 
     { "source": "/nieuwbouw", "destination": "/nieuwbouw-drogen", "permanent": true },
 

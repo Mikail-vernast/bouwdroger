@@ -772,7 +772,7 @@
     --fd:'Plus Jakarta Sans','Outfit',system-ui,sans-serif;
     --fb:'Plus Jakarta Sans','DM Sans',system-ui,sans-serif;
     /* Deze schil was de enige zonder `--fm`. Dezelfde kaart stond op
-       /verhuur/afhalen in het labelfont en op /verhuur/boeking in het
+       /verhuur/machines in het labelfont en op /verhuur/boeking in het
        geërfde font; de `.payopt`-regels hieronder omzeilen dat nog met een
        vaste `--fb`. */
     --fm:'Plus Jakarta Sans','DM Sans',system-ui,sans-serif;

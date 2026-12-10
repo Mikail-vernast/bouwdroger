@@ -1837,7 +1837,7 @@ const VerhuurBoekingPage = () => {
                           <b>Stel uw pakket gewoon verder samen.</b> U ziet de volledige huurprijs; het
                           transport staat er apart bij. Op het einde laat u uw gegevens achter en
                           bezorgen wij u binnen één werkdag een vaste prijs. Afhalen in Aartselaar kan
-                          ook — <Link to="/verhuur/afhalen">bekijk de afhaalprijzen</Link>.
+                          ook — <Link to="/verhuur/machines">bekijk de afhaalprijzen</Link>.
                         </span>
                       </div>
                     </div>
@@ -2745,7 +2745,7 @@ const VerhuurBoekingPage = () => {
                     <div className="pt2">
                       Liever meteen weg? U kunt de toestellen ook zelf afhalen in Aartselaar, aan de
                       lagere afhaalprijs en zonder vervoerskost —{" "}
-                      <Link to="/verhuur/afhalen" style={{ fontWeight: 600 }}>
+                      <Link to="/verhuur/machines" style={{ fontWeight: 600 }}>
                         bekijk afhalen
                       </Link>
                       . Vragen in tussentijd:{" "}

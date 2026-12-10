@@ -9,12 +9,14 @@
    afhaalpagina (`.vh-pick`). Die tweede rekende eerst af op een hosted pagina
    van Stripe; sinds ze hetzelfde formulier toont, hoort ze ook hetzelfde kader
    te krijgen. Beide scopes definiëren dezelfde tokens, dus de waarden hieronder
-   kloppen aan beide kanten.
+   kloppen aan beide kanten. De afhaalwebshop (`.as`, zie `afhaalshop.css`)
+   draagt dezelfde tokens en rekent met hetzelfde formulier af.
    ============================================================ */
 
 /* Foutmelding wanneer Stripe niet bereikbaar is of de betaling afgebroken werd. */
 .vh-book .perr,
-.vh-pick .perr {
+.vh-pick .perr,
+.as .perr {
   margin: 18px 0 0;
   padding: 12px 15px;
   border-radius: 11px;
@@ -34,7 +36,8 @@
    scheidingslijn tussen de wallets en het formulier, en de betaalknop.
    ------------------------------------------------------------ */
 .vh-book .paybox,
-.vh-pick .paybox {
+.vh-pick .paybox,
+.as .paybox {
   /* Een betaalformulier over de volle breedte leest slecht; deze kolom loopt
      gelijk met de rest van de wizard. */
   max-width: 620px;
@@ -51,7 +54,8 @@
 /* Melding zolang Stripe de sessie ophaalt. Even hoog als het formulier dat erop
    volgt, zodat de knop eronder niet verspringt. */
 .vh-book .payload,
-.vh-pick .payload {
+.vh-pick .payload,
+.as .payload {
   margin: 0;
   padding: 40px 0;
   text-align: center;
@@ -61,7 +65,8 @@
 
 /* Scheiding tussen de wallet-knoppen en het gewone formulier. */
 .vh-book .paysplit,
-.vh-pick .paysplit {
+.vh-pick .paysplit,
+.as .paysplit {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -75,7 +80,9 @@
 .vh-book .paysplit::before,
 .vh-book .paysplit::after,
 .vh-pick .paysplit::before,
-.vh-pick .paysplit::after {
+.as .paysplit::before,
+.vh-pick .paysplit::after,
+.as .paysplit::after {
   content: "";
   flex: 1;
   height: 1px;
@@ -91,7 +98,8 @@
    mensen van een afrekenknop gewend zijn. De tint is `--ok` uit `verhuur.css`.
 */
 .vh-book .paysubmit,
-.vh-pick .paysubmit {
+.vh-pick .paysubmit,
+.as .paysubmit {
   width: 100%;
   margin-top: 22px;
   background: #12a558;
@@ -99,7 +107,8 @@
 }
 
 .vh-book .paysubmit:hover,
-.vh-pick .paysubmit:hover {
+.vh-pick .paysubmit:hover,
+.as .paysubmit:hover {
   background: #0e8b49;
   color: #fff;
 }
@@ -107,7 +116,8 @@
 /* De knop verschuiven bij hover werkt in de wizard, maar niet op een knop die
    tijdens het betalen even blijft staan — dan oogt het als een haperende klik. */
 .vh-book .paysubmit:disabled,
-.vh-pick .paysubmit:disabled {
+.vh-pick .paysubmit:disabled,
+.as .paysubmit:disabled {
   opacity: 0.6;
   cursor: progress;
   transform: none;
@@ -115,7 +125,8 @@
 
 /* Wat er ná de betaling gebeurt, vlak bij de knop waar het over gaat. */
 .vh-book .paynote,
-.vh-pick .paynote {
+.vh-pick .paynote,
+.as .paynote {
   display: flex;
   align-items: flex-start;
   gap: 9px;
@@ -126,7 +137,8 @@
 }
 
 .vh-book .paynote svg,
-.vh-pick .paynote svg {
+.vh-pick .paynote svg,
+.as .paynote svg {
   flex-shrink: 0;
   margin-top: 3px;
   color: #2e9e5b;
@@ -140,7 +152,8 @@
    binnen `.vh-book`. Op de afhaalpagina is `.btn` altijd rood, en een tweede
    rode knop naast "Betaal € …" zou de betaalknop juist minder duidelijk maken.
    ------------------------------------------------------------ */
-.vh-pick .payback {
+.vh-pick .payback,
+.as .payback {
   display: block;
   margin: 18px auto 0;
   background: #fff;
@@ -148,7 +161,8 @@
   border: 1.5px solid var(--line-2);
 }
 
-.vh-pick .payback:hover {
+.vh-pick .payback:hover,
+.as .payback:hover {
   background: #fff;
   color: #141414;
   border-color: #141414;

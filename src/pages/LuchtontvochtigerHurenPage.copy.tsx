@@ -163,7 +163,7 @@ const nl = {
   afZelf: (lp: Lp): ReactNode => (
     <>
       <b>Zelf afhalen.</b> Losse toestellen reserveert u online en haalt u op in ons magazijn in{" "}
-      {CONTACT.city}. Zie <Link to={lp("/verhuur/afhalen")}>losse toestellen huren en afhalen</Link>.
+      {CONTACT.city}. Zie <Link to={lp("/verhuur/machines")}>losse toestellen huren en afhalen</Link>.
     </>
   ),
   afLever: (lp: Lp): ReactNode => (
@@ -303,7 +303,7 @@ const fr: typeof nl = {
     <>
       <b>Enlèvement sur place.</b> Vous réservez les appareils à la pièce en ligne et les enlevez dans
       notre entrepôt à {CONTACT.city}. Voir{" "}
-      <Link to={lp("/verhuur/afhalen")}>louer et enlever des appareils à la pièce</Link>.
+      <Link to={lp("/verhuur/machines")}>louer et enlever des appareils à la pièce</Link>.
     </>
   ),
   afLever: (lp: Lp): ReactNode => (
@@ -435,7 +435,7 @@ const en: typeof nl = {
   afZelf: (lp: Lp): ReactNode => (
     <>
       <b>Collect it yourself.</b> You book individual units online and collect them from our warehouse in{" "}
-      {CONTACT.city}. See <Link to={lp("/verhuur/afhalen")}>hiring and collecting individual units</Link>.
+      {CONTACT.city}. See <Link to={lp("/verhuur/machines")}>hiring and collecting individual units</Link>.
     </>
   ),
   afLever: (lp: Lp): ReactNode => (

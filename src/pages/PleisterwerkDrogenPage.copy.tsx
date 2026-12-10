@@ -206,7 +206,7 @@ const nl = {
   pNote: (lp: Lp): ReactNode => (
     <>
       <b>Liever zelf ophalen?</b> Losse bouwdrogers, ventilatoren en bouwkachels haalt u aan
-      afhaalprijs op in ons <Link to={lp("/verhuur/afhalen")}>afhaalpunt langs de A12 in
+      afhaalprijs op in ons <Link to={lp("/verhuur/machines")}>afhaalpunt langs de A12 in
       Aartselaar</Link>. De vochtmeting en de Drooggarantie horen dan niet bij de huur, maar het
       toestel is hetzelfde.
     </>
@@ -428,7 +428,7 @@ const fr: typeof nl = {
     <>
       <b>Vous préférez enlever vous-même ?</b> Vous pouvez enlever des déshumidificateurs de
       chantier, des ventilateurs et des chauffages de chantier à la pièce au tarif enlèvement à
-      notre <Link to={lp("/verhuur/afhalen")}>point d'enlèvement le long de l'A12 à
+      notre <Link to={lp("/verhuur/machines")}>point d'enlèvement le long de l'A12 à
       Aartselaar</Link>. La mesure d'humidité et la garantie de séchage ne sont alors pas comprises
       dans la location, mais l'appareil est identique.
     </>
@@ -650,7 +650,7 @@ const en: typeof nl = {
     <>
       <b>Rather collect it yourself?</b> You can pick up individual construction dehumidifiers,
       fans and site heaters at the collection rate from our{" "}
-      <Link to={lp("/verhuur/afhalen")}>collection point along the A12 in Aartselaar</Link>.
+      <Link to={lp("/verhuur/machines")}>collection point along the A12 in Aartselaar</Link>.
       The moisture reading and the drying guarantee are then not included in the hire, but the
       unit is the same.
     </>

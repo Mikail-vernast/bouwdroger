@@ -35,6 +35,9 @@ describe("oude routes", () => {
     ["/verhuur/calculator", "/verhuur/simulator"],
     ["/fr/location/calculateur", "/fr/location/simulateur"],
     ["/en/rental/calculator", "/en/rental/simulator"],
+    // De webshop heet sinds 12-2026 "Machines huren": afhalen én leveren.
+    ["/verhuur/afhalen", "/verhuur/machines"],
+    ["/verhuur/afhalen/winkelwagen", "/verhuur/machines/winkelwagen"],
   ])("%s → %s, permanent", (pad, doel) => {
     expect(redirect(pad)).toEqual({ location: doel, status: 308 });
   });
@@ -55,7 +58,7 @@ describe("oude routes", () => {
   });
 
   it("laat de opvolgers zelf ongemoeid", () => {
-    expect(redirect("/verhuur/afhalen")).toBeNull();
+    expect(redirect("/verhuur/machines")).toBeNull();
     expect(redirect("/verhuur/simulator")).toBeNull();
     expect(redirect("/fr/location/simulateur")).toBeNull();
     expect(redirect("/machines")).toBeNull();

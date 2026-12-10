@@ -305,7 +305,7 @@ export const COPY_PAGES: CopyPage[] = [
     id: "afhalen",
     group: "Aanbod",
     name: "Zelf afhalen",
-    route: "/verhuur/afhalen",
+    route: "/verhuur/machines",
     purpose: "Ervaren klanten snel laten reserveren en tegelijk de verantwoordelijkheid duidelijk maken.",
     hero: {
       eyebrow: "Losse toestellen huren",

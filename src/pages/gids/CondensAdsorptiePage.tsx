@@ -170,7 +170,7 @@ const COPY = {
     gammaLede: (
       <>
         Dagprijzen exclusief btw, zoals ze op de toestelpagina's en in de boekingsmodule staan. Losse
-        toestellen haalt u af in <Link to={lp("/verhuur/afhalen")}>ons magazijn in Aartselaar</Link>; een
+        toestellen haalt u af in <Link to={lp("/verhuur/machines")}>ons magazijn in Aartselaar</Link>; een
         volledig pakket met levering berekent u in de <Link to={lp("/verhuur/simulator")}>droogcalculator</Link>.
       </>
     ),
@@ -296,7 +296,7 @@ const COPY = {
       <>
         Prix journaliers tels qu'ils figurent sur les pages des appareils et dans le module de
         réservation. Vous enlevez les appareils seuls dans{" "}
-        <Link to={lp("/verhuur/afhalen")}>notre entrepôt d'Aartselaar</Link> ; un pack complet avec
+        <Link to={lp("/verhuur/machines")}>notre entrepôt d'Aartselaar</Link> ; un pack complet avec
         livraison se calcule dans le <Link to={lp("/verhuur/simulator")}>calculateur de séchage</Link>.
       </>
     ),
@@ -419,7 +419,7 @@ const COPY = {
     gammaLede: (
       <>
         Daily prices as shown on the machine pages and in the booking module. You collect individual
-        machines from <Link to={lp("/verhuur/afhalen")}>our warehouse in Aartselaar</Link>; a complete
+        machines from <Link to={lp("/verhuur/machines")}>our warehouse in Aartselaar</Link>; a complete
         package with delivery is calculated in the <Link to={lp("/verhuur/simulator")}>drying calculator</Link>.
       </>
     ),

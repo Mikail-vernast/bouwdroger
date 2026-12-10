@@ -303,9 +303,46 @@ const NL_ROUTES: RouteRecord[] = [
         }),
       },
       {
-        path: "verhuur/afhalen",
+        path: "verhuur/machines",
         lazy: async () => ({
           Component: (await import("./pages/verhuur/VerhuurAfhalenPage")).default,
+        }),
+        /*
+          De afhaalwebshop is voorlopig alleen Nederlands. Wie in het Frans of
+          Engels binnenkomt, krijgt de vorige afhaalpagina, die wel vertaald is.
+        */
+        handle: {
+          perTaal: {
+            fr: async () => ({
+              Component: (await import("./pages/verhuur/VerhuurAfhalenVertaaldPage")).default,
+            }),
+            en: async () => ({
+              Component: (await import("./pages/verhuur/VerhuurAfhalenVertaaldPage")).default,
+            }),
+          },
+        } satisfies RouteHandle,
+      },
+      /*
+        De afhaalwebshop: producten → winkelwagen → boeking → bevestiging. Alle
+        drie op noindex (zie `seo.ts`) en zonder regel in `i18n/paden.ts`, dus
+        alleen in het Nederlands; de geïndexeerde ingang blijft /verhuur/machines.
+      */
+      {
+        path: "verhuur/machines/winkelwagen",
+        lazy: async () => ({
+          Component: (await import("./pages/verhuur/machines/AfhaalWinkelwagenPage")).default,
+        }),
+      },
+      {
+        path: "verhuur/machines/boeking",
+        lazy: async () => ({
+          Component: (await import("./pages/verhuur/machines/AfhaalBoekingPage")).default,
+        }),
+      },
+      {
+        path: "verhuur/machines/bevestiging",
+        lazy: async () => ({
+          Component: (await import("./pages/verhuur/machines/AfhaalBevestigingPage")).default,
         }),
       },
       {

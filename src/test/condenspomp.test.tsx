@@ -1,10 +1,12 @@
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import type { ReactElement } from "react";
 import ToebehorenCondenspompPage from "@/pages/verhuur/ToebehorenCondenspompPage";
 import VerhuurAfhalenPage from "@/pages/verhuur/VerhuurAfhalenPage";
+import VerhuurAfhalenVertaaldPage from "@/pages/verhuur/VerhuurAfhalenVertaaldPage";
+import { _resetAfhaalWagen } from "@/hooks/useAfhaalWagen";
 import { CONDENSPOMP, TOEBEHOREN, toebehorenPad } from "@/data/toebehoren";
 import { GAMMA, TOEBEHOREN_LINKS } from "@/data/navigation";
 import { PUMP } from "@/data/verhuur";
@@ -109,20 +111,55 @@ describe("de fiche van de condenspomp", () => {
     const container = toon(<ToebehorenCondenspompPage />);
     const paden = [...container.querySelectorAll("a[href]")].map((a) => a.getAttribute("href"));
     expect(paden).toContain("/verhuur/simulator");
-    expect(paden).toContain("/verhuur/afhalen?pomp=1");
+    expect(paden).toContain("/verhuur/machines?pomp=1");
   });
 });
 
-describe("de pomp meevragen bij een afhaling", () => {
+describe("de pomp meevragen op de vertaalde afhaalpagina", () => {
   it("zet de vraag als opmerking klaar op de afhaalpagina", () => {
-    toon(<VerhuurAfhalenPage />, "/verhuur/afhalen?pomp=1");
+    toon(<VerhuurAfhalenVertaaldPage />, "/verhuur/machines?pomp=1");
     const opmerking = screen.getByLabelText(/opmerking/i) as HTMLInputElement;
     expect(opmerking.value).toMatch(/condenspomp/i);
   });
 
   it("laat het veld leeg zonder die vraag", () => {
-    toon(<VerhuurAfhalenPage />, "/verhuur/afhalen");
+    toon(<VerhuurAfhalenVertaaldPage />, "/verhuur/machines");
     const opmerking = screen.getByLabelText(/opmerking/i) as HTMLInputElement;
     expect(opmerking.value).toBe("");
+  });
+});
+
+/*
+  Node 22+ zet een eigen, onbruikbare `localStorage` op globalThis die die van
+  jsdom schaduwt (zie conversieMelding.test.ts). Een eigen opslag per test
+  houdt bovendien de winkelwagen los van de vorige test.
+*/
+function verseOpslag() {
+  const opslag = new Map<string, string>();
+  vi.stubGlobal("localStorage", {
+    getItem: (k: string) => opslag.get(k) ?? null,
+    setItem: (k: string, v: string) => void opslag.set(k, v),
+    removeItem: (k: string) => void opslag.delete(k),
+  });
+  window.scrollTo = (() => {}) as typeof window.scrollTo;
+  _resetAfhaalWagen();
+}
+
+describe("de pomp meevragen in de afhaalwebshop", () => {
+  /*
+    Sinds de afhaalwebshop staat het opmerkingenveld pas in de boekingsstap.
+    De vraag reist daarom mee in de winkelwagen, die de boeking voorinvult.
+  */
+  const wagen = () => JSON.parse(localStorage.getItem("vernast-afhaalwagen") ?? "{}") as { note?: string };
+  beforeEach(verseOpslag);
+
+  it("zet de vraag als opmerking klaar in de winkelwagen", () => {
+    toon(<VerhuurAfhalenPage />, "/verhuur/machines?pomp=1");
+    expect(wagen().note).toMatch(/condenspomp/i);
+  });
+
+  it("laat de opmerking leeg zonder die vraag", () => {
+    toon(<VerhuurAfhalenPage />, "/verhuur/machines");
+    expect(wagen().note ?? "").toBe("");
   });
 });

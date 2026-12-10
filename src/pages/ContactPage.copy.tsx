@@ -162,7 +162,7 @@ export const CONTACT_COPY = {
     kantoor: <><b>Kantoor:</b> Ma–Vr 08:00–17:00</>,
     afhaalP: <>Zelfde site, aan de <b>poort van unit 11</b>. Wij zetten uw reservatie klaar en laden mee in.</>,
     afhaalUren: <><b>Afhalen &amp; retour:</b> enkel op afgesproken momenten</>,
-    reserveer: (lp) => <>Reserveer eerst online via <Link to={lp("/verhuur/afhalen")}>zelf afhalen</Link>, dan ligt alles klaar.</>,
+    reserveer: (lp) => <>Reserveer eerst online via <Link to={lp("/verhuur/machines")}>zelf afhalen</Link>, dan ligt alles klaar.</>,
     zoWerkt: "Zo werkt zelf afhalen",
     maps: "Open in Google Maps",
     stappen: [
@@ -253,7 +253,7 @@ export const CONTACT_COPY = {
     kantoor: <><b>Bureau :</b> Lu–Ve 08:00–17:00</>,
     afhaalP: <>Même site, à la <b>porte de l'unité 11</b>. Nous préparons votre réservation et vous aidons à charger.</>,
     afhaalUren: <><b>Retrait &amp; retour :</b> uniquement aux moments convenus</>,
-    reserveer: (lp) => <>Réservez d'abord en ligne via <Link to={lp("/verhuur/afhalen")}>retrait sur place</Link>, tout sera prêt.</>,
+    reserveer: (lp) => <>Réservez d'abord en ligne via <Link to={lp("/verhuur/machines")}>retrait sur place</Link>, tout sera prêt.</>,
     zoWerkt: "Comment fonctionne le retrait sur place",
     maps: "Ouvrir dans Google Maps",
     stappen: [
@@ -344,7 +344,7 @@ export const CONTACT_COPY = {
     kantoor: <><b>Office:</b> Mon–Fri 08:00–17:00</>,
     afhaalP: <>Same site, at the <b>gate of unit 11</b>. We get your booking ready and help you load.</>,
     afhaalUren: <><b>Collection &amp; return:</b> only at agreed times</>,
-    reserveer: (lp) => <>Book online first via <Link to={lp("/verhuur/afhalen")}>self-collection</Link>, and everything will be ready.</>,
+    reserveer: (lp) => <>Book online first via <Link to={lp("/verhuur/machines")}>self-collection</Link>, and everything will be ready.</>,
     zoWerkt: "How self-collection works",
     maps: "Open in Google Maps",
     stappen: [

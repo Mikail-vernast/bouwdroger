@@ -148,7 +148,7 @@ export const COPY = {
     ],
     fijnH3: "* De spelregels op een rij",
     regels: [
-      { b: "Toepassing:", tekst: <>de Drooggarantie geldt uitsluitend voor droogpakketten die via de Calculator zijn berekend en met levering &amp; installatie zijn geboekt, niet voor losse toestellen of <Link to={lp("/verhuur/afhalen")} style={rood}>zelf afhalen</Link>.</> },
+      { b: "Toepassing:", tekst: <>de Drooggarantie geldt uitsluitend voor droogpakketten die via de Calculator zijn berekend en met levering &amp; installatie zijn geboekt, niet voor losse toestellen of <Link to={lp("/verhuur/machines")} style={rood}>zelf afhalen</Link>.</> },
       { b: "Meting:", tekst: "de vochtmetingen worden uitgevoerd door Vernast bij installatie en ophaling; de gemeten streefwaarden per materiaal zijn bepalend, niet het zicht of gevoel." },
       { b: "Omstandigheden:", tekst: "de garantie geldt zolang de opstelling ongewijzigd, continu en op een werkende stroomvoorziening heeft gedraaid, en er geen extra vochtbronnen zijn toegevoegd." },
       { b: "Externe factoren:", tekst: "actieve lekken, opstijgend grondvocht of nieuwe waterschade vallen buiten de garantie; wij helpen u dan wel met een aangepast droogplan." },
@@ -244,7 +244,7 @@ export const COPY = {
     ],
     fijnH3: "* Les règles en un coup d'œil",
     regels: [
-      { b: "Application :", tekst: <>la garantie de séchage s'applique exclusivement aux packs de séchage calculés via le calculateur et réservés avec livraison et installation, et non aux appareils loués seuls ni à l'<Link to={lp("/verhuur/afhalen")} style={rood}>enlèvement par vos soins</Link>.</> },
+      { b: "Application :", tekst: <>la garantie de séchage s'applique exclusivement aux packs de séchage calculés via le calculateur et réservés avec livraison et installation, et non aux appareils loués seuls ni à l'<Link to={lp("/verhuur/machines")} style={rood}>enlèvement par vos soins</Link>.</> },
       { b: "Mesure :", tekst: "les mesures d'humidité sont effectuées par Vernast à l'installation et à l'enlèvement ; les valeurs cibles mesurées par matériau sont déterminantes, et non l'aspect visuel ou le toucher." },
       { b: "Conditions :", tekst: "la garantie s'applique pour autant que l'installation ait fonctionné sans modification, en continu et sur une alimentation électrique en état de marche, et qu'aucune source d'humidité supplémentaire n'ait été ajoutée." },
       { b: "Facteurs externes :", tekst: "les fuites actives, l'humidité ascensionnelle du sol ou de nouveaux dégâts des eaux ne sont pas couverts par la garantie ; nous vous aidons toutefois alors avec un plan de séchage adapté." },
@@ -340,7 +340,7 @@ export const COPY = {
     ],
     fijnH3: "* The rules at a glance",
     regels: [
-      { b: "Scope:", tekst: <>the drying guarantee applies exclusively to drying packages calculated via the calculator and booked with delivery &amp; installation, not to individual units or <Link to={lp("/verhuur/afhalen")} style={rood}>collection by yourself</Link>.</> },
+      { b: "Scope:", tekst: <>the drying guarantee applies exclusively to drying packages calculated via the calculator and booked with delivery &amp; installation, not to individual units or <Link to={lp("/verhuur/machines")} style={rood}>collection by yourself</Link>.</> },
       { b: "Measurement:", tekst: "the moisture readings are carried out by Vernast at installation and at collection; the measured target values per material are decisive, not appearance or feel." },
       { b: "Conditions:", tekst: "the guarantee applies as long as the set-up has run unchanged, continuously and on a working power supply, and no additional sources of moisture have been added." },
       { b: "External factors:", tekst: "active leaks, rising damp from the ground or new water damage fall outside the guarantee; in that case we will still help you with an adjusted drying plan." },

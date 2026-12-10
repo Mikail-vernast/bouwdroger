@@ -581,7 +581,7 @@ const VerhuurToestelPage = () => {
                       {t.nietBeschikbaar}
                     </button>
                   ) : (
-                    <Link className="btn btn-red" to={lp(`/verhuur/afhalen?${pickupQuery}`)}>
+                    <Link className="btn btn-red" to={lp(`/verhuur/machines?${pickupQuery}`)}>
                       {t.reserveer} {geld(total)}
                       <ArrowRightIcon strokeWidth={2.4} />
                     </Link>

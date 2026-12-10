@@ -34,7 +34,9 @@ import {
   logAvailabilityFailure,
 } from "../src/lib/availability.js";
 import {
+  losseLevering,
   normalizePickupPayment,
+  normalizeWijze,
   pickupDeviceLines,
   pickupLabel,
   pickupCounts,
@@ -113,7 +115,14 @@ export async function POST(request: Request): Promise<Response> {
     `taal` staat naast `data`, net als `payment`: de allowlist van `afhaalOrder`
     laat alleen klant- en reservatievelden door. Zie `src/lib/betaalTaal.ts`.
   */
-  let body: { data?: unknown; payment?: unknown; previousSessionId?: unknown; taal?: unknown; herkomst?: unknown };
+  let body: {
+    data?: unknown;
+    payment?: unknown;
+    previousSessionId?: unknown;
+    taal?: unknown;
+    herkomst?: unknown;
+    wijze?: unknown;
+  };
   try {
     body = (await request.json()) as {
       data?: unknown;
@@ -133,8 +142,15 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   const order = afhaalOrder(data as Record<string, unknown>);
+  /*
+    Afhalen of leveren staat náást `data`, net als de betaalwijze. Een
+    onbekende waarde wordt afhalen: dan rijdt er niemand uit op een adres dat
+    nooit gecontroleerd is.
+  */
+  const wijze = normalizeWijze(body.wijze);
+  const leveren = wijze === "leveren";
   context = {
-    pkg: "Losse toestellen, afhalen",
+    pkg: leveren ? "Losse machines, levering" : "Losse toestellen, afhalen",
     start: order.date || null,
     days: order.days,
     items: pickupDeviceLines(order.lines),
@@ -158,6 +174,44 @@ export async function POST(request: Request): Promise<Response> {
   }
   if (order.customerType === "zakelijk" && (!order.company || !order.vatNumber)) {
     return refused(json({ error: foutmelding("Vul uw bedrijfsnaam en btw-nummer in.", taal) }, 400), "btw_ontbreekt");
+  }
+
+  /*
+    Het transport volgt de postcode die hier binnenkomt, niet een bedrag uit
+    de browser — zelfde regel als `boekingAanvraag.ts` voor een pakket. Zonder
+    vast tarief (onbekende postcode, of boven 200 km) wordt er niet betaald:
+    daar maken we eerst een prijs op maat.
+  */
+  let transport = 0;
+  let levering: ReturnType<typeof losseLevering> | null = null;
+  if (leveren) {
+    if (!order.street || !order.postcode || !order.city) {
+      return refused(json({ error: foutmelding("Vul het volledige leveradres in.", taal) }, 400), "gegevens_onvolledig", "leveradres");
+    }
+    levering = losseLevering(order.land, order.postcode);
+    if (!levering.zone) {
+      return refused(
+        json({ error: foutmelding("Vul de postcode van het leveradres in; die bepaalt de transportprijs.", taal) }, 400),
+        "gegevens_onvolledig",
+        "postcode",
+      );
+    }
+    if (levering.transport === null) {
+      return refused(
+        json(
+          {
+            error: foutmelding(
+              `Postcode ${levering.zone.postcode} ligt ${levering.zone.zone.band} van ons magazijn. Wij leveren er wel, maar de transportprijs maken we per order: bel ons op 03 689 90 65, u krijgt binnen één werkdag een vaste prijs.`,
+              taal,
+            ),
+          },
+          400,
+        ),
+        "gegevens_onvolledig",
+        "transport op maat",
+      );
+    }
+    transport = levering.transport;
   }
 
   // Pas hier gaat er echt een sessie naar Stripe.
@@ -221,7 +275,7 @@ export async function POST(request: Request): Promise<Response> {
     keuze voor de bezoeker kan zo nooit stilzwijgend de goedkoopste worden.
   */
   const payment = normalizePickupPayment(body.payment);
-  const totals = pickupTotals(order.summary.net, payment);
+  const totals = pickupTotals(order.summary.net, payment, transport);
   const online = payment === "online";
   const reference = newReference();
   const origin = safeOrigin(request);
@@ -240,6 +294,7 @@ export async function POST(request: Request): Promise<Response> {
     days: String(order.days),
     date: order.date,
     slot: order.slot,
+    wijze,
   });
 
   try {
@@ -277,16 +332,20 @@ export async function POST(request: Request): Promise<Response> {
               daar hoort iets leesbaars te staan.
             */
             product_data: {
-              name: trim(`Afhaalreservatie, ${label}`, 250),
+              name: trim(leveren ? `Levering machines, ${label}` : `Afhaalreservatie, ${label}`, 250),
               /*
                 Bij een voorschot is het bedrag in beeld niet het totaal. Dat
                 verschil hoort de klant te zien vóór hij afrekent, niet pas op
                 het ontvangstbewijs. Zelfde regel als in `api/checkout.ts`.
               */
               description: trim(
-                online
-                  ? `${order.days} dagen · afhalen op ${order.date} (${order.slot}) in Aartselaar · 5% online korting`
-                  : `${order.days} dagen · afhalen op ${order.date} (${order.slot}) in Aartselaar · orderbevestiging, saldo ${totals.balance.toFixed(2)} EUR incl. btw bij de afhaling`,
+                leveren
+                  ? online
+                    ? `${order.days} dagen · levering op ${order.date} in ${order.postcode} ${order.city} · transport ${transport.toFixed(2)} EUR excl. btw · 5% online korting op de huur`
+                    : `${order.days} dagen · levering op ${order.date} in ${order.postcode} ${order.city} · transport ${transport.toFixed(2)} EUR excl. btw · orderbevestiging, saldo ${totals.balance.toFixed(2)} EUR incl. btw bij de levering`
+                  : online
+                    ? `${order.days} dagen · afhalen op ${order.date} (${order.slot}) in Aartselaar · 5% online korting`
+                    : `${order.days} dagen · afhalen op ${order.date} (${order.slot}) in Aartselaar · orderbevestiging, saldo ${totals.balance.toFixed(2)} EUR incl. btw bij de afhaling`,
                 500,
               ),
               images: [`${origin}/verhuur/checkout-merk.png`],
@@ -295,8 +354,12 @@ export async function POST(request: Request): Promise<Response> {
         },
       ],
       // Bancontact, iDEAL en Klarna sturen de bezoeker even naar hun eigen app
-      // of bank; hierlangs komt die terug op de afhaalpagina.
-      return_url: `${origin}${betaalPad("/verhuur/afhalen", taal)}?${query}&session_id={CHECKOUT_SESSION_ID}`,
+      // of bank; hierlangs komt die terug. In het Nederlands is dat sinds de
+      // afhaalwebshop een eigen bevestigingsroute; de winkelwagen staat in de
+      // browser, maar de selectie reist mee voor wie op een ander toestel
+      // terugkomt. Frans en Engels houden voorlopig de vorige afhaalpagina,
+      // die de terugkeer zelf afhandelt.
+      return_url: `${origin}${betaalPad(taal === "nl" || leveren ? "/verhuur/machines/bevestiging" : "/verhuur/machines", taal)}?${query}&session_id={CHECKOUT_SESSION_ID}`,
       /*
         Wat de webhook en de terugkeerpagina nodig hebben om hier een order van
         te maken. `type: afhaal` is het onderscheid: zonder die sleutel zou
@@ -304,7 +367,12 @@ export async function POST(request: Request): Promise<Response> {
         een werf rijdt waar niemand hem verwacht.
       */
       metadata: {
-        type: "afhaal",
+        /*
+          Een losse levering is geen afhaling en geen pakket: er rijdt wél een
+          chauffeur, maar met de machines uit `toestellen` in plaats van een
+          pakketnaam. Zie `sessionToVernast`.
+        */
+        type: leveren ? "losse_levering" : "afhaal",
         referentie: reference,
         /*
           Het portaal kent maar twee betaalwijzen: alles vooraf ("online") of
@@ -327,10 +395,24 @@ export async function POST(request: Request): Promise<Response> {
         bedrijf: trim(order.company, 120),
         btw_nummer: trim(order.vatNumber, 40),
         telefoon: trim(order.phone, 40),
-        werfadres: trim(order.address, 200),
-        werf_straat: trim(order.address, 150),
+        ...(leveren
+          ? {
+              werfadres: trim(`${order.street}, ${order.postcode} ${order.city}`, 200),
+              werf_straat: trim(order.street, 150),
+              werf_postcode: trim(order.postcode, 10),
+              werf_gemeente: trim(order.city, 100),
+              transport: transport.toFixed(2),
+              transport_zone: levering?.zone ? String(levering.zone.zone.nr) : "",
+              facturatieadres: trim(order.address, 200),
+              tijdslot: "Levering",
+              tijdslot_ophaling: "Ophaling",
+            }
+          : {
+              werfadres: trim(order.address, 200),
+              werf_straat: trim(order.address, 150),
+              tijdslot: trim(`Afhalen ${order.slot}`, 60),
+            }),
         leverdatum: order.date,
-        tijdslot: trim(`Afhalen ${order.slot}`, 60),
         huur_start: period.start,
         huur_eind: period.end,
         huurdagen: String(order.days),
@@ -340,13 +422,15 @@ export async function POST(request: Request): Promise<Response> {
         toestellen: trim(serializeDeviceLines(devices)),
         regels: trim(
           [
-            `AFHALING in het magazijn (geen levering), ${order.slot}.`,
+            leveren
+              ? `LEVERING losse machines (geen pakket, geen installatie) op ${order.street}, ${order.postcode} ${order.city}; ophaling op ${period.end}.`
+              : `AFHALING in het magazijn (geen levering), ${order.slot}.`,
             `Toestellen: ${label}.`,
             // Wie de toestellen meegeeft, moet weten dat er nog geld open
-            // staat: het saldo wordt aan de balie geïnd, niet gefactureerd.
+            // staat: het saldo wordt aan de balie of bij de levering geïnd.
             online
               ? "Volledig vooruitbetaald."
-              : `Saldo ${totals.balance.toFixed(2)} EUR incl. btw te innen bij de afhaling.`,
+              : `Saldo ${totals.balance.toFixed(2)} EUR incl. btw te innen bij de ${leveren ? "levering" : "afhaling"}.`,
             order.notes,
           ]
             .filter(Boolean)

@@ -307,7 +307,7 @@ const TEKSTEN: Record<Taal, Teksten> = {
 const BESTELLEN: NavLinkItem[] = [
   { label: "Bereken uw droogpakket", path: "/verhuur/simulator" },
   { label: "Alles in één Droogservice", path: "/verhuur/pakket" },
-  { label: "Losse toestellen afhalen", path: "/verhuur/afhalen" },
+  { label: "Losse machines huren", path: "/verhuur/machines" },
   { label: "Levering en installatie", path: "/levering" },
   { label: "Zelf afhalen in Aartselaar", path: "/afhalen" },
   { label: "Prijzen", path: "/prijzen" },

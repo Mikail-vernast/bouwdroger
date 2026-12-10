@@ -195,7 +195,7 @@ const AfhalenPage = () => {
             <p>{t.hero.p}</p>
 
             <div className="cta">
-              <a className="btn btn-white" href={lp("/verhuur/afhalen")}>{t.hero.cta} <Arrow /></a>
+              <a className="btn btn-white" href={lp("/verhuur/machines")}>{t.hero.cta} <Arrow /></a>
               <a className="btn btn-ghost" href="#zo-werkt-het">{t.hero.ctaUitleg}</a>
             </div>
           </div>
@@ -312,7 +312,7 @@ const AfhalenPage = () => {
           */}
           <article className="af-toebehoren"><img src="/vernast/condenspomp-product-v2.webp" alt={t.gamma.pomp.alt} loading="lazy" /><div><span>{t.gamma.pomp.span}</span><h3>{t.gamma.pomp.h3(pomp)}</h3><p>{t.gamma.pomp.p}<a className="af-text-link" href={lp("/verhuur/toebehoren/condenspomp")}>{t.gamma.pomp.link}</a></p></div></article>
         </div>
-        <div className="af-center"><a className="btn" href={lp("/verhuur/afhalen")}>{t.gamma.cta} <Arrow /></a></div>
+        <div className="af-center"><a className="btn" href={lp("/verhuur/machines")}>{t.gamma.cta} <Arrow /></a></div>
       </div>
     </section>
 
