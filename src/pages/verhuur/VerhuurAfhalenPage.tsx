@@ -161,11 +161,11 @@ const VerhuurAfhalenPage = () => {
       <div className="wrap">
         <div className="cats-rij">
         <div className="btw-knop" role="group" aria-label="Prijzen tonen">
-          <button type="button" aria-pressed={!excl} onClick={() => kiesBtw("particulier")}>
-            Incl. btw
-          </button>
           <button type="button" aria-pressed={excl} onClick={() => kiesBtw("bedrijf")}>
             Excl. btw
+          </button>
+          <button type="button" aria-pressed={!excl} onClick={() => kiesBtw("particulier")}>
+            Incl. btw
           </button>
         </div>
         <div className="cats" role="group" aria-label="Filter op categorie">
