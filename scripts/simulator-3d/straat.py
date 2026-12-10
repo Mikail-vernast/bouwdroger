@@ -754,6 +754,7 @@ def plaats(bron, x, z, hoogte, hoek=None, y=0.0):
 
 
 BOMEN = [importeer(n) for n in ("island_tree_01", "island_tree_02", "island_tree_03", "tree_small_02")]
+BOOM_DATA = {b.data for b in BOMEN}
 TUINSET = importeer("outdoor_table_chair_set_01")
 
 
@@ -1962,7 +1963,7 @@ def sorteer_voor():
 
     hu0, hu1, hv0, hv1 = scherm(hoeken)
     dg = bpy.context.evaluated_depsgraph_get()
-    n = 0
+    n = weg = 0
     for o in list(col_achter.objects):
         if o.type != "MESH" or o.hide_render:
             continue
@@ -1998,9 +1999,17 @@ def sorteer_voor():
         # dan de echte omtrek (scheidende assen langs de ribben van beide dozen).
         if APP and gescheiden(pts, hoeken):
             continue
+        # Vanuit een achterhoek staan de boom in de eigen achtertuin en de bomenrij erachter
+        # tussen de camera en de achtergevel: hun kruinen bedekten in de voorlaag de halve
+        # woning (rijwoning-b75-ar). Vooraan zet de straat daar ook niets (geen sierboom of
+        # auto voor de gevel van de live woning); die bomen vallen hier dus weg.
+        if SZ < 0 and o.data in BOOM_DATA:
+            o.hide_render = True
+            weg += 1
+            continue
         link(o, voor=True)
         n += 1
-    print("voor:", n, "objecten")
+    print("voor:", n, "objecten,", weg, "bomen weg")
 
 
 def doorsnijden():
