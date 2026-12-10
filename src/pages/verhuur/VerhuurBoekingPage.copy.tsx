@@ -117,6 +117,8 @@ export interface BoekingTeksten {
   veiligBetalen: string;
   stappenLabel: string;
   gegevensOnvolledig: string;
+  /** Onder het formulier: we bewaren e-mail en telefoon ook zonder bestelling (10-12-2026). */
+  gegevensBewaren: string;
   stapVan: (n: number, totaal: number) => string;
   vorige: string;
   /* Stap 4 */
@@ -531,6 +533,7 @@ const nl: BoekingTeksten = {
   veiligBetalen: "Veilig betalen via Stripe · Bancontact · Visa · Mastercard",
   stappenLabel: "Stappen van uw boeking",
   gegevensOnvolledig: "Vul uw naam, telefoon, e-mail en het volledige adres van de werf in.",
+  gegevensBewaren: "We bewaren uw e-mailadres en telefoonnummer om u te kunnen helpen met uw boeking.",
   stapVan: (n, totaal) => `Stap ${n} van ${totaal}`,
   vorige: "Terug",
 
@@ -945,6 +948,7 @@ const fr: BoekingTeksten = {
   veiligBetalen: "Paiement sécurisé via Stripe · Bancontact · Visa · Mastercard",
   stappenLabel: "Étapes de votre réservation",
   gegevensOnvolledig: "Indiquez votre nom, téléphone, e-mail et l'adresse complète du chantier.",
+  gegevensBewaren: "Nous conservons votre e-mail et votre numéro de téléphone pour pouvoir vous aider avec votre réservation.",
   stapVan: (n, totaal) => `Étape ${n} sur ${totaal}`,
   vorige: "Retour",
 
@@ -1357,6 +1361,7 @@ const en: BoekingTeksten = {
   veiligBetalen: "Secure payment via Stripe · Bancontact · Visa · Mastercard",
   stappenLabel: "Steps of your booking",
   gegevensOnvolledig: "Fill in your name, phone, email and the full site address.",
+  gegevensBewaren: "We keep your email address and phone number so we can help you with your booking.",
   stapVan: (n, totaal) => `Step ${n} of ${totaal}`,
   vorige: "Back",
 

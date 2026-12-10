@@ -6,6 +6,11 @@
  * Sinds 08-12-2026 gaat het ook naar Vernast: `useFunnelMeting` stuurt het mee
  * met elk trechterevent, gekoppeld aan de sessie (Marketing › Conversies ›
  * Bezoekers). Het startscherm zegt dat we het bewaren (`pcBewaren`).
+ *
+ * Sinds 10-12-2026 ook het e-mailadres en de gsm van de stap Gegevens in de
+ * boeking (`bewaarGegevensContact`): wie daar afhaakt, bij de extra's of de
+ * betaling, was tot dan spoorloos. De boeking zegt het onder het formulier
+ * (`gegevensBewaren`).
  */
 import { nepEmail } from "./emailControle.js";
 import { isValidEmail, isValidPhone, maskEmail, maskPhone } from "./inputMask.js";
@@ -50,5 +55,19 @@ export function leesContact(): ContactVooraf {
     };
   } catch {
     return {};
+  }
+}
+
+/**
+ * E-mail én telefoon uit de stap Gegevens, met dezelfde controles als het
+ * startscherm. Overschrijft wat het startscherm gaf: wie in de boeking een
+ * ander adres intikt, bedoelt dat adres.
+ */
+export function bewaarGegevensContact(mail: string, tel: string): void {
+  const contact = { ...leesContact(), ...splitsContact(mail), ...splitsContact(tel) };
+  try {
+    if (contact.mail || contact.tel) sessionStorage.setItem(SLEUTEL, JSON.stringify(contact));
+  } catch {
+    // Geen opslag: dan gaat het contact gewoon niet mee met de meting.
   }
 }

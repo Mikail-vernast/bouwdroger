@@ -81,7 +81,7 @@ import "@/styles/verhuur-betaling.css";
 import { reportBookingEvent } from "@/lib/reportBookingEvent";
 import { herkomstVoorCheckout } from "@/lib/herkomstBrowser";
 import { boekingStap } from "@/lib/funnel";
-import { leesContact } from "@/lib/contactVooraf";
+import { bewaarGegevensContact, leesContact } from "@/lib/contactVooraf";
 import { useFunnelMeting } from "@/hooks/useFunnelMeting";
 
 /** De extra's uit data/verhuur.ts, gekoppeld aan hun icoon uit het design. */
@@ -795,10 +795,14 @@ const VerhuurBoekingPage = () => {
     }
     if (deel === "gegevens" && !(mailOordeel?.voor === customer.mail && mailOordeel.oordeel.ok)) {
       void controleerMail(customer.mail).then((ok) => {
-        if (ok) naarDeel(delen[deelIndex + 1]);
+        if (!ok) return;
+        bewaarGegevensContact(customer.mail, customer.tel);
+        naarDeel(delen[deelIndex + 1]);
       });
       return;
     }
+    // Vóór de overgang: het trechterevent van de extra's neemt het contact mee.
+    if (deel === "gegevens") bewaarGegevensContact(customer.mail, customer.tel);
     // Zonder werf geen transport en geen juist totaal: eerst de plaats kiezen.
     if (deel === "datum" && !leverzone) {
       setToonStap1Fouten(true);
@@ -2082,6 +2086,7 @@ const VerhuurBoekingPage = () => {
                     {t.gegevensOnvolledig}
                   </p>
                 )}
+                <p className="gegevens-bewaren">{t.gegevensBewaren}</p>
               </form>
               {/*
                 Een woning die volgens de simulator alleen een gelijkvloers
