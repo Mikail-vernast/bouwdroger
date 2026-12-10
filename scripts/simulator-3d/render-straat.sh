@@ -8,6 +8,8 @@
 #   scripts/simulator-3d/render-straat.sh alles                    # every type, width and period
 #   scripts/simulator-3d/render-straat.sh rijwoning 7.5 na1990 1   # neighbours cut at the ground floor's ceiling
 #   scripts/simulator-3d/render-straat.sh doorsnede                # every cut street the simulators use
+#   HOEK=vl scripts/simulator-3d/render-straat.sh halfopen 8 na1990 # from another corner (vl, ar, al)
+#   scripts/simulator-3d/render-straat.sh hoeken                   # every corner the damp simulator turns to
 # (periode "" = 1950–1990, e.g. `render-straat.sh halfopen 8 "" 2`)
 #
 # Needs Blender (/Applications/Blender.app) and ImageMagick (magick). Poly Haven assets and
@@ -21,11 +23,12 @@ PNG=${PNG:-$HOME/Blender/huis3d/renders}
 WEBP=$REPO/public/simulator/straat
 mkdir -p $PNG/logs
 
-render() { # woning breedte [periode] [snede]
-  local woning=$1 breedte=$2 periode=${3:-} snede=${4:-}
-  local naam=$woning-b$(python3 -c "print(round($breedte*10))")${periode:+-$periode}${snede:+-snede$snede}
+render() { # woning breedte [periode] [snede]; HOEK uit de omgeving (vr als ze leeg is)
+  local woning=$1 breedte=$2 periode=${3:-} snede=${4:-} hoek=${HOEK:-vr}
+  [[ $hoek == vr ]] && hoek=
+  local naam=$woning-b$(python3 -c "print(round($breedte*10))")${periode:+-$periode}${snede:+-snede$snede}${hoek:+-$hoek}
   local t0=$(date +%s)
-  ASSETS=$ASSETS OUT=$PNG WONING=$woning BREEDTE=$breedte PERIODE=$periode SNEDE=$snede RESX=2800 RESY=2000 SAMPLES=40 \
+  ASSETS=$ASSETS OUT=$PNG WONING=$woning BREEDTE=$breedte PERIODE=$periode SNEDE=$snede HOEK=$hoek RESX=2800 RESY=2000 SAMPLES=40 \
     $BLENDER -b -P $REPO/scripts/simulator-3d/straat.py > $PNG/logs/$naam.log 2>&1
   if ! grep -q "KLAAR" $PNG/logs/$naam.log; then echo "FOUT $naam (zie $PNG/logs/$naam.log)"; return 1; fi
   for laag in achter voor; do
@@ -34,6 +37,18 @@ render() { # woning breedte [periode] [snede]
     magick $PNG/$naam-$laag.png -resize 1750x1250 -quality 55 $WEBP/$naam-$laag-klein.avif
     magick $PNG/$naam-$laag.png -resize 875x625 -quality 72 -define webp:alpha-quality=75 $WEBP/$naam-$laag-mini.webp
   done
+  # A corner of its own: into the fixed list the simulator reads (bestanden.ts), only now that
+  # its files are there, so it never asks for one that is not.
+  if [[ -n $hoek ]]; then
+    python3 - $REPO/src/huis3d/3d/bestanden.ts $naam <<'PY'
+import sys
+p, naam = sys.argv[1], sys.argv[2]
+s = open(p).read()
+if f'"{naam}"' not in s:
+    s = s.replace("  // STRAAT_HOEKEN_LIJST\n", f'  // STRAAT_HOEKEN_LIJST\n  "{naam}",\n', 1)
+    open(p, "w").write(s)
+PY
+  fi
   echo "KLAAR $naam in $(( $(date +%s) - t0 ))s"
 }
 
@@ -54,6 +69,25 @@ elif [[ ${1:-} == doorsnede ]]; then
     for p in "" voor1950 na1990; do render rijwoning 7.5 "$p" $s; render rijwoning 6 "$p" $s; done
   done
   echo "DOORSNEDE KLAAR"
+elif [[ ${1:-} == hoeken ]]; then
+  # The other three corners (HOEK in straat.py), at the widths and periods the damp simulator
+  # draws: 27 renders. A street a corner lacks falls back to the mirrored front-right picture
+  # (STRAAT_HOEKEN in src/huis3d/3d/bestanden.ts lists what is there), so a batch can come in
+  # parts. With COMMIT=1 every finished render is committed and pushed at once, so the work
+  # survives a power cut; one that is already there is skipped.
+  for h in vl ar al; do
+    for p in "" voor1950 na1990; do
+      for wb in "rijwoning 7.5" "halfopen 8" "open 10"; do
+        nm=${wb% *}-b$(python3 -c "print(round(${wb#* }*10))")${p:+-$p}-$h
+        if [[ -f $WEBP/$nm-achter.avif && -f $WEBP/$nm-voor-mini.webp ]]; then echo "AL ER $nm"; continue; fi
+        HOEK=$h render ${=wb} "$p" || continue
+        if [[ -n ${COMMIT:-} ]]; then
+          git -C $REPO add $WEBP/$nm-* $REPO/src/huis3d/3d/bestanden.ts && git -C $REPO commit -qm "feat(straat): render $nm" && git -C $REPO push -q
+        fi
+      done
+    done
+  done
+  echo "HOEKEN KLAAR"
 else
   render "$@"
 fi

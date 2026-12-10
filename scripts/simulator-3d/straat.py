@@ -88,7 +88,18 @@ assert PERIODE in ("", "voor1950", "na1990"), PERIODE
 # (Brent 04-12-2026). Trees, cars and hedges stay as they are.
 SNEDE = int(os.environ.get("SNEDE", "0") or 0)
 assert SNEDE in (0, 1, 2), SNEDE
-NAAM = f"{WONING}-b{round(W * 10)}" + (f"-l{BOUWLAGEN}" if APP else "") + (f"-{PERIODE}" if PERIODE else "") + (f"-snede{SNEDE}" if SNEDE else "")
+# HOEK: the corner the camera looks from, as in the damp simulator (IsoHouse3D: hoekAz).
+# vr = front right (the drying simulator's only corner), vl front left, ar back right, al back
+# left. Before, the app showed the front-right render mirrored for the other corners
+# (straat.tsx: spiegel): the neighbour of a semi-detached house then stood on the wrong side.
+HOEK = os.environ.get("HOEK", "vr") or "vr"
+assert HOEK in ("vr", "vl", "ar", "al"), HOEK
+SX = -1 if HOEK[1] == "l" else 1  # the camera's side along x: +1 right of the house, -1 left
+SZ = -1 if HOEK[0] == "a" else 1  # along z: +1 in front (the street), -1 behind (the gardens)
+# The apartment and the cut street are laid out for front right only: the apartment keeps the
+# camera side empty, and SNEDE cuts the neighbour against the right side wall.
+assert HOEK == "vr" or (WONING != "appartement" and not SNEDE), "HOEK alleen voor rijwoning, halfopen en open, zonder SNEDE"
+NAAM = f"{WONING}-b{round(W * 10)}" + (f"-l{BOUWLAGEN}" if APP else "") + (f"-{PERIODE}" if PERIODE else "") + (f"-snede{SNEDE}" if SNEDE else "") + (f"-{HOEK}" if HOEK != "vr" else "")
 T, FH = 0.24, 2.9
 # Vloer van de live unit boven de straat: twee bouwlagen eronder (IsoHouse3D: het spook-blok).
 YU = 2 * FH if APP else 0.0
@@ -944,10 +955,14 @@ def struik(x, z, hoogte, breed):
 
 UIT = [(-T - 0.05, W + T + 0.05, -T - 0.05, F + 0.05)]  # geen gras onder de live woning
 
-# Wat de camera ziet, in schermcoördinaten (zelfde assen als three.js).
-_R = Vector((1, 0, -1)).normalized()
-_O = Vector((-1, 2, -1)).normalized()
-_DOEL = Vector((W / 2, YU, L / 2 + 3))
+# Wat de camera ziet, in schermcoördinaten (zelfde assen als three.js), voor deze HOEK:
+# IsoHouse3D zetAssen bij hoekAz, en het midden zoals straat.tsx het beeld plaatst (spiegel:
+# l/2 + 3 gespiegeld om het huis). Met de assen van voor-rechts snoeide de culling vanuit een
+# andere hoek weg wat daar juist in beeld staat.
+_R = Vector((SZ, 0, -SX)).normalized()
+_K = Vector((SX, 1, SZ)).normalized()
+_O = _K.cross(_R).normalized()
+_DOEL = Vector((W / 2, YU, L / 2 + 3 * SZ))
 _HALF = (SCHAAL / 2, SCHAAL * RES[1] / RES[0] / 2)
 
 
@@ -1458,7 +1473,11 @@ def omgeving():
     gz2 = gazon("gazon-over", -reik, W + reik, PAD1 + 0.02, zs(-1, EIND), UIT)
     verspreid(gz2, GAZON, 1300, (0.7, 1.35), hou_basis=False, rechtop=True)
     for kant in (1, -1):
-        wd = gazon("weide", -reik, W + reik, *zr(kant, EIND, EIND + 16), [])
+        # Vanuit een achterhoek ligt het weiland achter de live woning vooraan in beeld, tot aan
+        # de onderrand: 16 m liet daar een kale strook grasvlak zonder sprieten, op de plek waar
+        # vanuit voor-rechts de tuinen van de overkant staan. in_beeld snoeit wat erbuiten valt.
+        diep = 40 if kant == 1 and SZ < 0 else 16
+        wd = gazon("weide", -reik, W + reik, *zr(kant, EIND, EIND + diep), [])
         verspreid(wd, WEIDE, 260, (0.7, 1.4), hou_basis=False, rechtop=True)
 
 
@@ -1870,19 +1889,23 @@ wl.new(ramp.outputs["Color"], mix.inputs[7])
 wl.new(lp.outputs["Is Glossy Ray"], mix.inputs["Factor"])
 wl.new(mix.outputs[2], bg.inputs["Color"])
 
-# Zelfde zon als IsoHouse3D: rechtsvoor en hoog, richting (11, 24, 6) in three.js.
+# Zelfde zon als IsoHouse3D: rechtsvoor en hoog, richting (11, 24, 6) in three.js, en net als
+# daar meegedraaid met de hoek (hoekAz - 45°), zodat de schaduwen in de render vallen zoals
+# die van de live woning.
 zon = bpy.data.lights.new("zon", "SUN")
 zon.energy = 4.6
 zon.angle = math.radians(2.5)
 zon.color = srgb("#fff3e2")
 zo = bpy.data.objects.new("zon", zon)
 sc.collection.objects.link(zo)
-zo.rotation_euler = V(11, 24, 6).to_track_quat("Z", "Y").to_euler()
+_ROT = math.atan2(SX, SZ) - math.pi / 4  # hoekAz: atan2(sin, cos) van de kijkrichting
+_CR, _SN = math.cos(_ROT), math.sin(_ROT)
+zo.rotation_euler = V(11 * _CR + 6 * _SN, 24, -11 * _SN + 6 * _CR).to_track_quat("Z", "Y").to_euler()
 
-KIJK = V(1, 1, 1).normalized()
-RECHTS = V(1, 0, -1).normalized()
-OP = V(-1, 2, -1).normalized()
-DOEL = V(W / 2, YU, L / 2 + 3)
+KIJK = V(*_K)
+RECHTS = V(*_R)
+OP = V(*_O)
+DOEL = V(*_DOEL)
 cam = bpy.data.cameras.new("cam")
 cam.type = "ORTHO"
 cam.ortho_scale = SCHAAL
@@ -1919,6 +1942,8 @@ def gescheiden(a, b):
 def sorteer_voor():
     """Zet in de collectie 'voor' wat de live woning kan overlappen.
 
+    Hieronder voor voor-rechts beschreven; voor een andere HOEK gelden dezelfde regels
+    gespiegeld (SX, SZ): rechts wordt links, de voorgevel de achtergevel.
     De camera kijkt van +x, +y en +z. Een object dat helemaal rechts van de woning
     (x > w + T) of vóór haar voorgevel (z > F) staat, kan nooit achter haar zitten:
     elke kijkstraal naar de camera blijft aan die kant van het gevelvlak. Staat zo'n
@@ -1953,12 +1978,17 @@ def sorteer_voor():
         # ervoor. De gevel van de buur aan de gemene muur ligt precies in het vlak van de
         # voorgevel (z = F) en kwam door de test hieronder in de voorlaag; daar schilderde
         # hij een strook baksteen over de oversteek van het live dak.
-        if max(xs) < -T + 0.01:
+        # (Gespiegeld: x0/x1 en z0/z1 in de kijkrichting van deze hoek.)
+        ux = [x * SX for x in xs]
+        uz = [z * SZ for z in zs_]
+        x_ver, x_dicht = (-T, W + T) if SX > 0 else (-(W + T), T)
+        z_dicht = F if SZ > 0 else T
+        if max(ux) < x_ver + 0.01:
             continue
         # Met marge: een buur die precies tegen de zijgevel staat begint op x = W + T. Met
         # een strikte vergelijking viel zijn dak in de achterlaag en zijn puntgevel in de
         # voorlaag, en stak er een driehoek baksteen door het dak van de woning.
-        if not (min(xs) > W + T - 0.05 or min(zs_) > F - 0.05):
+        if not (min(ux) > x_dicht - 0.05 or min(uz) > z_dicht - 0.05):
             continue
         u0, u1, v0, v1 = scherm(pts)
         if u1 < hu0 or u0 > hu1 or v1 < hv0 or v0 > hv1:

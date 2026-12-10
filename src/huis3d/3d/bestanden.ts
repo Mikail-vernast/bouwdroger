@@ -5,6 +5,7 @@
   zodat de pagina het kan gebruiken zonder de 3D-chunk binnen te halen.
 */
 import type { Periode } from "../periode";
+import type { Hoek } from "../types";
 export const TEXTUUR = {
   baksteen: "/simulator/3d/baksteen.webp",
   arduin: "/simulator/3d/arduin.webp",
@@ -76,16 +77,48 @@ export function heeftStraat(woning: string): woning is StraatWoning {
  */
 /** A building period other than 1950–1990 has its own street, with neighbours of that time: -voor1950, -na1990. */
 /** `doorsnede` 1|2: the same street with the neighbours cut at that storey's ceiling (straat.py SNEDE). */
-export function straatBeelden(woning: StraatWoning, breedte: number, maat: StraatMaat, lagen = 1, periode: Periode = "1950-1990", doorsnede = 0): [string, string] {
+/**
+ * `hoek`: the corner the camera looks from. Front right is the street every simulator has; a
+ * corner in STRAAT_HOEKEN has its own render (-vl, -ar, -al), the others get front right and
+ * straat.tsx mirrors it (straatHoekEcht). A cut street exists for front right only: with a
+ * corner of its own, there is none (the whole street stays, see straat.tsx).
+ */
+export function straatBeelden(woning: StraatWoning, breedte: number, maat: StraatMaat, lagen = 1, periode: Periode = "1950-1990", doorsnede = 0, hoek?: Hoek): [string, string] {
   const s = maat === "groot" ? "" : `-${maat}`;
   const l = woning === "appartement" ? `-l${Math.min(2, Math.max(1, Math.round(lagen)))}` : "";
   const p = periode === "1950-1990" || woning === "appartement" ? "" : `-${periode}`;
-  const b = `${woning}-b${Math.round(breedte * 10)}${l}${p}${doorsnede ? `-snede${doorsnede}` : ""}`;
+  const h = !doorsnede && straatHoekEcht(woning, breedte, periode, hoek) ? `-${hoekCode(hoek!)}` : "";
+  const b = `${woning}-b${Math.round(breedte * 10)}${l}${p}${doorsnede ? `-snede${doorsnede}` : ""}${h}`;
   // De scherpe maten zijn AVIF: de helft van de bytes van WebP voor dit gras en deze hagen.
   // De mini blijft WebP, die elke browser leest: een browser zonder AVIF (Safari < 16.4)
   // houdt zo de mini-straat, want Straat3D valt erop terug als het scherpe paar mislukt.
   const ext = maat === "mini" ? "webp" : "avif";
   return [`/simulator/straat/${b}-achter${s}.${ext}`, `/simulator/straat/${b}-voor${s}.${ext}`];
+}
+
+/**
+ * The streets rendered from a corner other than front right (straat.py HOEK), by file name
+ * without the layer: a fixed list, so the simulator never asks for a picture that is not there
+ * (a 404 cost the whole street, StraatVangnet). `render-straat.sh hoeken` adds each render it
+ * finishes on the line under STRAAT_HOEKEN_LIJST.
+ */
+const STRAAT_HOEKEN: ReadonlySet<string> = new Set([
+  // STRAAT_HOEKEN_LIJST
+  "halfopen-b80-na1990-vl",
+]);
+
+/** A corner as a key, for comparing two of them: front right when there is none. */
+export const hoekSleutel = (h: Hoek | undefined) => `${h?.kant ?? "voor"}-${h?.zij ?? "rechts"}`;
+
+const hoekCode = (h: Hoek) => `${h.kant === "voor" ? "v" : "a"}${h.zij === "links" ? "l" : "r"}`;
+
+/** Whether `hoek` has a render of its own for this street; if not, straat.tsx mirrors front right. */
+export function straatHoekEcht(woning: StraatWoning, breedte: number, periode: Periode = "1950-1990", hoek?: Hoek): boolean {
+  if (!hoek || woning === "appartement") return false;
+  const c = hoekCode(hoek);
+  if (c === "vr") return false;
+  const p = periode === "1950-1990" ? "" : `-${periode}`;
+  return STRAAT_HOEKEN.has(`${woning}-b${Math.round(breedte * 10)}${p}-${c}`);
 }
 
 type Verbinding = { saveData?: boolean; effectiveType?: string };

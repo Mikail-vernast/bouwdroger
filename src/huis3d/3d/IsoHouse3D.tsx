@@ -42,7 +42,7 @@ import { bouwOmgeving } from "./omgeving";
 import { PERIODE_STIJL, periodeVan, type Periode } from "../periode";
 import { useReducedMotion } from "../useReducedMotion";
 import { useTaal } from "../taal";
-import { TEXTUUR, budget3D, heeftStraat, meld, naRust, straatBeelden, straatMaat, voorlaad, warm, type StraatWoning, GRAS_TEXTUUR } from "./bestanden";
+import { TEXTUUR, budget3D, heeftStraat, hoekSleutel, meld, naRust, straatBeelden, straatMaat, voorlaad, warm, type StraatWoning, GRAS_TEXTUUR } from "./bestanden";
 import Straat3D, { StraatVangnet } from "./straat";
 
 /*
@@ -69,6 +69,16 @@ import Straat3D, { StraatVangnet } from "./straat";
  * 1–3: een gedeelde link met ?startbeeld=-1 spiegelde anders de hele scène.
  */
 const STARTBEELD_RUIM = typeof window === "undefined" ? 1 : Math.min(3, Math.max(1, Number(new URLSearchParams(window.location.search).get("startbeeld")) || 1));
+
+/**
+ * How far the camera may turn off the street picture's corner before the picture is gone
+ * (radians). The picture turns along about the house's vertical axis (straat.tsx: draai), so it
+ * stays square to the view, but what stands away from that axis slips: ~0,65 m at 5 m out at
+ * half of this. Before, the picture faded on the clock from the start of the turn, as a plane
+ * fixed in the world that slid off sideways, and came back only after the turn: most of it
+ * showed the live street (omgeving.ts), which looks much plainer.
+ */
+const STRAAT_DRAAI = Math.PI / 12;
 
 /** Hoe lang de 3D hooguit op de scherpe straat wacht voor ze zich klaar meldt (ms). */
 const STRAAT_WACHT = 4000;
@@ -245,6 +255,7 @@ interface Woningplan {
 
 export type { Hoek };
 export const VOOR_RECHTS: Hoek = { kant: "voor", zij: "rechts" };
+const HOEKEN: Hoek[] = [{ kant: "voor", zij: "links" }, { kant: "achter", zij: "rechts" }, { kant: "achter", zij: "links" }];
 export const isVoorRechts = (h: Hoek): boolean => h.kant === "voor" && h.zij === "rechts";
 
 /** The two facades nearest the camera: cut open at HC on the active storey. */
@@ -851,6 +862,11 @@ function Scene(props: SceneProps) {
   const draai = useRef({ az: hoekAz(doelHoek), van: hoekAz(doelHoek), naar: hoekAz(doelHoek), start: 0, doel: doelHoek, gewisseld: true });
   const assen = useMemo(() => nieuweAssen(hoekAz(doelHoek)), []); // eslint-disable-line react-hooks/exhaustive-deps
   const straatHoek = useRef(1);
+  /** How far the camera has turned off the corner of the street picture (radians), and which corner's picture is in. */
+  const straatDraai = useRef(0);
+  // The first picture is for the first corner; after a turn to a corner with a render of its
+  // own, its picture loads first (straat.tsx sets this).
+  const straatHoekStaat = useRef(hoekSleutel(doelHoek));
   const materiaal = props.materiaal ?? STANDAARD_MATERIAAL;
   const { l, buren } = WONING[woning];
   const w = props.breedte ?? WONING[woning].w;
@@ -1294,10 +1310,15 @@ function Scene(props: SceneProps) {
           ...straatBeelden(s.woning, s.breedte, doelMaat, straatLagen, s.woning === "appartement" ? "1950-1990" : straatPeriode),
         ]),
       ];
+      // A house that turns: the other corners' pictures of this street, so a turn finds its
+      // picture in the cache (the ones without a render of their own are this same picture).
+      if (draaitOoit) {
+        for (const h of HOEKEN) urls.push(...straatBeelden(sWoning, sW, "mini", straatLagen, straatPeriode, 0, h), ...straatBeelden(sWoning, sW, doelMaat, straatLagen, straatPeriode, 0, h));
+      }
       warm(urls);
     }, 600);
     return () => window.clearTimeout(t);
-  }, [scherpe, straatSleutel, doelMaat, reduced, sWoning, sW, straatLagen, straatPeriode, straatVooraf]);
+  }, [scherpe, straatSleutel, doelMaat, reduced, sWoning, sW, straatLagen, straatPeriode, straatVooraf, draaitOoit]);
 
   // Staat de nieuwste straat er, dan mag de woning van type wisselen (useTypeNaStraat).
   const onStraat = props.onStraat;
@@ -1432,10 +1453,13 @@ function Scene(props: SceneProps) {
       draait = d.az !== d.naar;
     }
     zetAssen(assen, d.az);
-    // The street is a picture for one corner: it fades out while the camera turns and back in
-    // once it stands on the new corner (the picture swaps with the house, halfway through).
-    const straatDoel = draait ? 0 : 1;
-    straatHoek.current += (straatDoel - straatHoek.current) * Math.min(1, delta * 4);
+    // The street is a picture for one corner: it turns along a little and fades out as the camera
+    // leaves that corner, and the next corner's picture (swapped with the house, halfway) fades
+    // in over the last stretch of the turn, once it is loaded.
+    const azBeeld = hoekAz(hoek);
+    straatDraai.current = naarAz(azBeeld, d.az) - azBeeld;
+    const straatDoel = straatHoekStaat.current === hoekSleutel(hoek) ? Math.max(0, 1 - Math.abs(straatDraai.current) / STRAAT_DRAAI) : 0;
+    straatHoek.current += (straatDoel - straatHoek.current) * Math.min(1, delta * (draait ? 12 : 4));
     if (Math.abs(straatHoek.current - straatDoel) < 0.004) straatHoek.current = straatDoel;
     straatVol.current = straten.some((st) => st.geladen) ? straatHoek.current : 0;
     // In the opened cellar the live ground would lie over it: there the picture alone.
@@ -1596,7 +1620,7 @@ function Scene(props: SceneProps) {
           <Suspense fallback={null}>
             <Straat3D
               woning={st.woning} w={st.w} l={st.l} lagen={st.lagen} periode={st.periode} doel={straatMaat(budget3D(), GSM)}
-              open={openStand} snede={yfAct + HC} plafond={Math.max(yfAct, SLAB) + H} vloer={yfAct} doorsnede={st.woning !== "rijwoning" ? 0 : act <= 0 ? 1 : act === 1 && act < lagen ? 2 : 0} doorsnedeNodig={open} zicht={{ get current() { return st.zicht.current * straatHoek.current; } }} orde={straten.length - 1 - i} onKlaar={() => straatKlaar(st.sleutel)} onScherp={() => setScherpe(st.sleutel)} hoek={hoek} gaten={gaten}
+              open={openStand} snede={yfAct + HC} plafond={Math.max(yfAct, SLAB) + H} vloer={yfAct} doorsnede={st.woning !== "rijwoning" ? 0 : act <= 0 ? 1 : act === 1 && act < lagen ? 2 : 0} doorsnedeNodig={open} zicht={{ get current() { return st.zicht.current * straatHoek.current; } }} orde={straten.length - 1 - i} onKlaar={() => straatKlaar(st.sleutel)} onScherp={() => setScherpe(st.sleutel)} hoek={hoek} draai={straatDraai} hoekStaat={straatHoekStaat} gaten={gaten}
             />
           </Suspense>
         </StraatVangnet>
