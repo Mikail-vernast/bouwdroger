@@ -456,11 +456,17 @@ export default function Interieur(props: Props) {
     const meubelStukken = ins.stukken.filter((s) => !s.wand);
     const sleutels = new Set(valSleutels(meubelStukken).values());
     const val = !reduced ? valVolgorde(meubelStukken, vorigeSleutels.current) : new Map<Stuk, number>();
+    // A group that makes way falls back in when it returns, as the room's furniture does when it
+    // is built: every piece of it carries a fall, on the group's own clock (wijkMats). A group
+    // with a new piece also falls with the rest when the room is built.
+    const wijkVal = new Map([...groepen].map(([g, st]) => [g, !reduced ? valVolgorde(st, new Set()) : new Map<Stuk, number>()]));
     return {
       sleutels,
       valLaatste: val.size ? Math.max(...val.values()) : -1,
       meubels: voegSamen(blijft, prims, kit, yf, val),
-      wijkend: new Map([...groepen].map(([g, st]) => [g, voegSamen(st, prims, kit, yf, val)])),
+      wijkend: new Map([...groepen].map(([g, st]) => [g, voegSamen(st, prims, kit, yf, wijkVal.get(g))])),
+      wijkLaatste: new Map([...wijkVal].map(([g, v]) => [g, v.size ? Math.max(...v.values()) : -1])),
+      wijkNieuw: new Set([...groepen].filter(([, st]) => st.some((x) => val.has(x))).map(([g]) => g)),
       deuren: voegSamen(ins.stukken.filter((s) => s.wand), prims, kit, 0),
       afw: bouwAfwerking(laag, openingen, ramen, trappen, w, l, yf, afw, ins, groepVan, gevelHoogte),
     };
@@ -520,12 +526,14 @@ export default function Interieur(props: Props) {
   }, [mats]);
 
   // The fading groups get their own copies of the furniture materials, transparent.
+  // Each group its own fall clock: it falls back in on its own, while the rest stays put.
+  const wijkKlok = useMemo(() => new Map([...geo.wijkend.keys()].map((g) => [g, { value: 1e4 }])), [geo]);
   const wijkMats = useMemo(() => new Map([...geo.wijkend].map(([g, klassen]) => [g, new Map([...klassen.keys()].map((k) => {
     // Fresh rather than a clone: a clone does not carry the drop patch along.
-    const m = meubel(valPatch(maakKlasse(k), valKlok));
+    const m = meubel(valPatch(maakKlasse(k), wijkKlok.get(g) ?? valKlok));
     m.transparent = true;
     return [k, m];
-  }))])), [geo, valKlok]);
+  }))])), [geo, valKlok, wijkKlok]);
   // Their contact shadow, one material per group, faded with them.
   const wijkSchaduw = useMemo(() => new Map([...geo.afw.schaduwWijk.keys()].map((g) => [g, mats.schaduw.clone()])), [geo, mats]);
   useEffect(() => () => {
@@ -533,6 +541,9 @@ export default function Interieur(props: Props) {
     for (const m of wijkSchaduw.values()) m.dispose();
   }, [wijkMats, wijkSchaduw]);
   const wijkStand = useRef(new Map<string, number>());
+  /** When each group's fall started (s; -1 = on the next frame), and the target it had last frame. */
+  const wijkStart = useRef(new Map<string, number>());
+  const wijkDoel = useRef(new Map<string, number>());
   const wijkGroepen = useRef(new Map<string, Group>());
 
   // Volg de animatie van de groepen in IsoHouse3D: binnenwanden zakken tot de snede en groeien uit de vloer; de meubels vallen (val.ts).
@@ -543,11 +554,12 @@ export default function Interieur(props: Props) {
   const tekenOpnieuw = useThree((st) => st.invalidate);
   useLayoutEffect(() => {
     vorigeSleutels.current = geo.sleutels;
+    for (const g of geo.wijkNieuw) { wijkStart.current.set(g, -1); const k = wijkKlok.get(g); if (k) k.value = 0; }
     if (geo.valLaatste < 0) return;
     valStart.current = -1;
     valKlok.value = 0;
     tekenOpnieuw();
-  }, [geo, valKlok, tekenOpnieuw]);
+  }, [geo, valKlok, wijkKlok, tekenOpnieuw]);
 
   useFrame(({ invalidate }, delta) => {
     const b = binnenRef.current, i = inrichtingRef.current;
@@ -567,12 +579,32 @@ export default function Interieur(props: Props) {
     const groepen = new Set([...wijkMats.keys(), ...wijkSchaduw.keys()]);
     for (const g of groepen) {
       const doel = wijk?.zicht.current[g] ?? 1;
+      const klok = wijkKlok.get(g);
+      const laatste = geo.wijkLaatste.get(g) ?? -1;
+      // Back after making way: it falls in piece by piece rather than fading up where it stood.
+      const was = wijkDoel.current.get(g) ?? 1;
+      wijkDoel.current.set(g, doel);
+      if (was < 0.5 && doel >= 0.5 && klok && laatste >= 0) {
+        wijkStart.current.set(g, -1);
+        klok.value = 0;
+        wijkStand.current.set(g, doel);
+      }
+      const start = wijkStart.current.get(g);
+      /** How far the fall is: the contact shadow grows with it instead of lying there first. */
+      let land = 1;
+      if (klok && start !== undefined) {
+        const tijd = performance.now() / 1000;
+        if (start < 0) wijkStart.current.set(g, tijd);
+        const t = start < 0 ? 0 : tijd - start;
+        if (t < valEinde(laatste)) { klok.value = t; wijkt = true; land = t / valEinde(laatste); }
+        else { klok.value = 1e4; wijkStart.current.delete(g); }
+      }
       const nu = wijkStand.current.get(g) ?? 1;
       let st = MathUtils.damp(nu, doel, 5, Math.min(delta, 0.1));
       if (Math.abs(st - doel) < 0.004) st = doel; else wijkt = true;
       wijkStand.current.set(g, st);
       const sm = wijkSchaduw.get(g);
-      if (sm) { sm.opacity = mats.schaduw.opacity * st; sm.visible = st > 0.01; }
+      if (sm) { sm.opacity = mats.schaduw.opacity * st * land; sm.visible = st * land > 0.01; }
       const ms = wijkMats.get(g);
       if (!ms) continue;
       for (const m of ms.values()) { m.opacity = st; m.depthWrite = st > 0.98; }
