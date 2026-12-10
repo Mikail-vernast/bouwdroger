@@ -104,6 +104,7 @@ export function straatBeelden(woning: StraatWoning, breedte: number, maat: Straa
  */
 const STRAAT_HOEKEN: ReadonlySet<string> = new Set([
   // STRAAT_HOEKEN_LIJST
+  "rijwoning-b75-na1990-ar",
   "open-b100-voor1950-ar",
   "halfopen-b80-voor1950-ar",
   "rijwoning-b75-voor1950-ar",
