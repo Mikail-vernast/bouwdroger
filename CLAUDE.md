@@ -100,12 +100,15 @@ betaling). Verander je iets aan de prijs- of orderlogica, controleer dan beide.
 
 ### Machines huren is een webshop: afhalen of leveren
 
-`/verhuur/machines` (tot 12-2026 `/verhuur/afhalen`, dat permanent doorverwijst) toont
-het assortiment, zonder vragen vooraf. `/verhuur/machines/winkelwagen` toont huurperiode,
-aantallen en daarna de keuze zelf afhalen of laten leveren (`WijzeKeuze`) met transport,
-`/verhuur/machines/boeking` afhaalmoment of leveradres, gegevens en betaling, en
-`/verhuur/machines/bevestiging` is de `return_url` van `api/afhaal-checkout.ts`. Vóór de
-winkelwagen wordt niets gevraagd: geen contactgegevens, geen calculator.
+`/verhuur/machines` (tot 12-2026 `/verhuur/afhalen`, dat permanent doorverwijst) is de
+catalogus: alles zichtbaar, niets te beslissen; een klik op een kaart opent de
+productinfo (`ProductInfo`). `/verhuur/machines/winkelwagen` toont toestellen, huurperiode
+en huurprijs, met "Verder boeken" en "Verder winkelen". Pas daar begint de funnel:
+`/verhuur/machines/boeking` heeft geen menu en geen footer (zoals de pakketboeking) en
+vraagt achtereenvolgens afhalen of leveren (`WijzeKeuze`, met transport en tijdslot of
+leveradres), gegevens en betaling. `/verhuur/machines/bevestiging` is de `return_url` van
+`api/afhaal-checkout.ts`. Catalogus en winkelwagen zijn om te verkopen, de funnel om af te
+ronden.
 
 Leveren kost `LOSSE_LEVERING_BASIS` plus het zonetarief van de postcode (`losseLevering`
 in `src/lib/afhalen.ts`): de zonetarieven dekken enkel de meerkost boven de thuiszone, en

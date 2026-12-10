@@ -7,10 +7,13 @@ import { AFHAAL, euro } from "./afhaal";
  * stappenbalk en de winkelwagenbalk onderaan op mobiel.
  */
 
+/*
+  De funnel begint ná de winkelwagen: winkelen staat er als afgeronde stap,
+  zodat de klant ziet waar hij terug kan, en de rest is afronden.
+*/
 const STAPPEN = [
-  { label: "Producten", to: AFHAAL.shop },
   { label: "Winkelwagen", to: AFHAAL.wagen },
-  { label: "Afhaalmoment" },
+  { label: "Afhalen of leveren" },
   { label: "Gegevens" },
   { label: "Betaling" },
 ];
@@ -18,7 +21,7 @@ const STAPPEN = [
 /** De stappenbalk; afgeronde stappen met een pad zijn klikbaar. */
 export function Stappen({ huidig }: { huidig: number }) {
   return (
-    <ol className="steps" aria-label="Stappen van uw afhaalreservatie">
+    <ol className="steps" aria-label="Stappen van uw bestelling">
       {STAPPEN.map((stap, i) => {
         const klasse = i < huidig ? "done" : i === huidig ? "cur" : undefined;
         return (

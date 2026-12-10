@@ -3,11 +3,10 @@ import { Link, useNavigate } from "react-router-dom";
 import { CheckoutElementsProvider } from "@stripe/react-stripe-js/checkout";
 import type { Stripe as StripeJs } from "@stripe/stripe-js";
 import PageMeta from "@/components/PageMeta";
-import V3Header from "@/components/home-v3/V3Header";
-import V3Footer from "@/components/home-v3/V3Footer";
 import BoekingBetaalformulier from "@/components/verhuur/BoekingBetaalformulier";
 import { CheckIcon, PinIcon } from "@/components/home-v3/icons";
-import { AfhaalHero } from "@/components/afhalen/delen";
+import { Stappen } from "@/components/afhalen/delen";
+import { WijzeKeuze } from "@/components/afhalen/WijzeKeuze";
 import { AFHAAL, BETAAL_KEY as STORAGE_KEY, euro, inclBtw, wagenTransport, wijzeTekst } from "@/components/afhalen/afhaal";
 import { PICKUP_PERIODS, PICKUP_SLOTS } from "@/data/afhalen";
 import { SEO } from "@/data/seo";
@@ -94,8 +93,8 @@ const AfhaalBoekingPage = () => {
   const [gemount, setGemount] = useState(false);
   useEffect(() => setGemount(true), []);
   useEffect(() => {
-    if (gemount && (summary.units === 0 || !wagen.wijze)) navigate(AFHAAL.wagen, { replace: true });
-  }, [gemount, summary.units, wagen.wijze, navigate]);
+    if (gemount && summary.units === 0) navigate(AFHAAL.wagen, { replace: true });
+  }, [gemount, summary.units, navigate]);
 
   const leveren = wagen.wijze === "leveren";
   const woord = wijzeTekst(wagen.wijze);
@@ -161,6 +160,7 @@ const AfhaalBoekingPage = () => {
   const periodeLabel = PICKUP_PERIODS.find(([d]) => d === days)?.[1] ?? `${days} dagen`;
 
   const missingAfhalen: Missing[] = [];
+  if (!wagen.wijze) missingAfhalen.push({ field: "wijzeTitel", text: "Kies afhalen of leveren." });
   if (!date) missingAfhalen.push({ field: "aDate", text: `Kies een ${woord.start.toLowerCase()}.` });
   if (leveren) {
     if (!street.trim()) missingAfhalen.push({ field: "lStraat", text: "Vul straat en huisnummer in." });
@@ -317,22 +317,26 @@ const AfhaalBoekingPage = () => {
   return (
     <div className="v3c as">
       <PageMeta {...SEO.verhuurAfhalenBoeking} />
-      <V3Header darkUntil=".as-hero" />
-      <AfhaalHero compact titel={leveren ? "Uw levering" : "Uw afhaalreservatie"}>
-        <p className="sub">
-          {leveren
-            ? "Wij brengen uw machines en halen ze na de huurperiode weer op."
-            : "U kiest een moment, wij zetten alles klaar in Aartselaar."}
-        </p>
-      </AfhaalHero>
+      {/*
+        Vanaf hier is het een funnel: geen menu en geen footer, net als de
+        pakketboeking (`.vb-kop` in VerhuurBoekingPage). Winkelen gebeurde op de
+        vorige pagina's; wie hier staat, rondt af. Terug kan via de stappen.
+      */}
+      <header className="fun-kop">
+        <img src="/vernast/logo-horizontal-black.webp" alt="Vernast" width={1600} height={268} decoding="async" />
+      </header>
 
       <main className="page">
         <div className="wrap">
+          <Stappen huidig={stap === "afhalen" ? 1 : stap === "gegevens" ? 2 : 3} />
 
           <div className="two">
             <div>
               {stap === "afhalen" && (
                 <section className="blk">
+                  <WijzeKeuze compact metPostcode={false} />
+                  {wagen.wijze && (
+                    <>
                   <h2>{leveren ? "Waar leveren we?" : "Hoe laat komt u uw toestellen halen?"}</h2>
                   <p className="bs">
                     {leveren
@@ -448,6 +452,9 @@ const AfhaalBoekingPage = () => {
                           Open op weekdagen van 7:30 tot 17:00.
                         </span>
                       </div>
+
+                    </>
+                  )}
 
                     </>
                   )}
@@ -674,7 +681,7 @@ const AfhaalBoekingPage = () => {
             </div>
 
             <aside className="ovz" aria-label="Uw bestelling">
-              <h2>{leveren ? "Uw bestelling" : "Uw afhaalreservatie"}</h2>
+              <h2>Uw bestelling</h2>
               {summary.lines.length > 0 && (
                 <div className="thumbs">
                   {summary.lines.map((line) => (
@@ -699,7 +706,7 @@ const AfhaalBoekingPage = () => {
               </div>
               {periode && (
                 <div className="row">
-                  <span>{leveren ? "Levering → ophaling" : "Afhalen → terug"}</span>
+                  <span>{leveren ? "Levering → ophaling" : wagen.wijze ? "Afhalen → terug" : "Periode"}</span>
                   <b>
                     {periode.start.toLocaleDateString("nl-BE", { day: "numeric", month: "short" })} →{" "}
                     {periode.end.toLocaleDateString("nl-BE", { day: "numeric", month: "short" })}
@@ -751,7 +758,6 @@ const AfhaalBoekingPage = () => {
         </div>
       </main>
 
-      <V3Footer />
     </div>
   );
 };

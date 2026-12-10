@@ -6,8 +6,7 @@ import V3Footer from "@/components/home-v3/V3Footer";
 import { AfhaalHero } from "@/components/afhalen/delen";
 import AfhaalAgenda from "@/components/afhalen/AfhaalAgenda";
 import SamenGehuurd from "@/components/afhalen/SamenGehuurd";
-import { AFHAAL, euro, inclBtw, wagenTransport } from "@/components/afhalen/afhaal";
-import { WijzeKeuze } from "@/components/afhalen/WijzeKeuze";
+import { AFHAAL, euro, inclBtw } from "@/components/afhalen/afhaal";
 import { PICKUP_PERIODS } from "@/data/afhalen";
 import { SEO } from "@/data/seo";
 import { earliestPickupDate, langhuurKorting, parseSelection, pickupSummary, pickupTotals } from "@/lib/afhalen";
@@ -52,18 +51,13 @@ const AfhaalWinkelwagenPage = () => {
     `api/afhaal-checkout.ts` gebruikt.
   */
   /*
-    Bij een levering komt het transport erbij, volgens de postcode. Zolang die
-    er niet is (of er geen vast tarief bestaat) rekent het totaal zonder, en
-    kan de klant niet verder: een totaal dat later nog stijgt is erger dan
-    een lege regel.
+    De winkelwagen is om te verkopen: toestellen, periode en huurprijs. Afhalen
+    of leveren, en dus het transport, komt pas in de funnel erna — de
+    klant hoeft hier niets te beslissen dat met de huur zelf niets te maken heeft.
   */
-  const leveren = wagen.wijze === "leveren";
   const excl = useKlant() === "bedrijf";
-  const lever = wagenTransport(wagen.wijze, wagen.land, wagen.postcode);
-  const transport = lever && lever.transport !== null ? lever.transport : null;
-  const zonderKorting = pickupTotals(summary.net, "afhaling", transport ?? 0);
-  const online = pickupTotals(summary.net, "online", transport ?? 0);
-  const kanVerder = wagen.wijze === "afhalen" || (leveren && transport !== null);
+  const zonderKorting = pickupTotals(summary.net, "afhaling");
+  const online = pickupTotals(summary.net, "online");
   const besparing = Math.round((zonderKorting.gross - online.gross) * 100) / 100;
 
   const langhuur = Math.round(langhuurKorting(wagen.days) * 100);
@@ -101,7 +95,7 @@ const AfhaalWinkelwagenPage = () => {
       {/* Geen stappenbalk en geen label: op de winkelwagen leidde dat af van wat er
           gekozen moet worden. */}
       <AfhaalHero compact titel="Uw winkelwagen">
-        <p className="sub">Kies wanneer u huurt, en of u afhaalt of laat leveren.</p>
+        <p className="sub">Controleer uw toestellen en kies wanneer u huurt.</p>
       </AfhaalHero>
 
       <main className="page">
@@ -119,7 +113,6 @@ const AfhaalWinkelwagenPage = () => {
                   blocked={blocked}
                   onStart={(iso) => zet({ date: iso })}
                   onDays={(dagen) => zet({ days: dagen })}
-                  leveren={leveren}
                 />
                 {checkingDates && <p className="hint">Beschikbaarheid nakijken…</p>}
                 {startVol && (
@@ -207,9 +200,6 @@ const AfhaalWinkelwagenPage = () => {
               </section>
 
 
-              {/* Na de toestellen en de periode, niet ervoor: eerst wat, dan hoe. */}
-              <WijzeKeuze />
-
               <SamenGehuurd
                 lijnen={summary.lines}
                 onAdd={(key) => stap(key, 1)}
@@ -234,26 +224,9 @@ const AfhaalWinkelwagenPage = () => {
                   <b>− {euro(inclBtw(summary.longStay))}</b>
                 </div>
               )}
-              {wagen.wijze === "afhalen" && (
-                <div className="row">
-                  <span>Zelf afhalen in Aartselaar</span>
-                  <b>Gratis</b>
-                </div>
-              )}
-              {leveren && (
-                <div className="row">
-                  <span>Levering en ophaling{lever?.zone ? ` (${lever.zone.postcode})` : ""}</span>
-                  <b>
-                    {transport !== null
-                      ? euro(inclBtw(transport))
-                      : lever?.zone
-                        ? "Op maat"
-                        : "Vul postcode in"}
-                  </b>
-                </div>
-              )}
+
               <div className="tot">
-                <span>Totaal incl. btw</span>
+                <span>Totale huurprijs incl. btw</span>
                 <b>{euro(zonderKorting.gross)}</b>
               </div>
               {besparing > 0 && (
@@ -267,20 +240,15 @@ const AfhaalWinkelwagenPage = () => {
               <button
                 type="button"
                 className="btn full"
-                disabled={summary.units === 0 || startVol || !kanVerder}
+                disabled={summary.units === 0 || startVol}
                 onClick={() => navigate(AFHAAL.boeking)}
               >
-                Verder met mijn bestelling
+                Verder boeken
               </button>
-              <p className="nt">
-                {!wagen.wijze
-                  ? "Kies eerst afhalen of leveren"
-                  : leveren && transport === null
-                    ? lever?.zone
-                      ? "Voor deze postcode maken we een prijs op maat: bel 03 689 90 65"
-                      : "Vul de postcode van het leveradres in"
-                    : "Nog geen betaling vereist"}
-              </p>
+              <Link className="btn ghost full" to={AFHAAL.shop} style={{ marginTop: 10 }}>
+                Verder winkelen
+              </Link>
+              <p className="nt">Afhalen of leveren kiest u in de volgende stap</p>
 
               {summary.units > 0 && <Bewaren selectie={wagenSelectie(wagen)} days={wagen.days} />}
             </aside>

@@ -117,7 +117,12 @@
 .as .wijze-prijs { font-size: 14px; color: var(--txt-mid); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .as .wijze-prijs b { color: var(--txt); }
 .as .wijze-prijs svg { color: var(--red); }
-.as .wijze.compact { margin: 0 0 18px; padding: 0; border: 0; background: none; }
+.as .wijze.compact { margin: 0 0 26px; padding: 0 0 22px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; }
+.as .wijze.compact:last-child { border-bottom: 0; padding-bottom: 0; margin-bottom: 0; }
+
+/* ---------- funnel: alleen het logo, zoals de pakketboeking ---------- */
+.as .fun-kop { display: flex; justify-content: center; align-items: center; padding: 18px 20px; background: #fff; border-bottom: 1px solid var(--line); }
+.as .fun-kop img { display: block; width: auto; height: 30px; }
 .as .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------- productraster ---------- */
@@ -383,6 +388,8 @@
 }
 @media (max-width: 640px) {
   .as .wrap { padding: 0 16px; }
+  .as .fun-kop { padding: 16px 16px 12px; }
+  .as .fun-kop img { height: 24px; }
   .as .wijze-opties { grid-template-columns: 1fr; }
   .as .cats-rij { flex-direction: column; gap: 0; }
   .as .btw-knop { order: 0; margin-bottom: 8px; }
@@ -542,3 +549,60 @@
   .as .samen ul { grid-template-columns: repeat(3, minmax(150px, 1fr)); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; }
   .as .samen li { scroll-snap-align: start; }
 }
+
+/* ---------- productkaart klikbaar, productinfo in een venster ---------- */
+.as .card button.ph { display: block; width: 100%; padding: 0; border: 0; cursor: pointer; font: inherit; }
+.as .card .ph .info-hint {
+  position: absolute; left: 50%; bottom: 12px; transform: translate(-50%, 6px); z-index: 2; opacity: 0;
+  background: rgba(20, 20, 20, 0.82); color: #fff; font-size: 12.5px; font-weight: 700; padding: 7px 14px;
+  border-radius: 99px; transition: opacity 0.15s, transform 0.15s; pointer-events: none; white-space: nowrap;
+}
+.as .card .ph:hover .info-hint, .as .card .ph:focus-visible .info-hint { opacity: 1; transform: translate(-50%, 0); }
+.as .card h3 .naam { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+.as .card h3 .naam:hover { color: var(--red); }
+
+.as .pi-achter {
+  position: fixed; inset: 0; z-index: 1000; background: rgba(20, 20, 20, 0.5);
+  display: grid; place-items: center; padding: 20px; overflow-y: auto;
+}
+.as .pi {
+  position: relative; background: #fff; border-radius: 24px; width: min(880px, 100%);
+  display: grid; grid-template-columns: 1fr 1.1fr; gap: 28px; padding: 24px;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.45);
+}
+.as .pi-sluit {
+  position: absolute; top: 14px; right: 14px; z-index: 3; width: 38px; height: 38px; border-radius: 50%;
+  border: 0; background: #f1efef; font-size: 22px; line-height: 1; cursor: pointer; color: var(--txt);
+}
+.as .pi-sluit:hover { background: #e4e1e1; }
+.as .pi-foto { position: relative; border-radius: 18px; overflow: hidden; background: #f3f1f1; aspect-ratio: 1 / 1; }
+.as .pi-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.as .pi-foto .tag {
+  position: absolute; top: 12px; left: 12px; background: rgba(255, 255, 255, 0.92); font-size: 12.5px;
+  font-weight: 600; padding: 6px 12px; border-radius: 99px;
+}
+.as .pi-tekst { display: flex; flex-direction: column; gap: 12px; padding: 8px 6px 4px 0; }
+.as .pi-tekst .grp { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--txt-dim); }
+.as .pi-tekst h2 { font-size: 26px; font-weight: 800; padding-right: 40px; }
+.as .pi-sub { font-size: 15px; line-height: 1.55; color: var(--txt-mid); }
+.as .pi-specs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.as .pi-specs li { font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 99px; background: #f3f1f1; }
+.as .pi .prijzen { display: grid; grid-template-columns: repeat(3, 1fr); margin: 4px 0 0; border-top: 1px solid var(--line); padding-top: 12px; }
+.as .pi .prijzen > div + div { border-left: 1px solid var(--line); padding-left: 12px; }
+.as .pi .prijzen dt { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--txt-dim); }
+.as .pi .prijzen dd { margin: 2px 0 0; font-size: 18px; font-weight: 800; }
+.as .pi .prijzen > div:first-child dd { color: var(--red); }
+.as .pi-btw { font-size: 12.5px; color: var(--txt-dim); }
+.as .pi-actie { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: auto; padding-top: 8px; }
+.as .pi-actie .qty output { min-width: 90px; }
+.as .pi-fiche { font-weight: 700; font-size: 14px; }
+@media (max-width: 720px) {
+  .as .pi-achter { place-items: end center; padding: 0; }
+  .as .pi { grid-template-columns: 1fr; gap: 16px; border-radius: 24px 24px 0 0; padding: 18px; max-height: 92vh; overflow-y: auto; }
+  .as .pi-foto { aspect-ratio: 4 / 3; }
+}
+
+/* De kaart toont enkel de dagprijs; week en maand staan in de productinfo. */
+.as .card .dagprijs { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin: 0; border-top: 1px solid var(--line); padding-top: 12px; }
+.as .card .dagprijs b { font-size: 22px; font-weight: 800; color: var(--red); }
+.as .card .dagprijs span { font-size: 13px; color: var(--txt-dim); }
