@@ -101,7 +101,7 @@ const AfhaalWinkelwagenPage = () => {
       {/* Geen stappenbalk en geen label: op de winkelwagen leidde dat af van wat er
           gekozen moet worden. */}
       <AfhaalHero compact titel="Uw winkelwagen">
-        <p className="sub">Kies afhalen of leveren, en wanneer u huurt.</p>
+        <p className="sub">Kies wanneer u huurt, en of u afhaalt of laat leveren.</p>
       </AfhaalHero>
 
       <main className="page">
@@ -109,10 +109,6 @@ const AfhaalWinkelwagenPage = () => {
 
           <div className="two">
             <div>
-              <div className="blk">
-                <WijzeKeuze compact />
-              </div>
-
               <section className="blk" aria-labelledby="periode-titel">
                 <h2 id="periode-titel">Wanneer wilt u huren?</h2>
                 <p className="bs">Huren gaat per hele week; vanaf vier weken krijgt u langhuurkorting.</p>
@@ -210,6 +206,9 @@ const AfhaalWinkelwagenPage = () => {
                 )}
               </section>
 
+
+              {/* Na de toestellen en de periode, niet ervoor: eerst wat, dan hoe. */}
+              <WijzeKeuze />
 
               <SamenGehuurd
                 lijnen={summary.lines}

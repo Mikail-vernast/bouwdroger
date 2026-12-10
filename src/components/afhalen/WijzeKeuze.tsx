@@ -3,7 +3,7 @@ import { useAfhaalWagen } from "@/hooks/useAfhaalWagen";
 import { euro, inclBtw, wagenTransport } from "./afhaal";
 
 /**
- * De eerste vraag van "Machines huren": afhalen of leveren.
+ * De vraag "afhalen of leveren" van Machines huren, in de winkelwagen.
  *
  * Tot 12-2026 was dit de afhaalwebshop, en wie zijn machines geleverd wilde
  * hebben, kwam via de knop op de homepage in een winkel waar dat niet kon. Nu
@@ -20,7 +20,7 @@ export function WijzeKeuze({ compact = false }: { compact?: boolean }) {
   return (
     <section className={`wijze${compact ? " compact" : ""}`} aria-labelledby="wijzeTitel">
       {!compact && (
-        <h2 id="wijzeTitel">Hoe krijgt u uw machines?</h2>
+        <h2 id="wijzeTitel">Afhalen of leveren?</h2>
       )}
       {compact && (
         <h2 id="wijzeTitel" className="vh">

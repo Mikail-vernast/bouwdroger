@@ -93,7 +93,7 @@
 .as .btw-knop button[aria-pressed="true"] { background: var(--txt); color: #fff; }
 
 /* ---------- eerste vraag: afhalen of leveren ---------- */
-.as .wijze { margin-top: 32px; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 22px; }
+.as .wijze { margin-top: 18px; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 26px; }
 .as .wijze h2 { font-size: 20px; font-weight: 800; margin-bottom: 14px; }
 .as .wijze-opties { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .as .wijze-opties button {

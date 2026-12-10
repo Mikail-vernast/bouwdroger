@@ -4,7 +4,6 @@ import PageMeta from "@/components/PageMeta";
 import V3Header from "@/components/home-v3/V3Header";
 import V3Footer from "@/components/home-v3/V3Footer";
 import { CheckIcon } from "@/components/home-v3/icons";
-import { WijzeKeuze } from "@/components/afhalen/WijzeKeuze";
 import { AfhaalHero, WagenBalk, WagenIcoon } from "@/components/afhalen/delen";
 import { AFHAAL, euro, inclBtw, pompVraag } from "@/components/afhalen/afhaal";
 import { PICKUP_GROUPS, PICKUP_PRODUCTS } from "@/data/afhalen";
@@ -23,8 +22,9 @@ import "@/styles/afhaalshop.css";
  *
  * Tot 12-2026 heette dit "Bouwdrogers afhalen" op /verhuur/afhalen. Maar de
  * tweede knop op de homepage is dé ingang voor wie losse machines wil, en die
- * wil ze net zo goed geleverd krijgen. Dus vraagt deze pagina als eerste:
- * afhalen of leveren (`WijzeKeuze`). De rest van de webshop volgt die keuze.
+ * wil ze net zo goed geleverd krijgen. Eerst kiest hij zijn machines; afhalen
+ * of leveren vraagt pas de winkelwagen (`WijzeKeuze`), zoals in elke webshop
+ * de verzendwijze na de producten komt.
  * Het oude adres verwijst permanent door (vercel.json).
  *
  * Dit was één lange formulierpagina: toestellen, datum, gegevens en betalen
@@ -159,8 +159,6 @@ const VerhuurAfhalenPage = () => {
       </AfhaalHero>
 
       <div className="wrap">
-        <WijzeKeuze />
-
         <div className="cats-rij">
         <div className="btw-knop" role="group" aria-label="Prijzen tonen">
           <button type="button" aria-pressed={!excl} onClick={() => kiesBtw("particulier")}>
