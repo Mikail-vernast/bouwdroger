@@ -3,7 +3,9 @@ import { useAfhaalWagen } from "@/hooks/useAfhaalWagen";
 import { euro, inclBtw, wagenTransport } from "./afhaal";
 
 /**
- * De vraag "afhalen of leveren" van Machines huren, in de winkelwagen.
+ * De vraag "afhalen of leveren" van Machines huren: de eerste stap van de
+ * boekingsfunnel, ná de winkelwagen. Winkelen vraagt niets; pas wie verder
+ * boekt, kiest hoe hij zijn machines krijgt.
  *
  * Tot 12-2026 was dit de afhaalwebshop, en wie zijn machines geleverd wilde
  * hebben, kwam via de knop op de homepage in een winkel waar dat niet kon. Nu
@@ -11,22 +13,22 @@ import { euro, inclBtw, wagenTransport } from "./afhaal";
  * met een transportprijs die de postcode bepaalt. Die prijs staat er meteen
  * bij, want hij hangt niet af van wat er in de wagen ligt.
  *
- * `compact` toont de keuze als een smalle schakelaar, voor in de winkelwagen.
+ * `compact` laat het eigen kader weg, voor binnen een blok van de boeking.
  */
-export function WijzeKeuze({ compact = false }: { compact?: boolean }) {
+export function WijzeKeuze({
+  compact = false,
+  metPostcode = true,
+}: {
+  compact?: boolean;
+  /** Uit wanneer het leveradres er meteen onder gevraagd wordt, met zijn eigen postcode. */
+  metPostcode?: boolean;
+}) {
   const { wagen, zet } = useAfhaalWagen();
   const lever = wagenTransport(wagen.wijze, wagen.land, wagen.postcode);
 
   return (
     <section className={`wijze${compact ? " compact" : ""}`} aria-labelledby="wijzeTitel">
-      {!compact && (
-        <h2 id="wijzeTitel">Afhalen of leveren?</h2>
-      )}
-      {compact && (
-        <h2 id="wijzeTitel" className="vh">
-          Afhalen of leveren
-        </h2>
-      )}
+      <h2 id="wijzeTitel">Afhalen of leveren?</h2>
       <div className="wijze-opties" role="group" aria-labelledby="wijzeTitel">
         <button type="button" aria-pressed={wagen.wijze === "afhalen"} onClick={() => zet({ wijze: "afhalen" })}>
           <b>Zelf afhalen</b>
@@ -38,7 +40,7 @@ export function WijzeKeuze({ compact = false }: { compact?: boolean }) {
         </button>
       </div>
 
-      {wagen.wijze === "leveren" && (
+      {metPostcode && wagen.wijze === "leveren" && (
         <div className="wijze-pc">
           <label htmlFor="wPostcode">Postcode leveradres</label>
           <div className="wijze-pc-rij">

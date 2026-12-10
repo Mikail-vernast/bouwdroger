@@ -1,13 +1,13 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import PageMeta from "@/components/PageMeta";
 import V3Header from "@/components/home-v3/V3Header";
 import V3Footer from "@/components/home-v3/V3Footer";
 import { CheckIcon } from "@/components/home-v3/icons";
 import { AfhaalHero, WagenBalk, WagenIcoon } from "@/components/afhalen/delen";
+import { ProductInfo } from "@/components/afhalen/ProductInfo";
 import { AFHAAL, euro, inclBtw, pompVraag } from "@/components/afhalen/afhaal";
 import { PICKUP_GROUPS, PICKUP_PRODUCTS } from "@/data/afhalen";
-import { TOESTEL_SLUG, toestelPad } from "@/data/verhuur";
 import { SEO } from "@/data/seo";
 import { normalizeDays, normalizeSlot, parseSelection, pickupSummary } from "@/lib/afhalen";
 import { ONLINE_DISCOUNT } from "@/lib/booking";
@@ -51,6 +51,9 @@ const VerhuurAfhalenPage = () => {
   const navigate = useNavigate();
   const { wagen, zet, stap } = useAfhaalWagen();
   const [cat, setCat] = useState(ALLES);
+  // Het product waarvan de informatie open staat; `null` = geen venster.
+  const [info, setInfo] = useState<string | null>(null);
+  const sluitInfo = useCallback(() => setInfo(null), []);
 
   /*
     Terug van Stripe op het oude adres: sessies die nog vóór deze webshop
@@ -201,18 +204,22 @@ const VerhuurAfhalenPage = () => {
                     Geen omschrijving en geen uitklapblok meer — de prijs per
                     dag, week en maand is wat een afhaler vergelijkt.
                   */}
-                  <div className="ph">
+                  <button
+                    type="button"
+                    className="ph"
+                    aria-label={`Meer over ${product.short}`}
+                    onClick={() => setInfo(product.key)}
+                  >
                     <img src={product.image} alt={product.name} loading="lazy" decoding="async" />
                     {product.badge && <span className="tag">{product.badge}</span>}
                     {aantal > 0 && <span className="badge">{aantal} in wagen</span>}
-                  </div>
+                    <span className="info-hint">Bekijk info</span>
+                  </button>
                   <div className="bd">
                     <h3>
-                      {TOESTEL_SLUG[product.key] ? (
-                        <Link to={toestelPad(product.key)}>{product.short}</Link>
-                      ) : (
-                        product.short
-                      )}
+                      <button type="button" className="naam" onClick={() => setInfo(product.key)}>
+                        {product.short}
+                      </button>
                     </h3>
                     <div className="chips">
                       {product.specs.slice(0, 2).map((spec, i) => (
@@ -221,22 +228,14 @@ const VerhuurAfhalenPage = () => {
                         </span>
                       ))}
                     </div>
-                    <dl className="prijzen" aria-label={`Huurprijs ${product.short}, ${excl ? "excl." : "incl."} btw`}>
-                      <div>
-                        <dt>Dag</dt>
-                        <dd>{euro(prijs(product.day))}</dd>
-                      </div>
-                      <div>
-                        <dt>Week</dt>
-                        <dd>{euro(prijs(pickupSummary([{ product, qty: 1 }], 7).net))}</dd>
-                      </div>
-                      <div>
-                        {/* Vier weken: daar begint de langhuurkorting, en die
-                            zit al in dit bedrag. */}
-                        <dt>Maand</dt>
-                        <dd>{euro(prijs(pickupSummary([{ product, qty: 1 }], 28).net))}</dd>
-                      </div>
-                    </dl>
+                    {/* Enkel de dagprijs: wat een vergelijker zoekt. Week en
+                        maand staan in de productinfo (`ProductInfo`). */}
+                    <p className="dagprijs">
+                      <b>{euro(prijs(product.day))}</b>
+                      <span>
+                        per dag · {excl ? "excl." : "incl."} btw
+                      </span>
+                    </p>
                     <div className="ft">
                       {product.max === 0 ? (
                         <span className="uit">Tijdelijk niet beschikbaar</span>
@@ -338,6 +337,21 @@ const VerhuurAfhalenPage = () => {
           </div>
         </section>
       </div>
+
+      {info &&
+        (() => {
+          const product = PICKUP_PRODUCTS.find((p) => p.key === info);
+          return product ? (
+            <ProductInfo
+              product={product}
+              aantal={wagen.qty[product.key] ?? 0}
+              prijs={prijs}
+              btwLabel={btwLabel}
+              onStap={(delta) => stap(product.key, delta)}
+              onSluit={sluitInfo}
+            />
+          ) : null;
+        })()}
 
       <WagenBalk units={summary.units} perDag={prijs(perDag)} btwLabel={btwLabel} />
       <V3Footer />

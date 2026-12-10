@@ -147,33 +147,36 @@ describe("de winkelwagen", () => {
 });
 
 describe("afhalen of leveren", () => {
-  it("vraagt de keuze pas in de winkelwagen, na de producten", () => {
+  const naarBoeking = () => {
+    toon("/verhuur/machines?d=ttk170%3A1&days=14");
+    fireEvent.click(screen.getAllByRole("link", { name: /naar winkelwagen/i })[0]);
+    fireEvent.click(screen.getByRole("button", { name: /verder boeken/i }));
+  };
+
+  it("vraagt niets tijdens het winkelen: de winkelwagen gaat meteen door", () => {
     toon("/verhuur/machines?d=ttk170%3A1&days=14");
     expect(screen.queryByRole("heading", { name: /afhalen of leveren/i })).toBeNull();
     fireEvent.click(screen.getAllByRole("link", { name: /naar winkelwagen/i })[0]);
-    expect(screen.getByRole("heading", { name: /afhalen of leveren/i })).toBeTruthy();
+    expect(screen.queryByRole("heading", { name: /afhalen of leveren/i })).toBeNull();
+    const verder = screen.getByRole("button", { name: /verder boeken/i }) as HTMLButtonElement;
+    expect(verder.disabled).toBe(false);
+    expect(screen.getByRole("link", { name: /verder winkelen/i })).toBeTruthy();
   });
 
-  it("laat pas verder gaan na de keuze", () => {
-    toon("/verhuur/machines?d=ttk170%3A1&days=14");
-    fireEvent.click(screen.getAllByRole("link", { name: /naar winkelwagen/i })[0]);
-    const verder = screen.getByRole("button", { name: /verder met mijn bestelling/i }) as HTMLButtonElement;
-    expect(verder.disabled).toBe(true);
-    fireEvent.click(screen.getByRole("button", { name: /zelf afhalen/i }));
-    expect(verder.disabled).toBe(false);
+  it("begint de funnel met afhalen of leveren, zonder menu en footer", () => {
+    naarBoeking();
+    expect(pad).toBe("/verhuur/machines/boeking");
+    expect(screen.getByRole("heading", { name: /afhalen of leveren/i })).toBeTruthy();
+    expect(document.querySelector("footer")).toBeNull();
   });
 
   it("rekent bij leveren het transport volgens de postcode", () => {
-    toon("/verhuur/machines?d=ttk170%3A1&days=14");
-    fireEvent.click(screen.getAllByRole("link", { name: /naar winkelwagen/i })[0]);
+    naarBoeking();
     fireEvent.click(screen.getByRole("button", { name: /laten leveren/i }));
-    const verder = screen.getByRole("button", { name: /verder met mijn bestelling/i }) as HTMLButtonElement;
-    expect(verder.disabled).toBe(true);
-    fireEvent.change(screen.getByLabelText(/postcode leveradres/i), { target: { value: "2630" } });
-    expect(verder.disabled).toBe(false);
+    fireEvent.change(screen.getByLabelText(/^postcode$/i), { target: { value: "2630" } });
+    expect(screen.getByText(new RegExp(`Levering en ophaling: ${euro(inclBtw(LOSSE_LEVERING_BASIS)).replace(/[.]/g, "\\.")}`))).toBeTruthy();
     const net = pickupSummary(parseSelection("ttk170:1"), 14).net;
-    expect(screen.getAllByText(euro(inclBtw(LOSSE_LEVERING_BASIS))).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(euro(pickupTotals(net, "afhaling", LOSSE_LEVERING_BASIS).gross)).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(euro(pickupTotals(net, "online", LOSSE_LEVERING_BASIS).gross)).length).toBeGreaterThan(0);
   });
 
   it("toont de prijzen naar keuze excl. btw", () => {
@@ -182,6 +185,20 @@ describe("afhalen of leveren", () => {
     expect(screen.getAllByText(euro(inclBtw(p.day))).length).toBeGreaterThan(0);
     fireEvent.click(screen.getByRole("button", { name: /excl\. btw/i }));
     expect(screen.getAllByText(euro(p.day)).length).toBeGreaterThan(0);
+  });
+});
+
+describe("productinformatie", () => {
+  it("opent de info van een product bij een klik op de kaart", () => {
+    toon("/verhuur/machines");
+    const p = PICKUP_PRODUCTS[0];
+    fireEvent.click(screen.getByRole("button", { name: `Meer over ${p.short}` }));
+    const venster = screen.getByRole("dialog", { name: p.name });
+    expect(venster.textContent).toContain(p.sub);
+    fireEvent.click(screen.getByRole("button", { name: /toevoegen aan winkelwagen/i }));
+    expect(wagen().qty?.[p.key]).toBe(1);
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByRole("dialog", { name: p.name })).toBeNull();
   });
 });
 
