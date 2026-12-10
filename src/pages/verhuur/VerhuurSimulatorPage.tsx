@@ -1420,8 +1420,9 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                   </div>
                   {/* Desktop: de centimeters verschijnen hier zodra er een keuze is. */}
                   {samen && drogen && (
-                    <div className={`ds-kaart ds-drogen-dikte${rood("dikte") ? " ds-kaart--mist" : ""}`}>
-                      {mistLabel("dikte")}
+                    <div className="ds-kaart ds-drogen-dikte">
+                      {/* Geen rode kader rond het geheel: elke laag die nog open staat kleurt zelf
+                          rood (LaagKaart), anders stond er kader in kader met twee labels. */}
                       {/* Eigen klasse: `.ds-lbl` wordt op deze stap door een containerregel
                           verborgen, en die regel hoort bij de oude fasevraag. */}
                       <div className="ds-dikte-kop">{t.diktesKop}</div>
