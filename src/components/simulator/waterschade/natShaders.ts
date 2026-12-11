@@ -252,6 +252,9 @@ uniform vec4 uRect[12];
 uniform float uSoort[12];
 uniform int uN;
 uniform sampler2D uVisgraat, uPlanken;
+// Where the floor buckled (BolVloer draws it in 3D): crest x, half width, z0, z1; and how high now.
+uniform vec4 uBol[2];
+uniform float uBolH[2];
 varying vec2 vUv;
 varying vec3 vWereld;
 ${RUIS}
@@ -282,6 +285,23 @@ float houtVoeg(float soort, vec2 p) {
   return 1.0 - smoothstep(0.38, 0.47, dot(c, vec3(0.299, 0.587, 0.114)));
 }
 float lijn(float d, float b, float aa) { return 1.0 - smoothstep(b, b + aa, abs(d)); }
+// The same shape as BolVloer.tsx bolVorm, in metres.
+float bolHoogte(vec2 p) {
+  float h = 0.0;
+  for (int i = 0; i < 2; i++) {
+    vec4 b = uBol[i];
+    float t = 1.0 - abs(p.x - b.x) / b.y;
+    if (uBolH[i] <= 0.0 || t <= 0.0) continue;
+    h = max(h, uBolH[i] * t * smoothstep(b.z, b.z + 0.7, p.y) * (1.0 - smoothstep(b.w - 0.7, b.w, p.y)));
+  }
+  return h;
+}
+// Distance to the end joint of the plank at p (planks 2 m long, each column its own offset).
+float plankEind(vec2 p) {
+  float k6 = mod(floor(p.x / 0.2), 6.0);
+  float e = k6 < 0.5 ? 0.455 : k6 < 1.5 ? 1.926 : k6 < 2.5 ? 0.254 : k6 < 3.5 ? 1.41 : k6 < 4.5 ? 0.172 : 0.496;
+  return abs(fract((p.y - e) / 2.0 + 0.5) - 0.5) * 2.0;
+}
 ${SCHIMMEL_GLSL}
 void over(inout vec3 rgb, inout float alpha, vec3 kleur, float a) {
   a = clamp(a, 0.0, 0.95);
@@ -295,6 +315,8 @@ void main() {
   // the edge of the floor the water may cover, b = reachable, a = wooden floor / hall.
   vec4 k = texture2D(uKaart, p / uKaartMaat);
   if (k.b < 0.02) discard;
+  // The buckled planks are drawn in 3D and carry their own stain; the overlay stays off them.
+  if (bolHoogte(p) > 0.002) discard;
   // a = (wood ? 2 : 0) + (hall ? 1 : 0), over 3.
   float soortA = k.a * 3.0;
   float uHout = step(1.5, soortA);
@@ -453,38 +475,47 @@ void main() {
         over(rgb, alpha, vec3(0.92, 0.9, 0.85), zoutV * zone * 0.8);
       } else {
         float j = houtVoeg(soort, p);
-        float n1 = 0.0, n2 = 0.0;
-        for (int i = 0; i < 8; i++) {
-          float a = float(i) * 0.7853982;
-          vec2 d = vec2(cos(a), sin(a));
-          n1 = max(n1, houtVoeg(soort, p + d * 0.01));
-          n2 = max(n2, houtVoeg(soort, p + d * 0.026));
+        float oud = smoothstep(0.3, 1.0, uOud);
+        if (soort > 2.5) {
+          /*
+            Planks, as a water-damaged floor really looks (Brent 11-12-2026 "not top yet"; flooring
+            references + Codex): mostly quiet. The seams darken (water went in there first), the
+            boards cup — a soft shade across each board, no white lines — the board ends go grey-
+            black, a few seams open a few mm, and the finish goes milky in places. The buckle is
+            the one big thing, in 3D (BolVloer).
+          */
+          float kol = floor(p.x / 0.2);
+          float u = fract(p.x / 0.2);
+          float hk = hash(vec2(kol, floor((p.y - 0.3 * kol) / 2.0)));
+          // Seams: thin and dark grey, a little wider where the water soaked in.
+          over(rgb, alpha, vec3(0.06, 0.045, 0.03), j * zone * 0.42);
+          float dx = abs(u - 0.5);
+          float naad = smoothstep(0.42, 0.5, dx);
+          over(rgb, alpha, vec3(0.08, 0.06, 0.04), naad * (1.0 - j) * zone * 0.14);
+          // Cupping: the board's edges stand up, its middle lies low — the half towards the light a
+          // touch lighter, the far half a touch darker. Soft, so a whole floor stays calm.
+          float kom = (u - 0.5) * 2.0;
+          float lichtKant = kom * sign(licht.x + 1e-4);
+          float cup = zone * (0.35 + 0.65 * vervorm) * kom * kom;
+          over(rgb, alpha, vec3(0.92, 0.86, 0.74), max(lichtKant, 0.0) * cup * 0.13);
+          over(rgb, alpha, vec3(0.06, 0.045, 0.03), max(-lichtKant, 0.0) * cup * 0.2);
+          // A few seams that opened: the gap, black, 2-4 mm.
+          float open = step(0.72, hash(vec2(kol, 3.7))) * oud;
+          float spleet = 1.0 - smoothstep(0.0015 + 0.002 * hash(vec2(kol, 9.1)), 0.003 + 0.002 * hash(vec2(kol, 9.1)), min(u, 1.0 - u) * 0.2);
+          over(rgb, alpha, vec3(0.015, 0.012, 0.01), spleet * open * zone * 0.9);
+          // Board ends: the end grain drinks the water and goes grey-black, fading into the board.
+          float eind = plankEind(p);
+          float kop = (1.0 - smoothstep(0.0, 0.05 + 0.1 * hk, eind + (ruis(p * 9.0) - 0.5) * 0.03)) * step(0.35, hk);
+          over(rgb, alpha, vec3(0.035, 0.035, 0.035), kop * zone * oud * 0.6);
+          // The finish clouds over in places: a milky white haze.
+          float waas = smoothstep(0.6, 0.85, ruis(p * 0.9 + uZaad + 21.0)) * (0.6 + 0.4 * ruis(p * 4.0 + 4.0));
+          over(rgb, alpha, vec3(0.8, 0.79, 0.75), waas * zone * oud * 0.13);
+        } else {
+          // Herringbone: dark joints, and later grey-black at the block ends.
+          over(rgb, alpha, vec3(0.05, 0.035, 0.022), j * zone * 0.45);
+          float zwart = smoothstep(0.5, 0.75, ruis(p * 5.0 + uZaad)) * j * oud;
+          over(rgb, alpha, vec3(0.03, 0.03, 0.028), zwart * zone * 0.5);
         }
-        vec2 g = vec2(houtVoeg(soort, p + vec2(0.022, 0.0)) - houtVoeg(soort, p - vec2(0.022, 0.0)),
-                      houtVoeg(soort, p + vec2(0.0, 0.022)) - houtVoeg(soort, p - vec2(0.0, 0.022)));
-        over(rgb, alpha, vec3(0.05, 0.035, 0.022), j * zone * 0.5);
-        over(rgb, alpha, vec3(0.06, 0.04, 0.025), (n1 * 0.22 + n2 * 0.08) * (1.0 - j) * zone);
-        // Cupping: the plank's edges rise; the edge facing the sun catches it, the other darkens.
-        float kant = dot(g, licht) * (n2 - n1 * 0.5) * (1.0 - j);
-        float hol = 0.45 + 0.35 * vervorm;
-        over(rgb, alpha, vec3(0.95, 0.88, 0.75), max(-kant, 0.0) * zone * hol);
-        over(rgb, alpha, vec3(0.04, 0.03, 0.02), max(kant, 0.0) * zone * hol);
-        // Buckling: the swollen floor bulges up in broad humps; the slope facing the light lights
-        // up, the far slope falls in shadow, and along a crest the joints gape (tenting).
-        // Planks swell sideways, so they rise in ridges along their length (long along x, narrow
-        // across); herringbone has no length, it bulges in round humps.
-        vec2 rek = soort > 2.5 ? vec2(0.32, 1.5) : vec2(0.8);
-        vec2 bp = p * rek + uZaad + 11.0;
-        float bol = ruis(bp);
-        vec2 bg = vec2(ruis(bp + vec2(0.04, 0.0)) - bol, ruis(bp + vec2(0.0, 0.04)) - bol) / 0.04 * rek;
-        float bolt = smoothstep(0.35, 1.0, uOud) * zone;
-        float hel = dot(bg, licht) * smoothstep(0.35, 0.7, bol);
-        over(rgb, alpha, vec3(0.9, 0.8, 0.62), clamp(-hel, 0.0, 1.0) * bolt * 0.35);
-        over(rgb, alpha, vec3(0.05, 0.035, 0.02), clamp(hel, 0.0, 1.0) * bolt * 0.55);
-        float kam = smoothstep(0.62, 0.72, bol) * (1.0 - smoothstep(0.72, 0.85, bol));
-        over(rgb, alpha, vec3(0.02, 0.015, 0.01), kam * n1 * bolt * 0.5);
-        float zwart = smoothstep(0.5, 0.75, ruis(p * 5.0 + uZaad)) * n2 * smoothstep(0.45, 1.0, uOud);
-        over(rgb, alpha, vec3(0.03, 0.03, 0.028), zwart * zone * 0.55);
       }
     }
   }

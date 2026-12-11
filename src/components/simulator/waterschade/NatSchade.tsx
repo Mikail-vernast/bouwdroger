@@ -18,7 +18,8 @@ import {
 import { kamerSleutel, useZelfde } from "./useZelfde";
 import ZolderRommel from "./ZolderRommel";
 import LosseVloer from "./LosseVloer";
-import { losseStukken, type Vloersoort } from "./losseStukken";
+import { kiesBol, losseStukken, type Vloersoort } from "./losseStukken";
+import BolVloer from "./BolVloer";
 import DroogFilm, { type Droging } from "./DroogFilm";
 import { droogplan, type Droogplan } from "./droogplan";
 import { vrijeHoogteOnder, zolderRommel } from "./rommel";
@@ -253,7 +254,7 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, w
       uKijk: { value: new Vector3(-1, -1, -1).normalize() }, uZon: { value: new Vector3(11, 24, 6).normalize() },
       uKaart: { value: null }, uKaartMaat: { value: new Vector2(1, 1) }, uVerst: { value: 1 }, uFront: { value: 0 }, uStroomt: { value: 0 },
       uPaneel: { value: 1 }, uSchimmel: { value: 0 }, uBlus: { value: 0 }, uOud: { value: 0 }, uVers: { value: 1 },
-      uOnder: { value: 0 }, uRect: { value: Array.from({ length: 12 }, () => new Vector4()) }, uSoort: { value: new Array<number>(12).fill(0) }, uN: { value: 0 },
+      uOnder: { value: 0 }, uRect: { value: Array.from({ length: 12 }, () => new Vector4()) }, uSoort: { value: new Array<number>(12).fill(0) }, uN: { value: 0 }, uBol: { value: [new Vector4(), new Vector4()] }, uBolH: { value: [0, 0] }, uBolHoog: { value: [0, 0] },
       uVisgraat: { value: null }, uPlanken: { value: null },
       uDroog: { value: 0 }, uDroogBereik: { value: 1 }, uDroogN: { value: 0 },
       uDroogPunt: { value: Array.from({ length: 8 }, () => new Vector2()) },
@@ -366,8 +367,21 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, w
       ...rommel.map((g) => g.vak),
       ...huis.trappen.filter((t) => t.verdieping === act).map((t) => ({ x0: t.x - 0.2, x1: t.x + t.w + 0.2, z0: t.z - 0.2, z1: t.z + t.l + 0.2 })),
     ];
-    return losseStukken({ kaart, bereik, kamers, bezet, vloerVan: (k) => (afw.get(k.id)?.vloer ?? "planken") as Vloersoort });
+    const vloerVan = (k: Kamer) => (afw.get(k.id)?.vloer ?? "planken") as Vloersoort;
+    const bollen = kiesBol({ kaart, bereik, kamers, bezet, vloerVan }).map((b) => {
+      const k = kamers.find((x) => b.xc > x.x && b.xc < x.x + x.w && b.z0 >= x.z && b.z1 <= x.z + x.l);
+      return { bol: b, tint: (k && afw.get(k.id)?.vloerTint) || "#ffffff" };
+    });
+    return { stukken: losseStukken({ kaart, bereik, kamers, bezet, vloerVan }), bollen };
   }, [kaart, bereik, kamers, huis.kamers, huis.meubels, huis.trappen, rommel, act]);
+  useEffect(() => {
+    const u = vloer.uniforms;
+    for (let i = 0; i < 2; i++) {
+      const b = losse.bollen[i]?.bol;
+      u.uBol.value[i].set(b?.xc ?? 0, b?.half ?? 1, b?.z0 ?? 0, b?.z1 ?? 0);
+      u.uBolHoog.value[i] = b?.hoog ?? 0;
+    }
+  }, [losse, vloer]);
   const losStand = useRef({ op: 0, zicht: 0 });
   const droging = useRef<Droging>({ actief: false, pomp: 0, droog: 0 });
 
@@ -584,6 +598,7 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, w
     const z = Math.max(ease(s.vloer), ease(r.zicht));
     losStand.current.zicht = front.current > 0 ? z : 0;
     const u = vloer.uniforms;
+    for (let i = 0; i < 2; i++) u.uBolH.value[i] = u.uBolHoog.value[i] * losStand.current.op * (losStand.current.zicht > 0.01 ? 1 : 0);
     u.uKijk.value.copy(kijk);
     u.uZon.value.copy(zonRicht.d);
     u.uZicht.value = z;
@@ -681,7 +696,8 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, w
       {droogfilm > 0 && plan && plan.toestellen.length > 0 && (
         <DroogFilm key={droogfilm} plan={plan} kamers={kamers} kaart={kaart} bereik={bereik} vloer={vloer} yf={yf} reduced={reduced} droging={droging} />
       )}
-      {losse.length > 0 && <LosseVloer stukken={losse} yf={yf} stand={losStand} />}
+      {losse.stukken.length > 0 && <LosseVloer stukken={losse.stukken} yf={yf} stand={losStand} />}
+      {losse.bollen.map(({ bol, tint }) => <BolVloer key={`${bol.xc}:${bol.z0}`} bol={bol} tint={tint} yf={yf} stand={losStand} zon={zonRicht.d} />)}
       {rommel.length > 0 && <ZolderRommel groepen={rommel} kaart={kaart} front={front} toon={toon} yf={yf} reduced={reduced} />}
       <instancedMesh ref={drupRef} args={[drup.geo, drup.mat, DRUP_N]} frustumCulled={false} visible={false} renderOrder={4} />
     </>

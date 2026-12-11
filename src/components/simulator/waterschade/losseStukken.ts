@@ -14,7 +14,7 @@ export type Vloersoort = "tegelwarm" | "tegelklein" | "visgraat" | "planken";
  *  from the texture (with three's flipY: z = 2 − the image row). */
 export const PLANK_BREED = 0.2;
 export const PLANK_LANG = 2.0;
-const PLANK_EIND = [0.455, 1.926, 0.254, 1.41, 0.172, 0.496];
+export const PLANK_EIND = [0.455, 1.926, 0.254, 1.41, 0.172, 0.496];
 /** Tile sizes; the grid starts at the world origin, as the floor's world UV lays it. */
 const TEGEL: Partial<Record<Vloersoort, number>> = { tegelwarm: 0.6, tegelklein: 0.3 };
 
@@ -67,16 +67,7 @@ export function losseStukken(o: {
     const binnen = (x0: number, x1: number, z0: number, z1: number) => x0 >= k.x + 0.06 && x1 <= k.x + k.w - 0.06 && z0 >= k.z + 0.06 && z1 <= k.z + k.l - 0.06;
     const kandidaten: (LosStuk & { score: number; kol?: number })[] = [];
     if (vloer === "planken") {
-      for (let c = Math.ceil(k.x / PLANK_BREED); (c + 1) * PLANK_BREED <= k.x + k.w; c++) {
-        const e = PLANK_EIND[mod(c, 6)];
-        const x0 = c * PLANK_BREED, x1 = x0 + PLANK_BREED;
-        for (let n = Math.floor((k.z - e) / PLANK_LANG); e + n * PLANK_LANG < k.z + k.l; n++) {
-          const z0 = e + n * PLANK_LANG, z1 = z0 + PLANK_LANG;
-          if (!binnen(x0, x1, z0, z1) || !vrij(x0, x1, z0, z1) || !helemaalNat(x0, x1, z0, z1)) continue;
-          const h = hash(c + zaad, n);
-          kandidaten.push({ soort: "plank", vloer, x0, x1, z0, z1, hoe: "eind", scharnier: h < 0.5 ? "z0" : "z1", hoog: 0.06 + 0.04 * hash(n, c), score: h, kol: c });
-        }
-      }
+      // Planks don't come up one by one: the floor buckles as a whole (kiesBol).
     } else if (TEGEL[vloer]) {
       const t = TEGEL[vloer]!;
       for (let i = Math.ceil(k.x / t); (i + 1) * t <= k.x + k.w; i++) for (let j = Math.ceil(k.z / t); (j + 1) * t <= k.z + k.l; j++) {
@@ -99,17 +90,54 @@ export function losseStukken(o: {
       if (gekozen.some((g) => c.x0 < g.x1 + 0.25 && c.x1 > g.x0 - 0.25 && c.z0 < g.z1 + 0.25 && c.z1 > g.z0 - 0.25)) continue;
       gekozen.push(c);
     }
-    // The first plank forms a ridge with its neighbour, if that one is free too: the two push
-    // against each other and rise along their shared edge.
-    const eerste = gekozen.find((g) => g.soort === "plank");
-    if (eerste) {
-      const buur = kandidaten.find((c) => c.kol === (eerste.kol ?? 0) + 1 && c.z0 < eerste.z1 - 0.8 && c.z1 > eerste.z0 + 0.8 && !gekozen.includes(c));
-      if (buur) {
-        eerste.hoe = "nok"; eerste.scharnier = "x0"; eerste.hoog = 0.045;
-        gekozen.push({ ...buur, hoe: "nok", scharnier: "x1", hoog: 0.045 });
-      }
-    }
     for (const { score: _s, kol: _k, ...stuk } of gekozen) uit.push(stuk);
   }
   return uit;
+}
+
+/** A buckle: planks that pushed against each other rose off the subfloor in one ridge along their
+ *  length (planks run along z). Crest on a joint at x = xc, `half` wide each side, z0..z1 long. */
+export interface Bol { xc: number; half: number; z0: number; z1: number; hoog: number }
+
+/**
+ * Where the floor buckles: per wet plank room (two at most) one ridge of four planks, where the
+ * water stood well inside, free of furniture, towards the middle of the room where the camera
+ * sees it (Codex + the flooring references, 11-12-2026: one coherent buckle tells the story,
+ * not bumps everywhere).
+ */
+export function kiesBol(o: {
+  kaart: WaterKaart; bereik: number; kamers: readonly Kamer[]; vloerVan: (k: Kamer) => Vloersoort;
+  bezet: readonly Vak[]; zaad?: number;
+}): Bol[] {
+  const { kaart, bereik } = o;
+  const natIn = (x: number, z: number) => {
+    const i = Math.floor(x / kaart.cel), j = Math.floor(z / kaart.cel);
+    if (i < 0 || j < 0 || i >= kaart.nx || j >= kaart.nz) return false;
+    const c = j * kaart.nx + i;
+    return kaart.afstand[c] <= bereik - 0.3 && kaart.rand[c] > 0.2;
+  };
+  const uit: (Bol & { score: number })[] = [];
+  const half = 0.4, lang = 2.6;
+  for (const k of o.kamers) {
+    if (o.vloerVan(k) !== "planken") continue;
+    let beste: (Bol & { score: number }) | null = null;
+    for (let c = Math.ceil((k.x + half + 0.15) / PLANK_BREED); c * PLANK_BREED <= k.x + k.w - half - 0.15; c++) {
+      const xc = c * PLANK_BREED, x0 = xc - half, x1 = xc + half;
+      for (let z0 = k.z + 0.2; z0 + lang <= k.z + k.l - 0.2; z0 += 0.2) {
+        const z1 = z0 + lang;
+        if (o.bezet.some((v) => x0 < v.x1 + 0.1 && x1 > v.x0 - 0.1 && z0 < v.z1 + 0.1 && z1 > v.z0 - 0.1)) continue;
+        let ok = true;
+        for (let x = x0 + 0.05; x < x1 && ok; x += 0.1) for (let z = z0 + 0.05; z < z1 && ok; z += 0.1) ok = natIn(x, z);
+        if (!ok) continue;
+        // Towards the middle of the room: along a wall it sat under the roof that stays and behind
+        // the cut wall stubs, out of sight (a buckle against the wall is what Codex and the
+        // references suggest, but in a cutaway that strip is exactly what is hidden).
+        const mx = k.x + k.w / 2, mz = k.z + k.l / 2;
+        const score = Math.hypot(xc - mx, (z0 + z1) / 2 - mz) + 0.6 * hash(c + (o.zaad ?? 0), z0);
+        if (!beste || score < beste.score) beste = { xc, half, z0, z1, hoog: 0.15, score };
+      }
+    }
+    if (beste) uit.push(beste);
+  }
+  return uit.sort((a, b) => a.score - b.score).slice(0, 2).map(({ score: _s, ...b }) => b);
 }
