@@ -21,6 +21,36 @@ export function kelderKamer(w: number, l: number): Kamer {
 const LOS_RUN = 3.2;
 
 /**
+ * A cellar of its own size (`kelderMaat` on IsoHouse3D), in the back left corner of the
+ * footprint; the rest of the footprint is soil with grass on it. Without one the cellar is the
+ * whole footprint, as the drying and the water damage simulators draw it.
+ */
+export interface KelderMaat { w: number; l: number }
+
+/** The smallest cellar with a side stair: the stair, its foot, and a metre and a half beside it. */
+const MIN_B = 2.4;
+const ZIJ_RUN = { min: 2.4, max: 3.4, voet: 1.3 } as const;
+export const KELDER_MIN_L = ZIJ_RUN.min + ZIJ_RUN.voet;
+
+/** The asked size, kept inside the footprint and big enough for the stair. */
+export function kelderMaatIn(w: number, l: number, gevraagd: KelderMaat): KelderMaat {
+  return {
+    w: Math.min(w, Math.max(MIN_B, gevraagd.w)),
+    l: Math.min(l, Math.max(KELDER_MIN_L, gevraagd.l)),
+  };
+}
+
+/**
+ * The cellar stair. `as` is the way it runs: "x" along the back wall (a house's own stairs all
+ * run along x), "z" down the left wall. The rectangle is x..x+w, z..z+l either way; the run is
+ * w along x and l along z, and `richting` +1 climbs towards +x or +z.
+ */
+export type KelderTrap = Trap & { as: "x" | "z" };
+
+/** The run of a stair: its length along the way it climbs. */
+export const trapRun = (t: KelderTrap) => (t.as === "x" ? t.w : t.l);
+
+/**
  * The cellar stair: against the back wall, from the left wall, climbing towards it (richting
  * -1), so its foot faces the camera from the front right and it comes up in the corner, its top
  * tread level with the ground. As long as the house's own stair, within limits, and short
@@ -28,10 +58,16 @@ const LOS_RUN = 3.2;
  * under the ground floor's stair, in the middle of the room: with the house lifted away that
  * read as a block standing loose on the floor.)
  */
-export function kelderTrap(trappen: readonly Trap[], w: number): Trap {
+export function kelderTrap(trappen: readonly Trap[], w: number, maat?: KelderMaat): KelderTrap {
+  if (maat) {
+    // Down the left wall from the hall: its top at the cellar's front wall, where the house's
+    // ground floor goes on (a door there, Kelder3D), its foot towards the back.
+    const run = Math.max(ZIJ_RUN.min, Math.min(ZIJ_RUN.max, maat.l - ZIJ_RUN.voet));
+    return { verdieping: KELDER, x: 0, z: maat.l - run, w: 0.95, l: run, op: true, richting: 1, as: "z" };
+  }
   const boven = trappen.find((t) => t.verdieping === 0 && t.op);
   const run = Math.max(2.6, Math.min(Math.max(boven?.w ?? LOS_RUN, LOS_RUN), 3.9, w - 2.2));
-  return { verdieping: KELDER, x: 0, z: 0, w: run, l: 0.95, op: true, richting: -1 };
+  return { verdieping: KELDER, x: 0, z: 0, w: run, l: 0.95, op: true, richting: -1, as: "x" };
 }
 
 /** The cellar window: 80 cm wide, just under the ground, in the back wall (the garden side). */
@@ -42,14 +78,15 @@ export const KELDERRAAM = { onder: H - 0.6, boven: H - 0.15 } as const;
  * The cellar window, in the back wall on the widest stretch the stair leaves free, so the
  * stair never runs up in front of it. A light well outside brings the daylight down to it.
  */
-export function kelderRaam(trappen: readonly Trap[], w: number): Raam {
-  const t = kelderTrap(trappen, w);
+export function kelderRaam(trappen: readonly Trap[], w: number, maat?: KelderMaat): Raam {
+  const t = kelderTrap(trappen, w, maat);
+  const bw = maat?.w ?? w;
   // A stair more than a metre from the back wall leaves the whole wall free.
   const stukken: [number, number][] = t.z < 1
-    ? [[0.4, t.x - 0.3], [t.x + t.w + 0.3, w - 0.4]]
-    : [[0.4, w - 0.4]];
+    ? [[0.4, t.x - 0.3], [t.x + t.w + 0.3, bw - 0.4]]
+    : [[0.4, bw - 0.4]];
   const [a, b] = stukken.reduce((m, s) => (s[1] - s[0] > m[1] - m[0] ? s : m));
-  const mid = b - a >= RAAM_B ? (a + b) / 2 : w / 2;
+  const mid = b - a >= RAAM_B ? (a + b) / 2 : bw / 2;
   return { verdieping: KELDER, gevel: "achter", van: mid - RAAM_B / 2, tot: mid + RAAM_B / 2, ...KELDERRAAM, soort: "raam", kamer: "kelder" };
 }
 
@@ -69,10 +106,11 @@ export const KOKER = 0.7;
  * near sides) and the light well. The ground of the street (straat.tsx) stays everywhere else,
  * so it covers the cellar where it really lies in front of it.
  */
-export function kelderGaten(trappen: readonly Trap[], w: number, l: number, hoek: Hoek): Vak[] {
+export function kelderGaten(trappen: readonly Trap[], w: number, l: number, hoek: Hoek, maat?: KelderMaat): Vak[] {
   const voorNabij = hoek.kant === "voor";
+  // The whole footprint, also with a smaller cellar: Kelder3D fills the rest with soil and grass.
   const put: Vak = { x0: -T, x1: w + T, z0: -T, z1: l + T };
   if (!voorNabij) return [put];
-  const r = kelderRaam(trappen, w);
+  const r = kelderRaam(trappen, w, maat);
   return [put, { x0: r.van - 0.12, x1: r.tot + 0.12, z0: -T - KOKER, z1: -T }];
 }

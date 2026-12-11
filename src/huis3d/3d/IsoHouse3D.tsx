@@ -36,7 +36,7 @@ import type { Vak } from "../woning";
 import { Druppels3D, FilmStart, FilmWacht, Luchtstroom3D, Toestel3D, ToestelVangnet, type Geplaatst } from "./onderdelen";
 import { GEEN_PLAN, aankomst, aanVoortgang, droogStand, type Film } from "../film";
 import { FH, H, HC, SLAB, T, TI, VENSTER_OP, dakVoet, muurHoogte, nokHoogte, zolderHoogte } from "../maten";
-import { KELDER, kelderGaten, kelderKamer } from "../kelder";
+import { KELDER, kelderGaten, kelderKamer, kelderMaatIn, type KelderMaat } from "../kelder";
 import Kelder3D from "./Kelder3D";
 import { bouwOmgeving } from "./omgeving";
 import { PERIODE_STIJL, periodeVan, type Periode } from "../periode";
@@ -823,6 +823,8 @@ export interface HuisInfo {
   kamers: Kamer[]; openingen: Opening[]; ramen: Raam[]; trappen: Trap[];
   /** The furniture on the active storey (empty until the interior has loaded). */
   meubels: Meubel[];
+  /** A cellar of its own size, as drawn (kept inside the footprint); undefined = the whole footprint. */
+  kelderMaat?: KelderMaat;
 }
 export const HuisContext = createContext<HuisInfo | null>(null);
 
@@ -1046,7 +1048,10 @@ function Scene(props: SceneProps) {
   }, [omgeving]);
   const omgevingRef = useRef<Group>(null);
   // The opened cellar's pit in the street's ground (straat.tsx: gaten).
-  const gaten = useMemo(() => (props.kelder && act === KELDER ? kelderGaten(trappen, w, l, hoek) : null), [props.kelder, act, trappen, w, l, hoek]);
+  const gevraagdW = props.kelderMaat?.w, gevraagdL = props.kelderMaat?.l;
+  const kelderMaat = useMemo(() => (props.kelder && gevraagdW !== undefined && gevraagdL !== undefined ? kelderMaatIn(w, l, { w: gevraagdW, l: gevraagdL }) : undefined),
+    [props.kelder, gevraagdW, gevraagdL, w, l]);
+  const gaten = useMemo(() => (props.kelder && act === KELDER ? kelderGaten(trappen, w, l, hoek, kelderMaat) : null), [props.kelder, act, trappen, w, l, hoek, kelderMaat]);
   // Only a house that turns (the damp simulator passes `hoek`) ever shows the live street: its
   // grass loads in the background, never in the drying simulator, which looks from one corner.
   const draaitOoit = props.hoek !== undefined;
@@ -1354,8 +1359,8 @@ function Scene(props: SceneProps) {
   const splijt = useRef<number | null>(null);
   const focus = useRef<Focus>({ t: 0, c: new Vector3(), ex: 1, ey: 1 });
   const muurH = muurHoogte(act, lagen, dak);
-  const huisInfo = useMemo<HuisInfo>(() => ({ woning, w, l, lagen, act, yf: yfAct, muurH, hoek, open: openStand, brandpunt, splijt, assen, kamers, openingen, ramen, trappen, meubels }),
-    [woning, w, l, lagen, act, yfAct, muurH, hoek, openStand, assen, kamers, openingen, ramen, trappen, meubels]);
+  const huisInfo = useMemo<HuisInfo>(() => ({ woning, w, l, lagen, act, yf: yfAct, muurH, hoek, open: openStand, brandpunt, splijt, assen, kamers, openingen, ramen, trappen, meubels, kelderMaat }),
+    [woning, w, l, lagen, act, yfAct, muurH, hoek, openStand, assen, kamers, openingen, ramen, trappen, meubels, kelderMaat]);
   const v = useMemo(() => new Vector3(), []);
 
   // Bouw-animaties. Een ander dak of meer/minder bouwlagen: de lagen erboven
@@ -1645,7 +1650,7 @@ function Scene(props: SceneProps) {
       <HuisContext.Provider value={huisInfo}>{children}</HuisContext.Provider>
       {props.kelder && act === KELDER && (
         <Suspense fallback={null}>
-          <Kelder3D w={w} l={l} hoek={hoek} trappen={trappen} straat={straatVol} />
+          <Kelder3D w={w} l={l} hoek={hoek} trappen={trappen} straat={straatVol} maat={kelderMaat} />
         </Suspense>
       )}
       <Meshes geos={geo.vast} mats={sets.vast} />
