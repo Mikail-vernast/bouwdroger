@@ -8,7 +8,7 @@ import { budget3D } from "@/huis3d/3d/bestanden";
 import { muurVan } from "@/huis3d/3d/interieur/plaatsing";
 import type { Gevel, Raam, Wand } from "@/huis3d/woning";
 import { H, HC, T } from "@/huis3d/maten";
-import { BLUS_DROOG, BLUS_EIND, afvoerStap, blusTijdlijn, brandAnker, brandPlekBij, bronVrijVanTrap, brandPlekVoor, type BrandAnker, raamMidden, type Maat, rijstrookZ } from "./plaatsing";
+import { BLUS_DROOG, BLUS_EIND, afvoerStap, blusTijdlijn, brandPlekVast, bronVrijVanTrap, type BrandVast, raamMidden, type Maat, rijstrookZ } from "./plaatsing";
 import { kamerSleutel, useZelfde } from "./useZelfde";
 import { VLAK_VERT, WERELD_VERT } from "./shaders";
 import { maakStroom } from "./deeltjes";
@@ -40,12 +40,14 @@ interface Props {
   droog: boolean;
   /** How big the wet room is: the fire burns in a room of that size. */
   grootte: Maat | null;
+  /** Where the fire burned, shared with the wet floor (OorzaakEffect). */
+  brandVast: BrandVast;
 }
 
 const WANDEN: Wand[] = ["achter", "voor", "links", "rechts"];
 const GEVEL_VAN: Record<Wand, Gevel> = { achter: "achter", voor: "voor", links: "links", rechts: "zij" };
 
-export default function BluswaterEffect({ reduced, droog, grootte }: Props) {
+export default function BluswaterEffect({ reduced, droog, grootte, brandVast }: Props) {
   const huis = useHuis();
   const { invalidate, scene, gl } = useThree();
   const { w, l, yf } = huis;
@@ -55,17 +57,14 @@ export default function BluswaterEffect({ reduced, droog, grootte }: Props) {
   // The same fire place stays the same object while the slider moves: the water doesn't restart.
   // The fire happened once: where it burned is fixed then. A wider house (the m² slider) or a
   // size asked afterwards must not move the soot to another room (brandPlekBij).
-  const brandVast = useRef<{ verd: number; a: BrandAnker } | null>(null);
   const plek = useZelfde(useMemo(() => {
-    const vast = brandVast.current?.verd === verd ? brandVast.current.a : null;
-    const p = vast ? brandPlekBij(huis.kamers, huis.ramen, w, l, verd, vast) : brandPlekVoor(huis.kamers, huis.ramen, w, l, verd, grootte);
+    const p = brandPlekVast(brandVast, huis.kamers, huis.ramen, w, l, verd, grootte);
     if (!p) return null;
-    if (!vast) brandVast.current = { verd, a: brandAnker(p, w, l) };
     // Not over the stair opening (an attic without a window in view put it right there).
     const gaten = huis.trappen.filter((t) => t.verdieping === verd && !t.op).map((t) => ({ x0: t.x, x1: t.x + t.w, z0: t.z, z1: t.z + t.l }));
     // Clear by more than the charred patch's radius (up to 1 m, see the floor below).
     return { ...p, bron: bronVrijVanTrap(p.bron, p.kamer, gaten, 1.5), gat: gaten[0] ?? null };
-  }, [huis.kamers, huis.ramen, huis.trappen, w, l, verd, grootte]), (p) => JSON.stringify(p));
+  }, [huis.kamers, huis.ramen, huis.trappen, w, l, verd, grootte, brandVast]), (p) => JSON.stringify(p));
   const laag = useMemo(() => budget3D() !== "meteen" || gl.domElement.clientWidth < 700, [gl]);
 
   /*

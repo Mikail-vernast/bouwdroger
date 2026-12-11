@@ -881,6 +881,22 @@ export interface BrandAnker { fx: number; fz: number; naam: string }
 
 export const brandAnker = (p: BrandPlek, w: number, l: number): BrandAnker => ({ fx: p.bron[0] / w, fz: p.bron[1] / l, naam: p.kamer.naam });
 
+/** Where the fire burned, once it has: per storey. Shared by the fire and the wet floor. */
+export interface BrandVast { current: { verd: number; a: BrandAnker } | null }
+
+/**
+ * The fire's room, the same for the soot (BluswaterEffect) and the wet rooms (NatSchade): fixed
+ * the first time, then found back by its spot in the house. The wet floor used to pick a room by
+ * size on its own, so the wet rooms lay at the back while the soot was in the front bedroom
+ * (Brent 11-12-2026).
+ */
+export function brandPlekVast(vast: BrandVast, kamers: Kamer[], ramen: Raam[], w: number, l: number, verdieping: number, grootte: Maat | null): BrandPlek | null {
+  const a = vast.current?.verd === verdieping ? vast.current.a : null;
+  const p = a ? brandPlekBij(kamers, ramen, w, l, verdieping, a) : brandPlekVoor(kamers, ramen, w, l, verdieping, grootte);
+  if (p && !a) vast.current = { verd: verdieping, a: brandAnker(p, w, l) };
+  return p;
+}
+
 /**
  * The fire for a house that changed after it burned (Brent 01-12-2026): the m² slider widens the
  * house and re-plans its rooms, and the room choice by size then put the soot in another room.

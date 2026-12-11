@@ -13,7 +13,7 @@ import type { Keuze } from "@/components/simulator/WaterschadeAanvraag.copy";
 import { VLAK_VERT } from "./shaders";
 import { MUUR_VOCHT_FRAG, NAT_VERT, PLAFOND_VLEK_FRAG, VOCHT_VLOER_FRAG } from "./natShaders";
 import {
-  type Maat, STROOM, lekPlek, stroomPad, waterKaart, BARST, BLUS_OPEN, DAK_STRAAL, OVERSTROMING_OPEN, brandPlekVoor, dakGat, dakPlas, dakVlak, lekKamerVoor, hoofdKamer, natteKamers, vloedBron, stapNaar, vrijPunt, zichtbareVloer,
+  type Maat, STROOM, lekPlek, stroomPad, waterKaart, BARST, BLUS_OPEN, DAK_STRAAL, OVERSTROMING_OPEN, brandPlekVast, type BrandVast, dakGat, dakPlas, dakVlak, lekKamerVoor, hoofdKamer, natteKamers, vloedBron, stapNaar, vrijPunt, zichtbareVloer,
 } from "./plaatsing";
 import { kamerSleutel, useZelfde } from "./useZelfde";
 import ZolderRommel from "./ZolderRommel";
@@ -60,6 +60,8 @@ interface Props {
   sinds?: Keuze["sinds"] | null;
   /** A converted attic under a roof leak: the whole roof is off, every room is in view (DakEffect). */
   heelOpen?: boolean;
+  /** Extinguishing water: where the fire burned (shared with BluswaterEffect), so the wet rooms start there. */
+  brandVast?: BrandVast;
   /** What the film puts in, for the summary in the panel; null when there is nothing to dry. */
   onDroogplan?: (telling: Droogplan["telling"] | null) => void;
 }
@@ -95,7 +97,7 @@ const DOOR_N = 0.075;
 const LEK_Y = 0.55;
 const LEK_KRING = (oud: number) => 0.42 + 0.5 * oud;
 
-export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, water, dak, reduced, droogfilm = 0, onDroogplan, schimmel = false, sinds = null, heelOpen = false }: Props) {
+export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, water, dak, reduced, droogfilm = 0, onDroogplan, schimmel = false, sinds = null, heelOpen = false, brandVast }: Props) {
   const huis = useHuis();
   const invalidate = useThree((s) => s.invalidate);
   const camera = useThree((s) => s.camera);
@@ -121,11 +123,11 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, w
   const bron = useZelfde(useMemo<Kamer | null>(() => {
     const op = huis.kamers.filter((k) => k.verdieping === act);
     if (oorzaak === "lek") return lekKamerVoor(op, grootte);
-    if (oorzaak === "bluswater") return brandPlekVoor(huis.kamers, huis.ramen, w, l, act, grootte)?.kamer ?? null;
+    if (oorzaak === "bluswater") return brandVast ? brandPlekVast(brandVast, huis.kamers, huis.ramen, w, l, act, grootte)?.kamer ?? null : null;
     if (dakOpen) return dakOpen.gat.kamer;
     if (oorzaak === "overstroming") return vloedBron(huis.kamers, act, grootte);
     return hoofdKamer(op, grootte);
-  }, [oorzaak, grootte, huis.kamers, huis.ramen, act, dakOpen, w, l]), (k) => kamerSleutel(k));
+  }, [oorzaak, grootte, huis.kamers, huis.ramen, act, dakOpen, w, l, brandVast]), (k) => kamerSleutel(k));
   const kamers = useZelfde(useMemo(() => {
     const op = huis.kamers.filter((k) => k.verdieping === act);
     const deuren = huis.openingen.filter((o) => o.verdieping === act);
