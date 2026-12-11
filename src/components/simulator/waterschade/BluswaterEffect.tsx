@@ -42,12 +42,14 @@ interface Props {
   grootte: Maat | null;
   /** Where the fire burned, shared with the wet floor (OorzaakEffect). */
   brandVast: BrandVast;
+  /** How far the drying film has dried (0..1, NatSchade writes it): the wet band and damp floor go. */
+  droogStand?: { readonly current: number };
 }
 
 const WANDEN: Wand[] = ["achter", "voor", "links", "rechts"];
 const GEVEL_VAN: Record<Wand, Gevel> = { achter: "achter", voor: "voor", links: "links", rechts: "zij" };
 
-export default function BluswaterEffect({ reduced, droog, grootte, brandVast }: Props) {
+export default function BluswaterEffect({ reduced, droog, grootte, brandVast, droogStand }: Props) {
   const huis = useHuis();
   const { invalidate, scene, gl } = useThree();
   const { w, l, yf } = huis;
@@ -194,7 +196,7 @@ export default function BluswaterEffect({ reduced, droog, grootte, brandVast }: 
         polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
         uniforms: {
           uRoet: { value: brand ? 0.55 : 0.15 }, uVu: { value: u }, uVsterk: { value: brand ? Math.min(0.45, Math.max(0.2, 0.7 - afst * 0.15)) : 0 },
-          uNat: { value: brand ? 0.32 : 0.14 }, uZicht: { value: 0 }, uMaat: { value: new Vector2(m.L, hoog) }, uGaten: { value: gaten.slice(0, 4) },
+          uNat: { value: brand ? 0.32 : 0.14 }, uZicht: { value: 0 }, uDroog: { value: 0 }, uMaat: { value: new Vector2(m.L, hoog) }, uGaten: { value: gaten.slice(0, 4) },
         },
       });
       const [x, z] = m.p(m.L / 2, m.n0);
@@ -211,7 +213,7 @@ export default function BluswaterEffect({ reduced, droog, grootte, brandVast }: 
       vertexShader: WERELD_VERT, fragmentShader: BRAND_VLOER_FRAG, transparent: true, depthWrite: false,
       polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
       uniforms: {
-        uStraal: { value: k ? Math.min(1.0, Math.min(k.w, k.l) * 0.22) : 0.8 }, uWater: { value: 1 }, uGloed: { value: 1 }, uTijd: { value: 0 }, uZicht: { value: 0 }, uWeg: { value: 0 },
+        uStraal: { value: k ? Math.min(1.0, Math.min(k.w, k.l) * 0.22) : 0.8 }, uWater: { value: 1 }, uGloed: { value: 1 }, uTijd: { value: 0 }, uZicht: { value: 0 }, uWeg: { value: 0 }, uDroog: { value: 0 },
         uBron: { value: new Vector2(bx, bz) }, uKamer: { value: k ? new Vector4(k.x, k.z, k.x + k.w, k.z + k.l) : new Vector4(0, 0, 0, 0) },
         // The stair opening: the plane covers the whole storey, the hole must stay a hole.
         uGat: { value: plek?.gat ? new Vector4(plek.gat.x0, plek.gat.z0, plek.gat.x1, plek.gat.z1) : new Vector4(1, 1, -1, -1) },
@@ -369,11 +371,14 @@ export default function BluswaterEffect({ reduced, droog, grootte, brandVast }: 
     vloer.uniforms.uWater.value = B.water;
     vloer.uniforms.uWeg.value = weg.current;
     vloer.uniforms.uGloed.value = B.gloed;
+    const gedroogd = droogStand?.current ?? 0;
+    vloer.uniforms.uDroog.value = gedroogd;
     if (refs.vloer.current) refs.vloer.current.visible = zicht > 0;
     for (let i = 0; i < muren.length; i++) {
       const m = muurRefs.current[i];
       if (!m) continue;
       muren[i].mat.uniforms.uZicht.value = zicht;
+      muren[i].mat.uniforms.uDroog.value = gedroogd;
       m.visible = zicht > 0;
     }
     roetU.zicht.value = zicht;

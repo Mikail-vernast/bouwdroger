@@ -136,7 +136,7 @@ void main() {
  * floor up to `uNat`. `uGaten`: door and window openings (u from..to, y from..to) left out.
  */
 export const ROET_MUUR_FRAG = /* glsl */ `
-uniform float uRoet, uVu, uVsterk, uNat, uZicht;
+uniform float uRoet, uVu, uVsterk, uNat, uZicht, uDroog;
 uniform vec2 uMaat;
 uniform vec4 uGaten[4];
 varying vec2 vUv;
@@ -182,7 +182,8 @@ void main() {
   a *= 1.0 - streep * 0.5;
   // Soaked from the floor, with a dirty line where the water stopped rising.
   float top = uNat + (ruis(vec2(p.x * 2.4, 0.5)) - 0.5) * 0.12;
-  float nat = ssOm(top - 0.03, top + 0.01, p.y);
+  // Dried (the drying film): the damp band goes, the soot stays.
+  float nat = ssOm(top - 0.03, top + 0.01, p.y) * (1.0 - uDroog);
   float lijn = smoothstep(top - 0.03, top - 0.005, p.y) * nat;
   kleur = mix(kleur, vec3(0.2, 0.19, 0.18), nat * (1.0 - a));
   a = max(a, nat * 0.42);
@@ -203,7 +204,7 @@ void main() {
  * are gone; the floor stays wet and sooty.
  */
 export const BRAND_VLOER_FRAG = /* glsl */ `
-uniform float uStraal, uWater, uGloed, uTijd, uZicht, uWeg;
+uniform float uStraal, uWater, uGloed, uTijd, uZicht, uWeg, uDroog;
 uniform vec2 uBron;
 uniform vec4 uKamer;
 uniform vec4 uGat;
@@ -246,13 +247,15 @@ void main() {
   kleur = mix(kleur, vec3(0.035, 0.03, 0.028), zwart);
   a = max(a, zwart * 0.82);
   kleur = mix(kleur, vec3(0.3, 0.29, 0.28), as);
-  kleur = mix(kleur, vec3(0.1, 0.1, 0.11), nat * 0.35 * (1.0 - a));
-  a = max(a, nat * 0.34);
+  // Dried (the drying film): the damp darkening goes, char and soot stay.
+  float vocht = nat * (1.0 - uDroog);
+  kleur = mix(kleur, vec3(0.1, 0.1, 0.11), vocht * 0.35 * (1.0 - a));
+  a = max(a, vocht * 0.34);
   kleur = mix(kleur, vec3(0.07, 0.075, 0.085), plas);
   a = max(a, plas * 0.7);
   // Where puddles were taken away: the floor stays dark and damp, with a sooty tide mark at their edge.
-  float oud = smoothstep(0.36, 0.5, f) * nat * weg;
-  float merk = smoothstep(0.35, 0.38, f) * ssOm(0.38, 0.42, f) * nat * weg;
+  float oud = smoothstep(0.36, 0.5, f) * nat * weg * (1.0 - uDroog);
+  float merk = smoothstep(0.35, 0.38, f) * ssOm(0.38, 0.42, f) * nat * weg * (1.0 - uDroog);
   kleur = mix(kleur, vec3(0.11, 0.1, 0.095), oud * 0.8);
   a = max(a, oud * 0.42);
   kleur = mix(kleur, vec3(0.2, 0.17, 0.13), merk);

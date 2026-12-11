@@ -76,7 +76,7 @@ export default function OorzaakEffect({ oorzaak, hersteld: hersteldAntwoord, dro
     <>
       {oorzaak === "lek" && <LekEffect droogStand={droogStand} hersteld={hersteld} droog={droog} reduced={reduced} grootte={grootte} overgenomen={!!omvang} />}
       {oorzaak === "overstroming" && <OverstromingEffect droogStand={droogStand} droog={droog} reduced={reduced} muren={muren} omvang={omvang} grootte={grootte} aantal={kamers} />}
-      {oorzaak === "bluswater" && <BluswaterEffect droog={droog} reduced={reduced} grootte={grootte} brandVast={brandVast} />}
+      {oorzaak === "bluswater" && <BluswaterEffect droogStand={droogStand} droog={droog} reduced={reduced} grootte={grootte} brandVast={brandVast} />}
       {oorzaak === "dak" && <DakEffect droogStand={droogStand} reduced={reduced} dak={dak} droog={droog} hersteld={hersteld} muren={muren} overgenomen={!!omvang} heelOpen={heelOpen} />}
       <NatSchade key={oorzaak ?? "geen"} oorzaak={oorzaak} nat={nat} omvang={omvang} grootte={grootte} aantal={kamers} m2={m2} water={water} dak={dak} reduced={reduced} droogfilm={droogfilm} onDroogplan={onDroogplan} schimmel={schimmel} sinds={sinds} heelOpen={heelOpen} brandVast={brandVast} droogStand={droogStand} />
     </>
