@@ -1133,30 +1133,44 @@ MODELLEN = {
 }
 
 
-# The car on every driveway: a BMW 335d Touring (E91), the Belgian company estate. Model
-# "2009 BMW 335d Touring" by tonielpro520 on Sketchfab, CC BY 4.0
-# (https://sketchfab.com/3d-models/2009-bmw-335d-touring-1e23d7c74d134f47918ac21e6ddde6bc).
-# It lives outside the repo, next to the Poly Haven assets: ~/Blender/huis3d/auto. Missing
-# file = the procedural cars below, so a street still renders.
-AUTO_GLB = os.environ.get("AUTO_GLB", os.path.join(os.path.dirname(ASSETS.rstrip("/")), "auto", "bmw-335d-touring.glb"))
-AUTO_LENGTE = 4.52  # E91: 4527 mm
+# The car on every driveway: a Volvo S90 Recharge, a Belgian company car. Model "Volvo S90
+# Recharge (Free)" by lazercar on Sketchfab, CC BY 4.0
+# (https://sketchfab.com/3d-models/volvo-s90-recharge-free-9462b07c10244fd4a28d86846dc9e3a9),
+# made light with auto-voorbereiden.py (no interior, 150 000 faces, nose at x = 0). It lives
+# outside the repo, next to the Poly Haven assets: ~/Blender/huis3d/auto. Missing file = the
+# procedural cars below, so a street still renders. AUTO_GLB picks another model (the BMW 335d
+# Touring by tonielpro520, also CC BY, is there too).
+AUTO_GLB = os.environ.get("AUTO_GLB", os.path.join(os.path.dirname(ASSETS.rstrip("/")), "auto", "volvo-s90.glb"))
+AUTO_LENGTE = float(os.environ.get("AUTO_LENGTE", "4.963"))  # S90: 4963 mm; BMW E91: 4.52
 
-# The model's own materials are an OBJ conversion (flat colours, no gloss); the script's car
-# materials light like the rest of the street. Badges and plate texture (logoe91) go black:
-# no brand on the driveway. body_color is the paint, set per car.
+# The models' own materials light differently from the street; the script's car materials match
+# it. Badges and plate textures go black: no brand on the driveway. The paint (LAK_MAT) is set
+# per car.
+LAK_MAT = {"body_color", "Car_Paint"}
 AUTO_MAT = {
+    # BMW 335d Touring
     "glass_window": "ruit", "chrome": "chroom", "aluminium": "chroom", "rims_1": "velg",
     "steel": "velgdonker", "tyre": "band", "black_gloss": "kunststof", "black_matt": "kunststof",
     "FrontColor": "kunststof", "logoe91": "kunststof", "glass_lamp": "koplamp",
     "glass_lamp_fr": "koplamp", "light": "koplamp", "glass_lamp_rear": "achterlicht",
     "light_red_1": "achterlicht", "light2": "knipper", "interior_3": "interieur",
+    # Volvo S90
+    "Glass": "ruit", "Black_Glass": "ruit", "crystal": "ruit", "Glass_wavey": "ruit",
+    "Chrome": "chroom", "metal_rough": "chroom", "Metal_Turnsignal": "chroom", "tailpipes": "chroom",
+    "Rims": "velg", "disc": "velgdonker", "caliper": "velgdonker", "Metal_Rough": "velgdonker",
+    "Metal_Black_Rough": "kunststof", "Tire": "band", "rubber": "band",
+    "Plastic": "kunststof", "Black_Glossy": "kunststof", "null": "kunststof", "heaxagon_glass": "kunststof",
+    "Glass_headlights": "koplamp", "Headlight_Insides": "koplamp", "GlassRunninglight": "koplamp",
+    "emission": "koplamp", "Translucent_Glass": "koplamp",
+    "Taillight": "achterlicht", "Glass_Taillight": "achterlicht",
+    "turnsignal": "knipper", "Turn_signaltaillight": "knipper", "Shell": "interieur",
 }
 M["knipper"] = lichtmat("knipper", "#e07a10", 0.3)
 M["interieur"] = kleur("interieur", srgb("#2a2b2d"), 0.8)
 
 
 def importeer_auto():
-    """The BMW as one hidden mesh in metres: nose at x = 0, the body along +x, centred
+    """The car model as one hidden mesh in metres: nose at x = 0, the body along +x, centred
     across y, wheels on z = 0. None when the file is missing."""
     if not os.path.exists(AUTO_GLB):
         print("geen auto-model:", AUTO_GLB)
@@ -1192,15 +1206,15 @@ def importeer_auto():
             slot.material = M[AUTO_MAT[naam]]
     bron.hide_render = True
     bron.hide_viewport = True
-    bron.name = "bmw"
+    bron.name = "auto-model"
     return bron
 
 
 AUTO_BRON = importeer_auto()
 
 
-def bmw(cx, zn, d, lakmat):
-    """The BMW with its nose on z = `zn`, pointing in direction `d` (+1/-1 along z), in
+def auto_model(cx, zn, d, lakmat):
+    """The car model with its nose on z = `zn`, pointing in direction `d` (+1/-1 along z), in
     `lakmat`. A linked duplicate: the paint is set per object, the rest is shared."""
     o = AUTO_BRON.copy()
     sc.collection.objects.link(o)
@@ -1212,7 +1226,7 @@ def bmw(cx, zn, d, lakmat):
     o.rotation_euler = (0, 0, d * math.pi / 2)
     o.location = V(cx, 0.0, zn)
     for slot in o.material_slots:
-        if slot.material and slot.material.name.split(".")[0] == "body_color":
+        if slot.material and slot.material.name.split(".")[0] in LAK_MAT:
             slot.link = "OBJECT"
             slot.material = lakmat
     return link(o)
@@ -1363,7 +1377,7 @@ def parkeer(cx, s_neus, kant):
         return
     lakmat = LAKKEN[(n * 3 + n // 4) % len(LAKKEN)]
     if AUTO_BRON is not None:
-        bmw(cx, zs(kant, s_neus), -kant, lakmat)
+        auto_model(cx, zs(kant, s_neus), -kant, lakmat)
         return
     model = ("hatchback", "break", "suv", "break", "hatchback")[n % 5]
     auto(cx, zs(kant, s_neus), -kant, model, lakmat)
