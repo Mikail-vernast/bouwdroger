@@ -230,7 +230,7 @@ export const COPY = {
         {
           question: "Kan ik een bouwdroger op een gewoon stopcontact aansluiten?",
           answer: V
-            ? `Ja. Onze condensbouwdrogers werken op 230 V en gaan in een gewoon stopcontact. Let wel op de kring: een gewone kring van 16 A kan ongeveer 3,6 kW aan, dus tel het vermogen op van alles wat erop hangt. Met ${getal(V.kw, 2)} kW voor de ${V.short} blijft er ruimte voor ander gereedschap. De losse bouwkachels van 20 en 30 kW werken wel op 400 V krachtstroom en vragen hun eigen aansluiting.`
+            ? `Ja. Onze condensbouwdrogers werken op 230 V en gaan in een gewoon stopcontact. Let wel op de kring: een gewone kring van 16 A kan ongeveer 3,6 kW aan, dus tel het vermogen op van alles wat erop hangt. Met ${getal(V.kw, 2)} kW voor de ${V.short} blijft er ruimte voor ander gereedschap. De losse bouwkachels werken ook op 230 V, maar de Heatpower 30 trekt met 3,3 kW bijna de hele kring vol: die zet u apart.`
             : "Ja, onze condensbouwdrogers werken op 230 V. Let op de kring: 16 A kan ongeveer 3,6 kW aan, dus tel het vermogen op van alles wat erop hangt.",
         },
         {
@@ -477,7 +477,7 @@ export const COPY = {
         {
           b: "De elektrische kring.",
           tekst:
-            "Een gewone kring van 16 A op 230 V kan ongeveer 3,6 kW aan. Tel het vermogen op van alles wat erop hangt. De losse bouwkachels Heatboost 20 en 30 T werken op 400 V krachtstroom en vragen hun eigen aansluiting; de kachel in een droogpakket draait op een gewoon stopcontact van 230 V.",
+            "Een gewone kring van 16 A op 230 V kan ongeveer 3,6 kW aan. Tel het vermogen op van alles wat erop hangt. De bouwkachels Heatboost 20 (2,5 kW) en Heatpower 30 (3,3 kW) draaien ook op 230 V, maar die laatste vult met 14,4 A een kring van 16 A bijna helemaal: geef hem een eigen kring, net als de kachel in een droogpakket.",
         },
       ],
       mbKick: "Liever niet zelf rekenen?",
@@ -567,7 +567,7 @@ export const COPY = {
         {
           question: "Puis-je brancher un déshumidificateur de chantier sur une prise ordinaire ?",
           answer: V
-            ? `Oui. Nos déshumidificateurs de chantier à condensation fonctionnent en 230 V et se branchent sur une prise ordinaire. Faites toutefois attention au circuit : un circuit ordinaire de 16 A supporte environ 3,6 kW, additionnez donc la puissance de tout ce qui y est branché. Avec ${getal(V.kw, 2)} kW pour le ${V.short}, il reste de la marge pour d'autres outils. Les chauffages de chantier de 20 et 30 kW loués seuls fonctionnent en revanche sur du 400 V et demandent leur propre raccordement.`
+            ? `Oui. Nos déshumidificateurs de chantier à condensation fonctionnent en 230 V et se branchent sur une prise ordinaire. Faites toutefois attention au circuit : un circuit ordinaire de 16 A supporte environ 3,6 kW, additionnez donc la puissance de tout ce qui y est branché. Avec ${getal(V.kw, 2)} kW pour le ${V.short}, il reste de la marge pour d'autres outils. Les chauffages de chantier loués seuls fonctionnent aussi en 230 V, mais le Heatpower 30 remplit presque tout le circuit avec ses 3,3 kW : réservez-lui un circuit à part.`
             : "Oui, nos déshumidificateurs de chantier à condensation fonctionnent en 230 V. Faites attention au circuit : 16 A supporte environ 3,6 kW, additionnez donc la puissance de tout ce qui y est branché.",
         },
         {
@@ -817,7 +817,7 @@ export const COPY = {
         {
           b: "Le circuit électrique.",
           tekst:
-            "Un circuit ordinaire de 16 A en 230 V supporte environ 3,6 kW. Additionnez la puissance de tout ce qui y est branché. Les chauffages de chantier Heatboost 20 et 30 T loués seuls fonctionnent sur du 400 V et demandent leur propre raccordement ; le chauffage d'un pack de séchage fonctionne sur une prise ordinaire de 230 V.",
+            "Un circuit ordinaire de 16 A en 230 V supporte environ 3,6 kW. Additionnez la puissance de tout ce qui y est branché. Les chauffages Heatboost 20 (2,5 kW) et Heatpower 30 (3,3 kW) fonctionnent eux aussi en 230 V, mais ce dernier remplit presque entièrement un circuit de 16 A avec ses 14,4 A : donnez-lui son propre circuit, tout comme au chauffage d’un pack de séchage.",
         },
       ],
       mbKick: "Vous préférez ne pas calculer vous-même ?",
@@ -907,7 +907,7 @@ export const COPY = {
         {
           question: "Can I plug a construction dehumidifier into an ordinary socket?",
           answer: V
-            ? `Yes. Our condensation construction dehumidifiers run on 230 V and plug into an ordinary socket. Do watch the circuit, though: an ordinary 16 A circuit can handle about 3.6 kW, so add up the power of everything connected to it. With ${getal(V.kw, 2)} kW for the ${V.short} there is room left for other tools. The stand-alone 20 and 30 kW site heaters, however, run on 400 V three-phase power and need their own connection.`
+            ? `Yes. Our condensation construction dehumidifiers run on 230 V and plug into an ordinary socket. Do watch the circuit, though: an ordinary 16 A circuit can handle about 3.6 kW, so add up the power of everything connected to it. With ${getal(V.kw, 2)} kW for the ${V.short} there is room left for other tools. The stand-alone site heaters also run on 230 V, but the Heatpower 30 fills almost the whole circuit with its 3.3 kW: give that one a circuit of its own.`
             : "Yes, our condensation construction dehumidifiers run on 230 V. Watch the circuit: 16 A can handle about 3.6 kW, so add up the power of everything connected to it.",
         },
         {
@@ -1153,7 +1153,7 @@ export const COPY = {
         {
           b: "The electrical circuit.",
           tekst:
-            "An ordinary 16 A circuit at 230 V can handle about 3.6 kW. Add up the power of everything connected to it. The stand-alone Heatboost 20 and 30 T site heaters run on 400 V three-phase power and need their own connection; the heater in a drying package runs on an ordinary 230 V socket.",
+            "An ordinary 16 A circuit at 230 V can handle about 3.6 kW. Add up the power of everything connected to it. The Heatboost 20 (2.5 kW) and Heatpower 30 (3.3 kW) site heaters run on 230 V as well, but the latter fills a 16 A circuit almost completely with its 14.4 A: give it its own circuit, just like the heater in a drying package.",
         },
       ],
       mbKick: "Rather not do the maths yourself?",

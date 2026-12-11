@@ -84,7 +84,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     toestellen: [
       { key: "ttk350", waarom: "**For the classic terraced house**: one unit per floor, 70 litres a day for rooms up to about 400 m³." },
       { key: "ttk650", waarom: "**For a loft or hall** in the lower town: 110 litres a day for rooms up to about 600 m³. For a larger volume we install several." },
-      { key: "teddh30", waarom: "First brings a cold hall up to temperature in winter, so the dehumidifiers can do their work. The 30 kW heater needs a 400 V connection." },
+      { key: "teddh30", waarom: "First brings a cold hall up to temperature in winter, so the dehumidifiers can do their work. The 3.3 kW heater runs off an ordinary socket." },
       { key: "ttv4500", waarom: "In a narrow, deep terraced house, pushes the air from the front room to the back extension, which a dehumidifier alone barely reaches." },
     ],
     levering: {
@@ -196,7 +196,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     toestellen: [
       { key: "ttk350", waarom: "**For a town house around the castle**: 70 litres a day, for rooms up to about 400 m³, with the drain running to a floor drain." },
       { key: "radiaal2250", waarom: "Across **a new screed laid on the ground** in Thieu or Ville-sur-Haine: it blows low and directly across the floor." },
-      { key: "teddh20", waarom: "First brings **a vaulted cellar or an unheated ground floor** up to temperature. It needs a 400 V connection." },
+      { key: "teddh20", waarom: "First brings **a vaulted cellar or an unheated ground floor** up to temperature. It runs off an ordinary socket." },
       { key: "ttk170", waarom: "For **one room or a bathroom** in a smaller home: 50 litres a day, compact and on a 230 V socket." },
     ],
     levering: {
@@ -365,7 +365,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "ttk350", waarom: "**For a home by the canal under renovation**: 70 litres a day for screed, plaster and a damp cellar wall together." },
       { key: "ttk650", waarom: "For a new build on the plateau with underfloor heating: **110 litres a day**, so the parquet layer can start on time." },
       { key: "radiaal2250", waarom: "Blows dry air directly across a new screed or along a cellar wall, **where the moisture lingers longest**." },
-      { key: "teddh20", waarom: "For a cellar or garage that stays cold in winter: **20 kW** brings the room to a temperature at which the dehumidifier performs well. It needs a 400 V connection." },
+      { key: "teddh20", waarom: "For a cellar or garage that stays cold in winter: **2.5 kW** brings the room to a temperature at which the dehumidifier performs well. It runs off an ordinary socket." },
     ],
     levering: {
       kop: "Delivering in Pont-à-Celles: right on the A54",
@@ -477,7 +477,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "ttk170", waarom: "**For the upper floors of a narrow workers' house**: 50 litres a day at a consumption of 0.75 kW, and compact enough for a narrow door and a steep staircase." },
       { key: "ttk350", waarom: "For the ground floor after a full renovation: 70 litres a day for rooms up to 400 m³, with the drain hose running to a floor drain." },
       { key: "ttv4500", waarom: "**For the wall on the slope side**, which stays wet longest: the 4,500 m³ an hour fan keeps the air moving along the surface." },
-      { key: "teddh20", waarom: "For a cellar that sits half in the ground and stays cold in winter. This 20 kW site heater needs a 400 V (three-phase) connection." },
+      { key: "teddh20", waarom: "For a cellar that sits half in the ground and stays cold in winter. This 2.5 kW site heater runs off an ordinary socket." },
     ],
     levering: {
       kop: "Delivering in Colfontaine: up to the hills west of Mons",
@@ -533,7 +533,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "ttk650", waarom: "**For a farmhouse or a converted barn** with a large, open volume: 110 litres a day for rooms up to 600 m³." },
       { key: "ttk350", waarom: "For a renovated terraced house in the old mining districts: 70 litres a day, enough for a ground floor with a fresh screed." },
       { key: "radiaal2250", waarom: "**For a new screed in a long room**: the radial fan blows low across the floor, so the corners dry evenly too." },
-      { key: "teddh30", waarom: "For an unheated barn or stable in winter: 30 kW on 400 V brings a large volume up to temperature, so the dehumidifier extracts moisture from the air again." },
+      { key: "teddh30", waarom: "For an unheated barn or stable in winter: 3.3 kW on 230 V brings a large volume up to temperature, so the dehumidifier extracts moisture from the air again." },
     ],
     levering: {
       kop: "Delivering in Dour, close to the French border",
@@ -644,7 +644,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     toestellen: [
       { key: "ttk350", waarom: "**For a new screed on the ground floor**: 70 litres a day for rooms up to 400 m³, with the drain hose running to a floor drain or sink." },
       { key: "radiaal2250", waarom: "Blows dry air directly across the floor. In the Haine valley, that is where most of the moisture sits, and where it stays longest." },
-      { key: "teddh20", waarom: "**For a cold room without heating**: 20 kW on 400 V brings the room above 15 °C, the temperature a condensation dehumidifier needs." },
+      { key: "teddh20", waarom: "**For a cold room without heating**: 2.5 kW on 230 V brings the room above 15 °C, the temperature a condensation dehumidifier needs." },
       { key: "revolution", waarom: "Is there water under a floating floor or behind a stud wall? This desiccant dehumidifier blows dry air into the cavity through hoses." },
     ],
     levering: {
@@ -669,7 +669,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "Does a dehumidifier work in an unheated house in winter?",
-        a: "Less well. Below about 15 °C a condensation dehumidifier extracts much less water from the air. In an empty, cold home we therefore add an electric site heater. It does need a 400 V connection.",
+        a: "Less well. Below about 15 °C a condensation dehumidifier extracts much less water from the air. In an empty, cold home we therefore add an electric site heater. This one does.",
       },
       {
         q: "Can I move the units to another room myself?",
@@ -757,7 +757,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "ttk350", waarom: "**For a new build with fresh screed**: 70 litres a day, for rooms up to about 400 m³, with a drain hose to a floor drain or the shower." },
       { key: "radiaal2250", waarom: "Blows 2,250 m³ of air an hour low across **a new screed**, so the floor dries more evenly and not just the top layer." },
       { key: "ttk650", waarom: "For the converted stable or barn of a farmhouse: a large, open volume calls for a dehumidifier of 110 litres a day." },
-      { key: "teddh30", waarom: "For a winter site in a farmhouse without heating. Below 15 °C a condensation dehumidifier loses efficiency; this 30 kW heater on three-phase power (400 V) warms the room up." },
+      { key: "teddh30", waarom: "For a winter site in a farmhouse without heating. Below 15 °C a condensation dehumidifier loses efficiency; this 3.3 kW heater on 230 V warms the room up." },
     ],
     levering: {
       kop: "Delivering in Jurbise: right by the motorway",
@@ -812,7 +812,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     toestellen: [
       { key: "ttk650", waarom: "**For a converted barn or stable**: a lot of volume under a high roof calls for 110 litres a day, for rooms up to about 600 m³." },
       { key: "ttk350", waarom: "**For a village house under renovation**: 70 litres a day, up to about 400 m³, with the drain running to a floor drain." },
-      { key: "teddh30", waarom: "For a renovation in winter, in a farmhouse without working heating: this 30 kW heater on 400 V brings the room to a temperature at which a dehumidifier works well." },
+      { key: "teddh30", waarom: "For a renovation in winter, in a farmhouse without working heating: this 3.3 kW heater on 230 V brings the room to a temperature at which a dehumidifier works well." },
       { key: "radiaal2250", waarom: "Across **a new floor laid on the ground** in a converted outbuilding: it blows directly along the screed." },
     ],
     levering: {
@@ -979,7 +979,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     },
     toestellen: [
       { key: "ttk650", waarom: "**For a farmhouse or barn with a large open volume**: 110 litres a day, for rooms up to about 600 m³." },
-      { key: "teddh30", waarom: "**For a winter site in an unheated village house**: 30 kW on three-phase power (400 V). Without heat, a condensation dehumidifier loses efficiency." },
+      { key: "teddh30", waarom: "**For a winter site in an unheated village house**: 3.3 kW on 230 V. Without heat, a condensation dehumidifier loses efficiency." },
       { key: "ttk350", waarom: "For a medium-sized home or a new build on the edge of a village: 70 litres a day, up to about 400 m³." },
       { key: "ttv4500", waarom: "Along a thick wall of stone and brick, it refreshes the air at the surface, so that wall dries more evenly." },
     ],
@@ -1001,7 +1001,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "Does a farmhouse in the countryside have enough power for several dehumidifiers?",
-        a: "Usually, but that depends on the installation. A dehumidifier draws 0.75 to 1.4 kW, a 20 or 30 kW site heater needs three-phase power at 400 V. Spread the dehumidifiers over different circuits and mention when you book whether you are working from a site distribution board.",
+        a: "Usually, but that depends on the installation. A dehumidifier draws 0.75 to 1.4 kW, a 2.5 or 3.3 kW site heater runs off an ordinary socket at 230 V. Spread the dehumidifiers over different circuits and mention when you book whether you are working from a site distribution board.",
       },
       {
         q: "Can you drive right into the farmyard?",
@@ -1149,7 +1149,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "ttk650", waarom: "**For a converted barn with a high ridge**: 110 litres a day, for volumes up to about 600 m³." },
       { key: "ttv4500", waarom: "Blows the damp layer of air away from a thick stone wall, so the stone can release its water." },
       { key: "ttk350", waarom: "For a house in the town or one of the villages: 70 litres a day, one unit per floor." },
-      { key: "teddh30", waarom: "Brings a cold farmhouse up to temperature in winter with 30 kW. Note: it runs on 400 V." },
+      { key: "teddh30", waarom: "Brings a cold farmhouse up to temperature in winter with 3.3 kW. It runs on 230 V." },
     ],
     levering: {
       kop: "Delivering in Beaumont: an hour and a half's drive, one installation",
@@ -1173,7 +1173,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "Can I hire a dehumidifier and a heater together?",
-        a: "Yes, and in an unheated stone farmhouse in winter we recommend it. The heater brings the room above 15 °C, where the dehumidifier works well. Mention when you book whether there is three-phase power, because both heaters need 400 V.",
+        a: "Yes, and in an unheated stone farmhouse in winter we recommend it. The heater brings the room above 15 °C, where the dehumidifier works well. Both heaters run off an ordinary socket; do mention when you book how many circuits are free.",
       },
       {
         q: "How many units do I need for a barn that is becoming a home?",
@@ -1229,7 +1229,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "Does a construction dehumidifier need power on site?",
-        a: "Yes, a 230 V socket is enough for the dehumidifiers and the fans. Only the electric site heaters need a 400 V connection. If you are working with a temporary site distribution board, check that it has enough capacity for all the units together.",
+        a: "Yes, a 230 V socket is enough for the dehumidifiers and the fans. The electric site heaters run on an ordinary socket too. If you are working with a temporary site distribution board, check that it has enough capacity for all the units together.",
       },
       {
         q: "Do you also come to Feluy and Arquennes?",
@@ -1261,7 +1261,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "ttk350", waarom: "**For a town house in the centre**: 70 litres a day per floor, for rooms up to about 400 m³." },
       { key: "ttv4500", waarom: "**Against a wall behind blue stone** it blows away the damp layer of air, so the dehumidifier can take up the moisture." },
       { key: "ttk170", waarom: "For **a flat or rented home** that needs to be habitable again quickly: compact, 50 litres a day, on a 230 V socket." },
-      { key: "teddh30", waarom: "For **a stable or barn in Horrues or Naast** being turned into a home: it first brings the large, cold volume up to temperature (400 V)." },
+      { key: "teddh30", waarom: "For **a stable or barn in Horrues or Naast** being turned into a home: it first brings the large, cold volume up to temperature (230 V)." },
     ],
     levering: {
       kop: "Delivering in Soignies: an hour via the ring road and the E19",
@@ -1285,7 +1285,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "Can I have a stable being converted into a home dried in winter?",
-        a: "Yes, as soon as the stable is closed off, with windows and doors or a temporary enclosure. In winter, a large, cold space is too cold for a condensation dehumidifier. An electric site heater first brings it up to temperature. That needs a 400 V connection, so check in advance that there is one.",
+        a: "Yes, as soon as the stable is closed off, with windows and doors or a temporary enclosure. In winter, a large, cold space is too cold for a condensation dehumidifier. An electric site heater first brings it up to temperature. That runs off an ordinary socket, so check in advance that there is one.",
       },
       {
         q: "How long do people usually hire a construction dehumidifier?",
@@ -1427,14 +1427,14 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     },
     toestellen: [
       { key: "ttk650", waarom: "**For a converted stable or barn**: 110 litres a day, for a high, open volume up to about 600 m³." },
-      { key: "teddh30", waarom: "**For a cold farmhouse in winter**: 30 kW to bring the space up to working temperature, on a 400 V power supply." },
+      { key: "teddh30", waarom: "**For a cold farmhouse in winter**: 3.3 kW to bring the space up to working temperature, on a 230 V power supply." },
       { key: "radiaal2250", waarom: "Across **the new floor slab or screed** in a large space, where the air just above the floor would otherwise stand still." },
       { key: "ttk350", waarom: "For **the house itself**, floor by floor: 70 litres a day, for rooms up to about 400 m³." },
     ],
     levering: {
       kop: "Delivering in Estinnes: via the E19 and the E42, then the country roads",
       alinea:
-        "The drive takes just over an hour, **via the ring road, the E19 and the E42**, with the last stretch on country roads. You fix a delivery date when you book, and we agree a time together. If you have **a farmhouse with an inner courtyard or a long drive**, tell us in advance where the technician can load and unload. If a heater is coming too, also mention where the 400 V connection is.",
+        "The drive takes just over an hour, **via the ring road, the E19 and the E42**, with the last stretch on country roads. You fix a delivery date when you book, and we agree a time together. If you have **a farmhouse with an inner courtyard or a long drive**, tell us in advance where the technician can load and unload. If a heater is coming too, also mention where the 230 V connection is.",
     },
     afhalen: {
       kop: "Collecting is not a good trade-off from Estinnes",
@@ -1448,8 +1448,8 @@ export const GEMEENTEN: Record<string, Gemeente> = {
         a: "That depends on the volume and on how much wet work has been done. A stable with a new floor slab and plasterwork usually needs a large dehumidifier, a fan across the floor and, in winter, a site heater. Give us the dimensions and the height, and we will work out the layout in advance.",
       },
       {
-        q: "Does my farmhouse need a 400 V connection for the heater?",
-        a: "Yes, the electric site heaters run on 400 V. Many farmhouses already have that connection, for farm machinery or a workshop. If not, a site distribution board from the contractor can help. The dehumidifiers and fans work on a 230 V socket.",
+        q: "Does my farmhouse need three-phase power for the heater?",
+        a: "No, the electric site heaters run on 230 V. On a farm the size of the space matters more: 3.3 kW will not warm a whole barn. For that kind of volume a desiccant dehumidifier, which also works in the cold, is the better choice.",
       },
       {
         q: "Does the technician drive all the way to Rouveroy and Croix-lez-Rouveroy?",
@@ -1541,7 +1541,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "radiaal2250", waarom: "**Across the new screed in a miner's house**, where the floor holds most of the moisture." },
       { key: "ttk350", waarom: "For **a whole home under renovation**: 70 litres a day, for rooms up to about 400 m³." },
       { key: "ttk170", waarom: "For **the back kitchen or a new bathroom** on its own: compact, 50 litres a day, on 230 V." },
-      { key: "teddh20", waarom: "For **an empty house being renovated in winter**: 20 kW to bring the cold space up to temperature, on 400 V." },
+      { key: "teddh20", waarom: "For **an empty house being renovated in winter**: 2.5 kW to bring the cold space up to temperature, on 230 V." },
     ],
     levering: {
       kop: "Delivering in Morlanwelz: via the E19 and the E42",
@@ -1561,7 +1561,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "Can I dry a house that is not yet lived in or heated?",
-        a: "Yes. In an empty, cold house in winter we put a site heater next to the dehumidifier, because below about 15 °C a condensation dehumidifier hardly dries at all. The heater needs a 400 V connection. If the house does not have one, we look at a desiccant dehumidifier together.",
+        a: "Yes. In an empty, cold house in winter we put a site heater next to the dehumidifier, because below about 15 °C a condensation dehumidifier hardly dries at all. The heater runs off an ordinary socket. If the house does not have one, we look at a desiccant dehumidifier together.",
       },
       {
         q: "Why is just as much water coming out of the drain hose after a week?",
@@ -1597,7 +1597,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "ttk350", waarom: "**For the detached home on the slope**: 70 litres a day and a range of up to about 400 m³, one unit per floor." },
       { key: "revolution", waarom: "**For a cellar close to the Sambre**: this desiccant dehumidifier keeps taking up moisture at temperatures where a condensation dehumidifier does little more." },
       { key: "radiaal2250", waarom: "For a new screed, which is often the last thing to dry in a home. The radial fan blows the air low across the floor." },
-      { key: "teddh20", waarom: "First warms up a cold cellar or garage in winter. This 20 kW heater runs on 400 V; check that the connection is there." },
+      { key: "teddh20", waarom: "First warms up a cold cellar or garage in winter. This 2.5 kW heater runs on 230 V; check that the connection is there." },
     ],
     levering: {
       kop: "Delivering in Aiseau-Presles: past Charleroi, towards Namur",
@@ -1651,7 +1651,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     },
     toestellen: [
       { key: "ttk350", waarom: "**For a fully renovated miner's house**: 70 litres a day for volumes up to 400 m³, enough for a ground floor with a new screed and fresh plasterwork." },
-      { key: "teddh20", waarom: "A cellar with a stone floor stays cold in winter. **This 20 kW electric heater** warms it up, so the dehumidifier works better. It needs a 400 V connection." },
+      { key: "teddh20", waarom: "A cellar with a stone floor stays cold in winter. **This 2.5 kW electric heater** warms it up, so the dehumidifier works better. It runs off an ordinary socket." },
       { key: "ttk170", waarom: "For a new bathroom or a rear extension: a compact dehumidifier of 50 litres a day that uses only 0.75 kW." },
       { key: "ttv4500", waarom: "In a narrow, deep house, damp air lingers at the back. This fan gets it moving, **from the front room to the kitchen**." },
     ],
@@ -1765,7 +1765,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "ttk170", waarom: "**For a small miner's house**: compact, 50 litres a day and suitable for rooms up to about 250 m³." },
       { key: "radiaal2250", waarom: "**Across a new screed**: the radial fan blows 2,250 m³ an hour low and directly across the floor, where most of the water is." },
       { key: "ttk350", waarom: "For a new-build home or a larger floor: 70 litres a day, for rooms up to about 400 m³." },
-      { key: "teddh20", waarom: "Heats an unheated garage or extension in winter, so the dehumidifier works better. This 20 kW heater needs a 400 V connection." },
+      { key: "teddh20", waarom: "Heats an unheated garage or extension in winter, so the dehumidifier works better. This 2.5 kW heater runs off an ordinary socket." },
     ],
     levering: {
       kop: "Delivering in Courcelles: via Nivelles and the A54",
@@ -1877,7 +1877,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "ttk650", waarom: "**For a converted barn or farmhouse**: 110 litres a day for rooms up to about 600 m³." },
       { key: "radiaal2250", waarom: "Blows low and directly across a large new floor slab, so the screed in the middle does not lag behind." },
       { key: "ttk350", waarom: "**For a home in the mining villages**: one per floor, 70 litres a day for rooms up to about 400 m³." },
-      { key: "teddh30", waarom: "First warms up a cold barn in winter. This 30 kW heater needs a 400 V power supply, which a farm often already has." },
+      { key: "teddh30", waarom: "First warms up a cold barn in winter. This 3.3 kW heater runs off an ordinary socket supply, which a farm often already has." },
     ],
     levering: {
       kop: "Delivering in Fleurus, out in the countryside too",
@@ -1932,7 +1932,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     toestellen: [
       { key: "ttk350", waarom: "**For a façade wall that has to be dry before insulation**: 70 litres a day, on a closed-off ground floor with the doors shut." },
       { key: "radiaal2250", waarom: "Blows directly against a wall or across a cellar floor, **where the air otherwise stands still** and slows the drying." },
-      { key: "teddh30", waarom: "A solid brick cellar stays cold in winter. **The 30 kW electric heater** brings it to a temperature at which a dehumidifier is effective. It runs on a 400 V power supply." },
+      { key: "teddh30", waarom: "A solid brick cellar stays cold in winter. **The 3.3 kW electric heater** brings it to a temperature at which a dehumidifier is effective. It runs on a 230 V power supply." },
       { key: "ttk170", waarom: "For one renovated room on the upper floor of a town house: compact enough for a narrow staircase and economical at 0.75 kW." },
     ],
     levering: {
@@ -2045,7 +2045,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "ttk650", waarom: "**For a barn or stable becoming a home**: 110 litres a day for a large, high volume with a new floor slab." },
       { key: "ttv4500", waarom: "In an open farm building, the air hangs between the high walls. This fan **gets it moving**, so the dehumidifiers find moisture everywhere." },
       { key: "ttk350", waarom: "For a new home on the edge of the village: 70 litres a day, enough for a ground floor with screed and plasterwork." },
-      { key: "teddh30", waarom: "An unheated barn is too cold in winter to dry well. **The 30 kW site heater** brings the temperature up; allow for a 400 V connection." },
+      { key: "teddh30", waarom: "An unheated barn is too cold in winter to dry well. **The 3.3 kW site heater** brings the temperature up; allow for an ordinary socket." },
     ],
     levering: {
       kop: "Delivering in Les Bons Villers: right by the A54",
@@ -2156,7 +2156,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     toestellen: [
       { key: "ttk350", waarom: "**The workhorse for a village house under renovation**: 70 litres a day, one unit per floor." },
       { key: "ttv4500", waarom: "Against a thick brick outer wall, this fan keeps the air moving so the dehumidifier can absorb the moisture." },
-      { key: "teddh30", waarom: "**For an unheated home in winter**: this 30 kW heater on 400 V brings the room above 15 °C, where a condensation dehumidifier works well." },
+      { key: "teddh30", waarom: "**For an unheated home in winter**: this 3.3 kW heater on 230 V brings the room above 15 °C, where a condensation dehumidifier works well." },
       { key: "ttk170", waarom: "For one room or a bathroom being renewed separately: compact, 50 litres a day." },
     ],
     levering: {
@@ -2180,8 +2180,8 @@ export const GEMEENTEN: Record<string, Gemeente> = {
         a: "In an old village house without a damp-proof course, water from the ground rises into the wall. A dehumidifier removes the construction moisture from the new plaster, but the line at the bottom stays as long as there is no injection or other barrier. The moisture reading at delivery shows the difference.",
       },
       {
-        q: "Do I need a 400 V connection for the heater?",
-        a: "For the electric site heater, yes, because it runs on three-phase power. The dehumidifiers and fans work on a standard socket. If there is no three-phase power in the home, mention it when you book, so we can find a solution together.",
+        q: "Do I need three-phase power for the heater?",
+        a: "No. All our units run on 230 V, the heaters included. Do watch the circuit: the 3.3 kW heater draws 14.4 A and so fills a 16 A circuit almost completely. Do not put it on the same circuit as a dehumidifier.",
       },
       {
         q: "How long do the units stay in a renovated village house?",
@@ -2213,7 +2213,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "revolution", waarom: "**For a cellar in the wet hollow near Harchies**: the desiccant dehumidifier also works in a cold space and dries through hoses right to where the moisture is." },
       { key: "ttk350", waarom: "For a renovated worker's house in Bernissart or Blaton: 70 litres a day, for rooms up to 400 m³." },
       { key: "radiaal2250", waarom: "**Across a floor laid on wet ground**: the radial fan blows directly into the corners, where the moisture lingers longest." },
-      { key: "teddh20", waarom: "For an unheated home in winter: this 20 kW heater on 400 V brings the room above 15 °C, so the condensation dehumidifier performs." },
+      { key: "teddh20", waarom: "For an unheated home in winter: this 2.5 kW heater on 230 V brings the room above 15 °C, so the condensation dehumidifier performs." },
     ],
     levering: {
       kop: "Delivering in Bernissart: via the E19 past Mons",
@@ -2269,7 +2269,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "radiaal2250", waarom: "**For the new screed in a home in the valley**: it blows low across the floor and draws the water out evenly." },
       { key: "ttk350", waarom: "For the farmhouse itself, one per floor: 70 litres a day." },
       { key: "ttk650", waarom: "For the stable or barn that comes last: 110 litres a day in a large volume." },
-      { key: "teddh20", waarom: "**For a cold ground floor in winter**: this 20 kW heater on 400 V warms the room up first." },
+      { key: "teddh20", waarom: "**For a cold ground floor in winter**: this 2.5 kW heater on 230 V warms the room up first." },
     ],
     levering: {
       kop: "Delivering in Brugelette: via the A8 through Ath",
@@ -2324,7 +2324,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     toestellen: [
       { key: "ttk350", waarom: "**For a rental home that has to be ready quickly**: one unit per floor, 70 litres a day, on a standard socket." },
       { key: "ttv4500", waarom: "For fresh plasterwork that needs painting: it keeps the air moving along the wall." },
-      { key: "teddh30", waarom: "**For a cold farmhouse in winter**: 30 kW on 400 V to bring a large volume up to temperature." },
+      { key: "teddh30", waarom: "**For a cold farmhouse in winter**: 3.3 kW on 230 V to bring a large volume up to temperature." },
       { key: "ttk650", waarom: "For a fully converted farmhouse with open spaces: 110 litres a day, up to about 600 m³." },
     ],
     levering: {
@@ -2435,7 +2435,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     },
     toestellen: [
       { key: "ttk350", waarom: "**For a farmhouse becoming a home**, per part of the building: 70 litres a day in rooms up to about 400 m³." },
-      { key: "teddh20", waarom: "In a cold farmhouse, this 20 kW heater on 400 V brings the room up to temperature for the dehumidifier." },
+      { key: "teddh20", waarom: "In a cold farmhouse, this 2.5 kW heater on 230 V brings the room up to temperature for the dehumidifier." },
       { key: "revolution", waarom: "**For a damp cellar or storeroom against the slope**: this desiccant dehumidifier also works at low temperatures." },
       { key: "ttv4500", waarom: "Against a thick wall with new lime plaster, it keeps the air moving so the moisture comes out evenly." },
     ],
@@ -2493,7 +2493,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "ttk650", waarom: "**For the barn being added to the living space**: 110 litres a day, up to about 600 m³." },
       { key: "radiaal2250", waarom: "For the new floor slab in that barn: it blows low and wide across the screed, where most of the water is." },
       { key: "ttk350", waarom: "For the house itself or a village house under renovation: 70 litres a day, one per floor." },
-      { key: "teddh30", waarom: "**For a large, cold space in winter**: 30 kW on 400 V to raise the temperature until the dehumidifier works well." },
+      { key: "teddh30", waarom: "**For a large, cold space in winter**: 3.3 kW on 230 V to raise the temperature until the dehumidifier works well." },
     ],
     levering: {
       kop: "Delivering in Frasnes-lez-Anvaing: along the A8",
@@ -2605,7 +2605,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "radiaal2250", waarom: "**For the new screed in a village home by the Sille**: it clears the layer of damp air off the floor." },
       { key: "ttk350", waarom: "For the house itself, one per floor: 70 litres a day in rooms up to about 400 m³." },
       { key: "ttk650", waarom: "**For a farm barn under conversion**: 110 litres a day in a large, high volume." },
-      { key: "teddh20", waarom: "For a cold room in winter: 20 kW on 400 V, so the dehumidifier works above 15 °C." },
+      { key: "teddh20", waarom: "For a cold room in winter: 2.5 kW on 230 V, so the dehumidifier works above 15 °C." },
     ],
     levering: {
       kop: "Delivering in Silly: via the ring road and the A8",
@@ -2659,7 +2659,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     },
     toestellen: [
       { key: "ttk350", waarom: "**For an old home under renovation**: one unit per floor, 70 litres a day." },
-      { key: "teddh20", waarom: "For an unheated house in winter: this 20 kW heater on 400 V brings the room up to working temperature." },
+      { key: "teddh20", waarom: "For an unheated house in winter: this 2.5 kW heater on 230 V brings the room up to working temperature." },
       { key: "revolution", waarom: "**For the cellar or storeroom on the uphill side**, which stays cold and damp all year round." },
       { key: "ttk170", waarom: "For a room or bathroom being tackled separately: compact, for rooms up to about 250 m³." },
     ],
@@ -2715,7 +2715,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     },
     toestellen: [
       { key: "ttk350", waarom: "**For a worker's house being completely replastered**: 70 litres a day, one unit per floor, with the doors of the drying zone closed." },
-      { key: "teddh20", waarom: "Heats **a cold ground floor on the low ground along the Scheldt**, so the dehumidifier next to it performs. This 20 kW heater needs a 400 V connection." },
+      { key: "teddh20", waarom: "Heats **a cold ground floor on the low ground along the Scheldt**, so the dehumidifier next to it performs. This 2.5 kW heater runs off an ordinary socket." },
       { key: "radiaal2250", waarom: "Blows directly across **a new screed** in a narrow house, where the air would otherwise hang still above the floor." },
       { key: "ttk650", waarom: "For **a converted farmhouse or barn** with a large volume: 110 litres a day for rooms up to about 600 m³." },
     ],
@@ -2737,7 +2737,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "My ground floor is right by the Scheldt. Should I add a heater?",
-        a: "In winter, usually yes. Low ground by the water keeps a home cold, and below 15 °C a condensation dehumidifier loses a large part of its efficiency. A heater brings the room up to temperature first. It runs on three-phase power (400 V), so check whether your home or site has that connection.",
+        a: "In winter, usually yes. Low ground by the water keeps a home cold, and below 15 °C a condensation dehumidifier loses a large part of its efficiency. A heater brings the room up to temperature first. It runs on 230 V, so check whether your home or site has that connection.",
       },
       {
         q: "How long does it take to dry a limestone wall?",
@@ -2772,7 +2772,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     toestellen: [
       { key: "ttk650", waarom: "**For a converted stable or barn**: 110 litres a day for rooms up to about 600 m³, even with a high ceiling and a new floor slab." },
       { key: "ttv4500", waarom: "Keeps the air moving in **a long barn with high walls**, so the dry air reaches the corners too." },
-      { key: "teddh30", waarom: "Heats **an unheated farmhouse in winter**, so the condensation dehumidifier can do its work. This 30 kW heater runs on three-phase power (400 V)." },
+      { key: "teddh30", waarom: "Heats **an unheated farmhouse in winter**, so the condensation dehumidifier can do its work. This 3.3 kW heater runs on 230 V." },
       { key: "ttk170", waarom: "For **a bathroom or a single bedroom** in a village home: compact, 50 litres a day and plugs into a socket." },
     ],
     levering: {
@@ -2996,7 +2996,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     toestellen: [
       { key: "revolution", waarom: "**For a cool cellar along the Lys**: a desiccant dehumidifier keeps working at temperatures at which a condensation dehumidifier barely collects any moisture." },
       { key: "ttk350", waarom: "For a renovated home in Comines or Warneton: 70 litres a day and suitable up to about 400 m³, with the drain running to a floor drain." },
-      { key: "teddh30", waarom: "**For a converted farmhouse towards Ploegsteert**: thick walls in an unheated space only dry well once the temperature rises. Allow for a 400 V connection." },
+      { key: "teddh30", waarom: "**For a converted farmhouse towards Ploegsteert**: thick walls in an unheated space only dry well once the temperature rises. Allow for a free socket." },
       { key: "ttv4500", waarom: "Keeps the air moving in **a long ground floor or a converted stable**, so no damp corners are left behind. It moves 4,500 m³ of air an hour." },
     ],
     levering: {
@@ -3109,7 +3109,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "ttk170", waarom: "**For a narrow terraced house in Herseaux or the centre**: compact enough for a steep staircase and suitable for a bedroom with fresh plasterwork. It extracts up to 50 litres a day from the air." },
       { key: "ttk650", waarom: "**For a converted textile building** with a high ceiling: 110 litres a day and suitable up to about 600 m³, where a smaller unit falls short." },
       { key: "radiaal2250", waarom: "Blows directly across **a new concrete floor in a loft or hall**, so the air at the surface does not stay saturated." },
-      { key: "teddh30", waarom: "For **a cold cellar or hall in winter**: a condensation dehumidifier only works well above about 15 °C. The 30 kW heater needs a 400 V three-phase connection." },
+      { key: "teddh30", waarom: "For **a cold cellar or hall in winter**: a condensation dehumidifier only works well above about 15 °C. The 3.3 kW heater runs off an ordinary socket." },
     ],
     levering: {
       kop: "Delivering in Mouscron: via the E17 and Kortrijk",
@@ -3163,7 +3163,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     },
     toestellen: [
       { key: "ttk650", waarom: "**For a farmhouse being completely converted**: 110 litres a day and suitable up to about 600 m³, also for a barn becoming living space." },
-      { key: "teddh30", waarom: "An **old farmhouse is cold inside in winter**. With the heater added, the dehumidifier stays above the temperature at which it works well. It does need 400 V three-phase power." },
+      { key: "teddh30", waarom: "An **old farmhouse is cold inside in winter**. With the heater added, the dehumidifier stays above the temperature at which it works well. This one does." },
       { key: "ttv4500", waarom: "Against **a thick wall set half into the slope**: the fan refreshes the damp air at the surface, so the wall dries more evenly." },
       { key: "ttk170", waarom: "For a holiday home or a room with new plasterwork: compact and easy to carry upstairs." },
     ],
@@ -3221,7 +3221,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "revolution", waarom: "**After water in a cellar or under a floor**: blows dry air into cavities through hoses and keeps working in a cold cellar too." },
       { key: "ttk350", waarom: "For **a village home being replastered**: 70 litres a day for rooms up to about 400 m³, one unit per floor." },
       { key: "ttv4500", waarom: "Sets the air moving along **wet walls**, where it would otherwise hang as a cold, damp layer." },
-      { key: "teddh20", waarom: "Heats **a cold cellar or a cold ground floor** in winter, so the dehumidifier next to it extracts enough water from the air. Runs on 400 V." },
+      { key: "teddh20", waarom: "Heats **a cold cellar or a cold ground floor** in winter, so the dehumidifier next to it extracts enough water from the air. Runs on 230 V." },
     ],
     levering: {
       kop: "Delivering in Pecq: via Kortrijk to the Scheldt",
@@ -3275,7 +3275,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     },
     toestellen: [
       { key: "ttk350", waarom: "**For a middle-class home being completely renovated**: 70 litres a day per floor, with a humidistat set to a target value." },
-      { key: "teddh30", waarom: "**For a cold ground floor on the wet plain**: this 30 kW heater brings the room up to temperature, so the dehumidifier performs. Needs a 400 V connection." },
+      { key: "teddh30", waarom: "**For a cold ground floor on the wet plain**: this 3.3 kW heater brings the room up to temperature, so the dehumidifier performs. Runs off an ordinary socket." },
       { key: "ttv4500", waarom: "Blows along **the damp walls of a home with a cellar**, so the layer of air against the surface does not stay saturated." },
       { key: "ttk170", waarom: "For **a renovated bathroom or attic room**: 50 litres a day and compact enough for the narrow staircase of a terraced house." },
     ],
@@ -3388,7 +3388,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     toestellen: [
       { key: "ttk170", waarom: "**For a narrow town house in the old centre**: the compact unit, 50 litres a day, for rooms up to about 250 m³." },
       { key: "revolution", waarom: "For **a cold cellar**, where a condensation dehumidifier barely collects any water and this desiccant dehumidifier keeps working." },
-      { key: "teddh30", waarom: "For a large farmhouse by the forest in winter: 30 kW to warm up the volume. This needs a 400 V connection." },
+      { key: "teddh30", waarom: "For a large farmhouse by the forest in winter: 3.3 kW to warm up the volume. This runs off an ordinary socket." },
       { key: "ttk650", waarom: "**For a converted barn or large living space**: 110 litres a day, up to about 600 m³." },
     ],
     levering: {
@@ -3443,7 +3443,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     },
     toestellen: [
       { key: "ttk350", waarom: "**For a terraced house being completely renovated**: 70 litres a day, one unit per floor." },
-      { key: "teddh20", waarom: "For **the cold scullery or stable of a farmhouse**: 20 kW to warm it up first. It runs on three-phase power." },
+      { key: "teddh20", waarom: "For **the cold scullery or stable of a farmhouse**: 2.5 kW to warm it up first. It runs on 230 V." },
       { key: "ttk650", waarom: "For a high, open room in a stone house: 110 litres a day, for volumes up to about 600 m³." },
       { key: "radiaal2250", waarom: "After a new screed, blows low across the floor of a long terraced house, from front to back." },
     ],
@@ -3499,7 +3499,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     },
     toestellen: [
       { key: "ttk170", waarom: "**For a chalet or holiday home that smells musty after the winter**: compact, 50 litres a day, for rooms up to about 250 m³." },
-      { key: "teddh20", waarom: "Warms up a home that has stood unheated for months, so the moisture can leave the walls. Needs a 400 V connection." },
+      { key: "teddh20", waarom: "Warms up a home that has stood unheated for months, so the moisture can leave the walls. Runs off an ordinary socket." },
       { key: "ttk650", waarom: "**For a farmhouse being converted into a gîte**: 110 litres a day, for volumes up to about 600 m³." },
       { key: "radiaal2250", waarom: "Blows across the new screed in a gîte, so the floor is ready for finishing sooner." },
     ],
@@ -3669,7 +3669,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "ttk350", waarom: "**For a village house you are doing up floor by floor**: 70 litres a day, for rooms up to about 400 m³." },
       { key: "revolution", waarom: "For **a cold cellar in the Sambre valley**: the desiccant dehumidifier keeps absorbing moisture even below 15 °C." },
       { key: "ttv4500", waarom: "Keeps the air moving along a thick stone wall, so it dries evenly and no corner stays wet." },
-      { key: "teddh30", waarom: "**For a large, unheated farmhouse in winter**: 30 kW to warm up the volume before the dehumidifier starts. Needs three-phase power (400 V)." },
+      { key: "teddh30", waarom: "**For a large, unheated farmhouse in winter**: 3.3 kW to warm up the volume before the dehumidifier starts. Runs off an ordinary socket (230 V)." },
     ],
     levering: {
       kop: "Delivering in Merbes-le-Château: a long drive, well prepared",
@@ -3693,7 +3693,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "Do I need a special connection for the large heater?",
-        a: "Yes. Both heaters, of 20 and 30 kW, run on 400 V. If the farmhouse has no three-phase power, a desiccant dehumidifier is a better idea, because it also works in a cold room. Mention which connection is available when you book.",
+        a: "Yes. Both heaters, of 2.5 and 3.3 kW, run on 230 V. If the farmhouse has no free socket, a desiccant dehumidifier is a better idea, because it also works in a cold room. Mention which connection is available when you book.",
       },
       {
         q: "Can you also go to Fontaine-Valmont and Merbes-Sainte-Marie?",
@@ -3725,7 +3725,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "ttk350", waarom: "**For a farmhouse being converted in stages**: 70 litres a day, for rooms up to about 400 m³." },
       { key: "revolution", waarom: "For a cold, low room, where the desiccant dehumidifier keeps working even at low temperatures." },
       { key: "radiaal2250", waarom: "Blows low and directly across a new floor in an old kitchen or stable, right where the water is." },
-      { key: "teddh20", waarom: "**For a farmhouse that is not heated in winter**: first above 15 °C, only then dry. Runs on 400 V." },
+      { key: "teddh20", waarom: "**For a farmhouse that is not heated in winter**: first above 15 °C, only then dry. Runs on 230 V." },
     ],
     levering: {
       kop: "Delivering in Momignies: right down in the south",
@@ -3779,7 +3779,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     },
     toestellen: [
       { key: "revolution", waarom: "**For a house that has stood empty and cold for a long time**: the desiccant dehumidifier keeps working even at low temperatures." },
-      { key: "teddh20", waarom: "First brings a cold living room or kitchen above 15 °C, so a condensation dehumidifier performs there. Needs 400 V." },
+      { key: "teddh20", waarom: "First brings a cold living room or kitchen above 15 °C, so a condensation dehumidifier performs there. Runs on 230 V." },
       { key: "ttk350", waarom: "**For a renovation floor by floor**: 70 litres a day, for rooms up to about 400 m³, with a drain hose." },
       { key: "radiaal2250", waarom: "After a new floor in an old stone house, blows directly across the screed." },
     ],
@@ -3837,7 +3837,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "ttk350", waarom: "**For a home in the upper town that you renovate floor by floor**: 70 litres a day, for rooms up to about 400 m³." },
       { key: "revolution", waarom: "For **a cellar against the rock**: this desiccant dehumidifier keeps extracting moisture from the air even in a cold room." },
       { key: "ttv4500", waarom: "Blows 4,500 m³ of air an hour along a thick stone wall on the quay, so the damp air does not hang against the wall." },
-      { key: "teddh20", waarom: "First warms an unheated ground floor by the water to above 15 °C, because only then does a condensation dehumidifier work well. Connect it to 400 V." },
+      { key: "teddh20", waarom: "First warms an unheated ground floor by the water to above 15 °C, because only then does a condensation dehumidifier work well. Connect it to 230 V." },
     ],
     levering: {
       kop: "Delivering in Thuin: via Brussels and Charleroi",

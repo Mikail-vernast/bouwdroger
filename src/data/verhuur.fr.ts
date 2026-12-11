@@ -121,10 +121,20 @@ const PORTAAL_FR: Record<string, string> = {
     "Notre appareil le plus loué et la référence pour la nouvelle construction. Sèche la chape et le plafonnage de manière fiable en quelques jours.",
   "Het zwaarste toestel in het gamma. Voor grote werven, kelders en waterschade waar elke dag telt.":
     "L'appareil le plus puissant de la gamme. Pour les grands chantiers, les caves et les dégâts des eaux où chaque jour compte.",
+  /*
+     Twee sleutels per kachel: de portaaltekst zegt nog 20 en 30 kW, maar het
+     zijn toestellen van 2,5 en 3,3 kW. Zodra `sum` in het portaal is
+     bijgewerkt valt de bovenste sleutel weg; tot dan zou een FR-bezoeker
+     anders de Nederlandse zin te zien krijgen.
+  */
   "Elektrische bouwkachel van 20 kW met thermostaat. Brengt kleinere koude ruimtes op temperatuur zodat de droging blijft doorlopen.":
-    "Chauffage de chantier électrique de 20 kW avec thermostat. Met les espaces froids plus petits à température pour que le séchage continue.",
+    "Chauffage de chantier électrique de 2,5 kW avec thermostat. Met les espaces froids plus petits à température pour que le séchage continue.",
+  "Elektrische bouwkachel van 2,5 kW met thermostaat. Brengt kleinere koude ruimtes op temperatuur zodat de droging blijft doorlopen.":
+    "Chauffage de chantier électrique de 2,5 kW avec thermostat. Met les espaces froids plus petits à température pour que le séchage continue.",
   "Elektrische bouwkachel van 30 kW met ingebouwde thermostaat. Brengt koude ruimtes op temperatuur zodat droging effectief wordt.":
-    "Chauffage de chantier électrique de 30 kW avec thermostat intégré. Met les espaces froids à température pour que le séchage devienne efficace.",
+    "Chauffage de chantier électrique de 3,3 kW avec thermostat intégré. Met les espaces froids à température pour que le séchage devienne efficace.",
+  "Elektrische bouwkachel van 3,3 kW met ingebouwde thermostaat. Brengt koude ruimtes op temperatuur zodat droging effectief wordt.":
+    "Chauffage de chantier électrique de 3,3 kW avec thermostat intégré. Met les espaces froids à température pour que le séchage devienne efficace.",
   "Krachtige bouwventilator met 4 500 m³/u luchtverzet. Zorgt dat de droge lucht ook effectief langs muren en vloeren strijkt.":
     "Ventilateur de chantier puissant avec un débit de 4 500 m³/h. Veille à ce que l'air sec passe réellement le long des murs et des sols.",
   "Droogt gericht via slangen: onder vloeren, in wanden en op moeilijk bereikbare plekken. Werkt ook bij lage temperaturen.":
@@ -464,41 +474,44 @@ const PRODUCT_FR: Record<string, ProductTekst> = {
   teddh30: {
     alt: {
       "/vernast/kachel-30.webp":
-        "Chauffage de chantier électrique Vernast Heatpower 30, 30 kW avec thermostat intégré",
+        "Chauffage de chantier électrique Vernast Heatpower 30, 3,3 kW avec thermostat intégré",
       "/vernast/post/kachel-30-specs.webp":
         "Caractéristiques du Vernast Heatpower 30 : thermostat intégré, répartition homogène, chaleur directe, protection contre la surchauffe",
       "/vernast/post/kachel-30-afmetingen.webp": "Dimensions du Vernast Heatpower 30 : 28 × 26 × 30 cm, 10 kg",
     },
     key: [
-      ["Puissance", "30", "kW"],
-      ["Raccordement", "400", "V"],
-      ["Température max.", "75", "°C"],
+      ["Puissance", "3,3", "kW"],
+      ["Raccordement", "230", "V"],
+      ["Débit d'air", "300", "m³/h"],
       ["Thermostat", "oui", ""],
     ],
     aboutTitle: "Pourquoi chauffer pendant le séchage ?",
     about: [
       "Le séchage dépend de la température. L'air chaud peut retenir beaucoup plus d'humidité que l'air froid, et une maçonnerie chaude libère son humidité plus vite. <strong>Sous 15 °C, le rendement d'un déshumidificateur à condensation chute fortement</strong> ; sous 10 °C, le processus devient vraiment lent.",
-      "C'est précisément là qu'intervient ce chauffage. Dans une <strong>cave, une nouvelle construction non chauffée ou un chantier d'hiver</strong>, le Heatpower 30 amène l'espace à la température de fonctionnement, pour que le déshumidificateur puisse de nouveau travailler à pleine capacité. La combinaison donne un temps de séchage bien plus court que le déshumidificateur seul.",
-      "Avec <strong>30 kW</strong> et un thermostat intégré, l'appareil chauffe aussi de grands volumes et maintient la température stable sans que vous deviez rester à côté. Un raccordement en <strong>400 V (courant triphasé)</strong> est requis, notre technicien le vérifie à la livraison.",
+      "C'est précisément là qu'intervient ce chauffage. Dans une <strong>cave, un garage ou une pièce fermée</strong>, le Heatpower 30 fait nettement monter la température avec ses 3,3 kW, pour que le déshumidificateur retrouve sa capacité. Pour un gros œuvre complet il est trop petit : travaillez alors zone par zone ou prévoyez plusieurs appareils.",
+      "Il fonctionne sur une <strong>prise ordinaire en 230 V</strong>, sans courant triphasé. Attention au courant : <strong>14,4 A remplissent presque entièrement un circuit de 16 A</strong>. Donnez-lui son propre circuit, pas celui du déshumidificateur, et n'utilisez pas d'enrouleur non déroulé.",
     ],
     bullets: [
-      ["30 kW de puissance de chauffe", "Amène aussi les grands espaces froids rapidement à température de fonctionnement."],
-      ["Indispensable dans les caves", "Sous 15 °C, un déshumidificateur seul ne travaille pas assez efficacement."],
-      ["Thermostat intégré", "Maintient automatiquement la température visée, aucune surveillance nécessaire."],
-      ["Courant triphasé 400 V", "Nous vérifions à la livraison si votre raccordement convient."],
+      ["3,3 kW de puissance de chauffe", "De quoi amener une cave, un garage ou une pièce fermée à température de fonctionnement."],
+      ["Prise ordinaire", "230 V, pas de courant triphasé. Mais 14,4 A : uniquement sur un circuit de 16 A dédié."],
+      ["Thermostat intégré", "Le ventilateur continue de tourner, la résistance s'enclenche d'elle-même."],
+      ["Diriger l'air chaud", "Raccordement de gaine ø 155 mm, pour envoyer la chaleur là où se trouve l'humidité."],
     ],
     specs: [
       ["Type", "Chauffage de chantier électrique avec ventilateur"],
-      ["Puissance de chauffe", "30 kW"],
-      ["Positions", "plusieurs niveaux de puissance"],
-      ["Tension d'alimentation", "400 V / 3~ / 50 Hz"],
+      ["Puissance de chauffe", "3,3 kW"],
+      ["Débit d'air", "300 m³/h"],
+      ["Température de soufflage max.", "75 °C"],
+      ["Tension d'alimentation", "230 V / 1~ / 50 Hz"],
+      ["Courant absorbé", "max. 14,4 A (fusible 16 A)"],
       ["Thermostat", "intégré, réglable"],
-      ["Débit d'air", "env. 2 000 m³/h"],
-      ["Boîtier", "acier, revêtement poudre"],
+      ["Raccordement de gaine", "ø 155 mm"],
+      ["Niveau sonore", "63 dB(A) à 1 m"],
+      ["Boîtier", "tôle d'acier, double paroi"],
       ["Sécurité", "protection contre la surchauffe"],
-      ["Dimensions (l × p × h)", "env. 45 × 50 × 55 cm"],
-      ["Poids", "env. 24 kg"],
-      ["Application", "caves, chantiers d'hiver, nouvelle construction non chauffée"],
+      ["Dimensions (l × p × h)", "28 × 26 × 30 cm"],
+      ["Poids", "env. 10,6 kg"],
+      ["Application", "caves, garages, salles de bain, pièces fermées"],
     ],
     faq: [
       [
@@ -507,11 +520,15 @@ const PRODUCT_FR: Record<string, ProductTekst> = {
       ],
       [
         "Ai-je besoin de courant triphasé ?",
-        "Oui, cet appareil demande un raccordement triphasé 400 V. Notre technicien le vérifie à la livraison. Si vous ne disposez pas de courant triphasé, nous examinons ensemble une alternative.",
+        "Non. Cet appareil fonctionne sur une prise ordinaire en 230 V. Il tire toutefois 14,4 A, soit presque toute la capacité d'un circuit de 16 A. Ne le branchez donc pas sur le même circuit que le déshumidificateur ni sur une multiprise, et déroulez complètement une rallonge.",
+      ],
+      [
+        "Chauffe-t-il un gros œuvre complet ?",
+        "Non, 3,3 kW n'y suffisent pas. Il est à sa place dans un volume fermé : une cave, un garage, une salle de bain, une pièce. Pour une maison entière en construction, travaillez zone par zone portes fermées, ou prévoyez plusieurs appareils. Demandez-nous ce qui convient à votre chantier.",
       ],
       [
         "Consomme-t-il beaucoup d'électricité ?",
-        "Un chauffage de 30 kW n'est pas un appareil économe, mais dans un espace froid c'est le seul moyen de faire fonctionner le séchage. Sans chauffage, la location de votre déshumidificateur dure bien plus longtemps, ce qui revient finalement plus cher.",
+        "À pleine puissance, 3,3 kWh par heure de fonctionnement, comparable à un radiateur électrique domestique. Grâce au thermostat, la résistance ne tourne pas en continu : une fois la température atteinte, seul le ventilateur continue.",
       ],
       [
         "Le chauffage peut-il rester sans surveillance ?",
@@ -522,44 +539,49 @@ const PRODUCT_FR: Record<string, ProductTekst> = {
   teddh20: {
     alt: {
       "/vernast/kachel-20.webp":
-        "Chauffage de chantier électrique Vernast Heatboost 20, 20 kW avec thermostat pour les espaces plus petits",
+        "Chauffage de chantier électrique Vernast Heatboost 20, 2,5 kW avec thermostat pour les espaces plus petits",
     },
     key: [
-      ["Puissance", "20", "kW"],
-      ["Raccordement", "400", "V"],
-      ["Température max.", "60", "°C"],
+      ["Puissance", "2,5", "kW"],
+      ["Raccordement", "230", "V"],
+      ["Débit d'air", "300", "m³/h"],
       ["Thermostat", "oui", ""],
     ],
-    aboutTitle: "Quand choisir le TEH 20 T ?",
+    aboutTitle: "Quand choisir le Heatboost 20 ?",
     about: [
-      "Le même rôle que le <strong>Heatpower 30</strong>, mais une taille en dessous. Ce chauffage amène une <strong>cave, un garage, un appartement ou un étage fermé</strong> à température de fonctionnement, pour que votre déshumidificateur puisse de nouveau travailler à pleine capacité.",
+      "Le même rôle que le <strong>Heatpower 30</strong>, mais une taille en dessous : <strong>2,5 kW contre 3,3 kW</strong>. Ce chauffage maintient un plus petit volume — un vide sanitaire, une salle de bain, un débarras, une petite pièce — à la température où votre déshumidificateur reste efficace.",
       "Sous 15 °C, l'air n'absorbe presque pas d'humidité et la maçonnerie libère son eau lentement. Dans un espace non chauffé, chauffer n'est donc pas une question de confort mais la condition pour sécher tout court, sans chauffage votre location dure tout simplement plus longtemps.",
-      "Avec <strong>20 kW</strong>, cet appareil chauffe les espaces pour lesquels la version de 30 kW est surdimensionnée. Ce modèle demande lui aussi du <strong>courant triphasé 400 V</strong> ; si vous n'en disposez pas, prévenez-nous à l'avance.",
+      "Cet appareil se branche lui aussi sur une <strong>prise ordinaire en 230 V</strong>. Avec <strong>10,9 A</strong>, il laisse encore de la marge sur un circuit de 16 A, là où le Heatpower 30 l'occupe presque entièrement. Le raccordement de gaine ø 155 mm permet d'envoyer l'air chaud jusqu'à 7 m, dans un vide sanitaire par exemple.",
     ],
     bullets: [
-      ["20 kW de puissance de chauffe", "Suffisant pour une cave, un garage ou un étage fermé."],
-      ["La taille en dessous du Heatpower 30", "Plus petit et plus léger, pour les espaces où 30 kW, c'est trop."],
+      ["2,5 kW de puissance de chauffe", "Pour un plus petit volume : vide sanitaire, salle de bain, débarras ou petite pièce."],
+      ["La taille en dessous du Heatpower 30", "Plus léger pour le circuit électrique, là où 3,3 kW ne sont pas nécessaires."],
       ["Thermostat intégré", "Maintient la température visée sans que vous deviez rester à côté."],
-      ["Courant triphasé 400 V", "Vérifiez à l'avance si votre chantier dispose d'un raccordement triphasé."],
+      ["Gaine jusqu'à 7 m", "Soufflez l'air chaud via ø 155 mm jusque dans un vide sanitaire ou un recoin fermé."],
     ],
     specs: [
       ["Type", "Chauffage de chantier électrique avec ventilateur"],
-      ["Puissance de chauffe", "20 kW"],
-      ["Positions", "plusieurs niveaux de puissance"],
-      ["Tension d'alimentation", "400 V / 3~ / 50 Hz"],
+      ["Puissance de chauffe", "2,5 kW"],
+      ["Débit d'air", "300 m³/h"],
+      ["Tension d'alimentation", "230 V / 1~ / 50 Hz"],
+      ["Courant absorbé", "max. 10,9 A (fusible 16 A)"],
       ["Thermostat", "intégré, réglable"],
-      ["Boîtier", "acier, revêtement poudre"],
+      ["Raccordement de gaine", "ø 155 mm, gaine jusqu'à 7 m"],
+      ["Niveau sonore", "62 dB(A) à 1 m"],
+      ["Boîtier", "tôle d'acier, double paroi"],
       ["Sécurité", "protection contre la surchauffe"],
-      ["Application", "caves, garages, appartements, chantiers d'hiver"],
+      ["Dimensions (l × p × h)", "28 × 26 × 30 cm"],
+      ["Poids", "env. 10,6 kg"],
+      ["Application", "vides sanitaires, salles de bain, débarras, petites pièces"],
     ],
     faq: [
       [
         "Quelle est la différence avec le Heatpower 30 ?",
-        "Uniquement la puissance : 20 kW contre 30 kW. Pour une cave, un garage ou un appartement, cette version suffit largement. S'il s'agit d'une maison complète en construction ou d'un grand chantier, choisissez la version de 30 kW.",
+        "Uniquement la puissance : 2,5 kW contre 3,3 kW. Pour une salle de bain, un débarras ou un vide sanitaire, cette version suffit. Pour une cave ou un garage, choisissez le Heatpower 30. Les deux fonctionnent en 230 V.",
       ],
       [
         "Ai-je besoin de courant triphasé ?",
-        "Oui, cet appareil demande lui aussi un raccordement triphasé 400 V. Si vous n'en disposez pas, signalez-le lors de votre réservation, nous examinerons ensemble une alternative.",
+        "Non, une prise ordinaire en 230 V suffit. Il tire au maximum 10,9 A : il passe sur un circuit de 16 A sans le saturer. Déroulez toujours complètement une rallonge.",
       ],
       [
         "Un chauffage suffit-il à lui seul pour sécher ?",
@@ -780,8 +802,8 @@ export function toestelTitelFr(naam: string, dagprijs?: string): string {
 
 const BEKENDE_BEELDEN_FR: [RegExp, string][] = [
   [/lineup-dryers/, "Les trois déshumidificateurs de chantier éco Vernast côte à côte : Boost, Performance et Ultimate"],
-  [/teddh-30|kachel-30/, "Chauffage de chantier électrique Vernast Heatpower 30, 30 kW avec thermostat intégré"],
-  [/teddh-20|kachel-20/, "Chauffage de chantier électrique Vernast Heatboost 20, 20 kW avec thermostat"],
+  [/teddh-30|kachel-30/, "Chauffage de chantier électrique Vernast Heatpower 30, 3,3 kW avec thermostat intégré"],
+  [/teddh-20|kachel-20/, "Chauffage de chantier électrique Vernast Heatboost 20, 2,5 kW avec thermostat"],
   [/ttv-4500|vent-axiaal/, "Vernast Turbo Highflow, ventilateur de chantier avec un débit de 4 500 m³/h"],
   [/dim-radiaal-ventilator/, "Dimensions du ventilateur radial Vernast : 54,5 × 51,5 × 49 cm, 20 kg"],
   [/vent-radiaal|radiaal/, "Vernast Turbo, 2 250 m³/h, souffle de manière ciblée sur les sols et la chape"],

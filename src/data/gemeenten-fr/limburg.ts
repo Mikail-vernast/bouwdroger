@@ -75,7 +75,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Hasselt ?",
@@ -153,7 +153,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Genk ?",
@@ -231,7 +231,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Saint-Trond ?",
@@ -309,7 +309,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Tongres-Looz ?",
@@ -387,7 +387,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Bilzen-Hoeselt ?",
@@ -465,7 +465,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Riemst ?",
@@ -543,7 +543,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Wellen ?",
@@ -621,7 +621,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Heers ?",
@@ -699,7 +699,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Gingelom ?",
@@ -777,7 +777,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Herstappe ?",
@@ -855,7 +855,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Fourons ?",
@@ -933,7 +933,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Maaseik ?",
@@ -1011,7 +1011,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Kinrooi ?",
@@ -1089,7 +1089,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Dilsen-Stokkem ?",
@@ -1167,7 +1167,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Maasmechelen ?",
@@ -1214,7 +1214,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         key: "teddh30",
-        waarom: "**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique demande un raccordement 400 V adapté. Faites vérifier à l'avance si l'alimentation disponible correspond à la puissance de raccordement.",
+        waarom: "**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique fonctionne sur une prise ordinaire. Faites vérifier à l'avance si l'alimentation disponible correspond à la puissance de raccordement.",
       },
     ],
     levering: {
@@ -1245,7 +1245,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Lanaken ?",
@@ -1323,7 +1323,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Peer ?",
@@ -1366,7 +1366,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         key: "teddh30",
-        waarom: "**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique demande un raccordement 400 V adapté. Faites vérifier à l'avance si l'alimentation disponible correspond à la puissance de raccordement.",
+        waarom: "**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique fonctionne sur une prise ordinaire. Faites vérifier à l'avance si l'alimentation disponible correspond à la puissance de raccordement.",
       },
       {
         key: "ttv4500",
@@ -1401,7 +1401,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Pelt ?",
@@ -1440,7 +1440,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         key: "teddh30",
-        waarom: "**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique demande un raccordement 400 V adapté. Faites vérifier à l'avance si l'alimentation disponible correspond à la puissance de raccordement.",
+        waarom: "**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique fonctionne sur une prise ordinaire. Faites vérifier à l'avance si l'alimentation disponible correspond à la puissance de raccordement.",
       },
       {
         key: "revolution",
@@ -1479,7 +1479,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Hamont-Achel ?",
@@ -1557,7 +1557,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Bocholt ?",
@@ -1604,7 +1604,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         key: "teddh30",
-        waarom: "**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique demande un raccordement 400 V adapté. Faites vérifier à l'avance si l'alimentation disponible correspond à la puissance de raccordement.",
+        waarom: "**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique fonctionne sur une prise ordinaire. Faites vérifier à l'avance si l'alimentation disponible correspond à la puissance de raccordement.",
       },
     ],
     levering: {
@@ -1635,7 +1635,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Bree ?",
@@ -1678,7 +1678,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         key: "teddh30",
-        waarom: "**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique demande un raccordement 400 V adapté. Faites vérifier à l'avance si l'alimentation disponible correspond à la puissance de raccordement.",
+        waarom: "**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique fonctionne sur une prise ordinaire. Faites vérifier à l'avance si l'alimentation disponible correspond à la puissance de raccordement.",
       },
       {
         key: "ttv4500",
@@ -1713,7 +1713,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Oudsbergen ?",
@@ -1752,7 +1752,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         key: "teddh30",
-        waarom: "**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique demande un raccordement 400 V adapté. Faites vérifier à l'avance si l'alimentation disponible correspond à la puissance de raccordement.",
+        waarom: "**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique fonctionne sur une prise ordinaire. Faites vérifier à l'avance si l'alimentation disponible correspond à la puissance de raccordement.",
       },
       {
         key: "ttk650",
@@ -1791,7 +1791,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à As ?",
@@ -1838,7 +1838,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         key: "teddh30",
-        waarom: "**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique demande un raccordement 400 V adapté. Faites vérifier à l'avance si l'alimentation disponible correspond à la puissance de raccordement.",
+        waarom: "**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique fonctionne sur une prise ordinaire. Faites vérifier à l'avance si l'alimentation disponible correspond à la puissance de raccordement.",
       },
     ],
     levering: {
@@ -1869,7 +1869,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Tessenderlo-Ham ?",
@@ -1916,7 +1916,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         key: "teddh30",
-        waarom: "**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique demande un raccordement 400 V adapté. Faites vérifier à l'avance si l'alimentation disponible correspond à la puissance de raccordement.",
+        waarom: "**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique fonctionne sur une prise ordinaire. Faites vérifier à l'avance si l'alimentation disponible correspond à la puissance de raccordement.",
       },
     ],
     levering: {
@@ -1947,7 +1947,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Beringen ?",
@@ -1990,7 +1990,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         key: "teddh30",
-        waarom: "**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique demande un raccordement 400 V adapté. Faites vérifier à l'avance si l'alimentation disponible correspond à la puissance de raccordement.",
+        waarom: "**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique fonctionne sur une prise ordinaire. Faites vérifier à l'avance si l'alimentation disponible correspond à la puissance de raccordement.",
       },
       {
         key: "ttv4500",
@@ -2025,7 +2025,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Heusden-Zolder ?",
@@ -2068,7 +2068,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         key: "teddh30",
-        waarom: "**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique demande un raccordement 400 V adapté. Faites vérifier à l'avance si l'alimentation disponible correspond à la puissance de raccordement.",
+        waarom: "**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique fonctionne sur une prise ordinaire. Faites vérifier à l'avance si l'alimentation disponible correspond à la puissance de raccordement.",
       },
       {
         key: "ttv4500",
@@ -2103,7 +2103,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Houthalen-Helchteren ?",
@@ -2142,7 +2142,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         key: "teddh30",
-        waarom: "**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique demande un raccordement 400 V adapté. Faites vérifier à l'avance si l'alimentation disponible correspond à la puissance de raccordement.",
+        waarom: "**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique fonctionne sur une prise ordinaire. Faites vérifier à l'avance si l'alimentation disponible correspond à la puissance de raccordement.",
       },
       {
         key: "ttv4500",
@@ -2181,7 +2181,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Leopoldsburg ?",
@@ -2216,7 +2216,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     toestellen: [
       {
         key: "teddh30",
-        waarom: "**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique demande un raccordement 400 V adapté. Faites vérifier à l'avance si l'alimentation disponible correspond à la puissance de raccordement.",
+        waarom: "**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique fonctionne sur une prise ordinaire. Faites vérifier à l'avance si l'alimentation disponible correspond à la puissance de raccordement.",
       },
       {
         key: "ttk650",
@@ -2259,7 +2259,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Hechtel-Eksel ?",
@@ -2302,7 +2302,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         key: "teddh30",
-        waarom: "**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique demande un raccordement 400 V adapté. Faites vérifier à l'avance si l'alimentation disponible correspond à la puissance de raccordement.",
+        waarom: "**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique fonctionne sur une prise ordinaire. Faites vérifier à l'avance si l'alimentation disponible correspond à la puissance de raccordement.",
       },
       {
         key: "ttk350",
@@ -2337,7 +2337,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Lommel ?",
@@ -2376,7 +2376,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         key: "teddh30",
-        waarom: "**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique demande un raccordement 400 V adapté. Faites vérifier à l'avance si l'alimentation disponible correspond à la puissance de raccordement.",
+        waarom: "**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique fonctionne sur une prise ordinaire. Faites vérifier à l'avance si l'alimentation disponible correspond à la puissance de raccordement.",
       },
       {
         key: "revolution",
@@ -2415,7 +2415,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Zonhoven ?",
@@ -2462,7 +2462,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         key: "teddh30",
-        waarom: "**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique demande un raccordement 400 V adapté. Faites vérifier à l'avance si l'alimentation disponible correspond à la puissance de raccordement.",
+        waarom: "**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique fonctionne sur une prise ordinaire. Faites vérifier à l'avance si l'alimentation disponible correspond à la puissance de raccordement.",
       },
     ],
     levering: {
@@ -2493,7 +2493,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Diepenbeek ?",
@@ -2571,7 +2571,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Alken ?",
@@ -2610,7 +2610,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         key: "teddh30",
-        waarom: "**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique demande un raccordement 400 V adapté. Faites vérifier à l'avance si l'alimentation disponible correspond à la puissance de raccordement.",
+        waarom: "**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique fonctionne sur une prise ordinaire. Faites vérifier à l'avance si l'alimentation disponible correspond à la puissance de raccordement.",
       },
       {
         key: "ttk350",
@@ -2649,7 +2649,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Zutendaal ?",
@@ -2696,7 +2696,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         key: "teddh30",
-        waarom: "**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique demande un raccordement 400 V adapté. Faites vérifier à l'avance si l'alimentation disponible correspond à la puissance de raccordement.",
+        waarom: "**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique fonctionne sur une prise ordinaire. Faites vérifier à l'avance si l'alimentation disponible correspond à la puissance de raccordement.",
       },
     ],
     levering: {
@@ -2727,7 +2727,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Lummen ?",
@@ -2805,7 +2805,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Herk-de-Stad ?",
@@ -2852,7 +2852,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         key: "teddh30",
-        waarom: "**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique demande un raccordement 400 V adapté. Faites vérifier à l'avance si l'alimentation disponible correspond à la puissance de raccordement.",
+        waarom: "**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique fonctionne sur une prise ordinaire. Faites vérifier à l'avance si l'alimentation disponible correspond à la puissance de raccordement.",
       },
     ],
     levering: {
@@ -2883,7 +2883,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Halen ?",
@@ -2961,7 +2961,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW nécessitent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+        a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Nieuwerkerken ?",

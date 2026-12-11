@@ -59,10 +59,20 @@ export const PORTAAL_EN: Record<string, string> = {
     "Our most hired unit and the standard for new builds. Dries screed and plaster reliably within a few days.",
   "Het zwaarste toestel in het gamma. Voor grote werven, kelders en waterschade waar elke dag telt.":
     "The most powerful unit in the range. For large sites, cellars and water damage where every day counts.",
+  /*
+     Twee sleutels per kachel: de portaaltekst zegt nog 20 en 30 kW, maar het
+     zijn toestellen van 2,5 en 3,3 kW. Zodra `sum` in het portaal is
+     bijgewerkt valt de bovenste sleutel weg; tot dan zou een FR- of
+     EN-bezoeker anders de Nederlandse zin te zien krijgen.
+  */
   "Elektrische bouwkachel van 20 kW met thermostaat. Brengt kleinere koude ruimtes op temperatuur zodat de droging blijft doorlopen.":
-    "20 kW electric site heater with thermostat. Brings smaller cold rooms up to temperature so the drying keeps going.",
+    "2.5 kW electric site heater with thermostat. Brings smaller cold rooms up to temperature so the drying keeps going.",
+  "Elektrische bouwkachel van 2,5 kW met thermostaat. Brengt kleinere koude ruimtes op temperatuur zodat de droging blijft doorlopen.":
+    "2.5 kW electric site heater with thermostat. Brings smaller cold rooms up to temperature so the drying keeps going.",
   "Elektrische bouwkachel van 30 kW met ingebouwde thermostaat. Brengt koude ruimtes op temperatuur zodat droging effectief wordt.":
-    "30 kW electric site heater with built-in thermostat. Brings cold rooms up to temperature so drying becomes effective.",
+    "3.3 kW electric site heater with built-in thermostat. Brings cold rooms up to temperature so drying becomes effective.",
+  "Elektrische bouwkachel van 3,3 kW met ingebouwde thermostaat. Brengt koude ruimtes op temperatuur zodat droging effectief wordt.":
+    "3.3 kW electric site heater with built-in thermostat. Brings cold rooms up to temperature so drying becomes effective.",
   "Krachtige bouwventilator met 4 500 m³/u luchtverzet. Zorgt dat de droge lucht ook effectief langs muren en vloeren strijkt.":
     "Powerful site fan moving 4,500 m³/h of air. Makes sure the dry air actually sweeps along walls and floors.",
   "Droogt gericht via slangen: onder vloeren, in wanden en op moeilijk bereikbare plekken. Werkt ook bij lage temperaturen.":
@@ -381,41 +391,44 @@ export const PRODUCT_EN: Record<string, ProductTekst> = {
   },
   teddh30: {
     alt: {
-      "/vernast/kachel-30.webp": "Vernast Heatpower 30 electric site heater, 30 kW with built-in thermostat",
+      "/vernast/kachel-30.webp": "Vernast Heatpower 30 electric site heater, 3.3 kW with built-in thermostat",
       "/vernast/post/kachel-30-specs.webp":
         "Features of the Vernast Heatpower 30: built-in thermostat, even distribution, direct heat, overheating protection",
       "/vernast/post/kachel-30-afmetingen.webp": "Dimensions of the Vernast Heatpower 30: 28 × 26 × 30 cm, 10 kg",
     },
     key: [
-      ["Power", "30", "kW"],
-      ["Connection", "400", "V"],
-      ["Max. temperature", "75", "°C"],
+      ["Power", "3.3", "kW"],
+      ["Connection", "230", "V"],
+      ["Airflow", "300", "m³/h"],
       ["Thermostat", "yes", ""],
     ],
     aboutTitle: "Why heat while drying?",
     about: [
       "Drying depends on temperature. Warm air can hold far more moisture than cold air, and warm building fabric releases its moisture faster. <strong>Below 15 °C the efficiency of a condensation dehumidifier drops sharply</strong>; below 10 °C the process becomes really slow.",
-      "That is exactly where this heater comes in. In a <strong>cellar, an unheated new build or a winter site</strong>, the Heatpower 30 brings the space up to working temperature, so the dehumidifier can work at full capacity again. The combination gives a much shorter drying time than the dehumidifier on its own.",
-      "With <strong>30 kW</strong> and a built-in thermostat, the unit also heats large volumes and keeps the temperature stable without you having to stand next to it. A <strong>400 V (three-phase) connection</strong> is required; our technician checks this on delivery.",
+      "That is exactly where this heater comes in. In a <strong>cellar, a garage or a closed-off room</strong>, the Heatpower 30 lifts the temperature considerably with its 3.3 kW, so the dehumidifier regains its capacity. For a complete shell it is too small: work zone by zone, or use several units.",
+      "It runs off an <strong>ordinary 230 V socket</strong>, no three-phase power needed. Do watch the current: <strong>14.4 A fills a 16 A circuit almost completely</strong>. Give it its own circuit, not the one the dehumidifier is on, and never use a coiled-up extension reel.",
     ],
     bullets: [
-      ["30 kW heat output", "Brings even large cold spaces up to working temperature quickly."],
-      ["Indispensable in cellars", "Below 15 °C a dehumidifier on its own does not work efficiently enough."],
-      ["Built-in thermostat", "Keeps the target temperature automatically, no supervision needed."],
-      ["400 V three-phase power", "We check on delivery whether your connection is suitable."],
+      ["3.3 kW heat output", "Enough to bring a cellar, garage or closed-off room up to working temperature."],
+      ["Ordinary socket", "230 V, no three-phase power. But 14.4 A, so only on a dedicated 16 A circuit."],
+      ["Built-in thermostat", "The fan keeps running, the heating element switches itself on and off."],
+      ["Direct the warm air", "ø 155 mm hose connection, so the heat ends up where the moisture is."],
     ],
     specs: [
       ["Type", "Electric site heater with fan"],
-      ["Heat output", "30 kW"],
-      ["Settings", "several power levels"],
-      ["Supply voltage", "400 V / 3~ / 50 Hz"],
+      ["Heat output", "3.3 kW"],
+      ["Airflow", "300 m³/h"],
+      ["Max. outlet temperature", "75 °C"],
+      ["Supply voltage", "230 V / 1~ / 50 Hz"],
+      ["Current draw", "max. 14.4 A (16 A fuse)"],
       ["Thermostat", "built in, adjustable"],
-      ["Airflow", "approx. 2,000 m³/h"],
-      ["Housing", "steel, powder-coated"],
+      ["Hose connection", "ø 155 mm"],
+      ["Sound level", "63 dB(A) at 1 m"],
+      ["Housing", "sheet steel, double-walled"],
       ["Safety", "overheating protection"],
-      ["Dimensions (w × d × h)", "approx. 45 × 50 × 55 cm"],
-      ["Weight", "approx. 24 kg"],
-      ["Application", "cellars, winter sites, unheated new builds"],
+      ["Dimensions (l × w × h)", "28 × 26 × 30 cm"],
+      ["Weight", "approx. 10.6 kg"],
+      ["Application", "cellars, garages, bathrooms, closed-off rooms"],
     ],
     faq: [
       [
@@ -424,11 +437,15 @@ export const PRODUCT_EN: Record<string, ProductTekst> = {
       ],
       [
         "Do I need three-phase power?",
-        "Yes, this unit requires a 400 V three-phase connection. Our technician checks this on delivery. If you do not have three-phase power, we will look at an alternative together.",
+        "No. This unit runs off an ordinary 230 V socket. It does draw 14.4 A, almost the full capacity of a 16 A circuit, so do not put it on the same circuit as the dehumidifier or on a multi-socket, and always uncoil an extension lead completely.",
+      ],
+      [
+        "Will it heat a complete shell?",
+        "No, 3.3 kW is not enough for that. It belongs in a closed volume: a cellar, a garage, a bathroom, a single room. For a whole house under construction, work zone by zone with the doors closed, or use several units. Ask us what suits your site.",
       ],
       [
         "Does it use a lot of electricity?",
-        "A 30 kW heater is not an economical appliance, but in a cold space it is the only way to make drying work. Without a heater your dehumidifier hire lasts much longer, which ends up costing more.",
+        "At full output 3.3 kWh per running hour, comparable to a domestic electric heater. Thanks to the thermostat the element does not run continuously: once the set temperature is reached, only the fan keeps going.",
       ],
       [
         "Can the heater be left unattended?",
@@ -439,44 +456,49 @@ export const PRODUCT_EN: Record<string, ProductTekst> = {
   teddh20: {
     alt: {
       "/vernast/kachel-20.webp":
-        "Vernast Heatboost 20 electric site heater, 20 kW with thermostat for smaller rooms",
+        "Vernast Heatboost 20 electric site heater, 2.5 kW with thermostat for smaller rooms",
     },
     key: [
-      ["Power", "20", "kW"],
-      ["Connection", "400", "V"],
-      ["Max. temperature", "60", "°C"],
+      ["Power", "2.5", "kW"],
+      ["Connection", "230", "V"],
+      ["Airflow", "300", "m³/h"],
       ["Thermostat", "yes", ""],
     ],
-    aboutTitle: "When should you choose the TEH 20 T?",
+    aboutTitle: "When should you choose the Heatboost 20?",
     about: [
-      "The same role as the <strong>Heatpower 30</strong>, but one size smaller. This heater brings a <strong>cellar, garage, flat or closed-off floor</strong> up to working temperature, so your dehumidifier can work at full capacity again.",
+      "The same role as the <strong>Heatpower 30</strong>, but one size smaller: <strong>2.5 kW versus 3.3 kW</strong>. This heater keeps a smaller volume — a crawl space, a bathroom, a storeroom, a small room — at the temperature where your dehumidifier still performs.",
       "Below 15 °C air absorbs hardly any moisture and the building fabric releases its water slowly. In an unheated space, heating is therefore not a question of comfort but a condition for drying at all; without a heater your hire simply lasts longer.",
-      "With <strong>20 kW</strong> this unit heats the spaces for which the 30 kW version is oversized. This model also requires <strong>400 V three-phase power</strong>; if you do not have it, let us know in advance.",
+      "This unit too plugs into an <strong>ordinary 230 V socket</strong>. At <strong>10.9 A</strong> it leaves some headroom on a 16 A circuit, where the Heatpower 30 takes up almost all of it. The ø 155 mm hose connection lets you send the warm air up to 7 m, into a crawl space for instance.",
     ],
     bullets: [
-      ["20 kW heat output", "Enough for a cellar, garage or closed-off floor."],
-      ["One size below the Heatpower 30", "Smaller and lighter, for spaces where 30 kW is too much."],
+      ["2.5 kW heat output", "For a smaller volume: crawl space, bathroom, storeroom or small room."],
+      ["One size below the Heatpower 30", "Lighter on the circuit, for spaces where 3.3 kW is not needed."],
       ["Built-in thermostat", "Keeps the target temperature without you having to stand next to it."],
-      ["400 V three-phase power", "Check in advance whether your site has a three-phase connection."],
+      ["Hose up to 7 m", "Blow the warm air through ø 155 mm into a crawl space or a closed-off corner."],
     ],
     specs: [
       ["Type", "Electric site heater with fan"],
-      ["Heat output", "20 kW"],
-      ["Settings", "several power levels"],
-      ["Supply voltage", "400 V / 3~ / 50 Hz"],
+      ["Heat output", "2.5 kW"],
+      ["Airflow", "300 m³/h"],
+      ["Supply voltage", "230 V / 1~ / 50 Hz"],
+      ["Current draw", "max. 10.9 A (16 A fuse)"],
       ["Thermostat", "built in, adjustable"],
-      ["Housing", "steel, powder-coated"],
+      ["Hose connection", "ø 155 mm, hose up to 7 m"],
+      ["Sound level", "62 dB(A) at 1 m"],
+      ["Housing", "sheet steel, double-walled"],
       ["Safety", "overheating protection"],
-      ["Application", "cellars, garages, flats, winter sites"],
+      ["Dimensions (l × w × h)", "28 × 26 × 30 cm"],
+      ["Weight", "approx. 10.6 kg"],
+      ["Application", "crawl spaces, bathrooms, storerooms, small rooms"],
     ],
     faq: [
       [
         "What is the difference from the Heatpower 30?",
-        "Only the power: 20 kW versus 30 kW. For a cellar, garage or flat this version is more than enough. For a complete house under construction or a large site, choose the 30 kW version.",
+        "Only the power: 2.5 kW versus 3.3 kW. For a bathroom, a storeroom or a crawl space this version is enough. For a cellar or a garage, choose the Heatpower 30. Both run on 230 V.",
       ],
       [
         "Do I need three-phase power?",
-        "Yes, this unit also requires a 400 V three-phase connection. If you do not have it, mention it when you book and we will look at an alternative together.",
+        "No, an ordinary 230 V socket will do. It draws at most 10.9 A, so it fits on a 16 A circuit without filling it. Always uncoil an extension lead completely.",
       ],
       [
         "Is a heater on its own enough for drying?",
@@ -602,8 +624,8 @@ export function toestelTitelEn(naam: string, dagprijs?: string): string {
 
 export const BEKENDE_BEELDEN_EN: [RegExp, string][] = [
   [/lineup-dryers/, "The three Vernast eco construction dehumidifiers side by side: Boost, Performance and Ultimate"],
-  [/teddh-30|kachel-30/, "Vernast Heatpower 30 electric site heater, 30 kW with built-in thermostat"],
-  [/teddh-20|kachel-20/, "Vernast Heatboost 20 electric site heater, 20 kW with thermostat"],
+  [/teddh-30|kachel-30/, "Vernast Heatpower 30 electric site heater, 3.3 kW with built-in thermostat"],
+  [/teddh-20|kachel-20/, "Vernast Heatboost 20 electric site heater, 2.5 kW with thermostat"],
   [/ttv-4500|vent-axiaal/, "Vernast Turbo Highflow, site fan moving 4,500 m³/h of air"],
   [/dim-radiaal-ventilator/, "Dimensions of the Vernast radial fan: 54.5 × 51.5 × 49 cm, 20 kg"],
   [/vent-radiaal|radiaal/, "Vernast Turbo, 2,250 m³/h, blows precisely across floors and screed"],

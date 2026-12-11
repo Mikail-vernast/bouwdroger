@@ -190,9 +190,7 @@ const V3Header = ({ lightAfter = 560, alwaysLightBelow, darkUntil }: V3HeaderPro
                     {/*
                       Deze vijf stonden hier overgetypt, en liepen daardoor uit
                       de pas met het gamma: de Large bouwdroger, de Revolution
-                      en de tweede kachel ontbraken, en bij de kachel van 30 kW
-                      stond "3,30 kW" -- dat is het vermogen van de kachel in
-                      een droogpakket, niet van dit toestel. Nu leest het menu
+                      en de tweede kachel ontbraken. Nu leest het menu
                       `TOESTELLEN` uit src/data/navigation.ts, dezelfde lijst
                       als de footer en het mobiele menu: een toestel dat in het
                       portaal te huur gaat of eruit gaat, volgt vanzelf.

@@ -185,24 +185,24 @@ const CATALOGUS: Product[] = [
   {
     id: "vw-1",
     name: "Heatpower 30",
-    capacity: "30 kW",
+    capacity: "3,3 kW",
     suitableFor: "Tot 50 m²",
     pricePerDay: 3,
     image: "/products/elektrische-kachel-2500.webp",
     gallery: ["/products/info-elektrische-kachel.webp", "/products/dim-elektrische-kachel.webp"],
-    imageAlt: "Vernast elektrische bouwkachel met ingebouwde thermostaat, 30 kW, voor ruimtes tot 50 m²",
+    imageAlt: "Vernast elektrische bouwkachel met ingebouwde thermostaat, 3,3 kW, voor ruimtes tot 50 m²",
     galleryAlt: ["Kenmerken van de Vernast elektrische kachel: thermostaat, gelijkmatige warmteverdeling, veilig in gebruik", "Afmetingen van de Vernast elektrische kachel"],
     category: "verwarming",
     features: ["Ingebouwde thermostaat", "Gelijkmatige verdeling", "Direct warmte", "Veilig in gebruik"],
     /*
-      30 kW, want `TARIEF_KEY` haalt de dagprijs van deze rij bij de Heatpower 30
-      op: /machines toonde "2,50 kW" naast € 12 per dag, terwijl
-      /verhuur/toestel/teddh30 voor diezelfde € 12 een toestel van 30 kW op
-      400 V beschrijft. Afmetingen en gewicht hieronder komen nog uit de
-      oorspronkelijke Shopify-fiche en horen bij een kleiner toestel — die
-      moeten nagekeken worden tegen de echte Heatpower 30.
+      3,3 kW. Hier stond even 30 kW: /machines gaf "2,50 kW" op terwijl
+      /verhuur/toestel/teddh30 over hetzelfde toestel 30 kW op 400 V beweerde,
+      en die toestelpagina gold als bron. Ze had ongelijk — het is een Trotec
+      TEH 30 T van 3,3 kW op een gewoon stopcontact, de "30" is een
+      typenummer. De oude Shopify-fiche zat er dus het dichtst bij, afmetingen
+      en gewicht inbegrepen: de 20 T en de 30 T delen dezelfde behuizing.
     */
-    specs: { "Afmetingen": "28 × 26 × 30 cm", "Gewicht": "10 kg", "Vermogen": "30 kW", "Type": "Elektrisch" },
+    specs: { "Afmetingen": "28 × 26 × 30 cm", "Gewicht": "10,6 kg", "Vermogen": "3,3 kW", "Type": "Elektrisch" },
   },
 ];
 

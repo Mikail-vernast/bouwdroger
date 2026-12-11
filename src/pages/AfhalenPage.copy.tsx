@@ -212,7 +212,7 @@ export const AFHALEN_COPY = {
         ],
         [
           "Welke stroom heb ik nodig?",
-          "De condensbouwdrogers en de ventilatoren draaien op een gewoon stopcontact van 230 V: 0,75 tot 1,4 kW voor een droger, ongeveer 0,2 kW voor een ventilator. De elektrische bouwkachels van 20 en 30 kW zijn iets anders, die vragen een krachtstroomaansluiting van 400 V. Controleer dat vóór u reserveert; zonder 400 V op de werf kunt u de kachel niet gebruiken.",
+          "De condensbouwdrogers en de ventilatoren draaien op een gewoon stopcontact van 230 V: 0,75 tot 1,4 kW voor een droger, ongeveer 0,2 kW voor een ventilator. De elektrische bouwkachels gaan ook in een gewoon stopcontact: 2,5 kW voor de Heatboost 20, 3,3 kW voor de Heatpower 30. Die laatste trekt wel 14,4 A en vult een kring van 16 A dus bijna helemaal — zet hem niet samen met een droger op dezelfde kring.",
         ],
         [
           "Moet ik het waterreservoir zelf leegmaken?",
@@ -398,7 +398,7 @@ export const AFHALEN_COPY = {
         ],
         [
           "De quel courant ai-je besoin ?",
-          "Les déshumidificateurs à condensation et les ventilateurs fonctionnent sur une prise ordinaire de 230 V : de 0,75 à 1,4 kW pour un déshumidificateur, environ 0,2 kW pour un ventilateur. Les chauffages de chantier électriques de 20 et 30 kW sont une autre histoire : ils demandent un raccordement triphasé de 400 V. Vérifiez-le avant de réserver ; sans 400 V sur le chantier, vous ne pourrez pas utiliser le chauffage.",
+          "Les déshumidificateurs à condensation et les ventilateurs fonctionnent sur une prise ordinaire de 230 V : de 0,75 à 1,4 kW pour un déshumidificateur, environ 0,2 kW pour un ventilateur. Les chauffages de chantier électriques se branchent eux aussi sur une prise ordinaire : 2,5 kW pour le Heatboost 20, 3,3 kW pour le Heatpower 30. Ce dernier tire toutefois 14,4 A et remplit donc presque entièrement un circuit de 16 A — ne le mettez pas sur le même circuit qu’un déshumidificateur.",
         ],
         [
           "Dois-je vider moi-même le réservoir d'eau ?",
@@ -589,7 +589,7 @@ export const AFHALEN_COPY = {
         ],
         [
           "What power supply do I need?",
-          "The condensation construction dehumidifiers and the fans run on an ordinary 230 V socket: 0.75 to 1.4 kW for a dehumidifier, about 0.2 kW for a fan. The 20 and 30 kW electric site heaters are a different matter: they need a 400 V three-phase connection. Check this before you book; without 400 V on site you cannot use the heater.",
+          "The condensation construction dehumidifiers and the fans run on an ordinary 230 V socket: 0.75 to 1.4 kW for a dehumidifier, about 0.2 kW for a fan. The electric site heaters plug into an ordinary socket too: 2.5 kW for the Heatboost 20, 3.3 kW for the Heatpower 30. The latter does draw 14.4 A, almost filling a 16 A circuit — do not put it on the same circuit as a dehumidifier.",
         ],
         [
           "Do I have to empty the water tank myself?",

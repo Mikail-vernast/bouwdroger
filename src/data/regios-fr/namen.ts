@@ -42,7 +42,7 @@ export const REGIO: RegioFr = {
       },
       {
         key: "teddh30",
-        waarom: `**Le chauffage électrique de 30 kW pour une ferme en pierre naturelle rénovée en hiver.** Ce n'est que lorsque la pièce est assez chaude qu'un déshumidificateur à condensation atteint sa pleine puissance. Nécessite du courant triphasé (400 V) sur le chantier. À partir de ${dagFr("teddh30")} par jour.`,
+        waarom: `**Le chauffage électrique de 3,3 kW pour une ferme en pierre naturelle rénovée en hiver.** Ce n'est que lorsque la pièce est assez chaude qu'un déshumidificateur à condensation atteint sa pleine puissance. Nécessite une prise ordinaire (230 V) sur le chantier. À partir de ${dagFr("teddh30")} par jour.`,
       },
     ],
   },

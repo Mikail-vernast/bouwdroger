@@ -46,7 +46,7 @@ const nl = {
     },
     verwarming: {
       kop: "Verwarming",
-      lede: "Onder 15 °C droogt een condensdroger traag: koude lucht neemt weinig vocht op. Twee elektrische bouwkachels met thermostaat, allebei op 400 V krachtstroom.",
+      lede: "Onder 15 °C droogt een condensdroger traag: koude lucht neemt weinig vocht op. Twee elektrische bouwkachels met thermostaat, allebei op een gewoon stopcontact van 230 V.",
     },
   } as Record<string, { kop: string; lede: string }>,
 
@@ -126,7 +126,7 @@ const nl = {
     teddh30: {
       titel: "Elektrische bouwkachel",
       wanneer:
-        "Voor kelders, winterwerven en onverwarmde nieuwbouw. Warmte maakt het vocht los en laat de condensdroger op volle capaciteit werken, maar voert zelf niets af. De losse Heatpower en Heatboost vragen een aansluiting op 400 V krachtstroom; de kachel in een droogpakket draait op 230 V.",
+        "Voor kelders, winterwerven en onverwarmde nieuwbouw. Warmte maakt het vocht los en laat de condensdroger op volle capaciteit werken, maar voert zelf niets af. Heatpower, Heatboost en de kachel in een droogpakket draaien alle drie op 230 V. Reken wel op 14,4 A voor de Heatpower 30: die vraagt een eigen kring van 16 A.",
     },
   } as Record<string, { titel: string; wanneer: string }>,
 
@@ -273,7 +273,7 @@ const fr: typeof nl = {
     },
     verwarming: {
       kop: "Chauffage",
-      lede: "Sous 15 °C, un déshumidificateur à condensation sèche lentement : l'air froid absorbe peu d'humidité. Deux chauffages de chantier électriques avec thermostat, tous deux sur courant triphasé 400 V.",
+      lede: "Sous 15 °C, un déshumidificateur à condensation sèche lentement : l'air froid absorbe peu d'humidité. Deux chauffages de chantier électriques avec thermostat, tous deux sur une prise ordinaire de 230 V.",
     },
   },
 
@@ -354,7 +354,7 @@ const fr: typeof nl = {
     teddh30: {
       titel: "Chauffage de chantier électrique",
       wanneer:
-        "Pour les caves, les chantiers d'hiver et les nouvelles constructions non chauffées. La chaleur libère l'humidité et permet au déshumidificateur à condensation de travailler à pleine capacité, mais elle n'évacue rien elle-même. Le Heatpower et le Heatboost loués seuls demandent un raccordement en courant triphasé 400 V ; le chauffage d'un pack de séchage fonctionne sur 230 V.",
+        "Pour les caves, les chantiers d'hiver et les nouvelles constructions non chauffées. La chaleur libère l'humidité et permet au déshumidificateur à condensation de travailler à pleine capacité, mais elle n'évacue rien elle-même. Le Heatpower, le Heatboost et le chauffage d’un pack de séchage fonctionnent tous les trois en 230 V. Comptez toutefois 14,4 A pour le Heatpower 30 : il demande son propre circuit de 16 A.",
     },
   },
 
@@ -502,7 +502,7 @@ const en: typeof nl = {
     },
     verwarming: {
       kop: "Heating",
-      lede: "Below 15 °C a condensation dehumidifier dries slowly: cold air takes up little moisture. Two electric site heaters with a thermostat, both on 400 V three-phase power.",
+      lede: "Below 15 °C a condensation dehumidifier dries slowly: cold air takes up little moisture. Two electric site heaters with a thermostat, both on an ordinary 230 V socket.",
     },
   },
 
@@ -583,7 +583,7 @@ const en: typeof nl = {
     teddh30: {
       titel: "Electric site heater",
       wanneer:
-        "For cellars, winter sites and unheated new builds. Heat releases the moisture and lets the condensation dehumidifier work at full capacity, but removes nothing itself. The Heatpower and Heatboost hired on their own need a 400 V three-phase connection; the heater in a drying package runs on 230 V.",
+        "For cellars, winter sites and unheated new builds. Heat releases the moisture and lets the condensation dehumidifier work at full capacity, but removes nothing itself. The Heatpower, the Heatboost and the heater in a drying package all run on 230 V. Do reckon with 14.4 A for the Heatpower 30: it needs a 16 A circuit of its own.",
     },
   },
 

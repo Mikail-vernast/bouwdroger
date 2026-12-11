@@ -41,7 +41,7 @@ export const REGIO: RegioEn = {
       },
       {
         key: "teddh30",
-        waarom: `**The 30 kW heater for a natural stone farmhouse in winter.** Thick walls stay cold, and without heat in the room no condensation dehumidifier performs well. Requires three-phase power (400 V) on site. From ${dagEn("teddh30")} per day.`,
+        waarom: `**The 3.3 kW heater for a natural stone farmhouse in winter.** Thick walls stay cold, and without heat in the room no condensation dehumidifier performs well. Requires an ordinary socket (230 V) on site. From ${dagEn("teddh30")} per day.`,
       },
     ],
   },

@@ -72,7 +72,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "What power supply do I need?",
-        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 20 and 30 kW electric site heaters need a suitable 400 V supply. If in doubt, have the available capacity and the circuit protection checked.",
+        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 2.5 and 3.3 kW electric site heaters plug into an ordinary socket, but the larger one fills a 16 A circuit almost completely with its 14.4 A. If in doubt, have the available capacity and the circuit protection checked.",
       },
       {
         q: "Can I collect a unit for a site in Brussels?",
@@ -147,7 +147,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "What power supply do I need?",
-        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 20 and 30 kW electric site heaters need a suitable 400 V supply. If in doubt, have the available capacity and the circuit protection checked.",
+        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 2.5 and 3.3 kW electric site heaters plug into an ordinary socket, but the larger one fills a 16 A circuit almost completely with its 14.4 A. If in doubt, have the available capacity and the circuit protection checked.",
       },
       {
         q: "Can I collect a unit for a site in Ixelles?",
@@ -222,7 +222,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "What power supply do I need?",
-        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 20 and 30 kW electric site heaters need a suitable 400 V supply. If in doubt, have the available capacity and the circuit protection checked.",
+        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 2.5 and 3.3 kW electric site heaters plug into an ordinary socket, but the larger one fills a 16 A circuit almost completely with its 14.4 A. If in doubt, have the available capacity and the circuit protection checked.",
       },
       {
         q: "Can I collect a unit for a site in Forest?",
@@ -297,7 +297,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "What power supply do I need?",
-        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 20 and 30 kW electric site heaters need a suitable 400 V supply. If in doubt, have the available capacity and the circuit protection checked.",
+        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 2.5 and 3.3 kW electric site heaters plug into an ordinary socket, but the larger one fills a 16 A circuit almost completely with its 14.4 A. If in doubt, have the available capacity and the circuit protection checked.",
       },
       {
         q: "Can I collect a unit for a site in Uccle?",
@@ -372,7 +372,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "What power supply do I need?",
-        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 20 and 30 kW electric site heaters need a suitable 400 V supply. If in doubt, have the available capacity and the circuit protection checked.",
+        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 2.5 and 3.3 kW electric site heaters plug into an ordinary socket, but the larger one fills a 16 A circuit almost completely with its 14.4 A. If in doubt, have the available capacity and the circuit protection checked.",
       },
       {
         q: "Can I collect a unit for a site in Watermael-Boitsfort?",
@@ -447,7 +447,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "What power supply do I need?",
-        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 20 and 30 kW electric site heaters need a suitable 400 V supply. If in doubt, have the available capacity and the circuit protection checked.",
+        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 2.5 and 3.3 kW electric site heaters plug into an ordinary socket, but the larger one fills a 16 A circuit almost completely with its 14.4 A. If in doubt, have the available capacity and the circuit protection checked.",
       },
       {
         q: "Can I collect a unit for a site in Auderghem?",
@@ -522,7 +522,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "What power supply do I need?",
-        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 20 and 30 kW electric site heaters need a suitable 400 V supply. If in doubt, have the available capacity and the circuit protection checked.",
+        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 2.5 and 3.3 kW electric site heaters plug into an ordinary socket, but the larger one fills a 16 A circuit almost completely with its 14.4 A. If in doubt, have the available capacity and the circuit protection checked.",
       },
       {
         q: "Can I collect a unit for a site in Woluwe-Saint-Pierre?",
@@ -597,7 +597,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "What power supply do I need?",
-        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 20 and 30 kW electric site heaters need a suitable 400 V supply. If in doubt, have the available capacity and the circuit protection checked.",
+        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 2.5 and 3.3 kW electric site heaters plug into an ordinary socket, but the larger one fills a 16 A circuit almost completely with its 14.4 A. If in doubt, have the available capacity and the circuit protection checked.",
       },
       {
         q: "Can I collect a unit for a site in Woluwe-Saint-Lambert?",
@@ -672,7 +672,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "What power supply do I need?",
-        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 20 and 30 kW electric site heaters need a suitable 400 V supply. If in doubt, have the available capacity and the circuit protection checked.",
+        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 2.5 and 3.3 kW electric site heaters plug into an ordinary socket, but the larger one fills a 16 A circuit almost completely with its 14.4 A. If in doubt, have the available capacity and the circuit protection checked.",
       },
       {
         q: "Can I collect a unit for a site in Evere?",
@@ -747,7 +747,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "What power supply do I need?",
-        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 20 and 30 kW electric site heaters need a suitable 400 V supply. If in doubt, have the available capacity and the circuit protection checked.",
+        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 2.5 and 3.3 kW electric site heaters plug into an ordinary socket, but the larger one fills a 16 A circuit almost completely with its 14.4 A. If in doubt, have the available capacity and the circuit protection checked.",
       },
       {
         q: "Can I collect a unit for a site in Anderlecht?",
@@ -822,7 +822,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "What power supply do I need?",
-        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 20 and 30 kW electric site heaters need a suitable 400 V supply. If in doubt, have the available capacity and the circuit protection checked.",
+        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 2.5 and 3.3 kW electric site heaters plug into an ordinary socket, but the larger one fills a 16 A circuit almost completely with its 14.4 A. If in doubt, have the available capacity and the circuit protection checked.",
       },
       {
         q: "Can I collect a unit for a site in Molenbeek-Saint-Jean?",
@@ -897,7 +897,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "What power supply do I need?",
-        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 20 and 30 kW electric site heaters need a suitable 400 V supply. If in doubt, have the available capacity and the circuit protection checked.",
+        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 2.5 and 3.3 kW electric site heaters plug into an ordinary socket, but the larger one fills a 16 A circuit almost completely with its 14.4 A. If in doubt, have the available capacity and the circuit protection checked.",
       },
       {
         q: "Can I collect a unit for a site in Koekelberg?",
@@ -972,7 +972,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "What power supply do I need?",
-        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 20 and 30 kW electric site heaters need a suitable 400 V supply. If in doubt, have the available capacity and the circuit protection checked.",
+        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 2.5 and 3.3 kW electric site heaters plug into an ordinary socket, but the larger one fills a 16 A circuit almost completely with its 14.4 A. If in doubt, have the available capacity and the circuit protection checked.",
       },
       {
         q: "Can I collect a unit for a site in Ganshoren?",
@@ -1047,7 +1047,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "What power supply do I need?",
-        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 20 and 30 kW electric site heaters need a suitable 400 V supply. If in doubt, have the available capacity and the circuit protection checked.",
+        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 2.5 and 3.3 kW electric site heaters plug into an ordinary socket, but the larger one fills a 16 A circuit almost completely with its 14.4 A. If in doubt, have the available capacity and the circuit protection checked.",
       },
       {
         q: "Can I collect a unit for a site in Jette?",
@@ -1122,7 +1122,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "What power supply do I need?",
-        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 20 and 30 kW electric site heaters need a suitable 400 V supply. If in doubt, have the available capacity and the circuit protection checked.",
+        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 2.5 and 3.3 kW electric site heaters plug into an ordinary socket, but the larger one fills a 16 A circuit almost completely with its 14.4 A. If in doubt, have the available capacity and the circuit protection checked.",
       },
       {
         q: "Can I collect a unit for a site in Berchem-Sainte-Agathe?",
@@ -1197,7 +1197,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "What power supply do I need?",
-        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 20 and 30 kW electric site heaters need a suitable 400 V supply. If in doubt, have the available capacity and the circuit protection checked.",
+        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 2.5 and 3.3 kW electric site heaters plug into an ordinary socket, but the larger one fills a 16 A circuit almost completely with its 14.4 A. If in doubt, have the available capacity and the circuit protection checked.",
       },
       {
         q: "Can I collect a unit for a site in Schaerbeek?",
@@ -1272,7 +1272,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "What power supply do I need?",
-        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 20 and 30 kW electric site heaters need a suitable 400 V supply. If in doubt, have the available capacity and the circuit protection checked.",
+        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 2.5 and 3.3 kW electric site heaters plug into an ordinary socket, but the larger one fills a 16 A circuit almost completely with its 14.4 A. If in doubt, have the available capacity and the circuit protection checked.",
       },
       {
         q: "Can I collect a unit for a site in Saint-Josse-ten-Noode?",
@@ -1347,7 +1347,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "What power supply do I need?",
-        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 20 and 30 kW electric site heaters need a suitable 400 V supply. If in doubt, have the available capacity and the circuit protection checked.",
+        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 2.5 and 3.3 kW electric site heaters plug into an ordinary socket, but the larger one fills a 16 A circuit almost completely with its 14.4 A. If in doubt, have the available capacity and the circuit protection checked.",
       },
       {
         q: "Can I collect a unit for a site in Saint-Gilles?",
@@ -1422,7 +1422,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "What power supply do I need?",
-        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 20 and 30 kW electric site heaters need a suitable 400 V supply. If in doubt, have the available capacity and the circuit protection checked.",
+        a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 2.5 and 3.3 kW electric site heaters plug into an ordinary socket, but the larger one fills a 16 A circuit almost completely with its 14.4 A. If in doubt, have the available capacity and the circuit protection checked.",
       },
       {
         q: "Can I collect a unit for a site in Etterbeek?",

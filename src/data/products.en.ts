@@ -69,14 +69,14 @@ export const PRODUCTEN_EN: Record<string, ProductTekst> = {
     features: ["Compact", "3 speeds", "Floor drying"],
   },
   "vw-1": {
-    capacity: "30 kW",
+    capacity: "3.3 kW",
     suitableFor: "Up to 50 m²",
-    imageAlt: "Vernast electric site heater with built-in thermostat, 30 kW, for rooms up to 50 m²",
+    imageAlt: "Vernast electric site heater with built-in thermostat, 3.3 kW, for rooms up to 50 m²",
     galleryAlt: [
       "Features of the Vernast electric heater: thermostat, even heat distribution, safe to use",
       "Dimensions of the Vernast electric heater",
     ],
     features: ["Built-in thermostat", "Even distribution", "Instant heat", "Safe to use"],
-    specs: { Dimensions: "28 × 26 × 30 cm", Weight: "10 kg", Power: "30 kW", Type: "Electric" },
+    specs: { Dimensions: "28 × 26 × 30 cm", Weight: "10.6 kg", Power: "3.3 kW", Type: "Electric" },
   },
 };

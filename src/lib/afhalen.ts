@@ -235,8 +235,8 @@ export function pickupTotals(netBeforeDiscount: number, payment: PickupPayment, 
  * De toestellen zoals het depot ze kent — één regel per gekozen product.
  *
  * Bewust op `product_key` en niet op de pakketrol: wie hier een adsorptiedroger
- * of de kachel van 20 kW kiest, heeft die pagina gezien en verwacht dat toestel.
- * Op de rol toewijzen zou een condensontvochtiger of de kachel van 30 kW mogen
+ * of de Heatboost 20 kiest, heeft die pagina gezien en verwacht dat toestel.
+ * Op de rol toewijzen zou een condensontvochtiger of de Heatpower 30 mogen
  * sturen. Toestellen zonder rol (adsorptiedroger, radiaal, TTK 650) vielen hier
  * vroeger helemaal weg — dan bleef er niets over om automatisch toe te wijzen,
  * en telde de reservatie ook niet mee voor de beschikbaarheid.

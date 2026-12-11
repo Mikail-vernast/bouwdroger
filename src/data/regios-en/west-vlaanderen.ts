@@ -95,7 +95,7 @@ export const REGIO: RegioEn = {
     },
     {
       q: "What power supply do I need?",
-      a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 20 and 30 kW electric site heaters need a suitable 400 V supply. If in doubt, have the available capacity and the circuit protection checked.",
+      a: "The connected load differs per unit. Check the data sheet and tell us which connection is available on your site. The 2.5 and 3.3 kW electric site heaters plug into an ordinary socket, but the larger one fills a 16 A circuit almost completely with its 14.4 A. If in doubt, have the available capacity and the circuit protection checked.",
     },
     {
       q: "Can I collect a unit for a site in West Flanders?",

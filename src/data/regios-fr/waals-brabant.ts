@@ -38,7 +38,7 @@ export const REGIO: RegioFr = {
       },
       {
         key: "teddh30",
-        waarom: `**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique demande un raccordement 400 V adapté. Faites vérifier au préalable si l'alimentation disponible correspond à la puissance de raccordement. À partir de ${dagFr("teddh30")} par jour.`,
+        waarom: `**Pour un chauffage d'appoint sur un chantier froid.** Ce chauffage électrique fonctionne sur une prise ordinaire. Faites vérifier au préalable si l'alimentation disponible correspond à la puissance de raccordement. À partir de ${dagFr("teddh30")} par jour.`,
       },
       {
         key: "radiaal2250",
@@ -91,7 +91,7 @@ export const REGIO: RegioFr = {
     },
     {
       q: "De quelle alimentation électrique ai-je besoin ?",
-      a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez-nous quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 20 et 30 kW demandent une alimentation 400 V adaptée. En cas de doute, faites vérifier la capacité disponible et la protection.",
+      a: "La puissance de raccordement varie selon l'appareil. Consultez la fiche technique et indiquez-nous quel raccordement est disponible sur votre chantier. Les chauffages de chantier électriques de 2,5 et 3,3 kW se branchent sur une prise ordinaire, mais le plus grand remplit presque entièrement un circuit de 16 A avec ses 14,4 A. En cas de doute, faites vérifier la capacité disponible et la protection.",
     },
     {
       q: "Puis-je venir chercher un appareil pour un chantier en Brabant wallon ?",

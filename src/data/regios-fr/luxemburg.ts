@@ -35,7 +35,7 @@ export const REGIO: RegioFr = {
       },
       {
         key: "teddh30",
-        waarom: `**Le chauffage de chantier de 30 kW pour le chantier d'hiver sur le plateau ardennais.** Sans chaleur, un gros œuvre à Bastogne ou Libramont reste trop froid pour sécher ; avec ce chauffage, le déshumidificateur tourne à plein régime. Nécessite du courant triphasé (400 V) sur le chantier. À partir de ${dagFr("teddh30")} par jour.`,
+        waarom: `**Le chauffage de chantier de 3,3 kW pour le chantier d'hiver sur le plateau ardennais.** Sans chaleur, un gros œuvre à Bastogne ou Libramont reste trop froid pour sécher ; avec ce chauffage, le déshumidificateur tourne à plein régime. Nécessite une prise ordinaire (230 V) sur le chantier. À partir de ${dagFr("teddh30")} par jour.`,
       },
       {
         key: "revolution",
@@ -88,7 +88,7 @@ export const REGIO: RegioFr = {
     },
     {
       q: "Un gros œuvre en Ardenne sèche-t-il vraiment en hiver ?",
-      a: "Avec un déshumidificateur seul, cela va lentement, car l'air d'un gros œuvre froid absorbe peu d'humidité et la chape libère à peine son eau. Avec un chauffage de chantier en plus, la pièce devient assez chaude pour que le déshumidificateur fonctionne à pleine puissance. Ce chauffage nécessite toutefois du courant triphasé ; si le chantier n'a qu'une prise ordinaire, prévenez-nous à l'avance.",
+      a: "Avec un déshumidificateur seul, cela va lentement, car l'air d'un gros œuvre froid absorbe peu d'humidité et la chape libère à peine son eau. Avec un chauffage de chantier en plus, la pièce devient assez chaude pour que le déshumidificateur fonctionne à pleine puissance. Ce chauffage nécessite toutefois une prise ordinaire ; s'il n'y a qu'un seul circuit libre, prévenez-nous à l'avance.",
     },
     {
       q: "Notre maison de vacances au bord de la Semois est humide après l'hiver. S'agit-il de dégâts des eaux ?",

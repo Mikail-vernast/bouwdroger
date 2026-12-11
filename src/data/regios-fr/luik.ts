@@ -43,7 +43,7 @@ export const REGIO: RegioFr = {
       },
       {
         key: "teddh30",
-        waarom: `**Le chauffage de chantier de 30 kW pour le chantier d'hiver dans les Hautes Fagnes ou les Cantons de l'Est.** Un gros œuvre non chauffé à cette altitude est trop froid pour un déshumidificateur à condensation ; avec le chauffage en appui, il se met en route. Nécessite du courant triphasé (400 V) sur le chantier. À partir de ${dagFr("teddh30")} par jour.`,
+        waarom: `**Le chauffage de chantier de 3,3 kW pour le chantier d'hiver dans les Hautes Fagnes ou les Cantons de l'Est.** Un gros œuvre non chauffé à cette altitude est trop froid pour un déshumidificateur à condensation ; avec le chauffage en appui, il se met en route. Nécessite une prise ordinaire (230 V) sur le chantier. À partir de ${dagFr("teddh30")} par jour.`,
       },
     ],
   },
@@ -96,7 +96,7 @@ export const REGIO: RegioFr = {
     },
     {
       q: "Un gros œuvre dans les Hautes Fagnes sèche-t-il en hiver ?",
-      a: "Sans chaleur, à peine. À cette altitude, un gros œuvre non chauffé reste froid pendant des mois, et l'air froid absorbe peu d'humidité, si bien que la chape et le plafonnage libèrent à peine leur eau. Avec un chauffage de chantier en appui, l'espace devient assez chaud pour que le déshumidificateur fasse son travail. Ce chauffage nécessite du courant triphasé, alors dites-nous à l'avance ce qui est disponible sur le chantier.",
+      a: "Sans chaleur, à peine. À cette altitude, un gros œuvre non chauffé reste froid pendant des mois, et l'air froid absorbe peu d'humidité, si bien que la chape et le plafonnage libèrent à peine leur eau. Avec un chauffage de chantier en appui, l'espace devient assez chaud pour que le déshumidificateur fasse son travail. Ce chauffage fonctionne sur une prise ordinaire, alors dites-nous à l'avance ce qui est disponible sur le chantier.",
     },
   ],
   realisaties: {

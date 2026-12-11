@@ -60,7 +60,7 @@ export function toestelTitel({ short, type, day, spec }: ToestelTitelInput): str
   // "Radiaal 2250" draagt zijn luchtverzet al in de naam; "2 250 m³/u" erachter
   // herhaalt het en duwt de titel over de 60 tekens.
   const kaal = (t: string) => t.replace(/\s/g, "");
-  // Een kort getal als de "30" in "TEddH 30 T" zegt een zoeker niets; "30 kW" wel.
+  // Een kort getal als de "30" in "Heatpower 30" zegt een zoeker niets; "3,3 kW" wel.
   const zitInNaam = kaal(waarde).length >= 4 && kaal(short).includes(kaal(waarde));
   if (eenheid && !zitInNaam) delen.push(`${waarde} ${eenheid}`);
   if (day > 0) delen.push(`${dagprijs(day)}/dag`);

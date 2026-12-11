@@ -20,7 +20,7 @@ const PATH = "/gids/stroomverbruik-bouwdroger";
  */
 const VOORBEELD_PRIJS_KWH = 0.3;
 
-/** "1,1 kW" of "30 kW" uit de technische fiche → 1.1 of 30. */
+/** "1,1 kW" of "3,3 kW" uit de technische fiche → 1.1 of 3.3. */
 function kw(waarde: string | undefined): number | null {
   const m = waarde?.match(/([\d.,]+)\s*kW/i);
   if (!m) return null;

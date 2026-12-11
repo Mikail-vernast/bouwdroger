@@ -10,8 +10,8 @@
  */
 const BEKENDE_BEELDEN: [RegExp, string][] = [
   [/lineup-dryers/, "De drie Vernast eco-bouwdrogers naast elkaar: Boost, Performance en Ultimate"],
-  [/teddh-30|kachel-30/, "Vernast elektrische bouwkachel Heatpower 30, 30 kW met ingebouwde thermostaat"],
-  [/teddh-20|kachel-20/, "Vernast elektrische bouwkachel Heatboost 20, 20 kW met thermostaat"],
+  [/teddh-30|kachel-30/, "Vernast elektrische bouwkachel Heatpower 30, 3,3 kW met ingebouwde thermostaat"],
+  [/teddh-20|kachel-20/, "Vernast elektrische bouwkachel Heatboost 20, 2,5 kW met thermostaat"],
   [/ttv-4500|vent-axiaal/, "Vernast Turbo Highflow, bouwventilator met 4.500 m³/u luchtverzet"],
   [/dim-radiaal-ventilator/, "Afmetingen van de Vernast radiaalventilator: 54,5 × 51,5 × 49 cm, 20 kg"],
   [/vent-radiaal|radiaal/, "Vernast Turbo, 2.250 m³/u, blaast gericht over vloeren en chape"],

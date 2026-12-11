@@ -703,44 +703,61 @@ const PRODUCT_COPY: Record<
       ],
     ],
   },
+  /*
+    De vermogens hier stonden op 20 en 30 kW met 400 V krachtstroom. Dat was
+    verzonnen: het zijn een Trotec TEH 20 T en een TEH 30 T, compacte kachels
+    van 2,5 en 3,3 kW op een gewoon stopcontact. De "20" en "30" in de naam
+    zijn typenummers, geen kilowatts. De oude Shopify-fiche had het juist
+    ("2,50 kW", "3,30 kW"); een eerdere opkuis nam deze pagina als bron en
+    trok die cijfers net de verkeerde kant op. Alles hieronder komt uit de
+    fiches van Trotec (art. 1410000203 en 1410000205).
+
+    De twee delen dezelfde behuizing: 28 x 26 x 30 cm en ca. 10,6 kg, voor
+    allebei. Eén dealer geeft voor de 30 T 32,5 x 26 x 33 cm op, maar twee
+    andere en onze eigen afmetingenplaat houden het op dezelfde maten als de
+    20 T. Alleen het vermogen, de stroomopname en het geluid verschillen.
+  */
   teddh30: {
     imgAlt: [
-      "Vernast elektrische bouwkachel Heatpower 30, 30 kW met ingebouwde thermostaat",
+      "Vernast elektrische bouwkachel Heatpower 30, 3,3 kW met ingebouwde thermostaat",
     ],
     posts: [
       ["/vernast/post/kachel-30-specs.webp", "Kenmerken van de Vernast Heatpower 30: ingebouwde thermostaat, gelijkmatige verdeling, directe warmte, oververhittingsbeveiliging"],
       ["/vernast/post/kachel-30-afmetingen.webp", "Afmetingen van de Vernast Heatpower 30: 28 × 26 × 30 cm, 10 kg"],
     ],
     key: [
-      ["Vermogen", "30", "kW"],
-      ["Aansluiting", "400", "V"],
-      ["Max. temperatuur", "75", "°C"],
+      ["Vermogen", "3,3", "kW"],
+      ["Aansluiting", "230", "V"],
+      ["Luchtdebiet", "300", "m³/u"],
       ["Thermostaat", "ja", ""],
     ],
     aboutTitle: "Waarom verwarmen bij het drogen?",
     about: [
       "Droging is temperatuurafhankelijk. Warme lucht kan veel meer vocht vasthouden dan koude lucht, en warme bouwmassa geeft haar vocht sneller af. <strong>Onder 15 °C daalt het rendement van een condensontvochtiger sterk</strong>; onder 10 °C wordt het proces echt traag.",
-      "Precies daar komt deze kachel in beeld. In een <strong>kelder, een onverwarmde nieuwbouw of een winterwerf</strong> brengt de Heatpower 30 de ruimte op werkingstemperatuur, waardoor de ontvochtiger weer op volle capaciteit kan werken. De combinatie levert een veel kortere droogtijd dan de ontvochtiger alleen.",
-      "Met <strong>30 kW</strong> en een ingebouwde thermostaat verwarmt het toestel ook grote volumes en houdt het de temperatuur stabiel zonder dat u erbij moet blijven. Aansluiting op <strong>400 V krachtstroom</strong> is vereist, onze technicus controleert dat bij de levering.",
+      "Precies daar komt deze kachel in beeld. In een <strong>kelder, een garage of een afgesloten kamer</strong> tilt de Heatpower 30 de temperatuur met zijn 3,3 kW een flink stuk op, waardoor de ontvochtiger weer op capaciteit kan werken. Voor een volledige ruwbouw is hij te klein: dan werkt u zone per zone of zet u meerdere toestellen in.",
+      "Hij draait op een <strong>gewoon stopcontact van 230 V</strong>, geen krachtstroom nodig. Let wel op de stroom: <strong>14,4 A vult een kring van 16 A bijna helemaal</strong>. Geef hem een eigen kring, niet dezelfde als de ontvochtiger, en gebruik geen opgerolde haspel.",
     ],
     bullets: [
-      ["30 kW verwarmingsvermogen", "Brengt ook grote, koude ruimtes snel op werkingstemperatuur."],
-      ["Onmisbaar in kelders", "Onder 15 °C werkt een ontvochtiger alleen niet efficiënt genoeg."],
-      ["Ingebouwde thermostaat", "Houdt de streeftemperatuur automatisch aan, geen toezicht nodig."],
-      ["400 V krachtstroom", "Wij controleren bij levering of uw aansluiting geschikt is."],
+      ["3,3 kW verwarmingsvermogen", "Genoeg om een kelder, garage of afgesloten kamer op werkingstemperatuur te brengen."],
+      ["Gewoon stopcontact", "230 V, geen krachtstroom. Wel 14,4 A, dus alleen op een eigen kring van 16 A."],
+      ["Ingebouwde thermostaat", "De ventilator blijft draaien, het verwarmingselement schakelt zelf aan en uit."],
+      ["Warme lucht gericht sturen", "Slangaansluiting van ø 155 mm, zodat de warmte terechtkomt waar het vocht zit."],
     ],
     specs: [
       ["Type", "Elektrische bouwkachel met ventilator"],
-      ["Verwarmingsvermogen", "30 kW"],
-      ["Standen", "meerdere vermogensstanden"],
-      ["Voedingsspanning", "400 V / 3~ / 50 Hz"],
+      ["Verwarmingsvermogen", "3,3 kW"],
+      ["Luchtdebiet", "300 m³/u"],
+      ["Max. uitblaastemperatuur", "75 °C"],
+      ["Voedingsspanning", "230 V / 1~ / 50 Hz"],
+      ["Stroomopname", "max. 14,4 A (zekering 16 A)"],
       ["Thermostaat", "ingebouwd, instelbaar"],
-      ["Luchtdebiet", "ca. 2 000 m³/u"],
-      ["Behuizing", "staal, gepoedercoat"],
-      ["Beveiliging", "overhittingsbeveiliging"],
-      ["Afmetingen (b × d × h)", "ca. 45 × 50 × 55 cm"],
-      ["Gewicht", "ca. 24 kg"],
-      ["Toepassing", "kelders, winterwerven, onverwarmde nieuwbouw"],
+      ["Slangaansluiting", "ø 155 mm"],
+      ["Geluidsniveau", "63 dB(A) op 1 m"],
+      ["Behuizing", "staalplaat, dubbelwandig"],
+      ["Beveiliging", "oververhittingsbeveiliging"],
+      ["Afmetingen (l × b × h)", "28 × 26 × 30 cm"],
+      ["Gewicht", "ca. 10,6 kg"],
+      ["Toepassing", "kelders, garages, badkamers, afgesloten kamers"],
     ],
     faq: [
       [
@@ -749,58 +766,67 @@ const PRODUCT_COPY: Record<
       ],
       [
         "Heb ik krachtstroom nodig?",
-        "Ja, dit toestel vraagt een 400 V driefasige aansluiting. Onze technicus controleert dat bij de levering. Beschikt u niet over krachtstroom, dan bekijken we samen een alternatief.",
+        "Nee. Dit toestel werkt op een gewoon stopcontact van 230 V. Het trekt wel 14,4 A, bijna de volledige capaciteit van een kring van 16 A. Zet hem dus niet samen met de ontvochtiger op dezelfde kring of op een verdeeldoos, en rol een verlengkabel volledig af.",
+      ],
+      [
+        "Warmt hij een volledige ruwbouw op?",
+        "Nee, daar is 3,3 kW te weinig voor. Hij is op zijn plaats in een afgesloten volume: een kelder, een garage, een badkamer, één kamer. Gaat het om een hele woning in aanbouw, dan werkt u zone per zone met gesloten deuren, of zet u meerdere toestellen in. Vraag ons gerust wat voor uw werf past.",
       ],
       [
         "Verbruikt dit veel stroom?",
-        "Een kachel van 30 kW is geen zuinig toestel, maar in een koude ruimte is het de enige manier om de droging te doen werken. Zonder verwarming loopt de huurperiode van uw ontvochtiger véél langer op, wat uiteindelijk duurder uitkomt.",
+        "Op vol vermogen 3,3 kWh per draaiuur, vergelijkbaar met een elektrisch vuurtje in huis. Dankzij de thermostaat draait het element niet continu: zodra de ingestelde temperatuur bereikt is, blijft alleen de ventilator lopen.",
       ],
       [
         "Kan de kachel onbewaakt blijven staan?",
-        "De thermostaat en overhittingsbeveiliging maken continu gebruik mogelijk. Onze technicus legt bij de installatie uit hoe u het toestel veilig plaatst en welke afstand tot materialen u moet respecteren.",
+        "De thermostaat en oververhittingsbeveiliging maken continu gebruik mogelijk. Onze technicus legt bij de installatie uit hoe u het toestel veilig plaatst en welke afstand tot materialen u moet respecteren.",
       ],
     ],
   },
   teddh20: {
     imgAlt: [
-      "Vernast elektrische bouwkachel Heatboost 20, 20 kW met thermostaat voor kleinere ruimtes",
+      "Vernast elektrische bouwkachel Heatboost 20, 2,5 kW met thermostaat voor kleinere ruimtes",
     ],
     key: [
-      ["Vermogen", "20", "kW"],
-      ["Aansluiting", "400", "V"],
-      ["Max. temperatuur", "60", "°C"],
+      ["Vermogen", "2,5", "kW"],
+      ["Aansluiting", "230", "V"],
+      ["Luchtdebiet", "300", "m³/u"],
       ["Thermostaat", "ja", ""],
     ],
-    aboutTitle: "Wanneer kiest u de TEH 20 T?",
+    aboutTitle: "Wanneer kiest u de Heatboost 20?",
     about: [
-      "Dezelfde rol als de <strong>Heatpower 30</strong>, maar een maat kleiner. Deze kachel brengt een <strong>kelder, garage, appartement of afgesloten verdieping</strong> op werkingstemperatuur zodat uw ontvochtiger weer op volle capaciteit kan werken.",
+      "Dezelfde rol als de <strong>Heatpower 30</strong>, maar een maat kleiner: <strong>2,5 kW tegenover 3,3 kW</strong>. Deze kachel houdt een kleiner volume — een kruipkelder, een badkamer, een berging, een kleine kamer — op de temperatuur waarbij uw ontvochtiger nog rendeert.",
       "Onder 15 °C neemt lucht nauwelijks vocht op en geeft de bouwmassa haar water traag af. In een onverwarmde ruimte is verwarmen dus geen comfortkeuze maar de voorwaarde om überhaupt te drogen, zonder kachel loopt uw huurperiode simpelweg langer.",
-      "Met <strong>20 kW</strong> verwarmt dit toestel ruimtes waarvoor de 30 kW-versie overgedimensioneerd is. Ook dit model vraagt <strong>400 V krachtstroom</strong>; is die er niet, laat het ons dan vooraf weten.",
+      "Ook dit toestel hangt aan een <strong>gewoon stopcontact van 230 V</strong>. Met <strong>10,9 A</strong> laat hij op een kring van 16 A nog wat ruimte over, waar de Heatpower 30 die kring vrijwel volledig inneemt. Via de slangaansluiting van ø 155 mm stuurt u de warme lucht tot 7 m ver, bijvoorbeeld een kruipruimte in.",
     ],
     bullets: [
-      ["20 kW verwarmingsvermogen", "Genoeg voor een kelder, garage of afgesloten verdieping."],
-      ["De maat onder de Heatpower 30", "Kleiner en lichter, voor ruimtes waar 30 kW te veel is."],
+      ["2,5 kW verwarmingsvermogen", "Voor een kleiner volume: kruipkelder, badkamer, berging of kleine kamer."],
+      ["De maat onder de Heatpower 30", "Lichter op de stroomkring, voor ruimtes waar 3,3 kW niet nodig is."],
       ["Ingebouwde thermostaat", "Houdt de streeftemperatuur aan zonder dat u erbij moet blijven."],
-      ["400 V krachtstroom", "Controleer vooraf of uw werf een driefasige aansluiting heeft."],
+      ["Slang tot 7 m", "Blaas de warme lucht via ø 155 mm tot in een kruipruimte of een afgesloten hoek."],
     ],
     specs: [
       ["Type", "Elektrische bouwkachel met ventilator"],
-      ["Verwarmingsvermogen", "20 kW"],
-      ["Standen", "meerdere vermogensstanden"],
-      ["Voedingsspanning", "400 V / 3~ / 50 Hz"],
+      ["Verwarmingsvermogen", "2,5 kW"],
+      ["Luchtdebiet", "300 m³/u"],
+      ["Voedingsspanning", "230 V / 1~ / 50 Hz"],
+      ["Stroomopname", "max. 10,9 A (zekering 16 A)"],
       ["Thermostaat", "ingebouwd, instelbaar"],
-      ["Behuizing", "staal, gepoedercoat"],
-      ["Beveiliging", "overhittingsbeveiliging"],
-      ["Toepassing", "kelders, garages, appartementen, winterwerven"],
+      ["Slangaansluiting", "ø 155 mm, slang tot 7 m"],
+      ["Geluidsniveau", "62 dB(A) op 1 m"],
+      ["Behuizing", "staalplaat, dubbelwandig"],
+      ["Beveiliging", "oververhittingsbeveiliging"],
+      ["Afmetingen (l × b × h)", "28 × 26 × 30 cm"],
+      ["Gewicht", "ca. 10,6 kg"],
+      ["Toepassing", "kruipkelders, badkamers, bergingen, kleine kamers"],
     ],
     faq: [
       [
         "Wat is het verschil met de Heatpower 30?",
-        "Enkel het vermogen: 20 kW tegenover 30 kW. Voor een kelder, garage of appartement volstaat deze versie ruimschoots. Gaat het om een volledige woning in aanbouw of een grote werf, kies dan de 30 kW-versie.",
+        "Enkel het vermogen: 2,5 kW tegenover 3,3 kW. Voor een badkamer, een berging of een kruipkelder volstaat deze versie. Gaat het om een kelder of een garage, kies dan de Heatpower 30. Beide draaien op 230 V.",
       ],
       [
         "Heb ik krachtstroom nodig?",
-        "Ja, ook dit toestel vraagt een 400 V driefasige aansluiting. Beschikt u daar niet over, laat het ons weten bij uw reservatie, dan bekijken we samen een alternatief.",
+        "Nee, een gewoon stopcontact van 230 V volstaat. Hij trekt maximaal 10,9 A, dus hij past op een kring van 16 A zonder die helemaal vol te zetten. Rol een verlengkabel wel altijd volledig af.",
       ],
       [
         "Volstaat een kachel alleen om te drogen?",

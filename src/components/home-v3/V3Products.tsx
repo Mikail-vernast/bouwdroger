@@ -39,8 +39,9 @@ function tariff(key: string | undefined, taal: Taal) {
     tag: vertaald?.tag ?? product.badge,
     blurb: vertaald?.blurb ?? product.sum,
     day: product.day,
-    // Drie in plaats van twee: de kachels dragen hun maximumtemperatuur als
-    // derde spec, en dat is naast het vermogen het cijfer waarop iemand kiest.
+    // Drie in plaats van twee: de kachels dragen naast vermogen en spanning
+    // een derde cijfer, want 2,5 of 3,3 kW op 230 V is het verschil waarop
+    // iemand tussen die twee kiest.
     // Bij de drogers levert het de stroomopname op, bij de ventilatoren het
     // verbruik -- allebei zinvol, en de chips lopen netjes door naar een
     // tweede regel.
@@ -90,12 +91,12 @@ const PORTAAL_FR: Record<string, { tag: string; blurb: string }> = {
   teddh20: {
     tag: "Pièces plus petites",
     blurb:
-      "Chauffage de chantier électrique de 20 kW avec thermostat. Amène les petites pièces froides à température pour que le séchage continue.",
+      "Chauffage de chantier électrique de 2,5 kW avec thermostat. Amène les petites pièces froides à température pour que le séchage continue.",
   },
   teddh30: {
     tag: "Pour les pièces froides",
     blurb:
-      "Chauffage de chantier électrique de 30 kW avec thermostat intégré. Amène les pièces froides à température pour que le séchage soit efficace.",
+      "Chauffage de chantier électrique de 3,3 kW avec thermostat intégré. Amène les pièces froides à température pour que le séchage soit efficace.",
   },
 };
 
@@ -134,12 +135,12 @@ const PORTAAL_EN: Record<string, { tag: string; blurb: string }> = {
   teddh20: {
     tag: "Smaller rooms",
     blurb:
-      "20 kW electric site heater with thermostat. Brings smaller cold rooms up to temperature so the drying keeps going.",
+      "2.5 kW electric site heater with thermostat. Brings smaller cold rooms up to temperature so the drying keeps going.",
   },
   teddh30: {
     tag: "For cold rooms",
     blurb:
-      "30 kW electric site heater with built-in thermostat. Brings cold rooms up to temperature so drying becomes effective.",
+      "3.3 kW electric site heater with built-in thermostat. Brings cold rooms up to temperature so drying becomes effective.",
   },
 };
 
@@ -245,8 +246,8 @@ interface ProductCard {
 /*
  * De chips herhalen de kerncijfers van de toestelpagina waar de kaart naartoe
  * linkt. Ze liepen daar op vier kaarten van weg: 80 in plaats van 70 liter,
- * 150 in plaats van 90, "3,30 kW" op de kaart die naar de kachel van 30 kW
- * wijst, en 5 300 m³/u waar de TTV 4500 er 4 500 opgeeft. Zelfde toestel,
+ * 150 in plaats van 90, en 5 300 m³/u waar de TTV 4500 er 4 500 opgeeft.
+ * Zelfde toestel,
  * zelfde prijs, ander getal — en de homepage is de pagina die het vaakst
  * geciteerd wordt. Wijzigt een specificatie, wijzig ze op de toestelpagina en
  * neem ze hier over, nooit omgekeerd.
@@ -360,10 +361,10 @@ const SUPPORT_NL: ProductCard[] = [
     key: "teddh20",
     tag: "Verwarming",
     image: "/vernast/kachel-20.webp",
-    alt: "Vernast Heatboost 20 elektrische bouwkachel, 20 kW met thermostaat voor kleinere ruimtes",
+    alt: "Vernast Heatboost 20 elektrische bouwkachel, 2,5 kW met thermostaat voor kleinere ruimtes",
     name: "Heatboost 20",
     blurb: "Compacte verwarming voor kleinere ruimtes tijdens de droogperiode.",
-    chips: ["20 kW", "400 V", "60 °C"],
+    chips: ["2,5 kW", "230 V", "300 m³/u"],
     day: 9,
   },
   {
@@ -371,10 +372,10 @@ const SUPPORT_NL: ProductCard[] = [
     key: "teddh30",
     tag: "Verwarming",
     image: "/vernast/kachel-30.webp",
-    alt: "Vernast Heatpower 30 elektrische bouwkachel, 30 kW met ingebouwde thermostaat",
+    alt: "Vernast Heatpower 30 elektrische bouwkachel, 3,3 kW met ingebouwde thermostaat",
     name: "Heatpower 30",
     blurb: "Houdt de ruimte op temperatuur zodat de droging effectief blijft.",
-    chips: ["30 kW", "400 V", "75 °C"],
+    chips: ["3,3 kW", "230 V", "75 °C"],
     day: 12,
   },
 ];
@@ -424,15 +425,15 @@ const FR_TEKST: Record<string, Pick<ProductCard, "tag" | "alt" | "blurb" | "chip
   },
   "Heatboost 20": {
     tag: "Chauffage",
-    alt: "Chauffage de chantier électrique Vernast Heatboost 20, 20 kW avec thermostat pour les petites pièces",
+    alt: "Chauffage de chantier électrique Vernast Heatboost 20, 2,5 kW avec thermostat pour les petites pièces",
     blurb: "Chauffage compact pour les petites pièces pendant la période de séchage.",
-    chips: ["20 kW", "400 V", "60 °C"],
+    chips: ["2,5 kW", "230 V", "300 m³/h"],
   },
   "Heatpower 30": {
     tag: "Chauffage",
-    alt: "Chauffage de chantier électrique Vernast Heatpower 30, 30 kW avec thermostat intégré",
+    alt: "Chauffage de chantier électrique Vernast Heatpower 30, 3,3 kW avec thermostat intégré",
     blurb: "Maintient la pièce à température pour que le séchage reste efficace.",
-    chips: ["30 kW", "400 V", "75 °C"],
+    chips: ["3,3 kW", "230 V", "75 °C"],
   },
 };
 const naarFr = (card: ProductCard): ProductCard => ({ ...card, ...FR_TEKST[card.name] });
@@ -477,15 +478,15 @@ const EN_TEKST: Record<string, Pick<ProductCard, "tag" | "alt" | "blurb" | "chip
   },
   "Heatboost 20": {
     tag: "Heating",
-    alt: "Vernast Heatboost 20 electric site heater, 20 kW with thermostat for smaller rooms",
+    alt: "Vernast Heatboost 20 electric site heater, 2.5 kW with thermostat for smaller rooms",
     blurb: "Compact heating for smaller rooms during the drying period.",
-    chips: ["20 kW", "400 V", "60 °C"],
+    chips: ["2.5 kW", "230 V", "300 m³/h"],
   },
   "Heatpower 30": {
     tag: "Heating",
-    alt: "Vernast Heatpower 30 electric site heater, 30 kW with built-in thermostat",
+    alt: "Vernast Heatpower 30 electric site heater, 3.3 kW with built-in thermostat",
     blurb: "Keeps the room up to temperature so the drying stays effective.",
-    chips: ["30 kW", "400 V", "75 °C"],
+    chips: ["3.3 kW", "230 V", "75 °C"],
   },
 };
 const naarEn = (card: ProductCard): ProductCard => ({ ...card, ...EN_TEKST[card.name] });

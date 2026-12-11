@@ -87,7 +87,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttk350",
@@ -122,7 +122,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Antwerpen?",
@@ -164,7 +164,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttk350",
@@ -199,7 +199,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Berchem?",
@@ -276,7 +276,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Borgerhout?",
@@ -318,7 +318,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttk170",
@@ -353,7 +353,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Deurne?",
@@ -430,7 +430,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Merksem?",
@@ -507,7 +507,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Hoboken?",
@@ -553,7 +553,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -584,7 +584,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Ekeren?",
@@ -630,7 +630,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -661,7 +661,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Berendrecht en Zandvliet?",
@@ -707,7 +707,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -738,7 +738,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Borsbeek?",
@@ -784,7 +784,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -815,7 +815,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Boechout?",
@@ -892,7 +892,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Hove?",
@@ -938,7 +938,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -969,7 +969,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Lint?",
@@ -1046,7 +1046,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Hemiksem?",
@@ -1123,7 +1123,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Niel?",
@@ -1169,7 +1169,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -1200,7 +1200,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Rumst?",
@@ -1277,7 +1277,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Schelle?",
@@ -1323,7 +1323,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -1354,7 +1354,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Bornem?",
@@ -1400,7 +1400,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -1431,7 +1431,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Puurs-Sint-Amands?",
@@ -1508,7 +1508,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Willebroek?",
@@ -1585,7 +1585,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Berlaar?",
@@ -1631,7 +1631,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -1662,7 +1662,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Bonheiden?",
@@ -1708,7 +1708,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -1739,7 +1739,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Nijlen?",
@@ -1785,7 +1785,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -1816,7 +1816,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Putte?",
@@ -1862,7 +1862,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -1893,7 +1893,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Sint-Katelijne-Waver?",
@@ -1939,7 +1939,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -1970,7 +1970,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Wommelgem?",
@@ -2047,7 +2047,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Wijnegem?",
@@ -2124,7 +2124,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Ranst?",
@@ -2201,7 +2201,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Schilde?",
@@ -2247,7 +2247,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -2278,7 +2278,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Zoersel?",
@@ -2324,7 +2324,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -2355,7 +2355,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Zandhoven?",
@@ -2401,7 +2401,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -2432,7 +2432,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Malle?",
@@ -2478,7 +2478,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -2509,7 +2509,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Brecht?",
@@ -2586,7 +2586,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Kapellen?",
@@ -2632,7 +2632,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -2663,7 +2663,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Stabroek?",
@@ -2709,7 +2709,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -2740,7 +2740,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Kalmthout?",
@@ -2786,7 +2786,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -2817,7 +2817,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Wuustwezel?",
@@ -2863,7 +2863,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -2894,7 +2894,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Essen?",
@@ -2971,7 +2971,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Grobbendonk?",
@@ -3017,7 +3017,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -3048,7 +3048,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Herenthout?",
@@ -3086,7 +3086,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttk350",
@@ -3125,7 +3125,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Vorselaar?",
@@ -3163,7 +3163,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttk350",
@@ -3202,7 +3202,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Lille?",
@@ -3240,7 +3240,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttk350",
@@ -3279,7 +3279,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Vosselaar?",
@@ -3325,7 +3325,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -3356,7 +3356,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Beerse?",
@@ -3402,7 +3402,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -3433,7 +3433,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Rijkevorsel?",
@@ -3471,7 +3471,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttk350",
@@ -3510,7 +3510,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Merksplas?",
@@ -3548,7 +3548,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttk350",
@@ -3587,7 +3587,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Hoogstraten?",
@@ -3625,7 +3625,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttk350",
@@ -3664,7 +3664,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Oud-Turnhout?",
@@ -3702,7 +3702,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttk350",
@@ -3741,7 +3741,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Arendonk?",
@@ -3779,7 +3779,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttk350",
@@ -3818,7 +3818,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Ravels?",
@@ -3856,7 +3856,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttk350",
@@ -3895,7 +3895,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Baarle-Hertog?",
@@ -3933,7 +3933,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttk350",
@@ -3972,7 +3972,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Retie?",
@@ -4010,7 +4010,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttk350",
@@ -4049,7 +4049,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Dessel?",
@@ -4087,7 +4087,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttk350",
@@ -4126,7 +4126,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Kasterlee?",
@@ -4164,7 +4164,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttk350",
@@ -4203,7 +4203,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Olen?",
@@ -4280,7 +4280,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Westerlo?",
@@ -4318,7 +4318,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttk350",
@@ -4357,7 +4357,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Herselt?",
@@ -4434,7 +4434,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Hulshout?",
@@ -4511,7 +4511,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Laakdal?",
@@ -4588,7 +4588,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Meerhout?",
@@ -4626,7 +4626,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttk350",
@@ -4665,7 +4665,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Balen?",
@@ -4742,7 +4742,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Temse?",
@@ -4819,7 +4819,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Beveren-Kruibeke-Zwijndrecht?",
@@ -4896,7 +4896,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Sint-Niklaas?",
@@ -4973,7 +4973,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Waasmunster?",
@@ -5050,7 +5050,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Lokeren?",
@@ -5127,7 +5127,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Sint-Gillis-Waas?",
@@ -5173,7 +5173,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -5204,7 +5204,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Stekene?",
@@ -5281,7 +5281,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Gent?",
@@ -5358,7 +5358,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Destelbergen?",
@@ -5404,7 +5404,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -5435,7 +5435,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Lochristi?",
@@ -5512,7 +5512,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Merelbeke-Melle?",
@@ -5558,7 +5558,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -5589,7 +5589,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Oosterzele?",
@@ -5666,7 +5666,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Sint-Martens-Latem?",
@@ -5712,7 +5712,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -5743,7 +5743,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Nazareth-De Pinte?",
@@ -5820,7 +5820,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Gavere?",
@@ -5866,7 +5866,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -5897,7 +5897,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Deinze?",
@@ -5943,7 +5943,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -5974,7 +5974,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Zulte?",
@@ -6051,7 +6051,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Dendermonde?",
@@ -6128,7 +6128,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Hamme?",
@@ -6174,7 +6174,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -6205,7 +6205,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Zele?",
@@ -6282,7 +6282,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Berlare?",
@@ -6328,7 +6328,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -6359,7 +6359,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Buggenhout?",
@@ -6436,7 +6436,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Lebbeke?",
@@ -6513,7 +6513,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Wichelen?",
@@ -6590,7 +6590,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Laarne?",
@@ -6667,7 +6667,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Wetteren?",
@@ -6744,7 +6744,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Aalst?",
@@ -6821,7 +6821,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Denderleeuw?",
@@ -6867,7 +6867,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -6898,7 +6898,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Haaltert?",
@@ -6944,7 +6944,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -6975,7 +6975,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Erpe-Mere?",
@@ -7052,7 +7052,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Lede?",
@@ -7129,7 +7129,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Ninove?",
@@ -7206,7 +7206,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Geraardsbergen?",
@@ -7283,7 +7283,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Herzele?",
@@ -7329,7 +7329,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -7360,7 +7360,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Sint-Lievens-Houtem?",
@@ -7437,7 +7437,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Eeklo?",
@@ -7479,7 +7479,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttv4500",
@@ -7514,7 +7514,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Maldegem?",
@@ -7560,7 +7560,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -7591,7 +7591,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Aalter?",
@@ -7668,7 +7668,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Assenede?",
@@ -7714,7 +7714,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -7745,7 +7745,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Evergem?",
@@ -7822,7 +7822,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Kaprijke?",
@@ -7899,7 +7899,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Sint-Laureins?",
@@ -7945,7 +7945,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -7976,7 +7976,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Lievegem?",
@@ -8053,7 +8053,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Zelzate?",
@@ -8130,7 +8130,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Oudenaarde?",
@@ -8207,7 +8207,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Ronse?",
@@ -8284,7 +8284,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Zottegem?",
@@ -8361,7 +8361,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Brakel?",
@@ -8438,7 +8438,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Kluisbergen?",
@@ -8484,7 +8484,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -8515,7 +8515,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Kruisem?",
@@ -8592,7 +8592,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Horebeke?",
@@ -8669,7 +8669,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Lierde?",
@@ -8746,7 +8746,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Maarkedal?",
@@ -8823,7 +8823,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Wortegem-Petegem?",
@@ -8900,7 +8900,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Zwalm?",
@@ -8977,7 +8977,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Zemst?",
@@ -9054,7 +9054,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Meise?",
@@ -9131,7 +9131,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Grimbergen?",
@@ -9208,7 +9208,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Wemmel?",
@@ -9285,7 +9285,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Vilvoorde?",
@@ -9331,7 +9331,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -9362,7 +9362,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Machelen?",
@@ -9439,7 +9439,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Kampenhout?",
@@ -9516,7 +9516,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Zaventem?",
@@ -9593,7 +9593,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Steenokkerzeel?",
@@ -9639,7 +9639,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -9670,7 +9670,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Kortenberg?",
@@ -9747,7 +9747,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Kraainem?",
@@ -9824,7 +9824,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Wezembeek-Oppem?",
@@ -9901,7 +9901,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Tervuren?",
@@ -9978,7 +9978,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Hoeilaart?",
@@ -10055,7 +10055,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Overijse?",
@@ -10132,7 +10132,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Sint-Genesius-Rode?",
@@ -10209,7 +10209,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Drogenbos?",
@@ -10286,7 +10286,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Linkebeek?",
@@ -10332,7 +10332,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -10363,7 +10363,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Asse?",
@@ -10409,7 +10409,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -10440,7 +10440,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Ternat?",
@@ -10517,7 +10517,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Dilbeek?",
@@ -10594,7 +10594,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Sint-Pieters-Leeuw?",
@@ -10671,7 +10671,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Beersel?",
@@ -10748,7 +10748,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Liedekerke?",
@@ -10825,7 +10825,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Lennik?",
@@ -10871,7 +10871,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -10902,7 +10902,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Roosdaal?",
@@ -10979,7 +10979,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Halle?",
@@ -11025,7 +11025,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -11056,7 +11056,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Londerzeel?",
@@ -11133,7 +11133,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Kapelle-op-den-Bos?",
@@ -11179,7 +11179,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -11210,7 +11210,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Merchtem?",
@@ -11287,7 +11287,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Opwijk?",
@@ -11333,7 +11333,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -11364,7 +11364,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Affligem?",
@@ -11441,7 +11441,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Pepingen?",
@@ -11518,7 +11518,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Pajottegem?",
@@ -11595,7 +11595,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Bever?",
@@ -11672,7 +11672,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Leuven?",
@@ -11718,7 +11718,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -11749,7 +11749,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Herent?",
@@ -11826,7 +11826,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Bertem?",
@@ -11903,7 +11903,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Oud-Heverlee?",
@@ -11980,7 +11980,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Huldenberg?",
@@ -12057,7 +12057,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Bierbeek?",
@@ -12134,7 +12134,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Boutersem?",
@@ -12211,7 +12211,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Lubbeek?",
@@ -12288,7 +12288,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Boortmeerbeek?",
@@ -12334,7 +12334,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -12365,7 +12365,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Keerbergen?",
@@ -12411,7 +12411,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -12442,7 +12442,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Begijnendijk?",
@@ -12480,7 +12480,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttv4500",
@@ -12519,7 +12519,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Tremelo?",
@@ -12596,7 +12596,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Haacht?",
@@ -12673,7 +12673,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Rotselaar?",
@@ -12750,7 +12750,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Holsbeek?",
@@ -12796,7 +12796,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -12827,7 +12827,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Aarschot?",
@@ -12873,7 +12873,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -12904,7 +12904,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Tielt-Winge?",
@@ -12950,7 +12950,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -12981,7 +12981,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Scherpenheuvel-Zichem?",
@@ -13023,7 +13023,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttk650",
@@ -13058,7 +13058,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Bekkevoort?",
@@ -13104,7 +13104,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -13135,7 +13135,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Diest?",
@@ -13212,7 +13212,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Glabbeek?",
@@ -13258,7 +13258,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -13289,7 +13289,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Kortenaken?",
@@ -13366,7 +13366,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Geetbets?",
@@ -13443,7 +13443,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Tienen?",
@@ -13520,7 +13520,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Linter?",
@@ -13597,7 +13597,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Zoutleeuw?",
@@ -13674,7 +13674,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Hoegaarden?",
@@ -13751,7 +13751,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Landen?",
@@ -13828,7 +13828,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Knokke-Heist?",
@@ -13905,7 +13905,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Blankenberge?",
@@ -13982,7 +13982,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in De Haan?",
@@ -14059,7 +14059,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Bredene?",
@@ -14136,7 +14136,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Oostende?",
@@ -14213,7 +14213,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Middelkerke?",
@@ -14290,7 +14290,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Nieuwpoort?",
@@ -14367,7 +14367,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Koksijde?",
@@ -14444,7 +14444,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in De Panne?",
@@ -14521,7 +14521,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Brugge?",
@@ -14598,7 +14598,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Damme?",
@@ -14675,7 +14675,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Zuienkerke?",
@@ -14752,7 +14752,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Oudenburg?",
@@ -14829,7 +14829,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Gistel?",
@@ -14875,7 +14875,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -14906,7 +14906,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Ichtegem?",
@@ -14983,7 +14983,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Jabbeke?",
@@ -15025,7 +15025,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttk650",
@@ -15060,7 +15060,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Zedelgem?",
@@ -15106,7 +15106,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -15137,7 +15137,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Oostkamp?",
@@ -15214,7 +15214,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Beernem?",
@@ -15260,7 +15260,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -15291,7 +15291,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Torhout?",
@@ -15368,7 +15368,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Ieper?",
@@ -15445,7 +15445,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Zonnebeke?",
@@ -15522,7 +15522,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Langemark-Poelkapelle?",
@@ -15599,7 +15599,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Mesen?",
@@ -15676,7 +15676,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Heuvelland?",
@@ -15753,7 +15753,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Poperinge?",
@@ -15830,7 +15830,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Vleteren?",
@@ -15907,7 +15907,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Diksmuide?",
@@ -15984,7 +15984,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Veurne?",
@@ -16061,7 +16061,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Alveringem?",
@@ -16138,7 +16138,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Lo-Reninge?",
@@ -16184,7 +16184,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -16215,7 +16215,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Houthulst?",
@@ -16292,7 +16292,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Kortemark?",
@@ -16338,7 +16338,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -16369,7 +16369,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Koekelare?",
@@ -16415,7 +16415,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -16446,7 +16446,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Kortrijk?",
@@ -16492,7 +16492,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -16523,7 +16523,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Harelbeke?",
@@ -16600,7 +16600,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Kuurne?",
@@ -16677,7 +16677,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Deerlijk?",
@@ -16723,7 +16723,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -16754,7 +16754,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Lendelede?",
@@ -16800,7 +16800,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -16831,7 +16831,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Waregem?",
@@ -16877,7 +16877,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -16908,7 +16908,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Wevelgem?",
@@ -16985,7 +16985,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Menen?",
@@ -17062,7 +17062,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Wervik?",
@@ -17139,7 +17139,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Zwevegem?",
@@ -17216,7 +17216,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Anzegem?",
@@ -17293,7 +17293,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Avelgem?",
@@ -17370,7 +17370,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Spiere-Helkijn?",
@@ -17416,7 +17416,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -17447,7 +17447,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Roeselare?",
@@ -17524,7 +17524,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Izegem?",
@@ -17601,7 +17601,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Ingelmunster?",
@@ -17647,7 +17647,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -17678,7 +17678,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Lichtervelde?",
@@ -17724,7 +17724,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -17755,7 +17755,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Hooglede?",
@@ -17832,7 +17832,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Staden?",
@@ -17909,7 +17909,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Moorslede?",
@@ -17955,7 +17955,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -17986,7 +17986,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Ledegem?",
@@ -18032,7 +18032,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -18063,7 +18063,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Tielt?",
@@ -18105,7 +18105,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttv4500",
@@ -18140,7 +18140,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Wingene?",
@@ -18186,7 +18186,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -18217,7 +18217,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Pittem?",
@@ -18294,7 +18294,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Ardooie?",
@@ -18371,7 +18371,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Dentergem?",
@@ -18448,7 +18448,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Oostrozebeke?",
@@ -18490,7 +18490,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttk350",
@@ -18525,7 +18525,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Wielsbeke?",
@@ -18602,7 +18602,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Hasselt?",
@@ -18679,7 +18679,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Genk?",
@@ -18717,7 +18717,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "revolution",
@@ -18756,7 +18756,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Zonhoven?",
@@ -18802,7 +18802,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -18833,7 +18833,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Diepenbeek?",
@@ -18910,7 +18910,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Alken?",
@@ -18948,7 +18948,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttk350",
@@ -18987,7 +18987,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Zutendaal?",
@@ -19033,7 +19033,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -19064,7 +19064,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Lummen?",
@@ -19141,7 +19141,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Herk-de-Stad?",
@@ -19187,7 +19187,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -19218,7 +19218,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Halen?",
@@ -19295,7 +19295,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Nieuwerkerken?",
@@ -19341,7 +19341,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -19372,7 +19372,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Tessenderlo-Ham?",
@@ -19418,7 +19418,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -19449,7 +19449,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Beringen?",
@@ -19491,7 +19491,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttv4500",
@@ -19526,7 +19526,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Heusden-Zolder?",
@@ -19568,7 +19568,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttv4500",
@@ -19603,7 +19603,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Houthalen-Helchteren?",
@@ -19641,7 +19641,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttv4500",
@@ -19680,7 +19680,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Leopoldsburg?",
@@ -19714,7 +19714,7 @@ const G: Gemeente[] = [
     toestellen: [
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttk650",
@@ -19757,7 +19757,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Hechtel-Eksel?",
@@ -19799,7 +19799,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttk350",
@@ -19834,7 +19834,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Lommel?",
@@ -19911,7 +19911,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Peer?",
@@ -19953,7 +19953,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttv4500",
@@ -19988,7 +19988,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Pelt?",
@@ -20026,7 +20026,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "revolution",
@@ -20065,7 +20065,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Hamont-Achel?",
@@ -20142,7 +20142,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Bocholt?",
@@ -20188,7 +20188,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -20219,7 +20219,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Bree?",
@@ -20261,7 +20261,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttv4500",
@@ -20296,7 +20296,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Oudsbergen?",
@@ -20334,7 +20334,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttk650",
@@ -20373,7 +20373,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in As?",
@@ -20450,7 +20450,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Maaseik?",
@@ -20527,7 +20527,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Kinrooi?",
@@ -20604,7 +20604,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Dilsen-Stokkem?",
@@ -20681,7 +20681,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Maasmechelen?",
@@ -20727,7 +20727,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -20758,7 +20758,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Lanaken?",
@@ -20835,7 +20835,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Sint-Truiden?",
@@ -20912,7 +20912,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Tongeren-Borgloon?",
@@ -20989,7 +20989,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Bilzen-Hoeselt?",
@@ -21066,7 +21066,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Riemst?",
@@ -21143,7 +21143,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Wellen?",
@@ -21220,7 +21220,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Heers?",
@@ -21297,7 +21297,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Gingelom?",
@@ -21374,7 +21374,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Herstappe?",
@@ -21451,7 +21451,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Voeren?",
@@ -21528,7 +21528,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Brussel?",
@@ -21605,7 +21605,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Schaarbeek?",
@@ -21682,7 +21682,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Sint-Joost-ten-Node?",
@@ -21759,7 +21759,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Sint-Gillis?",
@@ -21836,7 +21836,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Elsene?",
@@ -21913,7 +21913,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Etterbeek?",
@@ -21990,7 +21990,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Anderlecht?",
@@ -22067,7 +22067,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Sint-Jans-Molenbeek?",
@@ -22144,7 +22144,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Koekelberg?",
@@ -22221,7 +22221,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Ganshoren?",
@@ -22298,7 +22298,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Jette?",
@@ -22375,7 +22375,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Sint-Agatha-Berchem?",
@@ -22452,7 +22452,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Vorst?",
@@ -22529,7 +22529,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Ukkel?",
@@ -22606,7 +22606,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Watermaal-Bosvoorde?",
@@ -22683,7 +22683,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Oudergem?",
@@ -22760,7 +22760,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Sint-Pieters-Woluwe?",
@@ -22837,7 +22837,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Sint-Lambrechts-Woluwe?",
@@ -22914,7 +22914,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Evere?",
@@ -22989,7 +22989,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Aartselaar?",
@@ -23064,7 +23064,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Mechelen?",
@@ -23100,7 +23100,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttk350",
@@ -23139,7 +23139,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Turnhout?",
@@ -23214,7 +23214,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Lier?",
@@ -23258,7 +23258,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -23289,7 +23289,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Boom?",
@@ -23333,7 +23333,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -23364,7 +23364,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Kontich?",
@@ -23400,7 +23400,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttv4500",
@@ -23439,7 +23439,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Geel?",
@@ -23475,7 +23475,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttk350",
@@ -23514,7 +23514,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Mol?",
@@ -23589,7 +23589,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Herentals?",
@@ -23633,7 +23633,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -23664,7 +23664,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Heist-op-den-Berg?",
@@ -23739,7 +23739,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Brasschaat?",
@@ -23814,7 +23814,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Schoten?",
@@ -23858,7 +23858,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -23889,7 +23889,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Wilrijk?",
@@ -23964,7 +23964,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Edegem?",
@@ -24008,7 +24008,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       }
     ],
     levering: {
@@ -24039,7 +24039,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Duffel?",
@@ -24079,7 +24079,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel vraagt een geschikte 400 V-aansluiting. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische kachel werkt op een gewoon stopcontact. Laat vooraf controleren of de beschikbare voeding past bij het aansluitvermogen."
       },
       {
         key: "ttk350",
@@ -24114,7 +24114,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. Voor de elektrische bouwkachels van 20 en 30 kW is een geschikte 400 V-voeding nodig. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
+        a: "Het aansluitvermogen verschilt per toestel. Controleer de technische fiche en geef door welke aansluiting op uw werf beschikbaar is. De elektrische bouwkachels van 2,5 en 3,3 kW gaan in een gewoon stopcontact, maar de grootste vult met 14,4 A een kring van 16 A bijna helemaal. Laat bij twijfel de beschikbare capaciteit en beveiliging controleren."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Mortsel?",
@@ -24230,7 +24230,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh20",
-        waarom: "**Als het op de werf te koud is om goed te drogen.** Deze elektrische bouwkachel levert 20 kW en vraagt een aansluiting op 400 V (krachtstroom). De warmte versnelt het drogen, het vocht zelf voert de droger af."
+        waarom: "**Als het op de werf te koud is om goed te drogen.** Deze elektrische bouwkachel levert 2,5 kW en werkt op een gewoon stopcontact. De warmte versnelt het drogen, het vocht zelf voert de droger af."
       }
     ],
     levering: {
@@ -24257,7 +24257,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke aansluiting heb ik nodig voor een bouwkachel?",
-        a: "De elektrische bouwkachels van 20 en 30 kW werken op 400 V, dus op krachtstroom. Een standaard stopcontact volstaat daarvoor niet. Laat bij twijfel uw elektricien nakijken of de werfkast het vermogen aankan."
+        a: "De elektrische bouwkachels van 2,5 en 3,3 kW werken op 230 V. Een standaard stopcontact volstaat daarvoor niet. Laat bij twijfel uw elektricien nakijken of de werfkast het vermogen aankan."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Rebecq?",
@@ -24329,7 +24329,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Werkt een bouwdroger op een standaard stopcontact?",
-        a: "Ja, de condensdrogers werken op een standaard stopcontact van 230 V. Zet er wel niet te veel toestellen op dezelfde kring, anders springt de zekering. Alleen de elektrische bouwkachels vragen een aansluiting op 400 V."
+        a: "Ja, de condensdrogers werken op een standaard stopcontact van 230 V. Zet er wel niet te veel toestellen op dezelfde kring, anders springt de zekering. Ook de elektrische bouwkachels werken op een gewoon stopcontact."
       },
       {
         q: "Kan ik zelf afhalen voor een werf in Kasteelbrakel?",
@@ -24644,7 +24644,7 @@ const G: Gemeente[] = [
       kop: "Verbouwen en bouwen in de winter in Genepiën",
       alineas: [
         "Een verbouwde hoeve heeft vaak dikke muren en hoge ruimtes. Dikke muren houden lang vocht vast, en een groot volume vraagt veel droogcapaciteit. Kies daarom een toestel dat bij het volume past en houd de ruimte tijdens het drogen zo goed mogelijk dicht.",
-        "Op een onverwarmde werf in de winter zakt de temperatuur al snel onder de 15 °C waarboven een condensdroger het best werkt. **Een elektrische bouwkachel brengt de temperatuur omhoog**, waarna de droger het vocht afvoert. Die kachel vraagt krachtstroom: kijk vooraf na of er een 400 V-aansluiting op de werf is."
+        "Op een onverwarmde werf in de winter zakt de temperatuur al snel onder de 15 °C waarboven een condensdroger het best werkt. **Een elektrische bouwkachel brengt de temperatuur omhoog**, waarna de droger het vocht afvoert. Die kachel werkt op een gewoon stopcontact; kijk wel na of er een vrije kring is."
       ]
     },
     toestellen: [
@@ -24658,7 +24658,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor een koude werf.** Deze elektrische bouwkachel levert 30 kW en werkt op 400 V (krachtstroom). Zo krijgt u de ruimte warm genoeg om een condensdroger goed te laten werken."
+        waarom: "**Voor een koude werf.** Deze elektrische bouwkachel levert 3,3 kW en werkt op 230 V. Zo krijgt u de ruimte warm genoeg om een condensdroger goed te laten werken."
       },
       {
         key: "ttk350",
@@ -24684,8 +24684,8 @@ const G: Gemeente[] = [
         a: "Een condensdroger verliest onder 15 °C veel rendement. Verwarm de ruimte bij met een elektrische bouwkachel, of kies een adsorptiedroger die ook in de kou vocht opneemt. Houd de ruimte daarbij zo veel mogelijk dicht."
       },
       {
-        q: "Welke aansluiting vraagt de bouwkachel van 30 kW?",
-        a: "Een aansluiting op 400 V, dus krachtstroom. Een standaard stopcontact kan dat vermogen niet leveren. Laat uw elektricien of aannemer nakijken of de werfkast geschikt is voordat we leveren."
+        q: "Welke aansluiting vraagt de bouwkachel van 3,3 kW?",
+        a: "Een gewoon stopcontact van 230 V. Hij trekt wel 14,4 A en vult een kring van 16 A dus bijna helemaal: zet er geen droger of gereedschap bij op hetzelfde circuit."
       },
       {
         q: "Waarom drogen dikke muren zo traag?",
@@ -24693,7 +24693,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Kan ik zelf een toestel afhalen voor een werf in Genepiën?",
-        a: "Ja, op afspraak in Aartselaar, ongeveer een uur rijden per richting. Reserveer vooraf en controleer of de droger in uw wagen past. Een bouwkachel van 30 kW laat u beter leveren."
+        a: "Ja, op afspraak in Aartselaar, ongeveer een uur rijden per richting. Reserveer vooraf en controleer of de droger in uw wagen past. Een bouwkachel van 3,3 kW laat u beter leveren."
       }
     ],
     realisaties: [],
@@ -24832,7 +24832,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke aansluiting heb ik nodig?",
-        a: "De bouwdrogers en ventilatoren werken op een standaard stopcontact van 230 V. Alleen de elektrische bouwkachels van 20 en 30 kW vragen krachtstroom van 400 V. Twijfelt u, laat dan uw elektricien de aansluiting nakijken."
+        a: "De bouwdrogers en ventilatoren werken op een standaard stopcontact van 230 V. Alleen de elektrische bouwkachels van 2,5 en 3,3 kW werken op een gewoon stopcontact. Twijfelt u, laat dan uw elektricien de aansluiting nakijken."
       },
       {
         q: "Kan ik mijn vragen in het Frans stellen?",
@@ -24904,7 +24904,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Heb ik krachtstroom nodig?",
-        a: "Voor de bouwdrogers en ventilatoren niet: die werken op een standaard stopcontact van 230 V. Krachtstroom van 400 V is alleen nodig voor de elektrische bouwkachels. Zet niet te veel toestellen op dezelfde kring."
+        a: "Nee. Alle toestellen werken op een standaard stopcontact van 230 V. Zet er wel niet te veel op dezelfde kring: een droger vraagt 0,75 tot 1,4 kW en de bouwkachel van 3,3 kW vult een kring van 16 A al bijna helemaal."
       },
       {
         q: "Wanneer is de chape droog genoeg om te betegelen of een parket te leggen?",
@@ -24976,7 +24976,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroom hebben de toestellen nodig?",
-        a: "Bouwdrogers en ventilatoren werken op 230 V, dus op een standaard stopcontact. Verdeel meerdere toestellen over verschillende elektrische kringen. Bouwkachels van 20 of 30 kW vragen een krachtstroomaansluiting van 400 V."
+        a: "Bouwdrogers en ventilatoren werken op 230 V, dus op een standaard stopcontact. Verdeel meerdere toestellen over verschillende elektrische kringen. Bouwkachels van 2,5 of 3,3 kW werken op een gewoon stopcontact."
       },
       {
         q: "Hoe weet ik dat het pleisterwerk klaar is om te schilderen?",
@@ -25048,7 +25048,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Werken de bouwdrogers op een standaard stopcontact?",
-        a: "Ja, de condensdrogers en ventilatoren werken op 230 V. Krachtstroom hebt u alleen nodig voor de elektrische bouwkachels van 20 en 30 kW, die op 400 V werken."
+        a: "Ja, de condensdrogers en ventilatoren werken op 230 V. Ook de elektrische bouwkachels van 2,5 en 3,3 kW werken op 230 V."
       },
       {
         q: "Kan ik zelf afhalen als ik in Louvain-la-Neuve woon?",
@@ -25124,7 +25124,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomaansluiting is nodig?",
-        a: "Bouwdrogers en ventilatoren werken op een standaard stopcontact van 230 V. Spreid ze over verschillende kringen als u er meerdere plaatst. De elektrische bouwkachels vragen een 400 V-aansluiting."
+        a: "Bouwdrogers en ventilatoren werken op een standaard stopcontact van 230 V. Spreid ze over verschillende kringen als u er meerdere plaatst. De elektrische bouwkachels werken op een gewoon stopcontact."
       }
     ],
     realisaties: [],
@@ -25196,7 +25196,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomvoorziening heb ik nodig?",
-        a: "Onze drogers en ventilatoren hebben genoeg aan een standaard stopcontact van 230 V. Verdeel ze in een groot pand over meerdere kringen. Voor de elektrische bouwkachels van 20 en 30 kW is een 400 V-aansluiting nodig."
+        a: "Onze drogers en ventilatoren hebben genoeg aan een standaard stopcontact van 230 V. Verdeel ze in een groot pand over meerdere kringen. Voor de elektrische bouwkachels van 2,5 en 3,3 kW is een gewoon stopcontact nodig."
       }
     ],
     realisaties: [],
@@ -25219,13 +25219,13 @@ const G: Gemeente[] = [
       kop: "Bouwdroging voor uw project in Villers-la-Ville",
       alineas: [
         "Villers-la-Ville is bekend om de ruïne van zijn cisterciënzerabdij. Voor een werf in een van de dorpen van de gemeente vermeldt u het volledige adres, en ook of we via een landweg of een smalle oprit moeten.",
-        "In een koud of onverwarmd huis droogt een chape traag. **Onder 15 °C verliest een condensdroger veel rendement**, dus in de winter kan een elektrische bouwkachel de ruimte eerst op temperatuur brengen. Houd daarbij rekening met de 400 V-aansluiting die zo'n kachel vraagt."
+        "In een koud of onverwarmd huis droogt een chape traag. **Onder 15 °C verliest een condensdroger veel rendement**, dus in de winter kan een elektrische bouwkachel de ruimte eerst op temperatuur brengen. Houd er wel rekening mee dat zo'n kachel een vrije kring van 16 A vraagt."
       ]
     },
     toestellen: [
       {
         key: "teddh30",
-        waarom: "**Voor een koude werf in de winter.** Deze elektrische bouwkachel levert 30 kW en werkt op krachtstroom (400 V). Ze verwarmt de ruimte, de bouwdroger haalt het vocht eruit."
+        waarom: "**Voor een koude werf in de winter.** Deze elektrische bouwkachel levert 3,3 kW en werkt op 230 V. Ze verwarmt de ruimte, de bouwdroger haalt het vocht eruit."
       },
       {
         key: "ttk650",
@@ -25242,7 +25242,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Villers-la-Ville",
-      alinea: "**Bij uw droogpakket horen levering, plaatsing en ophaling.** U geeft een leverdatum op bij de reservatie; daarna bellen of mailen we om het levermoment in Villers-la-Ville vast te leggen. De rit vanuit Aartselaar duurt iets meer dan een uur. Laat vooraf weten of er krachtstroom is voor een bouwkachel en hoe de werf bereikbaar is. Na de plaatsing legt de technieker uit hoe u de toestellen opvolgt."
+      alinea: "**Bij uw droogpakket horen levering, plaatsing en ophaling.** U geeft een leverdatum op bij de reservatie; daarna bellen of mailen we om het levermoment in Villers-la-Ville vast te leggen. De rit vanuit Aartselaar duurt iets meer dan een uur. Laat vooraf weten of er al stroom op de werf is en hoe de werf bereikbaar is. Na de plaatsing legt de technieker uit hoe u de toestellen opvolgt."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Villers-la-Ville",
@@ -25255,8 +25255,8 @@ const G: Gemeente[] = [
         a: "Niet altijd, maar in een onverwarmde woning helpt het. Een condensdroger werkt traag onder 15 °C. Een elektrische bouwkachel brengt de ruimte op temperatuur, of we kiezen voor de adsorptiedroger die ook in de kou werkt."
       },
       {
-        q: "Welke aansluiting vraagt de bouwkachel van 30 kW?",
-        a: "Deze kachel werkt op krachtstroom van 400 V. Laat vooraf nakijken of uw werf die aansluiting heeft en of de beveiliging volstaat. De drogers zelf werken op een standaard stopcontact van 230 V."
+        q: "Welke aansluiting vraagt de bouwkachel van 3,3 kW?",
+        a: "Deze kachel werkt op 230 V, net als de drogers. Reken wel op een vrije kring van 16 A: met 14,4 A blijft er weinig over voor ander gereedschap."
       },
       {
         q: "Hoe regel ik een levering in Villers-la-Ville?",
@@ -25291,7 +25291,7 @@ const G: Gemeente[] = [
       kop: "Bouwdroging voor uw project in Chastre",
       alineas: [
         "Chastre is een landelijke gemeente tussen Mont-Saint-Guibert, Walhain en Villers-la-Ville. Bij een nieuwbouw of een vrijstaande woning helpt het als u doorgeeft of de oprit al verhard is en waar we kunnen stoppen. Noteer ook wie ons op de werf ontvangt.",
-        "Op een nieuwbouwwerf is er soms nog geen verwarming. **Onder 15 °C droogt een condensdroger traag**, en dan kan een elektrische bouwkachel van 20 kW de ruimte op temperatuur brengen. Die kachel vraagt wel krachtstroom van 400 V; vraag uw elektricien of de werfkast dat aankan."
+        "Op een nieuwbouwwerf is er soms nog geen verwarming. **Onder 15 °C droogt een condensdroger traag**, en dan kan een elektrische bouwkachel van 2,5 kW de ruimte op temperatuur brengen. Die kachel werkt op een gewoon stopcontact; vraag uw elektricien of de werfkast dat aankan."
       ]
     },
     toestellen: [
@@ -25301,7 +25301,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh20",
-        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische bouwkachel levert 20 kW op 400 V. De warmte helpt het drogen, maar het vocht zelf vangt de bouwdroger op."
+        waarom: "**Voor bijverwarming op een koude werf.** Deze elektrische bouwkachel levert 2,5 kW op 230 V. De warmte helpt het drogen, maar het vocht zelf vangt de bouwdroger op."
       },
       {
         key: "ttk650",
@@ -25314,7 +25314,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Chastre",
-      alinea: "**Levering, plaatsing en ophaling zijn inbegrepen in uw droogpakket.** Na uw reservatie met leverdatum nemen we contact op om het uur van levering in Chastre af te spreken. We rijden er vanuit Aartselaar iets meer dan een uur over. Meld vooraf of de werf al stroom heeft en of er krachtstroom is voor een kachel. De technieker plaatst alles en legt uit hoe u de droger opvolgt."
+      alinea: "**Levering, plaatsing en ophaling zijn inbegrepen in uw droogpakket.** Na uw reservatie met leverdatum nemen we contact op om het uur van levering in Chastre af te spreken. We rijden er vanuit Aartselaar iets meer dan een uur over. Meld vooraf of de werf al stroom heeft en waar het dichtste stopcontact zit. De technieker plaatst alles en legt uit hoe u de droger opvolgt."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Chastre",
@@ -25324,7 +25324,7 @@ const G: Gemeente[] = [
     faq: [
       {
         q: "Kan ik drogen op een werf zonder verwarming?",
-        a: "Ja, maar in de kou werkt een condensdroger traag. Een elektrische bouwkachel brengt de ruimte op temperatuur, op voorwaarde dat er een 400 V-aansluiting is. Bespreek de temperatuur op uw werf bij de aanvraag."
+        a: "Ja, maar in de kou werkt een condensdroger traag. Een elektrische bouwkachel brengt de ruimte op temperatuur, zolang er een vrij stopcontact in de buurt zit. Bespreek de temperatuur op uw werf bij de aanvraag."
       },
       {
         q: "Hoe regel ik een levering in Chastre?",
@@ -25381,7 +25381,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor een koude hoeve of een nieuwbouw zonder verwarming.** Deze bouwkachel levert 30 kW en vraagt een krachtstroomaansluiting van 400 V. Warmte versnelt het drogen, de bouwdroger vangt het vocht op."
+        waarom: "**Voor een koude hoeve of een nieuwbouw zonder verwarming.** Deze bouwkachel levert 3,3 kW en werkt op een gewoon stopcontact. Warmte versnelt het drogen, de bouwdroger vangt het vocht op."
       }
     ],
     levering: {
@@ -25408,7 +25408,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke aansluiting vraagt een bouwkachel?",
-        a: "De elektrische bouwkachels van 20 en 30 kW werken op krachtstroom van 400 V. Laat uw elektricien nakijken of de werf die aansluiting heeft. Voor de bouwdrogers en ventilatoren volstaat een standaard stopcontact."
+        a: "De elektrische bouwkachels van 2,5 en 3,3 kW werken op 230 V. Laat uw elektricien nakijken of de werf die aansluiting heeft. Voor de bouwdrogers en ventilatoren volstaat een standaard stopcontact."
       },
       {
         q: "Lost een bouwdroger opstijgend vocht op?",
@@ -25502,7 +25502,7 @@ const G: Gemeente[] = [
       kop: "Vrijstaande woningen, grote verbouwingen",
       alineas: [
         "Een vrijstaande woning die volledig gerenoveerd wordt, krijgt vaak in één keer **een nieuwe chape over het hele gelijkvloers** en nieuw pleisterwerk op de muren. Dat is veel water in één volume. Een grote droger in het midden en een ventilator die de lucht over de vloer laat bewegen, halen dat sneller weg dan losse toestellen per kamer.",
-        "Wordt er in de winter gewerkt en staat de verwarming nog niet aan, dan koelt een lege woning snel af. Een condensdroger werkt pas goed boven 15 °C. Een elektrische bouwkachel houdt de ruimte op temperatuur, op voorwaarde dat er **een 400 V-aansluiting** op de werf is."
+        "Wordt er in de winter gewerkt en staat de verwarming nog niet aan, dan koelt een lege woning snel af. Een condensdroger werkt pas goed boven 15 °C. Een elektrische bouwkachel houdt de ruimte op temperatuur, zolang er **een vrije kring** op de werf is."
       ]
     },
     toestellen: [
@@ -25520,7 +25520,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor een koude werf in de winter.** Deze elektrische bouwkachel levert 30 kW en heeft krachtstroom nodig (400 V). Vraag uw elektricien vooraf of de aansluiting dat aankan."
+        waarom: "**Voor een koude werf in de winter.** Deze elektrische bouwkachel levert 3,3 kW en werkt op een gewoon stopcontact (230 V). Vraag uw elektricien vooraf of de aansluiting dat aankan."
       }
     ],
     levering: {
@@ -25543,7 +25543,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke aansluiting heb ik nodig voor de bouwkachel?",
-        a: "De kachel van 30 kW werkt op krachtstroom van 400 V, met een passende stekker en zekering. Een standaard stopcontact volstaat niet. Laat uw elektricien vooraf nakijken wat uw werfkast of verdeelbord kan leveren."
+        a: "De kachel van 3,3 kW werkt op 230 V, met een passende stekker en zekering. Een standaard stopcontact volstaat niet. Laat uw elektricien vooraf nakijken wat uw werfkast of verdeelbord kan leveren."
       },
       {
         q: "Wanneer mag de parketvloer op de nieuwe chape?",
@@ -25784,7 +25784,7 @@ const G: Gemeente[] = [
       },
       {
         key: "teddh30",
-        waarom: "**Voor een koude werf in de winter.** Deze bouwkachel geeft 30 kW warmte op krachtstroom (400 V). Kijk vooraf na of uw werfkast die aansluiting heeft."
+        waarom: "**Voor een koude werf in de winter.** Deze bouwkachel geeft 3,3 kW warmte op 230 V. Kijk vooraf na of uw werfkast die aansluiting heeft."
       },
       {
         key: "ttk650",
@@ -25811,11 +25811,11 @@ const G: Gemeente[] = [
       },
       {
         q: "Kan ik de bouwkachel op een standaard stopcontact aansluiten?",
-        a: "Nee. De kachel van 30 kW werkt op krachtstroom van 400 V, net als die van 20 kW. Op veel werven hangt een werfkast met zo'n aansluiting. In een bestaande woning laat u best een elektricien kijken wat mogelijk is."
+        a: "Ja. De kachel van 3,3 kW werkt op 230 V, net als die van 2,5 kW. Houd er wel rekening mee dat hij met 14,4 A een kring van 16 A bijna helemaal vult, dus zet er geen droger bij op hetzelfde circuit."
       },
       {
-        q: "Wat als ik geen krachtstroom heb op de werf?",
-        a: "Dan kiest u voor een adsorptiedroger. Die droogt ook in een koude ruimte, zonder dat u eerst moet verwarmen. Zeg het bij de reservatie, dan stellen we een pakket zonder kachel samen."
+        q: "Wat als er nog geen stroom op de werf is?",
+        a: "Dan kan geen enkel toestel draaien: een werfkast of een voorlopige aansluiting is de eerste stap. Is er wel stroom maar blijft de ruimte koud, dan kiest u voor een adsorptiedroger. Die droogt ook in de kou, zonder dat u eerst moet verwarmen."
       },
       {
         q: "Hoe lang blijft de opstelling staan op een hoevewerf?",
@@ -26108,7 +26108,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk350", waarom: "**Voor een stadswoning rond het kasteel**: 70 liter per dag, voor ruimtes tot ongeveer 400 m³, met de afvoer naar een putje." },
       { key: "radiaal2250", waarom: "Over **een nieuwe chape op volle grond** in Thieu of Ville-sur-Haine: hij blaast laag en gericht over de vloer." },
-      { key: "teddh20", waarom: "Brengt **een gewelfde kelder of een onverwarmd gelijkvloers** eerst op temperatuur. Hij vraagt een aansluiting op 400 V." },
+      { key: "teddh20", waarom: "Brengt **een gewelfde kelder of een onverwarmd gelijkvloers** eerst op temperatuur. Hij werkt op een gewoon stopcontact." },
       { key: "ttk170", waarom: "Voor **één kamer of een badkamer** in een kleinere woning: 50 liter per dag, compact en op een stopcontact van 230 V." },
     ],
     levering: {
@@ -26247,7 +26247,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Is er stroom nodig op de werf voor een bouwdroger?",
-        a: "Ja, een stopcontact van 230 V volstaat voor de drogers en de ventilatoren. Alleen de elektrische bouwkachels vragen een aansluiting op 400 V. Werkt u met een tijdelijke werfkast, vraag dan na of die genoeg vermogen heeft voor alle toestellen samen.",
+        a: "Ja, een stopcontact van 230 V volstaat voor de drogers en de ventilatoren. Ook de elektrische bouwkachels werken op een gewoon stopcontact. Werkt u met een tijdelijke werfkast, vraag dan na of die genoeg vermogen heeft voor alle toestellen samen.",
       },
       {
         q: "Komen jullie ook naar Feluy en Arquennes?",
@@ -26280,7 +26280,7 @@ const G: Gemeente[] = [
       { key: "ttk350", waarom: "**Voor een herenhuis in de kern**: 70 liter per dag per verdieping, voor ruimtes tot ongeveer 400 m³." },
       { key: "ttv4500", waarom: "**Tegen een muur achter hardsteen** blaast hij de vochtige luchtlaag weg, zodat de droger het vocht kan opnemen." },
       { key: "ttk170", waarom: "Voor **een appartement of huurwoning** die snel weer bewoonbaar moet zijn: compact, 50 liter per dag, op een stopcontact van 230 V." },
-      { key: "teddh30", waarom: "Voor **een stal of schuur in Horrues of Naast** die een woning wordt: hij brengt het grote, koude volume eerst op temperatuur (400 V)." },
+      { key: "teddh30", waarom: "Voor **een stal of schuur in Horrues of Naast** die een woning wordt: hij brengt het grote, koude volume eerst op temperatuur (230 V)." },
     ],
     levering: {
       kop: "Leveren in Zinnik: een uur over de ring en de E19",
@@ -26304,7 +26304,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Kan ik een stal tot woning laten drogen in de winter?",
-        a: "Ja, zodra de stal dicht is, met ramen en deuren of een tijdelijke afsluiting. Een grote, koude ruimte is in de winter te koud voor een condensdroger. Een elektrische bouwkachel brengt ze eerst op temperatuur. Die vraagt een aansluiting op 400 V, dus kijk vooraf na of die er is.",
+        a: "Ja, zodra de stal dicht is, met ramen en deuren of een tijdelijke afsluiting. Een grote, koude ruimte is in de winter te koud voor een condensdroger. Een elektrische bouwkachel brengt ze eerst op temperatuur. Die werkt op een gewoon stopcontact; kijk wel na of er een vrije kring is.",
       },
       {
         q: "Hoe lang huur ik een bouwdroger gemiddeld?",
@@ -26449,14 +26449,14 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk650", waarom: "**Voor een verbouwde stal of schuur**: 110 liter per dag, voor een hoog, open volume tot ongeveer 600 m³." },
-      { key: "teddh30", waarom: "**Voor een koude hoeve in de winter**: 30 kW om de ruimte op werktemperatuur te brengen, op krachtstroom van 400 V." },
+      { key: "teddh30", waarom: "**Voor een koude hoeve in de winter**: 3,3 kW om de ruimte op werktemperatuur te brengen, op 230 V." },
       { key: "radiaal2250", waarom: "Over **de nieuwe vloerplaat of chape** in een grote ruimte, waar de lucht vlak boven de vloer anders stilstaat." },
       { key: "ttk350", waarom: "Voor **het woonhuis zelf**, verdieping per verdieping: 70 liter per dag, voor ruimtes tot ongeveer 400 m³." },
     ],
     levering: {
       kop: "Leveren in Estinnes: via de E19 en de E42, dan de landwegen",
       alinea:
-        "De rit duurt ruim een uur, **over de ring, de E19 en de E42**, met het laatste stuk over landwegen. U legt bij de reservatie een leverdatum vast, en we spreken samen een uur af. Hebt u **een hoeve met een binnenkoer of een lange oprit**, zeg dan vooraf waar de technieker kan laden. Moet er een kachel mee, vermeld dan ook waar de aansluiting op 400 V zit.",
+        "De rit duurt ruim een uur, **over de ring, de E19 en de E42**, met het laatste stuk over landwegen. U legt bij de reservatie een leverdatum vast, en we spreken samen een uur af. Hebt u **een hoeve met een binnenkoer of een lange oprit**, zeg dan vooraf waar de technieker kan laden. Moet er een kachel mee, vermeld dan ook waar het dichtste stopcontact zit.",
     },
     afhalen: {
       kop: "Afhalen is vanuit Estinnes geen goede ruil",
@@ -26470,8 +26470,8 @@ const G: Gemeente[] = [
         a: "Dat hangt af van het volume en van hoeveel nat werk er gebeurd is. Een stal met een nieuwe vloerplaat en pleisterwerk vraagt meestal een grote droger, een ventilator over de vloer en in de winter een bouwkachel. Geef de afmetingen en de hoogte door, dan berekenen we vooraf de verdeling.",
       },
       {
-        q: "Heeft mijn hoeve een 400 V-aansluiting nodig voor de kachel?",
-        a: "Ja, de elektrische bouwkachels werken op 400 V. Veel hoeves hebben die aansluiting al, voor landbouwmachines of een werkplaats. Is dat niet zo, dan kan een werfkast van de aannemer helpen. De drogers en ventilatoren werken op een stopcontact van 230 V.",
+        q: "Heeft mijn hoeve krachtstroom nodig voor de kachel?",
+        a: "Nee, de elektrische bouwkachels werken op 230 V. Bij een hoeve telt de maat van de ruimte zwaarder: 3,3 kW krijgt een hele schuur niet warm. Voor zo'n volume zetten we beter een adsorptiedroger in, die ook in de kou werkt.",
       },
       {
         q: "Rijdt de technieker tot in Rouveroy en Croix-lez-Rouveroy?",
@@ -26565,7 +26565,7 @@ const G: Gemeente[] = [
       { key: "radiaal2250", waarom: "**Over de nieuwe chape in een mijnwerkershuis**, waar de vloer het grootste deel van het vocht bevat." },
       { key: "ttk350", waarom: "Voor **een volledige woning in renovatie**: 70 liter per dag, voor ruimtes tot ongeveer 400 m³." },
       { key: "ttk170", waarom: "Voor **de achterkeuken of een nieuwe badkamer** apart: compact, 50 liter per dag, op 230 V." },
-      { key: "teddh20", waarom: "Voor **een leegstaand huis dat in de winter gerenoveerd wordt**: 20 kW om de koude ruimte op temperatuur te brengen, op 400 V." },
+      { key: "teddh20", waarom: "Voor **een leegstaand huis dat in de winter gerenoveerd wordt**: 2,5 kW om de koude ruimte op temperatuur te brengen, op 230 V." },
     ],
     levering: {
       kop: "Leveren in Morlanwelz: over de E19 en de E42",
@@ -26585,7 +26585,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Kan ik een huis drogen dat nog niet bewoond en niet verwarmd is?",
-        a: "Ja. In een leeg, koud huis zetten we in de winter een bouwkachel naast de droger, want onder ongeveer 15 °C droogt een condensdroger nauwelijks. De kachel vraagt een aansluiting op 400 V. Heeft het huis die niet, dan kijken we samen naar een adsorptiedroger.",
+        a: "Ja. In een leeg, koud huis zetten we in de winter een bouwkachel naast de droger, want onder ongeveer 15 °C droogt een condensdroger nauwelijks. De kachel werkt op een gewoon stopcontact. Heeft het huis die niet, dan kijken we samen naar een adsorptiedroger.",
       },
       {
         q: "Waarom komt er na een week nog evenveel water uit de afvoerslang?",
@@ -26621,7 +26621,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk350", waarom: "**Voor het klassieke rijhuis**: één toestel per verdieping, 70 liter per dag voor ruimtes tot ongeveer 400 m³." },
       { key: "ttk650", waarom: "**Voor een loft of hal** in de benedenstad: 110 liter per dag voor ruimtes tot ongeveer 600 m³. Voor een groter volume plaatsen we er meerdere." },
-      { key: "teddh30", waarom: "Brengt een koude hal in de winter eerst op temperatuur, zodat de drogers hun werk kunnen doen. De kachel van 30 kW vraagt een 400 V-aansluiting." },
+      { key: "teddh30", waarom: "Brengt een koude hal in de winter eerst op temperatuur, zodat de drogers hun werk kunnen doen. De kachel van 3,3 kW werkt op een gewoon stopcontact." },
       { key: "ttv4500", waarom: "Duwt in een smal, diep rijhuis de lucht van de voorkamer naar de achterbouw, waar een droger alleen nauwelijks bij komt." },
     ],
     levering: {
@@ -26736,7 +26736,7 @@ const G: Gemeente[] = [
       { key: "ttk170", waarom: "**Voor een kleine mijnwerkerswoning**: compact, 50 liter per dag en geschikt voor ruimtes tot ongeveer 250 m³." },
       { key: "radiaal2250", waarom: "**Over een nieuwe chape**: de radiaalventilator blaast 2 250 m³ per uur laag en gericht over de vloer, waar het meeste water zit." },
       { key: "ttk350", waarom: "Voor een nieuwbouwwoning of een ruimere verdieping: 70 liter per dag, voor ruimtes tot ongeveer 400 m³." },
-      { key: "teddh20", waarom: "Verwarmt een onverwarmde garage of aanbouw in de winter, zodat de droger beter werkt. Deze kachel van 20 kW vraagt een 400 V-aansluiting." },
+      { key: "teddh20", waarom: "Verwarmt een onverwarmde garage of aanbouw in de winter, zodat de droger beter werkt. Deze kachel van 2,5 kW werkt op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Courcelles: via Nijvel en de A54",
@@ -26793,7 +26793,7 @@ const G: Gemeente[] = [
       { key: "ttk650", waarom: "**Voor een verbouwde schuur of hoeve**: 110 liter per dag voor ruimtes tot ongeveer 600 m³." },
       { key: "radiaal2250", waarom: "Blaast laag en gericht over een grote nieuwe vloerplaat, zodat de chape in het midden niet achterblijft." },
       { key: "ttk350", waarom: "**Voor een woning in de mijndorpen**: één per verdieping, 70 liter per dag voor ruimtes tot ongeveer 400 m³." },
-      { key: "teddh30", waarom: "Warmt een koude schuur in de winter eerst op. Deze kachel van 30 kW vraagt krachtstroom (400 V), die op een hoeve vaak al aanwezig is." },
+      { key: "teddh30", waarom: "Warmt een koude schuur in de winter eerst op. Deze kachel van 3,3 kW werkt op een gewoon stopcontact, dat op een hoeve altijd wel te vinden is." },
     ],
     levering: {
       kop: "Leveren in Fleurus, ook op het platteland",
@@ -26907,7 +26907,7 @@ const G: Gemeente[] = [
       { key: "ttk350", waarom: "**Voor de vrijstaande woning op de helling**: 70 liter per dag en een bereik tot ongeveer 400 m³, één toestel per verdieping." },
       { key: "revolution", waarom: "**Voor een kelder dicht bij de Samber**: deze adsorptiedroger blijft vocht opnemen bij temperaturen waarop een condensdroger weinig meer doet." },
       { key: "radiaal2250", waarom: "Voor een nieuwe chape, die in een woning vaak als laatste droog is. De radiaalventilator blaast de lucht laag over de vloer." },
-      { key: "teddh20", waarom: "Warmt een koude kelder of garage in de winter eerst op. Deze kachel van 20 kW werkt op 400 V; vraag na of die aansluiting er is." },
+      { key: "teddh20", waarom: "Warmt een koude kelder of garage in de winter eerst op. Deze kachel van 2,5 kW werkt op 230 V; vraag na of die aansluiting er is." },
     ],
     levering: {
       kop: "Leveren in Aiseau-Presles: voorbij Charleroi, richting Namen",
@@ -26962,7 +26962,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk350", waarom: "**Voor een volledig gerenoveerd mijnwerkershuis**: 70 liter per dag voor volumes tot 400 m³, genoeg voor een gelijkvloers met nieuwe chape en vers pleisterwerk." },
-      { key: "teddh20", waarom: "Een kelder met een stenen vloer blijft in de winter koud. **Deze elektrische kachel van 20 kW** warmt hem op, zodat de droger beter werkt. Ze vraagt een aansluiting op 400 V." },
+      { key: "teddh20", waarom: "Een kelder met een stenen vloer blijft in de winter koud. **Deze elektrische kachel van 2,5 kW** warmt hem op, zodat de droger beter werkt. Ze werkt op een gewoon stopcontact." },
       { key: "ttk170", waarom: "Voor een nieuwe badkamer of een achterbouw: een compacte droger van 50 liter per dag die maar 0,75 kW verbruikt." },
       { key: "ttv4500", waarom: "In een smalle, diepe woning blijft vochtige lucht achteraan hangen. Deze ventilator brengt ze in beweging, **van de voorkamer tot de keuken**." },
     ],
@@ -27020,7 +27020,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk350", waarom: "**Voor een gevelmuur die droog moet voor de isolatie**: 70 liter per dag, in een gesloten gelijkvloers met de deuren dicht." },
       { key: "radiaal2250", waarom: "Blaast gericht tegen een muur of over een keldervloer, **waar de lucht anders stilstaat** en het drogen vertraagt." },
-      { key: "teddh30", waarom: "Een kelder in volle baksteen blijft in de winter koud. **De elektrische kachel van 30 kW** brengt hem op een temperatuur waarbij een droger rendeert. Ze werkt op krachtstroom (400 V)." },
+      { key: "teddh30", waarom: "Een kelder in volle baksteen blijft in de winter koud. **De elektrische kachel van 3,3 kW** brengt hem op een temperatuur waarbij een droger rendeert. Ze werkt op 230 V." },
       { key: "ttk170", waarom: "Voor één gerenoveerde kamer op de verdieping van een herenhuis: compact genoeg voor een smalle trap en zuinig met 0,75 kW." },
     ],
     levering: {
@@ -27135,7 +27135,7 @@ const G: Gemeente[] = [
       { key: "ttk650", waarom: "**Voor een schuur of stal die woning wordt**: 110 liter per dag voor een groot, hoog volume met een nieuwe vloerplaat." },
       { key: "ttv4500", waarom: "In een open hoeveruimte blijft de lucht tussen de hoge muren hangen. Deze ventilator **zet ze in beweging**, zodat de drogers overal vocht vinden." },
       { key: "ttk350", waarom: "Voor een nieuwe woning aan de dorpsrand: 70 liter per dag, genoeg voor een gelijkvloers met chape en pleisterwerk." },
-      { key: "teddh30", waarom: "Een onverwarmde schuur is in de winter te koud om goed te drogen. **De bouwkachel van 30 kW** brengt de temperatuur op peil; reken op een aansluiting van 400 V." },
+      { key: "teddh30", waarom: "Een onverwarmde schuur is in de winter te koud om goed te drogen. **De bouwkachel van 3,3 kW** brengt de temperatuur op peil; reken op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Les Bons Villers: vlak bij de A54",
@@ -27249,7 +27249,7 @@ const G: Gemeente[] = [
       { key: "ttk350", waarom: "**Voor een woning bij het kanaal in renovatie**: 70 liter per dag voor chape, pleister en een vochtige keldermuur samen." },
       { key: "ttk650", waarom: "Voor een nieuwbouwwoning op het plateau met vloerverwarming: **110 liter per dag**, zodat de parketlegger op tijd kan beginnen." },
       { key: "radiaal2250", waarom: "Blaast droge lucht gericht over een nieuwe chape of langs een keldermuur, **waar het vocht het langst blijft zitten**." },
-      { key: "teddh20", waarom: "Voor een kelder of garage die in de winter koud blijft: **20 kW** brengt de ruimte op een temperatuur waarbij de droger rendeert. Nodig is een aansluiting op 400 V." },
+      { key: "teddh20", waarom: "Voor een kelder of garage die in de winter koud blijft: **2,5 kW** brengt de ruimte op een temperatuur waarbij de droger rendeert. Een gewoon stopcontact volstaat." },
     ],
     levering: {
       kop: "Leveren in Pont-à-Celles: aan de A54",
@@ -27420,7 +27420,7 @@ const G: Gemeente[] = [
       { key: "ttk350", waarom: "**Voor een nieuwbouwwoning met verse chape**: 70 liter per dag, voor ruimtes tot ongeveer 400 m³, met een afvoerslang naar een putje of de douche." },
       { key: "radiaal2250", waarom: "Blaast 2 250 m³ lucht per uur laag over **een nieuwe chape**, zodat de vloer gelijkmatiger droogt en niet alleen de bovenlaag." },
       { key: "ttk650", waarom: "Voor de verbouwde stal of schuur van een hoeve: een groot, open volume vraagt een droger van 110 liter per dag." },
-      { key: "teddh30", waarom: "Voor een winterwerf in een hoeve zonder verwarming. Onder 15 °C verliest een condensdroger rendement; deze kachel van 30 kW op krachtstroom (400 V) warmt de ruimte op." },
+      { key: "teddh30", waarom: "Voor een winterwerf in een hoeve zonder verwarming. Onder 15 °C verliest een condensdroger rendement; deze kachel van 3,3 kW op 230 V warmt de ruimte op." },
     ],
     levering: {
       kop: "Leveren in Jurbeke: vlak bij de snelweg",
@@ -27475,7 +27475,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk650", waarom: "**Voor een hoeve of schuur met een groot open volume**: 110 liter per dag, voor ruimtes tot ongeveer 600 m³." },
-      { key: "teddh30", waarom: "**Voor een winterwerf in een onverwarmd dorpshuis**: 30 kW op krachtstroom (400 V). Zonder warmte zakt het rendement van een condensdroger." },
+      { key: "teddh30", waarom: "**Voor een winterwerf in een onverwarmd dorpshuis**: 3,3 kW op 230 V. Zonder warmte zakt het rendement van een condensdroger." },
       { key: "ttk350", waarom: "Voor een woning van gemiddelde grootte of een nieuwbouw aan de dorpsrand: 70 liter per dag, tot ongeveer 400 m³." },
       { key: "ttv4500", waarom: "Langs een dikke muur van natuur- en baksteen ververst hij de lucht aan het oppervlak, zodat die muur gelijkmatiger droogt." },
     ],
@@ -27497,7 +27497,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Heeft een hoeve op het platteland genoeg stroom voor meerdere drogers?",
-        a: "Meestal wel, maar dat hangt af van de installatie. Een droger vraagt 0,75 tot 1,4 kW, een bouwkachel van 20 of 30 kW heeft krachtstroom van 400 V nodig. Verdeel de drogers over verschillende kringen en meld bij de reservatie of u op een werfkast werkt.",
+        a: "Meestal wel, maar dat hangt af van de installatie. Een droger vraagt 0,75 tot 1,4 kW, een bouwkachel van 2,5 of 3,3 kW werkt op een gewoon stopcontact. Verdeel de drogers over verschillende kringen en meld bij de reservatie of u op een werfkast werkt.",
       },
       {
         q: "Kunnen jullie tot op het erf rijden?",
@@ -27704,7 +27704,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk650", waarom: "**Voor een omgebouwde schuur of stal**: veel volume onder een hoog dak vraagt 110 liter per dag, voor ruimtes tot ongeveer 600 m³." },
       { key: "ttk350", waarom: "**Voor een dorpshuis in renovatie**: 70 liter per dag, tot ongeveer 400 m³, met de afvoer naar een putje." },
-      { key: "teddh30", waarom: "Voor een verbouwing in de winter, in een hoeve zonder werkende verwarming: deze kachel van 30 kW op 400 V brengt de ruimte op een temperatuur waarbij een droger goed werkt." },
+      { key: "teddh30", waarom: "Voor een verbouwing in de winter, in een hoeve zonder werkende verwarming: deze kachel van 3,3 kW op 230 V brengt de ruimte op een temperatuur waarbij een droger goed werkt." },
       { key: "radiaal2250", waarom: "Over **een nieuwe vloer op volle grond** in een verbouwd bijgebouw: hij blaast gericht langs de chape." },
     ],
     levering: {
@@ -27819,7 +27819,7 @@ const G: Gemeente[] = [
       { key: "ttk170", waarom: "**Voor de verdiepingen van een smalle arbeiderswoning**: 50 liter per dag bij een verbruik van 0,75 kW, en compact genoeg voor een smalle deur en een steile trap." },
       { key: "ttk350", waarom: "Voor het gelijkvloers na een volledige renovatie: 70 liter per dag voor ruimtes tot 400 m³, met de afvoerslang naar een putje." },
       { key: "ttv4500", waarom: "**Voor de muur aan de kant van de helling**, die het langst nat blijft: de ventilator van 4 500 m³/u houdt de lucht langs het oppervlak in beweging." },
-      { key: "teddh20", waarom: "Voor een kelder die half in de grond zit en in de winter koud blijft. Deze bouwkachel van 20 kW vraagt een aansluiting op 400 V (krachtstroom)." },
+      { key: "teddh20", waarom: "Voor een kelder die half in de grond zit en in de winter koud blijft. Deze bouwkachel van 2,5 kW werkt op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Colfontaine: tot op de heuvels ten westen van Bergen",
@@ -27876,7 +27876,7 @@ const G: Gemeente[] = [
       { key: "ttk650", waarom: "**Voor een hoeve of een verbouwde schuur** met een groot, open volume: 110 liter per dag voor ruimtes tot 600 m³." },
       { key: "ttk350", waarom: "Voor een gerenoveerd rijhuis in de oude mijnwijken: 70 liter per dag, voldoende voor een gelijkvloers met een verse chape." },
       { key: "radiaal2250", waarom: "**Voor een nieuwe chape in een lange ruimte**: de radiaalventilator blaast laag over de vloer, zodat ook de hoeken gelijkmatig drogen." },
-      { key: "teddh30", waarom: "Voor een onverwarmde schuur of stal in de winter: 30 kW op 400 V brengt een groot volume op temperatuur, zodat de droger weer vocht uit de lucht haalt." },
+      { key: "teddh30", waarom: "Voor een onverwarmde schuur of stal in de winter: 3,3 kW op 230 V brengt een groot volume op temperatuur, zodat de droger weer vocht uit de lucht haalt." },
     ],
     levering: {
       kop: "Leveren in Dour, vlak bij de Franse grens",
@@ -27932,7 +27932,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk350", waarom: "**Voor een nieuwe chape op het gelijkvloers**: 70 liter per dag voor ruimtes tot 400 m³, met de afvoerslang naar een putje of gootsteen." },
       { key: "radiaal2250", waarom: "Blaast droge lucht gericht over de vloer. In de Haine-vallei zit het meeste vocht daar, en het blijft er ook het langst." },
-      { key: "teddh20", waarom: "**Voor een koude ruimte zonder verwarming**: 20 kW op 400 V brengt de ruimte boven 15 °C, de temperatuur die een condensdroger nodig heeft." },
+      { key: "teddh20", waarom: "**Voor een koude ruimte zonder verwarming**: 2,5 kW op 230 V brengt de ruimte boven 15 °C, de temperatuur die een condensdroger nodig heeft." },
       { key: "revolution", waarom: "Zit er water onder een zwevende vloer of achter een voorzetwand? Deze adsorptiedroger blaast via slangen droge lucht in de holte." },
     ],
     levering: {
@@ -27957,7 +27957,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Werkt een droger in een onverwarmd huis in de winter?",
-        a: "Minder goed. Onder ongeveer 15 °C haalt een condensdroger veel minder water uit de lucht. In een lege, koude woning zetten we er daarom een elektrische bouwkachel bij. Die vraagt wel een aansluiting op 400 V.",
+        a: "Minder goed. Onder ongeveer 15 °C haalt een condensdroger veel minder water uit de lucht. In een lege, koude woning zetten we er daarom een elektrische bouwkachel bij. Die werkt op een gewoon stopcontact.",
       },
       {
         q: "Mag ik de toestellen zelf verplaatsen naar een andere kamer?",
@@ -28104,7 +28104,7 @@ const G: Gemeente[] = [
       { key: "revolution", waarom: "**Voor een kelder in de natte laagte bij Harchies**: de adsorptiedroger werkt ook in een koude ruimte en droogt via slangen tot waar het vocht zit." },
       { key: "ttk350", waarom: "Voor een gerenoveerde arbeiderswoning in Bernissart of Blaton: 70 liter per dag, voor ruimtes tot 400 m³." },
       { key: "radiaal2250", waarom: "**Over een vloer die op natte grond ligt**: de radiaalventilator blaast gericht tot in de hoeken, waar het vocht het langst blijft hangen." },
-      { key: "teddh20", waarom: "Voor een onverwarmde woning in de winter: deze kachel van 20 kW op 400 V brengt de ruimte boven 15 °C, zodat de condensdroger rendeert." },
+      { key: "teddh20", waarom: "Voor een onverwarmde woning in de winter: deze kachel van 2,5 kW op 230 V brengt de ruimte boven 15 °C, zodat de condensdroger rendeert." },
     ],
     levering: {
       kop: "Leveren in Bernissart: via de E19 voorbij Bergen",
@@ -28217,7 +28217,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk350", waarom: "**Het werkpaard voor een dorpshuis in renovatie**: 70 liter per dag, één toestel per verdieping." },
       { key: "ttv4500", waarom: "Tegen een dikke bakstenen gevelmuur houdt deze ventilator de lucht in beweging, zodat de droger het vocht kan opnemen." },
-      { key: "teddh30", waarom: "**Voor een onverwarmde woning in de winter**: deze kachel van 30 kW op 400 V brengt de ruimte boven 15 °C, waar een condensdroger goed werkt." },
+      { key: "teddh30", waarom: "**Voor een onverwarmde woning in de winter**: deze kachel van 3,3 kW op 230 V brengt de ruimte boven 15 °C, waar een condensdroger goed werkt." },
       { key: "ttk170", waarom: "Voor één kamer of een badkamer die apart vernieuwd wordt: compact, 50 liter per dag." },
     ],
     levering: {
@@ -28241,8 +28241,8 @@ const G: Gemeente[] = [
         a: "In een oud dorpshuis zonder vochtkering trekt water uit de grond in de muur op. Een droger haalt het bouwvocht uit de nieuwe pleister, maar de rand onderaan blijft zolang er geen injectie of andere kering is. De vochtmeting bij de levering toont het verschil.",
       },
       {
-        q: "Heb ik een 400 V-aansluiting nodig voor de kachel?",
-        a: "Voor de elektrische bouwkachel wel, want die werkt op krachtstroom. De drogers en ventilatoren werken op een standaard stopcontact. Is er in de woning geen krachtstroom, meld dat dan bij de reservatie, zodat we samen een oplossing zoeken.",
+        q: "Heb ik krachtstroom nodig voor de kachel?",
+        a: "Nee. Al onze toestellen werken op 230 V, de bouwkachels inbegrepen. Let wel op de kring: de kachel van 3,3 kW trekt 14,4 A en vult een kring van 16 A dus bijna helemaal. Zet hem niet samen met een droger op hetzelfde circuit.",
       },
       {
         q: "Hoe lang blijven de toestellen in een gerenoveerd dorpshuis staan?",
@@ -28275,7 +28275,7 @@ const G: Gemeente[] = [
       { key: "radiaal2250", waarom: "**Voor de nieuwe chape in een woning in de vallei**: hij blaast laag over de vloer en haalt het water er gelijkmatig uit." },
       { key: "ttk350", waarom: "Voor het woonhuis van een hoeve, één per verdieping: 70 liter per dag." },
       { key: "ttk650", waarom: "Voor de stal of schuur die als laatste aan de beurt komt: 110 liter per dag in een groot volume." },
-      { key: "teddh20", waarom: "**Voor een koud gelijkvloers in de winter**: deze kachel van 20 kW op 400 V warmt de ruimte eerst op." },
+      { key: "teddh20", waarom: "**Voor een koud gelijkvloers in de winter**: deze kachel van 2,5 kW op 230 V warmt de ruimte eerst op." },
     ],
     levering: {
       kop: "Leveren in Brugelette: over de A8 via Aat",
@@ -28331,7 +28331,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk350", waarom: "**Voor een huurwoning die snel klaar moet**: één toestel per verdieping, 70 liter per dag, op een standaard stopcontact." },
       { key: "ttv4500", waarom: "Voor vers pleisterwerk dat geschilderd moet worden: hij houdt de lucht langs de wand in beweging." },
-      { key: "teddh30", waarom: "**Voor een koude boerderij in de winter**: 30 kW op 400 V om een groot volume op temperatuur te brengen." },
+      { key: "teddh30", waarom: "**Voor een koude boerderij in de winter**: 3,3 kW op 230 V om een groot volume op temperatuur te brengen." },
       { key: "ttk650", waarom: "Voor een volledig verbouwde boerderij met open ruimtes: 110 liter per dag, tot ongeveer 600 m³." },
     ],
     levering: {
@@ -28444,7 +28444,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk350", waarom: "**Voor een hoeve die woning wordt**, per bouwdeel: 70 liter per dag in ruimtes tot ongeveer 400 m³." },
-      { key: "teddh20", waarom: "In een koude hoeve brengt deze kachel van 20 kW op 400 V de ruimte op temperatuur voor de droger." },
+      { key: "teddh20", waarom: "In een koude hoeve brengt deze kachel van 2,5 kW op 230 V de ruimte op temperatuur voor de droger." },
       { key: "revolution", waarom: "**Voor een vochtige kelder of berging tegen de helling**: deze adsorptiedroger werkt ook bij lage temperatuur." },
       { key: "ttv4500", waarom: "Tegen een dikke muur met nieuwe kalkpleister houdt hij de lucht in beweging, zodat het vocht er gelijkmatig uit komt." },
     ],
@@ -28503,7 +28503,7 @@ const G: Gemeente[] = [
       { key: "ttk650", waarom: "**Voor de schuur die bij de woning getrokken wordt**: 110 liter per dag, tot ongeveer 600 m³." },
       { key: "radiaal2250", waarom: "Voor de nieuwe vloerplaat in die schuur: hij blaast laag en breed over de chape, waar het meeste water zit." },
       { key: "ttk350", waarom: "Voor het woonhuis of een dorpshuis in renovatie: 70 liter per dag, één per verdieping." },
-      { key: "teddh30", waarom: "**Voor een grote, koude ruimte in de winter**: 30 kW op 400 V om de temperatuur op te trekken tot de droger goed werkt." },
+      { key: "teddh30", waarom: "**Voor een grote, koude ruimte in de winter**: 3,3 kW op 230 V om de temperatuur op te trekken tot de droger goed werkt." },
     ],
     levering: {
       kop: "Leveren in Frasnes-lez-Anvaing: langs de A8",
@@ -28617,7 +28617,7 @@ const G: Gemeente[] = [
       { key: "radiaal2250", waarom: "**Voor de nieuwe chape in een dorpswoning bij de Sille**: hij haalt de natte luchtlaag van de vloer weg." },
       { key: "ttk350", waarom: "Voor de woning zelf, één per verdieping: 70 liter per dag in ruimtes tot ongeveer 400 m³." },
       { key: "ttk650", waarom: "**Voor een hoeveschuur in verbouwing**: 110 liter per dag in een groot, hoog volume." },
-      { key: "teddh20", waarom: "Voor een koude ruimte in de winter: 20 kW op 400 V, zodat de droger boven 15 °C werkt." },
+      { key: "teddh20", waarom: "Voor een koude ruimte in de winter: 2,5 kW op 230 V, zodat de droger boven 15 °C werkt." },
     ],
     levering: {
       kop: "Leveren in Opzullik: over de ring en de A8",
@@ -28672,7 +28672,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk350", waarom: "**Voor een oude woning in renovatie**: één toestel per verdieping, 70 liter per dag." },
-      { key: "teddh20", waarom: "Voor een onverwarmd huis in de winter: deze kachel van 20 kW op 400 V brengt de ruimte op werktemperatuur." },
+      { key: "teddh20", waarom: "Voor een onverwarmd huis in de winter: deze kachel van 2,5 kW op 230 V brengt de ruimte op werktemperatuur." },
       { key: "revolution", waarom: "**Voor de kelder of berging aan de bergzijde**, die het hele jaar koud en vochtig blijft." },
       { key: "ttk170", waarom: "Voor een kamer of badkamer die apart wordt aangepakt: compact, voor ruimtes tot ongeveer 250 m³." },
     ],
@@ -28786,7 +28786,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk350", waarom: "**Voor een arbeiderswoning die volledig opnieuw gepleisterd wordt**: 70 liter per dag, één toestel per verdieping, met de deuren van de droogzone dicht." },
-      { key: "teddh20", waarom: "Verwarmt **een koud gelijkvloers op de lage grond langs de Schelde**, zodat de droger ernaast rendement haalt. Deze kachel van 20 kW vraagt een aansluiting op 400 V." },
+      { key: "teddh20", waarom: "Verwarmt **een koud gelijkvloers op de lage grond langs de Schelde**, zodat de droger ernaast rendement haalt. Deze kachel van 2,5 kW werkt op een gewoon stopcontact." },
       { key: "radiaal2250", waarom: "Blaast gericht over **een nieuwe chape** in een smalle woning, waar de lucht anders stil boven de vloer blijft hangen." },
       { key: "ttk650", waarom: "Voor **een verbouwde hoeve of schuur** met een groot volume: 110 liter per dag voor ruimtes tot ongeveer 600 m³." },
     ],
@@ -28808,7 +28808,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Mijn gelijkvloers ligt vlak bij de Schelde. Moet ik er een kachel bij nemen?",
-        a: "In de winter meestal wel. Lage grond bij het water houdt een woning koud, en onder 15 °C verliest een condensdroger een groot deel van zijn rendement. Een kachel brengt de ruimte eerst op temperatuur. Ze werkt op krachtstroom (400 V), dus ga na of uw woning of werf die aansluiting heeft.",
+        a: "In de winter meestal wel. Lage grond bij het water houdt een woning koud, en onder 15 °C verliest een condensdroger een groot deel van zijn rendement. Een kachel brengt de ruimte eerst op temperatuur. Ze werkt op 230 V; zorg wel voor een vrije kring.",
       },
       {
         q: "Hoe lang duurt het drogen van een kalkstenen muur?",
@@ -28844,7 +28844,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk650", waarom: "**Voor een omgebouwde stal of schuur**: 110 liter per dag voor ruimtes tot ongeveer 600 m³, ook met een hoog plafond en een nieuwe vloerplaat." },
       { key: "ttv4500", waarom: "Houdt de lucht in beweging in **een lange schuur met hoge muren**, zodat de droge lucht ook de hoeken bereikt." },
-      { key: "teddh30", waarom: "Verwarmt **een onverwarmde hoeve in de winter**, zodat de condensdroger zijn werk kan doen. Deze kachel van 30 kW werkt op krachtstroom (400 V)." },
+      { key: "teddh30", waarom: "Verwarmt **een onverwarmde hoeve in de winter**, zodat de condensdroger zijn werk kan doen. Deze kachel van 3,3 kW werkt op 230 V." },
       { key: "ttk170", waarom: "Voor **een badkamer of één slaapkamer** in een dorpswoning: compact, 50 liter per dag en aan te sluiten op een stopcontact." },
     ],
     levering: {
@@ -28959,7 +28959,7 @@ const G: Gemeente[] = [
       { key: "revolution", waarom: "**Na water in een kelder of onder een vloer**: blaast via slangen droge lucht in holtes en blijft ook in een koude kelder werken." },
       { key: "ttk350", waarom: "Voor **een dorpswoning die opnieuw gepleisterd wordt**: 70 liter per dag voor ruimtes tot ongeveer 400 m³, één toestel per verdieping." },
       { key: "ttv4500", waarom: "Zet de lucht in beweging langs **natte muren**, waar ze anders als een koude, vochtige laag blijft hangen." },
-      { key: "teddh20", waarom: "Verwarmt **een koude kelder of een koud gelijkvloers** in de winter, zodat de droger ernaast genoeg water uit de lucht haalt. Werkt op 400 V." },
+      { key: "teddh20", waarom: "Verwarmt **een koude kelder of een koud gelijkvloers** in de winter, zodat de droger ernaast genoeg water uit de lucht haalt. Werkt op 230 V." },
     ],
     levering: {
       kop: "Leveren in Pecq: via Kortrijk naar de Schelde",
@@ -29071,7 +29071,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk350", waarom: "**Voor een burgerhuis dat volledig vernieuwd wordt**: 70 liter per dag per verdieping, met een hygrostaat die op een streefwaarde ingesteld wordt." },
-      { key: "teddh30", waarom: "**Voor een koud gelijkvloers in de natte vlakte**: deze kachel van 30 kW brengt de ruimte op temperatuur, zodat de droger rendement haalt. Vraagt een aansluiting op 400 V." },
+      { key: "teddh30", waarom: "**Voor een koud gelijkvloers in de natte vlakte**: deze kachel van 3,3 kW brengt de ruimte op temperatuur, zodat de droger rendement haalt. Werkt op een gewoon stopcontact." },
       { key: "ttv4500", waarom: "Blaast langs **de vochtige muren van een woning met kelder**, zodat de luchtlaag tegen het oppervlak niet verzadigd blijft." },
       { key: "ttk170", waarom: "Voor **een gerenoveerde badkamer of zolderkamer**: 50 liter per dag en compact genoeg voor de smalle trap van een rijwoning." },
     ],
@@ -29130,7 +29130,7 @@ const G: Gemeente[] = [
       { key: "ttk170", waarom: "**Voor een smalle rijwoning in Herseeuw of het centrum**: compact genoeg voor een steile trap en geschikt voor een slaapkamer met vers pleisterwerk. Hij haalt tot 50 liter per dag uit de lucht." },
       { key: "ttk650", waarom: "**Voor een omgebouwd textielpand** met een hoog plafond: 110 liter per dag en geschikt tot ongeveer 600 m³, waar een kleiner toestel tekortschiet." },
       { key: "radiaal2250", waarom: "Blaast gericht over een **nieuwe betonvloer in een loft of hal**, zodat de lucht aan het oppervlak niet verzadigd blijft." },
-      { key: "teddh30", waarom: "Voor een **koude kelder of hal in de winter**: een condensdroger werkt pas goed boven ongeveer 15 °C. De kachel van 30 kW vraagt een krachtstroomaansluiting van 400 V." },
+      { key: "teddh30", waarom: "Voor een **koude kelder of hal in de winter**: een condensdroger werkt pas goed boven ongeveer 15 °C. De kachel van 3,3 kW werkt op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Moeskroen: via de E17 en Kortrijk",
@@ -29186,7 +29186,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "revolution", waarom: "**Voor een koele kelder langs de Leie**: een adsorptiedroger blijft werken bij temperaturen waarbij een condensdroger nauwelijks nog vocht opvangt." },
       { key: "ttk350", waarom: "Voor een gerenoveerde woning in Komen of Waasten: 70 liter per dag en geschikt tot ongeveer 400 m³, met de afvoer naar een putje." },
-      { key: "teddh30", waarom: "**Voor een verbouwde hoeve richting Ploegsteert**: dikke muren in een onverwarmde ruimte drogen pas vlot als de temperatuur stijgt. Reken op een aansluiting van 400 V." },
+      { key: "teddh30", waarom: "**Voor een verbouwde hoeve richting Ploegsteert**: dikke muren in een onverwarmde ruimte drogen pas vlot als de temperatuur stijgt. Reken op een gewoon stopcontact." },
       { key: "ttv4500", waarom: "Houdt de lucht in beweging in een **lang gelijkvloers of een omgebouwde stal**, zodat er geen vochtige hoeken achterblijven. Hij verplaatst 4 500 m³ lucht per uur." },
     ],
     levering: {
@@ -29299,7 +29299,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk650", waarom: "**Voor een hoeve die volledig verbouwd wordt**: 110 liter per dag en geschikt tot ongeveer 600 m³, ook voor een schuur die woonruimte wordt." },
-      { key: "teddh30", waarom: "Een **oude hoeve is in de winter koud** binnen. Met de kachel erbij blijft de droger boven de temperatuur waarbij hij goed werkt. Er is wel krachtstroom van 400 V nodig." },
+      { key: "teddh30", waarom: "Een **oude hoeve is in de winter koud** binnen. Met de kachel erbij blijft de droger boven de temperatuur waarbij hij goed werkt. Er is wel een vrij stopcontact nodig." },
       { key: "ttv4500", waarom: "Tegen een **dikke muur die half in de helling zit**: de ventilator ververst de vochtige lucht aan het oppervlak, zodat de muur gelijkmatiger droogt." },
       { key: "ttk170", waarom: "Voor een vakantiehuis of een kamer met nieuw pleisterwerk: compact en makkelijk naar de verdieping te dragen." },
     ],
@@ -29415,7 +29415,7 @@ const G: Gemeente[] = [
       { key: "ttk350", waarom: "**Voor een woning in de bovenstad die u verdieping per verdieping renoveert**: 70 liter per dag, voor ruimtes tot ongeveer 400 m³." },
       { key: "revolution", waarom: "Voor **een kelder tegen de rots**: deze adsorptiedroger blijft ook in een koude ruimte vocht uit de lucht halen." },
       { key: "ttv4500", waarom: "Blaast 4 500 m³ lucht per uur langs een dikke stenen muur aan de kade, zodat de vochtige lucht niet tegen de wand blijft hangen." },
-      { key: "teddh20", waarom: "Warmt een onverwarmd gelijkvloers aan het water eerst op tot boven 15 °C, want pas dan werkt een condensdroger goed. Sluit hem aan op 400 V." },
+      { key: "teddh20", waarom: "Warmt een onverwarmd gelijkvloers aan het water eerst op tot boven 15 °C, want pas dan werkt een condensdroger goed. Sluit hem aan op 230 V." },
     ],
     levering: {
       kop: "Leveren in Thuin: via Brussel en Charleroi",
@@ -29529,7 +29529,7 @@ const G: Gemeente[] = [
       { key: "ttk350", waarom: "**Voor een dorpshuis dat u per verdieping opknapt**: 70 liter per dag, voor ruimtes tot ongeveer 400 m³." },
       { key: "revolution", waarom: "Voor **een koude kelder in het Samberdal**: de adsorptiedroger blijft ook onder 15 °C vocht opnemen." },
       { key: "ttv4500", waarom: "Houdt de lucht langs een dikke stenen muur in beweging, zodat die gelijkmatig droogt en geen hoek nat blijft." },
-      { key: "teddh30", waarom: "**Voor een grote, onverwarmde hoeve in de winter**: 30 kW om het volume op te warmen voor de droger begint. Vraagt krachtstroom (400 V)." },
+      { key: "teddh30", waarom: "**Voor een grote, onverwarmde hoeve in de winter**: 3,3 kW om het volume op te warmen voor de droger begint. Vraagt een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Merbes-le-Château: een lange rit, goed voorbereid",
@@ -29553,7 +29553,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Heb ik voor de grote kachel een speciale aansluiting nodig?",
-        a: "Ja. Beide kachels, van 20 en van 30 kW, werken op 400 V. Is er op de hoeve geen krachtstroom, dan is een adsorptiedroger een beter idee, want die werkt ook in een koude ruimte. Vermeld bij de reservatie welke aansluiting er is.",
+        a: "Ja. Beide kachels, van 2,5 en van 3,3 kW, werken op 230 V. Is er op de hoeve geen vrij stopcontact, dan is een adsorptiedroger een beter idee, want die werkt ook in een koude ruimte. Vermeld bij de reservatie welke aansluiting er is.",
       },
       {
         q: "Kunnen jullie ook naar Fontaine-Valmont en Merbes-Sainte-Marie?",
@@ -29584,7 +29584,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk350", waarom: "**Voor een rijwoning die volledig gerenoveerd wordt**: 70 liter per dag, één toestel per verdieping." },
-      { key: "teddh20", waarom: "Voor **de koude achterkeuken of stal van een hoeve**: 20 kW om eerst op te warmen. Hij werkt op krachtstroom." },
+      { key: "teddh20", waarom: "Voor **de koude achterkeuken of stal van een hoeve**: 2,5 kW om eerst op te warmen. Hij werkt op 230 V." },
       { key: "ttk650", waarom: "Voor een hoge, open ruimte in een stenen woning: 110 liter per dag, voor volumes tot ongeveer 600 m³." },
       { key: "radiaal2250", waarom: "Blaast na een nieuwe chape laag over de vloer van een lange rijwoning, van voor naar achter." },
     ],
@@ -29643,7 +29643,7 @@ const G: Gemeente[] = [
       { key: "ttk650", waarom: "**Voor een verbouwde schuur met een hoge nok**: 110 liter per dag, voor volumes tot ongeveer 600 m³." },
       { key: "ttv4500", waarom: "Blaast de vochtige luchtlaag weg van een dikke stenen muur, zodat de steen zijn water kan afgeven." },
       { key: "ttk350", waarom: "Voor een woonhuis in het stadje of een van de dorpen: 70 liter per dag, één toestel per verdieping." },
-      { key: "teddh30", waarom: "Brengt een koude hoeve in de winter op temperatuur met 30 kW. Let op: hij werkt op 400 V." },
+      { key: "teddh30", waarom: "Brengt een koude hoeve in de winter op temperatuur met 3,3 kW. Hij werkt op 230 V." },
     ],
     levering: {
       kop: "Leveren in Beaumont: anderhalf uur rijden, één plaatsing",
@@ -29667,7 +29667,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Kan ik een droger en een kachel samen huren?",
-        a: "Ja, en in een onverwarmde stenen hoeve in de winter raden we dat aan. De kachel brengt de ruimte boven 15 °C, waar de droger goed werkt. Vermeld bij de reservatie of er krachtstroom is, want beide kachels vragen 400 V.",
+        a: "Ja, en in een onverwarmde stenen hoeve in de winter raden we dat aan. De kachel brengt de ruimte boven 15 °C, waar de droger goed werkt. Beide kachels werken op een gewoon stopcontact; vermeld bij de reservatie wel hoeveel vrije kringen er zijn.",
       },
       {
         q: "Hoeveel toestellen heb ik nodig voor een schuur die woning wordt?",
@@ -29698,7 +29698,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "revolution", waarom: "**Voor een huis dat lang leeg en koud heeft gestaan**: de adsorptiedroger blijft ook bij lage temperatuur werken." },
-      { key: "teddh20", waarom: "Brengt een koude woonkamer of keuken eerst boven 15 °C, zodat een condensdroger er rendement haalt. Vraagt 400 V." },
+      { key: "teddh20", waarom: "Brengt een koude woonkamer of keuken eerst boven 15 °C, zodat een condensdroger er rendement haalt. Werkt op een gewoon stopcontact." },
       { key: "ttk350", waarom: "**Voor een renovatie per verdieping**: 70 liter per dag, voor ruimtes tot ongeveer 400 m³, met afvoerslang." },
       { key: "radiaal2250", waarom: "Blaast na een nieuwe vloer in een oud stenen huis gericht over de chape." },
     ],
@@ -29755,7 +29755,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk170", waarom: "**Voor een chalet of vakantiewoning die muf ruikt na de winter**: compact, 50 liter per dag, voor ruimtes tot ongeveer 250 m³." },
-      { key: "teddh20", waarom: "Warmt een woning op die maanden onverwarmd stond, zodat het vocht uit de muren kan. Vraagt een 400 V-aansluiting." },
+      { key: "teddh20", waarom: "Warmt een woning op die maanden onverwarmd stond, zodat het vocht uit de muren kan. Vraagt een gewoon stopcontact." },
       { key: "ttk650", waarom: "**Voor een hoeve die tot gîte verbouwd wordt**: 110 liter per dag, voor volumes tot ongeveer 600 m³." },
       { key: "radiaal2250", waarom: "Blaast over de nieuwe chape in een gîte, zodat de vloer sneller klaar is voor de afwerking." },
     ],
@@ -29813,7 +29813,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk170", waarom: "**Voor een smal stadshuis in de oude kern**: het compacte toestel, 50 liter per dag, voor ruimtes tot ongeveer 250 m³." },
       { key: "revolution", waarom: "Voor **een koude kelder**, waar een condensdroger nauwelijks nog water opvangt en deze adsorptiedroger blijft werken." },
-      { key: "teddh30", waarom: "Voor een grote hoeve aan de bosrand in de winter: 30 kW om het volume op te warmen. Daarvoor is een 400 V-aansluiting nodig." },
+      { key: "teddh30", waarom: "Voor een grote hoeve aan de bosrand in de winter: 3,3 kW om het volume op te warmen. Daarvoor volstaat een gewoon stopcontact." },
       { key: "ttk650", waarom: "**Voor een verbouwde schuur of grote woonruimte**: 110 liter per dag, tot ongeveer 600 m³." },
     ],
     levering: {
@@ -29871,7 +29871,7 @@ const G: Gemeente[] = [
       { key: "ttk350", waarom: "**Voor een hoeve die in fasen verbouwd wordt**: 70 liter per dag, voor ruimtes tot ongeveer 400 m³." },
       { key: "revolution", waarom: "Voor een koude, lage ruimte, waar de adsorptiedroger ook bij lage temperatuur blijft werken." },
       { key: "radiaal2250", waarom: "Blaast laag en gericht over een nieuwe vloer in een oude keuken of stal, daar waar het water zit." },
-      { key: "teddh20", waarom: "**Voor een hoeve die in de winter niet verwarmd wordt**: eerst boven 15 °C, dan pas drogen. Werkt op 400 V." },
+      { key: "teddh20", waarom: "**Voor een hoeve die in de winter niet verwarmd wordt**: eerst boven 15 °C, dan pas drogen. Werkt op 230 V." },
     ],
     levering: {
       kop: "Leveren in Momignies: helemaal in het zuiden",
@@ -29985,7 +29985,7 @@ const G: Gemeente[] = [
       { key: "ttk650", waarom: "**Voor een gewelfde kelder die bij hoog water nat werd**: deze droger haalt 110 liter per dag uit de lucht en is geschikt tot ongeveer 600 m³." },
       { key: "radiaal2250", waarom: "Onder een herenhuis heeft de kelder hoeken waar de lucht stilstaat. **Deze radiaalventilator blaast gericht over de vloer** en tot in die hoeken." },
       { key: "ttk170", waarom: "**Voor een appartement of een bovenverdieping in het centrum**: een compacte droger van 50 liter per dag die op een standaard stopcontact werkt." },
-      { key: "teddh30", waarom: "Een kelder tegen de rotsflank blijft ook in de zomer koel. **Onder 15 °C verliest een condensdroger rendement.** Deze kachel van 30 kW vraagt krachtstroom (400 V)." },
+      { key: "teddh30", waarom: "Een kelder tegen de rotsflank blijft ook in de zomer koel. **Onder 15 °C verliest een condensdroger rendement.** Deze kachel van 3,3 kW werkt op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Namen: over de E411 tot aan de deur",
@@ -30047,7 +30047,7 @@ const G: Gemeente[] = [
       { key: "ttk350", waarom: "**Voor een nieuwbouwwoning in een verkaveling**: 70 liter per dag en geschikt tot ongeveer 400 m³, voldoende voor een gelijkvloers met verse chape." },
       { key: "ttk650", waarom: "Voor **een hoeve of schuur die een woning wordt**: grote, hoge ruimtes met veel natte muur, waar u 110 liter per dag nodig hebt." },
       { key: "ttv4500", waarom: "In een lange stal met dikke muren staat de lucht stil. **Deze ventilator (4 500 m³/u) brengt de droge lucht** tot in de verste hoek." },
-      { key: "teddh30", waarom: "**Een winterwerf op het open plateau** koelt sterk af. Deze kachel houdt de ruimte boven 15 °C, zodat de condensdroger goed werkt. Aansluiten gebeurt op krachtstroom (400 V)." },
+      { key: "teddh30", waarom: "**Een winterwerf op het open plateau** koelt sterk af. Deze kachel houdt de ruimte boven 15 °C, zodat de condensdroger goed werkt. Aansluiten gebeurt op 230 V." },
     ],
     levering: {
       kop: "Leveren in Gembloers: vlak bij de E411",
@@ -30133,7 +30133,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Hoeveel stroom verbruikt een droger op een hoeve met een oude installatie?",
-        a: "De droger van 70 liter per dag vraagt ongeveer 1,1 kW, de grote van 110 liter ongeveer 1,4 kW. Een bouwkachel van 20 of 30 kW vraagt krachtstroom (400 V). Verdeel meerdere toestellen over verschillende kringen; de technieker kijkt dat bij de plaatsing na.",
+        a: "De droger van 70 liter per dag vraagt ongeveer 1,1 kW, de grote van 110 liter ongeveer 1,4 kW. Een bouwkachel van 2,5 of 3,3 kW werkt op een gewoon stopcontact. Verdeel meerdere toestellen over verschillende kringen; de technieker kijkt dat bij de plaatsing na.",
       },
     ],
     realisaties: [],
@@ -30162,7 +30162,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk350", waarom: "**Voor een nieuwbouwwoning in Noville-les-Bois of Hingeon**: 70 liter per dag en geschikt tot ongeveer 400 m³." },
       { key: "ttk650", waarom: "Voor **een stal die bij het woonhuis getrokken wordt**: veel volume en veel natte muur tegelijk, dus 110 liter per dag." },
-      { key: "teddh20", waarom: "Deze kachel van 20 kW brengt een onverwarmde hoevekamer boven 15 °C, zodat de condensdroger zijn werk doet. **Ze vraagt krachtstroom (400 V).**" },
+      { key: "teddh20", waarom: "Deze kachel van 2,5 kW brengt een onverwarmde hoevekamer boven 15 °C, zodat de condensdroger zijn werk doet. **Ze werkt op een gewoon stopcontact.**" },
       { key: "ttv4500", waarom: "**In een woning met dikke binnenmuren** raakt droge lucht niet vanzelf in elke kamer. Deze ventilator duwt ze door." },
     ],
     levering: {
@@ -30221,7 +30221,7 @@ const G: Gemeente[] = [
       { key: "ttk350", waarom: "**Voor een nieuwbouwwoning in een verkaveling op het plateau**: 70 liter per dag, ruim voldoende voor een gelijkvloers met verse chape." },
       { key: "ttk170", waarom: "Voor **één kamer in een dorpshuis** die u aan de binnenkant isoleert: een compacte droger van 50 liter per dag op een standaard stopcontact." },
       { key: "radiaal2250", waarom: "**Voor een nieuwe chape** die droog moet zijn voor de vloerder: deze radiaalventilator blaast droge lucht vlak over het oppervlak." },
-      { key: "teddh30", waarom: "Heeft uw nieuwbouw in de winter nog geen verwarming, dan brengt deze kachel de ruimte op **de temperatuur waarbij de droger goed werkt**. Ze werkt op krachtstroom van 400 V." },
+      { key: "teddh30", waarom: "Heeft uw nieuwbouw in de winter nog geen verwarming, dan brengt deze kachel de ruimte op **de temperatuur waarbij de droger goed werkt**. Ze werkt op 230 V." },
     ],
     levering: {
       kop: "Leveren in La Bruyère: vlak bij de snelweg",
@@ -30394,7 +30394,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk170", waarom: "**Voor een smal rijhuis met een steile trap**: deze compacte droger van 50 liter per dag is geschikt tot ongeveer 250 m³." },
       { key: "ttk350", waarom: "Voor **een rijwoning die in één keer gerenoveerd wordt**: 70 liter per dag, genoeg voor een gelijkvloers met verse chape." },
-      { key: "teddh30", waarom: "**Voor de kelder onder de voorkamer**, die bij de Samber koud blijft. Pas boven 15 °C werkt een condensdroger op volle kracht. Deze kachel vraagt krachtstroom (400 V)." },
+      { key: "teddh30", waarom: "**Voor de kelder onder de voorkamer**, die bij de Samber koud blijft. Pas boven 15 °C werkt een condensdroger op volle kracht. Deze kachel werkt op een gewoon stopcontact." },
       { key: "ttv4500", waarom: "In een smal, diep rijhuis gaat de droge lucht niet vanzelf van voor naar achter. **Deze ventilator zorgt daarvoor.**" },
     ],
     levering: {
@@ -30451,7 +30451,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk650", waarom: "**Voor een kelder aan de Maaskant die na hoog water nat staat.** Met 110 liter per dag en een bereik tot 600 m³ haalt hij het vocht eruit voor het diep in de muren trekt." },
       { key: "radiaal2250", waarom: "Deze spatwaterdichte radiaalventilator (IP55) **blaast over een natte keldervloer** en in de hoeken naast de trap, waar het water het langst blijft liggen." },
-      { key: "teddh30", waarom: "**Voor een woning met de achtergevel tegen de rots**, die in de winter koud blijft. Zonder warmte zakt het rendement van de droger en geeft de muur haar water traag af. De kachel vraagt een 400 V-aansluiting." },
+      { key: "teddh30", waarom: "**Voor een woning met de achtergevel tegen de rots**, die in de winter koud blijft. Zonder warmte zakt het rendement van de droger en geeft de muur haar water traag af. De kachel werkt op een gewoon stopcontact." },
       { key: "ttk170", waarom: "Voor een badkamer of slaapkamer in een rijwoning in het centrum. **Compact en zuinig (0,75 kW)**, dus makkelijk over een smalle trap naar boven te brengen." },
     ],
     levering: {
@@ -30509,7 +30509,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk650", waarom: "**Voor een verbouwde schuur of stal**: 110 liter per dag en een bereik tot 600 m³, genoeg voor een hoog volume met nieuwe chape en pleister." },
       { key: "ttv4500", waarom: "In een lange hoeve met een open dakstructuur blijft vochtige lucht in de hoeken hangen. **Deze ventilator verplaatst 4 500 m³ lucht per uur** en houdt de hele ruimte in beweging." },
-      { key: "teddh30", waarom: "**Natuursteen houdt de kou vast.** Op een winterwerf in een onverwarmde hoeve brengt deze kachel van 30 kW de ruimte op een temperatuur waarbij de droger rendeert. Hij werkt op krachtstroom (400 V)." },
+      { key: "teddh30", waarom: "**Natuursteen houdt de kou vast.** Op een winterwerf in een onverwarmde hoeve brengt deze kachel van 3,3 kW de ruimte op een temperatuur waarbij de droger rendeert. Hij werkt op 230 V." },
       { key: "ttk350", waarom: "Voor een **dorpshuis in Haillot of Évelette** met nieuwe pleister op het gelijkvloers: 70 liter per dag, voor ruimtes tot 400 m³." },
     ],
     levering: {
@@ -30568,7 +30568,7 @@ const G: Gemeente[] = [
       { key: "ttk350", waarom: "**Voor een dorpshuis in kalksteen na een verbouwing**: 70 liter per dag voor ruimtes tot 400 m³, genoeg voor een volledig gelijkvloers." },
       { key: "revolution", waarom: "**Voor een voorzetwand of zwevende vloer tegen een koude muur.** Deze adsorptiedroger blaast droge lucht via slangen in de constructie en blijft ook in een koude ruimte werken." },
       { key: "radiaal2250", waarom: "Na water in een kelder in het dal blaast deze radiaalventilator **gericht over de vloer**, zodat de dekvloer niet onder een nat laagje lucht blijft liggen." },
-      { key: "teddh20", waarom: "**Voor een kelder of afgesloten ruimte tegen de helling.** Deze kachel van 20 kW brengt het lokaal op temperatuur voor de droger en vraagt een 400 V-aansluiting." },
+      { key: "teddh20", waarom: "**Voor een kelder of afgesloten ruimte tegen de helling.** Deze kachel van 2,5 kW brengt het lokaal op temperatuur voor de droger en werkt op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Gesves: over Namen de valleien in",
@@ -30626,7 +30626,7 @@ const G: Gemeente[] = [
       { key: "ttk350", waarom: "**Voor een nieuwbouwwoning in Courrière of Maillen**: 70 liter per dag voor ruimtes tot 400 m³, genoeg voor een gelijkvloers met verse chape." },
       { key: "radiaal2250", waarom: "**Over de chape blazen** breekt het verzadigde laagje lucht net boven de vloer. Deze radiaalventilator stuurt de luchtstroom gericht over het oppervlak." },
       { key: "ttk650", waarom: "Voor **een grote nieuwbouw of een woning met kelder** die in één keer moet drogen: 110 liter per dag, voor ruimtes tot 600 m³." },
-      { key: "teddh30", waarom: "**Voor een stenen huis in Crupet of Florée** dat tijdens de werken onverwarmd blijft. Met warmte erbij geeft de dikke muur haar water sneller af. Reken op een 400 V-aansluiting." },
+      { key: "teddh30", waarom: "**Voor een stenen huis in Crupet of Florée** dat tijdens de werken onverwarmd blijft. Met warmte erbij geeft de dikke muur haar water sneller af. Reken op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Assesse: rechtstreeks over de E411",
@@ -30646,7 +30646,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Heb ik op een nieuwbouwwerf zonder definitieve aansluiting genoeg stroom?",
-        a: "Een droger en een ventilator werken op een standaard stopcontact, ook op een werfkast. Een bouwkachel van 30 kW vraagt een aansluiting van 400 V. Geef bij de reservatie door wat er op de werf beschikbaar is, dan stemmen we het pakket daarop af.",
+        a: "Een droger en een ventilator werken op een standaard stopcontact, ook op een werfkast. Een bouwkachel van 3,3 kW werkt op een gewoon stopcontact. Geef bij de reservatie door wat er op de werf beschikbaar is, dan stemmen we het pakket daarop af.",
       },
       {
         q: "Werkt een bouwdroger in een oud stenen huis zonder spouwmuur?",
@@ -30683,7 +30683,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk650", waarom: "**Voor een kelder aan de Maaskant na hoog water**: 110 liter per dag, voor ruimtes tot 600 m³. Zo verdwijnt het vocht voor het zich in de muren vastzet." },
       { key: "ttv4500", waarom: "In een **villa met hoge plafonds aan de oever** staat de lucht anders stil. Deze ventilator verplaatst 4 500 m³ per uur en houdt de hele ruimte in beweging." },
-      { key: "teddh20", waarom: "**Voor een koude kamer aan de rotskant.** Deze kachel van 20 kW brengt één ruimte op temperatuur, zodat de droger zijn werk kan doen. Hij werkt op krachtstroom." },
+      { key: "teddh20", waarom: "**Voor een koude kamer aan de rotskant.** Deze kachel van 2,5 kW brengt één ruimte op temperatuur, zodat de droger zijn werk kan doen. Hij werkt op 230 V." },
       { key: "ttk350", waarom: "Voor **een nieuwbouw of uitbreiding op het plateau van Bois-de-Villers**: 70 liter per dag voor een gelijkvloers met verse chape." },
     ],
     levering: {
@@ -30742,7 +30742,7 @@ const G: Gemeente[] = [
       { key: "ttk170", waarom: "**Voor een rijwoning in Franière met nieuwe pleister**: 50 liter per dag op een standaard stopcontact, en compact genoeg om van kamer naar kamer te verplaatsen." },
       { key: "ttk350", waarom: "Voor een **aanbouw of verbouwde zolder in Soye**: 70 liter per dag voor ruimtes tot 400 m³." },
       { key: "radiaal2250", waarom: "**Blaast gericht en laag over een nieuwe chape** in een aanbouw, zodat de tegelzetter sneller aan de slag kan." },
-      { key: "teddh20", waarom: "**Voor een vochtige kelder in het Samberdal** die het hele jaar koel blijft. Deze kachel van 20 kW op 400 V brengt hem op een temperatuur waarbij de droger rendeert." },
+      { key: "teddh20", waarom: "**Voor een vochtige kelder in het Samberdal** die het hele jaar koel blijft. Deze kachel van 2,5 kW op 230 V brengt hem op een temperatuur waarbij de droger rendeert." },
     ],
     levering: {
       kop: "Leveren in Floreffe: via de E42 tot in het Samberdal",
@@ -30799,7 +30799,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk350", waarom: "**Voor een woning uit de jaren zeventig met nieuwe chape**: 70 liter per dag voor ruimtes tot 400 m³, geschikt voor een volledig gelijkvloers." },
       { key: "ttk170", waarom: "Voor **een rijwoning in het centrum rond de collegiale**: compact, 0,75 kW, en makkelijk van kamer naar kamer te verplaatsen." },
-      { key: "teddh30", waarom: "**Voor een winterwerf op het open plateau**, waar een onverwarmd huis snel afkoelt. Met warmte erbij blijft de droger op volle capaciteit werken. Deze kachel vraagt krachtstroom (400 V)." },
+      { key: "teddh30", waarom: "**Voor een winterwerf op het open plateau**, waar een onverwarmd huis snel afkoelt. Met warmte erbij blijft de droger op volle capaciteit werken. Deze kachel werkt op een gewoon stopcontact." },
       { key: "ttv4500", waarom: "In een **lange hoeve met meerdere ruimten achter elkaar** zet deze ventilator de lucht in beweging, zodat elke kamer droge lucht krijgt." },
     ],
     levering: {
@@ -30824,7 +30824,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Heb ik een kachel nodig als ik in de winter op het plateau verbouw?",
-        a: "Als de woning tijdens de werken niet verwarmd wordt, dan wel. Onder 15 °C werkt een condensdroger veel minder goed en geeft de muur haar water traag af. De kachel van 30 kW vraagt een aansluiting van 400 V, dus vermeld bij de reservatie wat er op de werf is.",
+        a: "Als de woning tijdens de werken niet verwarmd wordt, dan wel. Onder 15 °C werkt een condensdroger veel minder goed en geeft de muur haar water traag af. De kachel van 3,3 kW werkt op een gewoon stopcontact, dus vermeld bij de reservatie wat er op de werf is.",
       },
       {
         q: "Valt Le Roux of Aisemont ook binnen jullie leverzone?",
@@ -30856,7 +30856,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk650", waarom: "**Voor een verbouwde hoeve of gîte met hoge plafonds**: 110 liter per dag, voor ruimtes tot 600 m³." },
-      { key: "teddh30", waarom: "**Op het open plateau koelt een werf snel af.** Deze kachel van 30 kW brengt een grote ruimte op temperatuur zodat de droger rendeert, en werkt op 400 V." },
+      { key: "teddh30", waarom: "**Op het open plateau koelt een werf snel af.** Deze kachel van 3,3 kW brengt een grote ruimte op temperatuur zodat de droger rendeert, en werkt op 230 V." },
       { key: "ttv4500", waarom: "Voor **een lange hoeve met ruimtes achter elkaar**: met 4 500 m³ lucht per uur stuurt deze ventilator de droge lucht tot in de verste kamer." },
       { key: "revolution", waarom: "Voor **een vloeropbouw of isolatielaag die nat geworden is**: deze adsorptiedroger blaast droge lucht via slangen in de constructie, ook als het koud is." },
     ],
@@ -30878,7 +30878,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Werkt een bouwdroger in een onverwarmde hoeve op het plateau in de winter?",
-        a: "Zonder warmte werkt hij slecht. Onder 15 °C haalt een condensdroger weinig water uit de lucht. Een bouwkachel brengt de ruimte op temperatuur, en dan werkt de droger weer op volle capaciteit. Houd er rekening mee dat een kachel van 30 kW krachtstroom vraagt.",
+        a: "Zonder warmte werkt hij slecht. Onder 15 °C haalt een condensdroger weinig water uit de lucht. Een bouwkachel brengt de ruimte op temperatuur, en dan werkt de droger weer op volle capaciteit. Houd er rekening mee dat een kachel van 3,3 kW een vrije kring van 16 A vraagt.",
       },
       {
         q: "Wat als de isolatie onder mijn chape nat geworden is?",
@@ -31031,7 +31031,7 @@ const G: Gemeente[] = [
       { key: "ttk350", waarom: "**Voor een dorpshuis in Warnant of Sosoye**: 70 liter per dag, genoeg voor een dorpswoning tot 400 m³." },
       { key: "radiaal2250", waarom: "Blaast laag en gericht over **een verse chape in een verbouwde hoeve**, het deel van de werf dat het meeste water vasthoudt." },
       { key: "ttk650", waarom: "Voor een open woonruimte of een volledig gestripte hoeve: 110 liter per dag voor ruimtes tot 600 m³." },
-      { key: "teddh20", waarom: "Warmt **een onverwarmd huis in de koele vallei** in de winter op tot boven 15 °C, zodat een condensdroger goed werkt. Werkt op 400 V." },
+      { key: "teddh20", waarom: "Warmt **een onverwarmd huis in de koele vallei** in de winter op tot boven 15 °C, zodat een condensdroger goed werkt. Werkt op 230 V." },
     ],
     levering: {
       kop: "Leveren in Anhée: via Namen en de linker Maasoever",
@@ -31087,7 +31087,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "revolution", waarom: "**Voor een tweede verblijf dat de hele winter onverwarmd stond**: deze adsorptiedroger neemt ook in een koude ruimte vocht op." },
-      { key: "teddh30", waarom: "Warmt een groot, koud huis aan de Maas eerst op, zodat een condensdroger zijn werk kan doen. Deze kachel van 30 kW vraagt 400 V." },
+      { key: "teddh30", waarom: "Warmt een groot, koud huis aan de Maas eerst op, zodat een condensdroger zijn werk kan doen. Deze kachel van 3,3 kW werkt op een gewoon stopcontact." },
       { key: "ttk650", waarom: "**Na water in een gelijkvloers langs de oever**: 110 liter per dag haalt het vocht snel uit vloer en muren." },
       { key: "ttv4500", waarom: "Houdt de lucht in beweging in een lang, laag gelijkvloers, zodat er achter de kasten geen natte hoek blijft." },
     ],
@@ -31145,7 +31145,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk650", waarom: "**Voor een schuur of stal die woning wordt**: 110 liter per dag, geschikt voor ruimtes tot 600 m³." },
-      { key: "teddh30", waarom: "Warmt **een hoge, onverwarmde ruimte** in de winter op tot boven 15 °C, zodat de droger op volle capaciteit werkt. Daarvoor is krachtstroom (400 V) nodig." },
+      { key: "teddh30", waarom: "Warmt **een hoge, onverwarmde ruimte** in de winter op tot boven 15 °C, zodat de droger op volle capaciteit werkt. Daarvoor volstaat een gewoon stopcontact." },
       { key: "radiaal2250", waarom: "Blaast laag over **een verse chape op een nieuwe vloerplaat**, het deel van de verbouwing dat het meeste water bevat." },
       { key: "ttk350", waarom: "Voor een dorpswoning die u kamer per kamer opknapt: 70 liter per dag bij een verbruik van 1,1 kW." },
     ],
@@ -31167,7 +31167,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Werkt een droger in een stal zonder verwarming?",
-        a: "Een condensdroger heeft warmte nodig: onder ongeveer 15 °C haalt hij veel minder water uit de lucht. In een onverwarmde stal combineren we de droger daarom met een elektrische bouwkachel. Kijk wel na of er een aansluiting van 400 V is voor de grote kachel.",
+        a: "Een condensdroger heeft warmte nodig: onder ongeveer 15 °C haalt hij veel minder water uit de lucht. In een onverwarmde stal combineren we de droger daarom met een elektrische bouwkachel. Kijk wel na of er een vrije kring is voor de grote kachel.",
       },
       {
         q: "Leveren jullie in alle acht dorpen van Onhaye?",
@@ -31205,7 +31205,7 @@ const G: Gemeente[] = [
       { key: "ttk650", waarom: "**Voor een hoeve rond Celles die vakantieverblijf wordt**: 110 liter per dag voor ruimtes tot 600 m³." },
       { key: "ttv4500", waarom: "Houdt de lucht in beweging langs **een koude stenen muur in het Lessedal**, zodat het vocht niet aan de wand blijft hangen." },
       { key: "revolution", waarom: "Voor **een kelder dicht bij de Lesse**: deze adsorptiedroger werkt ook in een koude ruimte, waar een condensdroger weinig rendeert." },
-      { key: "teddh20", waarom: "Warmt een kleiner, onverwarmd dorpshuis in de winter op tot boven 15 °C, zodat de droger zijn werk kan doen. Vraagt 400 V." },
+      { key: "teddh20", waarom: "Warmt een kleiner, onverwarmd dorpshuis in de winter op tot boven 15 °C, zodat de droger zijn werk kan doen. Werkt op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Houyet: over Namen en Ciney naar de Lesse",
@@ -31318,7 +31318,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk650", waarom: "**Voor een verbouwde schuur met hoge ruimtes**: 110 liter per dag en een bereik tot ongeveer 600 m³, afgestemd op het volume onder een hoevedak." },
-      { key: "teddh30", waarom: "Een stal met stenen muren is in de winter ijskoud. Deze kachel van 30 kW brengt de ruimte boven 15 °C, zodat de droger rendeert. **Hij vraagt 400 V**; vraag na of de hoeve die aansluiting heeft." },
+      { key: "teddh30", waarom: "Een stal met stenen muren is in de winter ijskoud. Deze kachel van 3,3 kW brengt de ruimte boven 15 °C, zodat de droger rendeert. **Hij werkt op een gewoon stopcontact**; vraag na of de hoeve die aansluiting heeft." },
       { key: "ttv4500", waarom: "Langs een dikke wand van natuursteen blijft een laag vochtige lucht hangen. **Deze ventilator zet ze in beweging**, zodat de droger het vocht kan opnemen." },
       { key: "ttk350", waarom: "Voor een rijwoning in het centrum met nieuw pleisterwerk: 70 liter per dag en een bereik tot ongeveer 400 m³, op een standaard stopcontact." },
     ],
@@ -31344,7 +31344,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Heeft een hoeve in de Condroz genoeg stroom voor een bouwkachel?",
-        a: "Vaak wel, want veel hoeves hebben nog een driefasige aansluiting uit hun landbouwtijd. Vraag het voor de reservatie na bij de eigenaar of uw elektricien. De kachels vragen 400 V. Ontbreekt die, dan kiezen we een adsorptiedroger, die ook in de kou werkt.",
+        a: "Vaak wel, want veel hoeves hebben nog een driefasige aansluiting uit hun landbouwtijd. Vraag het voor de reservatie na bij de eigenaar of uw elektricien. De kachels werken op een gewoon stopcontact. Ontbreekt die, dan kiezen we een adsorptiedroger, die ook in de kou werkt.",
       },
       {
         q: "Leveren jullie ook in Chevetogne, Leignon en Achêne?",
@@ -31434,7 +31434,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "revolution", waarom: "**Voor een winterwerf zonder verwarming**: de adsorptiedroger werkt met een droogmiddel en blijft ook in een koude stenen ruimte vocht opnemen." },
-      { key: "teddh20", waarom: "Voor een afgesloten ruimte die op temperatuur moet: 20 kW, zodat de droger ernaast weer rendeert. De kachel vraagt een 400 V-aansluiting." },
+      { key: "teddh20", waarom: "Voor een afgesloten ruimte die op temperatuur moet: 2,5 kW, zodat de droger ernaast weer rendeert. De kachel werkt op een gewoon stopcontact." },
       { key: "ttk350", waarom: "Voor een dorpshuis of pastorie waar u per verdieping werkt: 70 liter per dag en een bereik tot ongeveer 400 m³." },
       { key: "ttv4500", waarom: "**Op een nieuwe chape in een oud huis** brengt deze ventilator de lucht in beweging, zodat de vochtige laag boven de vloer niet blijft hangen." },
     ],
@@ -31609,7 +31609,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "revolution", waarom: "**De droger voor een tweede verblijf na de winter**: hij werkt met een droogmiddel en neemt ook in een ijskoude woning vocht op." },
       { key: "ttk170", waarom: "Voor een kleine vakantiewoning of chalet: compact, 0,75 kW op een standaard stopcontact en makkelijk in een kamer te plaatsen." },
-      { key: "teddh20", waarom: "**Voor een renovatie in een koud stenen huis**: de kachel brengt de ruimte op temperatuur, zodat de droger rendeert. Ze vraagt 400 V; vraag vooraf na of die er is." },
+      { key: "teddh20", waarom: "**Voor een renovatie in een koud stenen huis**: de kachel brengt de ruimte op temperatuur, zodat de droger rendeert. Ze werkt op een gewoon stopcontact; vraag vooraf na of die er is." },
       { key: "ttv4500", waarom: "Langs een koude muur van schist blijft vochtige lucht hangen. Deze ventilator houdt de lucht in beweging, ook achter kasten en in hoeken." },
     ],
     levering: {
@@ -31637,8 +31637,8 @@ const G: Gemeente[] = [
         a: "Hij werkt, maar onder 15 °C neemt hij veel minder water op. In een koud huis zetten we daarom liever een adsorptiedroger, die met een droogmiddel werkt en ook bij lage temperatuur rendeert. Kunt u de ruimte verwarmen, dan volstaat een condensdroger met een kachel.",
       },
       {
-        q: "Wat als er in de woning geen 400 V is?",
-        a: "Dan vallen de bouwkachels af, want die vragen krachtstroom. In veel vakantiewoningen ontbreekt die aansluiting. De adsorptiedroger en de condensdrogers werken op een standaard stopcontact, dus daarmee stellen we een opstelling samen die past bij wat er is.",
+        q: "Wat als de woning nog geen stroom heeft?",
+        a: "Dan kan geen enkel toestel draaien; een voorlopige aansluiting of een werfkast is de eerste stap. Is er wel stroom maar blijft de woning koud, dan werkt een adsorptiedroger ook zonder voor te verwarmen.",
       },
     ],
     realisaties: [],
@@ -31840,7 +31840,7 @@ const G: Gemeente[] = [
       { key: "ttk350", waarom: "**Voor een woning op de heuvel rond de basiliek** die kamer per kamer vernieuwd wordt: 70 liter per dag, op een standaard stopcontact (1,1 kW)." },
       { key: "ttk650", waarom: "Voor **een verbouwde hoeve op het plateau** rond Laneffe of Somzée, met chape over het hele gelijkvloers: 110 liter per dag." },
       { key: "radiaal2250", waarom: "Voor **een vloer in het dal die nat bleef na hoog water**: deze radiaalventilator blaast gericht over de vloer en tot in de hoeken." },
-      { key: "teddh30", waarom: "Een onverwarmd huis aan de rivier blijft in de winter koud. Deze bouwkachel van 30 kW (400 V) warmt het eerst op, zodat de droger rendement haalt." },
+      { key: "teddh30", waarom: "Een onverwarmd huis aan de rivier blijft in de winter koud. Deze bouwkachel van 3,3 kW (230 V) warmt het eerst op, zodat de droger rendement haalt." },
     ],
     levering: {
       kop: "Leveren in Walcourt: via Charleroi en het dal van de Eau d'Heure",
@@ -31896,7 +31896,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk650", waarom: "**Voor een omgebouwde schuur of hoeve** met een groot gelijkvloers en nieuwe chape: 110 liter per dag, voor ruimtes tot ongeveer 600 m³." },
       { key: "ttk350", waarom: "Voor **een nieuwbouwwoning langs de invalswegen**: 70 liter per dag, genoeg voor een gelijkvloers met verse chape of een verdieping met nieuw pleisterwerk." },
-      { key: "teddh30", waarom: "**Voor een winterwerf op het plateau**: deze kachel van 30 kW op krachtstroom brengt een koude nieuwbouw boven 15 °C, waar de droger goed werkt." },
+      { key: "teddh30", waarom: "**Voor een winterwerf op het plateau**: deze kachel van 3,3 kW op 230 V brengt een koude nieuwbouw boven 15 °C, waar de droger goed werkt." },
       { key: "ttv4500", waarom: "Langs een dikke wand van breuksteen houdt deze ventilator de lucht in beweging, zodat er geen laag vochtige lucht tegen de muur blijft hangen." },
     ],
     levering: {
@@ -31954,7 +31954,7 @@ const G: Gemeente[] = [
       { key: "ttk170", waarom: "**Voor een vakantiehuis dat na de winter klam aanvoelt**: compact, 50 liter per dag, makkelijk van kamer naar kamer te verplaatsen." },
       { key: "ttk650", waarom: "Voor **een hoeve in de Fagne** die verbouwd wordt, met nieuwe chape over het gelijkvloers en pleisterwerk op de muren: 110 liter per dag." },
       { key: "revolution", waarom: "**Voor een koele kelder of kruipruimte op natte grond**: deze adsorptiedroger blijft vocht opnemen waar het voor een condensdroger te koud is." },
-      { key: "teddh20", waarom: "Een tweede verblijf dat maanden onverwarmd stond, warmt deze kachel van 20 kW (400 V) eerst op, zodat de droger niet in de kou moet werken." },
+      { key: "teddh20", waarom: "Een tweede verblijf dat maanden onverwarmd stond, warmt deze kachel van 2,5 kW (230 V) eerst op, zodat de droger niet in de kou moet werken." },
     ],
     levering: {
       kop: "Leveren in Cerfontaine: tot bij het meer of in het dorp",
@@ -32010,7 +32010,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "revolution", waarom: "**Voor een kelder in de rots onder een huis aan de Eau Noire**: die blijft het hele jaar koel, en deze adsorptiedroger werkt ook in de kou." },
       { key: "ttk350", waarom: "Voor **een woning in Couvin of Mariembourg** die vernieuwd wordt: 70 liter per dag op een standaard stopcontact, voor ruimtes tot ongeveer 400 m³." },
-      { key: "teddh30", waarom: "**Voor een stenen huis in de Ardense dorpen**, dat binnen lang koud blijft: deze kachel van 30 kW (400 V) brengt de ruimte op een temperatuur waarbij drogen vlot gaat." },
+      { key: "teddh30", waarom: "**Voor een stenen huis in de Ardense dorpen**, dat binnen lang koud blijft: deze kachel van 3,3 kW (230 V) brengt de ruimte op een temperatuur waarbij drogen vlot gaat." },
       { key: "ttv4500", waarom: "Langs een dikke wand van schiefer of kalksteen blaast deze ventilator de vochtige lucht weg, zodat de muur zijn vocht blijft afgeven." },
     ],
     levering: {
@@ -32068,7 +32068,7 @@ const G: Gemeente[] = [
       { key: "ttk350", waarom: "**Voor een dorpshuis in Nismes of Olloy** dat vernieuwd wordt: 70 liter per dag, voor ruimtes tot ongeveer 400 m³." },
       { key: "revolution", waarom: "Voor **een koude kamer of kelder tegen de kalkflank**: deze adsorptiedroger blijft werken waar het voor een condensdroger te koud is." },
       { key: "radiaal2250", waarom: "**Voor een gelijkvloers aan de Viroin dat onder water stond**: deze radiaalventilator blaast gericht over de vloer en in de hoeken, waar het water het langst blijft." },
-      { key: "teddh20", waarom: "Een huis in kalksteen dat maanden koud stond, warmt deze bouwkachel van 20 kW eerst op, zodat het drogen niet stilvalt. Hij vraagt krachtstroom (400 V)." },
+      { key: "teddh20", waarom: "Een huis in kalksteen dat maanden koud stond, warmt deze bouwkachel van 2,5 kW eerst op, zodat het drogen niet stilvalt. Hij werkt op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Viroinval: tot in de dorpen langs de rivier",
@@ -32125,7 +32125,7 @@ const G: Gemeente[] = [
       { key: "ttk650", waarom: "**Voor een hoeve rond een erf die een woning wordt**: 110 liter per dag, voor een groot volume met verse chape en pleisterwerk." },
       { key: "ttk350", waarom: "Voor **een dorpshuis in Romerée of Matagne** dat verdieping per verdieping wordt opgeknapt: 70 liter per dag op een standaard stopcontact." },
       { key: "ttv4500", waarom: "**Voor een kalksteenmuur van een halve meter dik**: deze ventilator houdt de lucht langs de muur in beweging, zodat het vocht uit de wand blijft komen." },
-      { key: "teddh30", waarom: "Een stenen hoeve zonder verwarming blijft binnen lang koud. Deze kachel van 30 kW op krachtstroom brengt ze boven 15 °C, zodat de droger zijn werk kan doen." },
+      { key: "teddh30", waarom: "Een stenen hoeve zonder verwarming blijft binnen lang koud. Deze kachel van 3,3 kW op 230 V brengt ze boven 15 °C, zodat de droger zijn werk kan doen." },
     ],
     levering: {
       kop: "Leveren in Doische: tot in de dorpen aan de grens",
@@ -32182,7 +32182,7 @@ const G: Gemeente[] = [
       { key: "ttk350", waarom: "**Voor een nieuwbouwwoning aan de rand van Marche** met verse chape op het gelijkvloers. Hij haalt tot 70 liter per dag uit de lucht in ruimtes tot 400 m³." },
       { key: "ttk650", waarom: "Voor **een verbouwde hoeve in Aye of Waha** waar meerdere ruimtes tegelijk drogen: 110 liter per dag, voor ruimtes tot 600 m³." },
       { key: "revolution", waarom: "**Voor een vochtige kruipruimte.** De adsorptiedroger staat buiten de ruimte en blaast droge lucht via slangen naar plekken waar geen gewone droger past." },
-      { key: "teddh30", waarom: "Brengt **een onverwarmde hoeve** in de winter boven 15 °C, zodat de condensdroger zijn werk kan doen. Deze kachel vraagt een 400 V-aansluiting." },
+      { key: "teddh30", waarom: "Brengt **een onverwarmde hoeve** in de winter boven 15 °C, zodat de condensdroger zijn werk kan doen. Deze kachel werkt op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Marche: via de E411 en de N4",
@@ -32240,7 +32240,7 @@ const G: Gemeente[] = [
       { key: "ttk650", waarom: "**Na wateroverlast in een woning aan de Ourthe.** Met 110 liter per dag haalt hij het meeste vocht weg voordat het verder in de muren trekt." },
       { key: "radiaal2250", waarom: "Voor **een natte vloer in Barvaux of Bomal**. Hij blaast 2 250 m³ lucht per uur gericht over de tegels en in de hoeken, waar het water het langst blijft." },
       { key: "ttk170", waarom: "**Voor een gîte of studio in het oude stadje.** Compact genoeg voor een smalle deur of trap, en goed voor ruimtes tot 250 m³." },
-      { key: "teddh20", waarom: "Brengt een vakantiewoning die **de hele winter onverwarmd** stond op temperatuur, zodat de droger rendeert. Deze kachel vraagt een 400 V-aansluiting." },
+      { key: "teddh20", waarom: "Brengt een vakantiewoning die **de hele winter onverwarmd** stond op temperatuur, zodat de droger rendeert. Deze kachel werkt op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Durbuy: een van onze langere ritten",
@@ -32355,7 +32355,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "revolution", waarom: "**Voor een koude kamer tegen de rotswand.** De adsorptiedroger blijft vocht opnemen bij temperaturen waarbij een condensdroger nog weinig doet." },
       { key: "ttk650", waarom: "**Na hoog water in een woning in het centrum.** Met 110 liter per dag haalt hij het meeste vocht weg voordat het in de muren trekt." },
-      { key: "teddh30", waarom: "Voor **een vakantiewoning in Samrée of Hives** die de hele winter leeg stond: eerst opwarmen, dan drogen. Hij werkt op 400 V krachtstroom." },
+      { key: "teddh30", waarom: "Voor **een vakantiewoning in Samrée of Hives** die de hele winter leeg stond: eerst opwarmen, dan drogen. Hij werkt op 230 V." },
       { key: "radiaal2250", waarom: "Blaast **over een natte vloer in een huis aan de rivier**, waar de lucht anders blijft hangen. Hij is beschermd tegen stof en spatwater (IP55)." },
     ],
     levering: {
@@ -32412,7 +32412,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "revolution", waarom: "**Voor een koude hoeve op het hoogland.** De adsorptiedroger blijft drogen bij temperaturen waarbij een condensdroger weinig meer uithaalt." },
-      { key: "teddh30", waarom: "Brengt **een onverwarmde ruimte in Dochamps of Odeigne** boven 15 °C, zodat een condensdroger zijn werk kan doen. Hij vraagt een 400 V-aansluiting." },
+      { key: "teddh30", waarom: "Brengt **een onverwarmde ruimte in Dochamps of Odeigne** boven 15 °C, zodat een condensdroger zijn werk kan doen. Hij werkt op een gewoon stopcontact." },
       { key: "ttk350", waarom: "Voor **een verbouwde woning met verse chape** op het gelijkvloers: 70 liter per dag, voor ruimtes tot 400 m³." },
       { key: "ttv4500", waarom: "Blaast **de vochtige lucht weg van een dikke breuksteenmuur**, zodat het vocht er gelijkmatiger uit trekt." },
     ],
@@ -32442,7 +32442,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Kan de droger aan blijven als de woning leeg staat?",
-        a: "Ja. Leg de afvoerslang naar een afvoer of een putje, dan loopt het water weg en moet niemand een reservoir legen. Huurt u ook een kachel, controleer dan vooraf of er een 400 V-aansluiting is, want die kachel werkt niet op een gewoon stopcontact.",
+        a: "Ja. Leg de afvoerslang naar een afvoer of een putje, dan loopt het water weg en moet niemand een reservoir legen. Huurt u ook een kachel, controleer dan vooraf of er een vrij stopcontact in de buurt zit.",
       },
     ],
     realisaties: [],
@@ -32472,7 +32472,7 @@ const G: Gemeente[] = [
       { key: "ttk350", waarom: "**Voor een dorpshuis in Forrières of Ambly** met nieuwe chape en pleisterwerk: 70 liter per dag, voor ruimtes tot 400 m³." },
       { key: "revolution", waarom: "**Voor een kruipruimte op schistgrond** of een vloer met isolatie eronder. Hij blaast droge lucht via slangen naar de plek waar het vocht zit." },
       { key: "ttk170", waarom: "Voor **een chalet of kleine vakantiewoning aan de bosrand**: compact, met een verbruik van 0,75 kW, voor ruimtes tot 250 m³." },
-      { key: "teddh20", waarom: "Voor **een koele ruimte in de schaduw van het bos**. Eerst boven 15 °C, dan droogt de condensdroger zoals het hoort. Hij vraagt een 400 V-aansluiting." },
+      { key: "teddh20", waarom: "Voor **een koele ruimte in de schaduw van het bos**. Eerst boven 15 °C, dan droogt de condensdroger zoals het hoort. Hij werkt op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Nassogne: via de N4 en Marche",
@@ -32530,7 +32530,7 @@ const G: Gemeente[] = [
       { key: "ttk650", waarom: "**Na hoog water in een woning langs de Ourthe.** Met 110 liter per dag haalt hij het vocht uit muren en vloer voordat u herstelt." },
       { key: "radiaal2250", waarom: "Voor **een natte tegelvloer in Marcourt of Rendeux**. Hij stuurt 2 250 m³ lucht per uur gericht over de vloer en in de hoeken." },
       { key: "ttk170", waarom: "**Voor een klein vakantiehuis of een studio.** Compact genoeg om de trap op te dragen, voor ruimtes tot 250 m³." },
-      { key: "teddh20", waarom: "Brengt een vakantiehuis dat **de hele winter dicht stond** weer op temperatuur. Deze kachel van 20 kW vraagt een 400 V-aansluiting." },
+      { key: "teddh20", waarom: "Brengt een vakantiehuis dat **de hele winter dicht stond** weer op temperatuur. Deze kachel van 2,5 kW werkt op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Rendeux: langs Marche het dal in",
@@ -32586,7 +32586,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk350", waarom: "**Voor nieuwbouw langs de N4 in Champlon of Tenneville.** Hij haalt tot 70 liter per dag uit chape en pleister op het gelijkvloers." },
-      { key: "teddh30", waarom: "Brengt **een onverwarmde werf op het plateau** boven 15 °C, zodat de condensdroger rendeert. Deze kachel van 30 kW werkt op 400 V krachtstroom." },
+      { key: "teddh30", waarom: "Brengt **een onverwarmde werf op het plateau** boven 15 °C, zodat de condensdroger rendeert. Deze kachel van 3,3 kW werkt op 230 V." },
       { key: "revolution", waarom: "**Voor een oude boerderij met koude muren.** De adsorptiedroger blijft werken waar het voor een condensdroger te koud is." },
       { key: "ttv4500", waarom: "Verdeelt **de droge lucht door een lange boerderijwoning** waar de kamers achter elkaar liggen. Hij verbruikt maar 0,2 kW." },
     ],
@@ -32616,7 +32616,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Welke stroomaansluiting heb ik nodig voor een droger en een kachel?",
-        a: "Een condensdroger werkt op een gewoon stopcontact van 230 V. De elektrische bouwkachel vraagt een 400 V-aansluiting (krachtstroom). Kijk dus vooraf of uw werf of woning die heeft, of vraag het na bij uw elektricien voordat u reserveert.",
+        a: "Een condensdroger werkt op een gewoon stopcontact van 230 V. De elektrische bouwkachel werkt op een gewoon stopcontact. Kijk dus vooraf of uw werf of woning die heeft, of vraag het na bij uw elektricien voordat u reserveert.",
       },
     ],
     realisaties: [],
@@ -32646,7 +32646,7 @@ const G: Gemeente[] = [
       { key: "ttk350", waarom: "**Voor een dorpshuis in Érezée of Soy** dat u volledig opknapt: 70 liter per dag, voor ruimtes tot 400 m³." },
       { key: "ttv4500", waarom: "Blaast 4 500 m³ lucht per uur **langs een breuksteenmuur zonder spouw**, zodat de droger het vocht sneller opneemt." },
       { key: "radiaal2250", waarom: "**Voor een natte keldervloer in het dal van de Aisne.** Hij blaast gericht over de vloer en in de hoeken, waar het water het langst blijft." },
-      { key: "teddh20", waarom: "Warmt **een schaduwrijke woning tegen de helling** eerst op, zodat de droger daarna rendeert. Deze kachel vraagt een 400 V-aansluiting." },
+      { key: "teddh20", waarom: "Warmt **een schaduwrijke woning tegen de helling** eerst op, zodat de droger daarna rendeert. Deze kachel werkt op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Érezée: via de Famenne naar de Aisne",
@@ -32700,7 +32700,7 @@ const G: Gemeente[] = [
       ],
     },
     toestellen: [
-      { key: "teddh30", waarom: "**Voor een ruwbouw die in de winter op het plateau staat.** De kachel van 30 kW brengt een koude casco op een temperatuur waarbij drogen mogelijk wordt. Ze werkt op 400 V: vraag na of er krachtstroom op de werf is." },
+      { key: "teddh30", waarom: "**Voor een ruwbouw die in de winter op het plateau staat.** De kachel van 3,3 kW brengt een koude casco op een temperatuur waarbij drogen mogelijk wordt. Ze werkt op 230 V: zorg voor een vrij stopcontact op de werf." },
       { key: "ttk650", waarom: "Voor een nieuwe woning met chape over het hele gelijkvloers: 110 liter per dag, voor ruimtes tot ongeveer 600 m³." },
       { key: "revolution", waarom: "Voor **een stenen kelder of een onverwarmde hoeve in Bertogne**. Een adsorptiedroger blijft ook in een koude ruimte vocht opnemen." },
       { key: "ttk350", waarom: "Voor een woning in het centrum die verdieping per verdieping gerenoveerd wordt: 70 liter per dag, voor ruimtes tot ongeveer 400 m³." },
@@ -32713,7 +32713,7 @@ const G: Gemeente[] = [
     afhalen: {
       kop: "Zelf afhalen vanuit Bastenaken",
       alinea:
-        "Heen en terug naar ons magazijn bent u **ruim vier uur** onderweg, en bij het terugbrengen nog eens. Afhalen loont dus vooral als u toch in de buurt van Antwerpen moet zijn. Hebt u ook een kachel nodig, kies dan voor levering: die werkt op 400 V en de technieker controleert de aansluiting ter plaatse.",
+        "Heen en terug naar ons magazijn bent u **ruim vier uur** onderweg, en bij het terugbrengen nog eens. Afhalen loont dus vooral als u toch in de buurt van Antwerpen moet zijn. Hebt u ook een kachel nodig, dan neemt u die makkelijk mee: ze weegt een tiental kilo en werkt op 230 V.",
     },
     buren: ["houffalize", "gouvy", "vaux-sur-sure", "sainte-ode"],
     faq: [
@@ -32727,7 +32727,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Hebben we krachtstroom nodig voor de kachel?",
-        a: "Voor de kachel van 30 kW wel, want die werkt op 400 V. Op veel werven staat een werfkast met zo'n aansluiting. Is er alleen een gewoon stopcontact, meld dat dan vooraf. Dan stellen we een opstelling samen die daarop werkt.",
+        a: "Nee, de kachel van 3,3 kW werkt op 230 V. Hij trekt wel 14,4 A, dus geef hem een eigen kring van 16 A. Op een werfkast is dat meestal geen probleem.",
       },
       {
         q: "Mijn huis is in natuursteen gebouwd. Hoe lang moet een nieuwe pleisterlaag drogen?",
@@ -32765,7 +32765,7 @@ const G: Gemeente[] = [
       { key: "ttk650", waarom: "**Voor een schuur die tot woning verbouwd wordt.** Met 110 liter per dag en een bereik tot ongeveer 600 m³ kan dit toestel een groot volume met nieuwe chape aan." },
       { key: "radiaal2250", waarom: "Blaast gericht over de verse vloerplaat van een verbouwde stal, waar het meeste water zit en de lucht het traagst ververst." },
       { key: "revolution", waarom: "Voor **een vakantiehuis dat koud en leeg heeft gestaan**. De adsorptiedroger neemt ook bij lage temperaturen vocht op." },
-      { key: "teddh20", waarom: "Warmt een onverwarmde stenen woning op voordat de condensdroger start. Deze kachel van 20 kW werkt op 400 V." },
+      { key: "teddh20", waarom: "Warmt een onverwarmde stenen woning op voordat de condensdroger start. Deze kachel van 2,5 kW werkt op 230 V." },
     ],
     levering: {
       kop: "Levering in Fauvillers op afspraak",
@@ -32820,7 +32820,7 @@ const G: Gemeente[] = [
       ],
     },
     toestellen: [
-      { key: "teddh30", waarom: "**Voor een werf die in de winter op de hoogvlakte dicht gaat.** De kachel van 30 kW op 400 V warmt een koude casco op, zodat de droger daarna rendement haalt." },
+      { key: "teddh30", waarom: "**Voor een werf die in de winter op de hoogvlakte dicht gaat.** De kachel van 3,3 kW op 230 V warmt een koude casco op, zodat de droger daarna rendement haalt." },
       { key: "ttk350", waarom: "Voor een dorpshuis in Beho of Cherain dat per verdieping gerenoveerd wordt: 70 liter per dag, voor ruimtes tot ongeveer 400 m³." },
       { key: "revolution", waarom: "Voor **een stenen hoeve die nooit goed warm wordt**. Een adsorptiedroger blijft werken waar een condensdroger in de kou zijn rendement verliest." },
       { key: "ttv4500", waarom: "Voert de vochtige luchtlaag langs een koude stenen gevel af, zodat de droger het vocht sneller uit de ruimte haalt." },
@@ -32881,7 +32881,7 @@ const G: Gemeente[] = [
       { key: "ttk170", waarom: "**Voor een gîte die tussen twee seizoenen opgeknapt wordt.** Een compact toestel per kamer, dat tot 50 liter per dag uit de lucht haalt." },
       { key: "revolution", waarom: "Voor **een kelder in het centrum, vlak bij de Ourthe**. Zo'n kelder blijft het hele jaar koel, en een adsorptiedroger neemt er toch vocht op." },
       { key: "ttk350", waarom: "Voor een naoorlogse woning in het stadje die volledig gerenoveerd wordt: 70 liter per dag, voor ruimtes tot ongeveer 400 m³." },
-      { key: "teddh20", waarom: "Brengt een onverwarmd huis aan de schaduwkant van het dal eerst boven 15 °C, zodat de droger zijn werk kan doen. Werkt op 400 V." },
+      { key: "teddh20", waarom: "Brengt een onverwarmd huis aan de schaduwkant van het dal eerst boven 15 °C, zodat de droger zijn werk kan doen. Werkt op 230 V." },
     ],
     levering: {
       kop: "Levering in Houffalize, vlak bij de E25",
@@ -32937,7 +32937,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk650", waarom: "**Voor een nieuwbouwwoning met chape over het hele gelijkvloers.** Haalt tot 110 liter per dag uit de lucht in ruimtes tot ongeveer 600 m³." },
-      { key: "teddh30", waarom: "Voor een casco op het plateau in het najaar. De kachel warmt de koude ruimte op, zodat de chape blijft drogen. Ze vraagt krachtstroom op 400 V." },
+      { key: "teddh30", waarom: "Voor een casco op het plateau in het najaar. De kachel warmt de koude ruimte op, zodat de chape blijft drogen. Ze werkt op een gewoon stopcontact." },
       { key: "ttk350", waarom: "Voor **een stenen dorpshuis in Amberloup of Tillet** dat per verdieping gerenoveerd wordt: 70 liter per dag in ruimtes tot ongeveer 400 m³." },
       { key: "radiaal2250", waarom: "Blaast gericht langs een koude noordmuur of over een verse vloer, de plekken waar het vocht het langst blijft hangen." },
     ],
@@ -32995,7 +32995,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk650", waarom: "**Voor een nieuwe woning aan de rand van Sibret of Hompré.** Met 110 liter per dag droogt dit toestel ruimtes tot ongeveer 600 m³." },
-      { key: "teddh30", waarom: "Houdt een ruwbouw op het winderige plateau op werktemperatuur, zodat een verse chape niet tot het voorjaar nat blijft. Werkt op 400 V." },
+      { key: "teddh30", waarom: "Houdt een ruwbouw op het winderige plateau op werktemperatuur, zodat een verse chape niet tot het voorjaar nat blijft. Werkt op 230 V." },
       { key: "radiaal2250", waarom: "Voor **een keldervloer in een natte laagte**. De radiaalventilator blaast gericht over de vloer en in de hoeken, waar het vocht het langst blijft." },
       { key: "revolution", waarom: "Voor een stenen hoeve die het hele jaar koel blijft. Een adsorptiedroger blijft daar vocht opnemen, ook als het te koud is voor een condensdroger." },
     ],
@@ -33053,7 +33053,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "revolution", waarom: "**Voor een stenen woning aan de schaduwkant van het Salmdal.** De adsorptiedroger blijft vocht opnemen in een koude ruimte." },
-      { key: "teddh30", waarom: "Voor een werf op de hoogte rond Bihain, waar de winter vroeg begint. De kachel van 30 kW op 400 V warmt een koude casco op tot de droger kan werken." },
+      { key: "teddh30", waarom: "Voor een werf op de hoogte rond Bihain, waar de winter vroeg begint. De kachel van 3,3 kW op 230 V warmt een koude casco op tot de droger kan werken." },
       { key: "ttk350", waarom: "Voor een woning in Vielsalm of Grand-Halleux die per verdieping gerenoveerd wordt: 70 liter per dag, voor ruimtes tot ongeveer 400 m³." },
       { key: "ttv4500", waarom: "Verplaatst 4 500 m³ lucht per uur langs **een dikke stenen muur** die na een binnenrenovatie traag uitdroogt." },
     ],
@@ -33111,7 +33111,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk350", waarom: "**Voor een nieuwbouwwoning in een verkaveling rond Libramont.** Haalt tot 70 liter per dag uit de lucht in ruimtes tot ongeveer 400 m³, geschikt voor een gelijkvloers met verse chape." },
       { key: "ttk650", waarom: "Voor **een verbouwde schuur of stal in Bras of Moircy**: 110 liter per dag, voor volumes tot ongeveer 600 m³." },
-      { key: "teddh30", waarom: "Een onverwarmde werf op het plateau zakt in het tussenseizoen onder 15 °C. Deze elektrische kachel van 30 kW brengt **een groot volume** weer op temperatuur en vraagt een 400 V-aansluiting (krachtstroom)." },
+      { key: "teddh30", waarom: "Een onverwarmde werf op het plateau zakt in het tussenseizoen onder 15 °C. Deze elektrische kachel van 3,3 kW brengt **een groot volume** weer op temperatuur en werkt op een gewoon stopcontact." },
       { key: "radiaal2250", waarom: "Blaast **laag en gericht over een nieuwe chape**, zodat die over de hele oppervlakte droogt en niet alleen aan de randen." },
     ],
     levering: {
@@ -33169,7 +33169,7 @@ const G: Gemeente[] = [
       { key: "ttk170", waarom: "**Voor één kamer met nieuw pleisterwerk in een stenen dorpshuis.** Compact, tot 50 liter per dag in ruimtes tot ongeveer 250 m³." },
       { key: "ttk350", waarom: "Voor **een nieuwbouwwoning langs de invalswegen van Neufchâteau**, waar chape en pleisterwerk tegelijk moeten drogen: 70 liter per dag." },
       { key: "ttv4500", waarom: "Tegen een dikke wand van natuursteen blijft een laag verzadigde lucht hangen. Deze ventilator van 4 500 m³/u blaast die weg, zodat de droger er vat op krijgt." },
-      { key: "teddh20", waarom: "**Voor een kleinere ruimte** in een oud huis dat de winter onverwarmd doorkwam. Deze kachel van 20 kW op 400 V brengt de ruimte eerst boven 15 °C, daarna begint de droging." },
+      { key: "teddh20", waarom: "**Voor een kleinere ruimte** in een oud huis dat de winter onverwarmd doorkwam. Deze kachel van 2,5 kW op 230 V brengt de ruimte eerst boven 15 °C, daarna begint de droging." },
     ],
     levering: {
       kop: "Leveren in Neufchâteau en de dorpen",
@@ -33224,7 +33224,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "revolution", waarom: "**Voor een koude kelder in het centrum.** Deze adsorptiedroger neemt ook bij lage temperatuur nog vocht op en droogt via slangen." },
-      { key: "teddh20", waarom: "Voor **een vakantiewoning in het bos die de winter onverwarmd doorkwam**. De kachel van 20 kW op 400 V brengt de ruimte boven 15 °C, zodat de droger daarna rendement haalt." },
+      { key: "teddh20", waarom: "Voor **een vakantiewoning in het bos die de winter onverwarmd doorkwam**. De kachel van 2,5 kW op 230 V brengt de ruimte boven 15 °C, zodat de droger daarna rendement haalt." },
       { key: "ttk350", waarom: "Voor een stadswoning bij de basiliek die per verdieping gerenoveerd wordt: 70 liter per dag, in ruimtes tot ongeveer 400 m³." },
       { key: "ttv4500", waarom: "Zet de stilstaande, vochtige lucht in beweging in een huis dat lang dicht heeft gestaan, zodat **de droger het hele volume bereikt**." },
     ],
@@ -33340,7 +33340,7 @@ const G: Gemeente[] = [
       { key: "ttk350", waarom: "**Voor een dorpswoning van kalksteen die volledig gerenoveerd wordt.** Tot 70 liter per dag, in ruimtes tot ongeveer 400 m³." },
       { key: "revolution", waarom: "Voor **een kelder in het dal van de Lomme of de Lesse**, waar het te koud blijft voor een condensdroger. Deze adsorptiedroger werkt via slangen." },
       { key: "ttv4500", waarom: "Tegen een koude kalksteenmuur blijft een laag natte lucht hangen. Deze ventilator blaast die weg, zodat **de wand sneller droogt**." },
-      { key: "teddh30", waarom: "Voor **een grote verbouwing in Bure of Tellin** in het voorjaar. De kachel van 30 kW op krachtstroom brengt een onverwarmd volume boven 15 °C, waar de droger rendement haalt." },
+      { key: "teddh30", waarom: "Voor **een grote verbouwing in Bure of Tellin** in het voorjaar. De kachel van 3,3 kW op 230 V brengt een onverwarmd volume boven 15 °C, waar de droger rendement haalt." },
     ],
     levering: {
       kop: "Leveren in Tellin, Bure, Grupont en Resteigne",
@@ -33395,7 +33395,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk650", waarom: "**Voor een hoeve die tot vakantiewoning wordt verbouwd.** Tot 110 liter per dag, voor volumes tot ongeveer 600 m³." },
-      { key: "teddh20", waarom: "Warmt **een koude natuurstenen kamer** in Sohier of Chanly op tot boven 15 °C, zodat een condensdroger rendement haalt. Vraagt een 400 V-aansluiting." },
+      { key: "teddh20", waarom: "Warmt **een koude natuurstenen kamer** in Sohier of Chanly op tot boven 15 °C, zodat een condensdroger rendement haalt. Vraagt een gewoon stopcontact." },
       { key: "ttk170", waarom: "Voor **een badkamer of slaapkamer** in een dorpshuis van Wellin: compact, 50 liter per dag en 0,75 kW." },
       { key: "ttv4500", waarom: "Laat de lucht circuleren in **een hoge ruimte onder het dak van een hoeve**, met 4 500 m³/u bij een verbruik van 0,2 kW." },
     ],
@@ -33452,7 +33452,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "revolution", waarom: "**Voor een koude vakantiewoning in de Semoisvallei.** Deze adsorptiedroger blijft vocht opnemen in ruimtes waar het in de winter amper vijf graden is." },
-      { key: "teddh20", waarom: "Warmt een tweede verblijf op dat maanden onverwarmd stond. Een condensdroger werkt pas goed **boven 15 °C**. Deze kachel vraagt een aansluiting op 400 V (krachtstroom)." },
+      { key: "teddh20", waarom: "Warmt een tweede verblijf op dat maanden onverwarmd stond. Een condensdroger werkt pas goed **boven 15 °C**. Deze kachel werkt op een gewoon stopcontact." },
       { key: "ttk350", waarom: "**Voor een stenen woning die u per verdieping renoveert.** Hij haalt tot 70 liter per dag uit een ruimte tot ongeveer 400 m³." },
       { key: "ttv4500", waarom: "Houdt de lucht in beweging langs **de achtermuur tegen de helling**, zodat de vochtige luchtlaag niet tegen het pleisterwerk blijft hangen." },
     ],
@@ -33512,7 +33512,7 @@ const G: Gemeente[] = [
       { key: "ttk650", waarom: "**Voor een nieuwbouw op het plateau** met chape op het hele gelijkvloers. De Ultimate haalt tot 110 liter per dag uit een ruimte tot ongeveer 600 m³." },
       { key: "radiaal2250", waarom: "Blaast **laag en gericht over een verse chape**, zodat de vloer gelijkmatig droogt en niet alleen aan de bovenkant." },
       { key: "ttk350", waarom: "**Voor een oudere woning met leien gevel** die u per verdieping opknapt: tot 70 liter per dag, voor ruimtes tot ongeveer 400 m³." },
-      { key: "teddh30", waarom: "Brengt **een onverwarmde ruwbouw** in de Ardense winter op temperatuur, zodat de condensdroger goed werkt. Hij heeft een aansluiting op 400 V nodig." },
+      { key: "teddh30", waarom: "Brengt **een onverwarmde ruwbouw** in de Ardense winter op temperatuur, zodat de condensdroger goed werkt. Hij werkt op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Bertrix: over de E411 tot op het plateau",
@@ -33569,7 +33569,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk350", waarom: "**Voor een verbouwde hoeve of schuur.** Tot 70 liter per dag in ruimtes tot ongeveer 400 m³, voldoende voor een gelijkvloers in breuksteen met nieuw pleisterwerk." },
       { key: "radiaal2250", waarom: "Blaast **over een chape op vloerverwarming** zolang de verwarming nog niet aan mag, zodat de vloer gelijkmatig droogt." },
-      { key: "teddh20", waarom: "Een **ongeïsoleerde schuur** komt in de winter niet vanzelf boven vijftien graden. Deze kachel op 400 V brengt de ruimte eerst op temperatuur." },
+      { key: "teddh20", waarom: "Een **ongeïsoleerde schuur** komt in de winter niet vanzelf boven vijftien graden. Deze kachel op 230 V brengt de ruimte eerst op temperatuur." },
       { key: "ttk170", waarom: "**Voor één kamer of een badkamer** in een dorpswoning. Compact, tot 50 liter per dag, voor ruimtes tot ongeveer 250 m³." },
     ],
     levering: {
@@ -33628,7 +33628,7 @@ const G: Gemeente[] = [
       { key: "revolution", waarom: "**Voor de koude kamer aan de kant van de helling.** Deze adsorptiedroger neemt ook vocht op als de temperatuur laag blijft." },
       { key: "ttv4500", waarom: "Houdt de lucht in beweging langs **de achtermuur die half in de helling zit**, zodat het vocht niet tegen het pleisterwerk blijft hangen." },
       { key: "ttk170", waarom: "**Voor een gîte of een kleine vakantiewoning.** Deze compacte droger haalt tot 50 liter per dag uit ruimtes tot ongeveer 250 m³." },
-      { key: "teddh20", waarom: "Warmt **een huis in het bos** op dat de winter onverwarmd doorkwam, tot de droger goed werkt. Hij vraagt een aansluiting op 400 V." },
+      { key: "teddh20", waarom: "Warmt **een huis in het bos** op dat de winter onverwarmd doorkwam, tot de droger goed werkt. Hij werkt op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Herbeumont: de laatste kilometers door het bos",
@@ -33684,7 +33684,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk650", waarom: "**Voor een verbouwde stal of boerderij op het plateau.** Tot 110 liter per dag, voor ruimtes tot ongeveer 600 m³." },
-      { key: "teddh30", waarom: "Brengt **een groot, onverwarmd volume** op een temperatuur waarbij de droger goed werkt. Deze kachel heeft een aansluiting op 400 V (krachtstroom) nodig." },
+      { key: "teddh30", waarom: "Brengt **een groot, onverwarmd volume** op een temperatuur waarbij de droger goed werkt. Deze kachel werkt op een gewoon stopcontact." },
       { key: "ttv4500", waarom: "Blaast de vochtige lucht weg langs **de dikke stenen muur van een dorpshuis aan de Lesse**, zodat het pleisterwerk sneller droogt." },
       { key: "ttk350", waarom: "**Voor een dorpswoning in het dal** die u per verdieping renoveert: tot 70 liter per dag, voor ruimtes tot ongeveer 400 m³." },
     ],
@@ -33800,7 +33800,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk650", waarom: "**Voor een burgerhuis met hoge plafonds** in de oude stad: 110 liter per dag, voor een volume tot ongeveer 600 m³." },
       { key: "ttk350", waarom: "Voor **een nieuwbouwwoning in Heinsch of Toernich** met verse chape: 70 liter per dag, tot ongeveer 400 m³." },
-      { key: "teddh30", waarom: "**Voor een onverwarmde winterwerf**: deze elektrische kachel van 30 kW op krachtstroom (400 V) brengt de ruimte boven 15 °C, zodat een condensdroger goed werkt." },
+      { key: "teddh30", waarom: "**Voor een onverwarmde winterwerf**: deze elektrische kachel van 3,3 kW op 230 V brengt de ruimte boven 15 °C, zodat een condensdroger goed werkt." },
       { key: "revolution", waarom: "Voor **een koude kelder aan de heuvelkant**: een adsorptiedroger blijft daar vocht opnemen, ook waar een condensdroger stilvalt." },
     ],
     levering: {
@@ -33859,7 +33859,7 @@ const G: Gemeente[] = [
       { key: "ttk350", waarom: "**Voor een nieuwbouwwoning aan de dorpsrand**: 70 liter per dag, voor een volume tot ongeveer 400 m³." },
       { key: "radiaal2250", waarom: "Deze radiaalventilator (2 250 m³/u) blaast **laag en gericht over een verse chape**, zodat de vloer gelijkmatig droogt." },
       { key: "ttk650", waarom: "Voor **een verbouwde schuur of stal** met een groot volume en dikke stenen muren: 110 liter per dag, tot ongeveer 600 m³." },
-      { key: "teddh20", waarom: "Brengt **een onverwarmde woning** boven 15 °C, zodat de droger goed werkt. Deze kachel van 20 kW vraagt krachtstroom (400 V)." },
+      { key: "teddh20", waarom: "Brengt **een onverwarmde woning** boven 15 °C, zodat de droger goed werkt. Deze kachel van 2,5 kW werkt op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Attert: een lange rit, goed gepland",
@@ -33917,7 +33917,7 @@ const G: Gemeente[] = [
       { key: "ttk170", waarom: "**Voor een arbeiderswoning in Athus** die kamer per kamer gerenoveerd wordt: 50 liter per dag, compact genoeg voor een smalle trap." },
       { key: "ttk350", waarom: "Voor **een nieuwbouw in Halanzy of Aix-sur-Cloie** met verse chape en pleisterwerk: 70 liter per dag, tot ongeveer 400 m³." },
       { key: "ttv4500", waarom: "In **een smalle, diepe rijwoning** stuurt deze ventilator (4 500 m³/u) de droge lucht naar achteren, waar de droger zelf niet bij komt." },
-      { key: "teddh30", waarom: "**Voor een kelder of gelijkvloers dat in de winter koud blijft**: eerst opwarmen boven 15 °C, dan drogen. Deze kachel vraagt krachtstroom (400 V)." },
+      { key: "teddh30", waarom: "**Voor een kelder of gelijkvloers dat in de winter koud blijft**: eerst opwarmen boven 15 °C, dan drogen. Deze kachel werkt op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Aubange: tot in de zuidoosthoek van het land",
@@ -33974,7 +33974,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "revolution", waarom: "**Voor een koude kelder aan de bergkant**: deze adsorptiedroger blijft ook in de kou vocht opnemen en kan via slangen gericht drogen." },
       { key: "ttk170", waarom: "Voor **een kamer of badkamer in een oud stenen huis**: compact, 50 liter per dag, voor een volume tot ongeveer 250 m³." },
-      { key: "teddh20", waarom: "Brengt **een onverwarmde verdieping** eerst boven 15 °C, zodat een condensdroger op gang komt. Deze kachel van 20 kW werkt op 400 V." },
+      { key: "teddh20", waarom: "Brengt **een onverwarmde verdieping** eerst boven 15 °C, zodat een condensdroger op gang komt. Deze kachel van 2,5 kW werkt op 230 V." },
       { key: "ttv4500", waarom: "Langs **een dikke natuurstenen muur** houdt deze ventilator de lucht in beweging, zodat de droger het vocht sneller opneemt." },
     ],
     levering: {
@@ -34090,7 +34090,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk350", waarom: "**Voor een nieuwbouwwoning in Habay-la-Neuve of Hachy**: 70 liter per dag, voor een volume tot ongeveer 400 m³." },
       { key: "radiaal2250", waarom: "Voor **de chape in een nieuwbouw aan de bosrand**: deze radiaalventilator blaast laag over de vloer, zodat ze gelijkmatig droogt." },
-      { key: "teddh30", waarom: "Voor **een koud stenen huis in de winter**: deze kachel van 30 kW op 400 V brengt de ruimte boven 15 °C, zodat de droger goed werkt." },
+      { key: "teddh30", waarom: "Voor **een koud stenen huis in de winter**: deze kachel van 3,3 kW op 230 V brengt de ruimte boven 15 °C, zodat de droger goed werkt." },
       { key: "ttk170", waarom: "Voor **een badkamer of keuken** in een gerenoveerd dorpshuis: compact, 50 liter per dag, met de deur dicht." },
     ],
     levering: {
@@ -34115,7 +34115,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Heb ik krachtstroom nodig voor een bouwkachel in Habay?",
-        a: "Ja, onze elektrische bouwkachels van 20 en 30 kW werken op 400 V. De drogers en ventilatoren draaien op een gewoon stopcontact. Is er op de werf geen krachtstroom, meld dat dan bij de reservatie, zodat we de opstelling daarop afstemmen.",
+        a: "Nee, onze elektrische bouwkachels van 2,5 en 3,3 kW werken op 230 V, net als de drogers en de ventilatoren. Voorzie wel een vrije kring van 16 A voor de grootste kachel, want die neemt er met 14,4 A bijna een volledige in beslag.",
       },
       {
         q: "Vanaf wanneer kan ik een levering in Habay plannen?",
@@ -34206,7 +34206,7 @@ const G: Gemeente[] = [
       { key: "ttk350", waarom: "**Voor een diep rijhuis in de kern van Virton**: 70 liter per dag en een bereik tot ongeveer 400 m³. Genoeg voor een gelijkvloers dat van voor tot achter nieuw gepleisterd is." },
       { key: "ttv4500", waarom: "In een Lotharingse plattegrond stroomt de lucht niet vanzelf van de straat naar de tuin. **Deze ventilator verplaatst 4 500 m³ lucht per uur** door de middelste kamers, waar het vocht anders blijft staan." },
       { key: "radiaal2250", waarom: "Voor **de nieuwe chape in een omgebouwde stal**. De radiaalventilator blaast de vochtige luchtlaag vlak over de vloer weg, ook onder de trap en in de hoeken." },
-      { key: "teddh20", waarom: "Een schuur die woning wordt, is in de winter **een koud volume met dikke stenen muren**. Deze kachel van 20 kW brengt de ruimte boven 15 °C. Ze vraagt een aansluiting op 400 V krachtstroom." },
+      { key: "teddh20", waarom: "Een schuur die woning wordt, is in de winter **een koud volume met dikke stenen muren**. Deze kachel van 2,5 kW brengt de ruimte boven 15 °C. Ze werkt op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Virton: een lange rit, vooraf gepland",
@@ -34261,7 +34261,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk170", waarom: "**Voor een vakantiewoning die kamer per kamer opgeknapt wordt**: compact, 50 liter per dag voor ruimtes tot 250 m³ en zuinig op een gewoon stopcontact." },
-      { key: "teddh30", waarom: "Een huis dat de hele winter leeg stond, is koud tot in de muren. **Deze kachel van 30 kW** brengt een groot volume op temperatuur. Ze vraagt 400 V, meld dus vooraf of die aansluiting er is." },
+      { key: "teddh30", waarom: "Een huis dat de hele winter leeg stond, is koud tot in de muren. **Deze kachel van 3,3 kW** brengt een groot volume op temperatuur. Ze werkt op een gewoon stopcontact; meld vooraf wel of er een vrije kring is." },
       { key: "revolution", waarom: "Voor **de kelder van een huis vlak bij de Semois**. De adsorptiedroger neemt ook in een koude ruimte vocht op en kan via slangen gericht drogen." },
       { key: "ttk350", waarom: "Bij een volledige renovatie in Jamoigne of Izel droogt dit toestel **een gelijkvloers met nieuwe chape en pleister** in één keer: 70 liter per dag, tot ongeveer 400 m³." },
     ],
@@ -34376,7 +34376,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk650", waarom: "**Voor een schuur die volledig woning wordt**: 110 liter per dag en een bereik tot 600 m³, voor het grote volume onder een hoge nok." },
       { key: "radiaal2250", waarom: "Een dikke chape in een vroegere stal droogt van boven. **Deze radiaalventilator blaast vlak over de vloer** en houdt de droging op gang tot in de hoeken." },
-      { key: "teddh30", waarom: "Een onverwarmde schuur met stenen muren komt in de winter **niet vanzelf boven 15 °C**. Deze kachel van 30 kW doet dat wel. Ze vraagt 400 V, een aansluiting die op een boerderij vaak aanwezig is." },
+      { key: "teddh30", waarom: "Een onverwarmde schuur met stenen muren komt in de winter **niet vanzelf boven 15 °C**. Deze kachel van 3,3 kW doet dat wel. Ze werkt op een gewoon stopcontact, dat op een boerderij altijd wel te vinden is." },
       { key: "ttv4500", waarom: "Langs **de lange, koude buitenmuren** van een Lotharingse boerderij houdt deze ventilator de lucht in beweging. Zo blijft het vocht niet tegen de steen hangen." },
     ],
     levering: {
@@ -34397,7 +34397,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Is er krachtstroom nodig voor de bouwkachel in mijn boerderij?",
-        a: "Ja, onze elektrische bouwkachels vragen 400 V. Op een oude boerderij is die aansluiting er vaak nog, maar niet altijd. Kijk het na in de meterkast of vraag het aan uw elektricien, en meld het bij de reservatie als ze ontbreekt.",
+        a: "Nee, de kachels draaien op 230 V. Kijk eerder na of er een vrije kring van 16 A is in de ruimte die droog moet: de kachel van 3,3 kW neemt er met 14,4 A bijna een volledige in beslag.",
       },
       {
         q: "Wanneer kan de vloerder op een chape in een vroegere stal?",
@@ -34548,7 +34548,7 @@ const G: Gemeente[] = [
       { key: "ttk650", waarom: "**Voor een nieuwbouw met chape en pleister op twee verdiepingen**: 110 liter per dag en een bereik tot 600 m³, voor een opleverdatum die vastligt." },
       { key: "radiaal2250", waarom: "Een verse chape droogt van boven. **Deze radiaalventilator blaast vlak over de vloer** en houdt de droging gelijkmatig tot in de hoeken." },
       { key: "ttk350", waarom: "Voor **de renovatie van een oud huis in Châtillon of Meix-le-Tige**: 70 liter per dag, ruim genoeg voor een gelijkvloers met nieuw pleisterwerk." },
-      { key: "teddh20", waarom: "Op een winterwerf in de Gaume zakt de temperatuur 's nachts onder 15 °C. **Deze kachel van 20 kW houdt de ruimte warm**. Ze vraagt 400 V, op een werf meestal aanwezig." },
+      { key: "teddh20", waarom: "Op een winterwerf in de Gaume zakt de temperatuur 's nachts onder 15 °C. **Deze kachel van 2,5 kW houdt de ruimte warm**. Ze werkt op een gewoon stopcontact, op een werf zelden een probleem." },
     ],
     levering: {
       kop: "Leveren in Saint-Léger: via de E411 richting Aarlen",
@@ -34605,7 +34605,7 @@ const G: Gemeente[] = [
       { key: "ttk350", waarom: "**Voor een huis aan de Semois dat na een renovatie opnieuw gepleisterd is**: 70 liter per dag, voor ruimtes tot ongeveer 400 m³." },
       { key: "revolution", waarom: "Voor **een kelder die in het voorjaar vochtig wordt**. De adsorptiedroger werkt ook in een koude ruimte en droogt via slangen tot onder een vloer." },
       { key: "radiaal2250", waarom: "Bij **een nieuwe chape in een verbouwde boerderij in Rossignol of Bellefontaine** houdt deze ventilator de luchtstroom vlak over de vloer, waar het vocht vrijkomt." },
-      { key: "teddh30", waarom: "Een groot onverwarmd volume in een verbouwde hoeve komt in de winter **niet vanzelf boven 15 °C**. Deze kachel van 30 kW doet dat wel. Ze vraagt 400 V krachtstroom." },
+      { key: "teddh30", waarom: "Een groot onverwarmd volume in een verbouwde hoeve komt in de winter **niet vanzelf boven 15 °C**. Deze kachel van 3,3 kW doet dat wel. Ze werkt op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Tintigny: over de E411 tot in de Semoisvallei",
@@ -34662,7 +34662,7 @@ const G: Gemeente[] = [
       { key: "ttk650", waarom: "**Voor een omgebouwde stal of schuur** met een hoge nok: 110 liter per dag, voor ruimtes tot ongeveer 600 m³." },
       { key: "ttk350", waarom: "Voor een nieuwbouwwoning in een van de dorpen: 70 liter per dag, geschikt voor een gelijkvloers met **verse chape en pleisterwerk**." },
       { key: "radiaal2250", waarom: "**Voor een kelder in aanbouw** die nat bleef: deze radiaalventilator blaast lucht laag over de vloerplaat en tot in de hoeken." },
-      { key: "teddh30", waarom: "Een hoeve in renovatie is zelden verwarmd. Deze kachel van 30 kW op krachtstroom brengt een **koude ruimte met dikke muren** boven 15 °C, zodat de droger beter werkt." },
+      { key: "teddh30", waarom: "Een hoeve in renovatie is zelden verwarmd. Deze kachel van 3,3 kW op 230 V brengt een **koude ruimte met dikke muren** boven 15 °C, zodat de droger beter werkt." },
     ],
     levering: {
       kop: "Leveren in Hannuit: over de E40 en het plateau",
@@ -34719,7 +34719,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk170", waarom: "Voor **een dorpswoning die u kamer per kamer** opknapt: 50 liter per dag, compact en makkelijk te verplaatsen." },
       { key: "ttk350", waarom: "**Voor een nieuwe chape** over het hele gelijkvloers, nadat de oude vloer op volle grond eruit ging: 70 liter per dag." },
-      { key: "teddh20", waarom: "Op een winterwerf brengt deze kachel van 20 kW (krachtstroom) een afgesloten ruimte op een temperatuur waarbij de droger vlot werkt." },
+      { key: "teddh20", waarom: "Op een winterwerf brengt deze kachel van 2,5 kW (230 V) een afgesloten ruimte op een temperatuur waarbij de droger vlot werkt." },
       { key: "ttv4500", waarom: "Deze ventilator houdt de lucht boven een verse chape in beweging, zodat de vloer **gelijkmatig** droogt en niet alleen vlak naast de droger." },
     ],
     levering: {
@@ -34833,7 +34833,7 @@ const G: Gemeente[] = [
       ],
     },
     toestellen: [
-      { key: "teddh30", waarom: "**Voor een stenen huis dat lang koud blijft**: deze kachel van 30 kW op krachtstroom brengt het gelijkvloers op een temperatuur waarbij de droger goed werkt." },
+      { key: "teddh30", waarom: "**Voor een stenen huis dat lang koud blijft**: deze kachel van 3,3 kW op 230 V brengt het gelijkvloers op een temperatuur waarbij de droger goed werkt." },
       { key: "ttv4500", waarom: "Langs **een dikke muur met een kalkstenen sokkel** blaast hij de vochtige luchtlaag weg, zodat de wand zijn vocht sneller afgeeft." },
       { key: "ttk350", waarom: "Voor **nieuwbouw op de helling** boven de Mehaigne: 70 liter per dag, voor ruimtes tot ongeveer 400 m³." },
       { key: "ttk650", waarom: "Voor **een hoeve die in één keer gerenoveerd wordt**, met nieuwe vloeren en pleisterwerk in alle vleugels: 110 liter per dag." },
@@ -34893,7 +34893,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk350", waarom: "**Voor een oude hoeve in het dal** die vleugel per vleugel hersteld wordt: 70 liter per dag, en makkelijk naar de volgende vleugel te verplaatsen." },
       { key: "revolution", waarom: "Voor **een koele kelder of berging**: deze adsorptiedroger blijft ook bij lage temperatuur vocht uit de lucht halen, waar een condensdroger traag wordt." },
-      { key: "teddh20", waarom: "Deze kachel van 20 kW op krachtstroom warmt een kamer met oude muren op, zodat de droger beter werkt. Stel hem gematigd in om het **pleisterwerk niet te forceren**." },
+      { key: "teddh20", waarom: "Deze kachel van 2,5 kW op 230 V warmt een kamer met oude muren op, zodat de droger beter werkt. Stel hem gematigd in om het **pleisterwerk niet te forceren**." },
       { key: "ttk170", waarom: "Voor **een dorpshuis in Hanneche of Lamontzée** waar u per kamer werkt: compact, met 50 liter per dag." },
     ],
     levering: {
@@ -34952,7 +34952,7 @@ const G: Gemeente[] = [
       { key: "ttk350", waarom: "**Voor een dorpshuis aan de Jeker** na een renovatie van het gelijkvloers: 70 liter per dag, op een standaard stopcontact." },
       { key: "radiaal2250", waarom: "Over **een vernieuwde vloer op volle grond** die nat blijft, blaast deze radiaalventilator gericht lucht tot in de hoeken." },
       { key: "ttk650", waarom: "**Voor een hoevevleugel met nieuwe vloer en pleisterwerk** in één open volume: 110 liter per dag, voor ruimtes tot ongeveer 600 m³." },
-      { key: "teddh30", waarom: "Stallen en schuren zijn nooit verwarmd geweest. Deze kachel van 30 kW op krachtstroom brengt de ruimte op temperatuur, zodat **de droger goed kan werken**." },
+      { key: "teddh30", waarom: "Stallen en schuren zijn nooit verwarmd geweest. Deze kachel van 3,3 kW op 230 V brengt de ruimte op temperatuur, zodat **de droger goed kan werken**." },
     ],
     levering: {
       kop: "Leveren in Geer: over de E40, afrit Borgworm",
@@ -35124,7 +35124,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "revolution", waarom: "**Voor een koud gelijkvloers bij de Jeker**: deze adsorptiedroger neemt ook bij lage temperatuur vocht op, waar een condensdroger traag wordt. Hij droogt via slangen." },
       { key: "ttk350", waarom: "Voor een hoeve die woning wordt: 70 liter per dag, geschikt tot ongeveer 400 m³ per droogzone." },
-      { key: "teddh30", waarom: "Brengt **een onverwarmde hoeveruimte** in de winter eerst op temperatuur, zodat de droger zijn volle capaciteit haalt. De kachel vraagt een aansluiting op 400 V krachtstroom." },
+      { key: "teddh30", waarom: "Brengt **een onverwarmde hoeveruimte** in de winter eerst op temperatuur, zodat de droger zijn volle capaciteit haalt. De kachel werkt op een gewoon stopcontact." },
       { key: "radiaal2250", waarom: "Blaast gericht over een natte vloer of in de hoek tegen een oude buitenmuur, waar het vocht in een oud huis het langst blijft zitten." },
     ],
     levering: {
@@ -35239,7 +35239,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk350", waarom: "Voor **een oude woning die per verdieping gerenoveerd wordt**: 70 liter per dag, geschikt tot ongeveer 400 m³." },
-      { key: "teddh30", waarom: "**Voor een winterwerf op het plateau**: houdt een casco boven 15 °C, zodat de condensdroger rendement haalt. Hij werkt op 400 V krachtstroom." },
+      { key: "teddh30", waarom: "**Voor een winterwerf op het plateau**: houdt een casco boven 15 °C, zodat de condensdroger rendement haalt. Hij werkt op 230 V." },
       { key: "ttv4500", waarom: "Voert de verzadigde lucht af langs **een dikke bakstenen muur**, zodat die muur gelijkmatiger droogt." },
       { key: "ttk170", waarom: "Voor een kleinere klus, zoals een badkamer of een slaapkamer na een daklek: compact, 0,75 kW en makkelijk te verplaatsen." },
     ],
@@ -35261,7 +35261,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Kan ik in de winter een chape laten drogen in een onverwarmde nieuwbouw?",
-        a: "Ja, maar dan met warmte erbij. Koude lucht neemt weinig vocht op, en onder 15 °C werkt een condensdroger traag. Een elektrische kachel naast de droger houdt de ruimte op temperatuur. Let wel: die kachel vraagt een aansluiting op 400 V.",
+        a: "Ja, maar dan met warmte erbij. Koude lucht neemt weinig vocht op, en onder 15 °C werkt een condensdroger traag. Een elektrische kachel naast de droger houdt de ruimte op temperatuur. Die kachel werkt op een gewoon stopcontact.",
       },
       {
         q: "Leveren jullie ook in Haneffe, Jeneffe en Limont?",
@@ -35298,7 +35298,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk650", waarom: "**Voor een stal of schuur die woonruimte wordt**: 110 liter per dag voor een groot volume, tot ongeveer 600 m³." },
       { key: "radiaal2250", waarom: "Blaast gericht over de nieuwe vloer van een omgebouwde stal, zodat **randen en hoeken** even snel drogen als het midden. Met IP55 kan hij tegen een stoffige werf." },
-      { key: "teddh30", waarom: "Brengt een ruimte die nooit verwarmd werd **boven 15 °C**, zodat de droger zijn capaciteit haalt. Reken op een aansluiting van 400 V." },
+      { key: "teddh30", waarom: "Brengt een ruimte die nooit verwarmd werd **boven 15 °C**, zodat de droger zijn capaciteit haalt. Reken op een gewoon stopcontact." },
       { key: "ttk350", waarom: "Voor het woonhuis van de hoeve of een dorpswoning in renovatie: 70 liter per dag en bruikbaar tot ongeveer 400 m³." },
     ],
     levering: {
@@ -35415,7 +35415,7 @@ const G: Gemeente[] = [
       { key: "ttk350", waarom: "**Voor nieuwbouw met vloerverwarming**: 70 liter per dag, voldoende voor een volledig gelijkvloers tot ongeveer 400 m³." },
       { key: "radiaal2250", waarom: "Blaast **vlak over de chape**, zodat de luchtlaag boven de vloer niet verzadigd raakt en het vocht gelijkmatig uit de vloer komt." },
       { key: "ttk170", waarom: "Voor een renovatie in een rijwoning bij het station: compact genoeg voor een smalle trap en zuinig met 0,75 kW." },
-      { key: "teddh20", waarom: "Brengt **een koude kelder onder een oude woning** boven 15 °C, waar de droger beter vocht opneemt. Deze kachel van 20 kW vraagt 400 V." },
+      { key: "teddh20", waarom: "Brengt **een koude kelder onder een oude woning** boven 15 °C, waar de droger beter vocht opneemt. Deze kachel van 2,5 kW werkt op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Remicourt: langs de E40",
@@ -35472,7 +35472,7 @@ const G: Gemeente[] = [
       { key: "revolution", waarom: "**Voor een souterrain onder een herenhuis**, koel en met weinig luchtverversing. Deze adsorptiedroger blijft werken in een koude ruimte, waar een condensdroger veel minder water opvangt." },
       { key: "ttk350", waarom: "Voor een verdieping in een opgedeeld herenhuis met **hoge plafonds**: 70 liter per dag, voor ruimtes tot ongeveer 400 m³ met nieuw pleisterwerk." },
       { key: "ttk170", waarom: "Voor een appartement op de Coteaux of in Outremeuse: een **compact toestel** dat vlot een smalle trap op kan, met een capaciteit van 50 liter per dag." },
-      { key: "teddh30", waarom: "**Voor een kelder bij de kaaien** die in de winter koud blijft. Deze kachel van 30 kW warmt de ruimte op, zodat de droger ernaast beter werkt. Hij vraagt een aansluiting op 400 V." },
+      { key: "teddh30", waarom: "**Voor een kelder bij de kaaien** die in de winter koud blijft. Deze kachel van 3,3 kW warmt de ruimte op, zodat de droger ernaast beter werkt. Hij werkt op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Luik: over de E313, tot op de helling",
@@ -35592,7 +35592,7 @@ const G: Gemeente[] = [
       { key: "ttk650", waarom: "**Voor een schuur die woning wordt**: 110 liter per dag en geschikt voor ruimtes tot ongeveer 600 m³, ook met veel nieuw pleisterwerk." },
       { key: "ttv4500", waarom: "In een verbouwde stal blijft vochtige lucht onder de nok of tegen de vloer hangen. Deze ventilator **houdt het hele volume in beweging**." },
       { key: "ttk350", waarom: "Voor een nieuwbouwwoning in Hognoul of Fooz: 70 liter per dag, voor een gelijkvloers met verse chape tot ongeveer 400 m³." },
-      { key: "teddh30", waarom: "**Voor een hoeve zonder verwarming** in de winter. Deze bouwkachel van 30 kW brengt de ruimte op temperatuur, zodat de droger beter werkt. Voorzie een aansluiting op krachtstroom (400 V)." },
+      { key: "teddh30", waarom: "**Voor een hoeve zonder verwarming** in de winter. Deze bouwkachel van 3,3 kW brengt de ruimte op temperatuur, zodat de droger beter werkt. Voorzie een vrij stopcontact." },
     ],
     levering: {
       kop: "Leveren in Awans: langs de E40 en de veldwegen",
@@ -35706,7 +35706,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk170", waarom: "**Voor een arbeiderswoning met een steile trap**: compact en aan te sluiten op een standaard stopcontact. U verplaatst hem zonder moeite van kamer naar kamer." },
-      { key: "teddh30", waarom: "Voor een kelder of achterkeuken **tegen de helling** die het hele jaar koud blijft. Deze kachel van 30 kW op 400 V warmt de ruimte op, zodat de condensdroger beter werkt." },
+      { key: "teddh30", waarom: "Voor een kelder of achterkeuken **tegen de helling** die het hele jaar koud blijft. Deze kachel van 3,3 kW op 230 V warmt de ruimte op, zodat de condensdroger beter werkt." },
       { key: "revolution", waarom: "**Voor een kelder onder straatniveau** die koel en vochtig blijft. Deze adsorptiedroger werkt ook in koude ruimtes en droogt via slangen." },
       { key: "ttk350", waarom: "Voor een volledige renovatie met nieuw pleisterwerk op twee verdiepingen: 70 liter per dag, en u verplaatst hem verdieping per verdieping." },
     ],
@@ -35766,7 +35766,7 @@ const G: Gemeente[] = [
       { key: "ttk650", waarom: "**Voor een kelder of benedenverdieping bij de Maas** na een lek of hoog water: 110 liter per dag, voor ruimtes tot ongeveer 600 m³." },
       { key: "radiaal2250", waarom: "Voor een natte keldervloer: deze radiaalventilator blaast **gericht over de vloer en in de hoeken**, waar het water het langst blijft liggen." },
       { key: "ttk350", waarom: "Voor een renovatie op de helling in Ivoz-Ramet of Mons-lez-Liège: 70 liter per dag, voor een gelijkvloers met nieuw pleisterwerk." },
-      { key: "teddh30", waarom: "**Voor een ruimte tegen de helling** die koud blijft. Deze elektrische bouwkachel van 30 kW brengt ze op temperatuur, zodat de droger beter rendeert. Hij werkt op krachtstroom." },
+      { key: "teddh30", waarom: "**Voor een ruimte tegen de helling** die koud blijft. Deze elektrische bouwkachel van 3,3 kW brengt ze op temperatuur, zodat de droger beter rendeert. Hij werkt op 230 V." },
     ],
     levering: {
       kop: "Leveren in Flémalle: langs de Maas of de helling op",
@@ -35967,7 +35967,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Kan een bouwdroger draaien op de elektrische installatie van een oude woning?",
-        a: "De condensdrogers en ventilatoren werken op een standaard stopcontact van 230 volt. Is de installatie oud, verdeel de toestellen dan over verschillende kringen. Alleen de bouwkachels vragen een aansluiting op 400 volt, en die bespreken we vooraf met u.",
+        a: "De condensdrogers en ventilatoren werken op een standaard stopcontact van 230 volt. Is de installatie oud, verdeel de toestellen dan over verschillende kringen. Alle toestellen werken op 230 V; we bespreken vooraf hoeveel vrije kringen u nodig hebt.",
       },
     ],
     realisaties: [],
@@ -35997,7 +35997,7 @@ const G: Gemeente[] = [
       { key: "ttk650", waarom: "**Voor een nieuwbouw met chape op het hele gelijkvloers**: 110 liter per dag, voor ruimtes tot ongeveer 600 m³." },
       { key: "radiaal2250", waarom: "Deze radiaalventilator blaast gericht over **een verse chape**, zodat ook de hoek bij de terrasdeur meedroogt." },
       { key: "ttk350", waarom: "Voor **een dorpshuis in Haccourt of Hermalle** dat verdieping per verdieping wordt gerenoveerd: 70 liter per dag." },
-      { key: "teddh20", waarom: "Deze bouwkachel van 20 kW warmt **een koud gelijkvloers in de vallei** op, zodat de condensdroger beter werkt. Ze vraagt 400 V." },
+      { key: "teddh20", waarom: "Deze bouwkachel van 2,5 kW warmt **een koud gelijkvloers in de vallei** op, zodat de condensdroger beter werkt. Ze werkt op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Oupeye",
@@ -36054,7 +36054,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "revolution", waarom: "**Voor de kelder van een stadshuis bij de Maas.** De adsorptiedroger blijft werken in de kou, waar een condensdroger rendement verliest." },
       { key: "ttk350", waarom: "Voor **een woning in Cheratte of Argenteau** met nieuw pleisterwerk: 70 liter per dag, tot ongeveer 400 m³." },
-      { key: "teddh30", waarom: "Op **een winterwerf in een oud huis** brengt deze kachel van 30 kW de ruimte boven 15 °C. Ze vraagt krachtstroom op 400 V." },
+      { key: "teddh30", waarom: "Op **een winterwerf in een oud huis** brengt deze kachel van 3,3 kW de ruimte boven 15 °C. Ze werkt op een gewoon stopcontact." },
       { key: "ttv4500", waarom: "Langs **een muur aan de bergkant** blaast hij de natte luchtlaag weg, zodat de droger dat vocht opneemt." },
     ],
     levering: {
@@ -36169,7 +36169,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk650", waarom: "**Voor een omgebouwde stal of schuur** met een groot, open volume: 110 liter per dag, tot ongeveer 600 m³." },
-      { key: "teddh30", waarom: "**Voor een hoeve die in het najaar wordt afgewerkt.** Deze kachel van 30 kW warmt een koude ruimte op, zodat het drogen vooruitgaat. Ze vraagt 400 V." },
+      { key: "teddh30", waarom: "**Voor een hoeve die in het najaar wordt afgewerkt.** Deze kachel van 3,3 kW warmt een koude ruimte op, zodat het drogen vooruitgaat. Ze werkt op een gewoon stopcontact." },
       { key: "ttv4500", waarom: "In een hoge ruimte onder het dak houdt deze ventilator de lucht in beweging, zodat **het pleisterwerk tot bovenaan** gelijk droogt." },
       { key: "ttk350", waarom: "Voor **een dorpshuis in Warsage of Berneau** of een woning in een verkaveling: 70 liter per dag, tot ongeveer 400 m³." },
     ],
@@ -36191,7 +36191,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Werkt een bouwdroger in een hoeve zonder verwarming?",
-        a: "Een condensdroger heeft een temperatuur boven 15 °C nodig om goed te werken. In een onverwarmde hoeve zetten we er daarom een bouwkachel bij, of kiezen we een adsorptiedroger. De kachel vraagt een aansluiting op 400 volt, dus we vragen vooraf welke stroom er is.",
+        a: "Een condensdroger heeft een temperatuur boven 15 °C nodig om goed te werken. In een onverwarmde hoeve zetten we er daarom een bouwkachel bij, of kiezen we een adsorptiedroger. De kachel werkt op een gewoon stopcontact; we vragen vooraf wel hoeveel kringen er vrij zijn.",
       },
       {
         q: "Leveren jullie ook in kleine dorpen zoals Feneur en Mortroux?",
@@ -36343,7 +36343,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk350", waarom: "**Voor een mijnwerkershuis in Retinne of Romsée** dat volledig gerenoveerd wordt: 70 liter per dag, tot ongeveer 400 m³." },
-      { key: "teddh20", waarom: "Een **woning die lang leeg stond**, warmt deze bouwkachel van 20 kW eerst op, zodat het drogen vooruitgaat. Ze vraagt 400 V." },
+      { key: "teddh20", waarom: "Een **woning die lang leeg stond**, warmt deze bouwkachel van 2,5 kW eerst op, zodat het drogen vooruitgaat. Ze werkt op een gewoon stopcontact." },
       { key: "ttk650", waarom: "**Voor een verkavelingswoning met een verse chape**: 110 liter per dag, zodat de vloer sneller klaar is voor afwerking." },
       { key: "radiaal2250", waarom: "Deze radiaalventilator blaast **gericht over een chape**, zodat ook de randen en hoeken van de vloer meedrogen." },
     ],
@@ -36373,7 +36373,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Hoeveel stroom verbruikt een bouwdroger?",
-        a: "Dat hangt af van het model. Het compacte model vraagt 0,75 kW, de middelste 1,1 kW en de grootste 1,4 kW. Een bouwkachel van 20 of 30 kW verbruikt veel meer, en die zetten we alleen in als het nodig is.",
+        a: "Dat hangt af van het model. Het compacte model vraagt 0,75 kW, de middelste 1,1 kW en de grootste 1,4 kW. Een bouwkachel van 2,5 of 3,3 kW verbruikt veel meer, en die zetten we alleen in als het nodig is.",
       },
     ],
     realisaties: [],
@@ -36401,7 +36401,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk650", waarom: "**Voor een hoeve of omgebouwde schuur** met een groot volume: 110 liter per dag, tot ongeveer 600 m³." },
-      { key: "teddh30", waarom: "**Voor de koude binnenruimte van een hoeve** in de winter. Deze kachel van 30 kW brengt de ruimte boven 15 °C, zodat een condensdroger goed werkt. Ze vraagt 400 V." },
+      { key: "teddh30", waarom: "**Voor de koude binnenruimte van een hoeve** in de winter. Deze kachel van 3,3 kW brengt de ruimte boven 15 °C, zodat een condensdroger goed werkt. Ze werkt op een gewoon stopcontact." },
       { key: "ttk170", waarom: "Voor **één kamer in een woning in Micheroux** met nieuw pleisterwerk: compact, 50 liter per dag." },
       { key: "revolution", waarom: "Voor **een kelder die een nieuwe functie krijgt**: deze adsorptiedroger haalt ook in een koele ruimte vocht uit de lucht." },
     ],
@@ -36426,8 +36426,8 @@ const G: Gemeente[] = [
         a: "Eerst moet het bouwvocht eruit, en daarna moet vaststaan dat er geen vocht van buiten binnenkomt. Het eerste doet een droger. Voor het tweede meet de technieker bij de plaatsing en bij het ophalen. Blijft de waarde hoog, dan is er meer nodig dan drogen.",
       },
       {
-        q: "Is er krachtstroom op 400 volt nodig op mijn werf in Melen?",
-        a: "Alleen voor de bouwkachels. De drogers en ventilatoren werken op een standaard stopcontact van 230 volt. Heeft de hoeve geen krachtstroom, meld dat dan bij de reservatie. We stellen dan een opstelling zonder kachel voor, bijvoorbeeld met een adsorptiedroger.",
+        q: "Is er krachtstroom nodig op mijn werf in Melen?",
+        a: "Nee. De drogers, de ventilatoren en de bouwkachels werken allemaal op 230 V. Meld bij de reservatie wel hoeveel vrije kringen er zijn, dan stemmen we de opstelling daarop af.",
       },
       {
         q: "Hoe plannen jullie een levering zo ver van Aartselaar?",
@@ -36460,7 +36460,7 @@ const G: Gemeente[] = [
       { key: "ttk650", waarom: "**Voor een gelijkvloers dat lang onder water stond**: 110 liter per dag en een bereik tot 600 m³, zodat muren en vloer samen drogen." },
       { key: "radiaal2250", waarom: "Deze radiaalventilator blaast **laag over een natte vloer en langs de plinten**, waar het water na een overstroming het langst blijft zitten." },
       { key: "ttk350", waarom: "Voor een verbouwing in Embourg of Beaufays: 70 liter per dag en een bereik tot 400 m³. Dat volstaat voor een gelijkvloers met verse chape of nieuw pleisterwerk." },
-      { key: "teddh30", waarom: "Deze kachel van 30 kW brengt **een leegstaande, onverwarmde woning** boven 15 °C, de temperatuur waarboven een condensdroger goed werkt. Hij vraagt een aansluiting op 400 V." },
+      { key: "teddh30", waarom: "Deze kachel van 3,3 kW brengt **een leegstaande, onverwarmde woning** boven 15 °C, de temperatuur waarboven een condensdroger goed werkt. Hij werkt op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Chaudfontaine: via Luik het dal in",
@@ -36576,7 +36576,7 @@ const G: Gemeente[] = [
       { key: "ttk350", waarom: "**Voor de renovatie van een villa op de helling**: 70 liter per dag en een bereik tot 400 m³, genoeg voor een grote leefruimte." },
       { key: "ttk650", waarom: "Voor een huis in Tilff of aan de Ourthe na waterschade: **110 liter per dag** en een bereik tot 600 m³, om het water uit muren en vloer te halen." },
       { key: "radiaal2250", waarom: "Voor **een keldervloer bij de rivier**: deze radiaalventilator blaast gericht over de vloer en in de hoeken, waar het vocht het langst blijft hangen." },
-      { key: "teddh20", waarom: "Een kelder of een leegstaande villa in de schaduw blijft koel. Deze kachel van 20 kW op 400 V brengt de ruimte op temperatuur voor de droger." },
+      { key: "teddh20", waarom: "Een kelder of een leegstaande villa in de schaduw blijft koel. Deze kachel van 2,5 kW op 230 V brengt de ruimte op temperatuur voor de droger." },
     ],
     levering: {
       kop: "Leveren in Esneux: langs de Ourthe of over de heuvel",
@@ -36695,8 +36695,8 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk350", waarom: "**Voor een verbouwde stenen boerderij**: 70 liter per dag en een bereik tot 400 m³, genoeg voor een woonruimte met nieuw pleisterwerk." },
       { key: "ttv4500", waarom: "Tegen een dikke kalksteenmuur blaast deze ventilator de verzadigde luchtlaag weg, zodat **de muur zijn vocht sneller afgeeft**." },
-      { key: "teddh30", waarom: "Voor **nieuwbouw in de winter**: deze kachel van 30 kW verwarmt een ruwbouw tot boven 15 °C. Hij vraagt krachtstroom (400 V)." },
-      { key: "ttk170", waarom: "Voor een badkamer of een zolder in een nieuwe woning in Louveigné of Dolembreux: compact, 0,75 kW en zonder krachtstroom." },
+      { key: "teddh30", waarom: "Voor **nieuwbouw in de winter**: deze kachel van 3,3 kW verwarmt een ruwbouw tot boven 15 °C. Hij werkt op een gewoon stopcontact." },
+      { key: "ttk170", waarom: "Voor een badkamer of een zolder in een nieuwe woning in Louveigné of Dolembreux: compact, 0,75 kW en genoeg aan een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Sprimont: rechtstreeks langs de E25",
@@ -36724,7 +36724,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Werkt een droger in een koude ruwbouw in de winter?",
-        a: "Een condensdroger verliest onder 15 °C veel rendement. In een ruwbouw zonder verwarming zet de technieker daarom een elektrische kachel naast de droger. Die kachel vraagt krachtstroom; meld vooraf of er op de werf een aansluiting van 400 V is.",
+        a: "Een condensdroger verliest onder 15 °C veel rendement. In een ruwbouw zonder verwarming zet de technieker daarom een elektrische kachel naast de droger. Die kachel werkt op een gewoon stopcontact; meld vooraf of er op de werf al stroom is.",
       },
     ],
     realisaties: [],
@@ -36811,7 +36811,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk650", waarom: "**Na wateroverlast**: 110 liter per dag en een bereik tot 600 m³, zodat een ondergelopen kelder of gelijkvloers meteen begint te drogen." },
       { key: "radiaal2250", waarom: "Voor **een natte vloer in een huis aan het water**: deze radiaalventilator blaast gericht over de tegels en in de hoeken, waar het water blijft staan." },
-      { key: "teddh20", waarom: "Deze kachel van 20 kW brengt **een koude benedenverdieping** boven 15 °C, zodat de droger beter rendeert. Reken op een aansluiting van 400 V." },
+      { key: "teddh20", waarom: "Deze kachel van 2,5 kW brengt **een koude benedenverdieping** boven 15 °C, zodat de droger beter rendeert. Reken op een gewoon stopcontact." },
       { key: "ttk170", waarom: "Voor een bovenverdieping of een kleine renovatie in Poulseur: compact, zuinig en makkelijk een smalle trap op te dragen." },
     ],
     levering: {
@@ -36832,7 +36832,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Kan een droger draaien terwijl ik in het huis woon?",
-        a: "Ja. De drogers en ventilatoren werken op een standaard stopcontact; alleen de kachel vraagt krachtstroom. Ze maken een constant geluid, zoals een ventilator. Zet ze bij voorkeur in een ruimte met de deur dicht. De technieker toont bij de plaatsing hoe u de waterbak leegt of de slang laat aflopen.",
+        a: "Ja. De drogers en ventilatoren werken op een standaard stopcontact; ook de kachel werkt op een gewoon stopcontact. Ze maken een constant geluid, zoals een ventilator. Zet ze bij voorkeur in een ruimte met de deur dicht. De technieker toont bij de plaatsing hoe u de waterbak leegt of de slang laat aflopen.",
       },
       {
         q: "Leveren jullie ook in Poulseur en op het plateau?",
@@ -36930,7 +36930,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk350", waarom: "**Voor een rijhuis dat volledig vernieuwd wordt.** Met 70 liter per dag droogt hij een gelijkvloers met verse chape." },
       { key: "ttk650", waarom: "**Voor een verbouwde hoeve met een groot volume onder het dak.** Hij haalt 110 liter per dag uit de lucht, in ruimtes tot 600 m³." },
-      { key: "teddh30", waarom: "Een schuur die woning wordt, blijft in de winter koud. Deze bouwkachel van 30 kW brengt de ruimte op temperatuur; hij vraagt een aansluiting op 400 V." },
+      { key: "teddh30", waarom: "Een schuur die woning wordt, blijft in de winter koud. Deze bouwkachel van 3,3 kW brengt de ruimte op temperatuur; hij werkt op een gewoon stopcontact." },
       { key: "ttv4500", waarom: "In een smal, diep rijhuis stuurt hij de lucht van de voorkamer naar de keuken achteraan, waar het pleisterwerk anders nat blijft." },
     ],
     levering: {
@@ -37045,7 +37045,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk350", waarom: "**Voor nieuwbouw met een verse chape.** Met 70 liter per dag en een bereik tot 400 m³ blijft de planning van de vloerder haalbaar." },
-      { key: "teddh30", waarom: "**Voor een stenen huis dat in de winter onverwarmd verbouwd wordt.** Deze bouwkachel op krachtstroom brengt de ruimte eerst op temperatuur, daarna begint het drogen." },
+      { key: "teddh30", waarom: "**Voor een stenen huis dat in de winter onverwarmd verbouwd wordt.** Deze bouwkachel op 230 V brengt de ruimte eerst op temperatuur, daarna begint het drogen." },
       { key: "ttv4500", waarom: "Voor een **dikke stenen muur** blaast hij de vochtige luchtlaag weg, zodat de droger vocht uit de muur blijft halen." },
       { key: "ttk170", waarom: "Voor één badkamer of kamer in een bewoond huis. Hij is compact, verbruikt 0,75 kW en past makkelijk door een smalle trapopgang." },
     ],
@@ -37163,7 +37163,7 @@ const G: Gemeente[] = [
       { key: "ttk650", waarom: "**Voor een hoge, open schuur die woning wordt.** Met 110 liter per dag kan hij een groot volume in één ruimte aan." },
       { key: "ttk350", waarom: "**Na een injectie tegen opstijgend vocht.** Met 70 liter per dag haalt hij het vocht uit de gerenoveerde muren en de nieuwe vloer van een dorpswoning." },
       { key: "ttv4500", waarom: "In een hoge stal blijft vochtige lucht onderaan hangen. Deze ventilator stuurt ze rond, zodat de droger ze kan opnemen." },
-      { key: "teddh20", waarom: "**Voor een onverwarmde hoeve in de winter.** Deze bouwkachel van 20 kW op 400 V brengt een kamer boven 15 °C, zodat een condensdroger op volle kracht werkt." },
+      { key: "teddh20", waarom: "**Voor een onverwarmde hoeve in de winter.** Deze bouwkachel van 2,5 kW op 230 V brengt een kamer boven 15 °C, zodat een condensdroger op volle kracht werkt." },
     ],
     levering: {
       kop: "Leveren in Verlaine: via de E40 naar de Haspengouwse dorpen",
@@ -37277,7 +37277,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk350", waarom: "**Voor een stenen huis in de vallei dat gerenoveerd wordt.** Met 70 liter per dag en een bereik tot 400 m³ droogt hij een gelijkvloers en een verdieping." },
-      { key: "teddh30", waarom: "**Voor een woning in het dal, waar de muren koud blijven.** Deze bouwkachel van 30 kW op krachtstroom brengt de ruimte op temperatuur, zodat de droger zijn werk kan doen." },
+      { key: "teddh30", waarom: "**Voor een woning in het dal, waar de muren koud blijven.** Deze bouwkachel van 3,3 kW op 230 V brengt de ruimte op temperatuur, zodat de droger zijn werk kan doen." },
       { key: "revolution", waarom: "Voor een kelder of gelijkvloers **tegen de helling**. Een adsorptiedroger blijft ook in een koele ruimte vocht opnemen, en via slangen voert hij de vochtige lucht af." },
       { key: "ttv4500", waarom: "Gericht op een **dikke muur in natuursteen** blaast hij de vochtige luchtlaag weg, zodat de droger vocht uit het metselwerk blijft halen." },
     ],
@@ -37392,7 +37392,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk350", waarom: "**Voor een verbouwde hoeve met nieuwe pleister en chape**: 70 liter per dag en een bereik tot ongeveer 400 m³, genoeg voor een volledig gelijkvloers." },
-      { key: "teddh30", waarom: "Brengt een koude woning in het dal van de Hoyoux eerst op temperatuur, zodat de droger ernaast vocht kan opnemen. De kachel vraagt een aansluiting op 400 V." },
+      { key: "teddh30", waarom: "Brengt een koude woning in het dal van de Hoyoux eerst op temperatuur, zodat de droger ernaast vocht kan opnemen. De kachel werkt op een gewoon stopcontact." },
       { key: "revolution", waarom: "**Voor een kelder in kalksteen die nooit boven tien graden komt**: deze adsorptiedroger blijft ook in de kou werken." },
       { key: "ttv4500", waarom: "Langs een dikke natuurstenen muur blijft vochtige lucht hangen. Deze ventilator zet ze in beweging, zodat de droger er vat op krijgt." },
     ],
@@ -37452,7 +37452,7 @@ const G: Gemeente[] = [
       { key: "ttk350", waarom: "Voor een nieuwe woning aan de dorpsrand: 70 liter per dag en een bereik tot ongeveer 400 m³, **geschikt voor een gelijkvloers met verse chape**." },
       { key: "ttk170", waarom: "**Voor één kamer in een oud dorpshuis** dat u kamer per kamer renoveert: een compact toestel dat 50 liter per dag opneemt, voor ruimtes tot ongeveer 250 m³." },
       { key: "radiaal2250", waarom: "Blaast gericht over een verse chape en in de hoeken van een stenen kamer, waar het vocht het langst blijft hangen." },
-      { key: "teddh20", waarom: "Een winterwerf op een open perceel koelt snel af. **Deze kachel van 20 kW houdt de ruimte boven 15 °C**, waar een condensdroger goed werkt. Ze vraagt een aansluiting op 400 V." },
+      { key: "teddh20", waarom: "Een winterwerf op een open perceel koelt snel af. **Deze kachel van 2,5 kW houdt de ruimte boven 15 °C**, waar een condensdroger goed werkt. Ze werkt op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Clavier: vermeld het juiste dorp",
@@ -37508,7 +37508,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk170", waarom: "**Voor een tweede verblijf dat na de winter muf ruikt**: een compacte droger van 50 liter per dag voor ruimtes tot ongeveer 250 m³." },
-      { key: "teddh20", waarom: "Brengt een huis dat maanden onverwarmd stond eerst op temperatuur. **Zonder warmte neemt een condensdroger weinig vocht op.** Deze kachel vraagt een aansluiting op 400 V." },
+      { key: "teddh20", waarom: "Brengt een huis dat maanden onverwarmd stond eerst op temperatuur. **Zonder warmte neemt een condensdroger weinig vocht op.** Deze kachel werkt op een gewoon stopcontact." },
       { key: "ttk350", waarom: "Voor de verbouwing van een hoeve: 70 liter per dag voor een gelijkvloers met nieuwe pleister, chape en vloerverwarming." },
       { key: "ttv4500", waarom: "In een stenen woning met veel kleine kamers brengt deze ventilator de droge lucht ook in de hoeken waar het vocht blijft hangen." },
     ],
@@ -37534,7 +37534,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Kan een oude elektrische installatie op het platteland de toestellen aan?",
-        a: "Een droger van 50 of 70 liter per dag werkt op een stopcontact van 230 V. Een elektrische bouwkachel vraagt een aansluiting op 400 V, en die is in een oud landelijk huis niet altijd aanwezig. Verdeel de toestellen ook over verschillende stroomkringen. De technieker bekijkt de installatie bij de plaatsing.",
+        a: "Een droger van 50 of 70 liter per dag werkt op een stopcontact van 230 V. Een elektrische bouwkachel werkt op een gewoon stopcontact, al zit dat in een oud landelijk huis niet altijd in de buurt. Verdeel de toestellen ook over verschillende stroomkringen. De technieker bekijkt de installatie bij de plaatsing.",
       },
       {
         q: "Hoe ver is Ouffet van jullie magazijn?",
@@ -37567,7 +37567,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk650", waarom: "**Voor een verbouwde schuur met een hoge open ruimte**: 110 liter per dag en een bereik tot ongeveer 600 m³." },
       { key: "ttk350", waarom: "Voor een vrijstaande nieuwbouw, één per bouwlaag: 70 liter per dag voor verse chape en pleisterwerk in ruimtes tot ongeveer 400 m³." },
-      { key: "teddh30", waarom: "Een casco op het open plateau koelt in de winter snel af. **Deze kachel van 30 kW houdt de ruimte warm genoeg** voor de droger. Ze werkt op krachtstroom (400 V)." },
+      { key: "teddh30", waarom: "Een casco op het open plateau koelt in de winter snel af. **Deze kachel van 3,3 kW houdt de ruimte warm genoeg** voor de droger. Ze werkt op 230 V." },
       { key: "radiaal2250", waarom: "Blaast droge lucht gericht over een verse chape, zodat de vloer gelijkmatig droogt en niet alleen aan de randen." },
     ],
     levering: {
@@ -37683,7 +37683,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk350", waarom: "**Voor een woning of vleugel van een hoeve in verbouwing**: 70 liter per dag en een bereik tot ongeveer 400 m³." },
       { key: "ttk170", waarom: "Voor de kamers van een gîte die u een voor een afwerkt: een compacte droger van 50 liter per dag die u **van kamer naar kamer verplaatst**." },
-      { key: "teddh30", waarom: "Een pas verbouwde stal of schuur heeft nog geen verwarming. **Deze kachel brengt de ruimte boven 15 °C**, zodat de droger ernaast goed werkt. Ze vraagt krachtstroom (400 V)." },
+      { key: "teddh30", waarom: "Een pas verbouwde stal of schuur heeft nog geen verwarming. **Deze kachel brengt de ruimte boven 15 °C**, zodat de droger ernaast goed werkt. Ze werkt op een gewoon stopcontact." },
       { key: "ttv4500", waarom: "In een lange stal met dikke muren zet deze ventilator de lucht in beweging, zodat het vocht niet in de hoeken blijft hangen." },
     ],
     levering: {
@@ -37740,7 +37740,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "revolution", waarom: "**Voor een vakantiewoning die maanden koud stond**: deze adsorptiedroger neemt ook bij lage temperatuur vocht op." },
-      { key: "teddh20", waarom: "Brengt een onverwarmd huis op het plateau eerst boven 15 °C, zodat een condensdroger ernaast goed werkt. Deze kachel van 20 kW vraagt een aansluiting op 400 V." },
+      { key: "teddh20", waarom: "Brengt een onverwarmd huis op het plateau eerst boven 15 °C, zodat een condensdroger ernaast goed werkt. Deze kachel van 2,5 kW werkt op een gewoon stopcontact." },
       { key: "ttk650", waarom: "**Na wateroverlast in een huis langs de Ourthe**: met 110 liter per dag haalt hij het meeste vocht weg voordat het dieper in de muren trekt." },
       { key: "radiaal2250", waarom: "Blaast gericht over een natte keldervloer en in de hoeken, waar het water na een overstroming het langst blijft zitten." },
     ],
@@ -37914,7 +37914,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk170", waarom: "**Voor een smalle arbeiderswoning**: compact, 50 liter per dag en 0,75 kW op een standaard stopcontact." },
       { key: "ttk350", waarom: "**Voor een nieuwe aanbouw of een volledig gelijkvloers** in Andrimont: 70 liter per dag voor verse chape en pleister." },
-      { key: "teddh20", waarom: "**Voor een onverwarmde winterwerf**: deze kachel van 20 kW brengt de ruimte op een temperatuur waarbij een condensdroger rendeert. Hij vraagt een 400 V-aansluiting." },
+      { key: "teddh20", waarom: "**Voor een onverwarmde winterwerf**: deze kachel van 2,5 kW brengt de ruimte op een temperatuur waarbij een condensdroger rendeert. Hij werkt op een gewoon stopcontact." },
       { key: "radiaal2250", waarom: "**Laag over een nieuwe chape gericht** blaast hij de vochtige luchtlaag van de vloer weg, zodat die gelijkmatiger droogt." },
     ],
     levering: {
@@ -37973,7 +37973,7 @@ const G: Gemeente[] = [
       { key: "ttk650", waarom: "**Voor een omgebouwde stal of schuur**: 110 liter per dag voor een grote, open ruimte met nieuwe vloer en dikke bakstenen muren." },
       { key: "ttv4500", waarom: "**Tegen de dikke gevelmuur van een hoeve** doorbreekt hij de verzadigde luchtlaag, zodat het vocht uit de baksteen kan blijven komen." },
       { key: "ttk350", waarom: "**Voor een nieuwbouw in een verkaveling** bij Battice of Herve: 70 liter per dag om de ruwbouw klaar te krijgen voor de afwerking." },
-      { key: "teddh30", waarom: "Een hoeve op het plateau koelt in de winter sterk af. **Deze kachel van 30 kW** brengt een grote ruimte op temperatuur en vraagt een 400 V-aansluiting." },
+      { key: "teddh30", waarom: "Een hoeve op het plateau koelt in de winter sterk af. **Deze kachel van 3,3 kW** brengt een grote ruimte op temperatuur en werkt op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Herve: vlak bij het knooppunt van Battice",
@@ -38029,7 +38029,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk650", waarom: "**Voor een hoeve met woonhuis en stal onder één dak**: 110 liter per dag, berekend op veel bouwvocht tegelijk." },
-      { key: "teddh30", waarom: "**Voor een onverwarmde ruimte in de winter**: deze elektrische bouwkachel van 30 kW brengt de werf op temperatuur voor de droger. Reken op een 400 V-aansluiting." },
+      { key: "teddh30", waarom: "**Voor een onverwarmde ruimte in de winter**: deze elektrische bouwkachel van 3,3 kW brengt de werf op temperatuur voor de droger. Reken op een gewoon stopcontact." },
       { key: "ttv4500", waarom: "In een schuur met een hoge nok blijft vochtige lucht in de hoeken hangen. **Deze ventilator houdt ze in beweging**, zodat de droger de hele ruimte bereikt." },
       { key: "ttk170", waarom: "**Voor één verbouwde kamer of een badkamer** in een woning bij de markt: compact en aan te sluiten op een standaard stopcontact." },
     ],
@@ -38147,7 +38147,7 @@ const G: Gemeente[] = [
       { key: "revolution", waarom: "**Voor de onderste verdieping in de helling**, die het hele jaar koel blijft: deze adsorptiedroger werkt door waar een condensdroger weinig rendement haalt." },
       { key: "ttv4500", waarom: "**Bij een natuurstenen muur zonder spouw** houdt hij de lucht langs het oppervlak in beweging, zodat het vocht uit de muur kan blijven komen." },
       { key: "ttk350", waarom: "**Voor een volledige renovatie** van een dorpswoning, per verdieping: 70 liter per dag voor nieuw pleisterwerk en nieuwe vloeren." },
-      { key: "teddh20", waarom: "**Voor een kleinere, onverwarmde werf** in een oud stenen huis: 20 kW om de ruimte op werktemperatuur te brengen, op een 400 V-aansluiting." },
+      { key: "teddh20", waarom: "**Voor een kleinere, onverwarmde werf** in een oud stenen huis: 2,5 kW om de ruimte op werktemperatuur te brengen, op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Olne: de laatste kilometers over de helling",
@@ -38205,7 +38205,7 @@ const G: Gemeente[] = [
       { key: "ttk650", waarom: "**Voor een gestripte woning in het centrum**: 110 liter per dag om muren en vloeren uit te drogen die tot in de kern nat waren." },
       { key: "radiaal2250", waarom: "**Laag over een blootgelegde vloer** gericht haalt hij de vochtige lucht uit hoeken en voegen, waar water het langst blijft zitten." },
       { key: "ttv4500", waarom: "Voor de dikke stenen muren van Soiron: hij verhindert dat **de lucht langs de muur verzadigd** blijft hangen." },
-      { key: "teddh30", waarom: "**In een woning zonder werkende verwarming** brengt deze kachel van 30 kW de ruimte op temperatuur. Daarvoor is krachtstroom nodig." },
+      { key: "teddh30", waarom: "**In een woning zonder werkende verwarming** brengt deze kachel van 3,3 kW de ruimte op temperatuur. Daarvoor volstaat een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Pepinster: de vallei in via de E40",
@@ -38225,7 +38225,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Kunnen jullie toestellen leveren in een woning zonder werkende verwarming?",
-        a: "Ja, en dan zetten we er meestal een bouwkachel bij. Een condensdroger heeft warmte nodig om goed te werken. De technieker controleert of er een geschikte 400 V-aansluiting is voor de kachel en stemt de opstelling daarop af.",
+        a: "Ja, en dan zetten we er meestal een bouwkachel bij. Een condensdroger heeft warmte nodig om goed te werken. De technieker controleert of er een geschikt stopcontact is voor de kachel en stemt de opstelling daarop af.",
       },
       {
         q: "Rijden jullie ook naar Soiron, Wegnez en Cornesse?",
@@ -38320,7 +38320,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk350", waarom: "**Voor een renovatie in het vochtige klimaat aan de bosrand**, waar verluchten weinig oplevert: 70 liter per dag." },
       { key: "revolution", waarom: "**Voor een kelder in Membach dicht bij de Vesdre**: deze adsorptiedroger werkt ook in een koude, vochtige ruimte." },
-      { key: "teddh30", waarom: "**Voor een winterwerf in een oude hoeve**: 30 kW om de ruimte op temperatuur te brengen, zodat de droger niet op halve kracht draait. Vraagt krachtstroom (400 V)." },
+      { key: "teddh30", waarom: "**Voor een winterwerf in een oude hoeve**: 3,3 kW om de ruimte op temperatuur te brengen, zodat de droger niet op halve kracht draait. Vraagt een gewoon stopcontact." },
       { key: "ttv4500", waarom: "Bij de dikke muren van een hoeve in Baelen **houdt hij de lucht in beweging**, zodat het vocht uit de muur kan blijven komen." },
     ],
     levering: {
@@ -38378,7 +38378,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk350", waarom: "**Voor een rijwoning bij het station**, per verdieping: 70 liter per dag, zodat de muur droog genoeg is voor binnenisolatie." },
       { key: "ttk650", waarom: "**Voor een schuur in Henri-Chapelle** die woning wordt: 110 liter per dag en een bereik tot ongeveer 600 m³, voor een groot, open volume." },
-      { key: "teddh30", waarom: "**Voor een onverwarmde ruimte op het plateau** in de winter: deze kachel van 30 kW brengt de temperatuur op peil, zodat de droger rendement haalt." },
+      { key: "teddh30", waarom: "**Voor een onverwarmde ruimte op het plateau** in de winter: deze kachel van 3,3 kW brengt de temperatuur op peil, zodat de droger rendement haalt." },
       { key: "radiaal2250", waarom: "Laag over een nieuwe chape gericht **droogt hij de vloer gelijkmatig**, ook in de hoeken van een oude schuur." },
     ],
     levering: {
@@ -38403,7 +38403,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Is een gewone stroomaansluiting genoeg voor de toestellen?",
-        a: "Voor de drogers en ventilatoren wel, die werken op een standaard stopcontact. De elektrische bouwkachels vragen krachtstroom van 400 V. De technieker bekijkt bij de plaatsing wat er beschikbaar is en past de opstelling daarop aan.",
+        a: "Voor de drogers en ventilatoren wel, die werken op een standaard stopcontact. De elektrische bouwkachels werken op een gewoon stopcontact. De technieker bekijkt bij de plaatsing wat er beschikbaar is en past de opstelling daarop aan.",
       },
       {
         q: "Leveren jullie ook vlak bij de grens met Lontzen en Eupen?",
@@ -38435,7 +38435,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk350", waarom: "**Voor een herenhuis in de bovenstad**: 70 liter per dag in ruimtes tot ongeveer 400 m³, genoeg voor een verdieping in renovatie." },
       { key: "ttk650", waarom: "**Na wateroverlast in de benedenstad**: 110 liter per dag, voor een kelder of gelijkvloers met veel vocht in vloer en muren." },
-      { key: "teddh30", waarom: "Deze elektrische kachel van 30 kW werkt op krachtstroom (400 V). Ze brengt een koude kelder op temperatuur, zodat de droger zijn werk kan doen." },
+      { key: "teddh30", waarom: "Deze elektrische kachel van 3,3 kW werkt op 230 V. Ze brengt een koude kelder op temperatuur, zodat de droger zijn werk kan doen." },
       { key: "radiaal2250", waarom: "De radiaalventilator blaast vlak over een natte keldervloer en tot in de hoeken, waar het vocht na wateroverlast het langst blijft zitten." },
     ],
     levering: {
@@ -38552,7 +38552,7 @@ const G: Gemeente[] = [
       { key: "ttk650", waarom: "**Voor een grote verbouwde stal of schuur**: 110 liter per dag in ruimtes tot ongeveer 600 m³." },
       { key: "ttk350", waarom: "Voor een nieuwbouwwoning aan de dorpsrand: 70 liter per dag, ruim genoeg voor een gelijkvloers met verse chape." },
       { key: "radiaal2250", waarom: "Deze radiaalventilator strijkt vlak over een nieuwe vloer, zodat de lucht boven de chape in beweging blijft." },
-      { key: "teddh20", waarom: "Elektrische kachel van 20 kW op krachtstroom (400 V). Ze brengt een onverwarmde hoeve boven 15 °C, waar een condensdroger goed werkt." },
+      { key: "teddh20", waarom: "Elektrische kachel van 2,5 kW op 230 V. Ze brengt een onverwarmde hoeve boven 15 °C, waar een condensdroger goed werkt." },
     ],
     levering: {
       kop: "Leveren in Lontzen: via de E40",
@@ -38609,7 +38609,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk350", waarom: "**Voor een nieuwbouwwoning in Eynatten of Hauset**: 70 liter per dag om chape en pleisterwerk op schema te krijgen." },
       { key: "ttv4500", waarom: "Bij een oude stenen muur blaast de ventilator de verzadigde lucht weg, zodat de droger vocht blijft opnemen." },
-      { key: "teddh30", waarom: "In een koud dorpshuis brengt deze kachel van 30 kW de ruimte op temperatuur. Ze vraagt een aansluiting op krachtstroom (400 V)." },
+      { key: "teddh30", waarom: "In een koud dorpshuis brengt deze kachel van 3,3 kW de ruimte op temperatuur. Ze werkt op een gewoon stopcontact." },
       { key: "ttk170", waarom: "Voor één kamer of een badkamer in een oud huis met een smalle trap: compact, 50 liter per dag en geschikt tot 250 m³." },
     ],
     levering: {
@@ -38634,7 +38634,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Waarom staat er een kachel in het pakket voor een woning in Raeren?",
-        a: "Een onverwarmde werf blijft hier in het najaar en de winter vaak koud. Onder ongeveer 15 °C verliest een condensdroger rendement. Met een kachel erbij droogt dezelfde ruimte sneller, op voorwaarde dat u krachtstroom ter beschikking hebt.",
+        a: "Een onverwarmde werf blijft hier in het najaar en de winter vaak koud. Onder ongeveer 15 °C verliest een condensdroger rendement. Met een kachel erbij droogt dezelfde ruimte sneller, zolang er een vrije kring beschikbaar is.",
       },
       {
         q: "Wie kan ik bellen met vragen over mijn pakket?",
@@ -38724,7 +38724,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "revolution", waarom: "**Voor een koud huis op de hoogte**: de adsorptiedroger blijft vocht opnemen bij temperaturen waar een condensdroger weinig meer doet." },
-      { key: "teddh30", waarom: "Deze kachel van 30 kW op krachtstroom (400 V) warmt een onverwarmd tweede verblijf op, zodat de droger vat krijgt op het bouwvocht." },
+      { key: "teddh30", waarom: "Deze kachel van 3,3 kW op 230 V warmt een onverwarmd tweede verblijf op, zodat de droger vat krijgt op het bouwvocht." },
       { key: "ttk350", waarom: "Voor een gerenoveerde stenen woning in Sart: 70 liter per dag voor een verdieping met nieuwe chape." },
       { key: "ttv4500", waarom: "Bij een dikke muur met condens houdt de ventilator de lucht in beweging, zodat het vocht niet tegen de wand blijft hangen." },
     ],
@@ -38841,7 +38841,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk650", waarom: "**Na wateroverlast langs de Hoëgne**: 110 liter per dag voor een gelijkvloers of kelder vol vocht." },
       { key: "radiaal2250", waarom: "De radiaalventilator strijkt over een keldervloer en langs de onderkant van de muren, waar het water bleef staan." },
-      { key: "teddh20", waarom: "Voor een verbouwde hoeve in Polleur of La Reid zonder verwarming: deze kachel van 20 kW op krachtstroom (400 V) brengt de ruimte boven 15 °C." },
+      { key: "teddh20", waarom: "Voor een verbouwde hoeve in Polleur of La Reid zonder verwarming: deze kachel van 2,5 kW op 230 V brengt de ruimte boven 15 °C." },
       { key: "ttk350", waarom: "Voor een nieuwbouwwoning op het plateau: 70 liter per dag om chape en pleisterwerk op tijd klaar te krijgen voor de afwerking." },
     ],
     levering: {
@@ -38897,7 +38897,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk350", waarom: "**Voor een naoorlogse woning in het centrum** die verdieping per verdieping vernieuwd wordt: 70 liter per dag, voor ruimtes tot 400 m³." },
-      { key: "teddh30", waarom: "Voor een verbouwing hoger op de hellingen in de winter: deze bouwkachel van 30 kW brengt een koude ruimte boven 15 °C. Hij vraagt een aansluiting op 400 V." },
+      { key: "teddh30", waarom: "Voor een verbouwing hoger op de hellingen in de winter: deze bouwkachel van 3,3 kW brengt een koude ruimte boven 15 °C. Hij werkt op een gewoon stopcontact." },
       { key: "revolution", waarom: "**Voor een koele kelder in het dal**: deze adsorptiedroger blijft ook werken waar de temperatuur laag blijft." },
       { key: "ttv4500", waarom: "Houdt de lucht in beweging langs een dikke muur in breuksteen, zodat de droger het vocht sneller opneemt." },
     ],
@@ -38954,7 +38954,7 @@ const G: Gemeente[] = [
       ],
     },
     toestellen: [
-      { key: "teddh30", waarom: "**Voor een werf op het plateau in de winter**: deze bouwkachel van 30 kW warmt de ruimte op tot de droger zijn werk kan doen. Voorzie wel krachtstroom (400 V)." },
+      { key: "teddh30", waarom: "**Voor een werf op het plateau in de winter**: deze bouwkachel van 3,3 kW warmt de ruimte op tot de droger zijn werk kan doen. Voorzie wel een gewoon stopcontact." },
       { key: "revolution", waarom: "**Voor een vakantiewoning die lang onverwarmd stond**: deze adsorptiedroger blijft vocht opnemen waar een condensdroger nog nauwelijks iets doet." },
       { key: "ttk350", waarom: "Voor een woning in Robertville of Faymonville die volledig gerenoveerd wordt: 70 liter per dag, voor ruimtes tot 400 m³." },
       { key: "radiaal2250", waarom: "Na een gesprongen leiding: de radiaalventilator blaast gericht over de natte vloer en in de hoeken, waar het water het langst blijft staan." },
@@ -39014,7 +39014,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk650", waarom: "**Voor een volledige gîte die tussen twee seizoenen gerenoveerd wordt**: 110 liter per dag, voor ruimtes tot 600 m³." },
       { key: "ttv4500", waarom: "Tegen een **breukstenen muur in de oude kern**: de ventilator haalt de vochtige luchtlaag van de wand, zodat het pleisterwerk sneller droogt." },
-      { key: "teddh20", waarom: "Voor een kleinere woning in het dal: deze bouwkachel van 20 kW brengt de ruimte boven 15 °C. Hij werkt op 400 V." },
+      { key: "teddh20", waarom: "Voor een kleinere woning in het dal: deze bouwkachel van 2,5 kW brengt de ruimte boven 15 °C. Hij werkt op 230 V." },
       { key: "ttk170", waarom: "Voor een appartement of een kamer boven een winkel in het centrum: compact, 0,75 kW, en makkelijk een smalle trap op te dragen." },
     ],
     levering: {
@@ -39071,7 +39071,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "revolution", waarom: "**Voor een kelder vlak bij de Salm of de Amblève**: deze adsorptiedroger blijft vocht opnemen in een ruimte die het hele jaar koel blijft." },
-      { key: "teddh30", waarom: "Voor een hoeve in Wanne die in de winter verbouwd wordt: deze bouwkachel van 30 kW warmt de ruimte op tot drogen weer zin heeft. Hij werkt op 400 V." },
+      { key: "teddh30", waarom: "Voor een hoeve in Wanne die in de winter verbouwd wordt: deze bouwkachel van 3,3 kW warmt de ruimte op tot drogen weer zin heeft. Hij werkt op 230 V." },
       { key: "ttk650", waarom: "Voor een verbouwde stal of schuur met veel verse chape: 110 liter per dag, voor ruimtes tot 600 m³." },
       { key: "ttv4500", waarom: "Voor een gelijkvloers aan de rivier dat muf blijft: de ventilator zet de lucht in beweging, zodat ook de hoeken drogen." },
     ],
@@ -39130,7 +39130,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "revolution", waarom: "**Voor een chalet dat de hele winter leeg stond**: deze adsorptiedroger blijft vocht opnemen in een koud huis, zonder dat u eerst hoeft te stoken." },
       { key: "ttk350", waarom: "Voor een dorpshuis in La Gleize dat volledig vernieuwd wordt: 70 liter per dag, voor ruimtes tot 400 m³." },
-      { key: "teddh20", waarom: "Voor een kleinere vakantiewoning of één verdieping: deze bouwkachel van 20 kW op 400 V brengt de ruimte op temperatuur, zodat de droger goed werkt." },
+      { key: "teddh20", waarom: "Voor een kleinere vakantiewoning of één verdieping: deze bouwkachel van 2,5 kW op 230 V brengt de ruimte op temperatuur, zodat de droger goed werkt." },
       { key: "ttv4500", waarom: "Langs **een dikke muur in breuksteen**: de ventilator houdt de lucht in beweging, zodat de muur zijn vocht sneller afgeeft." },
     ],
     levering: {
@@ -39186,7 +39186,7 @@ const G: Gemeente[] = [
       ],
     },
     toestellen: [
-      { key: "teddh30", waarom: "**Voor een nieuwbouw op het plateau die in de winter verder moet**: deze bouwkachel van 30 kW brengt de ruimte op temperatuur. Hij werkt op krachtstroom van 400 V." },
+      { key: "teddh30", waarom: "**Voor een nieuwbouw op het plateau die in de winter verder moet**: deze bouwkachel van 3,3 kW brengt de ruimte op temperatuur. Hij werkt op 230 V." },
       { key: "ttk650", waarom: "Voor een hoeve met een omgebouwde schuur en veel verse chape: 110 liter per dag, voor ruimtes tot 600 m³." },
       { key: "ttk350", waarom: "Voor een dorpshuis in Bra of Arbrefontaine dat verdieping per verdieping gerenoveerd wordt: 70 liter per dag, tot 400 m³." },
       { key: "radiaal2250", waarom: "**Over een grote, verse betonvloer in een verbouwde stal**: de radiaalventilator blaast gericht over het oppervlak, zodat de vloer gelijkmatig droogt." },
@@ -39244,7 +39244,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk350", waarom: "**Voor een nieuwbouwwoning met verse chape.** Haalt tot 70 liter per dag uit de lucht in ruimtes tot ongeveer 400 m³, genoeg voor een volledig gelijkvloers." },
-      { key: "teddh30", waarom: "**Voor een winterwerf op de hoogvlakte**, waar een onverwarmde woning wekenlang koud blijft. De kachel levert 30 kW en vraagt een 400 V-aansluiting (krachtstroom)." },
+      { key: "teddh30", waarom: "**Voor een winterwerf op de hoogvlakte**, waar een onverwarmde woning wekenlang koud blijft. De kachel levert 3,3 kW en werkt op een gewoon stopcontact." },
       { key: "revolution", waarom: "Voor **een koude stal of schuur die woonruimte wordt**. Deze adsorptiedroger neemt ook vocht op waar het voor een condensdroger te koud is." },
       { key: "ttv4500", waarom: "Langs **een dikke breuksteenmuur** blijft vochtige lucht hangen. De ventilator brengt die lucht in beweging, zodat de droger ze kan opnemen." },
     ],
@@ -39302,7 +39302,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk650", waarom: "**Voor een nieuwbouw die een natte herfst open heeft gestaan.** Met 110 liter per dag en een bereik tot ongeveer 600 m³ is hij gemaakt voor een doorweekte ruwbouw." },
-      { key: "teddh30", waarom: "**Voor een woning zonder verwarming terwijl het buiten vriest.** De kachel brengt de ruimte op een temperatuur waarbij de droger goed werkt. Hij vraagt een 400 V-aansluiting." },
+      { key: "teddh30", waarom: "**Voor een woning zonder verwarming terwijl het buiten vriest.** De kachel brengt de ruimte op een temperatuur waarbij de droger goed werkt. Hij werkt op een gewoon stopcontact." },
       { key: "ttk170", waarom: "**Voor één kamer in een woning uit de wederopbouw** die opnieuw bepleisterd wordt. Een compact toestel van 0,75 kW dat op een standaard stopcontact draait." },
       { key: "radiaal2250", waarom: "Blaast gericht over **een natte chape**, zodat de vloer gelijkmatig droogt en er geen natte hoek achterblijft." },
     ],
@@ -39362,7 +39362,7 @@ const G: Gemeente[] = [
       { key: "ttk170", waarom: "**Voor een vakantiewoning of appartement bij het meer** dat na de winter klam is. Een compacte droger die op een standaard stopcontact werkt." },
       { key: "revolution", waarom: "Voor **een koude kelder op de natte hoogvlakte**. De adsorptiedroger blijft werken waar een condensdroger door de kou terugvalt." },
       { key: "ttk350", waarom: "Voor **een woning die per verdieping gerenoveerd wordt**, met nieuwe pleister en chape. Haalt tot 70 liter per dag weg, voor ruimtes tot ongeveer 400 m³." },
-      { key: "teddh20", waarom: "Brengt **een onverwarmd huis in Elsenborn** eerst op temperatuur. Met 20 kW is hij kleiner dan de 30 kW-kachel, maar ook hij vraagt een 400 V-aansluiting." },
+      { key: "teddh20", waarom: "Brengt **een onverwarmd huis in Elsenborn** eerst op temperatuur. Met 2,5 kW is hij kleiner dan de Heatpower 30, maar ook hij werkt op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Bütgenbach: via de A27, op afspraak",
@@ -39419,7 +39419,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk170", waarom: "**Voor een renovatie in een woning uit de wederopbouw.** Haalt tot 50 liter per dag weg en is compact genoeg om naar de bovenverdieping te dragen." },
       { key: "ttk350", waarom: "Voor **nieuwbouw in Recht of Schönberg** met verse chape op het hele gelijkvloers: 70 liter per dag, voor ruimtes tot ongeveer 400 m³." },
-      { key: "teddh30", waarom: "**Voor een koude werf in januari.** De kachel brengt een onverwarmde woning boven 15 °C, waar de droger pas goed rendeert. Vraagt een 400 V-aansluiting." },
+      { key: "teddh30", waarom: "**Voor een koude werf in januari.** De kachel brengt een onverwarmde woning boven 15 °C, waar de droger pas goed rendeert. Vraagt een gewoon stopcontact." },
       { key: "ttv4500", waarom: "In **een hoeve met dikke muren** blijft vochtige lucht in de hoeken hangen. De ventilator stuurt die lucht naar de droger." },
     ],
     levering: {
@@ -39477,7 +39477,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk350", waarom: "**Voor een verbouwde hoeve met nieuwe chape** in het woongedeelte. Haalt tot 70 liter per dag weg, in ruimtes tot ongeveer 400 m³." },
       { key: "revolution", waarom: "Voor **een koude kelder of een fris gelijkvloers in het dal**, waar een condensdroger te weinig rendement haalt. Deze adsorptiedroger werkt ook bij lage temperaturen." },
-      { key: "teddh20", waarom: "**Voor een vakantiewoning die in de winter afgewerkt wordt.** De kachel van 20 kW brengt de ruimte op temperatuur, zodat de droger zijn werk kan doen. Vraagt een 400 V-aansluiting." },
+      { key: "teddh20", waarom: "**Voor een vakantiewoning die in de winter afgewerkt wordt.** De kachel van 2,5 kW brengt de ruimte op temperatuur, zodat de droger zijn werk kan doen. Vraagt een gewoon stopcontact." },
       { key: "radiaal2250", waarom: "Blaast droge lucht gericht langs **een oude stenen muur of over een natte vloer**, waar het vocht het langst blijft zitten." },
     ],
     levering: {
@@ -39650,7 +39650,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk350", waarom: "**Voor een rijwoning in Kroeven of Tolberg die volledig gerenoveerd wordt**: één droger per verdieping, 70 liter per dag op een standaard stopcontact." },
       { key: "ttk650", waarom: "**Voor een omgebouwde schuur of stal** in Wouw of Heerle: een groot volume onder een hoog dak, tot ongeveer 600 m³ met één toestel." },
-      { key: "teddh30", waarom: "Deze 30 kW-kachel brengt een **koude boerderijmuur** die maanden onverwarmd stond eerst op temperatuur. Hij werkt op krachtstroom (400 V); daarna haalt de droger zijn rendement." },
+      { key: "teddh30", waarom: "Deze Heatpower 30 brengt een **koude boerderijmuur** die maanden onverwarmd stond eerst op temperatuur. Hij werkt op 230 V; daarna haalt de droger zijn rendement." },
       { key: "radiaal2250", waarom: "Na een nieuwe dekvloer in een naoorlogse woning blaast deze ventilator **laag over de vloer**, zodat die van boven gelijk droogt." },
     ],
     levering: {
@@ -39882,7 +39882,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk650", waarom: "**Voor een kantoor of kantine die in een loods wordt ingebouwd**: 110 liter per dag, tot ongeveer 600 m³ per toestel." },
       { key: "ttk350", waarom: "Voor een **kwekerswoning of vrijstaande dorpswoning** die per verdieping gerenoveerd wordt: 70 liter per dag op een standaard stopcontact." },
-      { key: "teddh20", waarom: "Een loods die in het najaar nog niet verwarmd wordt, brengt deze kachel boven de 15 °C, zodat stucwerk en droger op gang komen. Hij werkt op krachtstroom (400 V)." },
+      { key: "teddh20", waarom: "Een loods die in het najaar nog niet verwarmd wordt, brengt deze kachel boven de 15 °C, zodat stucwerk en droger op gang komen. Hij werkt op 230 V." },
       { key: "ttv4500", waarom: "In een hoge ruimte blijft de vochtige lucht onderaan hangen. Deze ventilator zet ze in beweging, zodat **nieuwe wanden tot boven** gelijk drogen." },
     ],
     levering: {
@@ -39939,7 +39939,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk650", waarom: "**Voor een kantoor of kantine in een bedrijfshal** rond Zevenbergen of het havengebied: 110 liter per dag, bereik tot ongeveer 600 m³." },
-      { key: "teddh30", waarom: "Een **hal of oude vestingwoning die nog niet verwarmd wordt**, brengt deze 30 kW-kachel op temperatuur voor het drogen begint. Reken op een aansluiting voor krachtstroom (400 V)." },
+      { key: "teddh30", waarom: "Een **hal of oude vestingwoning die nog niet verwarmd wordt**, brengt deze Heatpower 30 op temperatuur voor het drogen begint. Reken op een gewoon stopcontact." },
       { key: "radiaal2250", waarom: "Op een **nieuwe gietvloer of dekvloer** die snel klaar moet zijn, blaast hij laag over het oppervlak zodat het geheel gelijk droogt." },
       { key: "ttk350", waarom: "Voor een **polderwoning in Fijnaart of Klundert** die per verdieping gestuct wordt: 70 liter per dag op een standaard stopcontact." },
     ],
@@ -40056,7 +40056,7 @@ const G: Gemeente[] = [
       { key: "ttk350", waarom: "**Voor een doorzonwoonkamer met nieuwe dekvloer**: 70 liter per dag, bereik tot ongeveer 400 m³, ruim genoeg voor de hele begane grond." },
       { key: "ttv4500", waarom: "In een woonkamer die van voor tot achter doorloopt, verdeelt deze ventilator de droge lucht, zodat de tuinkant even snel droogt als de straatkant." },
       { key: "ttk170", waarom: "Voor de nieuwe badkamer of een slaapkamer boven: compact, 50 liter per dag en 0,75 kW, zodat hij naast de rest op dezelfde groep kan." },
-      { key: "teddh20", waarom: "**Voor een uitbouw die in de winter nog niet verwarmd wordt**: 20 kW is voor een aanbouw de juiste maat, op een aansluiting van 400 V." },
+      { key: "teddh20", waarom: "**Voor een uitbouw die in de winter nog niet verwarmd wordt**: 2,5 kW is voor een aanbouw de juiste maat, op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Etten-Leur: leverdag in overleg",
@@ -40084,7 +40084,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Hebben jullie krachtstroom nodig voor de kachel in een uitbouw?",
-        a: "Ja, de elektrische bouwkachel van 20 kW vraagt een aansluiting van 400 V. Op een bouwplaats is die er vaak, in een bewoonde rijwoning meestal niet. Laat het bij de boeking weten, dan zoeken we samen een oplossing voor de kou.",
+        a: "Nee, de elektrische bouwkachel van 2,5 kW werkt op een gewoon stopcontact. Voor een uitbouw is dat net de juiste maat. Laat bij de boeking weten waar het dichtste stopcontact zit, dan brengt de technicus een verlengkabel mee.",
       },
     ],
     realisaties: [],
@@ -40286,14 +40286,14 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk650", waarom: "**Voor een verbouwde schuur of boerderij**: 110 liter per dag en bereik tot ongeveer 600 m³, gemaakt voor grote, hoge ruimtes." },
-      { key: "teddh30", waarom: "Voor de winter in een onverwarmde schuur: 30 kW brengt de ruimte op een temperatuur waarbij de droger weer rendement haalt. Vraagt 400 V krachtstroom." },
+      { key: "teddh30", waarom: "Voor de winter in een onverwarmde schuur: 3,3 kW brengt de ruimte op een temperatuur waarbij de droger weer rendement haalt. Werkt op een gewoon stopcontact." },
       { key: "revolution", waarom: "**Voor de kruipruimte of vloeropbouw van een dijkwoning**: droge lucht via slangen naar de natte plek, ook als het daar koud is." },
       { key: "ttv4500", waarom: "In een hoge ruimte blijft warme, vochtige lucht onder het dak hangen; deze ventilator mengt alles, zodat de droger ook die lucht te pakken krijgt." },
     ],
     levering: {
       kop: "Leveren in Altena: een rit die we vooraf plannen",
       alinea:
-        "Altena is voor ons **een van de verste adressen in Noord-Brabant**. U kiest bij de boeking een leverdatum, **de levering zelf gebeurt op afspraak**, en waar het kan combineren we de rit met andere adressen. Op een winteradres controleert de technicus eerst of er 400 V beschikbaar is voor de kachel.",
+        "Altena is voor ons **een van de verste adressen in Noord-Brabant**. U kiest bij de boeking een leverdatum, **de levering zelf gebeurt op afspraak**, en waar het kan combineren we de rit met andere adressen. Op een winteradres kijkt de technicus eerst waar de kachel kan staan en welke kring vrij is.",
     },
     afhalen: {
       kop: "Zelf afhalen is een lange rit",
@@ -40304,7 +40304,7 @@ const G: Gemeente[] = [
     faq: [
       {
         q: "Is er krachtstroom nodig voor de bouwkachel in een schuur?",
-        a: "Ja, de grote elektrische bouwkachel vraagt 400 V. Op een boerderij is dat vaak aanwezig, in een woning niet altijd. Laat het bij de boeking weten, dan kijken we samen of het kan of kiezen we een andere manier om de ruimte warm te krijgen.",
+        a: "Nee, een gewoon stopcontact volstaat. Houd er wel rekening mee dat de grootste kachel 3,3 kW levert: genoeg voor een afgesloten ruimte, niet voor een hele schuur. Laat bij de boeking weten hoe groot het volume is, dan stellen we de juiste combinatie voor.",
       },
       {
         q: "Leveren jullie in alle dorpen van Altena?",
@@ -40344,7 +40344,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk650", waarom: "**Voor een stal die woonruimte wordt**: 110 liter per dag en bereik tot ongeveer 600 m³, voor een groot volume onder een hoge kap." },
-      { key: "teddh30", waarom: "Voor een winterse verbouwing in een onverwarmde boerderij: 30 kW warmte, op 400 V krachtstroom." },
+      { key: "teddh30", waarom: "Voor een winterse verbouwing in een onverwarmde boerderij: 3,3 kW warmte, op 230 V." },
       { key: "ttk350", waarom: "Voor het woongedeelte of een vrijstaande woning: 70 liter per dag, genoeg voor een verdieping met vers stucwerk." },
       { key: "ttv4500", waarom: "Onder een hoge kap stijgt de warme, vochtige lucht naar de nok; deze ventilator brengt die terug naar beneden, naar de droger." },
     ],
@@ -40403,7 +40403,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk350", waarom: "**Voor een dorpswoning in renovatie**: 70 liter per dag en bereik tot ongeveer 400 m³, passend voor een begane grond met nieuw stucwerk." },
       { key: "ttk170", waarom: "Voor een kamer boven of een klein appartement in het centrum: 50 liter per dag op 0,75 kW, licht om naar boven te dragen." },
-      { key: "teddh20", waarom: "**Voor een aanbouw of garage die in de winter onverwarmd is**: 20 kW is daar ruim genoeg. Vraagt 400 V." },
+      { key: "teddh20", waarom: "**Voor een aanbouw of garage die in de winter onverwarmd is**: 2,5 kW is daar ruim genoeg. Werkt op een gewoon stopcontact." },
       { key: "radiaal2250", waarom: "Voor een nieuwe dekvloer: blaast de droge lucht vlak over de vloer, zodat ook de randen tegen de muur meedrogen." },
     ],
     levering: {
@@ -40428,7 +40428,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Kan ik in de winter een aanbouw laten drogen?",
-        a: "Ja, maar dan moet er warmte bij. Een condensdroger haalt onder ongeveer 15 °C maar een fractie van zijn normale capaciteit, en een nieuwe aanbouw is tijdens de werken meestal onverwarmd. Een elektrische bouwkachel van 20 kW houdt de ruimte op temperatuur; die vraagt wel 400 V.",
+        a: "Ja, maar dan moet er warmte bij. Een condensdroger haalt onder ongeveer 15 °C maar een fractie van zijn normale capaciteit, en een nieuwe aanbouw is tijdens de werken meestal onverwarmd. Een elektrische bouwkachel van 2,5 kW houdt de ruimte op temperatuur; die werkt op een gewoon stopcontact.",
       },
       {
         q: "Hoe lang blijven de toestellen staan?",
@@ -40575,7 +40575,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk650", waarom: "**Voor een verbouwde boerderij of schuur**: 110 liter per dag en een bereik tot ongeveer 600 m³, voor een hoge ruimte met veel nieuw metselwerk." },
-      { key: "teddh30", waarom: "Een oude schuur is in de winter koud, en **onder 15 °C verliest een condensdroger rendement**. Deze kachel van 30 kW brengt de ruimte op temperatuur, maar vraagt wel krachtstroom (400 V)." },
+      { key: "teddh30", waarom: "Een oude schuur is in de winter koud, en **onder 15 °C verliest een condensdroger rendement**. Deze kachel van 3,3 kW brengt de ruimte op temperatuur en werkt op een gewoon stopcontact." },
       { key: "ttv4500", waarom: "**Voor een lange deel of stal** waar de lucht stilstaat: deze ventilator verplaatst 4 500 m³ per uur en houdt de droge lucht in beweging." },
       { key: "ttk350", waarom: "Voor een dorpswoning in Diessen of Esbeek met een nieuwe dekvloer: 70 liter per dag, genoeg voor een volledige benedenverdieping." },
     ],
@@ -40597,7 +40597,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Werkt een bouwkachel op een standaard stopcontact?",
-        a: "Nee, de kachel van 30 kW heeft een krachtstroomaansluiting van 400 volt nodig. Op een boerderij is die er vaak, in een woning niet altijd. Kijk dat na voordat u boekt; zonder krachtstroom zoeken we samen een andere oplossing.",
+        a: "Ja. De kachel van 3,3 kW gaat in een gewoon stopcontact, net als die van 2,5 kW. Hij trekt wel 14,4 A: geef hem een eigen kring van 16 A en rol een verlengkabel volledig af.",
       },
       {
         q: "Mijn kelder blijft vochtig, ook zonder verbouwing. Helpt een droger dan?",
@@ -40692,7 +40692,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk350", waarom: "**Voor een dorpswoning die van onder tot boven verbouwd wordt**: 70 liter per dag en een bereik tot ongeveer 400 m³." },
       { key: "ttk650", waarom: "Voor een loft in een voormalig bedrijfspand: **110 liter per dag voor hoge ruimtes** met een groot vloeroppervlak." },
-      { key: "teddh30", waarom: "**Voor een onverwarmd casco in de winter**: de kachel haalt de ruimte boven 15 °C, zodat de droger weer op volle kracht werkt. Ze vraagt een krachtstroomaansluiting (400 V)." },
+      { key: "teddh30", waarom: "**Voor een onverwarmd casco in de winter**: de kachel haalt de ruimte boven 15 °C, zodat de droger weer op volle kracht werkt. Ze werkt op een gewoon stopcontact (230 V)." },
       { key: "ttv4500", waarom: "Dikke oude muren drogen aan het oppervlak het snelst. **Deze ventilator blaast er voortdurend droge lucht langs** en voorkomt een verzadigde luchtlaag." },
     ],
     levering: {
@@ -41042,7 +41042,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk350", waarom: "**Voor een villa in renovatie**: 70 liter per dag en geschikt tot ongeveer 400 m³, zodat een hele verdieping met nieuw stucwerk in één keer droogt." },
-      { key: "teddh20", waarom: "Voor een kelder of souterrain dat in de winter koud blijft: **20 kW brengt de ruimte op temperatuur**, zodat de droger weer rendement haalt. Hij vraagt wel krachtstroom (400 V)." },
+      { key: "teddh20", waarom: "Voor een kelder of souterrain dat in de winter koud blijft: **2,5 kW brengt de ruimte op temperatuur**, zodat de droger weer rendement haalt. Hij werkt op een gewoon stopcontact." },
       { key: "ttk170", waarom: "Voor een badkamer of één kamer in een bewoond huis: **compact en zuinig**, met 0,75 kW op een standaard stopcontact." },
       { key: "radiaal2250", waarom: "**Voor een nieuwe dekvloer in een ruime woonkamer**: deze radiaalventilator blaast gericht over de vloer, zodat ook de hoeken bij de buitenmuur droog raken." },
     ],
@@ -41068,7 +41068,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Heb ik krachtstroom nodig voor een bouwkachel?",
-        a: "Voor de elektrische bouwkachels wel: die vragen een aansluiting op 400 volt. Veel oudere villa's hebben die niet in de kelder. Laat het vooraf weten, dan bekijken we of een kachel mogelijk is of dat een adsorptiedroger, die ook in de kou blijft werken, de betere keuze is.",
+        a: "Nee. De elektrische bouwkachels werken op 230 V, net als de rest van het gamma. In een oude villakelder is de vraag eerder of 3,3 kW volstaat voor het volume. Is de kelder groot en koud, dan is een adsorptiedroger, die ook in de kou blijft werken, de betere keuze.",
       },
       {
         q: "Hoe lang blijft een droger in een Vughts souterrain staan?",
@@ -41101,7 +41101,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk350", waarom: "**Voor een woning met een nieuwe dekvloer en vloerverwarming**: 70 liter per dag, zodat de vloer op tijd klaar is om het opstookschema te starten." },
       { key: "ttk650", waarom: "Voor een verbouwde boerderij of schuur met een groot volume: **110 liter per dag en geschikt tot ongeveer 600 m³** in één toestel." },
-      { key: "teddh30", waarom: "**Voor een onverwarmde stal in verbouwing**: in de winter is het daar te koud, en zonder kachel komt een condensdroger nauwelijks op gang. Deze kachel van 30 kW vraagt krachtstroom." },
+      { key: "teddh30", waarom: "**Voor een onverwarmde stal in verbouwing**: in de winter is het daar te koud, en zonder kachel komt een condensdroger nauwelijks op gang. Deze kachel van 3,3 kW werkt op een gewoon stopcontact." },
       { key: "ttv4500", waarom: "In een lange boerderij met aparte ruimtes zet deze ventilator de lucht in beweging, zodat **ook de achterste kamer droge lucht krijgt**." },
     ],
     levering: {
@@ -41160,7 +41160,7 @@ const G: Gemeente[] = [
       { key: "ttk350", waarom: "**Voor een rijtjeshuis met nieuwe dekvloer en stucwerk**: één toestel van 70 liter per dag, geschikt tot ongeveer 400 m³, volstaat voor de hele benedenverdieping." },
       { key: "radiaal2250", waarom: "Bij een dekvloer op vloerisolatie **blaast deze radiaalventilator gericht over het oppervlak**, zodat de vloer gelijkmatig droogt en aan de randen niet achterblijft." },
       { key: "ttk650", waarom: "**Voor een langgevelboerderij in verbouwing**: 110 liter per dag voor een groot, open volume tot ongeveer 600 m³ met veel natte muren." },
-      { key: "teddh30", waarom: "Voor een verbouwing in de winter in een onverwarmde boerderij: **30 kW houdt de temperatuur boven het punt** waar een condensdroger goed werkt. Hij vraagt krachtstroom." },
+      { key: "teddh30", waarom: "Voor een verbouwing in de winter in een onverwarmde boerderij: **3,3 kW houdt de temperatuur boven het punt** waar een condensdroger goed werkt. Hij werkt op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Boxtel, Liempde en Esch",
@@ -41332,7 +41332,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk350", waarom: "**Voor de benedenverdieping van een rijtjeshuis in Oss** met nieuwe dekvloer: 70 liter per dag, voor ruimtes tot ongeveer 400 m³." },
       { key: "ttv4500", waarom: "In een doorzonwoning met de keuken achter blaast hij de vochtige lucht van de dekvloer weg, zodat de droger **gelijkmatig over de hele vloer** werkt." },
-      { key: "teddh20", waarom: "**Voor een koude uitbouw of garage in de winter**: een condensdroger presteert slecht onder 15 °C. Deze kachel van 20 kW op krachtstroom brengt de ruimte eerst op temperatuur." },
+      { key: "teddh20", waarom: "**Voor een koude uitbouw of garage in de winter**: een condensdroger presteert slecht onder 15 °C. Deze kachel van 2,5 kW op 230 V brengt de ruimte eerst op temperatuur." },
       { key: "ttk170", waarom: "Voor een badkamer of slaapkamer na een renovatie: compact, 0,75 kW op een standaard stopcontact en zonder moeite de trap op te dragen." },
     ],
     levering: {
@@ -41451,7 +41451,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk650", waarom: "**Voor een verbouwde stal of schuur met een groot volume**: 110 liter per dag, zodat ook een hoge ruimte met nieuwe dekvloer op tempo droogt." },
-      { key: "teddh30", waarom: "**Een schuur in de winter** blijft koud, en onder 15 °C verliest een condensdroger rendement. Deze kachel van 30 kW op krachtstroom brengt de ruimte eerst op temperatuur." },
+      { key: "teddh30", waarom: "**Een schuur in de winter** blijft koud, en onder 15 °C verliest een condensdroger rendement. Deze kachel van 3,3 kW op 230 V brengt de ruimte eerst op temperatuur." },
       { key: "ttv4500", waarom: "In een lange boerderij komt droge lucht niet vanzelf in de verste hoek. Deze ventilator **verplaatst 4 500 m³ per uur** door de hele ruimte." },
       { key: "ttk350", waarom: "Voor een nieuwe vrijstaande woning aan de rand van het dorp: 70 liter per dag, genoeg voor een benedenverdieping met verse dekvloer." },
     ],
@@ -41473,7 +41473,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Heb ik krachtstroom nodig voor een bouwkachel in een schuur?",
-        a: "Ja, onze elektrische bouwkachels werken op 400 V krachtstroom, en op een boerenerf is die aansluiting er vaak al. Een bouwdroger draait op een standaard stopcontact. Vermeld bij de boeking welke aansluitingen er zijn, dan brengt de technicus toestellen mee die u ook kunt aansluiten.",
+        a: "Nee, onze elektrische bouwkachels werken op 230 V. In een schuur is de stroom zelden het probleem; het volume wel. Met 3,3 kW verwarmt u een afgesloten hoek, geen hele schuur, en daar is een adsorptiedroger vaak de betere keuze.",
       },
       {
         q: "Komen jullie ook naar Venhorst en het buitengebied?",
@@ -41569,7 +41569,7 @@ const G: Gemeente[] = [
       { key: "ttk650", waarom: "**Voor een vrijstaande woning of verbouwde boerderij** in het achterland: 110 liter per dag voor een groot volume met verse dekvloer." },
       { key: "revolution", waarom: "**Voor een kelder in een oude kern aan de Maas**, waar het op klei kil en vochtig blijft: de adsorptiedroger werkt ook bij lage temperatuur." },
       { key: "ttv4500", waarom: "Ververst de lucht langs **dikke muren en in lange ruimtes**, zodat de droger vocht blijft opnemen in plaats van verzadigde lucht rond te pompen." },
-      { key: "teddh20", waarom: "Voor een onverwarmde ruimte in de winter, zoals een uitbouw in aanbouw: de kachel van 20 kW op krachtstroom verwarmt tot de droger weer goed werkt." },
+      { key: "teddh20", waarom: "Voor een onverwarmde ruimte in de winter, zoals een uitbouw in aanbouw: de kachel van 2,5 kW op 230 V verwarmt tot de droger weer goed werkt." },
     ],
     levering: {
       kop: "Leveren in Land van Cuijk: op een afgesproken dag",
@@ -41745,13 +41745,13 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk350", waarom: "Voor een **woning in een van de nieuwbouwwijken**: 70 liter per dag voor een verse dekvloer en stucwerk op de benedenverdieping." },
       { key: "ttk650", waarom: "**Voor een hal op een bedrijventerrein aan het kanaal**: 110 liter per dag, voor een betonvloer die droog moet zijn voor de coating." },
-      { key: "teddh30", waarom: "Voor een **hal die in de winter niet verwarmd wordt**: de kachel brengt de ruimte op temperatuur zodat de drogers rendement halen. Vraagt krachtstroom (400 V)." },
+      { key: "teddh30", waarom: "Voor een **hal die in de winter niet verwarmd wordt**: de kachel brengt de ruimte op temperatuur zodat de drogers rendement halen. Vraagt een gewoon stopcontact." },
       { key: "ttk170", waarom: "**Voor één kamer in een Batawoning** na een lekkage onder het platte dak: compact, 50 liter per dag op een standaard stopcontact." },
     ],
     levering: {
       kop: "Leveren in Best: via de A2 tot aan de deur",
       alinea:
-        "Best ligt **direct aan de A2**, met een eigen afrit, op ruim een uur van ons magazijn in Aartselaar. U kiest een **leverdatum**, en waar het kan combineren we de rit met andere adressen in de regio Eindhoven. Bij een bedrijfshal is het handig als u vooraf laat weten waar de krachtstroom zit en of er een roldeur is.",
+        "Best ligt **direct aan de A2**, met een eigen afrit, op ruim een uur van ons magazijn in Aartselaar. U kiest een **leverdatum**, en waar het kan combineren we de rit met andere adressen in de regio Eindhoven. Bij een bedrijfshal is het handig als u vooraf laat weten waar het stopcontact zit en of er een roldeur is.",
     },
     afhalen: {
       kop: "Afhalen in Aartselaar: reken op ruim twee uur rijden",
@@ -41770,7 +41770,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Is er krachtstroom nodig voor jullie toestellen?",
-        a: "Voor de drogers en ventilatoren niet: die werken op een standaard stopcontact. Alleen de elektrische bouwkachel vraagt 400 V. Gaat het om een hal in de winter, geef dan door of er een krachtstroomaansluiting is, dan houden we daar rekening mee.",
+        a: "Nee, alles werkt op een standaard stopcontact. Gaat het om een hal in de winter, geef dan de afmetingen door: met 3,3 kW verwarmt u geen hal, en dan kijken we naar een adsorptiedroger of naar meerdere toestellen.",
       },
       {
         q: "Hoe lang blijven de toestellen in een nieuwbouwwoning staan?",
@@ -41861,13 +41861,13 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk350", waarom: "**Voor een villa of een pand in het centrum**, per verdieping: 70 liter per dag voor nieuw stucwerk en een verse dekvloer." },
       { key: "ttv4500", waarom: "Tegen **een dikke bakstenen muur in een oud dorpspand**: blaast de verzadigde lucht weg zodat het vocht uit de wand kan blijven komen." },
-      { key: "teddh30", waarom: "**Voor een verbouwde boerderij in Gerwen of Nederwetten** die in de winter niet warm te krijgen is: brengt de ruimte op werkingstemperatuur. Vraagt 400 V." },
+      { key: "teddh30", waarom: "**Voor een verbouwde boerderij in Gerwen of Nederwetten** die in de winter niet warm te krijgen is: brengt de ruimte op werkingstemperatuur. Werkt op een gewoon stopcontact." },
       { key: "ttk650", waarom: "Voor **de grote, hoge ruimte van een voormalige stal** met een nieuwe dekvloer: 110 liter per dag voor dat volume." },
     ],
     levering: {
       kop: "Leveren in Nuenen: leverdag in overleg",
       alinea:
-        "Nuenen ligt ruim een uur rijden van Aartselaar, via de A67 en langs Eindhoven. U kiest een **leverdatum**; de technicus bekijkt dan ter plaatse de ruimte, plaatst per droogzone en meet de beginwaarden van **muur en vloer**. Bij een verbouwde boerderij is het handig als u laat weten of er krachtstroom is.",
+        "Nuenen ligt ruim een uur rijden van Aartselaar, via de A67 en langs Eindhoven. U kiest een **leverdatum**; de technicus bekijkt dan ter plaatse de ruimte, plaatst per droogzone en meet de beginwaarden van **muur en vloer**. Bij een verbouwde boerderij is het handig als u laat weten of er al stroom in het gebouw is.",
     },
     afhalen: {
       kop: "Afhalen in Aartselaar: zelden de moeite",
@@ -42035,7 +42035,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk170", waarom: "**Voor een monumentaal pand rond de Markt**: compact, en de ingebouwde hygrostaat schakelt terug zodat nieuw pleisterwerk niet te snel uitdroogt." },
       { key: "ttk350", waarom: "Voor **een verbouwde langgevelboerderij** met nieuwe dekvloer in het woongedeelte: 70 liter per dag, tot ongeveer 400 m³." },
-      { key: "teddh30", waarom: "**Voor een voormalige stal in Middelbeers of Spoordonk** die in de winter koud blijft: houdt de temperatuur hoog genoeg voor de drogers. Werkt op krachtstroom (400 V)." },
+      { key: "teddh30", waarom: "**Voor een voormalige stal in Middelbeers of Spoordonk** die in de winter koud blijft: houdt de temperatuur hoog genoeg voor de drogers. Werkt op 230 V." },
       { key: "ttk650", waarom: "Voor **een grote hoge stal of schuur** die in één keer verbouwd wordt: 110 liter per dag voor een groot volume." },
     ],
     levering: {
@@ -42056,7 +42056,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Hoe droogt u een stal die woonruimte wordt?",
-        a: "Een stal is groot, hoog en in de winter koud. We combineren een of twee zware drogers met een elektrische kachel, zodat de ruimte warm genoeg is om te drogen. Geef bij uw aanvraag de afmetingen door en of er krachtstroom aanwezig is.",
+        a: "Een stal is groot, hoog en in de winter koud. We combineren een of twee zware drogers met een elektrische kachel, zodat de ruimte warm genoeg is om te drogen. Geef bij uw aanvraag de afmetingen door en of er al stroom aanwezig is.",
       },
       {
         q: "Leveren jullie in Middelbeers, Oostelbeers en Spoordonk?",
@@ -42149,7 +42149,7 @@ const G: Gemeente[] = [
       ],
     },
     toestellen: [
-      { key: "teddh30", waarom: "**Voor een voormalige stal van een langgevelboerderij** die in de winter niet op temperatuur komt: zo blijven de drogers werken. Een aansluiting van 400 V is nodig." },
+      { key: "teddh30", waarom: "**Voor een voormalige stal van een langgevelboerderij** die in de winter niet op temperatuur komt: zo blijven de drogers werken. Een vrij stopcontact volstaat." },
       { key: "ttk350", waarom: "Voor **een nieuwe vloer in het woongedeelte van een boerderij**: 70 liter per dag en bereik tot ongeveer 400 m³." },
       { key: "revolution", waarom: "**Voor een kelder of kruipruimte bij de Kleine Dommel**: de adsorptiedroger werkt met een droogmiddel, ook als het onder de vloer koud is." },
       { key: "radiaal2250", waarom: "Blaast over **de lange vloer van een verbouwde stal**, zodat het water ook aan het einde van de ruimte opdroogt." },
@@ -42157,7 +42157,7 @@ const G: Gemeente[] = [
     levering: {
       kop: "Leveren in Heeze-Leende: bij knooppunt Leenderheide",
       alinea:
-        "Leende en Heeze liggen **vlak bij de A67 en de A2**, ruim een uur van Aartselaar. U kiest een leverdatum, en waar het kan rijden we die samen met andere adressen rond Eindhoven. Bij een boerderij in het buitengebied helpt het als u vooraf laat weten of er **krachtstroom** is en hoe de technicus het erf op komt.",
+        "Leende en Heeze liggen **vlak bij de A67 en de A2**, ruim een uur van Aartselaar. U kiest een leverdatum, en waar het kan rijden we die samen met andere adressen rond Eindhoven. Bij een boerderij in het buitengebied helpt het als u vooraf laat weten of er **stroom in de schuur** is en hoe de technicus het erf op komt.",
     },
     afhalen: {
       kop: "Afhalen in Aartselaar: over de A67 terug naar België",
@@ -42208,7 +42208,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk350", waarom: "**Voor een verbouwde stal met nieuwe dekvloer.** Met 70 liter per dag en een bereik tot 400 m³ past dit toestel bij een lange, open ruimte onder één dak." },
       { key: "ttv4500", waarom: "Een langgevel is lang en smal. **Deze ventilator verplaatst 4 500 m³ lucht per uur**, zodat ook het verste deel van de ruimte meedroogt." },
-      { key: "teddh30", waarom: "**Voor een verbouwing in de winter**, als het pand nog niet verwarmd is. Een condensdroger werkt het best boven 15 °C. Deze kachel van 30 kW vraagt een 400 V-aansluiting (krachtstroom)." },
+      { key: "teddh30", waarom: "**Voor een verbouwing in de winter**, als het pand nog niet verwarmd is. Een condensdroger werkt het best boven 15 °C. Deze kachel van 3,3 kW werkt op een gewoon stopcontact." },
       { key: "ttk170", waarom: "Voor een badkamer of slaapkamer in de bestaande woning: **compact, 50 liter per dag** en aan te sluiten op een standaard stopcontact." },
     ],
     levering: {
@@ -42382,7 +42382,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk650", waarom: "**Voor een grote betonvloer in een verbouwde stal**: 110 liter per dag en een bereik tot 600 m³, het formaat voor een ruime hal." },
       { key: "ttv4500", waarom: "In een hoge ruimte blijft vochtige lucht boven de vloer hangen. **Deze ventilator verplaatst 4 500 m³ per uur** en houdt de droging gelijkmatig." },
-      { key: "teddh30", waarom: "**Een stal is in de winter koud**, en een condensdroger werkt het best boven 15 °C. Deze kachel van 30 kW brengt de ruimte op temperatuur en vraagt een 400 V-aansluiting." },
+      { key: "teddh30", waarom: "**Een stal is in de winter koud**, en een condensdroger werkt het best boven 15 °C. Deze kachel van 3,3 kW brengt de ruimte op temperatuur en werkt op een gewoon stopcontact." },
       { key: "ttk170", waarom: "Voor een aanbouw of badkamer in een bewoond huis: **compact en zuinig**, met een opgenomen vermogen van 0,75 kW." },
     ],
     levering: {
@@ -42407,7 +42407,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Is een stopcontact in een stal genoeg voor een bouwdroger?",
-        a: "Voor een bouwdroger meestal wel: die werkt op een standaard geaard stopcontact van 230 V. Een elektrische bouwkachel vraagt krachtstroom van 400 V. Weet u niet welke aansluiting er in de stal is, vermeld dat dan bij de aanvraag.",
+        a: "Voor een bouwdroger meestal wel: die werkt op een standaard geaard stopcontact van 230 V. Een elektrische bouwkachel werkt op een gewoon stopcontact. Weet u niet welke aansluiting er in de stal is, vermeld dat dan bij de aanvraag.",
       },
       {
         q: "Wat kost het om een bouwdroger in Reusel te laten leveren?",
@@ -42441,7 +42441,7 @@ const G: Gemeente[] = [
       { key: "ttk350", waarom: "**Voor een nieuwbouwwoning in Budel of Maarheeze**: 70 liter per dag en een bereik tot 400 m³, voor een hele verdieping met verse dekvloer." },
       { key: "radiaal2250", waarom: "**Voor de nieuwe vloer in een oude arbeiderswoning**: de radiaalventilator stuurt de lucht laag over de vloer, tot in de hoeken van een kleine kamer." },
       { key: "ttk170", waarom: "Voor één kamer of een badkamer in een bewoond dorpshuis: **een compacte droger** voor ruimtes tot 250 m³." },
-      { key: "teddh20", waarom: "**Voor een koude woning in de winter**, als de verwarming nog niet werkt. Deze kachel levert 20 kW en vraagt een 400 V-aansluiting." },
+      { key: "teddh20", waarom: "**Voor een koude woning in de winter**, als de verwarming nog niet werkt. Deze kachel levert 2,5 kW en werkt op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Levering in Cranendonck op afspraak",
@@ -42614,7 +42614,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "revolution", waarom: "**Voor een kelder of kruipruimte op natte Peelgrond**: deze adsorptiedroger werkt ook bij lage temperaturen en droogt via slangen." },
       { key: "ttk350", waarom: "**Voor nieuwbouw in Deurne of Liessel**: 70 liter per dag, de maat voor een verdieping met verse dekvloer en stucwerk." },
-      { key: "teddh30", waarom: "**Voor een verbouwde boerderij die in de winter nog onverwarmd is**: 30 kW brengt een grote ruimte op temperatuur. Een 400 V-aansluiting is nodig." },
+      { key: "teddh30", waarom: "**Voor een verbouwde boerderij die in de winter nog onverwarmd is**: 3,3 kW brengt een grote ruimte op temperatuur. Een vrij stopcontact volstaat." },
       { key: "ttv4500", waarom: "**In een ruime boerderijwoning** houdt deze ventilator de lucht in beweging, zodat de droger ook de verste kamers bereikt." },
     ],
     levering: {
@@ -42673,7 +42673,7 @@ const G: Gemeente[] = [
       { key: "ttk350", waarom: "**Voor een woning met nieuwe dekvloer en stucwerk**: 70 liter per dag en een bereik tot 400 m³, voldoende voor een hele verdieping." },
       { key: "revolution", waarom: "**Voor een kruipruimte aan de Peelkant**: de adsorptiedroger werkt ook in een koude ruimte en blaast droge lucht via een slang onder de vloer." },
       { key: "radiaal2250", waarom: "**Deze radiaalventilator stuurt de lucht laag over een verse dekvloer**, zodat ook de hoeken en de ruimte onder de trap meedrogen." },
-      { key: "teddh20", waarom: "Voor een **kleinere woning die in de winter verbouwd wordt**: 20 kW brengt de kamers op een temperatuur waarbij de droger goed werkt. Hij werkt op krachtstroom van 400 V." },
+      { key: "teddh20", waarom: "Voor een **kleinere woning die in de winter verbouwd wordt**: 2,5 kW brengt de kamers op een temperatuur waarbij de droger goed werkt. Hij werkt op 230 V." },
     ],
     levering: {
       kop: "Levering in Asten op afspraak, via de A67",
@@ -42787,7 +42787,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk350", waarom: "**Voor een gerenoveerd stadspand binnen de wallen**: 70 liter per dag voor ruimtes tot ongeveer 400 m³, genoeg voor een benedenverdieping met nieuw stucwerk." },
       { key: "ttk170", waarom: "Voor een bovenwoning boven een winkel in het centrum: **compact en op een standaard stopcontact**, en goed te hanteren op een smalle trap." },
-      { key: "teddh30", waarom: "**Voor een koude kelder of een onverwarmde schuur** in de winter. Een condensdroger werkt slecht in de kou; deze elektrische kachel van 30 kW brengt de ruimte op temperatuur. Hij vraagt een krachtstroomaansluiting van 400 V." },
+      { key: "teddh30", waarom: "**Voor een koude kelder of een onverwarmde schuur** in de winter. Een condensdroger werkt slecht in de kou; deze elektrische kachel van 3,3 kW brengt de ruimte op temperatuur. Hij werkt op een gewoon stopcontact." },
       { key: "ttv4500", waarom: "In een lange boerderij met veel aparte vertrekken **brengt deze ventilator de lucht in beweging**, ook in de hoeken waar ze anders blijft hangen." },
     ],
     levering: {
@@ -42850,7 +42850,7 @@ const G: Gemeente[] = [
       { key: "ttk170", waarom: "**Voor een appartement aan de boulevard** of een kleine vakantiewoning: compact, op een standaard stopcontact en makkelijk mee in de lift." },
       { key: "ttk350", waarom: "Voor een dorpswoning in Oostburg of Aardenburg na een renovatie: **70 liter per dag** voor ruimtes tot ongeveer 400 m³." },
       { key: "radiaal2250", waarom: "**Voor een vloer direct op de klei**, die het langst nat blijft: deze radiaalventilator blaast gericht over de vloer en tot in de hoeken." },
-      { key: "teddh30", waarom: "Een vakantiehuis dat de hele winter onverwarmd stond, is te koud voor een condensdroger. **Deze elektrische kachel van 30 kW** warmt het eerst op; hij heeft een krachtstroomaansluiting van 400 V nodig." },
+      { key: "teddh30", waarom: "Een vakantiehuis dat de hele winter onverwarmd stond, is te koud voor een condensdroger. **Deze elektrische kachel van 3,3 kW** warmt het eerst op; hij werkt op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Sluis: op afspraak, ook aan de kust",
@@ -42964,7 +42964,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk650", waarom: "**Voor een schuur die woning wordt**: 110 liter per dag voor ruimtes tot ongeveer 600 m³, ook als die hoog en open is tot onder de nok." },
-      { key: "teddh30", waarom: "Een onverwarmde schuur of boerderijvleugel blijft in de winter te koud. **Deze bouwkachel van 30 kW** brengt de ruimte op temperatuur, zodat de droger rendement haalt. Hij werkt op krachtstroom (400 V)." },
+      { key: "teddh30", waarom: "Een onverwarmde schuur of boerderijvleugel blijft in de winter te koud. **Deze bouwkachel van 3,3 kW** brengt de ruimte op temperatuur, zodat de droger rendement haalt. Hij werkt op 230 V." },
       { key: "ttk350", waarom: "**Voor een dorpswoning in Heinkenszand of 's-Heerenhoek** na een renovatie: 70 liter per dag voor een volledige benedenverdieping." },
       { key: "radiaal2250", waarom: "Voor **een vloer op de grond in een oud dijkhuis**: deze radiaalventilator stuurt de lucht laag over de vloer en langs de onderkant van de muren." },
     ],
@@ -43082,7 +43082,7 @@ const G: Gemeente[] = [
       { key: "ttk350", waarom: "**Voor een dorpswoning in Kapelle of Biezelinge** die volledig gerenoveerd wordt: 70 liter per dag voor een benedenverdieping met nieuwe dekvloer." },
       { key: "ttk170", waarom: "Voor een badkamer of één kamer met nieuw stucwerk: **compact en snel verplaatst** van de ene ruimte naar de andere." },
       { key: "revolution", waarom: "**Voor een natte kruipruimte in Wemeldinge**: deze adsorptiedroger blaast droge lucht via slangen onder de vloer, waar een condensdroger niet bij kan." },
-      { key: "teddh30", waarom: "Een verbouwde bedrijfswoning zonder verwarming blijft in de winter koud. **Deze elektrische bouwkachel van 30 kW** brengt de temperatuur omhoog, zodat de droger zijn werk kan doen." },
+      { key: "teddh30", waarom: "Een verbouwde bedrijfswoning zonder verwarming blijft in de winter koud. **Deze elektrische bouwkachel van 3,3 kW** brengt de temperatuur omhoog, zodat de droger zijn werk kan doen." },
     ],
     levering: {
       kop: "Leveren in Kapelle: dicht bij de A58",
@@ -43138,7 +43138,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk650", waarom: "**Voor een loods die kantoor of woonruimte wordt**: 110 liter per dag, voor ruimtes tot ongeveer 600 m³." },
-      { key: "teddh30", waarom: "Een onverwarmde loods op een fruitbedrijf blijft in de winter koud. **Deze bouwkachel van 30 kW op 400 V** brengt de ruimte op temperatuur, zodat de droger weer goed werkt." },
+      { key: "teddh30", waarom: "Een onverwarmde loods op een fruitbedrijf blijft in de winter koud. **Deze bouwkachel van 3,3 kW op 230 V** brengt de ruimte op temperatuur, zodat de droger weer goed werkt." },
       { key: "ttk350", waarom: "**Voor een dijkwoning in Yerseke of Hansweert** na een renovatie: 70 liter per dag voor ruimtes tot ongeveer 400 m³." },
       { key: "ttv4500", waarom: "In een lange, hoge ruimte blijft vochtige lucht in de hoeken hangen. **Deze ventilator mengt de lucht**, zodat de hele vloer gelijkmatig droogt." },
     ],
@@ -43371,7 +43371,7 @@ const G: Gemeente[] = [
       { key: "ttk650", waarom: "**Voor een verbouwde schuur of boerderij in de polder**: 110 liter per dag en bereik tot ongeveer 600 m³ voor een hoge, open ruimte." },
       { key: "radiaal2250", waarom: "Blaast laag over een verse dekvloer in een grote ruimte, waar de vloer het meeste water bevat en de lucht erboven snel verzadigd raakt." },
       { key: "ttk170", waarom: "**Voor een chalet of recreatiewoning na een lekkage**: compact, licht en met 0,75 kW op een standaard stopcontact." },
-      { key: "teddh30", waarom: "Voor een koude stal die in de winter verbouwd wordt: de kachel brengt de ruimte op temperatuur zodat de droger rendement haalt. Vraagt krachtstroom." },
+      { key: "teddh30", waarom: "Voor een koude stal die in de winter verbouwd wordt: de kachel brengt de ruimte op temperatuur zodat de droger rendement haalt. Vraagt een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren op Noord-Beveland: op een afgesproken dag, via de A58",
@@ -43399,7 +43399,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Is er op een afgelegen erf genoeg stroom voor een bouwdroger?",
-        a: "Voor een droger wel: ook de grote modellen draaien op een standaard stopcontact van 230 volt. Alleen de bouwkachel vraagt een krachtstroomaansluiting van 400 volt. De technicus controleert dat bij de levering. Is er geen krachtstroom, dan werken we zonder kachel en duurt het drogen langer.",
+        a: "Voor een droger wel: ook de grote modellen draaien op een standaard stopcontact van 230 volt. Ook de bouwkachel werkt op een gewoon stopcontact. De technicus controleert dat bij de levering. Is er geen vrij stopcontact, dan werken we zonder kachel en duurt het drogen langer.",
       },
     ],
     realisaties: [],
@@ -43602,7 +43602,7 @@ const G: Gemeente[] = [
       { key: "ttk350", waarom: "**Voor een nieuwbouwwoning in een van de wijken van Venray**: 70 liter per dag om dekvloer en stucwerk op tijd droog te krijgen." },
       { key: "ttk650", waarom: "**Voor een verbouwde boerderij** met een groot volume onder het dak: 110 liter per dag, voor ruimtes tot ongeveer 600 m³." },
       { key: "ttv4500", waarom: "In een open schuur of deel staat de lucht stil. Deze ventilator **verspreidt de droge lucht** tot in de hoeken." },
-      { key: "teddh30", waarom: "Brengt een onverwarmde boerderij in de winter **eerst op temperatuur**. Let op: deze kachel van 30 kW vraagt krachtstroom (400 V)." },
+      { key: "teddh30", waarom: "Brengt een onverwarmde boerderij in de winter **eerst op temperatuur**. Deze kachel van 3,3 kW werkt op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Venray: via Eindhoven naar de Peel",
@@ -43659,7 +43659,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk650", waarom: "**Voor een omgebouwde loods of een groot kantoorgedeelte**: 110 liter per dag, voor een volume tot ongeveer 600 m³." },
       { key: "ttk350", waarom: "**Voor een nieuwe woning of aanbouw** in een van de dorpen, waar dekvloer en stucwerk tegelijk moeten drogen. Werkt op een standaard stopcontact." },
-      { key: "teddh30", waarom: "Brengt een **koude bedrijfsruimte in de winter** op temperatuur, zodat beton en dekvloer hun water afgeven. Hij vraagt krachtstroom (400 V)." },
+      { key: "teddh30", waarom: "Brengt een **koude bedrijfsruimte in de winter** op temperatuur, zodat beton en dekvloer hun water afgeven. Hij werkt op een gewoon stopcontact." },
       { key: "radiaal2250", waarom: "Voor **een natte hoek of vloerdeel** dat achterblijft: de radiaalventilator blaast gericht over dat ene stuk." },
     ],
     levering: {
@@ -43832,7 +43832,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk350", waarom: "**Voor een woning op het zand** in Bergen of Siebengewald: 70 liter per dag voor dekvloer en stucwerk." },
-      { key: "teddh20", waarom: "Voor **een vakantiewoning of huis dat lang leeg stond**: de kachel van 20 kW brengt de ruimte boven 15 °C. Hij vraagt krachtstroom (400 V)." },
+      { key: "teddh20", waarom: "Voor **een vakantiewoning of huis dat lang leeg stond**: de kachel van 2,5 kW brengt de ruimte boven 15 °C. Hij werkt op een gewoon stopcontact." },
       { key: "ttk170", waarom: "Voor **een kleine woning of één verbouwde kamer** bij de recreatieplas, waar een grote droger te veel is." },
       { key: "ttv4500", waarom: "Langs **een koude muur in een huis bij de Maas** haalt hij de natte luchtlaag weg, zodat de droger beter werkt." },
     ],
@@ -44064,7 +44064,7 @@ const G: Gemeente[] = [
     toestellen: [
       { key: "ttk650", waarom: "**Voor een verbouwde schuur met veel volume**: 110 liter per dag, voor ruimtes tot ongeveer 600 m³." },
       { key: "ttv4500", waarom: "In een hoge, open ruimte blijft vochtige lucht boven de vloer hangen. **4 500 m³ per uur** zet die lucht in beweging, zodat de dekvloer gelijkmatig droogt." },
-      { key: "teddh30", waarom: "**Voor een onverwarmde boerderij in de winter.** Onder 15 °C werkt een condensdroger traag. Deze kachel van 30 kW vraagt een 400 V-aansluiting (krachtstroom)." },
+      { key: "teddh30", waarom: "**Voor een onverwarmde boerderij in de winter.** Onder 15 °C werkt een condensdroger traag. Deze kachel van 3,3 kW werkt op een gewoon stopcontact." },
       { key: "ttk350", waarom: "Voor een dorpswoning in Heythuysen of Haelen: 70 liter per dag, voor een benedenverdieping met nieuw pleisterwerk of een nieuwe dekvloer." },
     ],
     levering: {
@@ -44089,7 +44089,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Moet er in de winter een kachel bij in een onverwarmde schuur?",
-        a: "Meestal wel. Een condensdroger haalt onder ongeveer 15 °C veel minder water uit de lucht, en een onverwarmde schuur wordt in de winter kouder dan dat. Een elektrische bouwkachel brengt de ruimte op temperatuur. De kachels van 20 en 30 kW vragen wel een 400 V-aansluiting.",
+        a: "Meestal wel. Een condensdroger haalt onder ongeveer 15 °C veel minder water uit de lucht, en een onverwarmde schuur wordt in de winter kouder dan dat. Een elektrische bouwkachel brengt de ruimte op temperatuur. De kachels van 2,5 en 3,3 kW werken op een gewoon stopcontact.",
       },
       {
         q: "Wat als de dekvloer op de geplande einddatum nog niet droog is?",
@@ -44179,7 +44179,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk350", waarom: "**Voor een woning met een nieuwe dekvloer**: 70 liter per dag, voor ruimtes tot ongeveer 400 m³." },
-      { key: "teddh20", waarom: "Voor een verbouwd bedrijfsgebouw of een garage zonder verwarming: **20 kW op 400 V** brengt de ruimte op een temperatuur waarbij de droger goed werkt." },
+      { key: "teddh20", waarom: "Voor een verbouwd bedrijfsgebouw of een garage zonder verwarming: **2,5 kW op 230 V** brengt de ruimte op een temperatuur waarbij de droger goed werkt." },
       { key: "ttv4500", waarom: "**Voor een grote, vlakke dekvloer** in een verbouwde stal of schuur: 4 500 m³ per uur breekt de vochtige luchtlaag boven de vloer." },
       { key: "ttk170", waarom: "Voor een badkamer of een kamer in een woning in Ospel of Budschop: compact, 0,75 kW en op een standaard stopcontact." },
     ],
@@ -44239,7 +44239,7 @@ const G: Gemeente[] = [
       { key: "ttk650", waarom: "**Na water uit de Roer op een benedenverdieping**: 110 liter per dag, voor ruimtes tot ongeveer 600 m³." },
       { key: "radiaal2250", waarom: "Voor een natte vloer bij de rivier: **de luchtstroom gaat laag over de vloer** en in de hoeken, waar het water het langst blijft. Spatwaterdicht (IP55)." },
       { key: "ttk350", waarom: "Voor een uitbouw of nieuwbouw bij de Meinweg: **70 liter per dag**, genoeg voor een benedenverdieping tot ongeveer 400 m³." },
-      { key: "teddh30", waarom: "Voor een kelder of een koude, lege woning in de winter: onder 15 °C droogt een condensdroger traag. **Deze kachel van 30 kW** vraagt krachtstroom (400 V)." },
+      { key: "teddh30", waarom: "Voor een kelder of een koude, lege woning in de winter: onder 15 °C droogt een condensdroger traag. **Deze kachel van 3,3 kW** werkt op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Levering in Roerdalen: een lange rit, goed gepland",
@@ -44321,7 +44321,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Hoeveel stroom verbruikt een bouwdroger per dag?",
-        a: "Dat hangt van het toestel af. De Boost neemt 0,75 kW op, de Performance 1,1 kW en de Ultimate 1,4 kW bij volle werking. De stroom komt uit uw eigen stopcontact en staat los van de huurprijs. De bouwkachels vragen een aparte 400 V-aansluiting.",
+        a: "Dat hangt van het toestel af. De Boost neemt 0,75 kW op, de Performance 1,1 kW en de Ultimate 1,4 kW bij volle werking. De stroom komt uit uw eigen stopcontact en staat los van de huurprijs. De bouwkachels werken op een gewoon stopcontact.",
       },
       {
         q: "Leveren jullie ook in Swalmen en Maasniel?",
@@ -44355,7 +44355,7 @@ const G: Gemeente[] = [
       { key: "ttk350", waarom: "**Voor een nieuwbouwwoning**: 70 liter per dag, genoeg voor een benedenverdieping met een verse dekvloer." },
       { key: "ttk170", waarom: "Voor een verbouwde badkamer of zolder in het centrum: **compact en zuinig met 0,75 kW**, voor ruimtes tot ongeveer 250 m³." },
       { key: "radiaal2250", waarom: "Om de **dekvloer gelijkmatig te laten drogen**: 2 250 m³ per uur over de vloer breekt de vochtige luchtlaag die erboven blijft hangen." },
-      { key: "teddh20", waarom: "Voor een verbouwing in Stramproy of Laar in de winter, in **een huis waar de verwarming nog niet werkt**. Deze kachel vraagt een 400 V-aansluiting." },
+      { key: "teddh20", waarom: "Voor een verbouwing in Stramproy of Laar in de winter, in **een huis waar de verwarming nog niet werkt**. Deze kachel werkt op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Levering in Weert: via Lommel, op afspraak",
@@ -44468,7 +44468,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk650", waarom: "**Voor een grote hoeve of schuur die woning wordt**: 110 liter per dag in een ruimte tot ongeveer 600 m³." },
-      { key: "teddh30", waarom: "Brengt **een koude schuur op het plateau** op temperatuur, zodat de droger weer op volle capaciteit werkt. Let op: deze kachel vraagt krachtstroom (400 V)." },
+      { key: "teddh30", waarom: "Brengt **een koude schuur op het plateau** op temperatuur, zodat de droger weer op volle capaciteit werkt. Deze kachel werkt op een gewoon stopcontact." },
       { key: "radiaal2250", waarom: "**Voor een natte vloer in een huis bij de Maas**: blaast gericht over de dekvloer, tot in de hoeken." },
       { key: "ttk350", waarom: "Voor een woning in een nieuwbouwwijk met nieuw pleisterwerk of een verse dekvloer: 70 liter per dag, tot ongeveer 400 m³." },
     ],
@@ -44642,7 +44642,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk350", waarom: "**Voor een vakwerkhuis dat rustig moet drogen**: 70 liter per dag, ruim genoeg om zonder haast een hele verdieping te doen." },
-      { key: "teddh20", waarom: "Brengt **een koude hoeve of verbouwde stal** op een temperatuur waarbij de droger goed werkt. Hij werkt op krachtstroom (400 V)." },
+      { key: "teddh20", waarom: "Brengt **een koude hoeve of verbouwde stal** op een temperatuur waarbij de droger goed werkt. Hij werkt op 230 V." },
       { key: "radiaal2250", waarom: "Voor **een natte vloer in een huis langs de Geul**: blaast gericht over de dekvloer en tegen de muurvoet." },
       { key: "ttk170", waarom: "Voor een badkamer of zolderkamer in een woning in Gulpen of Wijlre: compact en makkelijk de trap op." },
     ],
@@ -44702,7 +44702,7 @@ const G: Gemeente[] = [
       { key: "revolution", waarom: "**Voor een koud souterrain tegen de helling**: een adsorptiedroger blijft werken in een kelderkoude ruimte, waar een condensdroger het laat afweten." },
       { key: "ttk350", waarom: "Voor een vrijstaande woning op de helling met nieuw stucwerk of een dekvloer: 70 liter per dag, in een huis tot ongeveer 400 m³." },
       { key: "ttk170", waarom: "Voor **een appartement in het centrum van Vaals**: compact, zuinig en op een standaard stopcontact." },
-      { key: "teddh30", waarom: "Brengt **een onverwarmde verbouwing in Vijlen** in de winter boven 15 °C, de grens waaronder een condensdroger rendement verliest. Hij heeft een krachtstroomaansluiting van 400 V nodig." },
+      { key: "teddh30", waarom: "Brengt **een onverwarmde verbouwing in Vijlen** in de winter boven 15 °C, de grens waaronder een condensdroger rendement verliest. Hij werkt op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Vaals: de verste rit in Zuid-Limburg",
@@ -44816,7 +44816,7 @@ const G: Gemeente[] = [
     },
     toestellen: [
       { key: "ttk350", waarom: "**Voor een woning op het plateau met een nieuwe uitbouw of dekvloer**: 70 liter per dag, genoeg voor een volledige benedenverdieping." },
-      { key: "teddh20", waarom: "Brengt **een koele kelder in Urmond of Berg aan de Maas** boven 15 °C, zodat de droger er goed werkt. Reken op een aansluiting voor krachtstroom (400 V)." },
+      { key: "teddh20", waarom: "Brengt **een koele kelder in Urmond of Berg aan de Maas** boven 15 °C, zodat de droger er goed werkt. Reken op een gewoon stopcontact." },
       { key: "ttk170", waarom: "Voor **een zolder die slaapkamer wordt**: compact genoeg voor een smalle zoldertrap, en op een standaard stopcontact." },
       { key: "radiaal2250", waarom: "Droogt gericht **een natte kelder- of garagevloer** in een huis dicht bij de rivier, tot in de hoeken." },
     ],
@@ -45049,7 +45049,7 @@ const G: Gemeente[] = [
       { key: "ttk170", waarom: "**Voor een koloniewoning met kleine kamers**: compact genoeg voor een smalle trap en zuinig op een standaard stopcontact." },
       { key: "ttk350", waarom: "Voor **een aanbouw met verse dekvloer** en de keuken die erop aansluit: 70 liter per dag, bereik tot ongeveer 400 m³." },
       { key: "radiaal2250", waarom: "Laat de lucht **vlak over een nieuwe dekvloer** stromen, zodat de vloer gelijkmatig droogt en de bovenlaag niet als eerste klaar is." },
-      { key: "teddh30", waarom: "Voor **een winterverbouwing zonder werkende verwarming**: brengt de ruimte op temperatuur zodat de droger blijft presteren. Vraagt 400 V." },
+      { key: "teddh30", waarom: "Voor **een winterverbouwing zonder werkende verwarming**: brengt de ruimte op temperatuur zodat de droger blijft presteren. Werkt op een gewoon stopcontact." },
     ],
     levering: {
       kop: "Leveren in Brunssum: over de A76, op een dag in overleg",
@@ -45251,7 +45251,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Heb ik krachtstroom nodig voor een bouwdroger?",
-        a: "Voor een condensdroger niet: die draait op een standaard stopcontact en vraagt naargelang het model 0,75 tot 1,4 kW. Een elektrische bouwkachel van 20 of 30 kW vraagt wel een krachtstroomaansluiting van 400 V; dat bespreken we vooraf, zodat er op de bouwplaats geen verrassing is.",
+        a: "Nee. Een condensdroger draait op een gewoon stopcontact en vraagt naargelang het model 0,75 tot 1,4 kW. Ook de elektrische bouwkachels van 2,5 en 3,3 kW gaan in een stopcontact; die hebben alleen een vrije kring van 16 A nodig.",
       },
     ],
     realisaties: [],

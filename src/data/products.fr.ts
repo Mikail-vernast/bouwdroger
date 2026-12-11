@@ -80,15 +80,15 @@ const FR: Record<string, ProductTekst> = {
     features: ["Compact", "3 vitesses", "Séchage des sols"],
   },
   "vw-1": {
-    capacity: "30 kW",
+    capacity: "3,3 kW",
     suitableFor: "Jusqu'à 50 m²",
-    imageAlt: "Chauffage de chantier électrique Vernast avec thermostat intégré, 30 kW, pour des pièces jusqu'à 50 m²",
+    imageAlt: "Chauffage de chantier électrique Vernast avec thermostat intégré, 3,3 kW, pour des pièces jusqu'à 50 m²",
     galleryAlt: [
       "Caractéristiques du chauffage électrique Vernast : thermostat, répartition homogène de la chaleur, utilisation sûre",
       "Dimensions du chauffage électrique Vernast",
     ],
     features: ["Thermostat intégré", "Répartition homogène", "Chaleur immédiate", "Utilisation sûre"],
-    specs: { Dimensions: "28 × 26 × 30 cm", Poids: "10 kg", Puissance: "30 kW", Type: "Électrique" },
+    specs: { Dimensions: "28 × 26 × 30 cm", Poids: "10,6 kg", Puissance: "3,3 kW", Type: "Électrique" },
   },
 };
 

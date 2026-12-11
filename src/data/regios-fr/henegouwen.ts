@@ -42,7 +42,7 @@ export const REGIO: RegioFr = {
       },
       {
         key: "teddh30",
-        waarom: `**Le chauffage de 30 kW pour une ferme en pierre naturelle en hiver.** Les murs épais restent froids, et sans chaleur dans la pièce, aucun déshumidificateur à condensation n'est efficace. Demande du courant triphasé (400 V) sur le chantier. À partir de ${dagFr("teddh30")} par jour.`,
+        waarom: `**Le chauffage de 3,3 kW pour une ferme en pierre naturelle en hiver.** Les murs épais restent froids, et sans chaleur dans la pièce, aucun déshumidificateur à condensation n'est efficace. Demande une prise ordinaire (230 V) sur le chantier. À partir de ${dagFr("teddh30")} par jour.`,
       },
     ],
   },

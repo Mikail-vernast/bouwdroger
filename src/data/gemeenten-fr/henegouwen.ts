@@ -28,7 +28,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     toestellen: [
       { key: "ttk350", waarom: "**Pour la maison mitoyenne classique** : un appareil par étage, 70 litres par jour pour des pièces jusqu'à environ 400 m³." },
       { key: "ttk650", waarom: "**Pour un loft ou un hall** en Ville Basse : 110 litres par jour pour des pièces jusqu'à environ 600 m³. Pour un volume plus grand, nous en plaçons plusieurs." },
-      { key: "teddh30", waarom: "Met d'abord un hall froid en température en hiver, pour que les déshumidificateurs puissent faire leur travail. Le chauffage de 30 kW demande un raccordement 400 V." },
+      { key: "teddh30", waarom: "Met d'abord un hall froid en température en hiver, pour que les déshumidificateurs puissent faire leur travail. Le chauffage de 3,3 kW fonctionne sur une prise ordinaire." },
       { key: "ttv4500", waarom: "Pousse l'air de la pièce avant vers l'annexe arrière dans une maison mitoyenne étroite et profonde, là où un déshumidificateur seul n'arrive guère." },
     ],
     levering: {
@@ -141,7 +141,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "ttk350", waarom: "**Pour la maison isolée sur le coteau** : 70 litres par jour et une portée jusqu'à environ 400 m³, un appareil par étage." },
       { key: "revolution", waarom: "**Pour une cave proche de la Sambre** : ce déshumidificateur à adsorption continue d'absorber l'humidité à des températures où un appareil à condensation ne fait plus grand-chose." },
       { key: "radiaal2250", waarom: "Pour une nouvelle chape, souvent la dernière chose à sécher dans une maison. Le ventilateur radial souffle l'air au ras du sol." },
-      { key: "teddh20", waarom: "Réchauffe d'abord une cave ou un garage froid en hiver. Ce chauffage de 20 kW fonctionne en 400 V ; vérifiez que ce raccordement est disponible." },
+      { key: "teddh20", waarom: "Réchauffe d'abord une cave ou un garage froid en hiver. Ce chauffage de 2,5 kW fonctionne en 230 V ; vérifiez que ce raccordement est disponible." },
     ],
     levering: {
       kop: "Livrer à Aiseau-Presles : au-delà de Charleroi, direction Namur",
@@ -195,7 +195,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     },
     toestellen: [
       { key: "ttk350", waarom: "**Pour une maison de mineur entièrement rénovée** : 70 litres par jour pour des volumes jusqu'à 400 m³, assez pour un rez-de-chaussée avec nouvelle chape et plafonnage frais." },
-      { key: "teddh20", waarom: "Une cave au sol en pierre reste froide en hiver. **Ce chauffage électrique de 20 kW** la réchauffe, pour que le déshumidificateur travaille mieux. Il demande un raccordement en 400 V." },
+      { key: "teddh20", waarom: "Une cave au sol en pierre reste froide en hiver. **Ce chauffage électrique de 2,5 kW** la réchauffe, pour que le déshumidificateur travaille mieux. Il fonctionne sur une prise ordinaire." },
       { key: "ttk170", waarom: "Pour une nouvelle salle de bains ou une annexe : un déshumidificateur compact de 50 litres par jour qui ne consomme que 0,75 kW." },
       { key: "ttv4500", waarom: "Dans une maison étroite et profonde, l'air humide stagne à l'arrière. Ce ventilateur le met en mouvement, **de la pièce avant jusqu'à la cuisine**." },
     ],
@@ -309,7 +309,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "ttk170", waarom: "**Pour une petite maison de mineur** : compact, 50 litres par jour et adapté aux pièces jusqu'à environ 250 m³." },
       { key: "radiaal2250", waarom: "**Sur une nouvelle chape** : le ventilateur radial souffle 2 250 m³ par heure, bas et dirigé, sur le sol, là où se trouve le plus d'eau." },
       { key: "ttk350", waarom: "Pour une construction neuve ou un étage plus spacieux : 70 litres par jour, pour des pièces jusqu'à environ 400 m³." },
-      { key: "teddh20", waarom: "Chauffe un garage ou une annexe non chauffés en hiver, pour que le déshumidificateur travaille mieux. Ce chauffage de 20 kW demande un raccordement 400 V." },
+      { key: "teddh20", waarom: "Chauffe un garage ou une annexe non chauffés en hiver, pour que le déshumidificateur travaille mieux. Ce chauffage de 2,5 kW fonctionne sur une prise ordinaire." },
     ],
     levering: {
       kop: "Livrer à Courcelles : par Nivelles et l'A54",
@@ -421,7 +421,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "ttk650", waarom: "**Pour une grange ou une ferme transformée** : 110 litres par jour pour des pièces jusqu'à environ 600 m³." },
       { key: "radiaal2250", waarom: "Souffle bas et de façon dirigée sur une grande dalle neuve, pour que la chape au milieu ne reste pas à la traîne." },
       { key: "ttk350", waarom: "**Pour une maison dans les villages miniers** : un par étage, 70 litres par jour pour des pièces jusqu'à environ 400 m³." },
-      { key: "teddh30", waarom: "Réchauffe d'abord une grange froide en hiver. Ce chauffage de 30 kW demande du courant triphasé (400 V), souvent déjà présent dans une ferme." },
+      { key: "teddh30", waarom: "Réchauffe d'abord une grange froide en hiver. Ce chauffage de 3,3 kW fonctionne sur une prise ordinaire, ce qui ne manque jamais dans une ferme." },
     ],
     levering: {
       kop: "Livrer à Fleurus, à la campagne aussi",
@@ -476,7 +476,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     toestellen: [
       { key: "ttk350", waarom: "**Pour un mur de façade qui doit être sec avant l'isolation** : 70 litres par jour, dans un rez-de-chaussée fermé, portes closes." },
       { key: "radiaal2250", waarom: "Souffle de façon dirigée contre un mur ou sur le sol d'une cave, **là où l'air resterait sinon immobile** et ralentirait le séchage." },
-      { key: "teddh30", waarom: "Une cave en briques pleines reste froide en hiver. **Le chauffage électrique de 30 kW** l'amène à une température où un déshumidificateur est efficace. Il fonctionne en courant triphasé (400 V)." },
+      { key: "teddh30", waarom: "Une cave en briques pleines reste froide en hiver. **Le chauffage électrique de 3,3 kW** l'amène à une température où un déshumidificateur est efficace. Il fonctionne en 230 V." },
       { key: "ttk170", waarom: "Pour une seule pièce rénovée à l'étage d'une maison de maître : assez compact pour un escalier étroit et économe avec 0,75 kW." },
     ],
     levering: {
@@ -589,7 +589,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "ttk650", waarom: "**Pour une grange ou une étable qui devient habitation** : 110 litres par jour pour un grand volume haut avec une nouvelle dalle." },
       { key: "ttv4500", waarom: "Dans un espace de ferme ouvert, l'air stagne entre les hauts murs. Ce ventilateur **le met en mouvement**, pour que les déshumidificateurs trouvent de l'humidité partout." },
       { key: "ttk350", waarom: "Pour une maison neuve en bordure de village : 70 litres par jour, assez pour un rez-de-chaussée avec chape et plafonnage." },
-      { key: "teddh30", waarom: "Une grange non chauffée est trop froide en hiver pour bien sécher. **Le chauffage de chantier de 30 kW** remet la température à niveau ; prévoyez un raccordement en 400 V." },
+      { key: "teddh30", waarom: "Une grange non chauffée est trop froide en hiver pour bien sécher. **Le chauffage de chantier de 3,3 kW** remet la température à niveau ; prévoyez une prise libre." },
     ],
     levering: {
       kop: "Livrer aux Bons Villers : tout près de l'A54",
@@ -701,7 +701,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "ttk350", waarom: "**Pour une maison près du canal en rénovation** : 70 litres par jour pour la chape, le plafonnage et un mur de cave humide à la fois." },
       { key: "ttk650", waarom: "Pour une construction neuve sur le plateau avec chauffage par le sol : **110 litres par jour**, pour que le parqueteur puisse commencer à temps." },
       { key: "radiaal2250", waarom: "Souffle de l'air sec de façon dirigée sur une nouvelle chape ou le long d'un mur de cave, **là où l'humidité reste le plus longtemps**." },
-      { key: "teddh20", waarom: "Pour une cave ou un garage qui reste froid en hiver : **20 kW** amènent la pièce à une température où le déshumidificateur est efficace. Un raccordement en 400 V est nécessaire." },
+      { key: "teddh20", waarom: "Pour une cave ou un garage qui reste froid en hiver : **2,5 kW** amènent la pièce à une température où le déshumidificateur est efficace. Une prise ordinaire suffit." },
     ],
     levering: {
       kop: "Livrer à Pont-à-Celles : au bord de l'A54",
@@ -813,7 +813,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "ttk170", waarom: "**Pour les étages d'une maison ouvrière étroite** : 50 litres par jour pour une consommation de 0,75 kW, et assez compact pour une porte étroite et un escalier raide." },
       { key: "ttk350", waarom: "Pour le rez-de-chaussée après une rénovation complète : 70 litres par jour pour des pièces jusqu'à 400 m³, avec le tuyau d'évacuation vers un avaloir." },
       { key: "ttv4500", waarom: "**Pour le mur côté pente**, qui reste humide le plus longtemps : le ventilateur de 4 500 m³/h garde l'air en mouvement le long de la surface." },
-      { key: "teddh20", waarom: "Pour une cave à moitié enterrée qui reste froide en hiver. Ce chauffage de chantier de 20 kW demande un raccordement 400 V (courant triphasé)." },
+      { key: "teddh20", waarom: "Pour une cave à moitié enterrée qui reste froide en hiver. Ce chauffage de chantier de 2,5 kW fonctionne sur une prise ordinaire." },
     ],
     levering: {
       kop: "Livrer à Colfontaine : jusque sur les collines à l'ouest de Mons",
@@ -869,7 +869,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "ttk650", waarom: "**Pour une ferme ou une grange transformée** au grand volume ouvert : 110 litres par jour pour des pièces jusqu'à 600 m³." },
       { key: "ttk350", waarom: "Pour une maison mitoyenne rénovée dans les anciennes cités minières : 70 litres par jour, suffisant pour un rez-de-chaussée avec une chape fraîche." },
       { key: "radiaal2250", waarom: "**Pour une nouvelle chape dans une pièce en longueur** : le ventilateur radial souffle bas au-dessus du sol, pour que les coins sèchent aussi de façon homogène." },
-      { key: "teddh30", waarom: "Pour une grange ou une étable non chauffée en hiver : 30 kW en 400 V mettent un grand volume en température, pour que le déshumidificateur retire à nouveau l'humidité de l'air." },
+      { key: "teddh30", waarom: "Pour une grange ou une étable non chauffée en hiver : 3,3 kW en 230 V mettent un grand volume en température, pour que le déshumidificateur retire à nouveau l'humidité de l'air." },
     ],
     levering: {
       kop: "Livrer à Dour, tout près de la frontière française",
@@ -980,7 +980,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     toestellen: [
       { key: "ttk350", waarom: "**Pour une nouvelle chape au rez-de-chaussée** : 70 litres par jour pour des pièces jusqu'à 400 m³, avec le tuyau d'évacuation vers un avaloir ou un évier." },
       { key: "radiaal2250", waarom: "Souffle de l'air sec de façon ciblée sur le sol. Dans la vallée de la Haine, c'est là que se trouve la plus grande partie de l'humidité, et c'est là qu'elle reste le plus longtemps." },
-      { key: "teddh20", waarom: "**Pour une pièce froide sans chauffage** : 20 kW en 400 V amènent la pièce au-dessus de 15 °C, la température dont un déshumidificateur à condensation a besoin." },
+      { key: "teddh20", waarom: "**Pour une pièce froide sans chauffage** : 2,5 kW en 230 V amènent la pièce au-dessus de 15 °C, la température dont un déshumidificateur à condensation a besoin." },
       { key: "revolution", waarom: "De l'eau sous un plancher flottant ou derrière une contre-cloison ? Ce déshumidificateur à adsorption souffle de l'air sec dans le vide par des gaines." },
     ],
     levering: {
@@ -1005,7 +1005,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "Un déshumidificateur fonctionne-t-il dans une maison non chauffée en hiver ?",
-        a: "Moins bien. Sous environ 15 °C, un déshumidificateur à condensation retire beaucoup moins d'eau de l'air. Dans une maison vide et froide, nous y ajoutons donc un chauffage de chantier électrique. Il demande toutefois un raccordement 400 V.",
+        a: "Moins bien. Sous environ 15 °C, un déshumidificateur à condensation retire beaucoup moins d'eau de l'air. Dans une maison vide et froide, nous y ajoutons donc un chauffage de chantier électrique. Il demande toutefois une prise libre.",
       },
       {
         q: "Puis-je moi-même déplacer les appareils dans une autre pièce ?",
@@ -1093,7 +1093,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "ttk350", waarom: "**Pour une construction neuve avec une chape fraîche** : 70 litres par jour, pour des pièces jusqu'à environ 400 m³, avec un tuyau d'évacuation vers un avaloir ou la douche." },
       { key: "radiaal2250", waarom: "Souffle 2 250 m³ d'air par heure au ras d'**une nouvelle chape**, pour que le sol sèche de façon plus homogène, et pas seulement en surface." },
       { key: "ttk650", waarom: "Pour l'étable ou la grange transformée d'une ferme : un grand volume ouvert demande un déshumidificateur de 110 litres par jour." },
-      { key: "teddh30", waarom: "Pour un chantier d'hiver dans une ferme sans chauffage. Sous 15 °C, un déshumidificateur à condensation perd en rendement ; ce chauffage de 30 kW sur courant triphasé (400 V) réchauffe la pièce." },
+      { key: "teddh30", waarom: "Pour un chantier d'hiver dans une ferme sans chauffage. Sous 15 °C, un déshumidificateur à condensation perd en rendement ; ce chauffage de 3,3 kW en 230 V réchauffe la pièce." },
     ],
     levering: {
       kop: "Livrer à Jurbise : tout près de l'autoroute",
@@ -1148,7 +1148,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     toestellen: [
       { key: "ttk650", waarom: "**Pour une grange ou une étable transformée** : beaucoup de volume sous un toit haut demande 110 litres par jour, pour des pièces jusqu'à environ 600 m³." },
       { key: "ttk350", waarom: "**Pour une maison de village en rénovation** : 70 litres par jour, jusqu'à environ 400 m³, avec l'évacuation vers un avaloir." },
-      { key: "teddh30", waarom: "Pour une transformation en hiver, dans une ferme sans chauffage en service : ce chauffage de 30 kW en 400 V amène la pièce à une température où un déshumidificateur fonctionne bien." },
+      { key: "teddh30", waarom: "Pour une transformation en hiver, dans une ferme sans chauffage en service : ce chauffage de 3,3 kW en 230 V amène la pièce à une température où un déshumidificateur fonctionne bien." },
       { key: "radiaal2250", waarom: "Au-dessus d'**un nouveau sol sur terre-plein** dans une dépendance transformée : il souffle de façon ciblée le long de la chape." },
     ],
     levering: {
@@ -1315,7 +1315,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     },
     toestellen: [
       { key: "ttk650", waarom: "**Pour une ferme ou une grange au grand volume ouvert** : 110 litres par jour, pour des pièces jusqu'à environ 600 m³." },
-      { key: "teddh30", waarom: "**Pour un chantier d'hiver dans une maison de village non chauffée** : 30 kW sur courant triphasé (400 V). Sans chaleur, le rendement d'un déshumidificateur à condensation chute." },
+      { key: "teddh30", waarom: "**Pour un chantier d'hiver dans une maison de village non chauffée** : 3,3 kW en 230 V. Sans chaleur, le rendement d'un déshumidificateur à condensation chute." },
       { key: "ttk350", waarom: "Pour une maison de taille moyenne ou une construction neuve en bordure de village : 70 litres par jour, jusqu'à environ 400 m³." },
       { key: "ttv4500", waarom: "Le long d'un épais mur en pierre et en briques, il renouvelle l'air en surface, pour que ce mur sèche de façon plus homogène." },
     ],
@@ -1337,7 +1337,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "Une ferme à la campagne a-t-elle assez de courant pour plusieurs déshumidificateurs ?",
-        a: "Généralement oui, mais cela dépend de l'installation. Un déshumidificateur demande de 0,75 à 1,4 kW, un chauffage de chantier de 20 ou 30 kW a besoin de courant triphasé en 400 V. Répartissez les déshumidificateurs sur différents circuits et signalez lors de la réservation si vous travaillez sur un coffret de chantier.",
+        a: "Généralement oui, mais cela dépend de l'installation. Un déshumidificateur demande de 0,75 à 1,4 kW, un chauffage de chantier de 2,5 ou 3,3 kW nettement plus. Répartissez les déshumidificateurs sur différents circuits et signalez lors de la réservation si vous travaillez sur un coffret de chantier.",
       },
       {
         q: "Pouvez-vous rouler jusque dans la cour ?",
@@ -1484,7 +1484,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     toestellen: [
       { key: "ttk350", waarom: "**Pour une maison de ville autour du château** : 70 litres par jour, pour des pièces jusqu'à environ 400 m³, avec l'évacuation vers un avaloir." },
       { key: "radiaal2250", waarom: "Sur **une nouvelle chape sur terre-plein** à Thieu ou à Ville-sur-Haine : il souffle bas et de façon ciblée sur le sol." },
-      { key: "teddh20", waarom: "Met d'abord **une cave voûtée ou un rez-de-chaussée non chauffé** en température. Il demande un raccordement 400 V." },
+      { key: "teddh20", waarom: "Met d'abord **une cave voûtée ou un rez-de-chaussée non chauffé** en température. Il fonctionne sur une prise ordinaire." },
       { key: "ttk170", waarom: "Pour **une seule pièce ou une salle de bains** dans une maison plus petite : 50 litres par jour, compact et sur une prise de 230 V." },
     ],
     levering: {
@@ -1621,7 +1621,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "Faut-il du courant sur le chantier pour un déshumidificateur ?",
-        a: "Oui, une prise de 230 V suffit pour les déshumidificateurs et les ventilateurs. Seuls les chauffages de chantier électriques demandent un raccordement 400 V. Si vous travaillez avec un coffret de chantier provisoire, vérifiez qu'il a assez de puissance pour tous les appareils ensemble.",
+        a: "Oui, une prise de 230 V suffit pour les déshumidificateurs et les ventilateurs. Les chauffages de chantier électriques fonctionnent eux aussi sur une prise ordinaire. Si vous travaillez avec un coffret de chantier provisoire, vérifiez qu'il a assez de puissance pour tous les appareils ensemble.",
       },
       {
         q: "Venez-vous aussi à Feluy et Arquennes ?",
@@ -1653,7 +1653,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "ttk350", waarom: "**Pour une maison de maître du centre** : 70 litres par jour par étage, pour des pièces jusqu'à environ 400 m³." },
       { key: "ttv4500", waarom: "**Contre un mur derrière de la pierre bleue**, il chasse la couche d'air humide, pour que le déshumidificateur puisse capter l'humidité." },
       { key: "ttk170", waarom: "Pour **un appartement ou un logement loué** qui doit vite redevenir habitable : compact, 50 litres par jour, sur une prise de 230 V." },
-      { key: "teddh30", waarom: "Pour **une étable ou une grange à Horrues ou Naast** qui devient une habitation : il met d'abord le grand volume froid en température (400 V)." },
+      { key: "teddh30", waarom: "Pour **une étable ou une grange à Horrues ou Naast** qui devient une habitation : il met d'abord le grand volume froid en température (230 V)." },
     ],
     levering: {
       kop: "Livrer à Soignies : une heure par le ring et l'E19",
@@ -1677,7 +1677,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "Puis-je faire sécher en hiver une étable transformée en habitation ?",
-        a: "Oui, dès que l'étable est fermée, avec des fenêtres et des portes ou une fermeture provisoire. En hiver, un grand espace froid est trop froid pour un déshumidificateur à condensation. Un chauffage de chantier électrique le met d'abord en température. Il demande un raccordement 400 V, vérifiez donc à l'avance qu'il est présent.",
+        a: "Oui, dès que l'étable est fermée, avec des fenêtres et des portes ou une fermeture provisoire. En hiver, un grand espace froid est trop froid pour un déshumidificateur à condensation. Un chauffage de chantier électrique le met d'abord en température. Il fonctionne sur une prise ordinaire ; vérifiez simplement qu'une prise est libre.",
       },
       {
         q: "Combien de temps loue-t-on un déshumidificateur en moyenne ?",
@@ -1819,14 +1819,14 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     },
     toestellen: [
       { key: "ttk650", waarom: "**Pour une étable ou une grange transformée** : 110 litres par jour, pour un volume haut et ouvert jusqu'à environ 600 m³." },
-      { key: "teddh30", waarom: "**Pour une ferme froide en hiver** : 30 kW pour amener l'espace à température de travail, sur du courant triphasé 400 V." },
+      { key: "teddh30", waarom: "**Pour une ferme froide en hiver** : 3,3 kW pour amener l'espace à température de travail, sur une prise ordinaire 230 V." },
       { key: "radiaal2250", waarom: "Sur **la nouvelle dalle ou la chape** d'un grand espace, où l'air reste sinon immobile juste au-dessus du sol." },
       { key: "ttk350", waarom: "Pour **la maison d'habitation elle-même**, étage par étage : 70 litres par jour, pour des pièces jusqu'à environ 400 m³." },
     ],
     levering: {
       kop: "Livrer à Estinnes : par l'E19 et l'E42, puis les routes de campagne",
       alinea:
-        "Le trajet dure un peu plus d'une heure, **par le ring, l'E19 et l'E42**, avec le dernier tronçon sur des routes de campagne. Vous fixez une date de livraison lors de la réservation, et nous convenons ensemble d'une heure. Si vous avez **une ferme avec une cour intérieure ou une longue allée**, dites à l'avance où le technicien peut charger. S'il faut un chauffage, indiquez aussi où se trouve le raccordement 400 V.",
+        "Le trajet dure un peu plus d'une heure, **par le ring, l'E19 et l'E42**, avec le dernier tronçon sur des routes de campagne. Vous fixez une date de livraison lors de la réservation, et nous convenons ensemble d'une heure. Si vous avez **une ferme avec une cour intérieure ou une longue allée**, dites à l'avance où le technicien peut charger. S'il faut un chauffage, indiquez aussi où se trouve la prise la plus proche.",
     },
     afhalen: {
       kop: "Venir chercher depuis Estinnes n'est pas un bon calcul",
@@ -1840,8 +1840,8 @@ export const GEMEENTEN: Record<string, Gemeente> = {
         a: "Cela dépend du volume et de la quantité de travaux humides réalisés. Une étable avec une nouvelle dalle et du plafonnage demande généralement un grand déshumidificateur, un ventilateur sur le sol et, en hiver, un chauffage de chantier. Communiquez les dimensions et la hauteur, et nous calculons la répartition à l'avance.",
       },
       {
-        q: "Ma ferme a-t-elle besoin d'un raccordement 400 V pour le chauffage ?",
-        a: "Oui, les chauffages de chantier électriques fonctionnent en 400 V. Beaucoup de fermes ont déjà ce raccordement, pour les machines agricoles ou un atelier. Sinon, un coffret de chantier de l'entrepreneur peut aider. Les déshumidificateurs et les ventilateurs fonctionnent sur une prise de 230 V.",
+        q: "Ma ferme a-t-elle besoin de courant triphasé pour le chauffage ?",
+        a: "Non, les chauffages de chantier électriques fonctionnent en 230 V. Dans une ferme, c'est la taille du volume qui compte davantage : 3,3 kW ne réchauffent pas une grange entière. Pour un tel volume, un déshumidificateur à adsorption, qui travaille aussi dans le froid, est le meilleur choix.",
       },
       {
         q: "Le technicien se rend-il jusqu'à Rouveroy et Croix-lez-Rouveroy ?",
@@ -1933,7 +1933,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "radiaal2250", waarom: "**Sur la nouvelle chape d'une maison de mineur**, où le sol contient la plus grande partie de l'humidité." },
       { key: "ttk350", waarom: "Pour **une maison entière en rénovation** : 70 litres par jour, pour des pièces jusqu'à environ 400 m³." },
       { key: "ttk170", waarom: "Pour **l'arrière-cuisine ou une nouvelle salle de bains** à part : compact, 50 litres par jour, sur 230 V." },
-      { key: "teddh20", waarom: "Pour **une maison vide rénovée en hiver** : 20 kW pour mettre l'espace froid en température, sur 400 V." },
+      { key: "teddh20", waarom: "Pour **une maison vide rénovée en hiver** : 2,5 kW pour mettre l'espace froid en température, en 230 V." },
     ],
     levering: {
       kop: "Livrer à Morlanwelz : par l'E19 et l'E42",
@@ -1953,7 +1953,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "Puis-je sécher une maison qui n'est pas encore habitée ni chauffée ?",
-        a: "Oui. Dans une maison vide et froide, nous plaçons en hiver un chauffage de chantier à côté du déshumidificateur, car sous environ 15 °C un déshumidificateur à condensation sèche à peine. Le chauffage demande un raccordement 400 V. Si la maison n'en a pas, nous envisageons ensemble un déshumidificateur à adsorption.",
+        a: "Oui. Dans une maison vide et froide, nous plaçons en hiver un chauffage de chantier à côté du déshumidificateur, car sous environ 15 °C un déshumidificateur à condensation sèche à peine. Le chauffage fonctionne sur une prise ordinaire. Si la maison n'en a pas, nous envisageons ensemble un déshumidificateur à adsorption.",
       },
       {
         q: "Pourquoi le tuyau d'évacuation débite-t-il encore autant d'eau après une semaine ?",
@@ -2045,7 +2045,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "ttk650", waarom: "**Pour une grange rénovée sous un faîte élevé** : 110 litres par jour, pour des volumes jusqu'à environ 600 m³." },
       { key: "ttv4500", waarom: "Chasse la couche d'air humide le long d'un mur épais en pierre, pour que la pierre puisse rendre son eau." },
       { key: "ttk350", waarom: "Pour une maison en ville ou dans l'un des villages : 70 litres par jour, un appareil par étage." },
-      { key: "teddh30", waarom: "Met une ferme froide en température en hiver avec 30 kW. Attention : il fonctionne en 400 V." },
+      { key: "teddh30", waarom: "Met une ferme froide en température en hiver avec 3,3 kW. Il fonctionne en 230 V." },
     ],
     levering: {
       kop: "Livrer à Beaumont : une heure et demie de route, une seule installation",
@@ -2069,7 +2069,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "Puis-je louer un déshumidificateur et un chauffage ensemble ?",
-        a: "Oui, et dans une ferme en pierre non chauffée en hiver, nous le recommandons. Le chauffage porte la pièce au-dessus de 15 °C, où le déshumidificateur travaille bien. Indiquez lors de la réservation si vous disposez du courant triphasé, car les deux chauffages demandent du 400 V.",
+        a: "Oui, et dans une ferme en pierre non chauffée en hiver, nous le recommandons. Le chauffage porte la pièce au-dessus de 15 °C, où le déshumidificateur travaille bien. Indiquez lors de la réservation si vous disposez une prise ordinaire, car les deux chauffages fonctionnent sur une prise ordinaire.",
       },
       {
         q: "Combien d'appareils faut-il pour une grange transformée en habitation ?",
@@ -2100,7 +2100,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     toestellen: [
       { key: "ttk170", waarom: "**Pour une maison de ville étroite dans le vieux centre** : l'appareil compact, 50 litres par jour, pour des pièces jusqu'à environ 250 m³." },
       { key: "revolution", waarom: "Pour **une cave froide**, où un déshumidificateur à condensation ne récupère presque plus d'eau et où ce déshumidificateur à adsorption continue de travailler." },
-      { key: "teddh30", waarom: "Pour une grande ferme en lisière de forêt en hiver : 30 kW pour réchauffer le volume. Il faut pour cela un raccordement 400 V." },
+      { key: "teddh30", waarom: "Pour une grande ferme en lisière de forêt en hiver : 3,3 kW pour réchauffer le volume. Il faut pour cela une prise libre." },
       { key: "ttk650", waarom: "**Pour une grange rénovée ou une grande pièce de vie** : 110 litres par jour, jusqu'à environ 600 m³." },
     ],
     levering: {
@@ -2155,7 +2155,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     },
     toestellen: [
       { key: "ttk350", waarom: "**Pour une maison mitoyenne en rénovation complète** : 70 litres par jour, un appareil par étage." },
-      { key: "teddh20", waarom: "Pour **l'arrière-cuisine froide ou l'étable d'une ferme** : 20 kW pour réchauffer d'abord. Il fonctionne sur courant triphasé." },
+      { key: "teddh20", waarom: "Pour **l'arrière-cuisine froide ou l'étable d'une ferme** : 2,5 kW pour réchauffer d'abord. Il fonctionne en 230 V." },
       { key: "ttk650", waarom: "Pour un espace haut et ouvert dans une maison en pierre : 110 litres par jour, pour des volumes jusqu'à environ 600 m³." },
       { key: "radiaal2250", waarom: "Souffle à ras du sol après une nouvelle chape dans une longue maison mitoyenne, de l'avant vers l'arrière." },
     ],
@@ -2211,7 +2211,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     },
     toestellen: [
       { key: "ttk170", waarom: "**Pour un chalet ou une maison de vacances qui sent le renfermé après l'hiver** : compact, 50 litres par jour, pour des pièces jusqu'à environ 250 m³." },
-      { key: "teddh20", waarom: "Réchauffe une maison restée des mois sans chauffage, pour que l'humidité puisse sortir des murs. Demande un raccordement 400 V." },
+      { key: "teddh20", waarom: "Réchauffe une maison restée des mois sans chauffage, pour que l'humidité puisse sortir des murs. Fonctionne sur une prise ordinaire." },
       { key: "ttk650", waarom: "**Pour une ferme transformée en gîte** : 110 litres par jour, pour des volumes jusqu'à environ 600 m³." },
       { key: "radiaal2250", waarom: "Souffle sur la nouvelle chape d'un gîte, pour que le sol soit plus vite prêt pour la finition." },
     ],
@@ -2381,7 +2381,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "ttk350", waarom: "**Pour une maison de village que vous rénovez étage par étage** : 70 litres par jour, pour des pièces jusqu'à environ 400 m³." },
       { key: "revolution", waarom: "Pour **une cave froide dans la vallée de la Sambre** : le déshumidificateur à adsorption continue d'absorber l'humidité même sous 15 °C." },
       { key: "ttv4500", waarom: "Garde l'air en mouvement le long d'un mur épais en pierre, pour qu'il sèche de manière uniforme et qu'aucun coin ne reste humide." },
-      { key: "teddh30", waarom: "**Pour une grande ferme non chauffée en hiver** : 30 kW pour réchauffer le volume avant que le déshumidificateur ne commence. Demande du courant triphasé (400 V)." },
+      { key: "teddh30", waarom: "**Pour une grande ferme non chauffée en hiver** : 3,3 kW pour réchauffer le volume avant que le déshumidificateur ne commence. Demande une prise ordinaire (230 V)." },
     ],
     levering: {
       kop: "Livrer à Merbes-le-Château : un long trajet, bien préparé",
@@ -2405,7 +2405,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "Faut-il un raccordement spécial pour le grand chauffage ?",
-        a: "Oui. Les deux chauffages, de 20 et de 30 kW, fonctionnent en 400 V. S'il n'y a pas de courant triphasé à la ferme, un déshumidificateur à adsorption est une meilleure idée, car il fonctionne aussi dans une pièce froide. Indiquez lors de la réservation quel raccordement est disponible.",
+        a: "Oui. Les deux chauffages, de 2,5 et de 3,3 kW, fonctionnent en 230 V. S'il n'y a pas d'une prise ordinaire à la ferme, un déshumidificateur à adsorption est une meilleure idée, car il fonctionne aussi dans une pièce froide. Indiquez lors de la réservation quel raccordement est disponible.",
       },
       {
         q: "Pouvez-vous aussi venir à Fontaine-Valmont et à Merbes-Sainte-Marie ?",
@@ -2437,7 +2437,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "ttk350", waarom: "**Pour une ferme rénovée par phases** : 70 litres par jour, pour des pièces jusqu'à environ 400 m³." },
       { key: "revolution", waarom: "Pour une pièce froide et basse, où le déshumidificateur à adsorption continue de travailler même à basse température." },
       { key: "radiaal2250", waarom: "Souffle à ras du sol et de façon ciblée sur un nouveau sol dans une ancienne cuisine ou étable, là où se trouve l'eau." },
-      { key: "teddh20", waarom: "**Pour une ferme non chauffée en hiver** : d'abord au-dessus de 15 °C, ensuite seulement sécher. Fonctionne en 400 V." },
+      { key: "teddh20", waarom: "**Pour une ferme non chauffée en hiver** : d'abord au-dessus de 15 °C, ensuite seulement sécher. Fonctionne en 230 V." },
     ],
     levering: {
       kop: "Livrer à Momignies : tout au sud",
@@ -2491,7 +2491,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     },
     toestellen: [
       { key: "revolution", waarom: "**Pour une maison restée longtemps vide et froide** : le déshumidificateur à adsorption continue de travailler même à basse température." },
-      { key: "teddh20", waarom: "Porte d'abord un séjour ou une cuisine froide au-dessus de 15 °C, pour qu'un déshumidificateur à condensation y ait du rendement. Demande du 400 V." },
+      { key: "teddh20", waarom: "Porte d'abord un séjour ou une cuisine froide au-dessus de 15 °C, pour qu'un déshumidificateur à condensation y ait du rendement. Fonctionne en 230 V." },
       { key: "ttk350", waarom: "**Pour une rénovation étage par étage** : 70 litres par jour, pour des pièces jusqu'à environ 400 m³, avec tuyau d'évacuation." },
       { key: "radiaal2250", waarom: "Souffle de façon ciblée sur la chape après un nouveau sol dans une vieille maison en pierre." },
     ],
@@ -2549,7 +2549,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "ttk350", waarom: "**Pour une maison de la ville haute que vous rénovez étage par étage** : 70 litres par jour, pour des pièces jusqu'à environ 400 m³." },
       { key: "revolution", waarom: "Pour **une cave adossée au rocher** : ce déshumidificateur à adsorption continue de retirer l'humidité de l'air même dans une pièce froide." },
       { key: "ttv4500", waarom: "Souffle 4 500 m³ d'air par heure le long d'un mur épais en pierre sur le quai, pour que l'air humide ne reste pas collé à la paroi." },
-      { key: "teddh20", waarom: "Réchauffe d'abord un rez-de-chaussée non chauffé au bord de l'eau au-dessus de 15 °C, car ce n'est qu'alors qu'un déshumidificateur à condensation fonctionne bien. Se raccorde en 400 V." },
+      { key: "teddh20", waarom: "Réchauffe d'abord un rez-de-chaussée non chauffé au bord de l'eau au-dessus de 15 °C, car ce n'est qu'alors qu'un déshumidificateur à condensation fonctionne bien. Se raccorde en 230 V." },
     ],
     levering: {
       kop: "Livrer à Thuin : par Bruxelles et Charleroi",
@@ -2660,7 +2660,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     toestellen: [
       { key: "ttk350", waarom: "**Le cheval de trait pour une maison de village en rénovation** : 70 litres par jour, un appareil par étage." },
       { key: "ttv4500", waarom: "Contre un épais mur de façade en briques, ce ventilateur garde l'air en mouvement, pour que le déshumidificateur puisse capter l'humidité." },
-      { key: "teddh30", waarom: "**Pour une maison non chauffée en hiver** : ce chauffage de 30 kW en 400 V amène la pièce au-dessus de 15 °C, là où un déshumidificateur à condensation travaille bien." },
+      { key: "teddh30", waarom: "**Pour une maison non chauffée en hiver** : ce chauffage de 3,3 kW en 230 V amène la pièce au-dessus de 15 °C, là où un déshumidificateur à condensation travaille bien." },
       { key: "ttk170", waarom: "Pour une seule chambre ou une salle de bain rénovée à part : compact, 50 litres par jour." },
     ],
     levering: {
@@ -2684,8 +2684,8 @@ export const GEMEENTEN: Record<string, Gemeente> = {
         a: "Dans une vieille maison de village sans barrière contre l'humidité, l'eau du sol remonte dans le mur. Un déshumidificateur retire l'humidité de construction du nouveau plafonnage, mais la trace au bas du mur reste tant qu'il n'y a pas d'injection ou une autre barrière. La mesure à la livraison montre la différence.",
       },
       {
-        q: "Ai-je besoin d'un raccordement 400 V pour le chauffage ?",
-        a: "Pour le chauffage de chantier électrique, oui, car il fonctionne en courant fort. Les déshumidificateurs et les ventilateurs se branchent sur une prise standard. S'il n'y a pas de courant fort dans la maison, signalez-le lors de la réservation, pour que nous cherchions une solution ensemble.",
+        q: "Ai-je besoin de courant triphasé pour le chauffage ?",
+        a: "Non. Tous nos appareils fonctionnent en 230 V, chauffages compris. Surveillez toutefois le circuit : le chauffage de 3,3 kW tire 14,4 A et remplit donc presque entièrement un circuit de 16 A. Ne le mettez pas sur le même circuit qu'un déshumidificateur.",
       },
       {
         q: "Combien de temps les appareils restent-ils dans une maison de village rénovée ?",
@@ -2717,7 +2717,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "revolution", waarom: "**Pour une cave dans la cuvette humide près d'Harchies** : le déshumidificateur à adsorption fonctionne aussi dans une pièce froide et sèche par des gaines jusqu'à l'endroit où se trouve l'humidité." },
       { key: "ttk350", waarom: "Pour une maison ouvrière rénovée à Bernissart ou Blaton : 70 litres par jour, pour des pièces jusqu'à 400 m³." },
       { key: "radiaal2250", waarom: "**Au-dessus d'un sol posé sur un terrain humide** : le ventilateur radial souffle de façon ciblée jusque dans les coins, là où l'humidité reste le plus longtemps." },
-      { key: "teddh20", waarom: "Pour une maison non chauffée en hiver : ce chauffage de 20 kW en 400 V amène la pièce au-dessus de 15 °C, pour que le déshumidificateur à condensation soit efficace." },
+      { key: "teddh20", waarom: "Pour une maison non chauffée en hiver : ce chauffage de 2,5 kW en 230 V amène la pièce au-dessus de 15 °C, pour que le déshumidificateur à condensation soit efficace." },
     ],
     levering: {
       kop: "Livrer à Bernissart : par l'E19, au-delà de Mons",
@@ -2773,7 +2773,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "radiaal2250", waarom: "**Pour la nouvelle chape d'une maison dans la vallée** : il souffle bas sur le sol et en retire l'eau de façon homogène." },
       { key: "ttk350", waarom: "Pour le corps de logis d'une ferme, un par étage : 70 litres par jour." },
       { key: "ttk650", waarom: "Pour l'étable ou la grange qui passe en dernier : 110 litres par jour dans un grand volume." },
-      { key: "teddh20", waarom: "**Pour un rez-de-chaussée froid en hiver** : ce chauffage de 20 kW en 400 V réchauffe d'abord la pièce." },
+      { key: "teddh20", waarom: "**Pour un rez-de-chaussée froid en hiver** : ce chauffage de 2,5 kW en 230 V réchauffe d'abord la pièce." },
     ],
     levering: {
       kop: "Livrer à Brugelette : par l'A8 et Ath",
@@ -2828,7 +2828,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     toestellen: [
       { key: "ttk350", waarom: "**Pour une maison en location qui doit être prête vite** : un appareil par étage, 70 litres par jour, sur une prise standard." },
       { key: "ttv4500", waarom: "Pour un plafonnage frais qui doit être peint : il garde l'air en mouvement le long du mur." },
-      { key: "teddh30", waarom: "**Pour une ferme froide en hiver** : 30 kW en 400 V pour amener un grand volume à température." },
+      { key: "teddh30", waarom: "**Pour une ferme froide en hiver** : 3,3 kW en 230 V pour amener un grand volume à température." },
       { key: "ttk650", waarom: "Pour une ferme entièrement transformée avec des espaces ouverts : 110 litres par jour, jusqu'à environ 600 m³." },
     ],
     levering: {
@@ -2849,7 +2849,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "Ai-je besoin d'un raccordement spécial pour les appareils ?",
-        a: "Pour un déshumidificateur, non : il fonctionne sur une prise standard. Seul le chauffage de chantier de 30 kW demande un raccordement 400 V. Indiquez lors de la réservation qui accueille le technicien sur place et comment nous pouvons joindre cette personne.",
+        a: "Pour un déshumidificateur, non : il fonctionne sur une prise standard. Le chauffage de chantier de 3,3 kW fonctionne lui aussi sur une prise ordinaire. Indiquez lors de la réservation qui accueille le technicien sur place et comment nous pouvons joindre cette personne.",
       },
       {
         q: "Le propriétaire doit-il être présent à la livraison ?",
@@ -2939,7 +2939,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     },
     toestellen: [
       { key: "ttk350", waarom: "**Pour une ferme qui devient habitation**, partie par partie : 70 litres par jour dans des pièces jusqu'à environ 400 m³." },
-      { key: "teddh20", waarom: "Dans une ferme froide, ce chauffage de 20 kW en 400 V amène la pièce à température pour le déshumidificateur." },
+      { key: "teddh20", waarom: "Dans une ferme froide, ce chauffage de 2,5 kW en 230 V amène la pièce à température pour le déshumidificateur." },
       { key: "revolution", waarom: "**Pour une cave ou une remise humide adossée à la pente** : ce déshumidificateur à adsorption fonctionne aussi à basse température." },
       { key: "ttv4500", waarom: "Contre un mur épais avec un nouvel enduit à la chaux, il garde l'air en mouvement, pour que l'humidité en sorte de façon homogène." },
     ],
@@ -2997,7 +2997,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "ttk650", waarom: "**Pour la grange intégrée à l'habitation** : 110 litres par jour, jusqu'à environ 600 m³." },
       { key: "radiaal2250", waarom: "Pour la nouvelle dalle de cette grange : il souffle bas et large sur la chape, là où se trouve le plus d'eau." },
       { key: "ttk350", waarom: "Pour le corps de logis ou une maison de village en rénovation : 70 litres par jour, un par étage." },
-      { key: "teddh30", waarom: "**Pour un grand espace froid en hiver** : 30 kW en 400 V pour faire monter la température jusqu'à ce que le déshumidificateur travaille bien." },
+      { key: "teddh30", waarom: "**Pour un grand espace froid en hiver** : 3,3 kW en 230 V pour faire monter la température jusqu'à ce que le déshumidificateur travaille bien." },
     ],
     levering: {
       kop: "Livrer à Frasnes-lez-Anvaing : par l'A8",
@@ -3109,7 +3109,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "radiaal2250", waarom: "**Pour la nouvelle chape d'une maison de village près de la Sille** : il chasse la couche d'air humide au-dessus du sol." },
       { key: "ttk350", waarom: "Pour la maison elle-même, un par étage : 70 litres par jour dans des pièces jusqu'à environ 400 m³." },
       { key: "ttk650", waarom: "**Pour une grange de ferme en transformation** : 110 litres par jour dans un grand volume haut." },
-      { key: "teddh20", waarom: "Pour une pièce froide en hiver : 20 kW en 400 V, pour que le déshumidificateur travaille au-dessus de 15 °C." },
+      { key: "teddh20", waarom: "Pour une pièce froide en hiver : 2,5 kW en 230 V, pour que le déshumidificateur travaille au-dessus de 15 °C." },
     ],
     levering: {
       kop: "Livrer à Silly : par le ring et l'A8",
@@ -3163,7 +3163,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     },
     toestellen: [
       { key: "ttk350", waarom: "**Pour une vieille maison en rénovation** : un appareil par étage, 70 litres par jour." },
-      { key: "teddh20", waarom: "Pour une maison non chauffée en hiver : ce chauffage de 20 kW en 400 V amène la pièce à température de travail." },
+      { key: "teddh20", waarom: "Pour une maison non chauffée en hiver : ce chauffage de 2,5 kW en 230 V amène la pièce à température de travail." },
       { key: "revolution", waarom: "**Pour la cave ou la remise côté amont**, qui reste froide et humide toute l'année." },
       { key: "ttk170", waarom: "Pour une chambre ou une salle de bain rénovée à part : compact, pour des pièces jusqu'à environ 250 m³." },
     ],
@@ -3219,7 +3219,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     },
     toestellen: [
       { key: "ttk350", waarom: "**Pour une maison ouvrière entièrement replafonnée** : 70 litres par jour, un appareil par étage, avec les portes de la zone de séchage fermées." },
-      { key: "teddh20", waarom: "Chauffe **un rez-de-chaussée froid sur le sol bas au bord de l'Escaut**, pour que le déshumidificateur placé à côté atteigne un bon rendement. Ce chauffage de 20 kW demande un raccordement en 400 V." },
+      { key: "teddh20", waarom: "Chauffe **un rez-de-chaussée froid sur le sol bas au bord de l'Escaut**, pour que le déshumidificateur placé à côté atteigne un bon rendement. Ce chauffage de 2,5 kW fonctionne sur une prise ordinaire." },
       { key: "radiaal2250", waarom: "Souffle de manière ciblée sur **une nouvelle chape** dans une maison étroite, où l'air resterait sinon immobile au-dessus du sol." },
       { key: "ttk650", waarom: "Pour **une ferme ou une grange transformée** au grand volume : 110 litres par jour pour des pièces jusqu'à environ 600 m³." },
     ],
@@ -3241,7 +3241,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "Mon rez-de-chaussée est tout près de l'Escaut. Dois-je prendre un chauffage en plus ?",
-        a: "En hiver, généralement oui. Un sol bas près de l'eau garde une maison froide, et sous 15 °C un déshumidificateur à condensation perd une grande partie de son rendement. Un chauffage amène d'abord la pièce à température. Il fonctionne sur courant triphasé (400 V) : vérifiez donc que votre maison ou votre chantier dispose de ce raccordement.",
+        a: "En hiver, généralement oui. Un sol bas près de l'eau garde une maison froide, et sous 15 °C un déshumidificateur à condensation perd une grande partie de son rendement. Un chauffage amène d'abord la pièce à température. Il fonctionne en 230 V ; prévoyez simplement un circuit libre.",
       },
       {
         q: "Combien de temps faut-il pour sécher un mur en calcaire ?",
@@ -3276,7 +3276,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     toestellen: [
       { key: "ttk650", waarom: "**Pour une étable ou une grange transformée** : 110 litres par jour pour des pièces jusqu'à environ 600 m³, même avec un plafond haut et une nouvelle dalle." },
       { key: "ttv4500", waarom: "Garde l'air en mouvement dans **une longue grange aux murs hauts**, pour que l'air sec atteigne aussi les coins." },
-      { key: "teddh30", waarom: "Chauffe **une ferme non chauffée en hiver**, pour que le déshumidificateur à condensation puisse faire son travail. Ce chauffage de 30 kW fonctionne sur courant triphasé (400 V)." },
+      { key: "teddh30", waarom: "Chauffe **une ferme non chauffée en hiver**, pour que le déshumidificateur à condensation puisse faire son travail. Ce chauffage de 3,3 kW fonctionne en 230 V." },
       { key: "ttk170", waarom: "Pour **une salle de bains ou une seule chambre** dans une maison de village : compact, 50 litres par jour et à brancher sur une prise ordinaire." },
     ],
     levering: {
@@ -3500,7 +3500,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     toestellen: [
       { key: "revolution", waarom: "**Pour une cave fraîche le long de la Lys** : un déshumidificateur à adsorption continue de fonctionner à des températures où un déshumidificateur à condensation ne capte presque plus d'humidité." },
       { key: "ttk350", waarom: "Pour une maison rénovée à Comines ou Warneton : 70 litres par jour, adapté jusqu'à environ 400 m³, avec l'évacuation vers un avaloir." },
-      { key: "teddh30", waarom: "**Pour une ferme transformée vers Ploegsteert** : des murs épais dans une pièce non chauffée ne sèchent bien que si la température monte. Prévoyez un raccordement en 400 V." },
+      { key: "teddh30", waarom: "**Pour une ferme transformée vers Ploegsteert** : des murs épais dans une pièce non chauffée ne sèchent bien que si la température monte. Prévoyez un raccordement en 230 V." },
       { key: "ttv4500", waarom: "Garde l'air en mouvement dans un **long rez-de-chaussée ou une étable transformée**, pour qu'aucun coin humide ne subsiste. Il déplace 4 500 m³ d'air par heure." },
     ],
     levering: {
@@ -3613,7 +3613,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "ttk170", waarom: "**Pour une maison mitoyenne étroite à Herseaux ou dans le centre** : assez compact pour un escalier raide et adapté à une chambre fraîchement plafonnée. Il retire jusqu'à 50 litres par jour de l'air." },
       { key: "ttk650", waarom: "**Pour un bâtiment textile reconverti** au plafond haut : 110 litres par jour, adapté jusqu'à environ 600 m³, là où un appareil plus petit ne suffit pas." },
       { key: "radiaal2250", waarom: "Souffle de manière ciblée sur une **nouvelle dalle de béton dans un loft ou un hall**, pour que l'air à la surface ne reste pas saturé." },
-      { key: "teddh30", waarom: "Pour une **cave ou un hall froid en hiver** : un déshumidificateur à condensation ne fonctionne bien qu'au-dessus d'environ 15 °C. Le chauffage de 30 kW demande un raccordement triphasé en 400 V." },
+      { key: "teddh30", waarom: "Pour une **cave ou un hall froid en hiver** : un déshumidificateur à condensation ne fonctionne bien qu'au-dessus d'environ 15 °C. Le chauffage de 3,3 kW fonctionne sur une prise ordinaire." },
     ],
     levering: {
       kop: "Livrer à Mouscron : par l'E17 et Courtrai",
@@ -3667,7 +3667,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     },
     toestellen: [
       { key: "ttk650", waarom: "**Pour une ferme entièrement transformée** : 110 litres par jour, adapté jusqu'à environ 600 m³, aussi pour une grange qui devient espace de vie." },
-      { key: "teddh30", waarom: "Une **vieille ferme est froide à l'intérieur en hiver**. Avec le chauffage en plus, le déshumidificateur reste au-dessus de la température à laquelle il fonctionne bien. Il faut toutefois du courant triphasé en 400 V." },
+      { key: "teddh30", waarom: "Une **vieille ferme est froide à l'intérieur en hiver**. Avec le chauffage en plus, le déshumidificateur reste au-dessus de la température à laquelle il fonctionne bien. Il faut toutefois une prise ordinaire en 230 V." },
       { key: "ttv4500", waarom: "Contre un **mur épais à moitié enterré dans la pente** : le ventilateur renouvelle l'air humide à la surface, pour que le mur sèche de façon plus homogène." },
       { key: "ttk170", waarom: "Pour une maison de vacances ou une pièce au plafonnage neuf : compact et facile à porter à l'étage." },
     ],
@@ -3725,7 +3725,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       { key: "revolution", waarom: "**Après de l'eau dans une cave ou sous un sol** : souffle de l'air sec dans les cavités par des gaines et continue de fonctionner dans une cave froide." },
       { key: "ttk350", waarom: "Pour **une maison de village qui est replafonnée** : 70 litres par jour pour des pièces jusqu'à environ 400 m³, un appareil par étage." },
       { key: "ttv4500", waarom: "Met l'air en mouvement le long des **murs humides**, où il resterait sinon comme une couche froide et humide." },
-      { key: "teddh20", waarom: "Chauffe **une cave froide ou un rez-de-chaussée froid** en hiver, pour que le déshumidificateur placé à côté retire assez d'eau de l'air. Fonctionne en 400 V." },
+      { key: "teddh20", waarom: "Chauffe **une cave froide ou un rez-de-chaussée froid** en hiver, pour que le déshumidificateur placé à côté retire assez d'eau de l'air. Fonctionne en 230 V." },
     ],
     levering: {
       kop: "Livrer à Pecq : par Courtrai jusqu'à l'Escaut",
@@ -3779,7 +3779,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     },
     toestellen: [
       { key: "ttk350", waarom: "**Pour une maison bourgeoise entièrement rénovée** : 70 litres par jour par étage, avec un hygrostat réglé sur une valeur cible." },
-      { key: "teddh30", waarom: "**Pour un rez-de-chaussée froid dans la plaine humide** : ce chauffage de 30 kW amène la pièce à température, pour que le déshumidificateur atteigne un bon rendement. Demande un raccordement en 400 V." },
+      { key: "teddh30", waarom: "**Pour un rez-de-chaussée froid dans la plaine humide** : ce chauffage de 3,3 kW amène la pièce à température, pour que le déshumidificateur atteigne un bon rendement. Fonctionne sur une prise ordinaire." },
       { key: "ttv4500", waarom: "Souffle le long **des murs humides d'une maison avec cave**, pour que la couche d'air contre la surface ne reste pas saturée." },
       { key: "ttk170", waarom: "Pour **une salle de bains ou une chambre sous les combles rénovée** : 50 litres par jour et assez compact pour l'escalier étroit d'une maison mitoyenne." },
     ],

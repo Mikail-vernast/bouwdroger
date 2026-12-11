@@ -83,12 +83,12 @@ const META: Record<string, Omit<PickupProduct, "key" | "name" | "short" | "sub" 
   },
   teddh30: {
     group: "Elektrische kachels",
-    specs: ["30 kW", "thermostaat", "400 V"],
+    specs: ["3,3 kW", "thermostaat", "230 V"],
     kind: "verwarming",
   },
   /*
-    De radiaalventilator en de kachel van 20 kW vullen geen pakketrol in: op die
-    rol toewijzen zou even goed de axiaalventilator of de kachel van 30 kW mogen
+    De radiaalventilator en de Heatboost 20 vullen geen pakketrol in: op die
+    rol toewijzen zou even goed de axiaalventilator of de Heatpower 30 mogen
     sturen. Wie hier expliciet een radiaal of de kleine kachel reserveert, moet
     net dat toestel krijgen — vandaar dat een afhaalregel op `product_key` gaat
     en niet op `device_key`. Zie `pickupDeviceLines`.
@@ -100,7 +100,7 @@ const META: Record<string, Omit<PickupProduct, "key" | "name" | "short" | "sub" 
   },
   teddh20: {
     group: "Elektrische kachels",
-    specs: ["20 kW", "thermostaat", "400 V"],
+    specs: ["2,5 kW", "thermostaat", "230 V"],
     kind: "verwarming",
   },
   revolution: {

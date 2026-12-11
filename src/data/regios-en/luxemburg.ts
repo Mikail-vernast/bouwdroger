@@ -38,7 +38,7 @@ export const REGIO: RegioEn = {
       },
       {
         key: "teddh30",
-        waarom: `**The 30 kW site heater for the winter site on the Ardennes plateau.** Without heat, a shell in Bastogne or Libramont stays too cold to dry; with this heater alongside, the dehumidifier gets up to speed. Needs three-phase power (400 V) on site. From ${dagEn("teddh30")} per day.`,
+        waarom: `**The 3.3 kW site heater for the winter site on the Ardennes plateau.** Without heat, a shell in Bastogne or Libramont stays too cold to dry; with this heater alongside, the dehumidifier gets up to speed. Runs off an ordinary socket (230 V) on site. From ${dagEn("teddh30")} per day.`,
       },
       {
         key: "revolution",
@@ -91,7 +91,7 @@ export const REGIO: RegioEn = {
     },
     {
       q: "Does a shell in the Ardennes actually dry in winter?",
-      a: "With a dehumidifier alone it is slow, because the air in a cold shell takes up little moisture and the screed barely gives off its water. With a site heater alongside, the room gets warm enough for the dehumidifier to work at full power. That heater does need three-phase power; if the site only has an ordinary socket, let us know in advance.",
+      a: "With a dehumidifier alone it is slow, because the air in a cold shell takes up little moisture and the screed barely gives off its water. With a site heater alongside, the room gets warm enough for the dehumidifier to work at full power. That heater does; if the site only has an ordinary socket, let us know in advance.",
     },
     {
       q: "Our holiday home on the Semois is damp after the winter. Is that water damage?",

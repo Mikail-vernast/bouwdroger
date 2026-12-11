@@ -42,7 +42,7 @@ export const REGIO: RegioEn = {
       },
       {
         key: "teddh30",
-        waarom: `**The 30 kW site heater for the winter site in the High Fens or the East Cantons.** An unheated shell at that altitude is too cold for a condensation dehumidifier; with the heater alongside, it gets going. Needs three-phase power (400 V) on site. From ${dagEn("teddh30")} per day.`,
+        waarom: `**The 3.3 kW site heater for the winter site in the High Fens or the East Cantons.** An unheated shell at that altitude is too cold for a condensation dehumidifier; with the heater alongside, it gets going. Runs off an ordinary socket (230 V) on site. From ${dagEn("teddh30")} per day.`,
       },
     ],
   },
@@ -95,7 +95,7 @@ export const REGIO: RegioEn = {
     },
     {
       q: "Does a shell in the High Fens dry in winter?",
-      a: "Hardly, without heat. At that altitude an unheated shell stays cold for months, and cold air takes up little moisture, so screed and plasterwork barely give off their water. With a site heater alongside, the room gets warm enough for the dehumidifier to do its job. That heater needs three-phase power, so tell us in advance what is available on site.",
+      a: "Hardly, without heat. At that altitude an unheated shell stays cold for months, and cold air takes up little moisture, so screed and plasterwork barely give off their water. With a site heater alongside, the room gets warm enough for the dehumidifier to do its job. That heater runs off an ordinary socket, so tell us in advance what is available on site.",
     },
   ],
   realisaties: {

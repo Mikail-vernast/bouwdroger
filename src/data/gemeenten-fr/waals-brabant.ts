@@ -69,7 +69,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quel courant les appareils ont-ils besoin ?",
-        a: "Les déshumidificateurs et les ventilateurs fonctionnent en 230 V, donc sur une prise standard. Répartissez plusieurs appareils sur différents circuits électriques. Les chauffages de chantier de 20 ou 30 kW demandent un raccordement triphasé de 400 V.",
+        a: "Les déshumidificateurs et les ventilateurs fonctionnent en 230 V, donc sur une prise standard. Répartissez plusieurs appareils sur différents circuits électriques. Les chauffages de chantier de 2,5 ou 3,3 kW fonctionnent sur une prise ordinaire.",
       },
       {
         q: "Comment savoir si le plafonnage est prêt à être peint ?",
@@ -236,7 +236,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       kop: "Le séchage de votre projet à Chastre",
       alineas: [
         "Chastre est une commune rurale entre Mont-Saint-Guibert, Walhain et Villers-la-Ville. Pour une construction neuve ou une maison quatre façades, il est utile de nous dire si l'allée est déjà stabilisée et où nous pouvons nous arrêter. Notez aussi qui nous accueillera sur le chantier.",
-        "Sur un chantier neuf, il n'y a parfois pas encore de chauffage. **En dessous de 15 °C, un déshumidificateur à condensation sèche lentement**, et un chauffage de chantier électrique de 20 kW peut alors amener la pièce à température. Ce chauffage demande toutefois du courant triphasé de 400 V ; demandez à votre électricien si le coffret de chantier le permet.",
+        "Sur un chantier neuf, il n'y a parfois pas encore de chauffage. **En dessous de 15 °C, un déshumidificateur à condensation sèche lentement**, et un chauffage de chantier électrique de 2,5 kW peut alors amener la pièce à température. Ce chauffage demande toutefois une prise ordinaire de 230 V ; demandez à votre électricien si le coffret de chantier le permet.",
       ],
     },
     toestellen: [
@@ -246,7 +246,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         key: "teddh20",
-        waarom: "**Pour un appoint de chaleur sur un chantier froid.** Ce chauffage de chantier électrique fournit 20 kW en 400 V. La chaleur aide au séchage, mais c'est le déshumidificateur qui capte l'humidité.",
+        waarom: "**Pour un appoint de chaleur sur un chantier froid.** Ce chauffage de chantier électrique fournit 2,5 kW en 230 V. La chaleur aide au séchage, mais c'est le déshumidificateur qui capte l'humidité.",
       },
       {
         key: "ttk650",
@@ -260,7 +260,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     levering: {
       kop: "Livraison et installation à Chastre",
       alinea:
-        "**La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Après votre réservation avec date de livraison, nous vous contactons pour fixer l'heure de la livraison à Chastre. Depuis Aartselaar, nous sommes en route un peu plus d'une heure. Signalez à l'avance si le chantier a déjà du courant et s'il dispose du triphasé pour un chauffage. Le technicien installe tout et vous explique comment suivre le déshumidificateur.",
+        "**La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Après votre réservation avec date de livraison, nous vous contactons pour fixer l'heure de la livraison à Chastre. Depuis Aartselaar, nous sommes en route un peu plus d'une heure. Signalez à l'avance si le chantier a déjà du courant et où se trouve la prise la plus proche. Le technicien installe tout et vous explique comment suivre le déshumidificateur.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Chastre",
@@ -271,7 +271,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     faq: [
       {
         q: "Puis-je sécher un chantier sans chauffage ?",
-        a: "Oui, mais dans le froid, un déshumidificateur à condensation travaille lentement. Un chauffage de chantier électrique amène la pièce à température, à condition de disposer d'un raccordement de 400 V. Parlez-nous de la température sur votre chantier lors de votre demande.",
+        a: "Oui, mais dans le froid, un déshumidificateur à condensation travaille lentement. Un chauffage de chantier électrique amène la pièce à température, pour autant qu'une prise soit libre à proximité. Parlez-nous de la température sur votre chantier lors de votre demande.",
       },
       {
         q: "Comment organiser une livraison à Chastre ?",
@@ -309,7 +309,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       kop: "Maisons quatre façades, grandes rénovations",
       alineas: [
         "Une maison quatre façades entièrement rénovée reçoit souvent en une fois **une nouvelle chape sur tout le rez-de-chaussée** et un nouveau plafonnage sur les murs. Cela fait beaucoup d'eau dans un seul volume. Un grand déshumidificateur au centre et un ventilateur qui fait circuler l'air au-dessus du sol l'évacuent plus vite que des appareils séparés dans chaque pièce.",
-        "Si les travaux ont lieu en hiver et que le chauffage n'est pas encore en service, une maison vide se refroidit vite. Un déshumidificateur à condensation ne fonctionne bien qu'au-dessus de 15 °C. Un chauffage de chantier électrique maintient la pièce à température, à condition qu'il y ait **un raccordement de 400 V** sur le chantier.",
+        "Si les travaux ont lieu en hiver et que le chauffage n'est pas encore en service, une maison vide se refroidit vite. Un déshumidificateur à condensation ne fonctionne bien qu'au-dessus de 15 °C. Un chauffage de chantier électrique maintient la pièce à température, pour autant qu'**un circuit soit libre** sur le chantier.",
       ],
     },
     toestellen: [
@@ -327,7 +327,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         key: "teddh30",
-        waarom: "**Pour un chantier froid en hiver.** Ce chauffage de chantier électrique fournit 30 kW et demande du courant triphasé (400 V). Demandez à l'avance à votre électricien si le raccordement le permet.",
+        waarom: "**Pour un chantier froid en hiver.** Ce chauffage de chantier électrique fournit 3,3 kW et fonctionne sur une prise ordinaire. Demandez à l'avance à votre électricien si le raccordement le permet.",
       },
     ],
     levering: {
@@ -352,7 +352,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quel raccordement le chauffage de chantier a-t-il besoin ?",
-        a: "Le chauffage de 30 kW fonctionne sur du courant triphasé de 400 V, avec une fiche et un fusible adaptés. Une prise standard ne suffit pas. Faites vérifier à l'avance par votre électricien ce que votre coffret de chantier ou votre tableau électrique peut fournir.",
+        a: "Le chauffage de 3,3 kW fonctionne sur une prise ordinaire de 230 V, avec un fusible de 16 A. Une prise standard ne suffit pas. Faites vérifier à l'avance par votre électricien ce que votre coffret de chantier ou votre tableau électrique peut fournir.",
       },
       {
         q: "Quand le parquet peut-il être posé sur la nouvelle chape ?",
@@ -429,7 +429,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "Quel raccordement électrique faut-il ?",
-        a: "Les déshumidificateurs et les ventilateurs fonctionnent sur une prise standard de 230 V. Répartissez-les sur différents circuits si vous en placez plusieurs. Les chauffages de chantier électriques demandent un raccordement de 400 V.",
+        a: "Les déshumidificateurs et les ventilateurs fonctionnent sur une prise standard de 230 V. Répartissez-les sur différents circuits si vous en placez plusieurs. Les chauffages de chantier électriques fonctionnent eux aussi sur une prise de 230 V.",
       },
     ],
     realisaties: [],
@@ -593,7 +593,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       kop: "Rénover et construire en hiver à Genappe",
       alineas: [
         "Une ferme rénovée a souvent des murs épais et des pièces hautes. Les murs épais retiennent longtemps l'humidité, et un grand volume demande une grande capacité de séchage. Choisissez donc un appareil adapté au volume et gardez la pièce aussi fermée que possible pendant le séchage.",
-        "Sur un chantier non chauffé en hiver, la température descend vite sous les 15 °C au-dessus desquels un déshumidificateur à condensation fonctionne le mieux. **Un chauffage de chantier électrique fait monter la température**, après quoi le déshumidificateur évacue l'humidité. Ce chauffage demande du courant triphasé : vérifiez à l'avance qu'il y a un raccordement de 400 V sur le chantier.",
+        "Sur un chantier non chauffé en hiver, la température descend vite sous les 15 °C au-dessus desquels un déshumidificateur à condensation fonctionne le mieux. **Un chauffage de chantier électrique fait monter la température**, après quoi le déshumidificateur évacue l'humidité. Ce chauffage fonctionne sur une prise ordinaire ; vérifiez simplement qu'un circuit est libre.",
       ],
     },
     toestellen: [
@@ -607,7 +607,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         key: "teddh30",
-        waarom: "**Pour un chantier froid.** Ce chauffage de chantier électrique fournit 30 kW et fonctionne en 400 V (triphasé). La pièce devient ainsi assez chaude pour qu'un déshumidificateur à condensation fonctionne bien.",
+        waarom: "**Pour un chantier froid.** Ce chauffage de chantier électrique fournit 3,3 kW et fonctionne en 230 V. La pièce devient ainsi assez chaude pour qu'un déshumidificateur à condensation fonctionne bien.",
       },
       {
         key: "ttk350",
@@ -635,8 +635,8 @@ export const GEMEENTEN: Record<string, Gemeente> = {
         a: "En dessous de 15 °C, un déshumidificateur à condensation perd beaucoup de rendement. Réchauffez la pièce avec un chauffage de chantier électrique, ou choisissez un déshumidificateur à adsorption qui absorbe l'humidité même dans le froid. Gardez la pièce aussi fermée que possible.",
       },
       {
-        q: "Quel raccordement faut-il pour le chauffage de chantier de 30 kW ?",
-        a: "Un raccordement en 400 V, donc du courant triphasé. Une prise standard ne peut pas fournir cette puissance. Faites vérifier par votre électricien ou votre entrepreneur que le coffret de chantier convient avant la livraison.",
+        q: "Quel raccordement faut-il pour le chauffage de chantier de 3,3 kW ?",
+        a: "Une prise ordinaire de 230 V. Une prise standard ne peut pas fournir cette puissance. Faites vérifier par votre électricien ou votre entrepreneur que le coffret de chantier convient avant la livraison.",
       },
       {
         q: "Pourquoi les murs épais sèchent-ils si lentement ?",
@@ -644,7 +644,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Genappe ?",
-        a: "Oui, sur rendez-vous à Aartselaar, à environ une heure de route dans chaque sens. Réservez à l'avance et vérifiez que le déshumidificateur entre dans votre voiture. Pour un chauffage de chantier de 30 kW, mieux vaut la livraison.",
+        a: "Oui, sur rendez-vous à Aartselaar, à environ une heure de route dans chaque sens. Réservez à l'avance et vérifiez que le déshumidificateur entre dans votre voiture. Pour un chauffage de chantier de 3,3 kW, mieux vaut la livraison.",
       },
     ],
     realisaties: [],
@@ -814,7 +814,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         key: "teddh30",
-        waarom: "**Pour un chantier froid en hiver.** Ce chauffage de chantier fournit 30 kW de chaleur sur courant triphasé (400 V). Vérifiez à l'avance que votre coffret de chantier dispose de ce raccordement.",
+        waarom: "**Pour un chantier froid en hiver.** Ce chauffage de chantier fournit 3,3 kW de chaleur en 230 V. Vérifiez à l'avance que votre coffret de chantier dispose de ce raccordement.",
       },
       {
         key: "ttk650",
@@ -843,11 +843,11 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "Puis-je brancher le chauffage de chantier sur une prise standard ?",
-        a: "Non. Le chauffage de 30 kW fonctionne sur courant triphasé de 400 V, tout comme celui de 20 kW. Sur beaucoup de chantiers, il y a un coffret de chantier avec ce raccordement. Dans une habitation existante, mieux vaut demander à un électricien ce qui est possible.",
+        a: "Oui. Le chauffage de 3,3 kW fonctionne en 230 V, tout comme celui de 2,5 kW. Tenez compte du fait qu'avec 14,4 A il remplit presque entièrement un circuit de 16 A : n'y branchez donc pas de déshumidificateur en plus.",
       },
       {
-        q: "Et si je n'ai pas de courant triphasé sur le chantier ?",
-        a: "Choisissez alors un déshumidificateur à adsorption. Il sèche aussi dans une pièce froide, sans qu'il faille chauffer d'abord. Signalez-le lors de la réservation, et nous composerons un pack sans chauffage.",
+        q: "Et si le chantier n'a pas encore de courant ?",
+        a: "Aucun appareil ne peut alors fonctionner : un coffret de chantier est la première étape. S'il y a du courant mais que la pièce reste froide, choisissez un déshumidificateur à adsorption. Il sèche aussi dans une pièce froide, sans qu'il faille chauffer d'abord.",
       },
       {
         q: "Combien de temps le dispositif reste-t-il sur un chantier de ferme ?",
@@ -891,7 +891,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         key: "teddh20",
-        waarom: "**Quand il fait trop froid sur le chantier pour bien sécher.** Ce chauffage de chantier électrique fournit 20 kW et demande un raccordement en 400 V (courant triphasé). La chaleur accélère le séchage, l'humidité elle-même est évacuée par le déshumidificateur.",
+        waarom: "**Quand il fait trop froid sur le chantier pour bien sécher.** Ce chauffage de chantier électrique fournit 2,5 kW et fonctionne sur une prise ordinaire. La chaleur accélère le séchage, l'humidité elle-même est évacuée par le déshumidificateur.",
       },
     ],
     levering: {
@@ -920,7 +920,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "Quel raccordement faut-il pour un chauffage de chantier ?",
-        a: "Les chauffages de chantier électriques de 20 et 30 kW fonctionnent en 400 V, donc sur courant triphasé. Une prise standard ne suffit pas. En cas de doute, demandez à votre électricien de vérifier si le coffret de chantier supporte cette puissance.",
+        a: "Les chauffages de chantier électriques de 2,5 et 3,3 kW fonctionnent en 230 V. Une prise standard ne suffit pas. En cas de doute, demandez à votre électricien de vérifier si le coffret de chantier supporte cette puissance.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Rebecq ?",
@@ -992,8 +992,8 @@ export const GEMEENTEN: Record<string, Gemeente> = {
         a: "Gardez de préférence portes et fenêtres fermées. Les fenêtres ouvertes laissent entrer l'air extérieur, et par temps humide, le déshumidificateur doit alors capter cette humidité aussi. Une courte aération en fin de journée de travail reste possible.",
       },
       {
-        q: "Ai-je besoin du courant triphasé ?",
-        a: "Pas pour les déshumidificateurs et les ventilateurs : ils fonctionnent sur une prise standard de 230 V. Le courant triphasé de 400 V n'est nécessaire que pour les chauffages de chantier électriques. Ne mettez pas trop d'appareils sur le même circuit.",
+        q: "Ai-je besoin de courant triphasé ?",
+        a: "Non. Tous les appareils fonctionnent sur une prise standard de 230 V. N'en mettez pas trop sur le même circuit : un déshumidificateur demande de 0,75 à 1,4 kW et le chauffage de 3,3 kW remplit déjà presque un circuit de 16 A.",
       },
       {
         q: "Quand la chape est-elle assez sèche pour carreler ou poser un parquet ?",
@@ -1066,7 +1066,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quel raccordement ai-je besoin ?",
-        a: "Les déshumidificateurs et les ventilateurs fonctionnent sur une prise standard de 230 V. Seuls les chauffages de chantier électriques de 20 et 30 kW demandent du courant triphasé de 400 V. En cas de doute, faites vérifier le raccordement par votre électricien.",
+        a: "Les déshumidificateurs et les ventilateurs fonctionnent sur une prise standard de 230 V. Seuls les chauffages de chantier électriques de 2,5 et 3,3 kW fonctionnent sur une prise ordinaire de 230 V. En cas de doute, faites vérifier le raccordement par votre électricien.",
       },
       {
         q: "Que dois-je indiquer dans ma demande pour un chantier à La Hulpe ?",
@@ -1165,13 +1165,13 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       kop: "Le séchage de chantier pour votre projet à Villers-la-Ville",
       alineas: [
         "Villers-la-Ville est connue pour les ruines de son abbaye cistercienne. Pour un chantier dans l'un des villages de la commune, indiquez l'adresse complète, et précisez aussi si nous devons emprunter un chemin de campagne ou une allée étroite.",
-        "Dans une maison froide ou non chauffée, une chape sèche lentement. **En dessous de 15 °C, un déshumidificateur à condensation perd beaucoup de rendement** ; en hiver, un chauffage de chantier électrique peut donc d'abord mettre la pièce à température. Tenez compte du raccordement en 400 V qu'un tel chauffage demande.",
+        "Dans une maison froide ou non chauffée, une chape sèche lentement. **En dessous de 15 °C, un déshumidificateur à condensation perd beaucoup de rendement** ; en hiver, un chauffage de chantier électrique peut donc d'abord mettre la pièce à température. Tenez compte du fait qu'un tel chauffage demande un circuit de 16 A libre.",
       ],
     },
     toestellen: [
       {
         key: "teddh30",
-        waarom: "**Pour un chantier froid en hiver.** Ce chauffage de chantier électrique fournit 30 kW et fonctionne sur courant triphasé (400 V). Il chauffe la pièce, le déshumidificateur en retire l'humidité.",
+        waarom: "**Pour un chantier froid en hiver.** Ce chauffage de chantier électrique fournit 3,3 kW et fonctionne en 230 V. Il chauffe la pièce, le déshumidificateur en retire l'humidité.",
       },
       {
         key: "ttk650",
@@ -1189,7 +1189,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     levering: {
       kop: "Livraison et installation à Villers-la-Ville",
       alinea:
-        "**La livraison, l'installation et la reprise font partie de votre pack de séchage.** Vous indiquez une date de livraison lors de la réservation ; nous vous appelons ou vous écrivons ensuite pour fixer le moment de livraison à Villers-la-Ville. Le trajet depuis Aartselaar dure un peu plus d'une heure. Faites-nous savoir à l'avance s'il y a du courant triphasé pour un chauffage de chantier et comment le chantier est accessible. Après l'installation, le technicien explique comment suivre les appareils.",
+        "**La livraison, l'installation et la reprise font partie de votre pack de séchage.** Vous indiquez une date de livraison lors de la réservation ; nous vous appelons ou vous écrivons ensuite pour fixer le moment de livraison à Villers-la-Ville. Le trajet depuis Aartselaar dure un peu plus d'une heure. Faites-nous savoir à l'avance s'il y a une prise ordinaire pour un chauffage de chantier et comment le chantier est accessible. Après l'installation, le technicien explique comment suivre les appareils.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Villers-la-Ville",
@@ -1203,8 +1203,8 @@ export const GEMEENTEN: Record<string, Gemeente> = {
         a: "Pas toujours, mais dans une maison non chauffée, cela aide. Un déshumidificateur à condensation travaille lentement en dessous de 15 °C. Un chauffage de chantier électrique met la pièce à température, ou nous choisissons le déshumidificateur à adsorption, qui fonctionne aussi dans le froid.",
       },
       {
-        q: "Quel raccordement demande le chauffage de chantier de 30 kW ?",
-        a: "Ce chauffage fonctionne sur courant triphasé de 400 V. Faites vérifier à l'avance si votre chantier dispose de ce raccordement et si la protection suffit. Les déshumidificateurs eux-mêmes fonctionnent sur une prise standard de 230 V.",
+        q: "Quel raccordement demande le chauffage de chantier de 3,3 kW ?",
+        a: "Ce chauffage fonctionne en 230 V. Faites vérifier à l'avance si votre chantier dispose de ce raccordement et si la protection suffit. Les déshumidificateurs eux-mêmes fonctionnent sur une prise standard de 230 V.",
       },
       {
         q: "Comment organiser une livraison à Villers-la-Ville ?",
@@ -1256,7 +1256,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         key: "teddh30",
-        waarom: "**Pour une ferme froide ou une construction neuve sans chauffage.** Ce chauffage de chantier fournit 30 kW et demande un raccordement triphasé de 400 V. La chaleur accélère le séchage, le déshumidificateur capte l'humidité.",
+        waarom: "**Pour une ferme froide ou une construction neuve sans chauffage.** Ce chauffage de chantier fournit 3,3 kW et fonctionne sur une prise ordinaire. La chaleur accélère le séchage, le déshumidificateur capte l'humidité.",
       },
     ],
     levering: {
@@ -1285,7 +1285,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "Quel raccordement demande un chauffage de chantier ?",
-        a: "Les chauffages de chantier électriques de 20 et 30 kW fonctionnent sur courant triphasé de 400 V. Demandez à votre électricien de vérifier si le chantier dispose de ce raccordement. Pour les déshumidificateurs et les ventilateurs, une prise standard suffit.",
+        a: "Les chauffages de chantier électriques de 2,5 et 3,3 kW fonctionnent en 230 V. Demandez à votre électricien de vérifier si le chantier dispose de ce raccordement. Pour les déshumidificateurs et les ventilateurs, une prise standard suffit.",
       },
       {
         q: "Un déshumidificateur règle-t-il l'humidité ascensionnelle ?",
@@ -1573,7 +1573,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "Un déshumidificateur fonctionne-t-il sur une prise standard ?",
-        a: "Oui, les déshumidificateurs à condensation fonctionnent sur une prise standard de 230 V. Ne branchez toutefois pas trop d'appareils sur le même circuit, sinon le fusible saute. Seuls les chauffages de chantier électriques demandent un raccordement de 400 V.",
+        a: "Oui, les déshumidificateurs à condensation fonctionnent sur une prise standard de 230 V. Ne branchez toutefois pas trop d'appareils sur le même circuit, sinon le fusible saute. Les chauffages de chantier électriques fonctionnent eux aussi en 230 V, mais ils demandent un circuit à eux.",
       },
       {
         q: "Puis-je venir chercher un appareil pour un chantier à Braine-le-Château ?",
@@ -1723,7 +1723,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "De quelle alimentation électrique ai-je besoin ?",
-        a: "Nos déshumidificateurs et ventilateurs se contentent d'une prise standard de 230 V. Dans un grand bâtiment, répartissez-les sur plusieurs circuits. Les chauffages de chantier électriques de 20 et 30 kW nécessitent un raccordement de 400 V.",
+        a: "Nos déshumidificateurs et ventilateurs se contentent d'une prise standard de 230 V. Dans un grand bâtiment, répartissez-les sur plusieurs circuits. Les chauffages de chantier électriques de 2,5 et 3,3 kW fonctionnent eux aussi en 230 V.",
       },
     ],
     realisaties: [],
@@ -1861,7 +1861,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "Les déshumidificateurs fonctionnent-ils sur une prise standard ?",
-        a: "Oui, les déshumidificateurs à condensation et les ventilateurs fonctionnent en 230 V. Vous n'avez besoin de courant triphasé que pour les chauffages de chantier électriques de 20 et 30 kW, qui fonctionnent en 400 V.",
+        a: "Oui, les déshumidificateurs à condensation et les ventilateurs fonctionnent en 230 V. Les chauffages de chantier électriques de 2,5 et 3,3 kW aussi ; seul le plus grand demande un circuit de 16 A pour lui seul.",
       },
       {
         q: "Puis-je venir chercher un appareil si j'habite à Louvain-la-Neuve ?",

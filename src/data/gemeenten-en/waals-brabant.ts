@@ -67,7 +67,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "What power do the units need?",
-        a: "Construction dehumidifiers and fans run on 230 V, so on a standard socket. Spread several units over different electrical circuits. Site heaters of 20 or 30 kW need a 400 V three-phase connection.",
+        a: "Construction dehumidifiers and fans run on 230 V, so on a standard socket. Spread several units over different electrical circuits. Site heaters of 2.5 or 3.3 kW runs off an ordinary socket.",
       },
       {
         q: "How do I know the plasterwork is ready to paint?",
@@ -250,7 +250,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         key: "teddh20",
-        waarom: "**When the site is too cold to dry properly.** This electric site heater delivers 20 kW and needs a 400 V three-phase connection. The heat speeds up drying; the dehumidifier removes the moisture itself.",
+        waarom: "**When the site is too cold to dry properly.** This electric site heater delivers 2.5 kW and runs off an ordinary socket. The heat speeds up drying; the dehumidifier removes the moisture itself.",
       },
     ],
     levering: {
@@ -277,7 +277,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "What connection do I need for a site heater?",
-        a: "The 20 and 30 kW electric site heaters run on 400 V, so on three-phase power. A standard socket is not enough for them. If in doubt, have your electrician check whether the site distribution board can handle the load.",
+        a: "The 2.5 and 3.3 kW electric site heaters run on 230 V, so on 230 V. A standard socket is not enough for them. If in doubt, have your electrician check whether the site distribution board can handle the load.",
       },
       {
         q: "Can I collect a unit myself for a site in Rebecq?",
@@ -347,7 +347,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "Does a construction dehumidifier run on a standard socket?",
-        a: "Yes, the condensation dehumidifiers run on a standard 230 V socket. Do not put too many units on the same circuit, though, or the fuse will trip. Only the electric site heaters need a 400 V connection.",
+        a: "Yes, the condensation dehumidifiers run on a standard 230 V socket. Do not put too many units on the same circuit, though, or the fuse will trip. The electric site heaters run on 230 V as well, but they need a circuit to themselves.",
       },
       {
         q: "Can I collect a unit myself for a site in Braine-le-Château?",
@@ -582,7 +582,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       kop: "Converting and building in winter in Genappe",
       alineas: [
         "A converted farmhouse often has thick walls and high rooms. Thick walls hold moisture for a long time, and a large volume needs a lot of drying capacity. So choose a unit that suits the volume and keep the space as closed as possible while it dries.",
-        "On an unheated site in winter, the temperature soon drops below the 15 °C above which a condensation dehumidifier works best. **An electric site heater raises the temperature**, after which the dehumidifier removes the moisture. That heater needs three-phase power: check beforehand that there is a 400 V connection on site.",
+        "On an unheated site in winter, the temperature soon drops below the 15 °C above which a condensation dehumidifier works best. **An electric site heater raises the temperature**, after which the dehumidifier removes the moisture. That heater runs off an ordinary socket; do check that a circuit is free.",
       ],
     },
     toestellen: [
@@ -596,7 +596,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         key: "teddh30",
-        waarom: "**For a cold site.** This electric site heater delivers 30 kW and runs on 400 V (three-phase). It gets the room warm enough for a condensation dehumidifier to work properly.",
+        waarom: "**For a cold site.** This electric site heater delivers 3.3 kW and runs on 230 V (ordinary). It gets the room warm enough for a condensation dehumidifier to work properly.",
       },
       {
         key: "ttk350",
@@ -622,8 +622,8 @@ export const GEMEENTEN: Record<string, Gemeente> = {
         a: "A condensation dehumidifier loses much of its efficiency below 15 °C. Add heat with an electric site heater, or choose a desiccant dehumidifier that also absorbs moisture in the cold. Keep the space as closed as possible as well.",
       },
       {
-        q: "What connection does the 30 kW site heater need?",
-        a: "A 400 V connection, so three-phase power. A standard socket cannot supply that load. Have your electrician or contractor check that the site distribution board is suitable before we deliver.",
+        q: "What connection does the 3.3 kW site heater need?",
+        a: "A 230 V connection, so an ordinary socket. A standard socket cannot supply that load. Have your electrician or contractor check that the site distribution board is suitable before we deliver.",
       },
       {
         q: "Why do thick walls dry so slowly?",
@@ -631,7 +631,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "Can I collect a unit myself for a site in Genappe?",
-        a: "Yes, by appointment in Aartselaar, about an hour's drive each way. Book in advance and check that the dehumidifier fits in your car. A 30 kW site heater is better delivered.",
+        a: "Yes, by appointment in Aartselaar, about an hour's drive each way. Book in advance and check that the dehumidifier fits in your car. A 3.3 kW site heater is better delivered.",
       },
     ],
     realisaties: [],
@@ -767,7 +767,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "What electrical connection do I need?",
-        a: "The construction dehumidifiers and fans run on a standard 230 V socket. Only the 20 and 30 kW electric site heaters need 400 V three-phase power. If in doubt, have your electrician check the connection.",
+        a: "The construction dehumidifiers and fans run on a standard 230 V socket. Only the 2.5 and 3.3 kW electric site heaters run off an ordinary socket. If in doubt, have your electrician check the connection.",
       },
       {
         q: "What should I include in my request for a site in La Hulpe?",
@@ -837,7 +837,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "Do I need three-phase power?",
-        a: "Not for the construction dehumidifiers and fans: they run on a standard 230 V socket. 400 V three-phase power is only needed for the electric site heaters. Do not put too many units on the same circuit.",
+        a: "No. Every unit runs on a standard 230 V socket. Do not put too many on the same circuit: a dehumidifier draws 0.75 to 1.4 kW and the 3.3 kW heater already fills most of a 16 A circuit.",
       },
       {
         q: "When is the screed dry enough for tiles or parquet?",
@@ -907,7 +907,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "Do the construction dehumidifiers run on a standard socket?",
-        a: "Yes, the condensation dehumidifiers and fans run on 230 V. You only need three-phase power for the 20 and 30 kW electric site heaters, which run on 400 V.",
+        a: "Yes, the condensation dehumidifiers and fans run on 230 V. So do the 2.5 and 3.3 kW electric site heaters; only the larger one needs a 16 A circuit to itself.",
       },
       {
         q: "Can I collect a unit myself if I live in Louvain-la-Neuve?",
@@ -981,7 +981,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "What power supply is needed?",
-        a: "Construction dehumidifiers and fans run on a standard 230 V socket. Spread them over different circuits if you are using several. The electric site heaters need a 400 V connection.",
+        a: "Construction dehumidifiers and fans run on a standard 230 V socket. Spread them over different circuits if you are using several. The electric site heaters run off an ordinary socket.",
       },
     ],
     realisaties: [],
@@ -1051,7 +1051,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "What power supply do I need?",
-        a: "Our dehumidifiers and fans need nothing more than a standard 230 V socket. In a large building, spread them over several circuits. The 20 and 30 kW electric site heaters need a 400 V connection.",
+        a: "Our dehumidifiers and fans need nothing more than a standard 230 V socket. In a large building, spread them over several circuits. The 2.5 and 3.3 kW electric site heaters run off an ordinary socket.",
       },
     ],
     realisaties: [],
@@ -1072,13 +1072,13 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       kop: "Construction drying for your project in Villers-la-Ville",
       alineas: [
         "Villers-la-Ville is known for the ruins of its Cistercian abbey. For a site in one of the municipality's villages, give the full address, and also whether we need to come along a country lane or a narrow driveway.",
-        "In a cold or unheated house, screed dries slowly. **Below 15 °C a condensation dehumidifier loses much of its efficiency**, so in winter an electric site heater can first bring the room up to temperature. Bear in mind the 400 V connection such a heater needs.",
+        "In a cold or unheated house, screed dries slowly. **Below 15 °C a condensation dehumidifier loses much of its efficiency**, so in winter an electric site heater can first bring the room up to temperature. Bear in mind the 230 V connection such a heater needs.",
       ],
     },
     toestellen: [
       {
         key: "teddh30",
-        waarom: "**For a cold site in winter.** This electric site heater delivers 30 kW and runs on three-phase power (400 V). It heats the room; the construction dehumidifier takes the moisture out.",
+        waarom: "**For a cold site in winter.** This electric site heater delivers 3.3 kW and runs on 230 V. It heats the room; the construction dehumidifier takes the moisture out.",
       },
       {
         key: "ttk650",
@@ -1095,7 +1095,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Villers-la-Ville",
-      alinea: "**Delivery, installation and collection come with your drying package.** You give a delivery date when you book; we then call or email to fix the delivery time in Villers-la-Ville. The drive from Aartselaar takes just over an hour. Let us know in advance whether there is three-phase power for a site heater and how the site can be reached. After installation, the technician explains how to keep an eye on the units.",
+      alinea: "**Delivery, installation and collection come with your drying package.** You give a delivery date when you book; we then call or email to fix the delivery time in Villers-la-Ville. The drive from Aartselaar takes just over an hour. Let us know in advance whether the site already has power and how it can be reached. After installation, the technician explains how to keep an eye on the units.",
     },
     afhalen: {
       kop: "Collecting it yourself from Villers-la-Ville",
@@ -1108,8 +1108,8 @@ export const GEMEENTEN: Record<string, Gemeente> = {
         a: "Not always, but in an unheated house it helps. A condensation dehumidifier works slowly below 15 °C. An electric site heater brings the room up to temperature, or we choose the desiccant dehumidifier, which also works in the cold.",
       },
       {
-        q: "What connection does the 30 kW heater require?",
-        a: "This heater runs on 400 V three-phase power. Have it checked in advance whether your site has that connection and whether the circuit protection is sufficient. The dehumidifiers themselves run on a standard 230 V socket.",
+        q: "What connection does the 3.3 kW heater require?",
+        a: "This heater runs on 230 V. Have it checked in advance whether your site has that connection and whether the circuit protection is sufficient. The dehumidifiers themselves run on a standard 230 V socket.",
       },
       {
         q: "How do I arrange a delivery in Villers-la-Ville?",
@@ -1142,7 +1142,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       kop: "Construction drying for your project in Chastre",
       alineas: [
         "Chastre is a rural municipality between Mont-Saint-Guibert, Walhain and Villers-la-Ville. For a new build or a detached house, it helps if you tell us whether the driveway has been surfaced yet and where we can stop. Also note who will meet us on site.",
-        "On a new-build site there is sometimes no heating yet. **Below 15 °C a condensation dehumidifier dries slowly**, and then a 20 kW electric site heater can bring the room up to temperature. That heater does need 400 V three-phase power; ask your electrician whether the site distribution board can handle it.",
+        "On a new-build site there is sometimes no heating yet. **Below 15 °C a condensation dehumidifier dries slowly**, and then a 2.5 kW electric site heater can bring the room up to temperature. That heater does; ask your electrician whether the site distribution board can handle it.",
       ],
     },
     toestellen: [
@@ -1152,7 +1152,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         key: "teddh20",
-        waarom: "**For extra heat on a cold site.** This electric site heater delivers 20 kW on 400 V. The warmth helps the drying, but the construction dehumidifier captures the moisture itself.",
+        waarom: "**For extra heat on a cold site.** This electric site heater delivers 2.5 kW on 230 V. The warmth helps the drying, but the construction dehumidifier captures the moisture itself.",
       },
       {
         key: "ttk650",
@@ -1165,7 +1165,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Chastre",
-      alinea: "**Delivery, installation and collection are included in your drying package.** Once you have booked with a delivery date, we get in touch to agree the delivery time in Chastre. From Aartselaar it takes us just over an hour. Tell us beforehand whether the site already has power and whether there is three-phase power for a heater. The technician installs everything and explains how to keep an eye on the dehumidifier.",
+      alinea: "**Delivery, installation and collection are included in your drying package.** Once you have booked with a delivery date, we get in touch to agree the delivery time in Chastre. From Aartselaar it takes us just over an hour. Tell us beforehand whether the site already has power and where the nearest socket is. The technician installs everything and explains how to keep an eye on the dehumidifier.",
     },
     afhalen: {
       kop: "Collecting it yourself from Chastre",
@@ -1175,7 +1175,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     faq: [
       {
         q: "Can I dry a site that has no heating?",
-        a: "Yes, but in the cold a condensation dehumidifier works slowly. An electric site heater brings the room up to temperature, provided there is a 400 V connection. Mention the temperature on your site in your request.",
+        a: "Yes, but in the cold a condensation dehumidifier works slowly. An electric site heater brings the room up to temperature, as long as a socket is free nearby. Mention the temperature on your site in your request.",
       },
       {
         q: "How do I arrange a delivery in Chastre?",
@@ -1230,7 +1230,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         key: "teddh30",
-        waarom: "**For a cold farmhouse or a new build without heating.** This site heater delivers 30 kW and needs a 400 V three-phase connection. Warmth speeds up drying; the construction dehumidifier captures the moisture.",
+        waarom: "**For a cold farmhouse or a new build without heating.** This site heater delivers 3.3 kW and runs off an ordinary socket. Warmth speeds up drying; the construction dehumidifier captures the moisture.",
       },
     ],
     levering: {
@@ -1257,7 +1257,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "What connection does a site heater need?",
-        a: "The 20 and 30 kW electric site heaters run on 400 V three-phase power. Have your electrician check whether the site has that connection. For the construction dehumidifiers and fans, a standard socket is enough.",
+        a: "The 2.5 and 3.3 kW electric site heaters run on 230 V. Have your electrician check whether the site has that connection. For the construction dehumidifiers and fans, a standard socket is enough.",
       },
       {
         q: "Does a construction dehumidifier cure rising damp?",
@@ -1348,7 +1348,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       kop: "Detached houses, large renovations",
       alineas: [
         "A detached house that is being fully renovated often gets **a new screed across the whole ground floor** and new plasterwork on the walls in one go. That is a lot of water in one volume. A large dehumidifier in the middle and a fan moving the air over the floor remove it faster than separate units in each room.",
-        "If work goes on in winter and the heating is not yet on, an empty house cools down quickly. A condensation dehumidifier only works well above 15 °C. An electric site heater keeps the space at temperature, provided there is **a 400 V connection** on site.",
+        "If work goes on in winter and the heating is not yet on, an empty house cools down quickly. A condensation dehumidifier only works well above 15 °C. An electric site heater keeps the space at temperature, as long as **a circuit is free** on site.",
       ],
     },
     toestellen: [
@@ -1366,7 +1366,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         key: "teddh30",
-        waarom: "**For a cold site in winter.** This electric site heater delivers 30 kW and needs three-phase power (400 V). Ask your electrician beforehand whether the connection can handle it.",
+        waarom: "**For a cold site in winter.** This electric site heater delivers 3.3 kW and runs off an ordinary socket. Ask your electrician beforehand whether the connection can handle it.",
       },
     ],
     levering: {
@@ -1389,7 +1389,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "Which connection do I need for the site heater?",
-        a: "The 30 kW heater runs on 400 V three-phase power, with a suitable plug and fuse. A standard socket is not enough. Have your electrician check beforehand what your site board or consumer unit can supply.",
+        a: "The 3.3 kW heater runs on 230 V, with a suitable plug and fuse. A standard socket is not enough. Have your electrician check beforehand what your site board or consumer unit can supply.",
       },
       {
         q: "When can the parquet go down on the new screed?",
@@ -1622,7 +1622,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         key: "teddh30",
-        waarom: "**For a cold site in winter.** This site heater gives 30 kW of heat on three-phase power (400 V). Check beforehand that your site distribution board has that connection.",
+        waarom: "**For a cold site in winter.** This site heater gives 3.3 kW of heat on 230 V. Check beforehand that your site distribution board has that connection.",
       },
       {
         key: "ttk650",
@@ -1649,11 +1649,11 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "Can I plug the site heater into a standard socket?",
-        a: "No. The 30 kW heater runs on 400 V three-phase power, as does the 20 kW one. Many sites have a site distribution board with such a connection. In an existing house, it is best to have an electrician check what is possible.",
+        a: "Yes. The 3.3 kW heater runs on 230 V, as does the 2.5 kW one. Bear in mind that at 14.4 A it fills a 16 A circuit almost completely, so do not add a dehumidifier to the same circuit.",
       },
       {
-        q: "What if there is no three-phase power on site?",
-        a: "Then you choose a desiccant dehumidifier. It also dries in a cold room, without you having to heat it first. Mention it when you book, and we will put together a package without a heater.",
+        q: "What if the site has no power yet?",
+        a: "Then no unit can run: a site distribution board is the first step. If there is power but the room stays cold, choose a desiccant dehumidifier. It also dries in a cold room, without you having to heat it first.",
       },
       {
         q: "How long does the set-up stay on a farmhouse site?",

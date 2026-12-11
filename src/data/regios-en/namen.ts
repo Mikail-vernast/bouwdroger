@@ -41,7 +41,7 @@ export const REGIO: RegioEn = {
       },
       {
         key: "teddh30",
-        waarom: `**The 30 kW electric heater for a natural stone farmhouse being renovated in winter.** Only once the room is warm enough does a condensation dehumidifier reach its full capacity. Needs three-phase power (400 V) on site. From ${dagEn("teddh30")} per day.`,
+        waarom: `**The 3.3 kW electric heater for a natural stone farmhouse being renovated in winter.** Only once the room is warm enough does a condensation dehumidifier reach its full capacity. Runs off an ordinary socket (230 V) on site. From ${dagEn("teddh30")} per day.`,
       },
     ],
   },

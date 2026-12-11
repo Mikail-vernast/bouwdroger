@@ -103,7 +103,7 @@ const nl = {
     },
     {
       q: "Hoeveel stroom verbruikt een bouwdroger op een chape?",
-      a: "Een condensbouwdroger uit ons gamma neemt tussen de 0,75 en 1,4 kW op en draait op een gewoon stopcontact van 230 V. Wat dat per dag en over de hele huurtermijn kost, rekenen we voor in onze gids over het stroomverbruik van een bouwdroger. Een elektrische bouwkachel van 20 of 30 kW is iets anders: die vraagt krachtstroom van 400 V.",
+      a: "Een condensbouwdroger uit ons gamma neemt tussen de 0,75 en 1,4 kW op en draait op een gewoon stopcontact van 230 V. Wat dat per dag en over de hele huurtermijn kost, rekenen we voor in onze gids over het stroomverbruik van een bouwdroger. Een elektrische bouwkachel van 2,5 of 3,3 kW draait op datzelfde stopcontact, maar vult de kring wel veel verder op.",
     },
     {
       q: "Kan ik verlengen als mijn werf uitloopt?",
@@ -301,7 +301,7 @@ const fr: typeof nl = {
     },
     {
       q: "Quelle est la consommation électrique d'un déshumidificateur sur une chape ?",
-      a: "Un déshumidificateur à condensation de notre gamme consomme entre 0,75 et 1,4 kW et fonctionne sur une prise ordinaire de 230 V. Ce que cela coûte par jour et sur toute la durée de location, nous le calculons dans notre guide sur la consommation électrique d'un déshumidificateur de chantier. Un chauffage de chantier électrique de 20 ou 30 kW, c'est autre chose : il demande du courant triphasé de 400 V.",
+      a: "Un déshumidificateur à condensation de notre gamme consomme entre 0,75 et 1,4 kW et fonctionne sur une prise ordinaire de 230 V. Ce que cela coûte par jour et sur toute la durée de location, nous le calculons dans notre guide sur la consommation électrique d'un déshumidificateur de chantier. Un chauffage de chantier électrique de 2,5 ou 3,3 kW se branche sur la même prise, mais occupe une bien plus grande part du circuit.",
     },
     {
       q: "Puis-je prolonger si mon chantier prend du retard ?",
@@ -501,7 +501,7 @@ const en: typeof nl = {
     },
     {
       q: "How much electricity does a construction dehumidifier use on a screed?",
-      a: "A condensation dehumidifier from our range draws between 0.75 and 1.4 kW and runs on an ordinary 230 V socket. What that costs per day and over the whole hire period is worked out in our guide to the power consumption of a construction dehumidifier. An electric site heater of 20 or 30 kW is a different matter: it needs a 400 V three-phase supply.",
+      a: "A condensation dehumidifier from our range draws between 0.75 and 1.4 kW and runs on an ordinary 230 V socket. What that costs per day and over the whole hire period is worked out in our guide to the power consumption of a construction dehumidifier. An electric site heater of 2.5 or 3.3 kW runs off that same socket, but takes up a far larger share of the circuit.",
     },
     {
       q: "Can I extend if my site runs late?",
