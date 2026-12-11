@@ -1723,8 +1723,15 @@ def kern(x0, x1, inkom=True):
     blok("liftkap", x0 + 0.32, x1 - 0.32, TOP + 1.3, TOP + 1.42, 2.42, 5.28, M["zinkrand"])
 
 
-def app_auto(x, z, mat, lang=4.3, breed=1.8):
-    """Een geparkeerde auto, langs de straat (lengte langs x)."""
+def app_auto(x, z, mat, lang=4.3, breed=1.8, neus=-1):
+    """Een geparkeerde auto, langs de straat (lengte langs x), met de neus naar `neus`
+    (-1/+1 langs x). With the car model it is the same car as on the driveways."""
+    if AUTO_BRON is not None:
+        lakmat = LAKKEN[int(mat[-1]) % len(LAKKEN)]
+        o = auto_model(x + neus * AUTO_LENGTE / 2, z, 1, lakmat)
+        # auto_model points along z; turn it to lie along x, the nose towards `neus`.
+        o.rotation_euler = (0, 0, 0.0 if neus < 0 else math.pi)
+        return o
     x0, x1, z0, z1 = x - lang / 2, x + lang / 2, z - breed / 2, z + breed / 2
     blok("auto", x0, x1, 0.3, 0.95, z0, z1, M[mat], bevel=0.14)
     blok("auto-ramen", x0 + 1.0, x1 - 0.8, 0.9, 1.42, z0 + 0.12, z1 - 0.12, M["glas"], bevel=0.12)
@@ -1905,7 +1912,7 @@ def omgeving_appartement():
         if wat == "boom":
             straatboom(vx, FIETS1, PARK1, pz2)
         else:
-            app_auto(vx, pz2, wat)
+            app_auto(vx, pz2, wat, neus=1)  # the far side drives the other way
     for lx in (-26.0, W + 1.0):
         lantaarn(lx, BOORD1 + 0.35, -1)
 
