@@ -30,8 +30,8 @@ export interface KelderMaat {
   /** Clear height, floor to ground: the floor rises in a lower cellar, the top stays at the ground. */
   h: number;
   /**
-   * How many rooms, 1..4 (left out: 1, one open cellar). From 2 on, brick partitions run from
-   * the back wall to the front one, each with a door near the front (kelderBinnenmuren).
+   * How many rooms, 1..4 (left out: 1, one open cellar). From 2 on, brick partitions split it:
+   * a long wall beside the stair, cross walls from 3 on, each with a door (kelderBinnenmuren).
    */
   kamers?: number;
   /** Whether the cellar has its window in the back wall (left out: true). False: no window, no light well. */
@@ -67,47 +67,96 @@ export function kelderMaatIn(w: number, l: number, gevraagd: KelderMaat): Kelder
 export const KAMERS_MAX = 4;
 /** A partition: its thickness, the narrowest room it may leave, and its door. */
 export const BINNENMUUR_D = 0.14;
-const KAMER_MIN = 1.4;
-/** Clear room beside the side stair before the first partition. */
-const TRAP_VRIJ = 0.7;
-const DEUR = { b: 0.9, voor: 0.5, eind: 0.4, latei: 2.0, latei_vanaf: 2.15 } as const;
+const KAMER_MIN = 1.5;
+/** Clear room beside the side stair before the long partition. */
+const TRAP_VRIJ = 0.8;
+/** How far a cross wall stays behind the foot of the side stair, and how far two cross walls are staggered. */
+const VOET_VRIJ = 0.4;
+const VERSPRING = 0.6;
+const DEUR = { b: 0.9, voor: 0.5, eind: 0.4, hoek: 0.35, marge: 0.3, latei: 2.0, latei_vanaf: 2.15 } as const;
 
 /**
- * A partition in a cellar of its own size: a brick wall across the whole length (z 0..l, back
- * wall to front wall), centred on `x`, `d` thick. `deur` is its opening: z0..z1 along the wall,
- * and `boven` the underside of the lintel over it, in metres above the floor, or null when the
- * opening runs up to the top of the wall (a low cellar).
+ * A partition in a cellar of its own size, a brick wall `d` thick centred on `pos`. As "z" it
+ * runs front-to-back at x = pos, from z = van to z = tot; as "x" it runs parallel to the back
+ * wall at z = pos, from x = van to x = tot. `deur` is its opening along that run (a0..a1, the
+ * same axis as van/tot), and `boven` the underside of the lintel over it, in metres above the
+ * floor, or null when the opening runs up to the top of the wall (a low cellar).
  */
 export interface KelderBinnenmuur {
-  x: number;
+  /** 'z': runs front-to-back at x = pos, from z = van to z = tot. 'x': runs parallel to the back wall at z = pos, from x = van to x = tot. */
+  as: "x" | "z";
+  pos: number; van: number; tot: number;
+  /** Thickness, centred on pos (BINNENMUUR_D). */
   d: number;
-  deur: { z0: number; z1: number; boven: number | null };
+  /** The door opening along the wall's run (same axis as van/tot): a0..a1. boven = lintel underside above the floor, or null when the opening is full height. */
+  deur: { a0: number; a1: number; boven: number | null };
+}
+
+const op05 = (v: number) => Math.round(v / 0.05) * 0.05;
+/** The multiples of 0.05 in lo..hi, nearest to `doel` first. */
+function kandidaten(lo: number, hi: number, doel: number): number[] {
+  const uit: number[] = [];
+  for (let v = Math.ceil(lo / 0.05 - 1e-9) * 0.05; v <= hi + 1e-9; v += 0.05) uit.push(op05(v));
+  return uit.sort((a, b) => Math.abs(a - doel) - Math.abs(b - doel));
 }
 
 /**
- * The partitions of a cellar of `maat.kamers` rooms (none for one room), left to right. The
- * first room keeps the side stair clear (its partition stands at least TRAP_VRIJ beyond the
- * stair), every room keeps at least KAMER_MIN clear; when the width cannot hold all the rooms
- * asked, it gets as many as fit. Pure: the damp layer puts its coating on these same faces.
+ * The partitions of a cellar of `maat.kamers` rooms (none for one room). A long wall ("z")
+ * splits off the stair room on the left, with a door near the front, by the stair's top; from
+ * 3 rooms a cross wall ("x") splits the right part into a front and a back room, from 4 a second
+ * one, staggered, splits the stair room behind the stair's foot (or, when the stair leaves no
+ * room for that, the right part once more). Every room keeps KAMER_MIN clear both ways; what
+ * does not fit is left out, down to fewer rooms. Pure: the damp layer coats these same faces.
  */
 export function kelderBinnenmuren(maat: KelderMaat, trap: KelderTrap): KelderBinnenmuur[] {
   const { w, l, h } = maat;
-  const d = BINNENMUUR_D;
-  const start = Math.max(trap.x + trap.w + TRAP_VRIJ, KAMER_MIN + d / 2);
-  const z1 = Math.min(l - DEUR.voor, l - DEUR.eind);
-  const z0 = Math.max(DEUR.eind, z1 - DEUR.b);
-  const deur = { z0, z1: Math.max(z0, z1), boven: h > DEUR.latei_vanaf ? DEUR.latei : null };
-  for (let n = Math.min(KAMERS_MAX, Math.max(1, Math.round(maat.kamers ?? 1))); n >= 2; n--) {
-    // Even rooms, unless the first would crowd the stair: then it takes what the stair needs
-    // and the others share the rest.
-    const xs = w / n >= start
-      ? Array.from({ length: n - 1 }, (_, i) => (w * (i + 1)) / n)
-      : Array.from({ length: n - 1 }, (_, i) => start + ((w - start) * i) / (n - 1));
-    const randen = [0, ...xs, w];
-    const vrij = randen.slice(1).map((b, i) => b - randen[i] - (i === 0 || i === n - 1 ? d / 2 : d));
-    if (Math.min(...vrij) >= KAMER_MIN - 1e-6) return xs.map((x) => ({ x, d, deur: { ...deur } }));
+  const d = BINNENMUUR_D, h2 = d / 2;
+  const n = Math.min(KAMERS_MAX, Math.max(1, Math.round(maat.kamers ?? 1)));
+  if (n < 2) return [];
+  const boven = h > DEUR.latei_vanaf ? DEUR.latei : null;
+
+  // The long wall: a room's width beside the stair, a little under half the cellar.
+  const xs = op05(Math.ceil(Math.max(trap.x + trap.w + TRAP_VRIJ, KAMER_MIN + h2, op05(w * 0.45)) / 0.05 - 1e-9) * 0.05);
+  if (w - xs - h2 < KAMER_MIN - 1e-6) return [];
+  const za1 = Math.max(DEUR.eind + DEUR.b, l - DEUR.voor);
+  const za0 = Math.max(DEUR.eind, za1 - DEUR.b);
+  const lang: KelderBinnenmuur = { as: "z", pos: xs, van: 0, tot: l, d, deur: { a0: za0, a1: za1, boven } };
+  if (n < 3) return [lang];
+
+  // A cross wall from van to tot at z, its door `a0` along it, kept within the run.
+  const dwars = (z: number, van: number, tot: number, a0: number): KelderBinnenmuur => {
+    const a = Math.max(van + DEUR.marge, Math.min(a0, tot - DEUR.marge - DEUR.b));
+    return { as: "x", pos: z, van, tot, d, deur: { a0: a, a1: a + DEUR.b, boven } };
+  };
+  const rechts = (z: number) => dwars(z, xs + h2, w, xs + h2 + DEUR.hoek);
+  // Every cross wall stays behind the long wall's door, which opens into the front rooms.
+  const zMax = za0 - h2 - 0.1;
+  const diep = { lo: KAMER_MIN + h2, hi: Math.min(l - KAMER_MIN - h2, zMax) };
+  const zR3 = kandidaten(diep.lo, diep.hi, l * 0.5)[0];
+  if (zR3 === undefined) return [lang];
+  if (n < 4) return [lang, rechts(zR3)];
+
+  // The stair room's cross wall: behind the stair's foot, its door just beside the stair.
+  const linksTot = xs - h2;
+  const dL0 = trap.x + trap.w + 0.1;
+  const deurLinks = dL0 + DEUR.b <= linksTot - DEUR.marge + 1e-9;
+  const zLs = deurLinks ? kandidaten(KAMER_MIN + h2, Math.min(trap.z - VOET_VRIJ, zMax), l * 0.4) : [];
+  const zRs = kandidaten(diep.lo, diep.hi, l * 0.58);
+  let best: [number, number] | null = null;
+  for (const zL of zLs) for (const zR of zRs) {
+    if (Math.abs(zL - zR) < VERSPRING - 1e-9) continue;
+    const kost = Math.abs(zL - l * 0.4) + Math.abs(zR - l * 0.58);
+    if (!best || kost < Math.abs(best[0] - l * 0.4) + Math.abs(best[1] - l * 0.58) - 1e-9) best = [zL, zR];
   }
-  return [];
+  if (best) return [lang, dwars(best[0], 0, linksTot, dL0), rechts(best[1])];
+
+  // No room behind the stair: the right part in three, back to front.
+  const zAs = kandidaten(diep.lo, diep.hi, l / 3);
+  for (const z1 of zAs) {
+    const z2 = kandidaten(z1 + KAMER_MIN + d, diep.hi, (z1 + l) / 2)[0];
+    if (z2 !== undefined) return [lang, rechts(z1), rechts(z2)];
+  }
+  return [lang, rechts(zR3)];
 }
 
 /**

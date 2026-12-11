@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BINNENMUUR_D, kelderBinnenmuren, kelderGaten, kelderMaatIn, kelderRaam, kelderTrap, type KelderMaat } from "./kelder";
+import { BINNENMUUR_D, kelderBinnenmuren, kelderGaten, kelderMaatIn, kelderRaam, kelderTrap, type KelderBinnenmuur, type KelderMaat } from "./kelder";
 
 const maat = (o: Partial<KelderMaat>): KelderMaat => kelderMaatIn(10, 10, { w: 6, l: 5, h: 2.4, ...o });
 const muren = (m: KelderMaat) => kelderBinnenmuren(m, kelderTrap([], 10, m));
@@ -15,34 +15,87 @@ describe("kelderMaatIn", () => {
   });
 });
 
+type Vak = { x0: number; x1: number; z0: number; z1: number };
+const vakVan = (b: KelderBinnenmuur): Vak => (b.as === "z"
+  ? { x0: b.pos - b.d / 2, x1: b.pos + b.d / 2, z0: b.van, z1: b.tot }
+  : { x0: b.van, x1: b.tot, z0: b.pos - b.d / 2, z1: b.pos + b.d / 2 });
+const overlapt = (a: Vak, b: Vak) => a.x0 < b.x1 - 1e-9 && b.x0 < a.x1 - 1e-9 && a.z0 < b.z1 - 1e-9 && b.z0 < a.z1 - 1e-9;
+
 describe("kelderBinnenmuren", () => {
   it("has none for an open cellar", () => {
     expect(muren(maat({}))).toEqual([]);
     expect(muren(maat({ kamers: 1 }))).toEqual([]);
   });
-  it("keeps the stair clear and every room wide enough", () => {
-    for (const w of [2.4, 3, 4, 5, 6, 8, 10]) for (const kamers of [2, 3, 4]) {
-      const m = maat({ w, kamers });
+  it("splits off the stair room with one long wall for two rooms", () => {
+    const m = maat({ w: 8, l: 7, kamers: 2 });
+    const t = kelderTrap([], 10, m);
+    const [lang, ...rest] = muren(m);
+    expect(rest).toEqual([]);
+    expect(lang).toMatchObject({ as: "z", van: 0, tot: 7, d: BINNENMUUR_D });
+    expect(lang.pos).toBeGreaterThanOrEqual(t.x + t.w + 0.8 - 1e-9);
+  });
+  it("splits the right part front and back for three rooms", () => {
+    const bm = muren(maat({ w: 8, l: 7, kamers: 3 }));
+    expect(bm.map((b) => b.as)).toEqual(["z", "x"]);
+    const [lang, dwars] = bm;
+    expect(dwars.van).toBeCloseTo(lang.pos + BINNENMUUR_D / 2, 9);
+    expect(dwars.tot).toBe(8);
+    expect(dwars.deur.a0).toBeCloseTo(dwars.van + 0.35, 9);
+    // The long wall's door opens into the front room.
+    expect(lang.deur.a0).toBeGreaterThan(dwars.pos + BINNENMUUR_D / 2);
+  });
+  it("splits the stair room behind the stair for four rooms, staggered", () => {
+    const m = maat({ w: 8, l: 7, h: 2.4, kamers: 4 });
+    const t = kelderTrap([], 10, m);
+    const bm = muren(m);
+    expect(bm.map((b) => b.as)).toEqual(["z", "x", "x"]);
+    const [lang, links, rechts] = bm;
+    expect(links.van).toBe(0);
+    expect(links.tot).toBeCloseTo(lang.pos - BINNENMUUR_D / 2, 9);
+    expect(links.pos).toBeLessThanOrEqual(t.z - 0.4 + 1e-9);
+    expect(links.pos - BINNENMUUR_D / 2).toBeGreaterThanOrEqual(1.5 - 1e-9);
+    expect(Math.abs(links.pos - rechts.pos)).toBeGreaterThanOrEqual(0.6 - 1e-9);
+    // Its door beside the stair, not behind it.
+    expect(links.deur.a0).toBeGreaterThanOrEqual(t.x + t.w);
+  });
+  it("never overlaps, keeps the stair clear, every door in its wall and every room wide enough", () => {
+    for (const w of [2.4, 3, 4, 5, 6, 8, 10]) for (const l of [2.9, 3.5, 4, 5, 6, 7, 9]) for (const h of [1.6, 2.4]) for (const kamers of [2, 3, 4]) {
+      const m = maat({ w, l, h, kamers });
       const t = kelderTrap([], 10, m);
       const bm = muren(m);
       expect(bm.length).toBeLessThanOrEqual(kamers - 1);
-      if (bm.length) expect(bm[0].x).toBeGreaterThanOrEqual(t.x + t.w + 0.7 - 1e-9);
-      const randen = [0, ...bm.map((b) => b.x), m.w];
-      randen.slice(1).forEach((b, i) => {
-        const d = (i === 0 ? 0 : BINNENMUUR_D / 2) + (i === randen.length - 2 ? 0 : BINNENMUUR_D / 2);
-        expect(b - randen[i] - d).toBeGreaterThanOrEqual(1.4 - 1e-6);
+      const trapVak = { x0: t.x, x1: t.x + t.w, z0: t.z, z1: t.z + t.l };
+      bm.forEach((b, i) => {
+        const v = vakVan(b);
+        expect(overlapt(v, trapVak)).toBe(false);
+        bm.slice(i + 1).forEach((c) => expect(overlapt(v, vakVan(c))).toBe(false));
+        expect(v.x0).toBeGreaterThanOrEqual(-1e-9);
+        expect(v.x1).toBeLessThanOrEqual(m.w + 1e-9);
+        expect(v.z0).toBeGreaterThanOrEqual(-1e-9);
+        expect(v.z1).toBeLessThanOrEqual(m.l + 1e-9);
+        expect(b.deur.a0).toBeGreaterThanOrEqual(b.van + 0.3 - 1e-9);
+        expect(b.deur.a1).toBeLessThanOrEqual(b.tot - 0.3 + 1e-9);
+        expect(b.deur.a1 - b.deur.a0).toBeCloseTo(0.9, 9);
+        expect(b.deur.boven).toBe(h > 2.15 ? 2.0 : null);
       });
+      const lang = bm[0];
+      if (!lang) continue;
+      const h2 = BINNENMUUR_D / 2;
+      expect(lang.pos - h2).toBeGreaterThanOrEqual(1.5 - 1e-6);
+      expect(m.w - lang.pos - h2).toBeGreaterThanOrEqual(1.5 - 1e-6);
+      for (const zijde of ["links", "rechts"] as const) {
+        const zs = bm.filter((b) => b.as === "x" && (zijde === "links" ? b.tot <= lang.pos : b.van >= lang.pos)).map((b) => b.pos).sort((a, b) => a - b);
+        const randen = [0, ...zs, m.l];
+        randen.slice(1).forEach((b, i) => {
+          const dd = (i === 0 ? 0 : h2) + (i === randen.length - 2 ? 0 : h2);
+          expect(b - randen[i] - dd).toBeGreaterThanOrEqual(1.5 - 1e-6);
+        });
+      }
     }
   });
-  it("fits as many rooms as the width allows", () => {
-    expect(muren(maat({ w: 8, kamers: 4 }))).toHaveLength(3);
-    expect(muren(maat({ w: 6, kamers: 4 }))).toHaveLength(2);
-    expect(muren(maat({ w: 3, kamers: 4 }))).toHaveLength(0);
-    expect(muren(maat({ w: 4, kamers: 4 }))).toHaveLength(1);
-  });
-  it("puts the door near the front, with a lintel only in a tall cellar", () => {
+  it("puts the long wall's door near the front, with a lintel only in a tall cellar", () => {
     const [hoog] = muren(maat({ kamers: 2, h: 2.4 }));
-    expect(hoog.deur).toEqual({ z0: expect.closeTo(3.6, 6), z1: 4.5, boven: 2.0 });
+    expect(hoog.deur).toEqual({ a0: expect.closeTo(3.6, 6), a1: 4.5, boven: 2.0 });
     expect(muren(maat({ kamers: 2, h: 2.0 }))[0].deur.boven).toBeNull();
   });
 });

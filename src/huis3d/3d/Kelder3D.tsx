@@ -118,13 +118,16 @@ function bouwKelder(W: number, L: number, hoek: Hoek, trap: KelderTrap, raam: Ra
     const za = ver && !achterVer ? -T : 0, zb = ver && !voorVer ? l + T : l;
     B.blok("baksteen", xa, xb, yf, top(ver), za, zb, kop(ver));
   }
-  // Partitions (KelderMaat.kamers): brick from the back wall to the front one, up to the ground
-  // with the same light concrete head, a door near the front (with a lintel in a tall cellar).
+  // Partitions (KelderMaat.kamers): brick up to the ground with the same light concrete head,
+  // each with its door (a lintel over it in a tall cellar). A long wall runs along z, the cross
+  // walls along x, butting against it and the outer wall.
   const binnen = maat ? kelderBinnenmuren(maat, trap) : [];
   for (const bm of binnen) {
-    const deur = { a0: bm.deur.z0, a1: bm.deur.z1, b0: yf, b1: bm.deur.boven === null ? 0 : yf + bm.deur.boven };
-    for (const r of muurMinGaten(0, l, yf, 0, [deur])) {
-      B.blok("baksteen", bm.x - bm.d / 2, bm.x + bm.d / 2, r.b0, r.b1, r.a0, r.a1, { boven: "rand" });
+    const deur = { a0: bm.deur.a0, a1: bm.deur.a1, b0: yf, b1: bm.deur.boven === null ? 0 : yf + bm.deur.boven };
+    const n0 = bm.pos - bm.d / 2, n1 = bm.pos + bm.d / 2;
+    for (const r of muurMinGaten(bm.van, bm.tot, yf, 0, [deur])) {
+      if (bm.as === "z") B.blok("baksteen", n0, n1, r.b0, r.b1, r.a0, r.a1, { boven: "rand" });
+      else B.blok("baksteen", r.a0, r.a1, r.b0, r.b1, n0, n1, { boven: "rand" });
     }
   }
 
@@ -326,9 +329,13 @@ function plaatsStukken(w: number, l: number, hoek: Hoek, trap: KelderTrap, raam:
   // The window stays free: nothing tall in front of it, and the flood pours in there.
   if (raam) bezet.push({ x0: raam.van - 0.25, x1: raam.tot + 0.25, z0: -1, z1: 0.9 });
   // The partitions, and room to walk through each door on both sides.
+  // Each laid out along its run (a) and across it (n), then turned to x/z.
   for (const bm of binnen) {
-    bezet.push({ x0: bm.x - bm.d / 2 - 0.1, x1: bm.x + bm.d / 2 + 0.1, z0: -1, z1: l + 1 });
-    bezet.push({ x0: bm.x - bm.d / 2 - 0.8, x1: bm.x + bm.d / 2 + 0.8, z0: bm.deur.z0, z1: bm.deur.z1 });
+    const r = (a0: number, a1: number, n0: number, n1: number): Rechthoek => (bm.as === "z"
+      ? { x0: n0, x1: n1, z0: a0, z1: a1 } : { x0: a0, x1: a1, z0: n0, z1: n1 });
+    const n = bm.pos - bm.d / 2, m = bm.pos + bm.d / 2;
+    bezet.push(r(bm.van - 0.1, bm.tot + 0.1, n - 0.1, m + 0.1));
+    bezet.push(r(bm.deur.a0, bm.deur.a1, n - 0.8, m + 0.8));
   }
   const gekozen: { stuk: Stuk; m: Muur; u: number; vak: Rechthoek }[] = [];
   // What stands taller than the cellar stays out: nothing sticks up out of the ground.
