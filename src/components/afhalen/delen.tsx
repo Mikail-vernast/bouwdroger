@@ -18,15 +18,34 @@ const STAPPEN = [
   { label: "Betaling" },
 ];
 
-/** De stappenbalk; afgeronde stappen met een pad zijn klikbaar. */
+/**
+ * De stappenbalk; afgeronde stappen met een pad zijn klikbaar.
+ *
+ * Zelfde vorm als de pakketboeking: een genummerde bol per stap op een
+ * doorlopende lijn, met het label ernaast. Een afgeronde stap krijgt een
+ * vinkje, de huidige een zwarte bol.
+ */
 export function Stappen({ huidig }: { huidig: number }) {
   return (
     <ol className="steps" aria-label="Stappen van uw bestelling">
       {STAPPEN.map((stap, i) => {
-        const klasse = i < huidig ? "done" : i === huidig ? "cur" : undefined;
+        const klaar = i < huidig;
+        const nu = i === huidig;
+        const inhoud = (
+          <>
+            <span className="sn" aria-hidden="true">
+              {klaar ? "\u2713" : i + 1}
+            </span>
+            <span className="sl">{stap.label}</span>
+          </>
+        );
         return (
-          <li key={stap.label} className={klasse} aria-current={i === huidig ? "step" : undefined}>
-            {i < huidig && stap.to ? <Link to={stap.to}>{stap.label}</Link> : stap.label}
+          <li
+            key={stap.label}
+            className={klaar ? "done" : nu ? "cur" : undefined}
+            aria-current={nu ? "step" : undefined}
+          >
+            {klaar && stap.to ? <Link to={stap.to}>{inhoud}</Link> : <span>{inhoud}</span>}
           </li>
         );
       })}

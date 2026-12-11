@@ -272,21 +272,39 @@
 .as .info h2 { font-size: 16px; color: var(--txt); margin-bottom: 8px; font-weight: 800; }
 
 /* ---------- stappenbalk ---------- */
-.as .steps { list-style: none; padding: 0; margin: 0 0 26px; display: flex; justify-content: flex-start; gap: 6px; flex-wrap: wrap; counter-reset: st; }
-.as .steps li { flex: none; margin: 0; }
-.as .steps li {
-  counter-increment: st; display: inline-flex; align-items: center; gap: 8px; font-size: 13px;
-  font-weight: 600; color: var(--txt-dim); padding: 7px 14px 7px 8px; border-radius: 99px; background: rgba(20, 20, 20, 0.05);
+/*
+  De stappenbalk, in dezelfde vorm als de pakketboeking (`.vh-book .vstappen`):
+  genummerde bollen op een doorlopende lijn, met het label ernaast. Hier stond
+  een rij pillen -- een ander ontwerp voor dezelfde handeling op dezelfde site,
+  en zonder lijn las het als vier losse knoppen in plaats van als een weg.
+*/
+.as .steps { list-style: none; padding: 0; margin: 0 0 26px; display: flex; align-items: center; gap: 0; }
+.as .steps li { display: flex; align-items: center; flex: 1 1 0; min-width: 0; margin: 0; }
+.as .steps li:last-child { flex: 0 0 auto; }
+/* De verbindingslijn naar de volgende stap; hij kleurt mee tot waar de klant staat. */
+.as .steps li:not(:last-child)::after {
+  content: ""; flex: 1; height: 2px; margin: 0 14px; border-radius: 2px; background: rgba(20, 20, 20, 0.12);
 }
-.as .steps li::before {
-  content: counter(st); width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
-  background: rgba(20, 20, 20, 0.1); font-size: 12px; color: var(--txt-mid);
+.as .steps li.done:not(:last-child)::after { background: var(--ok); }
+.as .steps li > a, .as .steps li > span, .as .steps li > i {
+  display: inline-flex; align-items: center; gap: 10px; font-style: normal;
+  font-size: 14px; font-weight: 600; color: var(--txt-dim); white-space: nowrap;
 }
-.as .steps li.done { color: var(--txt); }
-.as .steps li.done::before { content: "✓"; background: var(--ok); color: #fff; }
-.as .steps li.cur { background: var(--txt); color: #fff; }
-.as .steps li.cur::before { background: var(--red); color: #fff; }
-.as .steps a { color: inherit; }
+.as .steps li > a { color: var(--txt); }
+.as .steps li > a:hover { color: var(--txt); text-decoration: underline; text-underline-offset: 3px; }
+.as .steps .sn {
+  width: 30px; height: 30px; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%;
+  font-size: 13px; font-weight: 700; background: #fff; border: 1.5px solid rgba(20, 20, 20, 0.16);
+  color: var(--txt-dim);
+}
+.as .steps li.done .sn { background: var(--ok); border-color: var(--ok); color: #fff; }
+.as .steps li.cur .sn { background: #141414; border-color: #141414; color: #fff; }
+.as .steps li.cur > span { color: var(--txt); }
+/* Op gsm passen vier labels niet naast elkaar; dan blijven de bollen over. */
+@media (max-width: 720px) {
+  .as .steps .sl { display: none; }
+  .as .steps li:not(:last-child)::after { margin: 0 8px; }
+}
 
 /* ---------- winkelwagen- en boekingspagina ---------- */
 .as .page { padding: 34px 0 80px; }
