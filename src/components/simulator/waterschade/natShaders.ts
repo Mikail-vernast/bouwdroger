@@ -264,10 +264,21 @@ float soortHier(vec2 p) {
   return -1.0;
 }
 // 1 on a joint between planks: the same texture, mapped as the floor maps it (Interieur.tsx).
+// Planks: worked out from the layout (losseStukken.ts measured it from the texture) instead of
+// sampled — a 2-pixel joint sampled without mipmaps aliased into a dashed net across the planks
+// (Brent 11-12-2026). 20 cm wide along z, 2 m long, each column's end joint at its own offset.
+float plankVoeg(vec2 p) {
+  float kol = floor(p.x / 0.2);
+  float k6 = mod(kol, 6.0);
+  float e = k6 < 0.5 ? 0.455 : k6 < 1.5 ? 1.926 : k6 < 2.5 ? 0.254 : k6 < 3.5 ? 1.41 : k6 < 4.5 ? 0.172 : 0.496;
+  float dx = abs(fract(p.x / 0.2 + 0.5) - 0.5) * 0.2;
+  float dz = abs(fract((p.y - e) / 2.0 + 0.5) - 0.5) * 2.0;
+  float aa = max(fwidth(p.x), 0.004);
+  return 1.0 - smoothstep(0.0025, 0.0025 + aa, min(dx, dz));
+}
 float houtVoeg(float soort, vec2 p) {
-  vec3 c = soort < 2.5
-    ? texture2D(uVisgraat, vec2(p.x + p.y, p.y - p.x) * 0.70710678 / 1.2).rgb
-    : texture2D(uPlanken, vec2(p.x / 1.2, p.y / 2.0)).rgb;
+  if (soort > 2.5) return plankVoeg(p);
+  vec3 c = texture2D(uVisgraat, vec2(p.x + p.y, p.y - p.x) * 0.70710678 / 1.2).rgb;
   return 1.0 - smoothstep(0.38, 0.47, dot(c, vec3(0.299, 0.587, 0.114)));
 }
 float lijn(float d, float b, float aa) { return 1.0 - smoothstep(b, b + aa, abs(d)); }
@@ -451,8 +462,8 @@ void main() {
         }
         vec2 g = vec2(houtVoeg(soort, p + vec2(0.022, 0.0)) - houtVoeg(soort, p - vec2(0.022, 0.0)),
                       houtVoeg(soort, p + vec2(0.0, 0.022)) - houtVoeg(soort, p - vec2(0.0, 0.022)));
-        over(rgb, alpha, vec3(0.03, 0.022, 0.015), j * zone * 0.85);
-        over(rgb, alpha, vec3(0.06, 0.04, 0.025), (n1 * 0.4 + n2 * (0.12 + 0.12 * uOud)) * (1.0 - j) * zone);
+        over(rgb, alpha, vec3(0.05, 0.035, 0.022), j * zone * 0.5);
+        over(rgb, alpha, vec3(0.06, 0.04, 0.025), (n1 * 0.22 + n2 * 0.08) * (1.0 - j) * zone);
         // Cupping: the plank's edges rise; the edge facing the sun catches it, the other darkens.
         float kant = dot(g, licht) * (n2 - n1 * 0.5) * (1.0 - j);
         float hol = 0.45 + 0.35 * vervorm;
@@ -471,7 +482,7 @@ void main() {
         over(rgb, alpha, vec3(0.9, 0.8, 0.62), clamp(-hel, 0.0, 1.0) * bolt * 0.35);
         over(rgb, alpha, vec3(0.05, 0.035, 0.02), clamp(hel, 0.0, 1.0) * bolt * 0.55);
         float kam = smoothstep(0.62, 0.72, bol) * (1.0 - smoothstep(0.72, 0.85, bol));
-        over(rgb, alpha, vec3(0.02, 0.015, 0.01), kam * n1 * bolt * 0.9);
+        over(rgb, alpha, vec3(0.02, 0.015, 0.01), kam * n1 * bolt * 0.5);
         float zwart = smoothstep(0.5, 0.75, ruis(p * 5.0 + uZaad)) * n2 * smoothstep(0.45, 1.0, uOud);
         over(rgb, alpha, vec3(0.03, 0.03, 0.028), zwart * zone * 0.55);
       }

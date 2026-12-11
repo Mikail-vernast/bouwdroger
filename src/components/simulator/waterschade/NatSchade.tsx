@@ -17,6 +17,8 @@ import {
 } from "./plaatsing";
 import { kamerSleutel, useZelfde } from "./useZelfde";
 import ZolderRommel from "./ZolderRommel";
+import LosseVloer from "./LosseVloer";
+import { losseStukken, type Vloersoort } from "./losseStukken";
 import DroogFilm, { type Droging } from "./DroogFilm";
 import { droogplan, type Droogplan } from "./droogplan";
 import { vrijeHoogteOnder, zolderRommel } from "./rommel";
@@ -356,6 +358,17 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, w
     return droogplan({ kamers, nat, water, trappen: huis.trappen.filter((t) => t.verdieping === act), bezet, bron: hoofd, kern, bronPunt: lekPunt });
   }, [omvang, kamers, huis.meubels, huis.trappen, rommel, act, nat, water, hoofd, kaart, bereik, opLaag, lekPunt]);
   useEffect(() => { onDroogplan?.(plan?.telling ?? null); }, [plan, onDroogplan]);
+  /* ── water that stood long: planks and tiles that came up (losseStukken.ts) ── */
+  const losse = useMemo(() => {
+    const afw = afwerkingVoor(huis.kamers);
+    const bezet = [
+      ...huis.meubels.map((m) => m.vak),
+      ...rommel.map((g) => g.vak),
+      ...huis.trappen.filter((t) => t.verdieping === act).map((t) => ({ x0: t.x - 0.2, x1: t.x + t.w + 0.2, z0: t.z - 0.2, z1: t.z + t.l + 0.2 })),
+    ];
+    return losseStukken({ kaart, bereik, kamers, bezet, vloerVan: (k) => (afw.get(k.id)?.vloer ?? "planken") as Vloersoort });
+  }, [kaart, bereik, kamers, huis.kamers, huis.meubels, huis.trappen, rommel, act]);
+  const losStand = useRef({ op: 0, zicht: 0 });
   const droging = useRef<Droging>({ actief: false, pomp: 0, droog: 0 });
 
   /*
@@ -527,6 +540,8 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, w
     if (oudStand.current !== oudDoel) beweegt = true;
     const oud = ease(oudStand.current);
     const vers = 1 - Math.min(1, oud * 2);
+    // Boards come up only when the water stood long (not after a week): 0 at a week, 1 at longer.
+    losStand.current.op = Math.min(1, Math.max(0, (oud - 0.55) / 0.2));
 
     // The wet rooms: in once the house stands open and the extent is answered (after the cause's
     // own animation), the water layer while the visitor says water still stands.
@@ -567,6 +582,7 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, w
     // Waves run while water stands or while it is still flowing in.
     if (!reduced && (r.water > 0.001 || (toonDoel && stroomt))) golfTijd.current += Math.min(delta, 0.05);
     const z = Math.max(ease(s.vloer), ease(r.zicht));
+    losStand.current.zicht = front.current > 0 ? z : 0;
     const u = vloer.uniforms;
     u.uKijk.value.copy(kijk);
     u.uZon.value.copy(zonRicht.d);
@@ -665,6 +681,7 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, w
       {droogfilm > 0 && plan && plan.toestellen.length > 0 && (
         <DroogFilm key={droogfilm} plan={plan} kamers={kamers} kaart={kaart} bereik={bereik} vloer={vloer} yf={yf} reduced={reduced} droging={droging} />
       )}
+      {losse.length > 0 && <LosseVloer stukken={losse} yf={yf} stand={losStand} />}
       {rommel.length > 0 && <ZolderRommel groepen={rommel} kaart={kaart} front={front} toon={toon} yf={yf} reduced={reduced} />}
       <instancedMesh ref={drupRef} args={[drup.geo, drup.mat, DRUP_N]} frustumCulled={false} visible={false} renderOrder={4} />
     </>
