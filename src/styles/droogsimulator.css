@@ -2555,13 +2555,24 @@
 /* Sinds wanneer: drie tegels, de gekozen wordt helemaal groen (mockup B, gekozen door Brent
    04-12-2026). Een balk las als één knop, rondjes en kleurbolletjes waren niet duidelijk. */
 .ds-wsnat-sinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.ds-sim .ds-wsnat-sinds button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:62px;padding:10px 6px;border:0;border-radius:14px;background:#fff;color:var(--ink);cursor:pointer;
-  box-shadow:0 0 0 1px #ece3e1,0 6px 16px -14px rgba(60,0,10,.6);transition:background .15s,box-shadow .15s,color .15s,transform .15s}
+/* Since when: the same cards as "where" above (white, a green ring and tick when chosen), each
+   with a little wall the damp climbs up — a full green block shouted louder than the question
+   (Brent 11-12-2026). */
+.ds-sim .ds-wsnat-sinds button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;padding:10px 6px 9px;border:0;border-radius:14px;background:#fff;color:var(--ink);cursor:pointer;
+  box-shadow:0 0 0 1px #ece3e1,0 6px 16px -14px rgba(60,0,10,.6);transition:box-shadow .15s,transform .15s}
 .ds-sim .ds-wsnat-sinds button:hover{transform:translateY(-1px);box-shadow:0 0 0 1px #e0d2cf,0 10px 22px -16px rgba(60,0,10,.55)}
-.ds-wsnat-sinds b{font-size:14.5px;font-weight:800;white-space:nowrap}
-.ds-wsnat-sinds small{font-size:11.5px;color:var(--mid);transition:color .15s}
-.ds-sim .ds-wsnat-sinds button.on{background:var(--ok);color:#fff;box-shadow:0 8px 18px -10px rgba(19,143,85,.8)}
-.ds-sim .ds-wsnat-sinds button.on small{color:rgba(255,255,255,.88)}
+.ds-sim .ds-wsnat-sinds button.on{box-shadow:0 0 0 2px var(--ok),0 8px 20px -14px rgba(19,143,85,.55)}
+.ds-wsnat-sinds .ds-wsnat-ico{width:38px;height:38px;margin:-2px 0 0}
+.ds-wsnat-sinds b{font-size:14px;font-weight:800;white-space:nowrap}
+.ds-wsnat-sinds small{font-size:11.5px;color:var(--mid)}
+.ds-wsnat-sinds .ds-wsrij-box{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;opacity:0;transform:scale(.6);transition:opacity .15s,transform .2s cubic-bezier(.2,1.5,.4,1)}
+.ds-wsnat-sinds button.on .ds-wsrij-box{opacity:1;transform:none;background:var(--ok)}
+.ds-wsnat-sinds button.on .ds-wsrij-box::after{content:"";width:9px;height:5px;border-left:2.2px solid #fff;border-bottom:2.2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.ds-wsnat-sinds button.on .w,.ds-wsnat-sinds button:hover .w{fill:var(--ws-w)}
+.ds-wsnat-sinds button.on .w--zacht,.ds-wsnat-sinds button:hover .w--zacht{fill:rgba(61,143,214,.5)}
+.ds-ws .ds-ws-getij{fill:none;stroke:#9a6b3a;stroke-width:1.5;stroke-linecap:round}
+.ds-ws .ds-ws-getij--oud{stroke-width:1;opacity:.55}
+.ds-ws .ds-ws-zout{fill:#fff;stroke:#b9a68f;stroke-width:.5}
 .ds-sim .ds-wsnat-sinds button:focus-visible,.ds-sim .ds-wsnat-tegel:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
 .ds-sim .ds-ws-schakel.ds-wsnat-schimmel{margin-top:2px;border-radius:14px;box-shadow:0 0 0 1px #ece3e1}
 .ds-wsnat + .ds-wsnat{margin-top:6px}

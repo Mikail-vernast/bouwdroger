@@ -10,7 +10,7 @@ import { budget3D } from "@/huis3d/3d/bestanden";
 import { muurVan } from "@/huis3d/3d/interieur/plaatsing";
 import { type Dak, type Gevel, type Vak, type Wand, WONING } from "@/huis3d/woning";
 import { FH, H, HC, T as MUUR, dakVoet } from "@/huis3d/maten";
-import { BED_TOP, type BedNat, DAK_EIND, DAK_HERSTEL, DAK_HERSTEL_DUUR, DAK_OPEN, DAK_STRAAL, afvoerStap, bedOnderGat, dakHerstel, stapNaar, dakGat, dakTijdlijn, dakVlak, landing, opDak } from "./plaatsing";
+import { BED_TOP, type BedNat, DAK_EIND, DAK_HERSTEL, DAK_HERSTEL_DUUR, DAK_OPEN, DAK_STRAAL, afvoerStap, dakHerstel, dakPlas, stapNaar, dakGat, dakTijdlijn, dakVlak, opDak } from "./plaatsing";
 import { VLAK_VERT } from "./shaders";
 import { BED_NAT_FRAG, DAK_FRAG, DAK_MUUR_FRAG, DAK_VLOER_FRAG, VAL_FRAG } from "./dakShaders";
 import { maakRegen, maakStroom } from "./deeltjes";
@@ -108,15 +108,8 @@ export default function DakEffect({ reduced, dak, droog, hersteld, muren: murenN
   */
   const meubels = huis.act === top ? huis.meubels : GEEN_MEUBELS;
   const keuze = useMemo<Doel>(() => {
-    const k = gat.kamer;
-    const bed = k ? bedOnderGat(inval, meubels, huis.hoek) : null;
-    if (bed && k) {
-      const p = landing(bed.vloer, k, huis.hoek, meubels);
-      return { val: bed.op, bodem: BED_TOP, plas: Math.hypot(p[0] - bed.vloer[0], p[1] - bed.vloer[1]) < 0.6 ? p : bed.vloer, bed };
-    }
-    const p = k ? landing(inval, k, huis.hoek, meubels) : inval;
-    const vrij: [number, number] = Math.hypot(p[0] - inval[0], p[1] - inval[1]) < 0.85 ? p : inval;
-    return { val: vrij, bodem: 0, plas: vrij, bed: null };
+    const d = dakPlas(inval, gat.kamer, meubels, huis.hoek);
+    return { ...d, bodem: d.bed ? BED_TOP : 0 };
   }, [gat, inval, meubels, huis.hoek]);
   const [vast, setVast] = useState<Doel | null>(null);
   /*

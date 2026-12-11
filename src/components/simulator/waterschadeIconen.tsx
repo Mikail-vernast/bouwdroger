@@ -145,41 +145,6 @@ export function HerstelIcoon({ staat }: { staat: Keuze["jaNeeWeet"] }) {
   );
 }
 
-/**
-  How long it has been wet (screen 4, design A 01-12-2026): a fresh drop, then a stain soaking in
-  with its tide ring and the drop going, then an old stain with rings and mould spots. Shows why
-  we ask: time is what turns water into mould.
-*/
-export function SindsIcoon({ sinds }: { sinds: Keuze["sinds"] }) {
-  if (sinds === "48u")
-    return (
-      <svg viewBox="0 0 40 40" aria-hidden="true">
-        <path {...lijn} strokeWidth={1.1} opacity={0.5} d="M5 31 H35" />
-        <path className="w" d="M20 8 C20 8 13.5 16.5 13.5 21 A6.5 6.5 0 0 0 26.5 21 C26.5 16.5 20 8 20 8 Z" />
-      </svg>
-    );
-  return (
-    <svg viewBox="0 0 40 40" aria-hidden="true">
-      <ellipse className="ds-ws-vlek" cx="20" cy="25" rx="14" ry="7" />
-      <ellipse className="ds-ws-rand" cx="20" cy="25" rx="14" ry="7" />
-      <ellipse className="ds-ws-rand" cx="20" cy="25" rx="9.5" ry="4.6" opacity={0.6} />
-      {sinds === "week" ? (
-        <path className="w" opacity={0.8} d="M20 7 C20 7 16.5 11.5 16.5 14 A3.5 3.5 0 0 0 23.5 14 C23.5 11.5 20 7 20 7 Z" />
-      ) : (
-        <>
-          <ellipse className="ds-ws-rand" cx="20" cy="25" rx="5" ry="2.4" opacity={0.4} />
-          <g className="ds-ws-schimmel">
-            <circle cx="12" cy="23" r="1.6" />
-            <circle cx="27.5" cy="27" r="1.3" />
-            <circle cx="24" cy="21.5" r="1" />
-            <circle cx="15" cy="28" r="1.1" />
-          </g>
-        </>
-      )}
-    </svg>
-  );
-}
-
 /** Mould: a few spots of growing size. */
 export function SchimmelIcoon() {
   return (
@@ -282,6 +247,30 @@ export function MeubelIcoon({ grootte }: { grootte: Keuze["grootte"] | "dubbel" 
   return (
     <svg viewBox="0 0 48 40" aria-hidden="true">
       <path {...rij} d={d[grootte]} />
+    </svg>
+  );
+}
+
+/**
+ * "Since when": the same wall each time, the damp creeping up it. Fresh: low, dark and even.
+ * A week: higher and paler, with a tide line at its edge. Longer: nearly to the top, a second
+ * ring under the edge and salt blooming on it. One look shows the three apart.
+ */
+export function SindsIcoon({ sinds }: { sinds: Keuze["sinds"] }) {
+  const top = { "48u": 26, week: 20, langer: 14 }[sinds];
+  const golf = (y: number) => `M8 ${y} C11 ${y - 2} 13 ${y + 1} 16 ${y - 1} C19 ${y - 3} 21 ${y} 24 ${y - 2} C27 ${y - 4} 29 ${y - 1} 32 ${y - 3}`;
+  return (
+    <svg viewBox="6 5 28 30" aria-hidden="true">
+      <path className={sinds === "48u" ? "w" : "w w--zacht"} d={`${golf(top)} V33 H8 Z`} />
+      {sinds !== "48u" && <path className="ds-ws-getij" d={golf(top)} />}
+      {sinds === "langer" && (
+        <>
+          <path className="ds-ws-getij ds-ws-getij--oud" d={golf(top + 6)} />
+          {[[11, 15.5], [15, 14.2], [20, 13.4], [26, 12.2], [29.5, 12]].map(([x, y]) => <circle key={x} className="ds-ws-zout" cx={x} cy={y + 1.6} r="0.9" />)}
+        </>
+      )}
+      <rect {...lijn} x="8" y="7" width="24" height="26" rx="1.5" />
+      <path {...lijn} strokeWidth={1.1} opacity={0.35} d="M8 33 H32" />
     </svg>
   );
 }

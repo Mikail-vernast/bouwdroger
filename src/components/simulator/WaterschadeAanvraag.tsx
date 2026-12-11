@@ -27,7 +27,7 @@ function metM2(p: Antwoorden, kamers: number | null, m2: number, gezet: boolean)
 const lijstMet = (namen: string[], en: string) => (namen.length < 2 ? namen.join("") : `${namen.slice(0, -1).join(", ")} ${en} ${namen[namen.length - 1]}`);
 import { berichtVoorPortaal } from "./waterschadeBericht";
 import { kanOp, naarPos, passend, vanPos } from "./waterschadeScene";
-import { HerstelIcoon, HoeveelIcoon, NatIcoon, PlekIcoon, SchimmelIcoon, WaterStaatIcoon } from "./waterschadeIconen";
+import { HerstelIcoon, HoeveelIcoon, NatIcoon, PlekIcoon, SchimmelIcoon, SindsIcoon, WaterStaatIcoon } from "./waterschadeIconen";
 
 /**
  * De aanvraag bij waterschade, in het paneel van de droogsimulator.
@@ -110,6 +110,9 @@ interface Props {
   onFilmOpnieuw?: () => void;
 }
 
+/** What a flood wets, without asking: the floor, and the walls up to where the water stood. */
+const VLOED_NAT: Keuze["nat"][] = ["vloer", "muren"];
+
 export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onScherm, droogplan, onFilmOpnieuw }: Props) {
   const t = useCopy(COPY);
   const taal = useTaal();
@@ -151,6 +154,17 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
     if (a.plekken.length === 1 && a.plekken[0] === "zolder") return;
     setA((p) => (p.omvang !== null ? p : metM2(p, 1, p.m2Gezet && p.m2 !== null ? p.m2 : schatM2(1), p.m2Gezet && p.m2 !== null)));
   }, [scherm, a.omvang, a.plekken]);
+
+  /*
+    A flood: there is nothing to ask about what is wet — the water stood in the room, so the floor
+    and the foot of the walls are (Brent 11-12-2026: "only ask since when"). Filled in here, so the
+    3D, the devices and the message get it; cleared again when the visitor picks another cause.
+  */
+  useEffect(() => {
+    if (a.oorzaak === "overstroming") setA((p) => (p.nat.join() === VLOED_NAT.join() ? p : { ...p, nat: [...VLOED_NAT] }));
+    else setA((p) => (p.nat.join() === VLOED_NAT.join() ? { ...p, nat: [] } : p));
+  }, [a.oorzaak]);
+  const vloed = a.oorzaak === "overstroming";
 
   const zet = <K extends keyof Antwoorden>(k: K, v: Antwoorden[K]) => setA((p) => ({ ...p, [k]: v }));
   const wissel = <K extends "plekken" | "nat">(k: K, v: Antwoorden[K][number]) =>
@@ -523,15 +537,17 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
             {/* Design A (Brent 01-12-2026): two clear questions, each its own card with a heading;
                 tiles that say what they mean; "since when" as pictures of what time does. */}
             <div className="ds-wsrij-kop">
-              <h2>{t.natVraag}</h2>
+              <h2>{vloed ? t.sindsVraag : t.natVraag}</h2>
               <p>{t.natLead}</p>
             </div>
             {/*
               Cleaner (Brent 04-12-2026): no grey cards. Each question is a small heading on the
               white with its choices under it, in the style of the storey rows: white tiles with a
               hairline and a box top right for "where" (more than one), and three plain text
-              buttons for "since when" — the pictures there added nothing.
+              buttons for "since when". Since 11-12-2026 those are cards again, each with a little
+              wall the damp climbs up: the plain buttons, one filled green, looked unfinished.
             */}
+            {!vloed && (
             <section className="ds-wsnat">
               <div className="ds-wsnat-kop"><b>{t.natWaar}</b><span>{t.meerdere}</span></div>
               <div className="ds-wsnat-raster" role="group" aria-label={t.natWaar}>
@@ -544,13 +560,16 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
                 ))}
               </div>
             </section>
+            )}
             <section className="ds-wsnat">
-              <div className="ds-wsnat-kop"><b>{t.sindsVraag}</b></div>
+              {!vloed && <div className="ds-wsnat-kop"><b>{t.sindsVraag}</b></div>}
               <div className="ds-wsnat-sinds" role="radiogroup" aria-label={t.sindsVraag}>
                 {(Object.keys(t.sindsOpties) as Keuze["sinds"][]).map((k) => (
                   <button key={k} type="button" role="radio" aria-checked={a.sinds === k} className={a.sinds === k ? "on" : undefined} onClick={() => zet("sinds", k)}>
+                    <span className="ds-wsnat-ico"><SindsIcoon sinds={k} /></span>
                     <b>{t.sindsOpties[k]}</b>
                     <small>{t.sindsSub[k]}</small>
+                    <i className="ds-wsrij-box" aria-hidden="true" />
                   </button>
                 ))}
               </div>

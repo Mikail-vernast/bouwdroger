@@ -495,6 +495,23 @@ export function landing(p: [number, number], k: Kamer, hoek: Hoekzicht, meubels:
 }
 
 /**
+ * Where a roof leak's water ends up on the floor (DakEffect), from the point right under the hole:
+ * on a bed there, the puddle in front of its edge; otherwise the nearest free floor, as long as
+ * that is close (else straight down). The wet floor (NatSchade) spreads from this same spot, or
+ * the stain lay beside the stream (Brent 11-12-2026).
+ */
+export function dakPlas(inval: [number, number], k: Kamer | null, meubels: Meubel[], hoek: Hoekzicht): { val: [number, number]; plas: [number, number]; bed: BedNat | null } {
+  const bed = k ? bedOnderGat(inval, meubels, hoek) : null;
+  if (bed && k) {
+    const p = landing(bed.vloer, k, hoek, meubels);
+    return { val: bed.op, plas: Math.hypot(p[0] - bed.vloer[0], p[1] - bed.vloer[1]) < 0.6 ? p : bed.vloer, bed };
+  }
+  const p = k ? landing(inval, k, hoek, meubels) : inval;
+  const vrij: [number, number] = Math.hypot(p[0] - inval[0], p[1] - inval[1]) < 0.85 ? p : inval;
+  return { val: vrij, plas: vrij, bed: null };
+}
+
+/**
  * The floor of room `k` the camera can see from corner `hoek`. The two walls nearest the camera
  * are cut at HC = 1,1 m, and from the iso camera (1, 1, 1) a height counts twice as much on
  * screen as a depth: such a wall hides the floor up to 2 × 1,1 m behind it. A room too small
