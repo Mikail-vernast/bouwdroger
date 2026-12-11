@@ -1049,9 +1049,10 @@ function Scene(props: SceneProps) {
   const omgevingRef = useRef<Group>(null);
   // The opened cellar's pit in the street's ground (straat.tsx: gaten).
   const gevraagdW = props.kelderMaat?.w, gevraagdL = props.kelderMaat?.l, gevraagdH = props.kelderMaat?.h;
+  const gevraagdKamers = props.kelderMaat?.kamers, gevraagdRaam = props.kelderMaat?.raam;
   const kelderMaat = useMemo(() => (props.kelder && gevraagdW !== undefined && gevraagdL !== undefined
-    ? kelderMaatIn(w, l, { w: gevraagdW, l: gevraagdL, h: gevraagdH ?? H }) : undefined),
-  [props.kelder, gevraagdW, gevraagdL, gevraagdH, w, l]);
+    ? kelderMaatIn(w, l, { w: gevraagdW, l: gevraagdL, h: gevraagdH ?? H, kamers: gevraagdKamers, raam: gevraagdRaam }) : undefined),
+  [props.kelder, gevraagdW, gevraagdL, gevraagdH, gevraagdKamers, gevraagdRaam, w, l]);
   const gaten = useMemo(() => (props.kelder && act === KELDER ? kelderGaten(trappen, w, l, hoek, kelderMaat) : null), [props.kelder, act, trappen, w, l, hoek, kelderMaat]);
   // Only a house that turns (the damp simulator passes `hoek`) ever shows the live street: its
   // grass loads in the background, never in the drying simulator, which looks from one corner.

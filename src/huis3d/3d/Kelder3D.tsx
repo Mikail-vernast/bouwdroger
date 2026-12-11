@@ -2,7 +2,7 @@ import { useEffect, useMemo } from "react";
 import { useFrame, useLoader } from "@react-three/fiber";
 import { MeshStandardMaterial, RepeatWrapping, SRGBColorSpace, type Texture, TextureLoader } from "three";
 import { FH, SLAB, T } from "../maten";
-import { KELDER, KOKER, kelderRaam, kelderTrap, trapRun, treden, type KelderMaat, type KelderTrap } from "../kelder";
+import { KELDER, KOKER, kelderBinnenmuren, kelderRaam, kelderTrap, trapRun, treden, type KelderBinnenmuur, type KelderMaat, type KelderTrap } from "../kelder";
 import type { Hoek } from "../types";
 import type { Raam, Trap } from "../woning";
 import { KELDER_TEXTUUR, TEXTUUR } from "./bestanden";
@@ -46,7 +46,7 @@ function tegel(t: Texture, pw: number, ph: number): Texture {
   return c;
 }
 
-function bouwKelder(W: number, L: number, hoek: Hoek, trap: KelderTrap, raam: Raam, maat?: KelderMaat) {
+function bouwKelder(W: number, L: number, hoek: Hoek, trap: KelderTrap, raam: Raam | null, maat?: KelderMaat) {
   const B = new Bouwer();
   // The floor: one storey down, or as far down as a cellar of its own height.
   const yf = maat ? -maat.h : KELDER * FH + SLAB, yb = yf - SLAB;
@@ -68,10 +68,12 @@ function bouwKelder(W: number, L: number, hoek: Hoek, trap: KelderTrap, raam: Ra
     if (l < L - 1e-3) B.blok("grond", -T, w + T, yb, 0, l + T, L + T, { boven: "aarde" });
   }
   // Window and light well (in the back wall): the soil behind it leaves room for the well.
-  const ry0 = yf + raam.onder, ry1 = yf + raam.boven;
-  const kok = { a0: raam.van - 0.12, a1: raam.tot + 0.12, b0: -T - KOKER, b1: -T };
-  const kb = ry0 - 0.15;
-  if (voorNabij) {
+  // A cellar without a window (KelderMaat.raam false) has neither: the soil runs up to the wall.
+  if (voorNabij && !raam) B.blok("grond", ga, gb, yb, 0, z0, -T, { boven: "gras" });
+  else if (voorNabij && raam) {
+    const ry0 = yf + raam.onder;
+    const kok = { a0: raam.van - 0.12, a1: raam.tot + 0.12, b0: -T - KOKER, b1: -T };
+    const kb = ry0 - 0.15;
     B.blok("grond", ga, gb, yb, kb, z0, -T);
     for (const r of muurMinGaten(ga, gb, z0, -T, [kok])) B.blok("grond", r.a0, r.a1, kb, 0, r.b0, r.b1, { boven: "gras" });
     // The well: concrete walls up to just above the grass, gravel at the bottom, a grate on top.
@@ -93,7 +95,7 @@ function bouwKelder(W: number, L: number, hoek: Hoek, trap: KelderTrap, raam: Ra
   const kop = (_ver: boolean) => ({ boven: "rand" });
   for (const [ver, za, zb] of [[achterVer, -T, 0], [voorVer, l, l + T]] as const) {
     const xa = !ver && linksVer ? 0 : -T, xb = !ver && rechtsVer ? w : w + T;
-    const gat = za < 0 ? [{ a0: raam.van, a1: raam.tot, b0: ry0, b1: ry1 }] : [];
+    const gat = za < 0 && raam ? [{ a0: raam.van, a1: raam.tot, b0: yf + raam.onder, b1: yf + raam.boven }] : [];
     for (const r of muurMinGaten(xa, xb, yf, top(ver), gat)) {
       // Under the window its sill, in light concrete.
       const opt = r.b1 < top(ver) - 1e-4 ? { boven: "rand" } : kop(ver);
@@ -101,7 +103,8 @@ function bouwKelder(W: number, L: number, hoek: Hoek, trap: KelderTrap, raam: Ra
     }
   }
   // The window: a white frame with a mullion and glass, set in the outer half of the wall.
-  if (achterVer) {
+  if (achterVer && raam) {
+    const ry0 = yf + raam.onder, ry1 = yf + raam.boven;
     const f = 0.05, n0 = -0.15, n1 = -0.09;
     B.blok("glas", raam.van, raam.tot, ry0, ry1, n0 + 0.02, n0 + 0.03);
     B.blok("kader", raam.van, raam.van + f, ry0, ry1, n0, n1);
@@ -114,6 +117,15 @@ function bouwKelder(W: number, L: number, hoek: Hoek, trap: KelderTrap, raam: Ra
   for (const [ver, xa, xb] of [[linksVer, -T, 0], [rechtsVer, w, w + T]] as const) {
     const za = ver && !achterVer ? -T : 0, zb = ver && !voorVer ? l + T : l;
     B.blok("baksteen", xa, xb, yf, top(ver), za, zb, kop(ver));
+  }
+  // Partitions (KelderMaat.kamers): brick from the back wall to the front one, up to the ground
+  // with the same light concrete head, a door near the front (with a lintel in a tall cellar).
+  const binnen = maat ? kelderBinnenmuren(maat, trap) : [];
+  for (const bm of binnen) {
+    const deur = { a0: bm.deur.z0, a1: bm.deur.z1, b0: yf, b1: bm.deur.boven === null ? 0 : yf + bm.deur.boven };
+    for (const r of muurMinGaten(0, l, yf, 0, [deur])) {
+      B.blok("baksteen", bm.x - bm.d / 2, bm.x + bm.d / 2, r.b0, r.b1, r.a0, r.a1, { boven: "rand" });
+    }
   }
 
   // The stair: concrete steps on a sloping slab (open underneath, as a cast stair is), against
@@ -179,7 +191,7 @@ function bouwKelder(W: number, L: number, hoek: Hoek, trap: KelderTrap, raam: Ra
     blokA("leuning", aOp(d) - 0.012, aOp(d) + 0.012, y - 0.03, y, Math.min(cW, c0 + 0.001), Math.max(cW, c0 + 0.001));
   }
 
-  inrichten(B, w, l, hoek, trap, raam, yf, Boolean(maat));
+  inrichten(B, w, l, hoek, trap, raam, yf, Boolean(maat), binnen);
   return B.bouw();
 }
 
@@ -291,7 +303,8 @@ const STUKKEN_MAAT = [KETEL, REK, WERKBANK, WAS, DIEPVRIES, WIJNREK, REK, DOZEN]
  * the cut would slice them), clear of the stair and its foot, and out of the far corners,
  * where the mould shows. Each piece takes the free spot nearest the middle of its wall.
  */
-function plaatsStukken(w: number, l: number, hoek: Hoek, trap: KelderTrap, raam: Raam, meer = false, h = Infinity) {
+function plaatsStukken(w: number, l: number, hoek: Hoek, trap: KelderTrap, raam: Raam | null, meer = false, h = Infinity,
+  binnen: readonly KelderBinnenmuur[] = []) {
   const voorNabij = hoek.kant === "voor", rechtsNabij = hoek.zij === "rechts";
   const muren: Muur[] = [
     { as: "x", vast: 0, binnen: 1, lengte: w, ver: voorNabij },
@@ -309,9 +322,14 @@ function plaatsStukken(w: number, l: number, hoek: Hoek, trap: KelderTrap, raam:
   const voet = trap.as === "x"
     ? (trap.richting > 0 ? { x0: trap.x - 1, x1: trap.x, z0: trap.z, z1: trap.z + trap.l } : { x0: trap.x + trap.w, x1: trap.x + trap.w + 1, z0: trap.z, z1: trap.z + trap.l })
     : (trap.richting > 0 ? { x0: trap.x, x1: trap.x + trap.w, z0: trap.z - 1, z1: trap.z } : { x0: trap.x, x1: trap.x + trap.w, z0: trap.z + trap.l, z1: trap.z + trap.l + 1 });
-  const bezet: Rechthoek[] = [{ x0: trap.x - 0.25, x1: trap.x + trap.w + 0.25, z0: trap.z - 0.25, z1: trap.z + trap.l + 0.25 }, voet,
-    // The window stays free: nothing tall in front of it, and the flood pours in there.
-    { x0: raam.van - 0.25, x1: raam.tot + 0.25, z0: -1, z1: 0.9 }];
+  const bezet: Rechthoek[] = [{ x0: trap.x - 0.25, x1: trap.x + trap.w + 0.25, z0: trap.z - 0.25, z1: trap.z + trap.l + 0.25 }, voet];
+  // The window stays free: nothing tall in front of it, and the flood pours in there.
+  if (raam) bezet.push({ x0: raam.van - 0.25, x1: raam.tot + 0.25, z0: -1, z1: 0.9 });
+  // The partitions, and room to walk through each door on both sides.
+  for (const bm of binnen) {
+    bezet.push({ x0: bm.x - bm.d / 2 - 0.1, x1: bm.x + bm.d / 2 + 0.1, z0: -1, z1: l + 1 });
+    bezet.push({ x0: bm.x - bm.d / 2 - 0.8, x1: bm.x + bm.d / 2 + 0.8, z0: bm.deur.z0, z1: bm.deur.z1 });
+  }
   const gekozen: { stuk: Stuk; m: Muur; u: number; vak: Rechthoek }[] = [];
   // What stands taller than the cellar stays out: nothing sticks up out of the ground.
   for (const stuk of (meer ? STUKKEN_MAAT : STUKKEN).filter((st) => st.hoog < h - 0.1)) {
@@ -342,11 +360,13 @@ function plaatsStukken(w: number, l: number, hoek: Hoek, trap: KelderTrap, raam:
  */
 export function kelderBezet(w: number, l: number, hoek: Hoek, trappen: readonly Trap[], maat?: KelderMaat): { vak: Rechthoek }[] {
   const trap = kelderTrap(trappen, w, maat);
-  return plaatsStukken(maat?.w ?? w, maat?.l ?? l, hoek, trap, kelderRaam(trappen, w, maat), Boolean(maat), maat?.h).gekozen.map((g) => ({ vak: g.vak }));
+  const binnen = maat ? kelderBinnenmuren(maat, trap) : [];
+  return plaatsStukken(maat?.w ?? w, maat?.l ?? l, hoek, trap, kelderRaam(trappen, w, maat), Boolean(maat), maat?.h, binnen).gekozen.map((g) => ({ vak: g.vak }));
 }
 
-function inrichten(B: Bouwer, w: number, l: number, hoek: Hoek, trap: KelderTrap, raam: Raam, yf: number, meer: boolean) {
-  const { gekozen, plek, vak } = plaatsStukken(w, l, hoek, trap, raam, meer, -yf);
+function inrichten(B: Bouwer, w: number, l: number, hoek: Hoek, trap: KelderTrap, raam: Raam | null, yf: number, meer: boolean,
+  binnen: readonly KelderBinnenmuur[]) {
+  const { gekozen, plek, vak } = plaatsStukken(w, l, hoek, trap, raam, meer, -yf, binnen);
   const rnd = toeval(7);
   for (const { stuk, m, u } of gekozen) {
     const blok = (mat: string, u0: number, u1: number, n0: number, n1: number, y0: number, y1: number) => {
@@ -429,8 +449,10 @@ export default function Kelder3D({ w, l, hoek, trappen, straat, maat }: Props) {
     if (Math.abs(g.opacity - o) > 0.001) { g.opacity = o; g.depthWrite = o > 0.5; }
   });
 
-  const mw = maat?.w, ml = maat?.l, mh = maat?.h;
-  const m = useMemo(() => (mw !== undefined && ml !== undefined && mh !== undefined ? { w: mw, l: ml, h: mh } : undefined), [mw, ml, mh]);
+  const mw = maat?.w, ml = maat?.l, mh = maat?.h, mk = maat?.kamers, mr = maat?.raam;
+  const m = useMemo<KelderMaat | undefined>(() => (mw !== undefined && ml !== undefined && mh !== undefined
+    ? { w: mw, l: ml, h: mh, ...(mk !== undefined && { kamers: mk }), ...(mr !== undefined && { raam: mr }) } : undefined),
+  [mw, ml, mh, mk, mr]);
   const trap = useMemo(() => kelderTrap(trappen, w, m), [trappen, w, m]);
   const raam = useMemo(() => kelderRaam(trappen, w, m), [trappen, w, m]);
   const geos = useMemo(() => bouwKelder(w, l, hoek, trap, raam, m), [w, l, hoek, trap, raam, m]);

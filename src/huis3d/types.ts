@@ -83,7 +83,8 @@ export interface IsoHouseProps {
    * The cellar's own size (kelder.ts: KelderMaat), in the back left corner of the footprint, the
    * rest bare soil: the house keeps its size. Its stair then comes down the left wall
    * towards the front; `h` its clear height (the floor rises, the top stays at the ground).
-   * Left out, the cellar is the whole footprint.
+   * Left out, the cellar is the whole footprint. `kamers` (1..4, default 1) splits it with brick
+   * partitions (kelderBinnenmuren); `raam: false` leaves out its window and light well.
    */
-  kelderMaat?: { w: number; l: number; h?: number };
+  kelderMaat?: { w: number; l: number; h?: number; kamers?: number; raam?: boolean };
 }

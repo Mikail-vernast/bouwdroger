@@ -29,6 +29,13 @@ export interface KelderMaat {
   w: number; l: number;
   /** Clear height, floor to ground: the floor rises in a lower cellar, the top stays at the ground. */
   h: number;
+  /**
+   * How many rooms, 1..4 (left out: 1, one open cellar). From 2 on, brick partitions run from
+   * the back wall to the front one, each with a door near the front (kelderBinnenmuren).
+   */
+  kamers?: number;
+  /** Whether the cellar has its window in the back wall (left out: true). False: no window, no light well. */
+  raam?: boolean;
 }
 
 /** The smallest cellar with a side stair: the stair, its foot, and a metre and a half beside it. */
@@ -45,11 +52,62 @@ export const KELDER_MIN_L = ZIJ_RUN.min + ZIJ_RUN.voet;
 
 /** The asked size, kept inside the footprint and big enough for the stair. */
 export function kelderMaatIn(w: number, l: number, gevraagd: KelderMaat): KelderMaat {
+  const kamers = gevraagd.kamers;
   return {
     w: Math.min(w, Math.max(MIN_B, gevraagd.w)),
     l: Math.min(l, Math.max(KELDER_MIN_L, gevraagd.l)),
     h: Math.min(HOOGTE.max, Math.max(HOOGTE.min, gevraagd.h)),
+    // Only when asked, so a cellar without them stays exactly the object it was.
+    ...(kamers !== undefined && { kamers: Number.isFinite(kamers) ? Math.min(KAMERS_MAX, Math.max(1, Math.round(kamers))) : 1 }),
+    ...(gevraagd.raam !== undefined && { raam: gevraagd.raam }),
   };
+}
+
+/** At most this many rooms in a cellar of its own size. */
+export const KAMERS_MAX = 4;
+/** A partition: its thickness, the narrowest room it may leave, and its door. */
+export const BINNENMUUR_D = 0.14;
+const KAMER_MIN = 1.4;
+/** Clear room beside the side stair before the first partition. */
+const TRAP_VRIJ = 0.7;
+const DEUR = { b: 0.9, voor: 0.5, eind: 0.4, latei: 2.0, latei_vanaf: 2.15 } as const;
+
+/**
+ * A partition in a cellar of its own size: a brick wall across the whole length (z 0..l, back
+ * wall to front wall), centred on `x`, `d` thick. `deur` is its opening: z0..z1 along the wall,
+ * and `boven` the underside of the lintel over it, in metres above the floor, or null when the
+ * opening runs up to the top of the wall (a low cellar).
+ */
+export interface KelderBinnenmuur {
+  x: number;
+  d: number;
+  deur: { z0: number; z1: number; boven: number | null };
+}
+
+/**
+ * The partitions of a cellar of `maat.kamers` rooms (none for one room), left to right. The
+ * first room keeps the side stair clear (its partition stands at least TRAP_VRIJ beyond the
+ * stair), every room keeps at least KAMER_MIN clear; when the width cannot hold all the rooms
+ * asked, it gets as many as fit. Pure: the damp layer puts its coating on these same faces.
+ */
+export function kelderBinnenmuren(maat: KelderMaat, trap: KelderTrap): KelderBinnenmuur[] {
+  const { w, l, h } = maat;
+  const d = BINNENMUUR_D;
+  const start = Math.max(trap.x + trap.w + TRAP_VRIJ, KAMER_MIN + d / 2);
+  const z1 = Math.min(l - DEUR.voor, l - DEUR.eind);
+  const z0 = Math.max(DEUR.eind, z1 - DEUR.b);
+  const deur = { z0, z1: Math.max(z0, z1), boven: h > DEUR.latei_vanaf ? DEUR.latei : null };
+  for (let n = Math.min(KAMERS_MAX, Math.max(1, Math.round(maat.kamers ?? 1))); n >= 2; n--) {
+    // Even rooms, unless the first would crowd the stair: then it takes what the stair needs
+    // and the others share the rest.
+    const xs = w / n >= start
+      ? Array.from({ length: n - 1 }, (_, i) => (w * (i + 1)) / n)
+      : Array.from({ length: n - 1 }, (_, i) => start + ((w - start) * i) / (n - 1));
+    const randen = [0, ...xs, w];
+    const vrij = randen.slice(1).map((b, i) => b - randen[i] - (i === 0 || i === n - 1 ? d / 2 : d));
+    if (Math.min(...vrij) >= KAMER_MIN - 1e-6) return xs.map((x) => ({ x, d, deur: { ...deur } }));
+  }
+  return [];
 }
 
 /**
@@ -90,8 +148,14 @@ export const KELDERRAAM = { onder: H - 0.6, boven: H - 0.15 } as const;
 /**
  * The cellar window, in the back wall on the widest stretch the stair leaves free, so the
  * stair never runs up in front of it. A light well outside brings the daylight down to it.
+ * Null when the cellar of its own size has none (`maat.raam === false`): then there is no hole
+ * in the back wall, no light well, and nothing to keep clear in front of it. Without a `maat`
+ * there is always a window, so that overload stays a plain Raam.
  */
-export function kelderRaam(trappen: readonly Trap[], w: number, maat?: KelderMaat): Raam {
+export function kelderRaam(trappen: readonly Trap[], w: number): Raam;
+export function kelderRaam(trappen: readonly Trap[], w: number, maat: KelderMaat | undefined): Raam | null;
+export function kelderRaam(trappen: readonly Trap[], w: number, maat?: KelderMaat): Raam | null {
+  if (maat?.raam === false) return null;
   const t = kelderTrap(trappen, w, maat);
   const bw = maat?.w ?? w;
   // A stair more than a metre from the back wall leaves the whole wall free.
@@ -128,5 +192,6 @@ export function kelderGaten(trappen: readonly Trap[], w: number, l: number, hoek
   const put: Vak = { x0: -T, x1: w + T, z0: -T, z1: l + T };
   if (!voorNabij) return [put];
   const r = kelderRaam(trappen, w, maat);
+  if (!r) return [put];
   return [put, { x0: r.van - 0.12, x1: r.tot + 0.12, z0: -T - KOKER, z1: -T }];
 }
