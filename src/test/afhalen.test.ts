@@ -39,12 +39,20 @@ describe("huurperiodes", () => {
   });
 
   test("de oude periodes uit een bewaarde link landen op de dichtstbijzijnde", () => {
-    // 3 dagen bestaat niet meer, een maand werd vier weken, twee maanden acht.
-    expect(normalizeDays(3)).toBe(7);
-    expect(normalizeDays(30)).toBe(28);
+    // Twee maanden werd acht weken: 60 ligt boven het plafond en moet daarop
+    // landen, niet op een stille week. 30 dagen mag nu gewoon 30 dagen zijn.
     expect(normalizeDays(60)).toBe(56);
-    // Onzin koopt geen acht weken.
-    expect(normalizeDays(999)).toBe(7);
+    expect(normalizeDays(30)).toBe(30);
+  });
+
+  test("een vrij aantal dagen blijft staan, binnen één tot acht weken", () => {
+    // Sinds 11-12-2026 kiest de klant de einddatum vrij; 3 of 23 dagen mag.
+    expect(normalizeDays(3)).toBe(3);
+    expect(normalizeDays(23)).toBe(23);
+    // De grenzen blijven hard: dit is de allowlist tussen browser en prijs.
+    expect(normalizeDays(0)).toBe(1);
+    expect(normalizeDays(-5)).toBe(1);
+    expect(normalizeDays(999)).toBe(56);
     expect(normalizeDays("zeven")).toBe(7);
   });
 });
@@ -314,8 +322,12 @@ describe("afhaalOrder, de server bepaalt het bedrag", () => {
     expect(order).not.toHaveProperty("total_price");
   });
 
-  test("weigert een huurperiode die niet bestaat", () => {
-    expect(afhaalOrder({ ...base, days: 999 }).days).toBe(7);
+  test("kapt een huurperiode buiten de grenzen af", () => {
+    // Vrij te kiezen, maar niet buiten één tot acht weken: 999 dagen is geen
+    // reservatie maar een toestel dat uit de vloot verdwijnt.
+    expect(afhaalOrder({ ...base, days: 999 }).days).toBe(56);
+    expect(afhaalOrder({ ...base, days: 0 }).days).toBe(1);
+    expect(afhaalOrder({ ...base, days: 23 }).days).toBe(23);
   });
 
   test("weigert vandaag: een afhaling vraagt 24 uur voorbereiding", () => {

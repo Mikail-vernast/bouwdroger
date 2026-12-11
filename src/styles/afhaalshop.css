@@ -77,8 +77,10 @@
   Geldt ook voor de balk onderaan op gsm.
 */
 .as .mini .btn.full:not([disabled]),
+.as .ovz .btn.full:not([disabled]),
 .as .bar .btn { background: var(--ok); color: #fff; }
 .as .mini .btn.full:not([disabled]):hover,
+.as .ovz .btn.full:not([disabled]):hover,
 .as .bar .btn:hover { background: var(--ok-d); color: #fff; }
 .as .lnk { background: none; border: 0; padding: 0; color: var(--red); font-weight: 600; cursor: pointer; font-size: inherit; }
 .as .lnk:hover { color: var(--red-d); text-decoration: underline; }
@@ -343,6 +345,9 @@
 .as .row b { font-weight: 700; text-align: right; }
 .as .row.ok b { color: var(--ok); }
 .as .ovz .tot { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+/* Lucht tussen het totaal en de knop: die stond er met 8px tegenaan en las
+   als een onderdeel van het bedrag. */
+.as .ovz .tot + .btn.full { margin-top: 18px; }
 .as .ovz .tot span { font-weight: 700; }
 .as .ovz .tot b { font-size: 24px; font-weight: 800; }
 .as .save {
@@ -557,7 +562,12 @@
 .as .ag-dag.reeks { background: #f3eded; }
 .as .ag-dag.retour { font-weight: 700; box-shadow: inset 0 0 0 1px var(--line-2); border-radius: 8px; }
 .as .ag-dag.retour.reeks { border-radius: 0; box-shadow: none; }
-.as .ag-dag.start, .as .ag-dag.eind { background: var(--red); color: #fff; font-weight: 800; border-radius: 8px; box-shadow: none; }
+/* Groen, niet rood: de gekozen dagen zijn een bevestiging, geen waarschuwing,
+   en het is dezelfde groene draad als "Toevoegen" en "Naar winkelwagen". */
+.as .ag-dag.start, .as .ag-dag.eind { background: var(--ok); color: #fff; font-weight: 800; border-radius: 8px; box-shadow: none; }
+/* De reeks ertussen stond in een rozige tint die bij het rood hoorde. */
+.as .ag-dag.reeks { background: #e9f5ee; }
+.as .ag-dag:hover:not(:disabled) { background: #d8ecdf; border-radius: 8px; }
 .as .ag-voet { display: flex; align-items: center; gap: 16px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; }
 .as .ag-voet > span { flex: 1; color: var(--txt-mid); }
 .as .ag-wis { background: none; border: 0; color: var(--red); font: inherit; font-size: 14px; cursor: pointer; }

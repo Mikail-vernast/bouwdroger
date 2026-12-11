@@ -42,17 +42,17 @@ const wagen = () =>
 
 beforeEach(verseOpslag);
 
-/** Open het datumvenster bij "Terugbrengdatum"; ligt de dag verder dan twee maanden, blader door. */
-function zoekTerugbrengdag(periode: RegExp): HTMLElement {
-  if (!screen.queryByRole("dialog", { name: /huurperiode/i })) fireEvent.click(screen.getByRole("button", { name: /terugbrengdatum/i }));
+/** Open het datumvenster bij "Einddatum"; ligt de dag verder dan twee maanden, blader door. */
+function zoekEinddag(periode: RegExp): HTMLElement {
+  if (!screen.queryByRole("dialog", { name: /huurperiode/i })) fireEvent.click(screen.getByRole("button", { name: /einddatum/i }));
   for (let i = 0; i < 3; i++) {
     const knop = screen
-      .queryAllByRole("button", { name: /^terugbrengen op/i })
+      .queryAllByRole("button", { name: /^einddatum /i })
       .find((b) => periode.test(b.getAttribute("aria-label") ?? ""));
     if (knop) return knop;
     fireEvent.click(screen.getByRole("button", { name: "Volgende maand" }));
   }
-  throw new Error(`geen terugbrengdag voor ${periode}`);
+  throw new Error(`geen einddag voor ${periode}`);
 }
 
 /*
@@ -106,22 +106,22 @@ describe("de winkelwagen", () => {
     toon("/verhuur/machines?d=ttk170%3A1&days=14");
     fireEvent.click(screen.getAllByRole("link", { name: /naar winkelwagen/i })[0]);
     const net = pickupSummary(parseSelection("ttk170:1"), 14).net;
-    expect(screen.getAllByText(euro(pickupTotals(net, "afhaling").gross)).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(euro(pickupTotals(net, "afhaling").net)).length).toBeGreaterThan(0);
   });
 
   it("past de huurperiode aan", () => {
     toon("/verhuur/machines?d=ttk170%3A1&days=14");
     fireEvent.click(screen.getAllByRole("link", { name: /naar winkelwagen/i })[0]);
-    // De periode kiest men met de terugbrengdag in de agenda.
-    fireEvent.click(zoekTerugbrengdag(/4 weken/i));
+    // De periode kiest men met de einddag in de agenda.
+    fireEvent.click(zoekEinddag(/4 weken/i));
     expect(wagen().days).toBe(28);
   });
 
-  it("past het totaal aan wanneer een andere terugbrengdag gekozen wordt", () => {
+  it("past het totaal aan wanneer een andere einddag gekozen wordt", () => {
     toon("/verhuur/machines?d=ttk170%3A1&days=14");
     fireEvent.click(screen.getAllByRole("link", { name: /naar winkelwagen/i })[0]);
-    fireEvent.click(zoekTerugbrengdag(/3 weken/i));
-    const prijs = pickupTotals(pickupSummary(parseSelection("ttk170:1"), 21).net, "afhaling").gross;
+    fireEvent.click(zoekEinddag(/3 weken/i));
+    const prijs = pickupTotals(pickupSummary(parseSelection("ttk170:1"), 21).net, "afhaling").net;
     expect(screen.getAllByText(euro(prijs)).length).toBeGreaterThan(0);
   });
 
@@ -160,7 +160,6 @@ describe("afhalen of leveren", () => {
     expect(screen.queryByRole("heading", { name: /afhalen of leveren/i })).toBeNull();
     const verder = screen.getByRole("button", { name: /verder boeken/i }) as HTMLButtonElement;
     expect(verder.disabled).toBe(false);
-    expect(screen.getByRole("link", { name: /verder winkelen/i })).toBeTruthy();
   });
 
   it("begint de funnel met afhalen of leveren, zonder menu en footer", () => {

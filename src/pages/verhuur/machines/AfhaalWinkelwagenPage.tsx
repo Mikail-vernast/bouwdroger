@@ -10,7 +10,6 @@ import { AFHAAL, euro, inclBtw } from "@/components/afhalen/afhaal";
 import { PICKUP_PERIODS } from "@/data/afhalen";
 import { SEO } from "@/data/seo";
 import { earliestPickupDate, langhuurKorting, parseSelection, pickupSummary, pickupTotals } from "@/lib/afhalen";
-import { ONLINE_DISCOUNT } from "@/lib/booking";
 import { isValidEmail, maskEmail } from "@/lib/inputMask";
 import { useAfhaalWagen, wagenSelectie } from "@/hooks/useAfhaalWagen";
 import { useKlant } from "@/i18n/useTaal";
@@ -46,9 +45,10 @@ const AfhaalWinkelwagenPage = () => {
   );
   /*
     "Totale huurprijs" is het bedrag zonder online korting: wat de klant betaalt
-    als hij de rest bij de afhaling afrekent. Het verschil met online betalen
-    staat eronder als voordeel — beide uit `pickupTotals`, dezelfde functie die
-    `api/afhaal-checkout.ts` gebruikt.
+    als hij de rest bij de afhaling afrekent. Uit `pickupTotals`, dezelfde
+    functie die `api/afhaal-checkout.ts` gebruikt. Het voordeel van online
+    betalen stond hier als tweede bedrag; dat hoort bij de betaalstap in de
+    funnel, niet bij een overzicht van de huur.
   */
   /*
     De winkelwagen is om te verkopen: toestellen, periode en huurprijs. Afhalen
@@ -57,8 +57,6 @@ const AfhaalWinkelwagenPage = () => {
   */
   const excl = useKlant() === "bedrijf";
   const zonderKorting = pickupTotals(summary.net, "afhaling");
-  const online = pickupTotals(summary.net, "online");
-  const besparing = Math.round((zonderKorting.gross - online.gross) * 100) / 100;
 
   const langhuur = Math.round(langhuurKorting(wagen.days) * 100);
   const periodeLabel = PICKUP_PERIODS.find(([d]) => d === wagen.days)?.[1] ?? `${wagen.days} dagen`;
@@ -105,7 +103,7 @@ const AfhaalWinkelwagenPage = () => {
             <div>
               <section className="blk" aria-labelledby="periode-titel">
                 <h2 id="periode-titel">Wanneer wilt u huren?</h2>
-                <p className="bs">Huren gaat per hele week; vanaf vier weken krijgt u langhuurkorting.</p>
+                <p className="bs">Kies zelf van wanneer tot wanneer; vanaf vier weken krijgt u langhuurkorting.</p>
                 <AfhaalAgenda
                   start={start}
                   days={wagen.days}
@@ -192,11 +190,6 @@ const AfhaalWinkelwagenPage = () => {
                     ))}
                   </ul>
                 )}
-                {summary.lines.length > 0 && (
-                  <p style={{ marginTop: 16, fontSize: 14 }}>
-                    <Link to={AFHAAL.shop}>+ Nog een toestel toevoegen</Link>
-                  </p>
-                )}
               </section>
 
 
@@ -221,22 +214,19 @@ const AfhaalWinkelwagenPage = () => {
               {summary.longStay > 0 && (
                 <div className="row ok">
                   <span>Langhuurkorting ({langhuur}%)</span>
-                  <b>− {euro(inclBtw(summary.longStay))}</b>
+                  <b>− {euro(excl ? summary.longStay : inclBtw(summary.longStay))}</b>
                 </div>
               )}
 
               <div className="tot">
-                <span>Totale huurprijs incl. btw</span>
-                <b>{euro(zonderKorting.gross)}</b>
+                <span>Totale huurprijs {excl ? "excl." : "incl."} btw</span>
+                <b>{euro(excl ? zonderKorting.net : zonderKorting.gross)}</b>
               </div>
-              {besparing > 0 && (
-                <div className="save">
-                  <span>
-                    Bespaar {euro(besparing)} bij online betaling ({Math.round(ONLINE_DISCOUNT * 100)}%)
-                  </span>
-                  <b>{euro(online.gross)}</b>
-                </div>
-              )}
+              {/*
+                De onlinekorting stond hier als tweede bedrag naast het totaal.
+                Betalen gebeurt pas in de funnel, en twee totalen in één
+                overzicht laten de klant raden welk bedrag nu geldt.
+              */}
               <button
                 type="button"
                 className="btn full"
@@ -245,10 +235,6 @@ const AfhaalWinkelwagenPage = () => {
               >
                 Verder boeken
               </button>
-              <Link className="btn ghost full" to={AFHAAL.shop} style={{ marginTop: 10 }}>
-                Verder winkelen
-              </Link>
-              <p className="nt">Afhalen of leveren kiest u in de volgende stap</p>
 
               {summary.units > 0 && <Bewaren selectie={wagenSelectie(wagen)} days={wagen.days} />}
             </aside>

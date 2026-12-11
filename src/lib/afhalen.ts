@@ -72,14 +72,43 @@ export function serializeSelection(quantities: Record<string, number>): string {
  * Een vaste lijst en geen "rond af naar de eerstvolgende": dan koopt `days=999`
  * stilzwijgend acht weken, en dat is geen keuze die iemand gemaakt heeft.
  */
-const OUDE_PERIODES: Record<number, number> = { 3: 7, 30: 28, 60: 56 };
+/*
+  Periodes uit oude bewaarde links. Alleen die boven het plafond staan er nog
+  in: 3 dagen was ooit een vaste keuze die op een week uitkwam, maar sinds de
+  klant zelf kiest is 3 dagen gewoon 3 dagen, en die stilletjes verdubbelen zou
+  hem meer laten betalen dan hij aanklikte.
+*/
+const OUDE_PERIODES: Record<number, number> = { 60: 56 };
 
-/** Een huurperiode die in de lijst staat; al de rest valt terug op een week. */
+/**
+ * Het langst dat iemand online kan reserveren: acht weken, de bovenste trede
+ * van `PICKUP_PERIODS`. Langer kan, maar dan hoort er een gesprek bij -- wij
+ * moeten weten of dat toestel zo lang uit de vloot mag.
+ */
+export const MAX_PICKUP_DAYS = 56;
+
+/**
+ * Een vrij aantal dagen, begrensd op één tot acht weken.
+ *
+ * Tot 11-12-2026 viel alles wat niet exact een hele week was terug op zeven
+ * dagen. De klant kon dus niet kiezen: wie na drie weken nog twee dagen
+ * nodig had, moest een vierde week nemen. `pickupSummary` rekent al per dag
+ * (`product.day * qty * days`) en de langhuurstaffel gaat op het aantal
+ * dagen, dus de prijs volgt vanzelf -- er was geen rekenkundige reden voor
+ * die afronding, alleen de agenda die enkel weken aanbood.
+ *
+ * De grenzen blijven wel hard: dit is de allowlist tussen de browser en de
+ * prijs, en een afzender mag er geen nul, geen half jaar en geen halve dag
+ * doorkrijgen.
+ */
 export function normalizeDays(raw: unknown): number {
   const days = Math.floor(Number(raw));
-  if (PICKUP_DAYS.includes(days)) return days;
+  if (!Number.isFinite(days)) return 7;
   const oud = OUDE_PERIODES[days];
-  return oud !== undefined && PICKUP_DAYS.includes(oud) ? oud : 7;
+  if (oud !== undefined) return oud;
+  if (days < 1) return 1;
+  if (days > MAX_PICKUP_DAYS) return MAX_PICKUP_DAYS;
+  return days;
 }
 
 /**
