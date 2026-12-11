@@ -65,6 +65,8 @@ interface Props {
   heelOpen?: boolean;
   /** Extinguishing water: where the fire burned (shared with BluswaterEffect), so the wet rooms start there. */
   brandVast?: BrandVast;
+  /** Shared with the cause's effect: how far the drying is (0..1). */
+  droogStand?: { current: number };
   /** What the film puts in, for the summary in the panel; null when there is nothing to dry. */
   onDroogplan?: (telling: Droogplan["telling"] | null) => void;
 }
@@ -100,7 +102,7 @@ const DOOR_N = 0.075;
 const LEK_Y = 0.55;
 const LEK_KRING = (oud: number) => 0.42 + 0.5 * oud;
 
-export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, water, dak, reduced, droogfilm = 0, onDroogplan, schimmel = false, sinds = null, heelOpen = false, brandVast }: Props) {
+export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, water, dak, reduced, droogfilm = 0, onDroogplan, schimmel = false, sinds = null, heelOpen = false, brandVast, droogStand }: Props) {
   const huis = useHuis();
   const invalidate = useThree((s) => s.invalidate);
   const camera = useThree((s) => s.camera);
@@ -558,6 +560,7 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, w
     // Drying puts it back: the planks settle and the loose tiles lie down as the floor dries, so
     // once it is dry nothing wet or raised is left (Brent 11-12-2026).
     const gedroogd = droging.current.actief ? droging.current.droog : 0;
+    if (droogStand) droogStand.current = gedroogd;
     losStand.current.op = Math.min(1, Math.max(0, (oud - 0.55) / 0.2)) * (1 - gedroogd);
 
     // The wet rooms: in once the house stands open and the extent is answered (after the cause's

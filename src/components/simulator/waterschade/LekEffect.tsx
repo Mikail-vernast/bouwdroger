@@ -87,9 +87,11 @@ interface Props {
    * spreads it on, so the puddle fades into it instead of lying twice.
    */
   overgenomen?: boolean;
+  /** How far the drying is (0..1): the puddle and the wet patch on the wall dry away with it. */
+  droogStand?: { readonly current: number };
 }
 
-export default function LekEffect({ hersteld, droog, reduced, grootte, overgenomen = false }: Props) {
+export default function LekEffect({ hersteld, droog, reduced, grootte, overgenomen = false, droogStand }: Props) {
   const huis = useHuis();
   const invalidate = useThree((s) => s.invalidate);
   const kamer = useMemo(() => lekKamerVoor(huis.kamers.filter((k) => k.verdieping === huis.act), grootte), [huis.kamers, huis.act, grootte]);
@@ -270,14 +272,15 @@ export default function LekEffect({ hersteld, droog, reduced, grootte, overgenom
     mats.plas.uniforms.uTijd.value = t;
     mats.plas.uniforms.uStraal.value = reduced ? 0 : straal;
     over.current = stapNaar(over.current, overgenomen ? 1 : 0, delta, 1.2, reduced);
-    mats.plas.uniforms.uZicht.value = zicht * (1 - 0.85 * over.current);
+    const gedroogd = droogStand?.current ?? 0;
+    mats.plas.uniforms.uZicht.value = zicht * (1 - 0.85 * over.current) * (1 - gedroogd);
     mats.vlek.uniforms.uGroei.value = muur;
-    mats.vlek.uniforms.uZicht.value = open ? zicht : 0;
+    mats.vlek.uniforms.uZicht.value = open ? zicht * (1 - gedroogd) : 0;
     mats.stroom.uniforms.uTijd.value = reduced ? 3 : t;
     mats.stroom.uniforms.uSterk.value = Math.max(straal, 0.35 * nastroom) * loop;
     mats.stroom.uniforms.uReik.value = loop;
     mats.stroom.uniforms.uZicht.value = zicht;
-    mats.gat.uniforms.uNat.value = muur;
+    mats.gat.uniforms.uNat.value = muur * (1 - gedroogd);
     if (kapot.current) kapot.current.visible = open;
     if (vlekRef.current) vlekRef.current.visible = open;
 

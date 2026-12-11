@@ -41,6 +41,8 @@ interface Props {
   grootte: Maat | null;
   /** The number of wet rooms from the panel (1–4); null = by `omvang`. */
   aantal?: number | null;
+  /** How far the drying is (0..1): the water line on the walls dries away with it. */
+  droogStand?: { readonly current: number };
 }
 
 const WANDEN: Wand[] = ["achter", "voor", "links", "rechts"];
@@ -60,7 +62,7 @@ const MUUR_H = 0.8;
  */
 const KELDER_DIEP = 2.2;
 
-export default function OverstromingEffect({ reduced, droog, muren: murenNat, omvang, grootte, aantal = null }: Props) {
+export default function OverstromingEffect({ reduced, droog, muren: murenNat, omvang, grootte, aantal = null, droogStand }: Props) {
   const huis = useHuis();
   const { invalidate, scene, gl } = useThree();
   const { w, l, lagen } = huis;
@@ -411,9 +413,10 @@ export default function OverstromingEffect({ reduced, droog, muren: murenNat, om
     }
     for (const m of murenRef.current) {
       if (!m) continue;
-      m.visible = murenNat && binnenZicht && T.muurNat > 0.02;
+      const gedroogd = droogStand?.current ?? 0;
+      m.visible = murenNat && binnenZicht && T.muurNat > 0.02 && gedroogd < 0.999;
       const mu = (m.material as ShaderMaterial).uniforms;
-      mu.uHoog.value = T.muurNat * diep;
+      mu.uHoog.value = T.muurNat * diep * (1 - gedroogd);
       mu.uWater.value = T.binnenWater * diep;
     }
 

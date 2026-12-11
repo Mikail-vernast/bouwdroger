@@ -62,6 +62,9 @@ export default function OorzaakEffect({ oorzaak, hersteld: hersteldAntwoord, dro
   // Where the fire burned: one anchor for the soot and the wet rooms; a new cause starts afresh.
   // eslint-disable-next-line react-hooks/exhaustive-deps -- a fresh anchor per cause, on purpose
   const brandVast = useMemo<BrandVast>(() => ({ current: null }), [oorzaak]);
+  // How far the drying is (0..1), written by NatSchade's DroogFilm, read by the cause's own
+  // puddle and wet walls: once dry, nothing of them stays (Brent 11-12-2026).
+  const droogStand = useMemo(() => ({ current: 0 }), []);
   // Once the visitor has said what is wet, the cause's own stains on the walls follow that answer.
   const muren = nat.length === 0 || nat.includes("muren");
   // A size only counts for some rooms: with the whole storey wet, the cause keeps its own room.
@@ -71,11 +74,11 @@ export default function OorzaakEffect({ oorzaak, hersteld: hersteldAntwoord, dro
   const grootte: Maat | null = omvang && omvang !== "verdieping" ? perKamer ?? maat : null;
   return (
     <>
-      {oorzaak === "lek" && <LekEffect hersteld={hersteld} droog={droog} reduced={reduced} grootte={grootte} overgenomen={!!omvang} />}
-      {oorzaak === "overstroming" && <OverstromingEffect droog={droog} reduced={reduced} muren={muren} omvang={omvang} grootte={grootte} aantal={kamers} />}
+      {oorzaak === "lek" && <LekEffect droogStand={droogStand} hersteld={hersteld} droog={droog} reduced={reduced} grootte={grootte} overgenomen={!!omvang} />}
+      {oorzaak === "overstroming" && <OverstromingEffect droogStand={droogStand} droog={droog} reduced={reduced} muren={muren} omvang={omvang} grootte={grootte} aantal={kamers} />}
       {oorzaak === "bluswater" && <BluswaterEffect droog={droog} reduced={reduced} grootte={grootte} brandVast={brandVast} />}
-      {oorzaak === "dak" && <DakEffect reduced={reduced} dak={dak} droog={droog} hersteld={hersteld} muren={muren} overgenomen={!!omvang} heelOpen={heelOpen} />}
-      <NatSchade key={oorzaak ?? "geen"} oorzaak={oorzaak} nat={nat} omvang={omvang} grootte={grootte} aantal={kamers} m2={m2} water={water} dak={dak} reduced={reduced} droogfilm={droogfilm} onDroogplan={onDroogplan} schimmel={schimmel} sinds={sinds} heelOpen={heelOpen} brandVast={brandVast} />
+      {oorzaak === "dak" && <DakEffect droogStand={droogStand} reduced={reduced} dak={dak} droog={droog} hersteld={hersteld} muren={muren} overgenomen={!!omvang} heelOpen={heelOpen} />}
+      <NatSchade key={oorzaak ?? "geen"} oorzaak={oorzaak} nat={nat} omvang={omvang} grootte={grootte} aantal={kamers} m2={m2} water={water} dak={dak} reduced={reduced} droogfilm={droogfilm} onDroogplan={onDroogplan} schimmel={schimmel} sinds={sinds} heelOpen={heelOpen} brandVast={brandVast} droogStand={droogStand} />
     </>
   );
 }

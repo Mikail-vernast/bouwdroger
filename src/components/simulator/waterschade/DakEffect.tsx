@@ -53,6 +53,8 @@ interface Props {
    * (Brent 03-12-2026: with more rooms, more of the attic stayed under the standing half).
    */
   heelOpen?: boolean;
+  /** How far the drying is (0..1): the puddle, the wet bed and walls dry away with it. */
+  droogStand?: { readonly current: number };
 }
 
 const WANDEN: Wand[] = ["achter", "voor", "links", "rechts"];
@@ -81,7 +83,7 @@ const maakVal = (hoog: number) => new ShaderMaterial({
   uniforms: { uTijd: { value: 0 }, uSterk: { value: 0 }, uReik: { value: 0 }, uZicht: { value: 0 }, uMaat: { value: new Vector2(0.32, hoog) } },
 });
 
-export default function DakEffect({ reduced, dak, droog, hersteld, muren: murenNat, overgenomen = false, heelOpen = false }: Props) {
+export default function DakEffect({ reduced, dak, droog, hersteld, muren: murenNat, overgenomen = false, heelOpen = false, droogStand }: Props) {
   const huis = useHuis();
   const { invalidate, scene, gl } = useThree();
   const { w, l, lagen, yf } = huis;
@@ -454,6 +456,7 @@ export default function DakEffect({ reduced, dak, droog, hersteld, muren: murenN
     const open = huis.open.current;
     // "No standing water": once the stream has stopped, the puddle is taken away.
     const wegDoel = droog && t >= DAK_DROOG ? 1 : 0;
+    const gedroogd = droogStand?.current ?? 0;
     weg.current = afvoerStap(weg.current, wegDoel, delta, reduced);
     // Fix where the water lands before it starts coming: with the furniture in, or without it if it is late.
     if (!vast && t > DAK_OPEN + 0.3 && (meubels.length > 0 || t > DAK_STRAAL - 0.3)) { vastOp.current = meubels; setVast(keuze); }
@@ -630,14 +633,14 @@ export default function DakEffect({ reduced, dak, droog, hersteld, muren: murenN
       bu.uGroei.value = T.bed;
       bu.uTijd.value = t;
       bu.uStraal.value = reduced ? 0 : T.straal;
-      bu.uZicht.value = binnenZicht;
+      bu.uZicht.value = binnenZicht * (1 - gedroogd);
       bu.uWeg.value = weg.current;
       if (refs.bedVlak.current) refs.bedVlak.current.visible = binnenZicht > 0 && T.bed > 0.01;
       const ru2 = bedNat.rand.mat.uniforms;
       ru2.uNat.value = t > DAK_STRAAL + 0.9 ? Math.max(T.bed * 0.4, Math.min(1, (t - DAK_STRAAL - 0.9) / 3)) : 0;
       ru2.uTijd.value = t;
       ru2.uDrup.value = reduced ? 0 : T.afloop;
-      ru2.uZicht.value = binnenZicht;
+      ru2.uZicht.value = binnenZicht * (1 - gedroogd);
       if (refs.bedRand.current) refs.bedRand.current.visible = binnenZicht > 0 && t > DAK_STRAAL + 0.9;
     }
 
@@ -648,8 +651,8 @@ export default function DakEffect({ reduced, dak, droog, hersteld, muren: murenN
       u.uWeg.value = weg.current;
       u.uTijd.value = t;
       u.uStraal.value = reduced ? 0 : T.straal;
-      u.uZicht.value = zicht * (1 - 0.85 * over.current);
-      if (refs.vloer.current) refs.vloer.current.visible = zicht > 0 && T.plas > 0.01;
+      u.uZicht.value = zicht * (1 - 0.85 * over.current) * (1 - gedroogd);
+      if (refs.vloer.current) refs.vloer.current.visible = zicht > 0 && T.plas > 0.01 && gedroogd < 0.999;
     }
 
     for (let i = 0; i < muren.length; i++) {
@@ -659,8 +662,8 @@ export default function DakEffect({ reduced, dak, droog, hersteld, muren: murenN
       mu.uNat.value = T.muur;
       mu.uTijd.value = t;
       mu.uDrup.value = reduced ? 0 : Math.max(T.drup, T.straal);
-      mu.uZicht.value = zicht;
-      m.visible = murenNat && zicht > 0 && T.muur > 0.01;
+      mu.uZicht.value = zicht * (1 - gedroogd);
+      m.visible = murenNat && zicht > 0 && T.muur > 0.01 && gedroogd < 0.999;
     }
 
 
