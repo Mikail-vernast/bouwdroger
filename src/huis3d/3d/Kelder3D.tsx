@@ -20,14 +20,11 @@ import { Bouwer, muurMinGaten } from "./geo";
   With a size of its own (kelder.ts: KelderMaat) the cellar takes the back left corner of the
   footprint and the rest is bare soil where the house stood (Brent 11-12-2026: soil, not a
   lawn, which read as a raised garden against the drive), so the house keeps its size while
-  the cellar grows and shrinks. Its stair then runs down the left wall, up to a tiled landing
-  on the ground floor's level: it leads into the house, not into the ground (no door: Brent
-  found it too much). The contents follow the size: what no longer fits drops out, a big
-  cellar gets more.
+  the cellar grows and shrinks. Its stair then runs down the left wall, its top at the
+  cellar's front wall, where the house would go on (no door or landing there: Brent found them
+  too much). The contents follow the size: what no longer fits drops out, a big cellar gets more.
 */
 
-/** The landing at the top of the side stair, on the ground floor's level. */
-const OVERLOOP = 1.1;
 
 /** Soil beyond the far walls, and under the floor slab, in metres. */
 const MARGE = 1.0;
@@ -180,12 +177,6 @@ function bouwKelder(W: number, L: number, hoek: Hoek, trap: KelderTrap, raam: Ra
     blokA("leuning", aOp(d) - 0.012, aOp(d) + 0.012, y - 0.03, y, Math.min(cW, c0 + 0.001), Math.max(cW, c0 + 0.001));
   }
 
-  // The landing at the top of the side stair: tiles on the ground floor's level, as far as
-  // the house goes on beyond the cellar's front wall.
-  if (maat && !langsX && r > 0) {
-    const tot = Math.min(l + T + OVERLOOP, L + T);
-    if (tot > l + T + 0.2) B.blok("tegel", -T, c1 + 0.5, 0, 0.02, l, tot);
-  }
   inrichten(B, w, l, hoek, trap, raam, yf, Boolean(maat));
   return B.bouw();
 }
@@ -384,14 +375,13 @@ export default function Kelder3D({ w, l, hoek, trappen, straat, maat }: Props) {
     const grond = tegel(grondTex, 1, 3.4), beton = tegel(betonTex, 1, 1), steen = tegel(steenTex, 16 * 0.202, 32 * 0.062);
     // The soil texture is a section through its layers (for the cut faces): seen from above it
     // reads as stripes. The top of the soil takes the concrete's fine speckle, in earth colours.
-    const aarde = tegel(betonTex, 1.4, 1.4), tegels = tegel(betonTex, 0.4, 0.4);
+    const aarde = tegel(betonTex, 1.4, 1.4);
     const s = (color: string, o: Partial<MeshStandardMaterial> = {}) => Object.assign(new MeshStandardMaterial({ color, roughness: 0.9 }), o);
     return new Map<string, MeshStandardMaterial>([
       ["grond", s("#ffffff", { map: grond, roughness: 0.97 })],
       ["gras", s("#6a8a43", { roughness: 0.95, transparent: true })],
       // Bare soil where the house stands beyond a smaller cellar: inside the pit, so it stays.
       ["aarde", s("#8f7356", { map: aarde, roughness: 1 })],
-      ["tegel", s("#cdc3b4", { map: tegels, roughness: 0.5 })],
       ["beton", s("#d2cfc8", { map: beton })],
       ["vloer", s("#bdb9b1", { map: beton, roughness: 0.85 })],
       ["rand", s("#e6e3dc", { map: beton })],

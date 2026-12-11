@@ -61,7 +61,7 @@ export const trapRun = (t: KelderTrap) => (t.as === "x" ? t.w : t.l);
 export function kelderTrap(trappen: readonly Trap[], w: number, maat?: KelderMaat): KelderTrap {
   if (maat) {
     // Down the left wall from the hall: its top at the cellar's front wall, where the house's
-    // ground floor goes on (a landing there, Kelder3D), its foot towards the back.
+    // ground floor would go on, its foot towards the back.
     const run = Math.max(ZIJ_RUN.min, Math.min(ZIJ_RUN.max, maat.l - ZIJ_RUN.voet));
     return { verdieping: KELDER, x: 0, z: maat.l - run, w: 0.95, l: run, op: true, richting: 1, as: "z" };
   }
