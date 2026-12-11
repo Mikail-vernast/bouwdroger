@@ -102,6 +102,9 @@ const DOOR_N = 0.075;
 const LEK_Y = 0.55;
 const LEK_KRING = (oud: number) => 0.42 + 0.5 * oud;
 
+/** How far down the wall the ceiling stain's plane reaches (m): the stain and the runs round the windows. */
+const PLAFOND_H = 2.0;
+
 export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, water, dak, reduced, droogfilm = 0, onDroogplan, schimmel = false, sinds = null, heelOpen = false, brandVast, droogStand }: Props) {
   const huis = useHuis();
   const invalidate = useThree((s) => s.invalidate);
@@ -449,7 +452,11 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, w
       const plafond = vol && huis.muurH >= H ? new ShaderMaterial({
         vertexShader: VLAK_VERT, fragmentShader: PLAFOND_VLEK_FRAG, transparent: true, depthWrite: false,
         polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
-        uniforms: { uZicht: { value: 0 }, uSchimmel: { value: 0 }, uMidden: { value: m.L * 0.55 }, uMaat: { value: new Vector2(m.L, 1.2) } },
+        // The top PLAFOND_H of the wall, with its windows: the stain stops at their lintels.
+        uniforms: {
+          uZicht: { value: 0 }, uSchimmel: { value: 0 }, uOud: { value: 0 }, uVers: { value: 1 }, uMidden: { value: m.L * 0.55 },
+          uY0: { value: H - PLAFOND_H }, uMaat: { value: new Vector2(m.L, PLAFOND_H) }, uRaam: { value: ramen },
+        },
       }) : null;
       const lek = lekMuur && lekMuur.kamer.id === k.id && lekMuur.muur.wand === wand ? lekMuur.u : null;
       const [x, z] = m.p(m.L / 2, m.n0);
@@ -662,7 +669,13 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, w
       bu.uSchimmelHoog.value = Math.max(hoog, 0.4);
       const b = bandRefs.current[i];
       if (b) b.visible = muurZicht > 0.001 || muurSchimmel > 0.001;
-      if (m.plafond) { m.plafond.uniforms.uZicht.value = ease(s.plafond) * (1 - droogt); m.plafond.uniforms.uSchimmel.value = sch; }
+      if (m.plafond) {
+        const pu = m.plafond.uniforms;
+        pu.uZicht.value = ease(s.plafond) * (1 - droogt);
+        pu.uSchimmel.value = sch;
+        pu.uOud.value = oud;
+        pu.uVers.value = vers;
+      }
       const v = vlekRefs.current[i];
       if (v) v.visible = s.plafond > 0.001;
     });
@@ -709,8 +722,8 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, w
             <planeGeometry args={[m.L - 0.02, m.hb]} />
           </mesh>
           {m.plafond && (
-            <mesh ref={(el) => { vlekRefs.current[i] = el; }} position={[0, H - 0.6, 0.006]} material={m.plafond} renderOrder={2} visible={false}>
-              <planeGeometry args={[m.L - 0.02, 1.2]} />
+            <mesh ref={(el) => { vlekRefs.current[i] = el; }} position={[0, H - PLAFOND_H / 2, 0.006]} material={m.plafond} renderOrder={2} visible={false}>
+              <planeGeometry args={[m.L - 0.02, PLAFOND_H]} />
             </mesh>
           )}
         </group>

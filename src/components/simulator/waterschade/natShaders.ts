@@ -25,6 +25,54 @@ float kolonies(vec2 p, float dicht) {
 `;
 
 /**
+ * Water from above and the windows in its way (uRaam: u0, u1, y0, y1 in wall metres; u1 < u0 =
+ * none). Water can't soak through glass or a frame: over a window it stops at the lintel, gathers
+ * on it, and runs off at its two ends, down along the frame. Needs `uniform vec4 uRaam[4]`.
+ */
+const RAAM_GLSL = /* glsl */ `
+bool inRaam(vec2 q) {
+  for (int i = 0; i < 4; i++) { vec4 r = uRaam[i]; if (q.x > r.x && q.x < r.y && q.y > r.z && q.y < r.w) return true; }
+  return false;
+}
+/** 1 where water from above can still reach (u, y): not under a lintel, over the window's width. */
+float boveLatei(vec2 q) {
+  float v = 1.0;
+  for (int i = 0; i < 4; i++) {
+    vec4 r = uRaam[i];
+    if (r.y < r.x) continue;
+    float overW = smoothstep(r.x - 0.03, r.x + 0.01, q.x) * (1.0 - smoothstep(r.y - 0.01, r.y + 0.03, q.x));
+    v = min(v, 1.0 - overW * (1.0 - smoothstep(r.w - 0.005, r.w + 0.02, q.y)));
+  }
+  return v;
+}
+/** How hard the water runs at (u, y) round the windows, given how wet each lintel is (nat0..3). */
+void rondRaam(vec2 q, vec4 nat, out float latei, out float zij) {
+  latei = 0.0; zij = 0.0;
+  for (int i = 0; i < 4; i++) {
+    vec4 r = uRaam[i];
+    if (r.y < r.x) continue;
+    float n = i == 0 ? nat.x : i == 1 ? nat.y : i == 2 ? nat.z : nat.w;
+    if (n < 0.01) continue;
+    // A soaked strip on the lintel, ragged at its top, a little wider than the window.
+    float op = q.y - r.w;
+    float rand = 0.05 + 0.035 * ruis(vec2(q.x * 6.0, float(i) + 3.0));
+    float overX = smoothstep(r.x - 0.12, r.x - 0.04, q.x) * (1.0 - smoothstep(r.y + 0.04, r.y + 0.12, q.x));
+    latei = max(latei, overX * step(0.0, op) * ssOm(rand - 0.025, rand, op) * n);
+    // Off both ends of the lintel: a run down beside the frame, longer the wetter.
+    for (int k = 0; k < 2; k++) {
+      float u = k == 0 ? r.x - 0.045 : r.y + 0.045;
+      float slinger = (ruis(vec2(q.y * 2.6, u * 5.0 + float(k))) - 0.5) * 0.03;
+      float lang = (r.w - r.z) * (0.35 + 0.55 * hash(vec2(u, 4.0))) * n;
+      float breed = 0.014 + 0.012 * (1.0 - smoothstep(0.0, lang, r.w - q.y));
+      float loop = (1.0 - smoothstep(breed * 0.5, breed, abs(q.x - u - slinger)))
+        * step(q.y, r.w + 0.04) * ssOm(lang - 0.12, lang, r.w - q.y);
+      zij = max(zij, loop * n);
+    }
+  }
+}
+`;
+
+/**
  * A wet wall, the way it looks in a house after water damage (rewritten 11-12-2026: the old band
  * was grey, 34 % opaque and under 0.8 m, and nobody saw a difference when "walls" was ticked).
  * Three sources, each answered by the visitor's cause, on top of each other:
@@ -55,6 +103,7 @@ uniform vec4 uRaam[4];
 varying vec2 vUv;
 ${RUIS}
 ${SCHIMMEL_GLSL}
+${RAAM_GLSL}
 void over(inout vec3 rgb, inout float alpha, vec3 kleur, float a) {
   a = clamp(a, 0.0, 0.97);
   rgb = rgb * (1.0 - a) + kleur * a;
@@ -64,10 +113,7 @@ float lijn(float d, float b) { return 1.0 - smoothstep(b * 0.4, b, abs(d)); }
 void main() {
   vec2 p = vUv * uMaat;
   if ((p.x > uGat.x && p.x < uGat.y) || (p.x > uGat.z && p.x < uGat.w)) discard;
-  for (int i = 0; i < 4; i++) {
-    vec4 r = uRaam[i];
-    if (p.x > r.x && p.x < r.y && p.y > r.z && p.y < r.w) discard;
-  }
+  if (inRaam(p)) discard;
   if (uZicht <= 0.0 && uSchimmel <= 0.0) discard;
   float r1 = ruis(vec2(p.x * 2.4, 0.5));
   float r2 = ruis(p * 9.0);
@@ -91,15 +137,30 @@ void main() {
   }
 
   /* ── from above: soaked under the ceiling, runs down the plaster ── */
-  float boven = 0.0;
+  // Over a window the water stops at the lintel (it can't cross the glass), soaks the lintel and
+  // runs off at its ends, down beside the frame (Brent 11-12-2026: it ran through the windows).
+  float boven = 0.0, lateiNat = 0.0, raamZij = 0.0;
   if (uBoven > 0.01) {
     float vt = uMaat.y - p.y;
+    float vrij = boveLatei(p);
     float band = ssOm(0.12 + 0.3 * uBoven, 0.2 + 0.34 * uBoven, vt + (r1 - 0.5) * 0.12);
     float kol = floor(p.x * 3.1);
     float f = fract(p.x * 3.1 + (ruis(vec2(p.y * 1.3, kol)) - 0.5) * 0.12);
     float lengte = (0.35 + 1.1 * hash(vec2(kol, 3.0))) * uBoven * (0.7 + 0.5 * uOud);
-    float loop = (1.0 - smoothstep(0.035, 0.09 + 0.05 * hash(vec2(kol, 9.0)), abs(f - 0.5))) * ssOm(lengte - 0.12, lengte, vt) * step(0.35, hash(vec2(kol, 5.0)));
-    boven = max(band, loop * 0.85);
+    // A run: widest where it leaves the band, thinning and fading to its tip, now and then a drop.
+    float langs = clamp(vt / max(lengte, 0.01), 0.0, 1.0);
+    float dik = mix(0.1, 0.025, langs) * (0.7 + 0.6 * hash(vec2(kol, 9.0)));
+    float loop = (1.0 - smoothstep(dik * 0.45, dik, abs(f - 0.5))) * ssOm(lengte - 0.06, lengte, vt)
+      * mix(1.0, 0.45, langs) * step(0.5, hash(vec2(kol, 5.0)));
+    // Each lintel gets wet when the soaked band (or the runs) reach down to it.
+    vec4 natL = vec4(0.0);
+    for (int i = 0; i < 4; i++) {
+      vec4 r = uRaam[i];
+      float n = r.y < r.x ? 0.0 : uBoven * (1.0 - smoothstep(0.3 + 0.35 * uBoven, 0.9 + 0.6 * uBoven, uMaat.y - r.w));
+      if (i == 0) natL.x = n; else if (i == 1) natL.y = n; else if (i == 2) natL.z = n; else natL.w = n;
+    }
+    rondRaam(p, natL, lateiNat, raamZij);
+    boven = max(max(band, loop * 0.85) * vrij, max(lateiNat * 0.9, raamZij * 0.8));
   }
 
   float nat = max(max(stijg, bron), boven) * uZicht;
@@ -596,44 +657,107 @@ void main() {
 `;
 
 /**
- * A ceiling leak seen on the top of a far wall: a brown stain hanging from the ceiling line
- * around uMidden (m along the wall), ringed by tide marks, with a few runs down the plaster.
+ * Water through the ceiling, seen where the camera can see it: the top of a far wall, hanging from
+ * the ceiling line (the cutaway has no ceiling). Rewritten 11-12-2026, the way such a stain looks:
+ *
+ * - it spreads along the ceiling joint first, then soaks down in lobes: wide and shallow, not a disc;
+ * - fresh it is a dark, even wet patch; as it dries it goes yellow-brown and pale inside, with the
+ *   darkest brown at its edge (the tide line), and older ones more rings inside, where it stood before;
+ * - windows stop it: over a window it ends at the lintel, soaks the lintel and runs off its ends,
+ *   down along the frame, never over the glass (uRaam, as on the walls);
+ * - a few runs down the plaster from its lowest points.
+ *
+ * The plane covers the top 2 m of the wall: uY0 is its foot (m above the floor), uMaat its size.
  */
 export const PLAFOND_VLEK_FRAG = /* glsl */ `
-uniform float uZicht, uMidden, uSchimmel;
+uniform float uZicht, uMidden, uSchimmel, uOud, uVers, uY0;
 uniform vec2 uMaat;
+uniform vec4 uRaam[4];
 varying vec2 vUv;
 ${RUIS}
 ${SCHIMMEL_GLSL}
+${RAAM_GLSL}
+void over(inout vec3 rgb, inout float alpha, vec3 kleur, float a) {
+  a = clamp(a, 0.0, 0.97);
+  rgb = rgb * (1.0 - a) + kleur * a;
+  alpha = alpha * (1.0 - a) + a;
+}
+/** < 1 inside the stain, at u along the wall and d under the ceiling. */
+float vlekMaat(float u, float d) {
+  float g = 0.35 + 0.65 * uZicht;
+  float breed = 0.8 + 1.0 * g;
+  // Lobes: where it soaked further down.
+  float diep = (0.2 + 0.4 * g) * (0.65 + 0.7 * ruis(vec2(u * 1.6, 2.0)));
+  return length(vec2((u - uMidden) / breed, d / diep));
+}
 void main() {
   if (uZicht <= 0.0) discard;
   vec2 p = vUv * uMaat;
-  float vanTop = uMaat.y - p.y;
-  float dx = (p.x - uMidden) / 1.4;
-  float rafel = (ruis(vec2(p.x * 3.0, 1.0)) - 0.5) * 0.18 + (ruis(p * 11.0) - 0.5) * 0.04;
-  float r = length(vec2(dx, vanTop / 0.62)) + rafel;
-  float groot = 0.35 + 0.65 * uZicht;
-  float vlek = ssOm(groot - 0.06, groot, r);
-  // Tide rings: the stain grew in steps, each leaving a darker edge.
+  vec2 q = vec2(p.x, p.y + uY0);
+  float top = uY0 + uMaat.y, vanTop = top - q.y;
+  if (inRaam(q)) discard;
+  float vrij = boveLatei(q);
+  float rafel = (ruis(vec2(p.x * 3.0, 1.0)) - 0.5) * 0.1 + (ruis(p * 11.0) - 0.5) * 0.03;
+  float r = vlekMaat(p.x, vanTop) + rafel;
+  float vlek = ssOm(0.93, 1.0, r) * vrij;
+
+  // Tide line at the edge, and (older) rings inside where it stood before.
+  float rand = (1.0 - smoothstep(0.0, 0.04, abs(r - 0.965))) * vrij;
   float ring = 0.0;
-  for (int i = 0; i < 3; i++) {
-    float rr = groot * (0.55 + 0.22 * float(i));
-    ring = max(ring, 1.0 - smoothstep(0.0, 0.025, abs(r - rr)));
+  for (int i = 1; i < 3; i++) {
+    float rr = 0.965 - float(i) * (0.21 + 0.06 * ruis(vec2(p.x * 2.0, float(i))));
+    // Broken, not a contour line: only where the water stood long enough to leave a mark.
+    float stuk = smoothstep(0.35, 0.6, ruis(vec2(p.x * 2.2 + float(i) * 5.0, vanTop * 3.0)));
+    ring = max(ring, (1.0 - smoothstep(0.0, 0.03, abs(r - rr))) * stuk * smoothstep(0.15 + 0.3 * float(i - 1), 0.6 + 0.3 * float(i - 1), uOud));
   }
-  // Runs: thin streaks down from the stain.
-  float lopen = 0.0;
+  ring *= vrij;
+
+  // Runs from its lowest points down the plaster (not under a lintel).
   float kolom = fract(p.x * 2.3 + 0.37);
-  float lengte = 0.35 + ruis(vec2(floor(p.x * 2.3), 4.0)) * 0.6;
-  lopen = (1.0 - smoothstep(0.0, 0.06, abs(kolom - 0.5))) * ssOm(groot * 0.5 + lengte * uZicht, groot * 0.5 + lengte * uZicht + 0.08, vanTop) * step(abs(dx), 0.8);
-  vec3 kleur = mix(vec3(0.50, 0.37, 0.21), vec3(0.34, 0.23, 0.12), ring);
-  float a = max(vlek * (0.5 + ring * 0.35), lopen * 0.35) * uZicht;
+  float kol = floor(p.x * 2.3 + 0.37);
+  float onderkant = (0.2 + 0.4 * (0.35 + 0.65 * uZicht)) * (0.65 + 0.7 * ruis(vec2(p.x * 1.6, 2.0)));
+  float lengte = (0.15 + 0.55 * hash(vec2(kol, 4.0))) * uZicht * (0.6 + 0.6 * uOud);
+  float slinger = (ruis(vec2(vanTop * 2.0, kol)) - 0.5) * 0.08;
+  float lopen = (1.0 - smoothstep(0.02, 0.06, abs(kolom - 0.5 + slinger)))
+    * smoothstep(onderkant * 0.6, onderkant * 0.9, vanTop) * ssOm(onderkant + lengte - 0.1, onderkant + lengte, vanTop)
+    * step(abs(p.x - uMidden), 0.7 + 0.7 * uZicht) * step(0.4, hash(vec2(kol, 8.0))) * vrij;
+
+  // The lintels the stain reaches, and the water round them.
+  vec4 natL = vec4(0.0);
+  for (int i = 0; i < 4; i++) {
+    vec4 w = uRaam[i];
+    float n = 0.0;
+    if (w.y > w.x) {
+      float d = top - w.w;
+      n = max(max(ssOm(0.85, 1.05, vlekMaat(w.x, d)), ssOm(0.85, 1.05, vlekMaat(w.y, d))), ssOm(0.85, 1.05, vlekMaat(clamp(uMidden, w.x, w.y), d)));
+    }
+    if (i == 0) natL.x = n; else if (i == 1) natL.y = n; else if (i == 2) natL.z = n; else natL.w = n;
+  }
+  float latei, zij;
+  rondRaam(q, natL, latei, zij);
+
+  // Fresh: dark and wet. Dried: pale yellow-brown inside, the brown concentrated at the edge.
+  vec3 binnen = mix(vec3(0.33, 0.28, 0.21), vec3(0.68, 0.56, 0.36), uOud);
+  vec3 bruin = mix(vec3(0.27, 0.2, 0.13), vec3(0.45, 0.29, 0.12), uOud);
+  float vlekje = 0.88 + 0.24 * (ruis(p * 4.0) - 0.5);
+  vec3 rgb = vec3(0.0);
+  float alpha = 0.0;
+  over(rgb, alpha, binnen, vlek * mix(0.6, 0.42, uOud) * vlekje);
+  over(rgb, alpha, bruin, rand * mix(0.35, 0.8, uOud));
+  over(rgb, alpha, bruin, ring * 0.3);
+  over(rgb, alpha, mix(binnen, bruin, 0.5), max(lopen * 0.5, max(latei * 0.6, zij * 0.55)));
+  // Fresh water catches the light.
+  float glans = smoothstep(0.6, 0.9, ruis(vec2(p.x * 5.0, vanTop * 1.5) + 3.0)) * vlek * uVers;
+  over(rgb, alpha, vec3(0.8, 0.83, 0.85), glans * 0.12);
+
   // Mould in the stain, when the visitor sees it: black specks, densest in its upper part.
-  float wolk = vlek * smoothstep(0.35, 0.75, ruis(p * 2.4 + 7.0) + 0.3 * (1.0 - vanTop)) * uSchimmel * uZicht;
-  float korrel = kolonies(p, wolk * 0.8);
-  kleur = mix(kleur, vec3(0.06, 0.07, 0.05), korrel);
-  a = max(a, korrel * 0.9);
-  if (a < 0.01) discard;
-  gl_FragColor = vec4(kleur, a);
+  float wolk = vlek * smoothstep(0.35, 0.75, ruis(p * 2.4 + 7.0) + 0.3 * (1.0 - vanTop)) * uSchimmel;
+  over(rgb, alpha, vec3(0.06, 0.07, 0.05), kolonies(p, wolk * 0.8) * 0.9);
+
+  alpha *= uZicht;
+  if (alpha < 0.01) discard;
+  // Colours as they should look on screen; the frame is converted to sRGB after this.
+  gl_FragColor = vec4(pow(rgb / max(alpha / uZicht, 1e-4), vec3(2.2)), alpha);
 }
 `;
 
