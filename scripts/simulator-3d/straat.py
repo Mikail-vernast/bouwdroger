@@ -1161,7 +1161,8 @@ AUTO_MAT = {
     "Metal_Black_Rough": "kunststof", "Tire": "band", "rubber": "band",
     "Plastic": "kunststof", "Black_Glossy": "kunststof", "null": "kunststof", "heaxagon_glass": "kunststof",
     "Glass_headlights": "koplamp", "Headlight_Insides": "koplamp", "GlassRunninglight": "koplamp",
-    "emission": "koplamp", "Translucent_Glass": "koplamp",
+    # Both sit only in the taillights of the Volvo (MainReflectors, Diffusers Taillight).
+    "emission": "achterlicht", "Translucent_Glass": "achterlicht",
     "Taillight": "achterlicht", "Glass_Taillight": "achterlicht",
     "turnsignal": "knipper", "Turn_signaltaillight": "knipper", "Shell": "interieur",
 }
