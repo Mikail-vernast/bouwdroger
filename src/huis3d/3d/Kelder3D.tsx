@@ -210,8 +210,11 @@ type Rnd = () => number;
 /** Builds a piece against wall `m`, from `u0` along it, `n` metres into the room. */
 type Bouw = (blok: (mat: string, u0: number, u1: number, n0: number, n1: number, y0: number, y1: number) => void,
   cil: (mat: string, u: number, n: number, y0: number, y1: number, r: number) => void, rnd: Rnd) => void;
-/** A piece: its length along the wall, its depth into the room, and how tall it stands. */
-interface Stuk { L: number; D: number; hoog: number; ver: boolean; bouw: Bouw }
+/**
+ * A piece: its length along the wall, its depth into the room, and how tall it stands; `onder`
+ * is where its body starts, for a piece hung on the wall (nothing under it hides the wall).
+ */
+interface Stuk { L: number; D: number; hoog: number; onder?: number; ver: boolean; bouw: Bouw }
 
 /** A steel rack with four shelves of boxes, each box a little different. */
 const REK: Stuk = { L: 1.6, D: 0.45, hoog: 1.9, ver: true, bouw: (blok, _cil, rnd) => {
@@ -250,7 +253,7 @@ const WERKBANK: Stuk = { L: 1.6, D: 0.62, hoog: 1.75, ver: true, bouw: (blok, ci
 } };
 
 /** A wall-hung central heating boiler with its pipes and a red expansion vessel. */
-const KETEL: Stuk = { L: 0.75, D: 0.4, hoog: 2.05, ver: true, bouw: (blok, cil) => {
+const KETEL: Stuk = { L: 0.75, D: 0.4, hoog: 2.05, onder: 1.3, ver: true, bouw: (blok, cil) => {
   blok("kast", 0.08, 0.52, 0.02, 0.37, 1.3, 2.05);
   blok("zwart", 0.22, 0.38, 0.37, 0.375, 1.5, 1.58);
   for (const u of [0.16, 0.26, 0.36, 0.46]) cil("koper", u, 0.12, 0.35, 1.3, 0.012);
@@ -363,12 +366,13 @@ function plaatsStukken(w: number, l: number, hoek: Hoek, trap: KelderTrap, raam:
 
 /**
  * The floor the cellar's contents stand on (x/z rectangles), for effects that must keep clear
- * of them, like the water damage simulator's burst pipe.
+ * of them, like the water damage simulator's burst pipe. With each, the height its body spans
+ * (`onder` to `hoog`, above the floor), for what must know what it hides from the camera.
  */
-export function kelderBezet(w: number, l: number, hoek: Hoek, trappen: readonly Trap[], maat?: KelderMaat): { vak: Rechthoek }[] {
+export function kelderBezet(w: number, l: number, hoek: Hoek, trappen: readonly Trap[], maat?: KelderMaat): { vak: Rechthoek; onder: number; hoog: number }[] {
   const trap = kelderTrap(trappen, w, maat);
   const binnen = maat ? kelderBinnenmuren(maat, trap) : [];
-  return plaatsStukken(maat?.w ?? w, maat?.l ?? l, hoek, trap, kelderRaam(trappen, w, maat), Boolean(maat), maat?.h, binnen).gekozen.map((g) => ({ vak: g.vak }));
+  return plaatsStukken(maat?.w ?? w, maat?.l ?? l, hoek, trap, kelderRaam(trappen, w, maat), Boolean(maat), maat?.h, binnen).gekozen.map((g) => ({ vak: g.vak, onder: g.stuk.onder ?? 0, hoog: g.stuk.hoog }));
 }
 
 function inrichten(B: Bouwer, w: number, l: number, hoek: Hoek, trap: KelderTrap, raam: Raam | null, yf: number, meer: boolean,
