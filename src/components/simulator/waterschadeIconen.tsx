@@ -256,17 +256,41 @@ export function MeubelIcoon({ grootte }: { grootte: Keuze["grootte"] | "dubbel" 
  * A week: higher and paler, with a tide line at its edge. Longer: nearly to the top, a second
  * ring under the edge and salt blooming on it. One look shows the three apart.
  */
+/*
+  Since when, as three moments instead of more and more water (Brent 11-12-2026: "it just gets
+  darker"): fresh — a clear puddle on the floor and a drop still falling; a few days — the floor
+  is dry but the wall has drunk it, a soft damp patch with a brown tide line; longer — the patch
+  has dried to a stain, with salt along the old line and mould spots in it.
+*/
 export function SindsIcoon({ sinds }: { sinds: Keuze["sinds"] }) {
-  const top = { "48u": 26, week: 20, langer: 14 }[sinds];
-  const golf = (y: number) => `M8 ${y} C11 ${y - 2} 13 ${y + 1} 16 ${y - 1} C19 ${y - 3} 21 ${y} 24 ${y - 2} C27 ${y - 4} 29 ${y - 1} 32 ${y - 3}`;
+  const rand = (y: number) => `M8 ${y} C10.5 ${y - 1.6} 12.5 ${y + 0.9} 15 ${y - 0.6} C17.5 ${y - 2.1} 19.5 ${y + 0.4} 22 ${y - 1.2} C24.5 ${y - 2.6} 27 ${y - 0.2} 29.5 ${y - 1.4} C30.5 ${y - 1.9} 31.4 ${y - 1.5} 32 ${y - 1.2}`;
   return (
     <svg viewBox="6 5 28 30" aria-hidden="true">
-      <path className={sinds === "48u" ? "w" : "w w--zacht"} d={`${golf(top)} V33 H8 Z`} />
-      {sinds !== "48u" && <path className="ds-ws-getij" d={golf(top)} />}
+      {sinds === "48u" && (
+        <>
+          {/* a shallow puddle on the floor, with a glint, and the drop that keeps coming */}
+          <path className="w" d="M8 33 V28.4 C11 27.3 14 28.2 17 27.6 C21 27 25 28.1 28 27.4 C29.6 27.1 31 27.5 32 27.8 V33 Z" />
+          <path className="ds-ws-glans" d="M11.5 30.2 H16 M20 29.8 H22.5" />
+          <path className="w" d="M20 12.2 C21.6 14.6 22.4 15.9 22.4 17.1 A2.4 2.4 0 0 1 17.6 17.1 C17.6 15.9 18.4 14.6 20 12.2 Z" />
+        </>
+      )}
+      {sinds === "week" && (
+        <>
+          {/* the floor is dry, the wall drank it: damp darkest low, fading up to a tide line */}
+          <path className="w w--zacht" d={`${rand(21)} V33 H8 Z`} />
+          <path className="w w--zacht" d={`${rand(26.5)} V33 H8 Z`} />
+          <path className="ds-ws-getij" d={rand(21)} />
+        </>
+      )}
       {sinds === "langer" && (
         <>
-          <path className="ds-ws-getij ds-ws-getij--oud" d={golf(top + 6)} />
-          {[[11, 15.5], [15, 14.2], [20, 13.4], [26, 12.2], [29.5, 12]].map(([x, y]) => <circle key={x} className="ds-ws-zout" cx={x} cy={y + 1.6} r="0.9" />)}
+          {/* dried to a stain: a pale band, salt on the old line, mould in the corner */}
+          <path className="ds-ws-vlek" d={`${rand(17)} V33 H8 Z`} />
+          <path className="ds-ws-getij ds-ws-getij--oud" d={rand(17)} />
+          <path className="ds-ws-getij" d={rand(23)} />
+          {[[11.5, 16.4], [17, 15.7], [23.5, 15.1], [28.5, 14.9]].map(([x, y]) => <circle key={x} className="ds-ws-zout" cx={x} cy={y} r="0.75" />)}
+          {[[10.6, 30.4, 1.5], [13.2, 31.4, 1], [12.4, 28.2, 0.9], [9.6, 27, 0.7], [15.2, 29.6, 0.6], [29.6, 30.8, 1.1], [27.6, 31.5, 0.7], [30.4, 28.4, 0.6]]
+            .map(([x, y, r]) => <circle key={`${x}-${y}`} className="ds-ws-schimmel" cx={x} cy={y} r={r} />)}
         </>
       )}
       <rect {...lijn} x="8" y="7" width="24" height="26" rx="1.5" />
