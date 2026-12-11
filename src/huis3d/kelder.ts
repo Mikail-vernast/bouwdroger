@@ -32,11 +32,17 @@ const MIN_B = 2.4;
 const ZIJ_RUN = { min: 2.4, max: 3.4, voet: 1.3 } as const;
 export const KELDER_MIN_L = ZIJ_RUN.min + ZIJ_RUN.voet;
 
-/** The asked size, kept inside the footprint and big enough for the stair. */
+/**
+ * Room left in front of the cellar for the hall its stair comes up into (Kelder3D: landing,
+ * wall and door, 1,1 m + the wall): without it the stair would run up into nothing again.
+ */
+export const KELDER_GANG = 1.5;
+
+/** The asked size, kept inside the footprint, big enough for the stair, and with the hall in front. */
 export function kelderMaatIn(w: number, l: number, gevraagd: KelderMaat): KelderMaat {
   return {
     w: Math.min(w, Math.max(MIN_B, gevraagd.w)),
-    l: Math.min(l, Math.max(KELDER_MIN_L, gevraagd.l)),
+    l: Math.min(l - KELDER_GANG, Math.max(KELDER_MIN_L, gevraagd.l)),
   };
 }
 
