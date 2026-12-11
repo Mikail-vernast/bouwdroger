@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
-import { ClampToEdgeWrapping, Color, DataTexture, DirectionalLight, type InstancedMesh, LinearFilter, type Mesh, Object3D, RGBAFormat, ShaderMaterial, SphereGeometry, MeshStandardMaterial, UnsignedByteType, Vector2, Vector3, Vector4 } from "three";
+import { BoxGeometry, ClampToEdgeWrapping, Color, DataTexture, DirectionalLight, type Group, type InstancedMesh, LinearFilter, type Mesh, Object3D, RGBAFormat, ShaderMaterial, SphereGeometry, MeshStandardMaterial, UnsignedByteType, Vector2, Vector3, Vector4 } from "three";
 import { useHuis, type Brandpunt } from "@/huis3d/3d/IsoHouse3D";
 import { muurVan } from "@/huis3d/3d/interieur/plaatsing";
-import { H } from "@/huis3d/maten";
+import { H, HC } from "@/huis3d/maten";
 import { KELDER } from "@/huis3d/kelder";
 import { kelderBezet } from "@/huis3d/3d/Kelder3D";
 import { WONING, isZolder, type Dak, type Kamer, type Wand } from "@/huis3d/woning";
@@ -67,15 +67,31 @@ const START: Record<Keuze["oorzaak"], number> = { lek: BARST + 2.5, overstroming
 const GROEI = 2.2;
 const NATTE_RUIMTES = ["Badkamer", "Keuken", "Toilet", "Wasplaats"];
 /** The opened-up floor: size on the floor and the depth of the build-up. */
-const PUT = { b: 0.9, d: 0.7, diep: 0.17 };
+const PUT = { b: 1.25, d: 0.9, diep: 0.16 };
+/** The pieces of floor taken out to open it up, stacked beside the opening. */
+const STAPEL = { tegel: { b: 0.42, d: 0.42, h: 0.012, n: 4 }, plank: { b: 0.95, d: 0.14, h: 0.016, n: 5 } } as const;
 const DRUP_N = 3;
 const DRUP_PERIODE = 1.15;
 /** Drops keep falling this long; after that only the stains stay (and the house can rest). */
 const DRUP_DUUR = 26;
-/** Capillary rise grows with time: after a week the damp stands higher in the wall. */
-const OPTREK: Record<Keuze["sinds"], number> = { "48u": 1, week: 1.25, langer: 1.5 };
-/** How old the stains look (uOud): a week shows, longer shows clearly (review 01-12-2026). */
+/**
+ * How old the damage looks (uOud): fresh (wet, dark, shiny), a week (drying edge, tide line,
+ * blisters), longer (salt, flaking paint, rings). The visible step between the three answers.
+ */
 const OUD: Record<Keuze["sinds"], number> = { "48u": 0, week: 0.5, langer: 1 };
+/**
+ * How high the damp stands in a wet wall (m), by how long it has been wet: plaster wicks water up
+ * by capillary action, a few decimetres a day at first. On a cut-open wall (1.1 m) "longer"
+ * reaches nearly to the cut; a far wall at full height shows it climbing on above that.
+ */
+const MUUR_HOOG = (oud: number) => 0.38 + 0.66 * oud;
+/** Without "walls" ticked: just the wet foot of the plaster where the floor water touched it. */
+const VOET = 0.07;
+/** The far face of an inner wall, measured from the room's wall line (the wall is TI = 0.12 thick). */
+const DOOR_N = 0.075;
+/** Where the burst pipe sits in the wall (LekEffect's GAT_Y), and how far its ring of damp spreads. */
+const LEK_Y = 0.55;
+const LEK_KRING = (oud: number) => 0.42 + 0.5 * oud;
 
 export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, water, dak, reduced, droogfilm = 0, onDroogplan, schimmel = false, sinds = null, heelOpen = false }: Props) {
   const huis = useHuis();
@@ -168,15 +184,19 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, w
     get a second pool on top (Brent 01-12-2026): in the leak's room only trickles run from
     where the jet lands to the doors of the other wet rooms.
   */
+  /** The burst pipe: which wall of which room, and where along it (the same spot LekEffect breaks open). */
+  const lekMuur = useMemo(() => {
+    if (oorzaak !== "lek" || !hoofd) return null;
+    const inDeWeg = act === KELDER ? [...huis.meubels, ...kelderBezet(w, l, huis.hoek, huis.trappen)] : huis.meubels;
+    return lekPlek(hoofd, huis.hoek, inDeWeg, w, l);
+  }, [oorzaak, hoofd, act, huis.meubels, huis.hoek, huis.trappen, w, l]);
   const lekPunt = useMemo<[number, number] | null>(() => {
     // A roof leak: the stream comes down straight under the hole (DakEffect lands it there).
     if (dakOpen) return dakOpen.gat.binnen;
-    if (oorzaak !== "lek" || !hoofd) return null;
-    const inDeWeg = act === KELDER ? [...huis.meubels, ...kelderBezet(w, l, huis.hoek, huis.trappen)] : huis.meubels;
-    const { muur, u } = lekPlek(hoofd, huis.hoek, inDeWeg, w, l);
-    const [x, z] = muur.p(u, muur.n0 + 0.7);
+    if (!lekMuur) return null;
+    const [x, z] = lekMuur.muur.p(lekMuur.u, lekMuur.muur.n0 + 0.7);
     return [x, z];
-  }, [oorzaak, hoofd, act, huis.meubels, huis.hoek, huis.trappen, dakOpen, w, l]);
+  }, [lekMuur, dakOpen]);
   /*
     The storey's water as one body (waterKaart): from the source — where the leak's jet lands, else
     the first wet room — it walks through the doors, along a narrow trickle across a hall, into the
@@ -225,7 +245,7 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, w
       uZicht: { value: 0 }, uZaad: { value: 3.1 }, uWater: { value: 0 }, uTijd: { value: 0 },
       uKijk: { value: new Vector3(-1, -1, -1).normalize() }, uZon: { value: new Vector3(11, 24, 6).normalize() },
       uKaart: { value: null }, uKaartMaat: { value: new Vector2(1, 1) }, uVerst: { value: 1 }, uFront: { value: 0 }, uStroomt: { value: 0 },
-      uPaneel: { value: 1 }, uSchimmel: { value: 0 }, uBlus: { value: 0 }, uOud: { value: 0 },
+      uPaneel: { value: 1 }, uSchimmel: { value: 0 }, uBlus: { value: 0 }, uOud: { value: 0 }, uVers: { value: 1 },
       uDroog: { value: 0 }, uDroogBereik: { value: 1 }, uDroogN: { value: 0 },
       uDroogPunt: { value: Array.from({ length: 8 }, () => new Vector2()) },
     },
@@ -305,11 +325,17 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, w
   */
   const toon = useRef({ zicht: 0, water: 0, dek: -1 });
 
-  /* ── walls: damp from the floor up, and the ceiling stain on the far walls ── */
+  /* ── walls: damp from the floor up, the source of the cause, and the ceiling stain ── */
   const muren = useMemo(() => {
     const deuren = huis.openingen.filter((o) => o.verdieping === act);
-    return kamers.flatMap((k) => WANDEN.map((wand) => {
+    // The two facades away from the camera stand to full height; every other wall is cut at HC.
+    const verZ: Wand = huis.hoek.kant === "voor" ? "achter" : "voor";
+    const verX: Wand = huis.hoek.zij === "rechts" ? "links" : "rechts";
+    return kamers.flatMap((k) => WANDEN.flatMap((wand) => {
       const m = muurVan(k, wand, w, l);
+      const gevel = m.n0 < 0.05;
+      const vol = gevel && (wand === verZ || wand === verX);
+      const hb = Math.min(vol ? H : HC, huis.muurH);
       const langsX = wand === "achter" || wand === "voor";
       const lijn = wand === "achter" ? k.z : wand === "voor" ? k.z + k.l : wand === "links" ? k.x : k.x + k.w;
       const gaten = deuren
@@ -318,34 +344,54 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, w
           const [a, b] = [o.van, o.tot].map((v) => wand === "achter" ? v - k.x : wand === "voor" ? k.x + k.w - v : wand === "links" ? k.z + k.l - v : v - k.z);
           return [Math.min(a, b), Math.max(a, b)];
         });
-      const gat = new Vector4(gaten[0]?.[0] ?? -1, gaten[0]?.[1] ?? -1, gaten[1]?.[0] ?? -1, gaten[1]?.[1] ?? -1);
-      const band = new ShaderMaterial({
+      // Windows and glass doors in this wall: the same mapping, onto (u0, u1, y0, y1).
+      const gevelNaam = wand === "rechts" ? "zij" : wand;
+      const ramen = gevel ? huis.ramen
+        .filter((r) => r.verdieping === act && r.gevel === gevelNaam)
+        .map((r) => {
+          const [a, b] = [r.van, r.tot].map((v) => wand === "achter" ? v - k.x : wand === "voor" ? k.x + k.w - v : wand === "links" ? k.z + k.l - v : v - k.z);
+          return new Vector4(Math.min(a, b) - 0.03, Math.max(a, b) + 0.03, r.onder - 0.03, r.boven + 0.03);
+        })
+        .filter((v) => v.y > 0 && v.x < m.L)
+        .slice(0, 4) : [];
+      while (ramen.length < 4) ramen.push(new Vector4(1, -1, 1, -1));
+      const gatVec = (gs: number[][]) => new Vector4(gs[0]?.[0] ?? -1, gs[0]?.[1] ?? -1, gs[1]?.[0] ?? -1, gs[1]?.[1] ?? -1);
+      const maak = (gat: Vector4, door: boolean) => new ShaderMaterial({
         vertexShader: VLAK_VERT, fragmentShader: MUUR_VOCHT_FRAG, transparent: true, depthWrite: false,
         polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
-        uniforms: { uHoog: { value: 0 }, uWater: { value: 0 }, uZicht: { value: 1 }, uSchimmel: { value: 0 }, uSchimmelHoog: { value: 0 }, uBlus: { value: 0 }, uOud: { value: 0 }, uSchimmelVan: { value: new Vector2(-1, -1) }, uMaat: { value: new Vector2(m.L, 1) }, uGat: { value: gat } },
+        uniforms: {
+          uHoog: { value: 0 }, uWater: { value: 0 }, uZicht: { value: 1 }, uSchimmel: { value: 0 }, uSchimmelHoog: { value: 0 }, uBlus: { value: 0 },
+          uOud: { value: 0 }, uVers: { value: 1 }, uDoor: { value: door ? 1 : 0 }, uBoven: { value: 0 }, uBron: { value: new Vector3() },
+          uSchimmelVan: { value: new Vector2(-1, -1) }, uMaat: { value: new Vector2(m.L, hb) }, uGat: { value: gat }, uRaam: { value: ramen },
+        },
       });
       // The ceiling stain only on a wall that stands to full height, around the middle of the
-      // part the camera sees best (or right above where the drops fall, in the cause's room).
-      // An attic has knee walls only: no wall up to a ceiling to stain.
-      const plafond = m.hoog && huis.muurH >= H ? new ShaderMaterial({
+      // part the camera sees best. An attic has knee walls only: no wall up to a ceiling to stain.
+      const plafond = vol && huis.muurH >= H ? new ShaderMaterial({
         vertexShader: VLAK_VERT, fragmentShader: PLAFOND_VLEK_FRAG, transparent: true, depthWrite: false,
         polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
         uniforms: { uZicht: { value: 0 }, uSchimmel: { value: 0 }, uMidden: { value: m.L * 0.55 }, uMaat: { value: new Vector2(m.L, 1.2) } },
       }) : null;
+      const lek = lekMuur && lekMuur.kamer.id === k.id && lekMuur.muur.wand === wand ? lekMuur.u : null;
       const [x, z] = m.p(m.L / 2, m.n0);
-      return { key: `${k.id}-${wand}`, kamer: k.id, x, z, rot: m.rot, L: m.L, p: m.p, band, plafond };
+      const uit = [{ key: `${k.id}-${wand}`, kamer: k.id, x, z, rot: m.rot, L: m.L, hb, vol, door: false, lek, p: m.p, band: maak(gatVec(gaten), false), plafond }];
+      /*
+        An inner wall soaks through: the other side gets the damp too, a little lower and fainter.
+        That side is often the one the camera looks at (a room's near walls turn their wet face
+        away), so without it "walls" barely showed (Brent 11-12-2026). Seen from there the wall
+        runs the other way: doors and the pipe mirror.
+      */
+      if (!gevel) {
+        const [xd, zd] = m.p(m.L / 2, -DOOR_N);
+        const gd = gaten.map(([a, b]) => [m.L - b, m.L - a]);
+        uit.push({ key: `${k.id}-${wand}-door`, kamer: k.id, x: xd, z: zd, rot: m.rot + Math.PI, L: m.L, hb, vol: false, door: true, lek: lek === null ? null : m.L - lek, p: m.p, band: maak(gatVec(gd), true), plafond: null });
+      }
+      return uit;
     }));
-  }, [kamers, huis.openingen, huis.muurH, act, w, l]);
+  }, [kamers, huis.openingen, huis.ramen, huis.muurH, huis.hoek, act, w, l, lekMuur]);
   useEffect(() => () => muren.forEach((m) => { m.band.dispose(); m.plafond?.dispose(); }), [muren]);
   // Extinguishing water: the damp on the walls sooty grey too.
   useEffect(() => { for (const m of muren) m.band.uniforms.uBlus.value = oorzaak === "bluswater" ? 1 : 0; }, [muren, oorzaak]);
-  // How long it stood: older stains on the floor and the walls.
-  useEffect(() => {
-    const oud = OUD[sinds ?? "48u"];
-    vloer.uniforms.uOud.value = oud;
-    for (const m of muren) m.band.uniforms.uOud.value = oud;
-    invalidate();
-  }, [vloer, muren, sinds, invalidate]);
   // Per wall the stretch with wet floor right in front of it: mould only grows where the water
   // stood against the wall (on an open attic that is a few metres, not the whole knee wall).
   useEffect(() => {
@@ -357,7 +403,9 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, w
         if (i < 0 || j < 0 || i >= kaart.nx || j >= kaart.nz) continue;
         if (kaart.afstand[j * kaart.nx + i] <= bereik) { u0 = Math.min(u0, u); u1 = Math.max(u1, u); }
       }
-      m.band.uniforms.uSchimmelVan.value.set(u0 <= u1 ? u0 : -9, u0 <= u1 ? u1 : -9);
+      if (u0 > u1) m.band.uniforms.uSchimmelVan.value.set(-9, -9);
+      else if (m.door) m.band.uniforms.uSchimmelVan.value.set(m.L - u1, m.L - u0);
+      else m.band.uniforms.uSchimmelVan.value.set(u0, u1);
     }
     invalidate();
   }, [muren, kaart, bereik, invalidate]);
@@ -398,7 +446,7 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, w
     const gemeen = { uKijk: { value: new Vector3(-1, -1, -1).normalize() }, uVloer: { value: yf }, uGat: { value: new Vector4(x0, z0, x1, z1) }, uZicht: { value: 0 } };
     const wandMat = (breed: number) => new ShaderMaterial({
       vertexShader: PUT_VERT, fragmentShader: PUT_WAND_FRAG, transparent: true, depthWrite: false,
-      uniforms: { ...gemeen, uLift: { value: 0.011 }, uBreed: { value: breed }, uAfwerking: { value: afwerking } },
+      uniforms: { ...gemeen, uLift: { value: 0.011 }, uBreed: { value: breed }, uAfwerking: { value: afwerking }, uOud: { value: 0 } },
     });
     // Only the two far sides show: the near ones face away from the camera.
     const verZ = huis.hoek.kant === "voor" ? z0 : z1;
@@ -409,26 +457,55 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, w
     ];
     const bodem = new ShaderMaterial({
       vertexShader: PUT_VERT, fragmentShader: PUT_BODEM_FRAG, transparent: true, depthWrite: false,
-      uniforms: { ...gemeen, uLift: { value: 0.010 }, uTijd: { value: 0 } },
+      uniforms: { ...gemeen, uLift: { value: 0.010 }, uTijd: { value: 0 }, uOud: { value: 0 }, uMaat: { value: new Vector2(PUT.b, PUT.d) } },
     });
     const rand = new ShaderMaterial({
       vertexShader: VLAK_VERT, fragmentShader: PUT_RAND_FRAG, transparent: true, depthWrite: false,
       polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3,
-      uniforms: { uZicht: { value: 0 }, uMaat: { value: new Vector2(PUT.b + 0.6, PUT.d + 0.6) }, uGat: { value: new Vector2(PUT.b, PUT.d) } },
+      uniforms: { uZicht: { value: 0 }, uOud: { value: 0 }, uMaat: { value: new Vector2(PUT.b + 1.6, PUT.d + 1.6) }, uGat: { value: new Vector2(PUT.b, PUT.d) } },
     });
-    return { cx, cz, wanden, bodem, rand };
+    /*
+      The floor taken up to open it: tiles or planks stacked beside the opening, a little askew,
+      on the side towards the camera where nothing stands. That is what a floor opened for wet
+      insulation looks like, and it tells "under the floor" apart from "the floor" at a glance.
+    */
+    const soort = tegel ? STAPEL.tegel : STAPEL.plank;
+    // Beside the opening, the far sides first (the cut walls in front hide what lies near them):
+    // the first spot inside the room that keeps clear of the furniture and the opening.
+    const sx = huis.hoek.zij === "rechts" ? -1 : 1, sz = huis.hoek.kant === "voor" ? -1 : 1;
+    const ox = PUT.b / 2 + soort.b / 2 + 0.15, oz = PUT.d / 2 + soort.d / 2 + 0.15;
+    const kandidaten: [number, number][] = [
+      [cx + sx * ox, cz], [cx, cz + sz * oz], [cx + sx * ox, cz + sz * oz],
+      [cx - sx * ox, cz], [cx, cz - sz * oz],
+    ];
+    const vrij = (x: number, z: number) => {
+      const v = { x0: x - soort.b / 2 - 0.05, x1: x + soort.b / 2 + 0.05, z0: z - soort.d / 2 - 0.05, z1: z + soort.d / 2 + 0.05 };
+      if (v.x0 < hoofd.x + 0.1 || v.x1 > hoofd.x + hoofd.w - 0.1 || v.z0 < hoofd.z + 0.1 || v.z1 > hoofd.z + hoofd.l - 0.1) return false;
+      return !huis.meubels.some((m) => m.vak.x0 < v.x1 && m.vak.x1 > v.x0 && m.vak.z0 < v.z1 && m.vak.z1 > v.z0);
+    };
+    const naast = kandidaten.find(([x, z]) => vrij(x, z)) ?? null;
+    const stapel = naast ? Array.from({ length: soort.n }, (_, i) => ({
+      pos: new Vector3(naast[0] + Math.sin(i * 2.3) * 0.025, yf + soort.h * (i + 0.5), naast[1] + Math.cos(i * 1.7) * 0.02),
+      rot: Math.sin(i * 3.1) * 0.09,
+    })) : [];
+    const stapelGeo = new BoxGeometry(soort.b, soort.h, soort.d);
+    // The underside of a lifted piece is wet and dirty; its top the floor's own finish.
+    const stapelMat = new MeshStandardMaterial({ color: afwerking.clone().multiplyScalar(0.92), roughness: tegel ? 0.35 : 0.7 });
+    return { cx, cz, wanden, bodem, rand, stapel, stapelGeo, stapelMat };
   }, [hoofd, huis.hoek, huis.meubels, yf]);
-  useEffect(() => () => { if (put) { put.wanden.forEach((x) => x.mat.dispose()); put.bodem.dispose(); put.rand.dispose(); } }, [put]);
+  useEffect(() => () => { if (put) { put.wanden.forEach((x) => x.mat.dispose()); put.bodem.dispose(); put.rand.dispose(); put.stapelGeo.dispose(); put.stapelMat.dispose(); } }, [put]);
 
   /* ── timing: each answer grows in, and fades out when unticked ── */
   const t0 = useRef(performance.now());
   useEffect(() => { t0.current = performance.now(); }, [oorzaak]);
   const stand = useRef<Record<Nat, number>>({ vloer: 0, muren: 0, plafond: 0, isolatie: 0 });
   const schimmelStand = useRef(0);
+  const oudStand = useRef(OUD[sinds ?? "48u"]);
   const vloerRef = useRef<Mesh>(null);
   const bandRefs = useRef<Mesh[]>([]);
   const vlekRefs = useRef<(Mesh | null)[]>([]);
   const putRef = useRef<Mesh[]>([]);
+  const stapelRef = useRef<Group>(null);
   useEffect(() => { invalidate(); }, [nat, kamers, omvang, m2, water, schimmel, sinds, invalidate]);
   const kijk = useMemo(() => new Vector3(), []);
   // The sun of the house (IsoHouse3D turns it with the corner): the water's glints follow it.
@@ -468,7 +545,13 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, w
     schimmelStand.current = stapNaar(schimmelStand.current, schimmelDoel, delta, GROEI * 1.4, reduced);
     if (schimmelStand.current !== schimmelDoel) beweegt = true;
     const sch = ease(schimmelStand.current);
-    const optrek = OPTREK[sinds ?? "48u"];
+    // How old it looks eases to the answer, so switching "since when" visibly dries the stain,
+    // pushes the damp up the wall and lets the salt come out, instead of jumping.
+    const oudDoel = OUD[sinds ?? "48u"];
+    oudStand.current = stapNaar(oudStand.current, oudDoel, delta, 1.6, reduced);
+    if (oudStand.current !== oudDoel) beweegt = true;
+    const oud = ease(oudStand.current);
+    const vers = 1 - Math.min(1, oud * 2);
 
     // The wet rooms: in once the house stands open and the extent is answered (after the cause's
     // own animation), the water layer while the visitor says water still stands.
@@ -519,21 +602,35 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, w
     u.uStroomt.value = stroomt ? 1 : 0;
     u.uDroog.value = dr.actief ? dr.droog : 0;
     u.uSchimmel.value = sch;
+    u.uOud.value = oud;
+    u.uVers.value = vers;
     if (vloerRef.current) vloerRef.current.visible = z > 0.001 && front.current > 0;
+    const sm = ease(s.muren);
+    const droogt = dr.actief ? dr.droog : 0;
     muren.forEach((m, i) => {
-      // Soaked low down with a dirty line where the water stood, damp creeping higher above it.
-      // While drying, the damp sinks back down the wall and pales.
-      const hoog = (0.15 + 0.62 * ease(s.muren)) * optrek;
-      m.band.uniforms.uHoog.value = hoog * (1 - 0.65 * (dr.actief ? dr.droog : 0));
-      m.band.uniforms.uWater.value = 0.22 * ease(s.muren);
-      // Before "walls" is ticked, a faint damp foot already marks the wet rooms.
+      const bu = m.band.uniforms;
+      // Ticked: soaked up to where time has wicked it (higher on a full-height far wall).
+      // Not ticked: only the wet foot where the floor water touched the plaster.
+      const hoog = VOET + (MUUR_HOOG(oud) * (m.vol ? 1.25 : 1) - VOET) * sm;
+      bu.uHoog.value = hoog * (1 - 0.65 * droogt);
+      // A flood leaves its line high on the wall; elsewhere the water stood a few cm on the floor.
+      bu.uWater.value = (oorzaak === "overstroming" ? 0.42 : 0.04) * sm;
+      bu.uOud.value = oud;
+      bu.uVers.value = vers;
+      // The ring of damp round the burst pipe, growing with time.
+      if (m.lek !== null) bu.uBron.value.set(m.lek, LEK_Y, LEK_KRING(oud) * sm * (m.door ? 0.8 : 1) * (1 - 0.5 * droogt));
+      // Water from above, on every wall that stands up to the ceiling (a cut wall has no ceiling to
+      // run down from): rain gets in along the top of the outer walls, extinguishing water was
+      // sprayed in high. Strongest in the room under the hole.
+      const vanBoven = m.vol && (oorzaak === "bluswater" || oorzaak === "dak") ? (m.kamer === hoofd?.id ? 1 : 0.75) : 0;
+      bu.uBoven.value = vanBoven * sm * (1 - 0.6 * droogt);
       // ... and only once the water has reached that room.
-      const muurZicht = Math.max(ease(s.muren), ease(r.zicht) * 0.55) * (voort.current.get(m.kamer) ?? 1) * (1 - 0.8 * (dr.actief ? dr.droog : 0));
-      m.band.uniforms.uZicht.value = muurZicht;
+      const muurZicht = Math.max(sm, ease(r.zicht) * 0.55) * (voort.current.get(m.kamer) ?? 1) * (1 - 0.8 * droogt);
+      bu.uZicht.value = muurZicht;
       // Mould: in the rooms the water reached, up to the damp's height before the drying (it stays).
-      const muurSchimmel = sch * Math.max(ease(s.muren), ease(r.zicht)) * (voort.current.get(m.kamer) ?? 1);
-      m.band.uniforms.uSchimmel.value = muurSchimmel;
-      m.band.uniforms.uSchimmelHoog.value = Math.max(hoog, 0.4);
+      const muurSchimmel = sch * Math.max(sm, ease(r.zicht)) * (voort.current.get(m.kamer) ?? 1);
+      bu.uSchimmel.value = muurSchimmel;
+      bu.uSchimmelHoog.value = Math.max(hoog, 0.4);
       const b = bandRefs.current[i];
       if (b) b.visible = muurZicht > 0.001 || muurSchimmel > 0.001;
       if (m.plafond) { m.plafond.uniforms.uZicht.value = ease(s.plafond); m.plafond.uniforms.uSchimmel.value = sch; }
@@ -561,12 +658,16 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, w
     if (put) {
       camera.getWorldDirection(kijk);
       const z = ease(s.isolatie);
-      for (const x of put.wanden) { x.mat.uniforms.uKijk.value.copy(kijk); x.mat.uniforms.uZicht.value = z; }
+      for (const x of put.wanden) { x.mat.uniforms.uKijk.value.copy(kijk); x.mat.uniforms.uZicht.value = z; x.mat.uniforms.uOud.value = oud; }
       put.bodem.uniforms.uKijk.value.copy(kijk);
       put.bodem.uniforms.uZicht.value = z;
       put.bodem.uniforms.uTijd.value = t;
+      put.bodem.uniforms.uOud.value = oud;
       put.rand.uniforms.uZicht.value = z;
+      put.rand.uniforms.uOud.value = oud;
       for (const m of putRef.current) if (m) m.visible = s.isolatie > 0.001;
+      // The stack rises out of the floor as the opening appears.
+      if (stapelRef.current) { stapelRef.current.visible = s.isolatie > 0.001; stapelRef.current.scale.set(1, Math.max(0.001, z), 1); }
     }
 
     // Standing water glints: keep drawing while it shows — but its waves drift slowly, so ~24
@@ -590,8 +691,8 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, w
       </mesh>
       {muren.map((m, i) => (
         <group key={m.key} position={[m.x, yf, m.z]} rotation={[0, m.rot, 0]}>
-          <mesh ref={(el) => { if (el) bandRefs.current[i] = el; }} position={[0, 0.5, 0.005]} material={m.band} renderOrder={2} visible={false}>
-            <planeGeometry args={[m.L - 0.02, 1]} />
+          <mesh ref={(el) => { if (el) bandRefs.current[i] = el; }} position={[0, m.hb / 2, 0.005]} material={m.band} renderOrder={2} visible={false}>
+            <planeGeometry args={[m.L - 0.02, m.hb]} />
           </mesh>
           {m.plafond && (
             <mesh ref={(el) => { vlekRefs.current[i] = el; }} position={[0, H - 0.6, 0.006]} material={m.plafond} renderOrder={2} visible={false}>
@@ -616,8 +717,13 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, w
             </mesh>
           ))}
           <mesh ref={(el) => { if (el) putRef.current[3] = el; }} rotation={[-Math.PI / 2, 0, 0]} position={[put.cx, yf + 0.013, put.cz]} material={put.rand} renderOrder={7} visible={false}>
-            <planeGeometry args={[PUT.b + 0.6, PUT.d + 0.6]} />
+            <planeGeometry args={[PUT.b + 1.6, PUT.d + 1.6]} />
           </mesh>
+          <group ref={stapelRef} position={[0, yf, 0]} visible={false}>
+            {put.stapel.map((x, i) => (
+              <mesh key={i} geometry={put.stapelGeo} material={put.stapelMat} position={[x.pos.x, x.pos.y - yf, x.pos.z]} rotation={[0, x.rot, 0]} castShadow receiveShadow />
+            ))}
+          </group>
         </>
       )}
     </>

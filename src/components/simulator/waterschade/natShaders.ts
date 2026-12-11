@@ -1,4 +1,4 @@
-import { MUUR_NAT_FRAG, RUIS } from "./shaders";
+import { RUIS } from "./shaders";
 
 /*
   Shaders for "what is wet" (NatSchade.tsx): the damage the visitor ticks, drawn the same way for
@@ -25,48 +25,182 @@ float kolonies(vec2 p, float dicht) {
 `;
 
 /**
- * Damp walls: the flood's wall, a little stronger, so a damp band reads in the whole-house view too.
- * Mould only when the visitor says they see it (uSchimmel 0..1): colonies of black specks in a
- * grey-green bloom, thickest in the corners and under the damp's top edge, up to uSchimmelHoog.
- * It does not dry away with the damp: drying does not kill mould, that is the treatment after.
+ * A wet wall, the way it looks in a house after water damage (rewritten 11-12-2026: the old band
+ * was grey, 34 % opaque and under 0.8 m, and nobody saw a difference when "walls" was ticked).
+ * Three sources, each answered by the visitor's cause, on top of each other:
+ *
+ * - rising damp from the floor up to uHoog: soaked plaster, darkest at the foot, with a ragged top;
+ * - uBron (u, height, radius along the wall in m): the ring of damp around a burst pipe in the
+ *   wall, drawn out downward because the water sinks through the plaster;
+ * - uBoven (0..1): water from above (roof, extinguishing water) on a wall up to the ceiling: a
+ *   soaked band under the ceiling and runs down the plaster.
+ *
+ * How long it has been wet (uOud 0 → 1) changes the material, not just the height:
+ * - fresh (uVers): wet plaster is dark and even, with a soft top edge and a damp sheen;
+ * - a week: it starts drying from the edge: a brown tide line at the top, paint blistering;
+ * - longer: several tide rings, white salt blooming out of the plaster at the drying front,
+ *   paint flaking off in patches. Mould only when the visitor says they see it (uSchimmel).
+ *
+ * uDoor = 1: the far side of an inner wall, where the damp has soaked through: lower and fainter.
+ * uWater: a flood's line where the water stood against the wall (m), 0 = none.
+ * p.x runs 0..uMaat.x along the wall, p.y 0..uMaat.y up from the floor. Doors (uGat) are skipped.
  */
-export const MUUR_VOCHT_FRAG = MUUR_NAT_FRAG
-  .replace("uniform float uHoog, uWater, uZicht;", "uniform float uHoog, uWater, uZicht, uSchimmel, uSchimmelHoog, uBlus, uOud;\n// Along the wall (m), the stretch with wet floor in front of it: only there mould grows.\nuniform vec2 uSchimmelVan;")
-  .replace("void main() {", SCHIMMEL_GLSL + "\nvoid main() {")
-  .replace("if (uZicht <= 0.0) discard;", "if (uZicht <= 0.0 && uSchimmel <= 0.0) discard;")
-  .replace(
-    "  if (vocht <= 0.001) discard;",
-    `  float sTop = uSchimmelHoog + (r1 - 0.5) * 0.16;
+export const MUUR_VOCHT_FRAG = /* glsl */ `
+uniform float uHoog, uWater, uZicht, uSchimmel, uSchimmelHoog, uBlus, uOud, uVers, uDoor, uBoven;
+uniform vec3 uBron;
+uniform vec2 uMaat, uSchimmelVan;
+uniform vec4 uGat;
+// Windows and glass doors in this wall (u0, u1, y0, y1; u1 < u0 = none): no damp on the glass.
+uniform vec4 uRaam[4];
+varying vec2 vUv;
+${RUIS}
+${SCHIMMEL_GLSL}
+void over(inout vec3 rgb, inout float alpha, vec3 kleur, float a) {
+  a = clamp(a, 0.0, 0.97);
+  rgb = rgb * (1.0 - a) + kleur * a;
+  alpha = alpha * (1.0 - a) + a;
+}
+float lijn(float d, float b) { return 1.0 - smoothstep(b * 0.4, b, abs(d)); }
+void main() {
+  vec2 p = vUv * uMaat;
+  if ((p.x > uGat.x && p.x < uGat.y) || (p.x > uGat.z && p.x < uGat.w)) discard;
+  for (int i = 0; i < 4; i++) {
+    vec4 r = uRaam[i];
+    if (p.x > r.x && p.x < r.y && p.y > r.z && p.y < r.w) discard;
+  }
+  if (uZicht <= 0.0 && uSchimmel <= 0.0) discard;
+  float r1 = ruis(vec2(p.x * 2.4, 0.5));
+  float r2 = ruis(p * 9.0);
+  float r3 = ruis(p * 3.2 + 4.0);
+
+  /* ── rising damp: soaked from the floor, a ragged top that gets wilder the longer it stands ── */
+  float top = uHoog * (1.0 - 0.25 * uDoor) + (r1 - 0.5) * (0.1 + 0.16 * uOud) + (r2 - 0.5) * 0.035;
+  float zacht = 0.05 + 0.08 * (1.0 - uOud);
+  float stijg = ssOm(top - zacht, top + 0.01, p.y);
+  // How far under its edge a point is (0 at the edge), for the tide rings and the salt.
+  float onderTop = top - p.y;
+
+  /* ── the ring round a burst pipe, sinking downward ── */
+  float bron = 0.0, bronRand = 1e3;
+  if (uBron.z > 0.01) {
+    vec2 d = p - uBron.xy;
+    d.y *= d.y < 0.0 ? 0.5 : 1.25;
+    float bd = length(d) + (r3 - 0.5) * 0.22 * uBron.z + (r2 - 0.5) * 0.03;
+    bron = ssOm(uBron.z - 0.05, uBron.z + 0.01, bd);
+    bronRand = uBron.z - bd;
+  }
+
+  /* ── from above: soaked under the ceiling, runs down the plaster ── */
+  float boven = 0.0;
+  if (uBoven > 0.01) {
+    float vt = uMaat.y - p.y;
+    float band = ssOm(0.12 + 0.3 * uBoven, 0.2 + 0.34 * uBoven, vt + (r1 - 0.5) * 0.12);
+    float kol = floor(p.x * 3.1);
+    float f = fract(p.x * 3.1 + (ruis(vec2(p.y * 1.3, kol)) - 0.5) * 0.12);
+    float lengte = (0.35 + 1.1 * hash(vec2(kol, 3.0))) * uBoven * (0.7 + 0.5 * uOud);
+    float loop = (1.0 - smoothstep(0.035, 0.09 + 0.05 * hash(vec2(kol, 9.0)), abs(f - 0.5))) * ssOm(lengte - 0.12, lengte, vt) * step(0.35, hash(vec2(kol, 5.0)));
+    boven = max(band, loop * 0.85);
+  }
+
+  float nat = max(max(stijg, bron), boven) * uZicht;
+
+  /* ── mould (as before): only where the visitor sees it, along the wet floor ── */
+  float sTop = uSchimmelHoog + (r1 - 0.5) * 0.16;
   float hoek = 1.0 - smoothstep(0.05, 0.95, min(p.x, uMaat.x - p.x));
   float onderRand = smoothstep(sTop - 0.45, sTop - 0.08, p.y);
   float rafelX = (ruis(vec2(p.y * 3.0, 9.0)) - 0.5) * 0.5;
   float stuk = smoothstep(uSchimmelVan.x - 0.2, uSchimmelVan.x + 0.3, p.x + rafelX) * ssOm(uSchimmelVan.y - 0.3, uSchimmelVan.y + 0.2, p.x + rafelX);
   float wolk = smoothstep(0.45, 0.85, ruis(p * 1.7 + 11.0) * 0.7 + hoek * 0.45 + onderRand * 0.2)
-    * ssOm(sTop - 0.05, sTop + 0.01, p.y) * stuk * uSchimmel;
+    * ssOm(sTop - 0.05, sTop + 0.01, p.y) * stuk * uSchimmel * (1.0 - 0.6 * uDoor);
+  if (nat <= 0.002 && wolk <= 0.002) discard;
+
+  vec3 rgb = vec3(0.0);
+  float alpha = 0.0;
+
+  /* ── the soaked plaster ── */
+  // Fresh: dark, even, a little cool. Older: it dries from the top down and goes yellow-brown.
+  vec3 natVers = vec3(0.19, 0.165, 0.13);
+  vec3 natOud = vec3(0.40, 0.30, 0.17);
+  vec3 doorweekt = mix(natVers, natOud, uOud);
+  // Extinguishing water: sooty grey instead of brown.
+  doorweekt = mix(doorweekt, vec3(0.34, 0.33, 0.31), uBlus);
+  // Darkest near the floor (or the pipe), lighter towards the drying edge; older = paler body.
+  float diepte = clamp(onderTop / max(top, 0.15), 0.0, 1.0);
+  // Fresh: soaked through and dark all the way up. Older: the body has started to dry and pales,
+  // what stays dark is the foot and the edge (see the tide line below).
+  float lichaam = mix(0.5, 0.78, diepte) * (1.0 - 0.18 * uOud) + 0.06 * (r3 - 0.5);
+  float bronLichaam = bron * (0.6 + 0.2 * smoothstep(0.0, uBron.z * 0.6, bronRand)) * (1.0 - 0.15 * uOud);
+  float a0 = max(stijg * lichaam, max(bronLichaam, boven * (0.62 - 0.12 * uOud)));
+  over(rgb, alpha, doorweekt, a0 * (1.0 - 0.25 * uDoor));
+
+  // A flood's line where the water stood, with mud below it.
+  if (uWater > 0.01) {
+    float wl = uWater + (ruis(vec2(p.x * 7.0, 3.0)) - 0.5) * 0.015;
+    float onder = ssOm(wl - 0.004, wl + 0.004, p.y);
+    float modder = ssOm(0.02, 0.09 + (r1 - 0.5) * 0.04, p.y);
+    over(rgb, alpha, mix(vec3(0.30, 0.24, 0.17), vec3(0.22, 0.16, 0.10), modder), onder * (0.35 + 0.3 * modder));
+    over(rgb, alpha, vec3(0.26, 0.18, 0.10), lijn(p.y - wl + 0.008, 0.02) * 0.75);
+  }
+
+  /* ── the drying edge: tide lines (a week on), more rings and salt (longer) ── */
+  vec3 bruin = mix(vec3(0.40, 0.27, 0.13), vec3(0.2, 0.19, 0.18), uBlus);
+  float getij = lijn(onderTop - 0.012, 0.022 + 0.01 * r2) * stijg;
+  float getijB = lijn(bronRand - 0.015, 0.024) * step(-0.02, bronRand) * step(0.01, uBron.z);
+  over(rgb, alpha, bruin, max(getij, getijB) * (0.15 + 0.6 * smoothstep(0.15, 0.6, uOud)) * (1.0 - 0.4 * uDoor));
+  // Older rings below the edge: the damp stood higher before and pulled back in steps.
+  float ringen = 0.0;
+  for (int i = 1; i < 3; i++) {
+    float off = float(i) * (0.13 + 0.04 * r1);
+    ringen = max(ringen, lijn(onderTop - off, 0.012) * stijg);
+    if (uBron.z > 0.01) ringen = max(ringen, lijn(bronRand - off * 0.9, 0.014) * step(0.0, bronRand));
+  }
+  over(rgb, alpha, bruin, ringen * 0.3 * smoothstep(0.55, 1.0, uOud) * (1.0 - 0.5 * uDoor));
+
+  // Salt: white bloom where the water evaporates, just under the drying edge. Fluffy, broken.
+  float zoutVeld = ruis(p * 46.0) * 0.45 + ruis(p * 13.0 + 2.0) * 0.35 + ruis(vec2(p.x * 4.0, 1.0)) * 0.2;
+  float zoutBand = (smoothstep(0.0, 0.025, onderTop) * ssOm(0.05, 0.11 + 0.05 * r3, onderTop)) * stijg
+    + (smoothstep(0.0, 0.025, bronRand) * ssOm(0.05, 0.1, bronRand)) * step(0.01, uBron.z);
+  float zout = smoothstep(0.55, 0.7, zoutVeld) * zoutBand * smoothstep(0.5, 1.0, uOud) * (1.0 - uBlus) * (1.0 - 0.5 * uDoor);
+  over(rgb, alpha, vec3(0.93, 0.92, 0.88), zout * 0.85);
+
+  // Paint blisters (a week): round bubbles lifted off the wet plaster, lit from above.
+  float blaasZone = nat * smoothstep(0.08, 0.3, uOud) * (1.0 - smoothstep(0.75, 1.0, uOud) * 0.6) * (1.0 - uDoor);
+  vec2 bc = floor(p / 0.075);
+  vec2 bf = fract(p / 0.075) - 0.5 - (vec2(hash(bc + 2.0), hash(bc + 5.0)) - 0.5) * 0.4;
+  float br = 0.12 + 0.22 * hash(bc + 8.0);
+  float isBlaas = step(1.0 - 0.32 * blaasZone, hash(bc + 1.0));
+  float bl = length(bf);
+  float blaas = isBlaas * (1.0 - smoothstep(br * 0.8, br, bl));
+  float licht = clamp(dot(normalize(bf + 1e-4), vec2(-0.5, 0.85)), -1.0, 1.0) * smoothstep(br * 0.2, br, bl);
+  over(rgb, alpha, vec3(0.96, 0.94, 0.9), blaas * max(licht, 0.0) * 0.75);
+  over(rgb, alpha, vec3(0.18, 0.15, 0.12), blaas * max(-licht, 0.0) * 0.55);
+
+  // Flaking paint (longer): patches where the paint let go, the grey plaster under it, a light
+  // curled edge and a thin shadow.
+  float schil = ruis(p * 8.5 + 17.0) * 0.7 + ruis(p * 24.0) * 0.3;
+  float schilZone = smoothstep(0.55, 1.0, uOud) * (1.0 - uDoor)
+    * max(stijg * smoothstep(0.04, 0.1, onderTop) * ssOm(0.25, 0.4, onderTop), bron * smoothstep(0.03, 0.1, bronRand));
+  float gat = smoothstep(0.73, 0.75, schil) * schilZone;
+  float krul = lijn(schil - 0.735, 0.012) * schilZone;
+  over(rgb, alpha, vec3(0.55, 0.51, 0.45), gat * 0.8);
+  over(rgb, alpha, vec3(0.97, 0.96, 0.93), krul * 0.7);
+
+  // Fresh: a faint wet sheen, streaky where the water runs down.
+  float glans = smoothstep(0.55, 0.9, ruis(vec2(p.x * 6.0, p.y * 1.2) + 3.0)) * nat * uVers * (1.0 - uBlus);
+  over(rgb, alpha, vec3(0.82, 0.86, 0.88), glans * 0.16);
+
+  /* ── mould on top of it all ── */
   float waas = smoothstep(0.0, 0.6, wolk) * (0.45 + 0.55 * ruis(p * 5.0 + 2.0));
   float korrel = kolonies(p, wolk * 0.85);
-  if (vocht <= 0.001 && wolk <= 0.001) discard;`,
-  )
-  // The flood's always-on mould spots go: here mould is an answer, not decoration.
-  .replace("kleur = mix(kleur, vec3(0.16, 0.16, 0.12), stip * 0.85);", "")
-  .replace("a = max(a, stip * 0.6);", "")
-  .replace(
-    "gl_FragColor = vec4(kleur, a * vocht * uZicht);",
-    `float aD = min(1.0, a * 1.6) * vocht * uZicht;
-  // Extinguishing water: sooty grey instead of the brown of a flood.
-  kleur = mix(kleur, vec3(dot(kleur, vec3(0.33))) * 0.55, uBlus);
-  // Older damp: the plaster yellows to brown, and the band reads stronger (uOud, how long it stood).
-  kleur = mix(kleur, kleur * vec3(0.92, 0.8, 0.62), uOud * 0.7 * (1.0 - uBlus));
-  aD = min(1.0, aD * (1.0 + 0.3 * uOud));
-  vec3 c = kleur * 0.9 * aD;
-  float al = aD;
-  float aw = waas * 0.62;
-  c = c * (1.0 - aw) + vec3(0.17, 0.19, 0.14) * aw; al = al * (1.0 - aw) + aw;
-  float ak = korrel * 0.9;
-  c = c * (1.0 - ak) + vec3(0.06, 0.07, 0.05) * ak; al = al * (1.0 - ak) + ak;
-  if (al < 0.003) discard;
-  gl_FragColor = vec4(c / al, al);`,
-  );
+  over(rgb, alpha, vec3(0.45, 0.47, 0.41), waas * 0.62);
+  over(rgb, alpha, vec3(0.28, 0.3, 0.26), korrel * 0.9);
+
+  if (alpha < 0.003) discard;
+  // The colours above are picked as they should look on screen; the frame is converted to sRGB
+  // after this (like the floor's), so hand it linear values or every stain comes out washed out.
+  gl_FragColor = vec4(pow(rgb / alpha, vec3(2.2)), alpha);
+}
+`;
 
 /** World-space plane: uv plus the world position, for noise that lines up across rooms. */
 export const NAT_VERT = /* glsl */ `
@@ -103,6 +237,8 @@ uniform float uBlus;
 // How long the water stood (0 = a day or two, 0.5 = a week, 1 = longer): an older stain is darker
 // and more mottled, with more and bolder tide rings and a heavier salt crust.
 uniform float uOud;
+// Fresh (0..1, under two days): the stain is still wet, so it shines; it goes matte as it dries.
+uniform float uVers;
 uniform vec2 uDroogPunt[8];
 uniform int uDroogN;
 uniform vec2 uKaartMaat;
@@ -237,6 +373,17 @@ void main() {
   over(rgb, alpha, mix(vec3(0.12, 0.095, 0.065), vec3(0.05, 0.045, 0.04), uBlus), kringen * (0.4 + 0.35 * uOud));
   over(rgb, alpha, mix(vec3(0.20, 0.13, 0.06), vec3(0.03, 0.028, 0.026), uBlus), rand * (0.85 + 0.1 * uBlus));
   over(rgb, alpha, mix(vec3(0.66, 0.60, 0.50), vec3(0.42, 0.41, 0.4), uBlus), zout * (0.4 + 0.3 * uOud));
+  // Still wet (fresh): the soaked floor shines — the reflection of the room and the sun's glints
+  // on a wet film, broken up where it has started to dry. This is what tells "two days" apart
+  // from "a week" at a glance: a week-old stain is matte.
+  float film = doorweekt * schade * uVers;
+  over(rgb, alpha, vlek * 0.8, film * 0.2);
+  over(rgb, alpha, vec3(0.55, 0.62, 0.68), film * (0.05 + 0.25 * fresnel));
+  over(rgb, alpha, vec3(1.0, 0.95, 0.85), film * zon * 0.6);
+  // Longer: a white salt crust where the water dried last, just inside its old edge.
+  float randBand = lijn(d + 0.06, 0.04, aa);
+  float bloei = smoothstep(0.5, 0.68, ruis(p * 34.0 + uZaad) * 0.6 + ruis(p * 7.0) * 0.4) * randBand * poort * schade * smoothstep(0.55, 1.0, uOud) * (1.0 - uHout * 0.5) * breedGenoeg * (1.0 - uBlus);
+  over(rgb, alpha, vec3(0.9, 0.88, 0.83), bloei * 0.6);
   // Extinguishing water carries the fire with it: a grey film of ash drifting on it, swirling
   // slowly, and flakes of char.
   vec2 asDrift = vec2(uTijd * 0.05, -uTijd * 0.035);
@@ -363,56 +510,103 @@ varying vec2 vOpVloer;
 bool inGat() { return vOpVloer.x > uGat.x && vOpVloer.x < uGat.z && vOpVloer.y > uGat.y && vOpVloer.y < uGat.w; }
 `;
 
+/** The floor build-up, in metres below the finished floor (NatSchade's PUT.diep is the bottom). */
+const OPBOUW = /* glsl */ `
+const float AFW = 0.018;   // finish: tiles or parquet
+const float CHAPE = 0.115; // screed, the heating pipes lie at its foot
+const float BUIS = 0.1;    // the pipes' centre
+const float STEEK = 0.15;  // pipe spacing
+`;
+
 /**
- * The side of the opened-up floor: the floor build-up in section, top to bottom: the finish,
- * the screed with the heating pipes in it, the insulation, soaked, and water standing on the slab.
+ * The side of the opened-up floor: the build-up in section, top to bottom: the finish, the screed
+ * with the heating pipes cut across at its foot, and the insulation under it, soaked. The water
+ * has risen into the screed by capillary action: a dark wet band that climbs with time (uOud).
  * vUv.y = 1 at the floor, vDiep = metres below it.
  */
 export const PUT_WAND_FRAG = /* glsl */ `
-uniform float uZicht, uBreed;
+uniform float uZicht, uBreed, uOud;
 uniform vec3 uAfwerking;
 varying vec2 vUv;
 varying float vDiep;
 ${RUIS}
 ${IN_GAT}
+${OPBOUW}
 void main() {
   if (uZicht <= 0.0 || !inGat()) discard;
   float d = vDiep;
+  float u = vUv.x * uBreed;
   vec3 kleur;
-  if (d < 0.016) kleur = uAfwerking;
-  else if (d < 0.085) {
-    kleur = vec3(0.62, 0.60, 0.56) * (0.9 + ruis(vec2(vUv.x * uBreed * 40.0, d * 300.0)) * 0.15);
-    // Heating pipes cut across: rings every 15 cm.
-    float u = vUv.x * uBreed;
-    vec2 c = vec2(fract(u / 0.15) * 0.15 - 0.075, d - 0.05);
+  if (d < AFW) kleur = uAfwerking * (d > AFW - 0.004 ? 0.7 : 1.0);
+  else if (d < CHAPE) {
+    kleur = vec3(0.64, 0.62, 0.58) * (0.88 + ruis(vec2(u * 40.0, d * 300.0)) * 0.16);
+    // Heating pipes cut across at the foot of the screed: a ring of pipe, dark inside.
+    vec2 c = vec2(fract(u / STEEK) * STEEK - STEEK * 0.5, d - BUIS);
     float r = length(c);
-    if (r < 0.011) kleur = mix(vec3(0.85, 0.35, 0.22), vec3(0.20, 0.30, 0.45), smoothstep(0.006, 0.0075, r));
-  } else if (d < 0.145) {
-    kleur = mix(vec3(0.80, 0.74, 0.52), vec3(0.45, 0.43, 0.33), 0.75) * (0.85 + ruis(vec2(vUv.x * uBreed * 25.0, d * 150.0)) * 0.25);
-  } else kleur = vec3(0.32, 0.31, 0.30);
-  // Darker where it is wet: the bottom of the screed and all of the insulation.
-  kleur *= 1.0 - smoothstep(0.06, 0.12, d) * 0.25;
+    if (r < 0.011) kleur = mix(vec3(0.86, 0.36, 0.2), vec3(0.12, 0.16, 0.2), smoothstep(0.006, 0.0075, r));
+  } else {
+    // Insulation (PUR, yellowish), with its foil on top.
+    kleur = vec3(0.84, 0.78, 0.55) * (0.85 + ruis(vec2(u * 25.0, d * 150.0)) * 0.22);
+    if (d < CHAPE + 0.004) kleur = vec3(0.78, 0.8, 0.82);
+  }
+  // Wet: the insulation and the foot of the screed, the wet climbing higher the longer it stood.
+  float natTot = mix(0.075, 0.035, uOud) + (ruis(vec2(u * 6.0, 1.0)) - 0.5) * 0.02;
+  float nat = smoothstep(natTot - 0.012, natTot + 0.012, d);
+  kleur *= 1.0 - nat * (0.32 + 0.12 * uOud);
+  kleur = mix(kleur, kleur * vec3(0.9, 0.82, 0.68), nat * uOud * 0.8);
   gl_FragColor = vec4(kleur, uZicht);
 }
 `;
 
-/** The bottom of the opened-up floor: water standing on the slab, catching the light. */
+/**
+ * The bottom of the opened-up floor: the insulation with the heating pipes lying on it in their
+ * loops, and the water standing between them. Fresh: clear water catching the light. Longer: it
+ * goes murky brown, the insulation stains dark along the waterline, black spots on the foil.
+ */
 export const PUT_BODEM_FRAG = /* glsl */ `
-uniform float uZicht, uTijd;
+uniform float uZicht, uTijd, uOud;
+uniform vec2 uMaat;
 varying vec2 vUv;
 ${RUIS}
 ${IN_GAT}
+${OPBOUW}
 void main() {
   if (uZicht <= 0.0 || !inGat()) discard;
-  float golf = ruis(vUv * vec2(9.0, 7.0) + vec2(uTijd * 0.15, 0.0));
-  vec3 kleur = mix(vec3(0.18, 0.24, 0.27), vec3(0.42, 0.52, 0.56), smoothstep(0.55, 0.9, golf));
+  vec2 p = vUv * uMaat;
+  // The foil over the insulation, with its printed grid (that is how a heating floor looks open).
+  vec3 kleur = vec3(0.8, 0.82, 0.84) * (0.92 + ruis(p * 14.0) * 0.1);
+  vec2 g = abs(fract(p / 0.05) - 0.5);
+  kleur *= 1.0 - (1.0 - smoothstep(0.0, 0.04, min(g.x, g.y))) * 0.08;
+  // Water: where the bottom is lowest (noise), more of it the fresher it is.
+  float laag = ruis(p * 2.6 + 3.0) * 0.7 + ruis(p * 7.0) * 0.3;
+  float peil = mix(0.72, 0.5, uOud);
+  float water = smoothstep(peil - 0.04, peil + 0.04, 1.0 - laag);
+  // Older: a dark tide stain round each pool, and black spots on the foil.
+  float rand = (1.0 - smoothstep(0.0, 0.06, abs(1.0 - laag - peil + 0.05))) * uOud;
+  kleur = mix(kleur, vec3(0.42, 0.34, 0.22), rand * 0.7);
+  float vlek = step(0.985 - 0.02 * uOud, hash(floor(p * 60.0))) * smoothstep(0.4, 0.8, ruis(p * 4.0)) * uOud;
+  kleur = mix(kleur, vec3(0.08, 0.08, 0.07), vlek);
+  vec3 helder = mix(vec3(0.2, 0.32, 0.38), vec3(0.3, 0.26, 0.17), uOud);
+  float golf = ruis(p * vec2(9.0, 7.0) + vec2(uTijd * 0.15, 0.0));
+  vec3 w = mix(helder, mix(vec3(0.42, 0.55, 0.6), vec3(0.36, 0.31, 0.22), uOud), smoothstep(0.7, 0.95, golf) * (1.0 - 0.6 * uOud));
+  kleur = mix(kleur, w, water * (0.78 + 0.12 * uOud));
+  // The pipes in their loops, round and lit from above, lying in the water.
+  float v = fract(p.y / STEEK) - 0.5;
+  float buis = 1.0 - smoothstep(0.065, 0.085, abs(v));
+  vec3 pijp = mix(vec3(0.9, 0.42, 0.24), vec3(0.62, 0.32, 0.2), uOud) * (0.75 + 0.45 * (1.0 - abs(v) / 0.085));
+  float onderWater = water * 0.35;
+  kleur = mix(kleur, mix(pijp, w, onderWater), buis);
   gl_FragColor = vec4(kleur, uZicht);
 }
 `;
 
-/** The broken edge round the opening: chipped screed and dust on the floor beside it. */
+/**
+ * Round the opening: the broken edge of the screed, dust, the lifted finish, and a ring of damp
+ * coming up out of the floor around it — wet from below shows as a soft, cloudy stain without a
+ * tide line, unlike water that ran over the floor (that one gets VOCHT_VLOER_FRAG's sharp edge).
+ */
 export const PUT_RAND_FRAG = /* glsl */ `
-uniform float uZicht;
+uniform float uZicht, uOud;
 uniform vec2 uMaat, uGat;
 varying vec2 vUv;
 ${RUIS}
@@ -424,9 +618,17 @@ void main() {
   if (buiten < 0.0) discard;
   float rafel = ruis(p * 18.0) * 0.05 + ruis(p * 5.0) * 0.06;
   float rand = ssOm(0.015 + rafel, 0.03 + rafel, buiten);
-  float stof = ssOm(0.05, 0.22 + rafel * 2.0, buiten) * 0.35;
-  vec3 kleur = mix(vec3(0.70, 0.68, 0.64), vec3(0.52, 0.50, 0.47), rand);
-  float a = max(rand * 0.95, stof) * uZicht;
+  float stof = ssOm(0.05, 0.18 + rafel * 2.0, buiten) * 0.4;
+  // The damp coming up: cloudy, widest the longer it stood.
+  float bereik = 0.25 + 0.35 * uOud;
+  float vocht = ssOm(bereik * 0.4, bereik + rafel * 3.0, buiten) * (0.5 + 0.5 * ruis(p * 3.0 + 1.0));
+  vec3 kleur = vec3(0.16, 0.14, 0.12);
+  float a = vocht * (0.3 + 0.12 * uOud);
+  kleur = mix(kleur, vec3(0.74, 0.72, 0.68), stof / max(a + stof, 0.001));
+  a = max(a, stof);
+  kleur = mix(kleur, vec3(0.52, 0.50, 0.47), rand);
+  a = max(a, rand * 0.95);
+  a *= uZicht;
   if (a < 0.01) discard;
   gl_FragColor = vec4(kleur, a);
 }
