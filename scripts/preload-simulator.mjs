@@ -58,7 +58,17 @@ const tags = [
 for (const pagina of PAGINAS) {
   const pad = join(DIST, pagina);
   const html = readFileSync(pad, "utf8");
-  if (html.includes(`/assets/${chunk}`)) continue;
+  if (html.includes(`/assets/${chunk}`)) {
+    // vite-react-ssg rendered the 3D here (the water damage page) and preloads it itself, at
+    // normal priority: on a slow phone its 280 kB then shared the line with the page's own code,
+    // and a tap on the questions did nothing until ~7 s (3.4 s with this, 11-12-2026).
+    const laag = html.replace(/(<link rel="modulepreload"[^>]*href="\/assets\/(?:IsoHouse3D|OorzaakEffect)-[\w-]+\.js")(?![^>]*fetchpriority)([^>]*)>/g, '$1$2 fetchpriority="low">');
+    if (laag !== html) {
+      writeFileSync(pad, laag);
+      console.log(`preload-simulator: ${pagina} → 3D-chunks op lage prioriteit`);
+    }
+    continue;
+  }
   if (!html.includes("</head>")) throw new Error(`preload-simulator: geen </head> in ${pagina}`);
   // De paginachunks die de HTML al preloadt, en wat die statisch nodig hebben.
   const al = [...html.matchAll(/rel="modulepreload"[^>]*href="\/assets\/([\w.-]+\.js)"/g)].map((m) => m[1]);

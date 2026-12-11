@@ -657,7 +657,9 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, w
       // run down from): rain gets in along the top of the outer walls, extinguishing water was
       // sprayed in high. Strongest in the room under the hole.
       const vanBoven = m.vol && (oorzaak === "bluswater" || oorzaak === "dak") ? (m.kamer === hoofd?.id ? 1 : 0.75) : 0;
-      bu.uBoven.value = vanBoven * sm * (1 - droogt);
+      // Only when the visitor ticks the ceiling: that is where it comes from. "Walls" alone is the
+      // damp rising from the floor, not a wet band under the ceiling (Brent 11-12-2026).
+      bu.uBoven.value = vanBoven * ease(s.plafond) * (1 - droogt);
       // ... and only once the water has reached that room.
       const natZicht = Math.max(sm, ease(r.zicht) * 0.55) * (voort.current.get(m.kamer) ?? 1);
       const muurZicht = natZicht * (1 - droogt);
