@@ -32,8 +32,12 @@ export const kanOp = (oorzaak: Oorzaak | null, plek: Plek) => !oorzaak || PLEKKE
 /** The ticked storeys that still fit when the cause changes (in the order they were ticked). */
 export const passend = (oorzaak: Oorzaak | null, plekken: readonly Plek[]) => plekken.filter((p) => kanOp(oorzaak, p));
 
-/** Number of storeys above ground: the attic adds one. */
-export const lagenVoor = (plekken: readonly Plek[]) => (plekken.includes("zolder") ? 3 : 2);
+/**
+ * Storeys above ground: always ground floor, first floor and the attic under the roof, like most
+ * houses here. Ticking the attic used to add it as a storey, and the house grew taller under the
+ * visitor's eyes (Brent 11-12-2026).
+ */
+export const lagenVoor = (_plekken: readonly Plek[]) => 3;
 
 /** The house's storey number of a place. */
 export function verdiepingVan(plek: Plek, lagen: number): number {
@@ -56,16 +60,16 @@ export interface Scene {
  * The scene for a cause and the ticked storeys. `standaard` is the storey a cause plays on when
  * nothing (fitting) is ticked: for a leak, the bathroom's storey.
  *
- * The last ticked storey wins: that is the one the visitor just looked for. A roof always plays
- * on the top storey, right under the roof: ticking the first floor without the attic makes that
- * the top storey.
+ * The last ticked storey wins: that is the one the visitor just looked for.
  */
 export function wsScene(oorzaak: Oorzaak | null, plekken: readonly Plek[], standaard = 0): Scene {
   const ok = passend(oorzaak, plekken);
   const lagen = lagenVoor(ok);
   const kelder = ok.includes("kelder");
-  if (oorzaak === "dak") return { verdieping: lagen - 1, lagen, kelder };
   const laatste = ok[ok.length - 1];
+  // A roof: on the attic, where the hole is (also when the first floor is wet too), or on the first
+  // floor when only that is wet: the rain came on through the attic floor.
+  if (oorzaak === "dak") return { verdieping: ok.length === 1 && ok[0] === "verdieping" ? 1 : lagen - 1, lagen, kelder };
   return { verdieping: laatste ? verdiepingVan(laatste, lagen) : Math.min(standaard, lagen - 1), lagen, kelder };
 }
 

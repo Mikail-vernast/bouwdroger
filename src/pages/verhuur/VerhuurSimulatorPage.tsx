@@ -345,13 +345,13 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   const root = useRef<HTMLDivElement>(null);
 
   const wat = s.fase ? watVoor(s.fase, s.pd, s.cd) : null;
-  // Bij waterschade is er geen woningvraag: het huis is een gewone halfopen woning, met een
-  // zolder erbij als die nat is. De keuzes van de werf-flow blijven onaangeroerd.
+  // Bij waterschade is er geen woningvraag: het huis is een gewone halfopen woning, altijd met een
+  // zolder onder het dak (anders groeide het huis zodra de zolder werd aangevinkt, Brent 11-12-2026). De keuzes van de werf-flow blijven onaangeroerd.
   const wsPlekken = soort === "water" ? ws?.plekken ?? [] : [];
   // Only the storeys that fit the cause count (waterschadeScene.ts): the form greys out the rest.
   const wsPassend = soort === "water" ? passend(ws?.oorzaak ?? null, wsPlekken) : [];
   const huis: State = soort === "water"
-    ? { ...s, woning: "halfopen", dak: "zadeldak", verdiepingen: wsPassend.includes("zolder") ? 3 : 2, kamers: [] }
+    ? { ...s, woning: "halfopen", dak: "zadeldak", verdiepingen: 3, kamers: [] }
     : s;
   const antwoorden = volledig(huis, wat);
   const woning = antwoorden.woning;

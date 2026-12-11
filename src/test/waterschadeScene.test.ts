@@ -29,9 +29,15 @@ describe("waterschadeScene", () => {
     expect(wsScene("overstroming", ["zolder"]).verdieping).toBe(0);
   });
 
-  it("keeps a roof under the roof", () => {
-    expect(wsScene("dak", ["verdieping"])).toEqual({ verdieping: 1, lagen: 2, kelder: false });
+  it("plays a roof on the attic, or on the first floor when only that is wet", () => {
+    expect(wsScene("dak", [])).toEqual({ verdieping: 2, lagen: 3, kelder: false });
+    expect(wsScene("dak", ["verdieping"])).toEqual({ verdieping: 1, lagen: 3, kelder: false });
     expect(wsScene("dak", ["zolder", "verdieping"]).verdieping).toBe(2);
+  });
+
+  it("keeps the house as high whatever is ticked: the attic is always there", () => {
+    expect(wsScene("lek", ["gelijkvloers"]).lagen).toBe(3);
+    expect(wsScene("lek", ["zolder"]).lagen).toBe(3);
   });
 });
 
