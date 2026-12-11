@@ -25,11 +25,12 @@ import { toebehorenInTaal } from "@/data/toebehoren.fr";
 const PAD = "/verhuur/toebehoren/condenspomp";
 
 /*
-  Zonder keuze in de popup is de bezoeker een particulier, en die ziet in
-  België btw-inclusief (`useToonBedrag`). Het getal blijft dat van het portaal;
-  alleen de weergave telt er 21 % bij.
+  Zonder keuze in de popup geldt sinds 11-12-2026 "bedrijf", en die ziet de
+  catalogusprijs excl. btw (`useToonBedrag`). Stond hier eerst op particulier,
+  met 21 % erbij. Het getal zelf komt in beide gevallen uit het portaal; alleen
+  de weergave verschilt.
 */
-const GETOOND = formatEuro(Math.round(PUMP.price * 1.21 * 100) / 100, "nl");
+const GETOOND = formatEuro(PUMP.price, "nl");
 
 function toon(element: ReactElement, pad = PAD): HTMLElement {
   const { container } = render(
@@ -98,7 +99,7 @@ describe("de fiche van de condenspomp", () => {
   it("zet elk FAQ-antwoord in de HTML, ook dichtgeklapt", () => {
     const container = toon(<ToebehorenCondenspompPage />);
     const tekst = container.textContent ?? "";
-    const getoond = toebehorenInTaal(CONDENSPOMP, "nl", `${GETOOND} incl. btw`);
+    const getoond = toebehorenInTaal(CONDENSPOMP, "nl", `${GETOOND} excl. btw`);
     for (const [vraag, antwoord] of getoond.faq) {
       expect(tekst).toContain(vraag);
       // Werkt zonder JavaScript: <details> houdt zijn inhoud in de HTML, en

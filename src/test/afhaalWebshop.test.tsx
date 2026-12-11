@@ -179,12 +179,14 @@ describe("afhalen of leveren", () => {
     expect(screen.getAllByText(euro(pickupTotals(net, "online", LOSSE_LEVERING_BASIS).gross)).length).toBeGreaterThan(0);
   });
 
-  it("toont de prijzen naar keuze excl. btw", () => {
+  /* Omgekeerd sinds 11-12-2026: zonder keuze geldt "bedrijf", dus de pagina
+     opent op excl. btw en de schakelaar zet er btw bij. */
+  it("toont de prijzen naar keuze incl. btw", () => {
     toon("/verhuur/machines");
     const p = PICKUP_PRODUCTS.find((x) => x.max > 0)!;
-    expect(screen.getAllByText(euro(inclBtw(p.day))).length).toBeGreaterThan(0);
-    fireEvent.click(screen.getByRole("button", { name: /excl\. btw/i }));
     expect(screen.getAllByText(euro(p.day)).length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole("button", { name: /incl\. btw/i }));
+    expect(screen.getAllByText(euro(inclBtw(p.day))).length).toBeGreaterThan(0);
   });
 });
 
