@@ -27,7 +27,7 @@ export function berichtVoorPortaal(a: Antwoorden): string {
     `Staat er nog water: ${een(a.waterStaat, nl.jaNee)}`,
     `Oorzaak hersteld: ${heeftHerstel(a.oorzaak) ? een(a.hersteld, nl.jaNeeWeet) : "n.v.t."}`,
     `Waar nat: ${lijst(a.plekken, nl.plekken)} · ${omvang(a)}`,
-    ...(a.plekken.includes("zolder") ? [`Zolder: ${a.zolder ? nl.zolderSoort[a.zolder].toLowerCase() : "-"}${a.zolder === "ingericht" && a.zolderKamers ? `, ${a.zolderKamers} kamers` : ""}`] : []),
+    ...(a.plekken.includes("zolder") ? [`Zolder: ${a.zolder ? nl.zolderSoort[a.zolder].toLowerCase() : "-"}${a.zolder === "ingericht" && a.zolderKamers ? `, ${a.zolderKamers} kamers incl. overloop` : ""}`] : []),
     `Wat nat: ${lijst(a.nat, nl.natOpties)}`,
     `Sinds: ${een(a.sinds, nl.sindsOpties)} · schimmel zichtbaar: ${a.schimmel ? "ja" : "nee"}`,
     `Levering gewenst: ${een(a.levering, nl.leveringOpties)}`,

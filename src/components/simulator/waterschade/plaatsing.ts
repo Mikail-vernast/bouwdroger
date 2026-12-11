@@ -196,13 +196,22 @@ export function brandPlek(kamers: Kamer[], ramen: Raam[], w: number, l: number, 
   const inZicht = (k: Kamer) => zichtbaar(k)[0] ?? null;
   const rang = (k: Kamer) => { const i = BRAND_KAMERS.indexOf(k.naam); return i < 0 ? BRAND_KAMERS.length : i; };
   const voorop = (k: Kamer) => (inZicht(k)?.gevel === "voor" ? 0 : 1);
-  const metRaam = beneden.filter((k) => inZicht(k)).sort((a, b) => voorop(a) - voorop(b) || rang(a) - rang(b));
+  // How far a room lies from the front facade (the street, where the fire brigade comes). On an
+  // attic the front is roof, without windows: then the room nearest the street burns, not the
+  // storage room at the back with a window in the side gable (Brent 11-12-2026).
+  const achteraf = (k: Kamer) => Math.max(0, l - (k.z + k.l));
+  const metRaam = beneden.filter((k) => inZicht(k)).sort((a, b) => voorop(a) - voorop(b) || (voorop(a) ? achteraf(a) - achteraf(b) : 0) || rang(a) - rang(b));
   const kamer = metRaam[0] ?? [...beneden].sort((a, b) => rang(a) - rang(b))[0];
   const raam = inZicht(kamer);
-  const mx = kamer.x + kamer.w / 2, mz = kamer.z + kamer.l / 2;
+  const mx = kamer.x + kamer.w / 2;
+  // Without a window in the front: in the part of the room towards the street, not halfway a deep
+  // room (an open attic runs front to back, and the fire then sat at the back; it is fixed there
+  // for the rest of the form, brandPlekBij).
+  const mz = raam?.gevel === "voor" ? kamer.z + kamer.l / 2 : kamer.z + kamer.l - Math.min(1.6, kamer.l / 2);
   const [rx, rz] = raam ? raamMidden(raam, w, l) : [mx, mz];
   const alle = raam ? zichtbaar(kamer).filter((r) => r.gevel === raam.gevel).slice(0, 2) : [];
-  return { kamer, raam, ramen: alle, bron: [mx + (rx - mx) * 0.45, mz + (rz - mz) * 0.45] };
+  const naar = raam?.gevel === "voor" ? 0.45 : 0.3;
+  return { kamer, raam, ramen: alle, bron: [mx + (rx - mx) * naar, mz + (raam?.gevel === "voor" ? (rz - mz) * naar : 0)] };
 }
 
 /**

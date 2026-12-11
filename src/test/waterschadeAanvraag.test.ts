@@ -57,7 +57,7 @@ describe("het bericht van de waterschade-aanvraag voor het portaal", () => {
     expect(berichtVoorPortaal({ ...zolder, kamers: null, omvang: "verdieping", m2: 70 })).toContain("· hele zolder, ± 70 m²");
     expect(berichtVoorPortaal(zolder)).toContain("Zolder: open zolder");
     expect(berichtVoorPortaal({ ...zolder, zolder: "ingericht", kamers: 2, omvang: "twee" })).toContain("· 2 kamers, ± 14 m²\nZolder: ingerichte zolder");
-    expect(berichtVoorPortaal({ ...zolder, zolder: "ingericht", zolderKamers: 4, kamers: 2, omvang: "twee" })).toContain("Zolder: ingerichte zolder, 4 kamers");
+    expect(berichtVoorPortaal({ ...zolder, zolder: "ingericht", zolderKamers: 4, kamers: 2, omvang: "twee" })).toContain("Zolder: ingerichte zolder, 4 kamers incl. overloop");
     expect(berichtVoorPortaal(basis)).not.toContain("Zolder:");
   });
 

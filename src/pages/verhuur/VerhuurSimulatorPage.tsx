@@ -82,11 +82,14 @@ const WS_GELIJKVLOERS: Programma = { Leefruimte: 1, Keuken: 1, Bureau: 1, Slaapk
  * A converted attic by its number of rooms (the storage attic at the back counted, the landing
  * not). On a narrow facade the study of five does not fit and is left out.
  */
+// The landing with the stairs counts as a room: it has walls like the rest, and with it left
+// out "3 rooms" drew four (Brent 11-12-2026). So n is the rooms below plus the landing; the
+// planner always gives the attic a storage room, so 3 is the least.
 const WS_ZOLDER_INGERICHT: Record<number, Programma> = {
-  2: { Zolder: 1, Slaapkamer: 1 },
-  3: { Zolder: 1, Slaapkamer: 1, Badkamer: 1 },
-  4: { Zolder: 1, Slaapkamer: 2, Badkamer: 1 },
-  5: { Zolder: 1, Slaapkamer: 2, Bureau: 1, Badkamer: 1 },
+  3: { Zolder: 1, Slaapkamer: 1 },
+  4: { Zolder: 1, Slaapkamer: 1, Badkamer: 1 },
+  5: { Zolder: 1, Slaapkamer: 2, Badkamer: 1 },
+  6: { Zolder: 1, Slaapkamer: 2, Bureau: 1, Badkamer: 1 },
 };
 
 /*
@@ -414,7 +417,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
     if (soort === "water" && v === 0) return WS_GELIJKVLOERS;
     // A converted attic: rooms with walls under the roof, so a number of wet rooms means something.
     // An open attic stays one room (Brent 01-12-2026).
-    if (soort === "water" && isZolder(v, lagen, dak)) return ws?.zolder === "ingericht" ? WS_ZOLDER_INGERICHT[Math.min(5, Math.max(2, ws.zolderKamers ?? 5))] : { Zolder: 1 };
+    if (soort === "water" && isZolder(v, lagen, dak)) return ws?.zolder === "ingericht" ? WS_ZOLDER_INGERICHT[Math.min(6, Math.max(3, ws.zolderKamers ?? 6))] : { Zolder: 1 };
     const p = huis.kamers[v] ?? standaardProgramma(woning, v, lagen, dak, breedte);
     return aantalKamers(p) > maxPer[v] ? programmaVan(laagSoort(woning, v, lagen, dak), maxPer[v], lagen) : p;
   };

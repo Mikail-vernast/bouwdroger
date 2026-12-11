@@ -407,7 +407,7 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
             const m = { ...p, zolderKamers: n };
             return alleenZolder && (p.kamers ?? 0) > n ? metM2(m, n, p.m2Gezet && p.m2 !== null ? p.m2 : schatM2(n), p.m2Gezet && p.m2 !== null) : m;
           });
-          const aantallen = alleenZolder ? Array.from({ length: a.zolderKamers ?? 0 }, (_, i) => i + 1) : [1, 2, 3, 4];
+          const aantallen = alleenZolder ? Array.from({ length: Math.min(5, a.zolderKamers ?? 0) }, (_, i) => i + 1) : [1, 2, 3, 4];
           const m2 = a.m2;
           const dicht = m2 === null ? null : IJK.reduce((b, x) => (Math.abs(x[0] - m2) < Math.abs(b[0] - m2) ? x : b));
           const vergelijk = m2 === null || !dicht ? ""
@@ -439,7 +439,9 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
                 <div className="ds-kaart">
                   <div className="ds-kaart-kop">{t.zolderKamersVraag}</div>
                   <div className="ds-wsaantal" role="radiogroup" aria-label={t.zolderKamersVraag}>
-                    {[2, 3, 4, 5].map((n) => (
+                    {/* The landing counts (VerhuurSimulatorPage's WS_ZOLDER_INGERICHT): a converted attic
+                        is at least a room, the storage room and the landing. */}
+                    {[3, 4, 5, 6].map((n) => (
                       <button key={n} type="button" role="radio" aria-checked={a.zolderKamers === n} className={a.zolderKamers === n ? "on" : undefined} onClick={() => kiesZolderKamers(n)}>
                         <span className="ds-wsaantal-kam" aria-hidden="true">{Array.from({ length: n }, (_, i) => <i key={i} />)}</span>
                         <b>{n}</b>
