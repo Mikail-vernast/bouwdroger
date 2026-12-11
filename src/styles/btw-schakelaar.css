@@ -1,0 +1,82 @@
+/*
+  De schakelaar tussen prijzen incl. en excl. btw.
+
+  Stond twee keer: `.v3 .btw-switch` op de homepage (schuivende rode pil) en
+  `.as .btw-knop` op /verhuur/machines (rood vlak dat per knop versprong, en
+  een lichtere inactieve tekst). Twee ontwerpen voor dezelfde knop op dezelfde
+  site. Deze stylesheet hangt aan het component, niet aan een paginawortel --
+  elke schil krijgt dezelfde schakelaar, met fallbacks op de variabelen omdat
+  de v3-, v3c- en webshopwortel ze elk apart zetten.
+
+  Plaatsing hoort niet hier: waar de schakelaar staat, bepaalt de pagina
+  (`home-v3-fixes.css`, `afhaalshop.css`).
+*/
+.btw-schakelaar {
+  position: relative;
+  display: inline-flex;
+  padding: 3px;
+  background: #ECEAEA;
+  border-radius: 99px;
+}
+/*
+  Het rode vlak is één knop die meeschuift, geen achtergrond die van de ene
+  naar de andere springt. Twee aparte achtergronden kunnen niet schuiven -- de
+  ene verdwijnt en de andere verschijnt -- en dat las als een sprong.
+
+  De knop is absoluut gepositioneerd, dus `50%` rekent tegen de padding-box
+  van de rail: `calc(50% - 3px)` is precies de helft van de ruimte binnen de
+  3px binnenmarge, en dus precies één knop breed. `translateX(100%)` is dan
+  per definitie de breedte van die knop, en hij landt exact op de tweede.
+  Daarom staat er ook geen `gap` tussen de knoppen: die zou hem er elke keer
+  een paar pixels naast zetten.
+*/
+.btw-schakelaar::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  border-radius: 99px;
+  background: var(--red, #C8102E);
+  box-shadow: 0 2px 8px rgba(200, 16, 46, .3);
+  transition: transform .3s cubic-bezier(.4, 0, .2, 1);
+}
+.btw-schakelaar:has(button:nth-child(2)[aria-pressed="true"])::before {
+  transform: translateX(100%);
+}
+.btw-schakelaar button {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 50%;
+  border: 0;
+  cursor: pointer;
+  background: transparent;
+  /* 0.62 en niet 0.55: de lichtere variant van de webshop las te zwak naast
+     de rode pil. */
+  color: var(--txt-mid, rgba(20, 20, 20, .62));
+  font-family: var(--fb, inherit);
+  font-weight: 600;
+  font-size: 12.5px;
+  padding: 8px 16px;
+  border-radius: 99px;
+  white-space: nowrap;
+  transition: color .2s;
+}
+.btw-schakelaar button:hover { color: var(--txt, #141414); }
+.btw-schakelaar button[aria-pressed="true"],
+/* Anders wordt de witte tekst op het rood donker zodra je erover gaat. */
+.btw-schakelaar button[aria-pressed="true"]:hover { color: #fff; }
+
+/* Zonder `:has()` zou de schuifknop links blijven staan terwijl rechts
+   aanstaat. Dan liever terug naar het vlak dat per knop meekleurt. */
+@supports not (selector(:has(*))) {
+  .btw-schakelaar::before { display: none; }
+  .btw-schakelaar button[aria-pressed="true"] {
+    background: var(--red, #C8102E);
+    box-shadow: 0 2px 8px rgba(200, 16, 46, .3);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btw-schakelaar::before { transition: none; }
+}

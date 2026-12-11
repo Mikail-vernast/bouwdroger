@@ -52,6 +52,13 @@
 .as .btn.ghost:hover { box-shadow: inset 0 0 0 1.5px var(--txt); color: var(--txt); }
 .as .btn.full { width: 100%; }
 .as .btn.sm { padding: 10px 18px; font-size: 14px; }
+/* Zwart voor lezen, groen voor doen. Allebei rood maken zou de twee knoppen
+   even zwaar maken, en dan kiest niemand. Groen en niet rood voor "Toevoegen":
+   rood is op deze site ook de kleur van wat ontbreekt of misgaat. */
+.as .btn.info { background: var(--txt); color: #fff; }
+.as .btn.info:hover { background: #000; color: #fff; }
+.as .btn.add { background: var(--ok); color: #fff; }
+.as .btn.add:hover { background: #18652f; color: #fff; }
 .as .lnk { background: none; border: 0; padding: 0; color: var(--red); font-weight: 600; cursor: pointer; font-size: inherit; }
 .as .lnk:hover { color: var(--red-d); text-decoration: underline; }
 
@@ -82,19 +89,11 @@
 /* ---------- btw-schakelaar naast de categorieën ---------- */
 .as .cats-rij { display: flex; align-items: flex-start; gap: 16px; margin-top: 28px; }
 .as .cats-rij .cats { margin-top: 0; flex: 1; min-width: 0; order: 1; }
-.as .btw-knop {
-  order: 2; flex: none; display: inline-flex; gap: 2px; background: #ececec;
-  border-radius: 99px; padding: 4px; margin-top: 2px;
-}
-.as .btw-knop button {
-  border: 0; background: transparent; color: rgba(20, 20, 20, 0.55); font-weight: 700; font-size: 14px;
-  padding: 10px 20px; border-radius: 99px; cursor: pointer; white-space: nowrap;
-  transition: background 0.15s, color 0.15s;
-}
-.as .btw-knop button:hover { color: var(--txt); }
-.as .btw-knop button[aria-pressed="true"] {
-  background: var(--red); color: #fff; box-shadow: 0 2px 8px rgba(200, 16, 46, 0.28);
-}
+/* De schakelaar zelf staat in `styles/btw-schakelaar.css`, bij het component
+   (`BtwSchakelaar`) dat de homepage ook gebruikt. Hier stond een tweede
+   ontwerp: groter, met een rood vlak dat versprong in plaats van schoof, en
+   een inactieve tekst op 0.55 die te zwak las. Alleen de plaatsing blijft. */
+.as .shop-btw { order: 2; flex: none; margin-top: 2px; }
 
 /* ---------- eerste vraag: afhalen of leveren ---------- */
 .as .wijze { margin-top: 18px; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 26px; }
@@ -149,20 +148,33 @@
 }
 .as .card .bd { padding: 16px 4px 2px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
 .as .card h3 { font-size: 22px; }
-.as .card .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.as .card .chip {
-  font-size: 12.5px; font-weight: 600; padding: 6px 11px; border-radius: 99px;
-  background: #f3f1f1; border: 1px solid var(--line); color: var(--txt);
-}
-.as .card .chip.water { background: #eaf3fd; border-color: #cfe2f7; color: #1d5fa8; }
+/* De chips komen van `SpecChips`, net als op de homepage. Hier stonden ze in
+   een eigen maat en een eigen blauw, en zonder de ECO-chip. De marge eronder
+   hoort bij de kaart, niet bij het component. */
+.as .card .tk-chips { margin: 0; }
 /* Dag, week en maand naast elkaar: wat een afhaler vergelijkt. */
 .as .card .prijzen { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border-top: 1px solid var(--line); padding-top: 12px; }
 .as .card .prijzen > div + div { border-left: 1px solid var(--line); padding-left: 10px; }
 .as .card .prijzen dt { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--txt-dim); }
 .as .card .prijzen dd { margin: 2px 0 0; font-size: 15px; font-weight: 800; white-space: nowrap; }
 .as .card .prijzen > div:first-child dd { color: var(--red); }
-.as .card .ft .add, .as .card .ft .qty { width: 100%; justify-content: space-between; }
-.as .card .ft .add { justify-content: center; }
+/* Twee knoppen van gelijke breedte: "Meer info" naar de toestelpagina,
+   "Toevoegen" naar de winkelwagen. De teller vervangt de tweede zodra er iets
+   in de wagen zit, en moet dus even breed zijn als de knop die hij vervangt. */
+.as .card .ft { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: center; }
+/*
+  Hoogte en binnenmarge horen hier, niet bij `.btn`: die is gemaakt voor een
+  knop over de volle breedte (15px/28px). In een halve kaartkolom rekte de
+  pilvorm van `.btn` zich uit tot een zwarte cirkel, en viel "Toevoegen" buiten
+  zijn vak.
+*/
+.as .card .ft .add,
+.as .card .ft .qty,
+.as .card .ft .info {
+  width: 100%; height: 44px; padding: 0 10px; font-size: 14px; justify-content: center;
+}
+.as .card .ft .qty { justify-content: space-between; }
+.as .card .ft .uit { grid-column: 1 / -1; text-align: center; }
 .as .card .grp { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--txt-dim); }
 .as .card h3 { font-size: 18px; font-weight: 800; line-height: 1.2; }
 .as .card h3 a { color: var(--txt); }
@@ -392,7 +404,7 @@
   .as .fun-kop img { height: 24px; }
   .as .wijze-opties { grid-template-columns: 1fr; }
   .as .cats-rij { flex-direction: column; gap: 0; }
-  .as .btw-knop { order: 0; margin-bottom: 8px; }
+  .as .shop-btw { order: 0; margin-bottom: 8px; }
   .as .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
   .as .card .bd { padding: 12px; gap: 8px; }
   .as .card h3 { font-size: 15px; }
@@ -478,7 +490,6 @@
   .as .card .prijzen > div { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
   .as .card .prijzen > div + div { border-left: 0; padding-left: 0; }
   .as .card .prijzen dd { font-size: 14px; margin: 0; }
-  .as .card .chip { font-size: 11.5px; padding: 5px 9px; }
 }
 .as .card .chips { margin: 0; }
 /* De hero draagt de h1; de bevestiging zelf is een h2, maar oogt als kop. */
@@ -604,5 +615,7 @@
 
 /* De kaart toont enkel de dagprijs; week en maand staan in de productinfo. */
 .as .card .dagprijs { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin: 0; border-top: 1px solid var(--line); padding-top: 12px; }
-.as .card .dagprijs b { font-size: 22px; font-weight: 800; color: var(--red); }
+/* Het bedrag stond in het rood. Rood is op deze site de kleur van de knop en
+   van de waarschuwing; op een prijs leest het als "duur". Zwart is neutraal. */
+.as .card .dagprijs b { font-size: 22px; font-weight: 800; color: var(--txt); }
 .as .card .dagprijs span { font-size: 13px; color: var(--txt-dim); }

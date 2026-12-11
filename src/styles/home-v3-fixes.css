@@ -228,87 +228,17 @@
   .v3 .prods .pc.hot .pt::after { animation: none; display: none; }
 }
 
-/* 11. De btw-schakelaar onder de inleiding van het gamma.
-
-       Twee knoppen in een omhulsel, de actieve in het rood zodat meteen te zien
-       is welke weergave aanstaat. Ze was eerst wit met een schaduwtje, om het
-       rood voor "Product huren" te bewaren, maar op de grijze rail verschilde
-       wit te weinig van de knop ernaast. Klein genoeg om geen call to action
-       te worden: het is een hulpmiddel bij het lezen van de prijzen. */
-.v3 .btw-switch {
-  position: relative;
-  display: inline-flex;
-  margin-top: 16px;
-  padding: 3px;
-  background: #ECEAEA;
-  border-radius: 99px;
-}
-/*
-  Het rode vlak is één knop die meeschuift, geen achtergrond die van de ene
-  naar de andere springt. Twee aparte achtergronden kunnen niet schuiven -- de
-  ene verdwijnt en de andere verschijnt -- en dat las als een sprong.
-
-  De knop is absoluut gepositioneerd, dus `50%` rekent tegen de padding-box
-  van de rail: `calc(50% - 3px)` is precies de helft van de ruimte binnen de
-  3px binnenmarge, en dus precies één knop breed. `translateX(100%)` is dan
-  per definitie de breedte van die knop, en hij landt exact op de tweede.
-  Daarom staat er ook geen `gap` tussen de knoppen: die zou hem er elke keer
-  een paar pixels naast zetten.
-*/
-.v3 .btw-switch::before {
-  content: "";
-  position: absolute;
-  top: 3px;
-  bottom: 3px;
-  left: 3px;
-  width: calc(50% - 3px);
-  border-radius: 99px;
-  background: var(--red);
-  box-shadow: 0 2px 8px rgba(200, 16, 46, .3);
-  transition: transform .3s cubic-bezier(.4, 0, .2, 1);
-}
-.v3 .btw-switch:has(button:nth-child(2)[aria-pressed="true"])::before {
-  transform: translateX(100%);
-}
-.v3 .btw-switch button {
-  position: relative;
-  z-index: 1;
-  flex: 1 1 50%;
-  border: 0;
-  cursor: pointer;
-  background: transparent;
-  color: var(--txt-mid);
-  font-family: var(--fb);
-  font-weight: 600;
-  font-size: 12.5px;
-  padding: 8px 16px;
-  border-radius: 99px;
-  white-space: nowrap;
-  transition: color .2s;
-}
-.v3 .btw-switch button:hover { color: var(--txt); }
-.v3 .btw-switch button[aria-pressed="true"],
-/* Anders wordt de witte tekst op het rood donker zodra je erover gaat. */
-.v3 .btw-switch button[aria-pressed="true"]:hover { color: #fff; }
-
-/* Zonder `:has()` zou de schuifknop links blijven staan terwijl rechts
-   aanstaat. Dan liever terug naar het vlak dat per knop meekleurt. */
-@supports not (selector(:has(*))) {
-  .v3 .btw-switch::before { display: none; }
-  .v3 .btw-switch button[aria-pressed="true"] {
-    background: var(--red);
-    box-shadow: 0 2px 8px rgba(200, 16, 46, .3);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .v3 .btw-switch::before { transition: none; }
-}
+/* 11. De btw-schakelaar stond hier helemaal uitgeschreven, met een tweede,
+       afwijkende versie in `afhaalshop.css`. De opmaak zit nu bij het
+       component (`styles/btw-schakelaar.css`); hier blijft alleen waar hij
+       staat. */
+.v3 .prods-btw { margin-top: 16px; }
 
 /* 12. De schakelaar staat rechts, onder de afhaalnotitie -- niet links onder de
        inleiding. Daar lijnt hij uit met de rechterkolom, zodat de kop en de
        lede één blok blijven. `.phead-right` is een kolom, dus `align-self`
        bepaalt de kant. */
-.v3 .phead-right .btw-switch {
+.v3 .phead-right .prods-btw {
   align-self: flex-start;
   margin-top: 14px;
 }
@@ -453,7 +383,7 @@
 /* 18. De btw-schakelaar rechts uitlijnen, onder de afhaalnotitie.
        `.phead-right` is een kolom, dus `align-self` bepaalt de kant; hij stond
        links uitgelijnd terwijl de kaart erboven tot de rechterrand loopt. */
-.v3 .phead-right .btw-switch { align-self: flex-end; }
+.v3 .phead-right .prods-btw { align-self: flex-end; }
 
 /* 19. Wat inbegrepen is, wordt groen. Wat een keuze is, blijft neutraal.
 

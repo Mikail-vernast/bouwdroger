@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRightIcon } from "./home-v3/icons";
+import SpecChips from "./SpecChips";
 import "@/styles/toestel-kaart.css";
 import { useCopy, useLokaalPad } from "@/i18n/useTaal";
 
@@ -37,11 +38,6 @@ export interface ToestelKaartProps {
   cta?: string;
 }
 
-/** De vochtafvoer krijgt een eigen kleur; herkenning op het achtervoegsel,
-    in het Nederlands, Frans ("50 litres par jour") en Engels ("50 litres per day"). */
-const isVochtafvoer = (chip: string) =>
-  chip.endsWith("liter per dag") || chip.endsWith("litres par jour") || chip.endsWith("litres per day");
-
 const COPY = { nl: { cta: "Product huren" }, fr: { cta: "Louer cet appareil" }, en: { cta: "Hire this unit" } };
 
 const Inhoud = ({
@@ -68,23 +64,7 @@ const Inhoud = ({
     <div className="tk-body">
       <h3>{name}</h3>
       {blurb && <p>{blurb}</p>}
-      {(eco || chips.length > 0) && (
-        <div className="tk-chips">
-          {eco && (
-            <span className="tk-chip eco">
-              <img src="/vernast/icoon-eco.webp" alt="" width={96} height={96} loading="lazy" /> Eco
-            </span>
-          )}
-          {chips.map((chip) => (
-            <span className={isVochtafvoer(chip) ? "tk-chip water" : "tk-chip"} key={chip}>
-              {isVochtafvoer(chip) && (
-                <img src="/vernast/icoon-druppel.webp" alt="" width={96} height={96} loading="lazy" />
-              )}
-              {chip}
-            </span>
-          ))}
-        </div>
-      )}
+      <SpecChips eco={eco} chips={chips} />
       <div className="tk-foot">
         <span className="tk-cta">
           {cta ?? t.cta} <ArrowRightIcon size={13} strokeWidth={2.6} />

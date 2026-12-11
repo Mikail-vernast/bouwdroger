@@ -121,11 +121,17 @@ export function useVoorkeur(): Voorkeur | null {
 }
 
 /**
- * Particulier of bedrijf. Zonder keuze: particulier — prijzen voor consumenten
- * horen in België btw-inclusief getoond te worden.
+ * Particulier of bedrijf. Zonder keuze: **bedrijf**, dus prijzen excl. btw.
+ *
+ * Stond tot 11-12-2026 op particulier, omdat de Belgische prijsaanduiding
+ * richting consumenten btw-inclusieve bedragen vraagt. Die regel geldt nog
+ * steeds, en de keuze is daarom één klik ver: de schakelaar staat bovenaan
+ * de webshop en op de homepage, en het keuzevenster vraagt het bij het eerste
+ * bezoek. Het publiek van deze site is overwegend professioneel -- aannemers,
+ * chapewerkers, syndici -- en die vergelijken op bedragen excl. btw.
  */
 export function useKlant(): Klant {
-  return useVoorkeur()?.klant ?? "particulier";
+  return useVoorkeur()?.klant ?? "bedrijf";
 }
 
 const BTW = 0.21;

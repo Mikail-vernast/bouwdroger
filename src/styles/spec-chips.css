@@ -1,0 +1,55 @@
+/*
+  De specificatiechips van een toestel: ECO, vochtafvoer, volume, vermogen.
+
+  Stond in `toestel-kaart.css` en gold dus alleen voor `ToestelKaart`. De
+  webshop (`/verhuur/machines`) tekende daarnaast haar eigen `.as .card .chip`
+  met andere maten en een ander blauw, zodat hetzelfde toestel op de homepage
+  en in de winkel twee verschillende chips droeg -- en de ECO-chip in de winkel
+  helemaal ontbrak. Nu hangt de opmaak aan het component (`SpecChips`), niet
+  aan een paginawortel, net zoals `site-footer.css` dat voor de footer doet.
+
+  Ongescoped en met fallbacks op de variabelen: de v3-schil, de v3c-schil en de
+  webshop zetten elk hun eigen wortel, en de chips moeten er overal hetzelfde
+  uitzien.
+*/
+.tk-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 14px;
+}
+.tk-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #F2F0F0;
+  border: 1px solid rgba(18, 16, 17, .09);
+  border-radius: 99px;
+  padding: 6px 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--txt, #121011);
+  white-space: nowrap;
+}
+/*
+  De vochtafvoer is het cijfer waarop bouwdrogers vergeleken worden; het stond
+  in dezelfde grijze pil als "3 standen". Blauw leest als water zonder dat er
+  een woord bij hoeft, en botst niet met het rood van de knop.
+*/
+.tk-chip.water { background: #E8F1FB; border-color: rgba(18, 82, 143, .22); color: #12528F; }
+/* Eco is een keurmerk, geen specificatie: hoofdletters en zwaarder. */
+.tk-chip.eco {
+  background: #E3F2E8;
+  border-color: rgba(11, 107, 51, .24);
+  color: #0B6B33;
+  font-weight: 800;
+  font-size: 10.5px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+/*
+  Blaadje en druppel komen binnen als 96×96; zonder deze regel drukt het
+  width-attribuut de chip uit elkaar.
+*/
+.tk-chip img { width: 13px; height: 13px; object-fit: contain; flex-shrink: 0; }
+.tk-chip.eco img { width: 14px; height: 14px; }

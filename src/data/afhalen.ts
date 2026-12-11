@@ -34,6 +34,13 @@ export interface PickupProduct {
   day: number;
   /** Korte toepassing uit het portaal ("Kleine ruimtes"), als pil op de foto. */
   badge?: string;
+  /**
+   * Draagt het toestel het eco-keurmerk. Staat hier en niet in de tarieven: het
+   * portaal publiceert het niet, terwijl de kaarten op de homepage
+   * (`V3Products`) het wel tonen. Zonder deze vlag droeg hetzelfde toestel een
+   * groene ECO-chip op de homepage en geen op /verhuur/machines.
+   */
+  eco?: boolean;
   kind: PickupKind;
   /**
    * Het hoogste aantal dat iemand van dit toestel kan reserveren: onze vloot,
@@ -47,12 +54,14 @@ export interface PickupProduct {
 const META: Record<string, Omit<PickupProduct, "key" | "name" | "short" | "sub" | "image" | "day" | "max" | "badge">> = {
   ttk170: {
     group: "Bouwdrogers",
-    specs: ["50 l / 24 u", "tot 250 m³", "0,75 kW", "reservoir"],
+    specs: ["50 liter per dag", "tot 250 m³", "0,75 kW", "reservoir"],
+    eco: true,
     kind: "droger",
   },
   ttk350: {
     group: "Bouwdrogers",
-    specs: ["70 l / 24 u", "tot 400 m³", "1,1 kW", "pompklaar"],
+    specs: ["70 liter per dag", "tot 400 m³", "1,1 kW", "pompklaar"],
+    eco: true,
     kind: "droger",
   },
   ttk650: {
@@ -63,7 +72,8 @@ const META: Record<string, Omit<PickupProduct, "key" | "name" | "short" | "sub" 
       over hetzelfde toestel -- de toestelpagina is de bron.
     */
     group: "Bouwdrogers",
-    specs: ["110 l / 24 u", "tot 600 m³", "1,4 kW", "pompklaar"],
+    specs: ["110 liter per dag", "tot 600 m³", "1,4 kW", "pompklaar"],
+    eco: true,
     kind: "droger",
   },
   ttv4500: {

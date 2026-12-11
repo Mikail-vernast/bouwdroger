@@ -1,18 +1,15 @@
 import type { ReactNode } from "react";
+import BtwSchakelaar from "../BtwSchakelaar";
 import { Link } from "react-router-dom";
 import { ArrowRightIcon, InfoIcon } from "./icons";
 import { PRODUCTS, toestelChips, toestelPad, type Product } from "@/data/verhuur";
 import { DAY_PRICE_MIN } from "@/data/tarieflijst";
 import {
-  bewaarVoorkeur,
   useCopy,
-  useKlant,
   useLokaalPad,
   useTaal,
   useToonBedrag,
-  useVoorkeur,
   type Copy,
-  type Klant,
 } from "@/i18n/useTaal";
 import type { Taal } from "@/i18n/taal";
 
@@ -500,9 +497,6 @@ interface ProdCopy {
   h2: string;
   lede: (bedrag: string, label: string) => string;
   pnote: (link: (tekst: string) => ReactNode) => ReactNode;
-  switchLabel: string;
-  excl: string;
-  incl: string;
   huren: string;
   vanaf: string;
   perDag: string;
@@ -529,9 +523,6 @@ const COPY = {
         pakket, alleen zo kunnen wij onze droog-garantie waarmaken.
       </>
     ),
-    switchLabel: "Prijzen tonen met of zonder btw",
-    excl: "Excl. btw",
-    incl: "Incl. btw",
     huren: "Product huren",
     vanaf: "vanaf",
     perDag: "/dag",
@@ -557,9 +548,6 @@ const COPY = {
         installons uniquement par pack{"\u202f"}: c'est la seule façon de tenir notre garantie de séchage.
       </>
     ),
-    switchLabel: "Afficher les prix avec ou sans TVA",
-    excl: "HTVA",
-    incl: "TVAC",
     huren: "Louer cet appareil",
     vanaf: "dès",
     perDag: "/jour",
@@ -585,9 +573,6 @@ const COPY = {
         as that is the only way we can honour our drying guarantee.
       </>
     ),
-    switchLabel: "Show prices with or without VAT",
-    excl: "Excl. VAT",
-    incl: "Incl. VAT",
     huren: "Hire this unit",
     vanaf: "from",
     perDag: "/day",
@@ -667,19 +652,13 @@ const Card = ({ card, toon, lp }: { card: ProductCard; toon: Toon; lp: (pad: str
 const V3Products = () => {
   const t = useCopy(COPY);
   const lp = useLokaalPad();
-  const taal = useTaal();
   /*
     De weergave volgt de klantkeuze (particulier of bedrijf) van de hele site;
     zie `useToonBedrag`. Tijdens het prerenderen is er nog geen keuze en geldt
-    particulier, dus incl. btw -- wat een AI-antwoordmachine citeert is dan de
-    prijs die een consument ook echt betaalt. Was hier eerst een eigen
-    schakelaar die op "excl." begon.
+    bedrijf, dus excl. btw. De schakelaar zelf staat in `BtwSchakelaar`, dat
+    dezelfde knop aan de webshop geeft.
   */
   const toon = useToonBedrag();
-  const klant = useKlant();
-  const voorkeur = useVoorkeur();
-  const kiesKlant = (k: Klant) =>
-    bewaarVoorkeur({ taal: voorkeur?.taal ?? taal, land: voorkeur?.land ?? "BE", klant: k });
   const vanaf = toon(DAY_PRICE_MIN);
 
   return (
@@ -709,26 +688,7 @@ const V3Products = () => {
             </span>
           </div>
 
-          {/*
-            Twee knoppen in plaats van een schuifje: bij een schuifje moet de
-            bezoeker raden welke kant "aan" is, twee knoppen tonen allebei de
-            toestanden met de actieve ingedrukt. `aria-pressed` zegt hetzelfde
-            tegen een schermlezer.
-          */}
-          {/*
-            Sinds de keuzepopup zet deze schakelaar de klantkeuze van de hele
-            site: excl. btw is de weergave voor bedrijven, incl. die voor
-            particulieren. Zo spreken de homepage en de rest van de site elkaar
-            niet tegen na één klik hier.
-          */}
-          <div className="btw-switch" role="group" aria-label={t.switchLabel}>
-            <button type="button" aria-pressed={klant === "bedrijf"} onClick={() => kiesKlant("bedrijf")}>
-              {t.excl}
-            </button>
-            <button type="button" aria-pressed={klant === "particulier"} onClick={() => kiesKlant("particulier")}>
-              {t.incl}
-            </button>
-          </div>
+          <BtwSchakelaar className="prods-btw" />
         </div>
       </div>
 

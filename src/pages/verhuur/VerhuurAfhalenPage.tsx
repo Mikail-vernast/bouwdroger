@@ -3,17 +3,19 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import PageMeta from "@/components/PageMeta";
 import V3Header from "@/components/home-v3/V3Header";
 import V3Footer from "@/components/home-v3/V3Footer";
-import { CheckIcon } from "@/components/home-v3/icons";
 import { AfhaalHero, WagenBalk, WagenIcoon } from "@/components/afhalen/delen";
 import { ProductInfo } from "@/components/afhalen/ProductInfo";
 import { AFHAAL, euro, inclBtw, pompVraag } from "@/components/afhalen/afhaal";
+import BtwSchakelaar from "@/components/BtwSchakelaar";
+import SpecChips from "@/components/SpecChips";
+import { toestelPad } from "@/data/verhuur";
 import { PICKUP_GROUPS, PICKUP_PRODUCTS } from "@/data/afhalen";
 import { SEO } from "@/data/seo";
 import { normalizeDays, normalizeSlot, parseSelection, pickupSummary } from "@/lib/afhalen";
 import { ONLINE_DISCOUNT } from "@/lib/booking";
 import { breadcrumbSchema, offerCatalogSchema } from "@/lib/schema";
 import { useAfhaalWagen, wagenSelectie } from "@/hooks/useAfhaalWagen";
-import { bewaarVoorkeur, useKlant, useVoorkeur } from "@/i18n/useTaal";
+import { useKlant } from "@/i18n/useTaal";
 import "@/styles/v3-content.css";
 import "@/styles/afhaalshop.css";
 
@@ -100,15 +102,12 @@ const VerhuurAfhalenPage = () => {
     [wagen],
   );
   /*
-    Incl. of excl. btw, naar keuze bovenaan. Dezelfde klantkeuze als
-    "Particulier · Bedrijf" in de header en de schakelaar op de homepage
-    (`useKlant`): één voorkeur voor de hele site, niet een tweede ernaast.
+    Incl. of excl. btw, naar keuze bovenaan. Dezelfde klantkeuze én dezelfde
+    knop als op de homepage (`BtwSchakelaar`): één voorkeur voor de hele site,
+    niet een tweede ernaast.
   */
   const klant = useKlant();
-  const voorkeur = useVoorkeur();
   const excl = klant === "bedrijf";
-  const kiesBtw = (k: "particulier" | "bedrijf") =>
-    bewaarVoorkeur({ taal: voorkeur?.taal ?? "nl", land: voorkeur?.land ?? "BE", klant: k });
   const prijs = (net: number) => (excl ? net : inclBtw(net));
   const btwLabel = excl ? "Exclusief btw" : "Inclusief btw";
   const perDag = useMemo(
@@ -145,32 +144,11 @@ const VerhuurAfhalenPage = () => {
           Losse bouwdrogers, ventilatoren en kachels per week. Zelf afhalen in Aartselaar of laten
           leveren.
         </p>
-        <ul className="usps">
-          <li>
-            <CheckIcon size={15} /> Klaar vanaf de volgende werkdag
-          </li>
-          <li>
-            <CheckIcon size={15} /> Afhalen of leveren
-          </li>
-          <li>
-            <CheckIcon size={15} /> Langhuurkorting vanaf vier weken
-          </li>
-          <li>
-            <CheckIcon size={15} /> {Math.round(ONLINE_DISCOUNT * 100)}% korting bij online betalen
-          </li>
-        </ul>
       </AfhaalHero>
 
       <div className="wrap">
         <div className="cats-rij">
-        <div className="btw-knop" role="group" aria-label="Prijzen tonen">
-          <button type="button" aria-pressed={excl} onClick={() => kiesBtw("bedrijf")}>
-            Excl. btw
-          </button>
-          <button type="button" aria-pressed={!excl} onClick={() => kiesBtw("particulier")}>
-            Incl. btw
-          </button>
-        </div>
+        <BtwSchakelaar className="shop-btw" />
         <div className="cats" role="group" aria-label="Filter op categorie">
           {[ALLES, ...PICKUP_GROUPS].map((groep) => (
             <button
@@ -221,27 +199,34 @@ const VerhuurAfhalenPage = () => {
                         {product.short}
                       </button>
                     </h3>
-                    <div className="chips">
-                      {product.specs.slice(0, 2).map((spec, i) => (
-                        <span className={i === 0 && product.kind === "droger" ? "chip water" : "chip"} key={spec}>
-                          {spec}
-                        </span>
-                      ))}
-                    </div>
+                    {/* Drie specificaties, niet twee: de vierde ("reservoir",
+                        "pompklaar") is geen cijfer om op te vergelijken. */}
+                    <SpecChips eco={product.eco} chips={product.specs.slice(0, 3)} />
                     {/* Enkel de dagprijs: wat een vergelijker zoekt. Week en
                         maand staan in de productinfo (`ProductInfo`). */}
                     <p className="dagprijs">
                       <b>{euro(prijs(product.day))}</b>
                       <span>
-                        per dag · {excl ? "excl." : "incl."} btw
+                        /dag · {excl ? "excl." : "incl."} btw
                       </span>
                     </p>
                     <div className="ft">
+                      {/*
+                        "Meer info" gaat naar de toestelpagina en niet naar het
+                        venster: die pagina staat in de sitemap, heeft de
+                        volledige fiche en is wat iemand deelt of bewaart. Het
+                        venster (`ProductInfo`) blijft op de foto en de naam,
+                        voor wie enkel even wil kijken zonder de winkel te
+                        verlaten.
+                      */}
+                      <Link className="btn info" to={toestelPad(product.key)}>
+                        Meer info
+                      </Link>
                       {product.max === 0 ? (
                         <span className="uit">Tijdelijk niet beschikbaar</span>
                       ) : aantal === 0 ? (
                         <button type="button" className="btn add" onClick={() => stap(product.key, 1)}>
-                          + Toevoegen
+                          Toevoegen
                         </button>
                       ) : (
                         <span className="qty">
@@ -314,28 +299,6 @@ const VerhuurAfhalenPage = () => {
           </aside>
         </div>
 
-        <section className="info" aria-label="Praktisch">
-          <div>
-            <h2>Zelf afhalen?</h2>
-            Vernast Bouwdrogers, Boomsesteenweg 12, Unit 11, 2630 Aartselaar. Vlak bij de A12, met
-            parking voor de deur. U krijgt bij afhaling korte uitleg over plaatsing en gebruik.
-          </div>
-          <div>
-            <h2>Laten leveren?</h2>
-            Wij brengen de machines op de dag die u kiest en halen ze na de huurperiode weer op. De
-            transportprijs hangt af van uw postcode en staat in de winkelwagen.
-          </div>
-          <div>
-            <h2>Wanneer?</h2>
-            Op weekdagen tussen 7:30 en 17:00. Reserveer minstens een werkdag op voorhand, dan staat
-            alles nagekeken voor u klaar.
-          </div>
-          <div>
-            <h2>Condenspomp nodig?</h2>
-            Vraag ze mee bij uw reservatie, dan leggen wij er een klaar.{" "}
-            <Link to="/verhuur/toebehoren/condenspomp">Wat doet een condenspomp?</Link>
-          </div>
-        </section>
       </div>
 
       {info &&

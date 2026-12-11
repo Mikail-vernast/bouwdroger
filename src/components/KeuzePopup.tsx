@@ -200,7 +200,9 @@ const KeuzePopup = ({ onKlaar }: { onKlaar: () => void }) => {
     const b = typeof navigator !== "undefined" ? navigator.language.slice(0, 2) : "";
     return (ACTIEVE_TALEN as readonly string[]).includes(b) ? (b as Taal) : paginaTaal;
   });
-  const [klant, setKlant] = useState<Klant>("particulier");
+  /* Gelijk aan de standaard van `useKlant`: wie doorklikt zonder te kiezen,
+     mag geen ander bedrag zien dan wie het venster nooit kreeg. */
+  const [klant, setKlant] = useState<Klant>("bedrijf");
   const [land, setLand] = useState<Land>("BE");
   const t = kies(COPY, taal);
   const eerste = useRef<HTMLDivElement>(null);
