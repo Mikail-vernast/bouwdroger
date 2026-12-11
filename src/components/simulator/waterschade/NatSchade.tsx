@@ -134,13 +134,13 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, w
     // A flood with no answer yet covers the storey, like its water does.
     const hoe = omvang ?? (oorzaak === "overstroming" ? "verdieping" : "een");
     const n = omvang === "verdieping" ? null : aantal;
-    const alle = natteKamers(bron, op, hoe, grootte, n, deuren);
+    const alle = natteKamers(bron, op, hoe, grootte, n, deuren, oorzaak === "bluswater");
     if (!dakOpen || dakOpen.heel || hoe === "verdieping") return alle;
     // Under the roof that stays standing a wet room is out of sight, and framing it pulled the
     // camera off the open part (Brent 01-12-2026): pick the extra rooms on the open side, as
     // long as there are enough of them there.
     const inZicht = op.filter((k) => k.soort === "circulatie" || k.id === bron?.id || openBreed(k) >= 1.2);
-    const open = natteKamers(bron, inZicht, hoe, grootte, n, deuren);
+    const open = natteKamers(bron, inZicht, hoe, grootte, n, deuren, oorzaak === "bluswater");
     return open.length >= alle.length ? open : alle;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [bron, huis.kamers, huis.openingen, act, oorzaak, omvang, grootte, aantal, dakOpen]), (ks) => ks.map(kamerSleutel).join("|"));

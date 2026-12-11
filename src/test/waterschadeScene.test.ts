@@ -120,6 +120,16 @@ describe("natteKamers", () => {
     expect(pad[1].in).toEqual([3, 4]);
   });
 
+  it("counts the hall before a room further on for extinguishing water", () => {
+    const deur = (as: "x" | "z", vast: number, van: number, tot: number): Opening => ({ verdieping: 1, as, vast, van, tot, soort: "deur", kant: 1 });
+    const openingen = [deur("x", 3, 1, 2), deur("z", 3, 3.5, 4.5)];
+    const op = [bad, s1, gang, s2];
+    // A leak crosses the hall to the next room; the fire brigade's water stops in the hall first.
+    expect(natteKamers(bad, op, "twee", null, null, openingen).map((x) => x.id)).toEqual(["bad", "s2"]);
+    expect(natteKamers(bad, op, "twee", null, null, openingen, true).map((x) => x.id)).toEqual(["bad", "gang"]);
+    expect(natteKamers(bad, op, "meer", null, 3, openingen, true).map((x) => x.id)).toEqual(["bad", "gang", "s2"]);
+  });
+
   it("lets one body of water walk through the doors, never through a wall", () => {
     const deur = (as: "x" | "z", vast: number, van: number, tot: number): Opening => ({ verdieping: 1, as, vast, van, tot, soort: "deur", kant: 1 });
     const openingen = [deur("x", 3, 1, 2), deur("z", 3, 3.5, 4.5)];

@@ -703,7 +703,12 @@ export function lekKamerVoor(kamers: Kamer[], grootte: Maat | null): Kamer | nul
  * the size the visitor gave, rooms before hall and landing; the storey's rooms only.
  */
 /** `aantal` overrides the count of `omvang` (the panel asks 1, 2, 3 or 4+ rooms; "meer" alone means 3). */
-export function natteKamers(bron: Kamer | null, kamers: Kamer[], omvang: Omvang | null, grootte: Maat | null = null, aantal: number | null = null, openingen?: readonly Opening[]): Kamer[] {
+/**
+ * `halEerst`: extinguishing water runs out of the fire room into the hall the firefighters came
+ * through, so with no room next door left the hall counts before a room further on (Brent
+ * 11-12-2026). For a leak the water crosses the landing to the next room, which counts instead.
+ */
+export function natteKamers(bron: Kamer | null, kamers: Kamer[], omvang: Omvang | null, grootte: Maat | null = null, aantal: number | null = null, openingen?: readonly Opening[], halEerst = false): Kamer[] {
   const op = bron ? kamers.filter((k) => k.verdieping === bron.verdieping) : kamers;
   if (!op.length) return [];
   // By id: the caller may hold the source room from an earlier plan (useZelfde keeps it stable
@@ -721,17 +726,24 @@ export function natteKamers(bron: Kamer | null, kamers: Kamer[], omvang: Omvang 
     // the halls). A bedroom whose only door is on the other side stays dry (Brent 01-12-2026).
     const bereikbaar = openingen ? alleOver.filter((k) => uit.some((u) => route(u, k, op, openingen) !== null)) : alleOver;
     const kamersOver = bereikbaar.filter((k) => k.soort !== "circulatie");
-    // A hall is never the wet room the visitor counted while a real room can still be reached.
+    // A hall is not the wet room the visitor counted while a real room lies next door (see `hal`).
     const over = kamersOver.length ? kamersOver : bereikbaar.length ? bereikbaar : alleOver;
     // Rooms worth showing first: next door if one is, else the nearest (the water crossed the hall
     // to get there). Only then the small rooms and the hall, next door.
     const toon = over.filter(toonbaar);
-    const buren = toon.filter((k) => uit.some((u) => (openingen ? deurTussen(u, k, openingen) !== null : grenzen(u, k))));
-    const volgende = buren.length ? opGrootte(buren, grootte)[0]
+    const naast = (k: Kamer) => uit.some((u) => (openingen ? deurTussen(u, k, openingen) !== null : grenzen(u, k)));
+    const buren = toon.filter(naast);
+    const kamer = buren.length ? opGrootte(buren, grootte)[0]
       : toon.length ? [...toon].sort((a, b) => afstand(a) - afstand(b))[0]
       : opGrootte(over.filter((k) => uit.some((u) => grenzen(u, k))), grootte)[0]
         // With the doors known every room left is reachable: the nearest.
         ?? (openingen ? [...over].sort((a, b) => afstand(a) - afstand(b))[0] : undefined);
+    // Extinguishing water: when that room lies further on (it touches no wet room), the hall it is
+    // reached through is the next wet room (Brent 11-12-2026: after a fire in the front bedroom the
+    // living room at the back got wet as third room, past the dry hall).
+    const hal = halEerst && kamer && !uit.some((u) => grenzen(u, kamer))
+      ? bereikbaar.filter((k) => k.soort === "circulatie" && naast(k)) : [];
+    const volgende = hal.length ? opGrootte(hal, grootte)[0] : kamer;
     if (!volgende) break;
     uit.push(volgende);
   }
