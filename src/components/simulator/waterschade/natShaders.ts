@@ -111,7 +111,7 @@ void main() {
   float rafelX = (ruis(vec2(p.y * 3.0, 9.0)) - 0.5) * 0.5;
   float stuk = smoothstep(uSchimmelVan.x - 0.2, uSchimmelVan.x + 0.3, p.x + rafelX) * ssOm(uSchimmelVan.y - 0.3, uSchimmelVan.y + 0.2, p.x + rafelX);
   float wolk = smoothstep(0.45, 0.85, ruis(p * 1.7 + 11.0) * 0.7 + hoek * 0.45 + onderRand * 0.2)
-    * ssOm(sTop - 0.05, sTop + 0.01, p.y) * stuk * uSchimmel * smoothstep(0.0, 0.3, uZicht);
+    * ssOm(sTop - 0.05, sTop + 0.01, p.y) * stuk * uSchimmel;
   if (nat <= 0.002 && wolk <= 0.002) discard;
 
   vec3 rgb = vec3(0.0);
@@ -571,8 +571,8 @@ void main() {
     // Just inside the edge the floor is still darker: wet giving way, not a hard cut.
     float rand2 = (1.0 - smoothstep(0.0, 0.5, abs(dm - r + 0.25))) * (1.0 - smoothstep(0.85, 1.0, uDroog));
     over(rgb, alpha, vec3(0.12, 0.09, 0.06), rand2 * 0.18 * step(0.01, alpha));
-    // What stays: a faint mark where the water stood, not a fresh floor.
-    alpha *= 1.0 - 0.84 * droogHier;
+    // Dry is dry (Brent 11-12-2026: things stayed wet after the drying): nothing of the stain stays.
+    alpha *= 1.0 - droogHier;
   }
   // The buckle's shadow on the floor beside it, on the side away from the sun: what makes a few
   // centimetres read as a ridge from this far (BolVloer draws the ridge itself).

@@ -20,6 +20,8 @@ interface Props {
   toon: { readonly current: { zicht: number; water: number } };
   yf: number;
   reduced: boolean;
+  /** The drying (DroogFilm): as it finishes, the boxes dry too. */
+  droging?: { readonly current: { actief: boolean; droog: number } };
 }
 
 /** How each material takes the water: 1 = soaks (cardboard, fabric), 0 = stays dry (plastic). */
@@ -199,7 +201,7 @@ function samengevoegd(groepen: RommelGroep[], yf: number): { geo: BufferGeometry
 }
 
 /** The soaking material: darker and glossier from the floor up to the wet line, a tide line on top. */
-function natMateriaal(u: { uNat: { value: number[] }; uLijn: { value: number[] }; uVloer: { value: number }; uDroog: { value: number } }): MeshStandardMaterial {
+function natMateriaal(u: { uNat: { value: number[] }; uLijn: { value: number[] }; uVloer: { value: number }; uDroog: { value: number }; uWeg: { value: number } }): MeshStandardMaterial {
   const m = new MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0 });
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, u);
@@ -222,7 +224,7 @@ function natMateriaal(u: { uNat: { value: number[] }; uLijn: { value: number[] }
       .replace("#include <project_vertex>", "#include <project_vertex>\nvRommel = (modelMatrix * vec4(transformed, 1.0)).xyz;");
     sh.fragmentShader = sh.fragmentShader
       .replace("#include <common>", `#include <common>
-        uniform float uVloer, uDroog;
+        uniform float uVloer, uDroog, uWeg;
         varying vec3 vRommel, vSoort;
         varying float vNat, vLijn;`)
       .replace("#include <color_fragment>", `#include <color_fragment>
@@ -231,15 +233,15 @@ function natMateriaal(u: { uNat: { value: number[] }; uLijn: { value: number[] }
         float golf = sin(vRommel.x * 21.0 + vRommel.z * 15.0) * 0.012 + sin(vRommel.x * 57.0 - vRommel.z * 41.0) * 0.006;
         float lijn = (vLijn + golf) * vNat;
         float er = step(0.002, vNat * vLijn);
-        float natHier = (1.0 - smoothstep(lijn - 0.015, lijn + 0.008, hY)) * er;
-        float rand = exp(-pow((hY - lijn) / 0.011, 2.0)) * er;
+        float natHier = (1.0 - smoothstep(lijn - 0.015, lijn + 0.008, hY)) * er * (1.0 - uWeg);
+        float rand = exp(-pow((hY - lijn) / 0.011, 2.0)) * er * (1.0 - uWeg);
         vec3 donker = diffuseColor.rgb * mix(0.48, 0.62, uDroog);
         diffuseColor.rgb = mix(diffuseColor.rgb, donker, natHier * vSoort.x);
         diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.5 + vec3(0.06, 0.035, 0.0), rand * (0.3 + 0.65 * uDroog) * max(vSoort.x, 0.4));`)
       .replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>
         roughnessFactor = mix(vSoort.z, 0.42, natHier * (1.0 - uDroog) * max(vSoort.x, 0.5));`);
   };
-  m.customProgramCacheKey = () => "zolder-rommel-v2";
+  m.customProgramCacheKey = () => "zolder-rommel-v3";
   // Furniture for the soot of a fire (roetOpMeubels).
   m.userData.meubel = true;
   return m;
@@ -277,7 +279,7 @@ function schaduwGeo(groepen: RommelGroep[], yf: number): BufferGeometry {
   return geo;
 }
 
-export default function ZolderRommel({ groepen, kaart, front, toon, yf, reduced }: Props) {
+export default function ZolderRommel({ groepen, kaart, front, toon, yf, reduced, droging }: Props) {
   const invalidate = useThree((s) => s.invalidate);
 
   const bouw = useMemo(() => {
@@ -287,6 +289,7 @@ export default function ZolderRommel({ groepen, kaart, front, toon, yf, reduced 
       uLijn: { value: Array.from({ length: MAX_STUKKEN }, (_, i) => stukken[i]?.lijn ?? 0) },
       uVloer: { value: yf },
       uDroog: { value: 0 },
+      uWeg: { value: 0 },
     };
     // Where the water must come before a piece gets wet: the nearest cell of its footprint.
     const drempel = stukken.map((s) => {
@@ -319,6 +322,8 @@ export default function ZolderRommel({ groepen, kaart, front, toon, yf, reduced 
     if (nu !== droog.current) beweegt = true;
     droog.current = nu;
     bouw.u.uDroog.value = nu;
+    const weg = droging?.current.actief ? droging.current.droog : 0;
+    if (bouw.u.uWeg.value !== weg) { bouw.u.uWeg.value = weg; beweegt = true; }
     const { drempel, nat } = bouw;
     const uNat = bouw.u.uNat.value;
     for (let i = 0; i < nat.length; i++) {

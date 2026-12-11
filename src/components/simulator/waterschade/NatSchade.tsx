@@ -555,7 +555,10 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, w
     const oud = ease(oudStand.current);
     const vers = 1 - Math.min(1, oud * 2);
     // Boards come up only when the water stood long (not after a week): 0 at a week, 1 at longer.
-    losStand.current.op = Math.min(1, Math.max(0, (oud - 0.55) / 0.2));
+    // Drying puts it back: the planks settle and the loose tiles lie down as the floor dries, so
+    // once it is dry nothing wet or raised is left (Brent 11-12-2026).
+    const gedroogd = droging.current.actief ? droging.current.droog : 0;
+    losStand.current.op = Math.min(1, Math.max(0, (oud - 0.55) / 0.2)) * (1 - gedroogd);
 
     // The wet rooms: in once the house stands open and the extent is answered (after the cause's
     // own animation), the water layer while the visitor says water still stands.
@@ -619,28 +622,31 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, w
       // Ticked: soaked up to where time has wicked it (higher on a full-height far wall).
       // Not ticked: only the wet foot where the floor water touched the plaster.
       const hoog = VOET + (MUUR_HOOG(oud) * (m.vol ? 1.25 : 1) - VOET) * sm;
-      bu.uHoog.value = hoog * (1 - 0.65 * droogt);
+      // Drying takes it all away: at the end the walls are dry (Brent 11-12-2026), only mould stays.
+      bu.uHoog.value = hoog * (1 - droogt);
       // A flood leaves its line high on the wall; elsewhere the water stood a few cm on the floor.
       bu.uWater.value = (oorzaak === "overstroming" ? 0.42 : 0.04) * sm;
       bu.uOud.value = oud;
       bu.uVers.value = vers;
       // The ring of damp round the burst pipe, growing with time.
-      if (m.lek !== null) bu.uBron.value.set(m.lek, LEK_Y, LEK_KRING(oud) * sm * (m.door ? 0.8 : 1) * (1 - 0.5 * droogt));
+      if (m.lek !== null) bu.uBron.value.set(m.lek, LEK_Y, LEK_KRING(oud) * sm * (m.door ? 0.8 : 1) * (1 - droogt));
       // Water from above, on every wall that stands up to the ceiling (a cut wall has no ceiling to
       // run down from): rain gets in along the top of the outer walls, extinguishing water was
       // sprayed in high. Strongest in the room under the hole.
       const vanBoven = m.vol && (oorzaak === "bluswater" || oorzaak === "dak") ? (m.kamer === hoofd?.id ? 1 : 0.75) : 0;
-      bu.uBoven.value = vanBoven * sm * (1 - 0.6 * droogt);
+      bu.uBoven.value = vanBoven * sm * (1 - droogt);
       // ... and only once the water has reached that room.
-      const muurZicht = Math.max(sm, ease(r.zicht) * 0.55) * (voort.current.get(m.kamer) ?? 1) * (1 - 0.8 * droogt);
+      const natZicht = Math.max(sm, ease(r.zicht) * 0.55) * (voort.current.get(m.kamer) ?? 1);
+      const muurZicht = natZicht * (1 - droogt);
       bu.uZicht.value = muurZicht;
       // Mould: in the rooms the water reached, up to the damp's height before the drying (it stays).
-      const muurSchimmel = sch * Math.max(sm, ease(r.zicht)) * (voort.current.get(m.kamer) ?? 1);
+      // Gated by how wet the wall WAS (not is): drying doesn't take mould away, the panel says so.
+      const muurSchimmel = sch * Math.max(sm, ease(r.zicht)) * (voort.current.get(m.kamer) ?? 1) * Math.min(1, natZicht / 0.3);
       bu.uSchimmel.value = muurSchimmel;
       bu.uSchimmelHoog.value = Math.max(hoog, 0.4);
       const b = bandRefs.current[i];
       if (b) b.visible = muurZicht > 0.001 || muurSchimmel > 0.001;
-      if (m.plafond) { m.plafond.uniforms.uZicht.value = ease(s.plafond); m.plafond.uniforms.uSchimmel.value = sch; }
+      if (m.plafond) { m.plafond.uniforms.uZicht.value = ease(s.plafond) * (1 - droogt); m.plafond.uniforms.uSchimmel.value = sch; }
       const v = vlekRefs.current[i];
       if (v) v.visible = s.plafond > 0.001;
     });
@@ -698,7 +704,7 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, w
       )}
       {losse.stukken.length > 0 && <LosseVloer stukken={losse.stukken} yf={yf} stand={losStand} />}
       {losse.bollen.map(({ bol, tint }) => <BolVloer key={`${bol.xc}:${bol.z0}`} bol={bol} tint={tint} yf={yf} stand={losStand} zon={zonRicht.d} />)}
-      {rommel.length > 0 && <ZolderRommel groepen={rommel} kaart={kaart} front={front} toon={toon} yf={yf} reduced={reduced} />}
+      {rommel.length > 0 && <ZolderRommel droging={droging} groepen={rommel} kaart={kaart} front={front} toon={toon} yf={yf} reduced={reduced} />}
       <instancedMesh ref={drupRef} args={[drup.geo, drup.mat, DRUP_N]} frustumCulled={false} visible={false} renderOrder={4} />
     </>
   );
