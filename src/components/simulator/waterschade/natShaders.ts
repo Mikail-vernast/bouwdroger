@@ -574,6 +574,18 @@ void main() {
     // What stays: a faint mark where the water stood, not a fresh floor.
     alpha *= 1.0 - 0.84 * droogHier;
   }
+  // The buckle's shadow on the floor beside it, on the side away from the sun: what makes a few
+  // centimetres read as a ridge from this far (BolVloer draws the ridge itself).
+  for (int i = 0; i < 2; i++) {
+    vec4 b = uBol[i];
+    if (uBolH[i] <= 0.0) continue;
+    float kant = uZon.x > 0.0 ? -1.0 : 1.0;
+    float buiten = (p.x - (b.x + kant * b.y)) * kant;
+    float breedte = 0.12 + uBolH[i] * 2.2;
+    float langs = smoothstep(b.z, b.z + 0.7, p.y) * (1.0 - smoothstep(b.w - 0.7, b.w, p.y));
+    float sch = (1.0 - smoothstep(0.0, breedte, buiten)) * step(-0.02, buiten) * langs;
+    over(rgb, alpha, vec3(0.02, 0.016, 0.012), sch * sch * 0.45 * min(1.0, uBolH[i] / 0.08));
+  }
   over(rgb, alpha, vec3(0.24, 0.27, 0.21), schimmelWaas * 0.22);
   over(rgb, alpha, vec3(0.06, 0.075, 0.05), schimmel * 0.9);
   if (alpha * uZicht < 0.003) discard;

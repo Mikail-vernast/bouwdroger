@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useLoader } from "@react-three/fiber";
-import { BufferGeometry, Color, Float32BufferAttribute, type Mesh, MeshStandardMaterial, PlaneGeometry, RepeatWrapping, ShaderMaterial, SRGBColorSpace, TextureLoader, Vector3, Vector4 } from "three";
+import { BufferGeometry, Color, DoubleSide, Float32BufferAttribute, type Mesh, MeshStandardMaterial, PlaneGeometry, RepeatWrapping, ShaderMaterial, SRGBColorSpace, TextureLoader, Vector3, Vector4 } from "three";
 import { INTERIEUR } from "@/huis3d/3d/bestanden";
 import { PLANK_BREED, PLANK_LANG, PLANK_EIND, type Bol } from "./losseStukken";
 
@@ -23,14 +23,19 @@ export function bolVorm(b: Bol, x: number, z: number): number {
 const VOEG = 0.0015; // half the gap that opens between two planks
 const STAP = 0.1;    // vertices along a plank
 const OVER = 4;      // segments across a plank
+const NOK = 0.006;   // half the gap at the crest: the two middle planks part where they meet
+const DIK = 0.016;   // plank thickness: the dark edge a raised plank shows
 
 /** The planks over the ridge's footprint, split at their own end joints, as strips. */
-function bolGeo(b: Bol): { geo: BufferGeometry; basis: Float32Array; kleurBasis: Float32Array } {
+function bolGeo(b: Bol): { geo: BufferGeometry; basis: Float32Array; kleurBasis: Float32Array; rok: Float32Array } {
   const pos: number[] = [], uv: number[] = [], kleur: number[] = [], idx: number[] = [];
+  // Per vertex: 0 on the plank's face, 1 the top and 2 the bottom of its edge (thickness).
+  const rok: number[] = [];
   const c0 = Math.round((b.xc - b.half) / PLANK_BREED), c1 = Math.round((b.xc + b.half) / PLANK_BREED);
   for (let c = c0; c < c1; c++) {
     const e = PLANK_EIND[((c % 6) + 6) % 6];
-    const x0 = c * PLANK_BREED + VOEG, x1 = (c + 1) * PLANK_BREED - VOEG;
+    const nok = (x: number) => Math.abs(x - b.xc) < 1e-6;
+    const x0 = c * PLANK_BREED + (nok(c * PLANK_BREED) ? NOK : VOEG), x1 = (c + 1) * PLANK_BREED - (nok((c + 1) * PLANK_BREED) ? NOK : VOEG);
     // The plank pieces within z0..z1: cut at the end joints.
     const snedes = [b.z0];
     for (let n = Math.ceil((b.z0 - e) / PLANK_LANG); e + n * PLANK_LANG < b.z1; n++) snedes.push(e + n * PLANK_LANG);
@@ -51,10 +56,26 @@ function bolGeo(b: Bol): { geo: BufferGeometry; basis: Float32Array; kleurBasis:
         const vlek = 0.82 + 0.18 * Math.sin(x * 7.1 + z * 3.3) * Math.sin(z * 5.7 - x * 2.1);
         const d = plankTint * vlek * (0.35 + 0.65 * Math.min(1, eind / 0.1));
         kleur.push(d * 0.96, d * 0.93, d * 0.9);
+        rok.push(0);
       }
       for (let j = 0; j < nz; j++) for (let i = 0; i < OVER; i++) {
         const a = start + j * (OVER + 1) + i, bb = a + 1, cc = a + OVER + 1, dd = cc + 1;
         idx.push(a, cc, bb, bb, cc, dd);
+      }
+      // The plank's long edges: once it lifts, its thickness shows as a dark band of wood.
+      for (const xr of [x0, x1]) {
+        const r0 = pos.length / 3;
+        for (let j = 0; j <= nz; j++) {
+          const z = za + ((zb - za) * j) / nz;
+          pos.push(xr, 0, z, xr, 0, z);
+          uv.push(xr / 1.2, z / 2.0, xr / 1.2 + 0.01, z / 2.0);
+          kleur.push(0.42, 0.36, 0.3, 0.22, 0.19, 0.16);
+          rok.push(1, 2);
+        }
+        for (let j = 0; j < nz; j++) {
+          const a = r0 + j * 2, bb = a + 1, cc = a + 2, dd = a + 3;
+          idx.push(a, bb, cc, cc, bb, dd);
+        }
       }
     }
   }
@@ -63,7 +84,7 @@ function bolGeo(b: Bol): { geo: BufferGeometry; basis: Float32Array; kleurBasis:
   geo.setAttribute("uv", new Float32BufferAttribute(uv, 2));
   geo.setAttribute("color", new Float32BufferAttribute(kleur, 3));
   geo.setIndex(idx);
-  return { geo, basis: new Float32Array(pos), kleurBasis: new Float32Array(kleur) };
+  return { geo, basis: new Float32Array(pos), kleurBasis: new Float32Array(kleur), rok: new Float32Array(rok) };
 }
 
 const ONDER_FRAG = /* glsl */ `
@@ -100,13 +121,13 @@ export default function BolVloer({ bol, yf, tint, stand, zon }: Props) {
     t.anisotropy = 4;
     t.needsUpdate = true;
     // Soaked and dried wood: a shade greyer, duller than the finish around it.
-    return new MeshStandardMaterial({ map: t, vertexColors: true, color: new Color(tint).multiplyScalar(0.5), roughness: 0.85, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+    return new MeshStandardMaterial({ map: t, vertexColors: true, color: new Color(tint).multiplyScalar(0.5), roughness: 0.85, side: DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
   }, [tex, tint]);
   const onder = useMemo(() => new ShaderMaterial({
     vertexShader: ONDER_VERT, fragmentShader: ONDER_FRAG, transparent: true, depthWrite: false,
     uniforms: { uBol: { value: new Vector4(bol.xc, bol.half, bol.z0, bol.z1) }, uZicht: { value: 0 }, uH: { value: 0 } },
   }), [bol]);
-  const { geo, basis, kleurBasis } = useMemo(() => bolGeo(bol), [bol]);
+  const { geo, basis, kleurBasis, rok } = useMemo(() => bolGeo(bol), [bol]);
   const onderGeo = useMemo(() => new PlaneGeometry(bol.half * 2, bol.z1 - bol.z0), [bol]);
   useEffect(() => () => { mat.map?.dispose(); mat.dispose(); onder.dispose(); geo.dispose(); onderGeo.dispose(); }, [mat, onder, geo, onderGeo]);
 
@@ -132,7 +153,8 @@ export default function BolVloer({ bol, yf, tint, stand, zon }: Props) {
     for (let i = 0; i < p.count; i++) {
       const x = basis[i * 3], z = basis[i * 3 + 2];
       const h = bolVorm(bol, x, z) * bol.hoog * op;
-      p.setY(i, h);
+      p.setY(i, rok[i] === 2 ? h - DIK : h);
+      if (rok[i] !== 0) continue;
       // The slope here, from the shape (finite difference), and how it faces the sun vs flat floor.
       const dx = (bolVorm(bol, x + 0.01, z) - bolVorm(bol, x - 0.01, z)) / 0.02 * bol.hoog * op;
       const dz = (bolVorm(bol, x, z + 0.01) - bolVorm(bol, x, z - 0.01)) / 0.02 * bol.hoog * op;
