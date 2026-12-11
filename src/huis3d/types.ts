@@ -81,8 +81,8 @@ export interface IsoHouseProps {
   kelder?: boolean;
   /**
    * The cellar's own size (kelder.ts: KelderMaat), in the back left corner of the footprint, the
-   * rest soil under a lawn: the house keeps its size. Its stair then comes down the left wall
-   * from a door in the hall. Left out, the cellar is the whole footprint.
+   * rest bare soil: the house keeps its size. Its stair then comes down the left wall
+   * from a landing in the hall. Left out, the cellar is the whole footprint.
    */
   kelderMaat?: { w: number; l: number };
 }

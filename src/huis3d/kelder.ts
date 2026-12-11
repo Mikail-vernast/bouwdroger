@@ -22,7 +22,7 @@ const LOS_RUN = 3.2;
 
 /**
  * A cellar of its own size (`kelderMaat` on IsoHouse3D), in the back left corner of the
- * footprint; the rest of the footprint is soil with grass on it. Without one the cellar is the
+ * footprint; the rest of the footprint is bare soil. Without one the cellar is the
  * whole footprint, as the drying and the water damage simulators draw it.
  */
 export interface KelderMaat { w: number; l: number }
@@ -32,17 +32,11 @@ const MIN_B = 2.4;
 const ZIJ_RUN = { min: 2.4, max: 3.4, voet: 1.3 } as const;
 export const KELDER_MIN_L = ZIJ_RUN.min + ZIJ_RUN.voet;
 
-/**
- * Room left in front of the cellar for the hall its stair comes up into (Kelder3D: landing,
- * wall and door, 1,1 m + the wall): without it the stair would run up into nothing again.
- */
-export const KELDER_GANG = 1.5;
-
-/** The asked size, kept inside the footprint, big enough for the stair, and with the hall in front. */
+/** The asked size, kept inside the footprint and big enough for the stair. */
 export function kelderMaatIn(w: number, l: number, gevraagd: KelderMaat): KelderMaat {
   return {
     w: Math.min(w, Math.max(MIN_B, gevraagd.w)),
-    l: Math.min(l - KELDER_GANG, Math.max(KELDER_MIN_L, gevraagd.l)),
+    l: Math.min(l, Math.max(KELDER_MIN_L, gevraagd.l)),
   };
 }
 
@@ -67,7 +61,7 @@ export const trapRun = (t: KelderTrap) => (t.as === "x" ? t.w : t.l);
 export function kelderTrap(trappen: readonly Trap[], w: number, maat?: KelderMaat): KelderTrap {
   if (maat) {
     // Down the left wall from the hall: its top at the cellar's front wall, where the house's
-    // ground floor goes on (a door there, Kelder3D), its foot towards the back.
+    // ground floor goes on (a landing there, Kelder3D), its foot towards the back.
     const run = Math.max(ZIJ_RUN.min, Math.min(ZIJ_RUN.max, maat.l - ZIJ_RUN.voet));
     return { verdieping: KELDER, x: 0, z: maat.l - run, w: 0.95, l: run, op: true, richting: 1, as: "z" };
   }
@@ -114,7 +108,7 @@ export const KOKER = 0.7;
  */
 export function kelderGaten(trappen: readonly Trap[], w: number, l: number, hoek: Hoek, maat?: KelderMaat): Vak[] {
   const voorNabij = hoek.kant === "voor";
-  // The whole footprint, also with a smaller cellar: Kelder3D fills the rest with soil and grass.
+  // The whole footprint, also with a smaller cellar: Kelder3D fills the rest with soil.
   const put: Vak = { x0: -T, x1: w + T, z0: -T, z1: l + T };
   if (!voorNabij) return [put];
   const r = kelderRaam(trappen, w, maat);

@@ -5,7 +5,7 @@ import { FH, SLAB, T } from "../maten";
 import { KELDER, KOKER, kelderRaam, kelderTrap, trapRun, type KelderMaat, type KelderTrap } from "../kelder";
 import type { Hoek } from "../types";
 import type { Raam, Trap } from "../woning";
-import { GRAS_TEXTUUR, KELDER_TEXTUUR, TEXTUUR } from "./bestanden";
+import { KELDER_TEXTUUR, TEXTUUR } from "./bestanden";
 import { Bouwer, muurMinGaten } from "./geo";
 
 /*
@@ -18,14 +18,16 @@ import { Bouwer, muurMinGaten } from "./geo";
   in front of the street picture, which has the garden there.
 
   With a size of its own (kelder.ts: KelderMaat) the cellar takes the back left corner of the
-  footprint and the rest is soil under a lawn, so the house keeps its size while the cellar
-  grows and shrinks. Its stair then runs down the left wall from the hall: at the top a landing
-  and a door in a piece of hall wall, so it leads into the house and not into the ground. The
-  contents follow the size: what no longer fits drops out, a big cellar gets more.
+  footprint and the rest is bare soil where the house stood (Brent 11-12-2026: soil, not a
+  lawn, which read as a raised garden against the drive), so the house keeps its size while
+  the cellar grows and shrinks. Its stair then runs down the left wall, up to a tiled landing
+  on the ground floor's level: it leads into the house, not into the ground (no door: Brent
+  found it too much). The contents follow the size: what no longer fits drops out, a big
+  cellar gets more.
 */
 
-/** The hall at the top of the side stair: its landing, and the wall with the cellar door. */
-const GANG = { diep: 1.1, muur: 0.12, hoog: 2.2, deurB: 0.9, deurH: 2.05 } as const;
+/** The landing at the top of the side stair, on the ground floor's level. */
+const OVERLOOP = 1.1;
 
 /** Soil beyond the far walls, and under the floor slab, in metres. */
 const MARGE = 1.0;
@@ -62,10 +64,10 @@ function bouwKelder(W: number, L: number, hoek: Hoek, trap: KelderTrap, raam: Ra
   if (rechtsNabij) B.blok("grond", x0, -T, yb, 0, z0, z1, { boven: "gras" });
   else B.blok("grond", W + T, x1, yb, 0, z0, z1, { boven: "gras" });
   const ga = rechtsNabij ? -T : x0, gb = rechtsNabij ? x1 : W + T;
-  // The footprint beyond a cellar of its own size: soil under a lawn, up to the ground.
+  // The footprint beyond a cellar of its own size: soil up to the ground, bare on top.
   if (maat) {
-    if (w < W - 1e-3) B.blok("grond", w + T, W + T, yb, 0, -T, L + T, { boven: "gazon" });
-    if (l < L - 1e-3) B.blok("grond", -T, w + T, yb, 0, l + T, L + T, { boven: "gazon" });
+    if (w < W - 1e-3) B.blok("grond", w + T, W + T, yb, 0, -T, L + T, { boven: "aarde" });
+    if (l < L - 1e-3) B.blok("grond", -T, w + T, yb, 0, l + T, L + T, { boven: "aarde" });
   }
   // Window and light well (in the back wall): the soil behind it leaves room for the well.
   const ry0 = yf + raam.onder, ry1 = yf + raam.boven;
@@ -178,23 +180,11 @@ function bouwKelder(W: number, L: number, hoek: Hoek, trap: KelderTrap, raam: Ra
     blokA("leuning", aOp(d) - 0.012, aOp(d) + 0.012, y - 0.03, y, Math.min(cW, c0 + 0.001), Math.max(cW, c0 + 0.001));
   }
 
-  // The hall at the top of the side stair: a tiled landing on the ground floor's level and a
-  // piece of hall wall with the cellar door standing open, where the stair comes out of the
-  // house. Only when the house goes on beyond the cellar's front wall.
-  if (maat && !langsX && r > 0 && l + T + GANG.diep + GANG.muur <= L + T + 1e-3) {
-    const zl = l + T, zm = zl + GANG.diep;
-    const xa = -T, xb = c1 + 0.7, d0 = c0 + 0.02, d1 = d0 + GANG.deurB;
-    B.blok("tegel", xa, xb, 0, 0.02, l, zm);
-    B.blok("pleister", xa, d0, 0, GANG.hoog, zm, zm + GANG.muur);
-    B.blok("pleister", d1, xb, 0, GANG.hoog, zm, zm + GANG.muur);
-    B.blok("pleister", d0, d1, GANG.deurH, GANG.hoog, zm, zm + GANG.muur);
-    // The frame round the opening, and the door turned open against the wall, into the hall.
-    const f = 0.045;
-    B.blok("kader", d0, d0 + f, 0.02, GANG.deurH, zm - 0.01, zm + GANG.muur + 0.01);
-    B.blok("kader", d1 - f, d1, 0.02, GANG.deurH, zm - 0.01, zm + GANG.muur + 0.01);
-    B.blok("kader", d0, d1, GANG.deurH - f, GANG.deurH, zm - 0.01, zm + GANG.muur + 0.01);
-    B.blok("deur", d1 - 0.04, d1, 0.03, GANG.deurH - f, zm - GANG.deurB + 0.08, zm - 0.01);
-    B.blok("metaal", d1 - 0.07, d1 - 0.04, 1.02, 1.05, zm - GANG.deurB + 0.18, zm - GANG.deurB + 0.3);
+  // The landing at the top of the side stair: tiles on the ground floor's level, as far as
+  // the house goes on beyond the cellar's front wall.
+  if (maat && !langsX && r > 0) {
+    const tot = Math.min(l + T + OVERLOOP, L + T);
+    if (tot > l + T + 0.2) B.blok("tegel", -T, c1 + 0.5, 0, 0.02, l, tot);
   }
   inrichten(B, w, l, hoek, trap, raam, yf, Boolean(maat));
   return B.bouw();
@@ -389,19 +379,17 @@ interface Props {
 }
 
 export default function Kelder3D({ w, l, hoek, trappen, straat, maat }: Props) {
-  const [grondTex, betonTex, steenTex, grasTex] = useLoader(TextureLoader, [KELDER_TEXTUUR.grond, KELDER_TEXTUUR.beton, TEXTUUR.baksteen, GRAS_TEXTUUR]);
+  const [grondTex, betonTex, steenTex] = useLoader(TextureLoader, [KELDER_TEXTUUR.grond, KELDER_TEXTUUR.beton, TEXTUUR.baksteen]);
   const mats = useMemo(() => {
     const grond = tegel(grondTex, 1, 3.4), beton = tegel(betonTex, 1, 1), steen = tegel(steenTex, 16 * 0.202, 32 * 0.062);
-    const gazon = tegel(grasTex, 0.6, 0.6), tegels = tegel(betonTex, 0.4, 0.4);
+    const aarde = tegel(grondTex, 1.6, 1.6), tegels = tegel(betonTex, 0.4, 0.4);
     const s = (color: string, o: Partial<MeshStandardMaterial> = {}) => Object.assign(new MeshStandardMaterial({ color, roughness: 0.9 }), o);
     return new Map<string, MeshStandardMaterial>([
       ["grond", s("#ffffff", { map: grond, roughness: 0.97 })],
       ["gras", s("#6a8a43", { roughness: 0.95, transparent: true })],
-      // The lawn where the house stands beyond a smaller cellar: inside the pit, so it stays.
-      ["gazon", s("#ffffff", { map: gazon, roughness: 0.95 })],
+      // Bare soil where the house stands beyond a smaller cellar: inside the pit, so it stays.
+      ["aarde", s("#b8a890", { map: aarde, roughness: 1 })],
       ["tegel", s("#cdc3b4", { map: tegels, roughness: 0.5 })],
-      ["pleister", s("#f1eee8", { roughness: 0.9 })],
-      ["deur", s("#8a6a4a", { roughness: 0.55 })],
       ["beton", s("#d2cfc8", { map: beton })],
       ["vloer", s("#bdb9b1", { map: beton, roughness: 0.85 })],
       ["rand", s("#e6e3dc", { map: beton })],
@@ -430,7 +418,7 @@ export default function Kelder3D({ w, l, hoek, trappen, straat, maat }: Props) {
       ["rood", s("#b83a2e", { roughness: 0.45 })],
       ["fles", s("#25402a", { roughness: 0.15, metalness: 0.2 })],
     ]);
-  }, [grondTex, betonTex, steenTex, grasTex]);
+  }, [grondTex, betonTex, steenTex]);
   useEffect(() => () => {
     for (const m of mats.values()) { m.map?.dispose(); m.dispose(); }
   }, [mats]);
