@@ -5,8 +5,11 @@ Renders nothing (safe to run on any Mac).
 
   blender -b -P scripts/simulator-3d/auto-voorbereiden.py -- <in.glb> <out.glb> <lengte_m> <max_vlakken>
 
-The Volvo S90 Recharge from Sketchfab is 3.3 million faces with a full interior; at the size a
-car has on a driveway in the street render, 150 000 faces look the same and render faster.
+The Volvo S90 Recharge from Sketchfab is 3.3 million faces with a full interior; without the
+interior 2.1 million. Pass a <max_vlakken> above that: do not simplify a car body. Decimating it
+to 150 000 faces (11-12-2026) left the paint with 7% of its faces and threw away the model's
+custom normals, so every car on the driveways looked dented and blotchy. Cycles renders the
+full mesh fine, and every car on the street shares that one mesh.
 """
 import sys
 
