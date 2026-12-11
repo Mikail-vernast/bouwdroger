@@ -19,7 +19,6 @@ export interface ToestelCopy {
   ctxToestellen: (n: number) => string;
   ctxAanbevolen: string;
   opnieuw: string;
-  afhaalreservatie: string;
   nakijken: string;
   bezet: string;
   beschikbaar: string;
@@ -134,7 +133,6 @@ export const COPY = {
     ctxToestellen: (n) => `${n} toestellen`,
     ctxAanbevolen: "aanbevolen",
     opnieuw: "Opnieuw berekenen",
-    afhaalreservatie: "Afhaalreservatie",
     nakijken: "Beschikbaarheid nakijken…",
     bezet: "Bezet op deze datum",
     beschikbaar: "Beschikbaar",
@@ -255,7 +253,6 @@ export const COPY = {
     ctxToestellen: (n) => `${n} appareils`,
     ctxAanbevolen: "recommandés",
     opnieuw: "Recalculer",
-    afhaalreservatie: "Réservation pour enlèvement",
     nakijken: "Vérification de la disponibilité…",
     bezet: "Occupé à cette date",
     beschikbaar: "Disponible",
@@ -377,7 +374,6 @@ export const COPY = {
     ctxToestellen: (n) => `${n} units`,
     ctxAanbevolen: "recommended",
     opnieuw: "Recalculate",
-    afhaalreservatie: "Collection booking",
     nakijken: "Checking availability…",
     bezet: "Booked on this date",
     beschikbaar: "Available",
