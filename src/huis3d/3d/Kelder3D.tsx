@@ -2,7 +2,7 @@ import { useEffect, useMemo } from "react";
 import { useFrame, useLoader } from "@react-three/fiber";
 import { MeshStandardMaterial, RepeatWrapping, SRGBColorSpace, type Texture, TextureLoader } from "three";
 import { FH, SLAB, T } from "../maten";
-import { KELDER, KOKER, kelderRaam, kelderTrap, trapRun, type KelderMaat, type KelderTrap } from "../kelder";
+import { KELDER, KOKER, kelderRaam, kelderTrap, trapRun, treden, type KelderMaat, type KelderTrap } from "../kelder";
 import type { Hoek } from "../types";
 import type { Raam, Trap } from "../woning";
 import { KELDER_TEXTUUR, TEXTUUR } from "./bestanden";
@@ -48,7 +48,8 @@ function tegel(t: Texture, pw: number, ph: number): Texture {
 
 function bouwKelder(W: number, L: number, hoek: Hoek, trap: KelderTrap, raam: Raam, maat?: KelderMaat) {
   const B = new Bouwer();
-  const yb = KELDER * FH, yf = yb + SLAB;
+  // The floor: one storey down, or as far down as a cellar of its own height.
+  const yf = maat ? -maat.h : KELDER * FH + SLAB, yb = yf - SLAB;
   const voorNabij = hoek.kant === "voor", rechtsNabij = hoek.zij === "rechts";
   // The cellar; the soil round it goes by the footprint (W × L).
   const w = maat?.w ?? W, l = maat?.l ?? L;
@@ -120,7 +121,8 @@ function bouwKelder(W: number, L: number, hoek: Hoek, trap: KelderTrap, raam: Ra
   // read; a steel rail on the open side, a handrail on brackets along the wall. Built along its
   // run (a) and across it (c), then laid along x or z (KelderTrap.as).
   const run = trapRun(trap), langsX = trap.as === "x";
-  const op = -yf / TREDEN, aan = run / TREDEN, r = trap.richting;
+  const nT = maat ? treden(maat.h) : TREDEN;
+  const op = -yf / nT, aan = run / nT, r = trap.richting;
   const c0 = langsX ? trap.z : trap.x, c1 = langsX ? trap.z + trap.l : trap.x + trap.w;
   const s0 = langsX ? trap.x : trap.z;
   // The foot is at the high end when the stair climbs towards the low one.
@@ -132,7 +134,7 @@ function bouwKelder(W: number, L: number, hoek: Hoek, trap: KelderTrap, raam: Ra
     if (langsX) B.blok(mat, lo, hi, y0, y1, n0, n1, opt);
     else B.blok(mat, n0, n1, y0, y1, lo, hi, opt);
   };
-  for (let i = 0; i < TREDEN; i++) {
+  for (let i = 0; i < nT; i++) {
     const top = yf + op * (i + 1);
     blokA("stootbord", aOp(aan * i), aOp(aan * (i + 1)), top - op, top, c0, c1, { boven: "trede" });
     // The nosing: a dark steel strip along the front edge of the tread.
@@ -162,7 +164,7 @@ function bouwKelder(W: number, L: number, hoek: Hoek, trap: KelderTrap, raam: Ra
   const dBegin = aan * 0.5;
   B.cilinder("leuning", p(dBegin, neusY(dBegin) + lh, cR), p(dEind, neusY(dEind) + lh, cR), 0.024, 12);
   B.cilinder("leuning", p(dBegin, neusY(dBegin) + lh * 0.5, cR), p(dEind, neusY(dEind) + lh * 0.5, cR), 0.013, 10);
-  for (let i = 0; i < TREDEN; i += 2) {
+  for (let i = 0; i < nT; i += 2) {
     const d = aan * (i + 0.5);
     if (d > dEind + 1e-3) break;
     const dik2 = i === 0 ? 0.03 : 0.013;
@@ -193,10 +195,11 @@ type Rnd = () => number;
 /** Builds a piece against wall `m`, from `u0` along it, `n` metres into the room. */
 type Bouw = (blok: (mat: string, u0: number, u1: number, n0: number, n1: number, y0: number, y1: number) => void,
   cil: (mat: string, u: number, n: number, y0: number, y1: number, r: number) => void, rnd: Rnd) => void;
-interface Stuk { L: number; D: number; ver: boolean; bouw: Bouw }
+/** A piece: its length along the wall, its depth into the room, and how tall it stands. */
+interface Stuk { L: number; D: number; hoog: number; ver: boolean; bouw: Bouw }
 
 /** A steel rack with four shelves of boxes, each box a little different. */
-const REK: Stuk = { L: 1.6, D: 0.45, ver: true, bouw: (blok, _cil, rnd) => {
+const REK: Stuk = { L: 1.6, D: 0.45, hoog: 1.9, ver: true, bouw: (blok, _cil, rnd) => {
   const { L, D } = REK;
   for (const u of [0, L - 0.03]) for (const n of [0.02, D - 0.03]) blok("rek", u, u + 0.03, n, n + 0.03, 0, 1.85);
   for (const [i, h] of [0.12, 0.6, 1.08, 1.56].entries()) {
@@ -214,7 +217,7 @@ const REK: Stuk = { L: 1.6, D: 0.45, ver: true, bouw: (blok, _cil, rnd) => {
 } };
 
 /** A workbench with a pegboard of tools above it and a vice. */
-const WERKBANK: Stuk = { L: 1.6, D: 0.62, ver: true, bouw: (blok, cil) => {
+const WERKBANK: Stuk = { L: 1.6, D: 0.62, hoog: 1.75, ver: true, bouw: (blok, cil) => {
   const { L, D } = WERKBANK;
   for (const u of [0.04, L - 0.09]) for (const n of [0.06, D - 0.1]) blok("rek", u, u + 0.05, n, n + 0.05, 0, 0.86);
   blok("hout", 0, L, 0.02, D, 0.86, 0.92);
@@ -232,7 +235,7 @@ const WERKBANK: Stuk = { L: 1.6, D: 0.62, ver: true, bouw: (blok, cil) => {
 } };
 
 /** A wall-hung central heating boiler with its pipes and a red expansion vessel. */
-const KETEL: Stuk = { L: 0.75, D: 0.4, ver: true, bouw: (blok, cil) => {
+const KETEL: Stuk = { L: 0.75, D: 0.4, hoog: 2.05, ver: true, bouw: (blok, cil) => {
   blok("kast", 0.08, 0.52, 0.02, 0.37, 1.3, 2.05);
   blok("zwart", 0.22, 0.38, 0.37, 0.375, 1.5, 1.58);
   for (const u of [0.16, 0.26, 0.36, 0.46]) cil("koper", u, 0.12, 0.35, 1.3, 0.012);
@@ -240,7 +243,7 @@ const KETEL: Stuk = { L: 0.75, D: 0.4, ver: true, bouw: (blok, cil) => {
 } };
 
 /** A chest freezer: white, a lid with a seam and a handle. */
-const DIEPVRIES: Stuk = { L: 1.1, D: 0.66, ver: false, bouw: (blok) => {
+const DIEPVRIES: Stuk = { L: 1.1, D: 0.66, hoog: 0.86, ver: false, bouw: (blok) => {
   const { L, D } = DIEPVRIES;
   blok("kast", 0, L, 0.02, D, 0.04, 0.82);
   blok("voeg", 0.01, L - 0.01, 0.03, D - 0.01, 0.72, 0.725);
@@ -250,7 +253,7 @@ const DIEPVRIES: Stuk = { L: 1.1, D: 0.66, ver: false, bouw: (blok) => {
 } };
 
 /** A wooden wine rack with the bottles lying in it, necks out. */
-const WIJNREK: Stuk = { L: 0.84, D: 0.32, ver: false, bouw: (blok, cil) => {
+const WIJNREK: Stuk = { L: 0.84, D: 0.32, hoog: 1.0, ver: false, bouw: (blok, cil) => {
   const { L, D } = WIJNREK;
   for (const u of [0, L - 0.03]) blok("hout", u, u + 0.03, 0.02, D, 0, 1.0);
   const rijen = 5, kolommen = 6;
@@ -264,14 +267,14 @@ const WIJNREK: Stuk = { L: 0.84, D: 0.32, ver: false, bouw: (blok, cil) => {
 } };
 
 /** Two stacked boxes and a blue bucket on the floor. */
-const DOZEN: Stuk = { L: 1.0, D: 0.55, ver: false, bouw: (blok, cil) => {
+const DOZEN: Stuk = { L: 1.0, D: 0.55, hoog: 0.66, ver: false, bouw: (blok, cil) => {
   blok("doos", 0, 0.5, 0.04, 0.48, 0, 0.38);
   blok("doos2", 0.04, 0.42, 0.08, 0.44, 0.38, 0.66);
   cil("emmer", 0.75, 0.25, 0, 0.3, 0.15);
 } };
 
 /** A washing machine and a dryer on top of it, white, with their round doors. */
-const WAS: Stuk = { L: 0.64, D: 0.62, ver: false, bouw: (blok) => {
+const WAS: Stuk = { L: 0.64, D: 0.62, hoog: 1.7, ver: false, bouw: (blok) => {
   const { L, D } = WAS;
   blok("kast", 0.02, L - 0.02, 0.02, D, 0.02, 0.86);
   blok("kast", 0.02, L - 0.02, 0.02, D, 0.88, 1.7);
@@ -288,7 +291,7 @@ const STUKKEN_MAAT = [KETEL, REK, WERKBANK, WAS, DIEPVRIES, WIJNREK, REK, DOZEN]
  * the cut would slice them), clear of the stair and its foot, and out of the far corners,
  * where the mould shows. Each piece takes the free spot nearest the middle of its wall.
  */
-function plaatsStukken(w: number, l: number, hoek: Hoek, trap: KelderTrap, raam: Raam, meer = false) {
+function plaatsStukken(w: number, l: number, hoek: Hoek, trap: KelderTrap, raam: Raam, meer = false, h = Infinity) {
   const voorNabij = hoek.kant === "voor", rechtsNabij = hoek.zij === "rechts";
   const muren: Muur[] = [
     { as: "x", vast: 0, binnen: 1, lengte: w, ver: voorNabij },
@@ -310,7 +313,8 @@ function plaatsStukken(w: number, l: number, hoek: Hoek, trap: KelderTrap, raam:
     // The window stays free: nothing tall in front of it, and the flood pours in there.
     { x0: raam.van - 0.25, x1: raam.tot + 0.25, z0: -1, z1: 0.9 }];
   const gekozen: { stuk: Stuk; m: Muur; u: number; vak: Rechthoek }[] = [];
-  for (const stuk of meer ? STUKKEN_MAAT : STUKKEN) {
+  // What stands taller than the cellar stays out: nothing sticks up out of the ground.
+  for (const stuk of (meer ? STUKKEN_MAAT : STUKKEN).filter((st) => st.hoog < h - 0.1)) {
     let keus: { m: Muur; u: number } | null = null;
     for (const m of muren) {
       if (stuk.ver && !m.ver) continue;
@@ -338,11 +342,11 @@ function plaatsStukken(w: number, l: number, hoek: Hoek, trap: KelderTrap, raam:
  */
 export function kelderBezet(w: number, l: number, hoek: Hoek, trappen: readonly Trap[], maat?: KelderMaat): { vak: Rechthoek }[] {
   const trap = kelderTrap(trappen, w, maat);
-  return plaatsStukken(maat?.w ?? w, maat?.l ?? l, hoek, trap, kelderRaam(trappen, w, maat), Boolean(maat)).gekozen.map((g) => ({ vak: g.vak }));
+  return plaatsStukken(maat?.w ?? w, maat?.l ?? l, hoek, trap, kelderRaam(trappen, w, maat), Boolean(maat), maat?.h).gekozen.map((g) => ({ vak: g.vak }));
 }
 
 function inrichten(B: Bouwer, w: number, l: number, hoek: Hoek, trap: KelderTrap, raam: Raam, yf: number, meer: boolean) {
-  const { gekozen, plek, vak } = plaatsStukken(w, l, hoek, trap, raam, meer);
+  const { gekozen, plek, vak } = plaatsStukken(w, l, hoek, trap, raam, meer, -yf);
   const rnd = toeval(7);
   for (const { stuk, m, u } of gekozen) {
     const blok = (mat: string, u0: number, u1: number, n0: number, n1: number, y0: number, y1: number) => {
@@ -425,8 +429,8 @@ export default function Kelder3D({ w, l, hoek, trappen, straat, maat }: Props) {
     if (Math.abs(g.opacity - o) > 0.001) { g.opacity = o; g.depthWrite = o > 0.5; }
   });
 
-  const mw = maat?.w, ml = maat?.l;
-  const m = useMemo(() => (mw !== undefined && ml !== undefined ? { w: mw, l: ml } : undefined), [mw, ml]);
+  const mw = maat?.w, ml = maat?.l, mh = maat?.h;
+  const m = useMemo(() => (mw !== undefined && ml !== undefined && mh !== undefined ? { w: mw, l: ml, h: mh } : undefined), [mw, ml, mh]);
   const trap = useMemo(() => kelderTrap(trappen, w, m), [trappen, w, m]);
   const raam = useMemo(() => kelderRaam(trappen, w, m), [trappen, w, m]);
   const geos = useMemo(() => bouwKelder(w, l, hoek, trap, raam, m), [w, l, hoek, trap, raam, m]);

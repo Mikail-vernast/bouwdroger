@@ -25,11 +25,22 @@ const LOS_RUN = 3.2;
  * footprint; the rest of the footprint is bare soil. Without one the cellar is the
  * whole footprint, as the drying and the water damage simulators draw it.
  */
-export interface KelderMaat { w: number; l: number }
+export interface KelderMaat {
+  w: number; l: number;
+  /** Clear height, floor to ground: the floor rises in a lower cellar, the top stays at the ground. */
+  h: number;
+}
 
 /** The smallest cellar with a side stair: the stair, its foot, and a metre and a half beside it. */
 const MIN_B = 2.4;
-const ZIJ_RUN = { min: 2.4, max: 3.4, voet: 1.3 } as const;
+const ZIJ_RUN = { min: 1.6, max: 3.4, voet: 1.3 } as const;
+/** Clear height of a cellar of its own size: from crawl-high to a tall one. */
+const HOOGTE = { min: 1.2, max: 3.0 } as const;
+/** Rise and going of a cellar stair's step. */
+export const OPTREDE = 0.215;
+const AANTREDE = 0.27;
+/** How many steps a side stair has for this cellar height. */
+export const treden = (h: number) => Math.max(5, Math.round(h / OPTREDE));
 export const KELDER_MIN_L = ZIJ_RUN.min + ZIJ_RUN.voet;
 
 /** The asked size, kept inside the footprint and big enough for the stair. */
@@ -37,6 +48,7 @@ export function kelderMaatIn(w: number, l: number, gevraagd: KelderMaat): Kelder
   return {
     w: Math.min(w, Math.max(MIN_B, gevraagd.w)),
     l: Math.min(l, Math.max(KELDER_MIN_L, gevraagd.l)),
+    h: Math.min(HOOGTE.max, Math.max(HOOGTE.min, gevraagd.h)),
   };
 }
 
@@ -62,7 +74,8 @@ export function kelderTrap(trappen: readonly Trap[], w: number, maat?: KelderMaa
   if (maat) {
     // Down the left wall from the hall: its top at the cellar's front wall, where the house's
     // ground floor would go on, its foot towards the back.
-    const run = Math.max(ZIJ_RUN.min, Math.min(ZIJ_RUN.max, maat.l - ZIJ_RUN.voet));
+    // As many steps as the height asks, each a normal going, as far as the cellar's length allows.
+    const run = Math.max(ZIJ_RUN.min, Math.min(treden(maat.h) * AANTREDE, ZIJ_RUN.max, maat.l - ZIJ_RUN.voet));
     return { verdieping: KELDER, x: 0, z: maat.l - run, w: 0.95, l: run, op: true, richting: 1, as: "z" };
   }
   const boven = trappen.find((t) => t.verdieping === 0 && t.op);
@@ -87,7 +100,10 @@ export function kelderRaam(trappen: readonly Trap[], w: number, maat?: KelderMaa
     : [[0.4, bw - 0.4]];
   const [a, b] = stukken.reduce((m, s) => (s[1] - s[0] > m[1] - m[0] ? s : m));
   const mid = b - a >= RAAM_B ? (a + b) / 2 : bw / 2;
-  return { verdieping: KELDER, gevel: "achter", van: mid - RAAM_B / 2, tot: mid + RAAM_B / 2, ...KELDERRAAM, soort: "raam", kamer: "kelder" };
+  // Just under the ground, whatever the height: in a lower cellar it sits lower over the floor.
+  const hoog = maat?.h ?? H;
+  const hoogte = { onder: hoog - (H - KELDERRAAM.onder), boven: hoog - (H - KELDERRAAM.boven) };
+  return { verdieping: KELDER, gevel: "achter", van: mid - RAAM_B / 2, tot: mid + RAAM_B / 2, ...hoogte, soort: "raam", kamer: "kelder" };
 }
 
 /*
