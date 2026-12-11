@@ -447,7 +447,6 @@ const VerhuurToestelPage = () => {
 
               <div className="book">
                 <div className="bh">
-                  <span className="bt">{t.afhaalreservatie}</span>
                   {/*
                     Antwoordt de controle niet, dan staat er "Beschikbaar": de
                     harde controle zit in `api/afhaal-checkout.ts`. Zonder
