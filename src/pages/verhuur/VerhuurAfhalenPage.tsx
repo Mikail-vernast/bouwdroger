@@ -174,7 +174,7 @@ const VerhuurAfhalenPage = () => {
             {zichtbaar.map((product) => {
               const aantal = wagen.qty[product.key] ?? 0;
               return (
-                <article className={`card${aantal > 0 ? " has" : ""}`} key={product.key}>
+                <article className="card" key={product.key}>
                   {/*
                     Opgebouwd zoals de toestelkaart van de homepage
                     (`ToestelKaart`): ingezette, afgeronde foto met de
@@ -190,7 +190,6 @@ const VerhuurAfhalenPage = () => {
                   >
                     <img src={product.image} alt={product.name} loading="lazy" decoding="async" />
                     {product.badge && <span className="tag">{product.badge}</span>}
-                    <span className="info-hint">Bekijk info</span>
                   </button>
                   <div className="bd">
                     <h3>

@@ -56,9 +56,6 @@
 .as .btn.ghost:hover { box-shadow: inset 0 0 0 1.5px var(--txt); color: var(--txt); }
 .as .btn.full { width: 100%; }
 .as .btn.sm { padding: 10px 18px; font-size: 14px; }
-/* Zwart voor lezen, groen voor doen. Allebei rood maken zou de twee knoppen
-   even zwaar maken, en dan kiest niemand. Groen en niet rood voor "Toevoegen":
-   rood is op deze site ook de kleur van wat ontbreekt of misgaat. */
 /*
   "Meer info" is de tweede keuze, niet de tweede call to action. Als gevulde
   zwarte pil woog hij even zwaar als "Toevoegen" en stonden er twee knoppen om
@@ -158,7 +155,6 @@
   display: flex; flex-direction: column; transition: border-color 0.15s, box-shadow 0.15s, transform 0.2s;
 }
 .as .card:hover { transform: translateY(-3px); box-shadow: 0 26px 50px -30px rgba(0, 0, 0, 0.25); }
-.as .card.has { border-color: var(--red); box-shadow: 0 0 0 1px var(--red); }
 .as .card .ph { position: relative; aspect-ratio: 1 / 1; border-radius: 16px; overflow: hidden; background: #f3f1f1; }
 .as .card .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .as .card .ph .tag {
@@ -593,12 +589,6 @@
 
 /* ---------- productkaart klikbaar, productinfo in een venster ---------- */
 .as .card button.ph { display: block; width: 100%; padding: 0; border: 0; cursor: pointer; font: inherit; }
-.as .card .ph .info-hint {
-  position: absolute; left: 50%; bottom: 12px; transform: translate(-50%, 6px); z-index: 2; opacity: 0;
-  background: rgba(20, 20, 20, 0.82); color: #fff; font-size: 12.5px; font-weight: 700; padding: 7px 14px;
-  border-radius: 99px; transition: opacity 0.15s, transform 0.15s; pointer-events: none; white-space: nowrap;
-}
-.as .card .ph:hover .info-hint, .as .card .ph:focus-visible .info-hint { opacity: 1; transform: translate(-50%, 0); }
 .as .card h3 .naam { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }
 .as .card h3 .naam:hover { color: var(--red); }
 
