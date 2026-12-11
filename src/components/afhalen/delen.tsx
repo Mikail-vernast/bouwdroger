@@ -8,11 +8,12 @@ import { AFHAAL, euro } from "./afhaal";
  */
 
 /*
-  De funnel begint ná de winkelwagen: winkelen staat er als afgeronde stap,
-  zodat de klant ziet waar hij terug kan, en de rest is afronden.
+  De winkelwagen stond hier als eerste, afgeronde stap. Die hoort er niet bij:
+  winkelen is geen stap in het afronden, en met een bol die altijd al afgevinkt
+  was begon de balk op stap twee van vier. De weg terug staat als knop onderaan
+  elke stap.
 */
-const STAPPEN = [
-  { label: "Winkelwagen", to: AFHAAL.wagen },
+const STAPPEN: { label: string; to?: string }[] = [
   { label: "Afhalen of leveren" },
   { label: "Gegevens" },
   { label: "Betaling" },

@@ -303,37 +303,61 @@
 
 /* ---------- stappenbalk ---------- */
 /*
-  De stappenbalk, in dezelfde vorm als de pakketboeking (`.vh-book .vstappen`):
-  genummerde bollen op een doorlopende lijn, met het label ernaast. Hier stond
-  een rij pillen -- een ander ontwerp voor dezelfde handeling op dezelfde site,
-  en zonder lijn las het als vier losse knoppen in plaats van als een weg.
+  De stappenbalk, in de vorm van /verhuur/boeking: een bol per stap op een
+  doorlopende lijn, met het label eronder. Hier stond een rij pillen, en
+  daarna dezelfde bollen met het label ernaast -- maar dan lopen de labels de
+  lijn in en staat de balk niet gecentreerd. Eronder houdt elke stap zijn
+  eigen kolom, ongeacht hoe lang het woord is.
 */
-.as .steps { list-style: none; padding: 0; margin: 0 0 26px; display: flex; align-items: center; gap: 0; }
-.as .steps li { display: flex; align-items: center; flex: 1 1 0; min-width: 0; margin: 0; }
-.as .steps li:last-child { flex: 0 0 auto; }
-/* De verbindingslijn naar de volgende stap; hij kleurt mee tot waar de klant staat. */
-.as .steps li:not(:last-child)::after {
-  content: ""; flex: 1; height: 2px; margin: 0 14px; border-radius: 2px; background: rgba(20, 20, 20, 0.12);
+.as .steps { list-style: none; padding: 0; margin: 0 0 30px; display: flex; align-items: flex-start; }
+.as .steps li {
+  position: relative; flex: 1 1 0; min-width: 0; margin: 0;
+  display: flex; flex-direction: column; align-items: center; gap: 9px;
 }
-.as .steps li.done:not(:last-child)::after { background: var(--ok); }
-.as .steps li > a, .as .steps li > span, .as .steps li > i {
-  display: inline-flex; align-items: center; gap: 10px; font-style: normal;
-  font-size: 14px; font-weight: 600; color: var(--txt-dim); white-space: nowrap;
+/*
+  De verbindingslijn in twee helften: de rechterhelft van deze stap en de
+  linkerhelft van de volgende. Zo loopt hij van bolmidden tot bolmidden, ook
+  wanneer de kolommen niet even breed zijn, en hoeft er geen aparte rail in de
+  markup te staan.
+*/
+.as .steps li::before,
+.as .steps li::after {
+  content: ""; position: absolute; top: 16px; height: 2px; background: rgba(20, 20, 20, 0.12);
 }
-.as .steps li > a { color: var(--txt); }
-.as .steps li > a:hover { color: var(--txt); text-decoration: underline; text-underline-offset: 3px; }
+.as .steps li::before { left: 0; right: 50%; margin-right: 21px; }
+.as .steps li::after { right: 0; left: 50%; margin-left: 21px; }
+.as .steps li:first-child::before,
+.as .steps li:last-child::after { display: none; }
+/* De lijn kleurt mee tot waar de klant staat: links van de huidige bol groen. */
+.as .steps li.done::before,
+.as .steps li.done::after,
+.as .steps li.cur::before { background: var(--ok); }
+.as .steps li > a,
+.as .steps li > span {
+  display: flex; flex-direction: column; align-items: center; gap: 9px; color: inherit; text-decoration: none;
+}
 .as .steps .sn {
-  width: 30px; height: 30px; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%;
+  position: relative; z-index: 1;
+  width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%;
   font-size: 13px; font-weight: 700; background: #fff; border: 1.5px solid rgba(20, 20, 20, 0.16);
   color: var(--txt-dim);
 }
+.as .steps .sl { font-size: 14px; font-weight: 600; color: var(--txt-dim); text-align: center; }
 .as .steps li.done .sn { background: var(--ok); border-color: var(--ok); color: #fff; }
-.as .steps li.cur .sn { background: #141414; border-color: #141414; color: #fff; }
-.as .steps li.cur > span { color: var(--txt); }
-/* Op gsm passen vier labels niet naast elkaar; dan blijven de bollen over. */
-@media (max-width: 720px) {
-  .as .steps .sl { display: none; }
-  .as .steps li:not(:last-child)::after { margin: 0 8px; }
+.as .steps li.done .sl { color: var(--txt); }
+/* De ring zegt "u staat hier" zonder een vierde kleur toe te voegen. */
+.as .steps li.cur .sn {
+  background: #141414; border-color: #141414; color: #fff;
+  box-shadow: 0 0 0 4px rgba(20, 20, 20, 0.08);
+}
+.as .steps li.cur .sl { color: var(--txt); font-weight: 700; }
+.as .steps li > a:hover .sl { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 560px) {
+  .as .steps .sl { font-size: 12px; }
+  .as .steps .sn { width: 28px; height: 28px; font-size: 12px; }
+  .as .steps li::before, .as .steps li::after { top: 13px; }
+  .as .steps li::before { margin-right: 18px; }
+  .as .steps li::after { margin-left: 18px; }
 }
 
 /* ---------- winkelwagen- en boekingspagina ---------- */
@@ -619,7 +643,9 @@
 .as .ag-voet { display: flex; align-items: center; gap: 16px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; }
 .as .ag-voet > span { flex: 1; color: var(--txt-mid); }
 .as .ag-wis { background: none; border: 0; color: var(--red); font: inherit; font-size: 14px; cursor: pointer; }
-.as .ag-klaar { width: auto; height: 42px; padding: 0 26px; }
+/* Groen, zoals elke knop die de klant een stap verder brengt. */
+.as .ag-klaar { width: auto; height: 42px; padding: 0 26px; background: var(--ok); color: #fff; }
+.as .ag-klaar:hover { background: var(--ok-d); color: #fff; }
 
 /* ---------- handig erbij (SamenGehuurd) ----------
    Een rij kaartjes onder de toestellen, geen lijst van blokken. */

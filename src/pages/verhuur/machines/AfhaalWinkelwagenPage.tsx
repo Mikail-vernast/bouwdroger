@@ -59,7 +59,8 @@ const AfhaalWinkelwagenPage = () => {
   const zonderKorting = pickupTotals(summary.net, "afhaling");
 
   const langhuur = Math.round(langhuurKorting(wagen.days) * 100);
-  const periodeLabel = PICKUP_PERIODS.find(([d]) => d === wagen.days)?.[1] ?? `${wagen.days} dagen`;
+  const periodeLabel =
+    PICKUP_PERIODS.find(([d]) => d === wagen.days)?.[1] ?? (wagen.days === 1 ? "1 dag" : `${wagen.days} dagen`);
 
   /*
     Morgen en niet vandaag — zie `earliestPickupDate`. Pas na mount berekend:

@@ -157,7 +157,8 @@ const AfhaalBoekingPage = () => {
     return { start, end };
   }, [date, days]);
 
-  const periodeLabel = PICKUP_PERIODS.find(([d]) => d === days)?.[1] ?? `${days} dagen`;
+  const periodeLabel =
+    PICKUP_PERIODS.find(([d]) => d === days)?.[1] ?? (days === 1 ? "1 dag" : `${days} dagen`);
 
   const missingAfhalen: Missing[] = [];
   if (!wagen.wijze) missingAfhalen.push({ field: "wijzeTitel", text: "Kies afhalen of leveren." });
@@ -328,7 +329,7 @@ const AfhaalBoekingPage = () => {
 
       <main className="page">
         <div className="wrap">
-          <Stappen huidig={stap === "afhalen" ? 1 : stap === "gegevens" ? 2 : 3} />
+          <Stappen huidig={stap === "afhalen" ? 0 : stap === "gegevens" ? 1 : 2} />
 
           <div className="two">
             <div>

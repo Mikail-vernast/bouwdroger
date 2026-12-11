@@ -11,7 +11,7 @@ import { isPickupDay, MAX_PICKUP_DAYS } from "@/lib/afhalen";
  * terug moest. Daarna stond er een agenda die altijd open lag, met bedragen
  * in de vakjes — druk, en ze duwde de toestellen naar beneden. Nu zijn het
  * twee velden zoals bij elke verhuurder: een klik opent twee maanden, de
- * klant klikt van wanneer tot wanneer, en "Klaar" sluit. Het bedrag staat bij
+ * klant klikt van wanneer tot wanneer, en "Opslaan" sluit. Het bedrag staat bij
  * de toestellen en in het overzicht, en beweegt daar mee.
  *
  * Sinds 11-12-2026 kiest de klant de einddatum vrij. Daarvoor stonden alleen
@@ -295,11 +295,14 @@ const AfhaalAgenda = ({ start, days, min, blocked, onStart, onDays, leveren = fa
                   ? "Kies uw leverdatum"
                   : "Kies uw afhaaldatum"}
             </span>
-            <button type="button" className="ag-wis" onClick={() => setModus("start")}>
-              {leveren ? "Andere leverdatum" : "Andere afhaaldatum"}
-            </button>
+            {/*
+              "Andere afhaaldatum" stond hier als tweede knop om terug naar de
+              startdag te springen. Een klik op het veld "Startdatum" doet
+              hetzelfde en staat al boven de kalender; twee wegen naar dezelfde
+              stap maakten de voet alleen drukker.
+            */}
             <button type="button" className="btn ag-klaar" onClick={() => setOpen(false)}>
-              Klaar
+              Opslaan
             </button>
           </div>
         </div>
