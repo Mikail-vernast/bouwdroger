@@ -385,8 +385,10 @@ void main() {
   vec3 rgb = vec3(0.0);
   float alpha = 0.0;
   vec3 vlek = mix(mix(vec3(0.055, 0.065, 0.067), vec3(0.075, 0.055, 0.035), uHout), vec3(0.04, 0.038, 0.036), uBlus);
-  over(rgb, alpha, vlek, doorweekt * (0.30 + 0.10 * breed + schade * (0.16 + 0.08 * uHout + (0.30 + 0.1 * uHout) * vlekken) * (1.0 + 0.45 * uOud)));
-  over(rgb, alpha, mix(vec3(0.16, 0.12, 0.08), vec3(0.17, 0.10, 0.05), uHout), vlekRand * (0.55 + 0.3 * uOud));
+  // Older is not darker (Brent 11-12-2026: "it just gets darker"): a stain dries paler, what
+  // carries the age is the floor itself working — see vervorm below.
+  over(rgb, alpha, vlek, doorweekt * (0.30 + 0.10 * breed + schade * (0.16 + 0.08 * uHout + (0.30 + 0.1 * uHout) * vlekken)) * (1.0 - 0.28 * uOud));
+  over(rgb, alpha, mix(vec3(0.16, 0.12, 0.08), vec3(0.17, 0.10, 0.05), uHout), vlekRand * (0.55 - 0.15 * uOud));
   over(rgb, alpha, vlek, halo * 0.14 * (1.0 - schade));
   // The water body: clear and light where it is shallow (the edge), deep and cool further in.
   float diep = smoothstep(0.0, 0.55, -d);
@@ -403,9 +405,17 @@ void main() {
     joints go dark, the planks cup (raised edges catch the light), later grey-black stains at
     the plank ends. All of it on the floor's own joints.
   */
-  if (uOnder > 0.001) {
+  /*
+    How the floor itself suffers with time, where it was soaked: after a week the planks cup and
+    the joints open; longer and the floor buckles — broad bulges and ridges where the swelling
+    planks push against each other — and tiles come loose. Water under the floor shows the same,
+    from the first day.
+  */
+  float vervorm = smoothstep(0.2, 0.85, uOud) * (1.0 - uVers);
+  float werk = max(uOnder, vervorm);
+  if (werk > 0.001) {
     float soort = soortHier(p);
-    float zone = doorweekt * poort * uOnder * (1.0 - spiegel * 0.8);
+    float zone = doorweekt * poort * werk * (1.0 - spiegel * 0.8);
     vec2 licht = normalize(uZon.xz + vec2(1e-4));
     if (soort > -0.5 && zone > 0.001) {
       if (soort < 1.5) {
@@ -419,7 +429,11 @@ void main() {
         float kader = (1.0 - smoothstep(0.0, 0.02 + 0.035 * uOud + 0.02 * h, e + (ruis(p * 14.0) - 0.5) * 0.012)) * (1.0 - voeg);
         over(rgb, alpha, vec3(0.07, 0.06, 0.05), kader * zone * (0.32 + 0.12 * uOud));
         // Loose tiles: one edge up in the light, the opposite edge in shadow.
-        float los = step(0.88 - 0.06 * uOud, h) * zone;
+        float los = step(0.88 - 0.1 * uOud, h) * zone;
+        // A loose tile sits crooked: tilted, one corner up — a gradient across it, not just its rim.
+        float scheef = los * smoothstep(0.75, 1.0, uOud) * dot(rel, vec2(cos(h * 40.0), sin(h * 40.0)) * licht.x + licht.yx * 0.3);
+        over(rgb, alpha, vec3(0.95, 0.93, 0.88), max(scheef, 0.0) * 0.5);
+        over(rgb, alpha, vec3(0.02, 0.02, 0.02), max(-scheef, 0.0) * 0.55);
         float rand = smoothstep(0.3, 0.5, max(abs(rel.x), abs(rel.y)));
         float kant = dot(normalize(rel + 1e-4), licht) * rand;
         over(rgb, alpha, vec3(0.95, 0.93, 0.88), los * max(kant, 0.0) * 0.4);
@@ -441,8 +455,23 @@ void main() {
         over(rgb, alpha, vec3(0.06, 0.04, 0.025), (n1 * 0.4 + n2 * (0.12 + 0.12 * uOud)) * (1.0 - j) * zone);
         // Cupping: the plank's edges rise; the edge facing the sun catches it, the other darkens.
         float kant = dot(g, licht) * (n2 - n1 * 0.5) * (1.0 - j);
-        over(rgb, alpha, vec3(0.95, 0.88, 0.75), max(-kant, 0.0) * zone * 0.45);
-        over(rgb, alpha, vec3(0.04, 0.03, 0.02), max(kant, 0.0) * zone * 0.45);
+        float hol = 0.45 + 0.35 * vervorm;
+        over(rgb, alpha, vec3(0.95, 0.88, 0.75), max(-kant, 0.0) * zone * hol);
+        over(rgb, alpha, vec3(0.04, 0.03, 0.02), max(kant, 0.0) * zone * hol);
+        // Buckling: the swollen floor bulges up in broad humps; the slope facing the light lights
+        // up, the far slope falls in shadow, and along a crest the joints gape (tenting).
+        // Planks swell sideways, so they rise in ridges along their length (long along x, narrow
+        // across); herringbone has no length, it bulges in round humps.
+        vec2 rek = soort > 2.5 ? vec2(0.32, 1.5) : vec2(0.8);
+        vec2 bp = p * rek + uZaad + 11.0;
+        float bol = ruis(bp);
+        vec2 bg = vec2(ruis(bp + vec2(0.04, 0.0)) - bol, ruis(bp + vec2(0.0, 0.04)) - bol) / 0.04 * rek;
+        float bolt = smoothstep(0.35, 1.0, uOud) * zone;
+        float hel = dot(bg, licht) * smoothstep(0.35, 0.7, bol);
+        over(rgb, alpha, vec3(0.9, 0.8, 0.62), clamp(-hel, 0.0, 1.0) * bolt * 0.35);
+        over(rgb, alpha, vec3(0.05, 0.035, 0.02), clamp(hel, 0.0, 1.0) * bolt * 0.55);
+        float kam = smoothstep(0.62, 0.72, bol) * (1.0 - smoothstep(0.72, 0.85, bol));
+        over(rgb, alpha, vec3(0.02, 0.015, 0.01), kam * n1 * bolt * 0.9);
         float zwart = smoothstep(0.5, 0.75, ruis(p * 5.0 + uZaad)) * n2 * smoothstep(0.45, 1.0, uOud);
         over(rgb, alpha, vec3(0.03, 0.03, 0.028), zwart * zone * 0.55);
       }
