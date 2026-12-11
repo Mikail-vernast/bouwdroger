@@ -47,8 +47,6 @@ export interface ToestelCopy {
   reserveer: string;
   inWinkelwagen: string;
   totaalExcl: string;
-  /** "+ € 17,64 btw (21%) · € 101,64 incl. btw" */
-  btwNote: (btw: string, pct: number, incl: string) => string;
   volgeboekt: string;
   beschikbaarVanaf: (datum: string) => string;
   vergroten: string;
@@ -163,7 +161,6 @@ export const COPY = {
     reserveer: "Reserveer voor afhaling,",
     inWinkelwagen: "In winkelwagen",
     totaalExcl: "Totaal excl. btw",
-    btwNote: (btw, pct, incl) => `+ ${btw} btw (${pct}%) · ${incl} incl. btw`,
     volgeboekt: "Momenteel volgeboekt",
     beschikbaarVanaf: (datum) => `Beschikbaar vanaf ${datum}`,
     vergroten: "Foto vergroten",
@@ -286,7 +283,6 @@ export const COPY = {
     reserveer: "Réserver pour enlèvement,",
     inWinkelwagen: "Ajouter au panier",
     totaalExcl: "Total HTVA",
-    btwNote: (btw, pct, incl) => `+ ${btw} TVA (${pct}\u202f%) · ${incl} TVAC`,
     volgeboekt: "Actuellement complet",
     beschikbaarVanaf: (datum) => `Disponible à partir du ${datum}`,
     vergroten: "Agrandir la photo",
@@ -408,7 +404,6 @@ export const COPY = {
     reserveer: "Book for collection,",
     inWinkelwagen: "Add to cart",
     totaalExcl: "Total excl. VAT",
-    btwNote: (btw, pct, incl) => `+ ${btw} VAT (${pct}%) · ${incl} incl. VAT`,
     volgeboekt: "Currently fully booked",
     beschikbaarVanaf: (datum) => `Available from ${datum}`,
     vergroten: "Enlarge photo",

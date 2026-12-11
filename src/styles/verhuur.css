@@ -1363,7 +1363,6 @@
 .glight .gl-pijl.r svg{transform:rotate(-90deg)}
 .glight .gl-n{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.8);font-size:13px;font-weight:600}
 @media (max-width:680px){.glight{padding:64px 12px}.glight .gl-pijl{top:auto;bottom:10px;transform:none;width:44px;height:44px}.glight .gl-n{bottom:24px}}
-.vh-prod .btwnote{margin:8px 0 0;text-align:right;font-size:12.5px;color:var(--txt-mid)}
 /* Toestelpagina: kleine foto's op één rij met pijlen. `.thumbs` hierboven blijft voor de condenspompfiche. */
 .vh-prod .gal .gstrip{display:flex;align-items:center;gap:8px;margin-top:12px}
 .vh-prod .gal .gstrip-rij{display:flex;gap:8px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;padding:2px}

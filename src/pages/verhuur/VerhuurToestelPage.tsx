@@ -8,6 +8,7 @@ import V3Footer from "@/components/home-v3/V3Footer";
 import { ArrowRightIcon, CaretIcon, CheckIcon } from "@/components/verhuur/icons";
 import { PinIcon } from "@/components/home-v3/icons";
 import ToestelKaart from "@/components/ToestelKaart";
+import FaqBlok from "@/components/content/FaqBlok";
 import {
   PRODUCT_ORDER,
   productImageAlt,
@@ -30,7 +31,6 @@ import {
   parseSelection,
   pickupSummary,
   serializeSelection,
-  VAT_RATE,
 } from "@/lib/afhalen";
 import { useAfhaalWagen } from "@/hooks/useAfhaalWagen";
 import { AFHAAL } from "@/components/afhalen/afhaal";
@@ -166,7 +166,6 @@ const VerhuurToestelPage = () => {
   const { wagen, zet } = useAfhaalWagen();
   const navigate = useNavigate();
   const euro = useEuro();
-  const [openFaq, setOpenFaq] = useState(0);
 
   /*
     Leeg bij de prerender én bij de eerste render in de browser, pas na mount
@@ -223,7 +222,6 @@ const VerhuurToestelPage = () => {
   useEffect(() => {
     setShot(0);
     setGroot(false);
-    setOpenFaq(0);
   }, [key]);
 
   /*
@@ -522,9 +520,8 @@ const VerhuurToestelPage = () => {
                   </div>
 
                   {/*
-                    Hier excl. btw, met de btw klein eronder zodat het bedrag in
-                    de winkelwagen geen verrassing is; vanaf de winkelwagen
-                    staat alles incl. btw.
+                    Hier alleen excl. btw; vanaf de winkelwagen staat alles
+                    incl. btw.
                   */}
                   <div className="total">
                     <div className="tline">
@@ -543,7 +540,6 @@ const VerhuurToestelPage = () => {
                       <span className="tl-lab">{t.totaalExcl}</span>
                       <span className="tl-val">{euro(som.net)}</span>
                     </div>
-                    <p className="btwnote">{t.btwNote(euro(som.vat), Math.round(VAT_RATE * 100), euro(som.gross))}</p>
                   </div>
                 </div>
                 <div className="bf">
@@ -720,34 +716,17 @@ const VerhuurToestelPage = () => {
         </div>
       </section>
 
-      <section className="faq">
-        <div className="wrap faq-in">
-          <div className="sec-head">
-            <span className="kick">{t.faqKick}</span>
-            <h2 className="sec">{t.faqTitel}</h2>
-          </div>
-          <div style={{ marginTop: 30 }}>
-            {questions.map(([q, a], i) => (
-              <details
-                className="q"
-                key={q}
-                open={openFaq === i}
-                onToggle={(e) => {
-                  if ((e.currentTarget as HTMLDetailsElement).open) setOpenFaq(i);
-                  else if (openFaq === i) setOpenFaq(-1);
-                }}
-              >
-                <summary>
-                  {q} <span className="pl">+</span>
-                </summary>
-                <div className="a">
-                  <p>{a}</p>
-                </div>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/*
+        Hetzelfde vragenblok als op de homepage en de inhoudspagina's
+        (`FaqBlok`): de toestelpagina had een eigen `<details>`-lijst in een
+        andere vorm.
+      */}
+      <FaqBlok
+        kicker={t.faqKick}
+        titel={t.faqTitel}
+        vragen={questions.map(([q, a]) => ({ q, a }))}
+        sleutel="toestel-faq"
+      />
 
       <section className="cta">
         <div className="wrap">
