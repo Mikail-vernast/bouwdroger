@@ -66,15 +66,23 @@
   vorm als `.btn.ghost`, maar met de donkere lijn in plaats van de grijze.
 */
 .as .btn.info {
-  background: transparent; color: var(--txt);
-  box-shadow: inset 0 0 0 1.5px rgba(20, 20, 20, 0.22);
+  background: var(--page); color: var(--txt);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
-.as .btn.info:hover {
-  background: transparent; color: var(--txt);
-  box-shadow: inset 0 0 0 1.5px var(--txt);
-}
+.as .btn.info:hover { background: #e8e5e5; color: var(--txt); }
 .as .btn.add { background: var(--ok); color: #fff; }
 .as .btn.add:hover { background: var(--ok-d); color: #fff; }
+
+/*
+  Naar de winkelwagen is dezelfde handeling als "Toevoegen", alleen een stap
+  verder -- dus hetzelfde groen. Rood bleef hier staan toen de kaartknop groen
+  werd, en dan wisselt de kleur van de doorstroom halverwege de pagina.
+  Geldt ook voor de balk onderaan op gsm.
+*/
+.as .mini .btn.full:not([disabled]),
+.as .bar .btn { background: var(--ok); color: #fff; }
+.as .mini .btn.full:not([disabled]):hover,
+.as .bar .btn:hover { background: var(--ok-d); color: #fff; }
 .as .lnk { background: none; border: 0; padding: 0; color: var(--red); font-weight: 600; cursor: pointer; font-size: inherit; }
 .as .lnk:hover { color: var(--red-d); text-decoration: underline; }
 
