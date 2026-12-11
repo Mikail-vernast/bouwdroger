@@ -1,6 +1,6 @@
 import { useCallback, useSyncExternalStore } from "react";
 import { PICKUP_BY_KEY } from "@/data/afhalen";
-import { normalizeDays, normalizeSlot, parseSelection, serializeSelection } from "@/lib/afhalen";
+import { normalizeDays, normalizeExtras, normalizeSlot, parseSelection, serializeSelection, type PickupExtras } from "@/lib/afhalen";
 
 /**
  * De winkelwagen van de afhaalwebshop.
@@ -30,6 +30,12 @@ export interface AfhaalWagen {
   /** Postcode en land van het leveradres, voor de transportprijs in de wagen. */
   postcode: string;
   land: "BE" | "NL";
+  /**
+   * De extra's uit de vierde stap: condenspompen en de keuzes uit `EXTRAS`.
+   * Een voorkeur zoals de rest van de wagen -- `api/afhaal-checkout.ts`
+   * herrekent ze, en `normalizeExtras` gooit eruit wat het portaal niet kent.
+   */
+  extras: PickupExtras;
 }
 
 const KEY = "vernast-afhaalwagen";
@@ -44,6 +50,7 @@ const LEEG: AfhaalWagen = {
   wijze: "",
   postcode: "",
   land: "BE",
+  extras: { pumps: 0, keuzes: [] },
 };
 
 function zuiver(raw: Partial<AfhaalWagen> | null | undefined): AfhaalWagen {
@@ -54,6 +61,7 @@ function zuiver(raw: Partial<AfhaalWagen> | null | undefined): AfhaalWagen {
   return {
     qty,
     days: raw.days === undefined ? LEEG.days : normalizeDays(raw.days),
+    extras: normalizeExtras(raw.extras),
     date: typeof raw.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw.date) ? raw.date : "",
     slot: normalizeSlot(raw.slot),
     note: typeof raw.note === "string" ? raw.note.slice(0, 500) : "",

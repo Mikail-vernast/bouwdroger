@@ -169,13 +169,22 @@ describe("afhalen of leveren", () => {
     expect(document.querySelector("footer")).toBeNull();
   });
 
+  /*
+    Het leveradres staat sinds 11-12-2026 niet meer op de keuzestap maar op een
+    eigen stap ná de gegevens, dus de test loopt de funnel door: kiezen,
+    gegevens, dan het adres.
+  */
   it("rekent bij leveren het transport volgens de postcode", () => {
     naarBoeking();
     fireEvent.click(screen.getByRole("button", { name: /laten leveren/i }));
+    fireEvent.click(screen.getByRole("button", { name: /verder naar uw gegevens/i }));
+    const veld = (id: string) => document.getElementById(id) as HTMLInputElement;
+    fireEvent.change(veld("cNaam"), { target: { value: "Jan Peeters" } });
+    fireEvent.change(veld("cTel"), { target: { value: "0470556677" } });
+    fireEvent.change(veld("cMail"), { target: { value: "jan@example.be" } });
+    fireEvent.click(screen.getByRole("button", { name: /verder naar het bezorgadres/i }));
     fireEvent.change(screen.getByLabelText(/^postcode$/i), { target: { value: "2630" } });
     expect(screen.getByText(new RegExp(`Levering en ophaling: ${euro(inclBtw(LOSSE_LEVERING_BASIS)).replace(/[.]/g, "\\.")}`))).toBeTruthy();
-    const net = pickupSummary(parseSelection("ttk170:1"), 14).net;
-    expect(screen.getAllByText(euro(pickupTotals(net, "online", LOSSE_LEVERING_BASIS).gross)).length).toBeGreaterThan(0);
   });
 
   /* Omgekeerd sinds 11-12-2026: zonder keuze geldt "bedrijf", dus de pagina

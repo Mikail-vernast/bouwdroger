@@ -25,6 +25,8 @@ import {
   earliestPickupDate,
   isPickupDay,
   normalizeDays,
+  normalizeExtras,
+  type PickupExtras,
   normalizeSlot,
   parseSelection,
   pickupSummary,
@@ -190,6 +192,8 @@ const MAX_PICKUP_UNITS = 20;
 export interface AfhaalOrder {
   lines: PickupLine[];
   summary: PickupSummary;
+  /** De aangevinkte extra's, al gezuiverd tot wat het portaal kent. */
+  extras: PickupExtras;
   days: number;
   /** ISO-afhaaldatum, of `null` als er geen bruikbare datum meegestuurd is. */
   date: string | null;
@@ -263,12 +267,20 @@ function pickupDate(value: unknown): string | null {
 export function afhaalOrder(data: Row): AfhaalOrder {
   const lines = capUnits(parseSelection(text(data.lines, 300)));
   const days = normalizeDays(data.days);
+  /*
+    De extra's komen als voorkeur binnen en worden hier herrekend, net als de
+    toestellen: `normalizeExtras` houdt alleen de sleutels over die het portaal
+    kent, en `pickupSummary` kapt het aantal pompen af op het aantal
+    bouwdrogers in de order.
+  */
+  const extras = normalizeExtras(data.extras);
   const name = text(data.name, 200);
   const space = name.indexOf(" ");
 
   return {
     lines,
-    summary: pickupSummary(lines, days),
+    summary: pickupSummary(lines, days, extras),
+    extras,
     days,
     date: pickupDate(data.date),
     slot: normalizeSlot(data.slot),

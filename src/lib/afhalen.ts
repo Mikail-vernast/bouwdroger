@@ -19,6 +19,7 @@ import {
   type PickupProduct,
 } from "../data/afhalen.js";
 import { DEPOSIT_GROSS, ONLINE_DISCOUNT } from "./booking.js";
+import { EXTRAS, PUMP } from "../data/verhuur.js";
 import { transportTarief, zoneVoor, type Leverzone } from "./levering.js";
 import { addDays, isoDate, type DeviceLine } from "./verhuur.js";
 
@@ -152,6 +153,29 @@ export function normalizeSlot(raw: unknown): string {
   return PICKUP_SLOTS.includes(slot) ? slot : PICKUP_SLOTS[1];
 }
 
+/**
+ * De extra's bij een afhaal- of leverorder, zoals de klant ze aanvinkt.
+ *
+ * Vochtmeting voor en na staat er niet bij: die zit altijd in de huur en is
+ * dus geen keuze. De bedragen komen uit het portaal (`EXTRAS`, `PUMP`), nooit
+ * uit deze code -- zie de prijsregel in CLAUDE.md.
+ */
+export interface PickupExtras {
+  /** Condenspompen; één per bouwdroger is de gewone keuze. */
+  pumps: number;
+  /** Sleutels uit `EXTRAS`: "rapport", "stroom". */
+  keuzes: string[];
+}
+
+export const LEGE_EXTRAS: PickupExtras = { pumps: 0, keuzes: [] };
+
+/** Eén regel extra op de rekening, zoals ze op het scherm en in de mail staat. */
+export interface PickupExtraRegel {
+  k: string;
+  label: string;
+  net: number;
+}
+
 export interface PickupSummary {
   lines: PickupLine[];
   /** Aantal toestellen samen. */
@@ -160,11 +184,65 @@ export interface PickupSummary {
   listNet: number;
   /** Langhuurkorting excl. btw; nul onder vier weken. */
   longStay: number;
-  /** Huurprijs excl. btw, na de langhuurkorting. */
+  /** De aangevinkte extra's, uitgerekend. */
+  extras: PickupExtraRegel[];
+  /** De extra's samen, excl. btw. */
+  extrasNet: number;
+  /** Huur na langhuurkorting plus de extra's, excl. btw. */
   net: number;
   vat: number;
   /** Wat de klant uiteindelijk gefactureerd krijgt. */
   gross: number;
+}
+
+/**
+ * Hoeveel condenspompen er hoogstens zinvol zijn: één per bouwdroger. Een
+ * ventilator of een kachel vangt geen condenswater op.
+ */
+export function maxPumps(lines: PickupLine[]): number {
+  return lines.reduce((sum, l) => sum + (l.product.kind === "droger" ? l.qty : 0), 0);
+}
+
+/**
+ * De extra's uitgerekend voor deze periode.
+ *
+ * De langhuurkorting gaat er niet over: die is een staffel op de huur van de
+ * toestellen. De onlinekorting wél, net als op de huur -- enkel het transport
+ * valt erbuiten (`pickupTotals`).
+ */
+export function pickupExtraRegels(extras: PickupExtras, lines: PickupLine[], days: number): PickupExtraRegel[] {
+  const uit: PickupExtraRegel[] = [];
+  const pumps = Math.max(0, Math.min(Math.floor(extras.pumps) || 0, maxPumps(lines)));
+  if (pumps > 0) {
+    uit.push({
+      k: "pomp",
+      label: `${pumps}× automatische waterafvoer · ${days} ${days === 1 ? "dag" : "dagen"}`,
+      net: round(pumps * PUMP.price * days),
+    });
+  }
+  for (const x of EXTRAS) {
+    if (!extras.keuzes.includes(x.k)) continue;
+    // `perWeek` rekent per begonnen week: een huur van tien dagen heeft twee
+    // weken een werfstroomkast nodig, geen anderhalve.
+    const weken = Math.ceil(days / 7);
+    uit.push({
+      k: x.k,
+      label: x.perWeek ? `${x.name} · ${weken} ${weken === 1 ? "week" : "weken"}` : x.name,
+      net: round(x.perWeek ? x.price * weken : x.price),
+    });
+  }
+  return uit;
+}
+
+/** Alleen de sleutels die het portaal kent; de rest valt stil weg. */
+export function normalizeExtras(raw: unknown): PickupExtras {
+  const o = (raw ?? {}) as { pumps?: unknown; keuzes?: unknown };
+  const pumps = Math.floor(Number(o.pumps));
+  const keuzes = Array.isArray(o.keuzes) ? o.keuzes.map(String) : [];
+  return {
+    pumps: Number.isFinite(pumps) && pumps > 0 ? Math.min(pumps, 99) : 0,
+    keuzes: EXTRAS.filter((x) => keuzes.includes(x.k)).map((x) => x.k),
+  };
 }
 
 function round(amount: number): number {
@@ -191,16 +269,24 @@ export function longStayDiscount(net: number, days: number): number {
   return round(net * langhuurKorting(days));
 }
 
-export function pickupSummary(lines: PickupLine[], days: number): PickupSummary {
+export function pickupSummary(
+  lines: PickupLine[],
+  days: number,
+  extras: PickupExtras = LEGE_EXTRAS,
+): PickupSummary {
   const listNet = round(lines.reduce((sum, l) => sum + l.product.day * l.qty * days, 0));
   const longStay = longStayDiscount(listNet, days);
-  const net = round(listNet - longStay);
+  const regels = pickupExtraRegels(extras, lines, days);
+  const extrasNet = round(regels.reduce((sum, r) => sum + r.net, 0));
+  const net = round(listNet - longStay + extrasNet);
   const vat = round(net * VAT_RATE);
   return {
     lines,
     units: lines.reduce((sum, l) => sum + l.qty, 0),
     listNet,
     longStay,
+    extras: regels,
+    extrasNet,
     net,
     vat,
     gross: round(net + vat),
@@ -248,15 +334,27 @@ export interface PickupTotals {
  * reservatie staat er dezelfde € 50 op de knop, niet een percentage. Is de huur
  * goedkoper dan het voorschot, dan betaalt de klant gewoon het volledige bedrag
  * — een saldo dat negatief staat kan de saldopagina niet innen.
+ *
+ * `gratis` is de afhaling waarbij de klant aan de balie betaalt: dan staat er
+ * niets vooruit. Er rijdt niemand, dus er is ook geen rit die voorgefinancierd
+ * moet worden; bij een levering blijft het voorschot wél staan. Een sessie van
+ * € 0 bestaat niet bij Stripe, dus die weg loopt via `api/order.ts` -- zie
+ * `AfhaalBoekingPage`.
  */
-export function pickupTotals(netBeforeDiscount: number, payment: PickupPayment, transport = 0): PickupTotals {
+export function pickupTotals(
+  netBeforeDiscount: number,
+  payment: PickupPayment,
+  transport = 0,
+  gratis = false,
+): PickupTotals {
   // De korting gaat niet over het transport, net als bij een pakket
   // (`onlineKorting` in booking.ts): rijden kost hetzelfde, hoe er ook betaald wordt.
   const discount = payment === "online" ? round(netBeforeDiscount * ONLINE_DISCOUNT) : 0;
   const net = round(netBeforeDiscount - discount + transport);
   const vat = round(net * VAT_RATE);
   const gross = round(net + vat);
-  const payableGross = payment === "online" ? gross : Math.min(DEPOSIT_GROSS, gross);
+  const payableGross =
+    payment === "online" ? gross : gratis ? 0 : Math.min(DEPOSIT_GROSS, gross);
   return { discount, net, vat, gross, payableGross, balance: round(gross - payableGross) };
 }
 

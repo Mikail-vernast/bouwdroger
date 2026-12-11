@@ -13,11 +13,15 @@ import { SEO } from "@/data/seo";
 import {
   earliestPickupDate,
   langhuurKorting,
+  maxPumps,
   parseSelection,
+  pickupExtraRegels,
   pickupSummary,
   pickupTotals,
   type PickupPayment,
 } from "@/lib/afhalen";
+import { EXTRAS, PUMP } from "@/data/verhuur";
+import { useKlant } from "@/i18n/useTaal";
 import { bookingFingerprint, DEPOSIT_GROSS, ONLINE_DISCOUNT } from "@/lib/booking";
 import { isValidEmail, isValidPhone, maskEmail, maskPhone } from "@/lib/inputMask";
 import { STRIPE_APPEARANCE } from "@/lib/stripeAppearance";
@@ -74,16 +78,58 @@ interface Missing {
   text: string;
 }
 
-type Stap = "afhalen" | "gegevens" | "betaling";
+/*
+  Vijf stappen in plaats van drie. "Afhalen of leveren" stelde er twee tegelijk
+  -- de keuze én het adres of het tijdslot -- en de klant vulde zijn leveradres
+  in voor hij wist wat het transport kostte. Nu: kiezen, wie u bent, waar of
+  wanneer, wat u erbij wilt, betalen.
+*/
+type Stap = "wijze" | "gegevens" | "moment" | "extras" | "betaling";
 
 const AfhaalBoekingPage = () => {
   const navigate = useNavigate();
   const { wagen, zet } = useAfhaalWagen();
-  const [stap, setStap] = useState<Stap>("afhalen");
+  const [stap, setStap] = useState<Stap>("wijze");
 
   const selection = wagenSelectie(wagen);
   const days = wagen.days;
-  const summary = useMemo(() => pickupSummary(parseSelection(selection), days), [selection, days]);
+  const summary = useMemo(
+    () => pickupSummary(parseSelection(selection), days, wagen.extras),
+    [selection, days, wagen.extras],
+  );
+
+  /* Zelfde btw-weergave als de winkel: de klantkeuze van de hele site. */
+  const excl = useKlant() === "bedrijf";
+  const prijs = (net: number) => (excl ? net : inclBtw(net));
+
+  /*
+    De extra's van de vierde stap. Eén condenspomp per bouwdroger is het
+    plafond -- een ventilator vangt geen condenswater op -- en `pickupSummary`
+    kapt er zelf nog eens op af, zodat een oude wagen uit localStorage geen
+    pomp kan meesmokkelen voor een toestel dat er niet meer in zit.
+  */
+  const maxPompen = useMemo(() => maxPumps(parseSelection(selection)), [selection]);
+  const pompen = Math.min(wagen.extras.pumps, maxPompen);
+  const zetPompen = (n: number) =>
+    zet({ extras: { ...wagen.extras, pumps: Math.max(0, Math.min(n, maxPompen)) } });
+  const wisselExtra = (k: string) =>
+    zet({
+      extras: {
+        ...wagen.extras,
+        keuzes: wagen.extras.keuzes.includes(k)
+          ? wagen.extras.keuzes.filter((x) => x !== k)
+          : [...wagen.extras.keuzes, k],
+      },
+    });
+  /* Wat één extra kost voor deze periode, in de weergave van de klant. */
+  const prijsVanExtra = (k: string) => {
+    const alles = pickupExtraRegels(
+      { pumps: k === "pomp" ? Math.max(1, pompen) : 0, keuzes: k === "pomp" ? [] : [k] },
+      parseSelection(selection),
+      days,
+    );
+    return prijs(alles.reduce((sum, r) => sum + r.net, 0));
+  };
 
   /*
     De wagen staat in localStorage en is bij de eerste render (hydratatie)
@@ -143,10 +189,25 @@ const AfhaalBoekingPage = () => {
   const dateBlocked = Boolean(date) && blocked.includes(date);
   const suggestion = dateBlocked ? firstFreeDate(date, blocked, horizonDays) : null;
 
-  const totals = useMemo(() => pickupTotals(summary.net, payment, transport), [summary.net, payment, transport]);
+  const totals = useMemo(
+    () => pickupTotals(summary.net, payment, transport, !leveren && payment === "afhaling"),
+    [summary.net, payment, transport, leveren],
+  );
   const onlineGross = pickupTotals(summary.net, "online", transport).gross;
   const fullGross = pickupTotals(summary.net, "afhaling", transport).gross;
   const savings = Math.round((fullGross - onlineGross) * 100) / 100;
+  /*
+    Bij een afhaling staat er niets vooruit: er rijdt niemand, dus er is geen
+    rit die voorgefinancierd moet worden en de klant rekent aan de balie af.
+    `gratisMogelijk` bepaalt wat er op de kaart staat -- dat hangt van de
+    leverwijze af, niet van wat er op dat moment aangevinkt is --,
+    `gratisReservatie` bepaalt welke weg de knop neemt. Stripe kan geen sessie
+    van € 0 maken, dus die boeking gaat langs `api/order.ts`: dezelfde weg als
+    de oude afhaalpagina, met dezelfde controle op beschikbaarheid en dezelfde
+    mails.
+  */
+  const gratisMogelijk = !leveren;
+  const gratisReservatie = gratisMogelijk && payment === "afhaling";
 
   const periode = useMemo(() => {
     if (!date) return null;
@@ -160,17 +221,19 @@ const AfhaalBoekingPage = () => {
   const periodeLabel =
     PICKUP_PERIODS.find(([d]) => d === days)?.[1] ?? (days === 1 ? "1 dag" : `${days} dagen`);
 
-  const missingAfhalen: Missing[] = [];
-  if (!wagen.wijze) missingAfhalen.push({ field: "wijzeTitel", text: "Kies afhalen of leveren." });
-  if (!date) missingAfhalen.push({ field: "aDate", text: `Kies een ${woord.start.toLowerCase()}.` });
+  const missingWijze: Missing[] = [];
+  if (!wagen.wijze) missingWijze.push({ field: "wijzeTitel", text: "Kies afhalen of leveren." });
+
+  const missingMoment: Missing[] = [];
+  if (!date) missingMoment.push({ field: "aDate", text: `Kies een ${woord.start.toLowerCase()}.` });
   if (leveren) {
-    if (!street.trim()) missingAfhalen.push({ field: "lStraat", text: "Vul straat en huisnummer in." });
-    if (!lever?.zone) missingAfhalen.push({ field: "lPostcode", text: "Vul een geldige postcode in." });
+    if (!street.trim()) missingMoment.push({ field: "lStraat", text: "Vul straat en huisnummer in." });
+    if (!lever?.zone) missingMoment.push({ field: "lPostcode", text: "Vul een geldige postcode in." });
     else if (lever.transport === null)
-      missingAfhalen.push({ field: "lPostcode", text: "Voor deze postcode maken we een prijs op maat: bel 03 689 90 65." });
-    if (!city.trim()) missingAfhalen.push({ field: "lGemeente", text: "Vul de gemeente in." });
+      missingMoment.push({ field: "lPostcode", text: "Voor deze postcode maken we een prijs op maat: bel 03 689 90 65." });
+    if (!city.trim()) missingMoment.push({ field: "lGemeente", text: "Vul de gemeente in." });
   }
-  if (dateBlocked) missingAfhalen.push({ field: "aDate", text: "Op die datum zijn deze toestellen niet vrij." });
+  if (dateBlocked) missingMoment.push({ field: "aDate", text: "Op die datum zijn deze toestellen niet vrij." });
 
   const missingGegevens: Missing[] = [];
   if (!name.trim()) missingGegevens.push({ field: "cNaam", text: "Vul uw naam in." });
@@ -184,7 +247,15 @@ const AfhaalBoekingPage = () => {
   if (!agreed) missingBetaling.push({ field: "cAkkoord", text: "Bevestig de huurvoorwaarden." });
 
   const huidigeMissing =
-    stap === "afhalen" ? missingAfhalen : stap === "gegevens" ? missingGegevens : missingBetaling;
+    stap === "wijze"
+      ? missingWijze
+      : stap === "gegevens"
+        ? missingGegevens
+        : stap === "moment"
+          ? missingMoment
+          : stap === "extras"
+            ? []
+            : missingBetaling;
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -226,19 +297,26 @@ const AfhaalBoekingPage = () => {
 
   const reserve = async () => {
     if (busy) return;
-    const alles = [...missingAfhalen, ...missingGegevens, ...missingBetaling];
+    const alles = [...missingWijze, ...missingGegevens, ...missingMoment, ...missingBetaling];
     if (alles.length > 0) {
-      if (missingAfhalen.length) return setStap("afhalen");
+      if (missingWijze.length) return setStap("wijze");
       if (missingGegevens.length) return setStap("gegevens");
+      if (missingMoment.length) return setStap("moment");
       return toonOntbrekend(missingBetaling);
     }
 
     setBusy(true);
     setError(null);
 
-    const order: Record<string, string | number> = {
+    const order: Record<string, string | number | { pumps: number; keuzes: string[] }> = {
       lines: selection,
       days,
+      /*
+        De extra's gaan mee als voorkeur. `afhaalOrder` zuivert ze en
+        `pickupSummary` rekent ze opnieuw uit -- wat hier meegestuurd wordt
+        bepaalt dus wat er gevraagd is, niet wat het kost.
+      */
+      extras: { pumps: pompen, keuzes: wagen.extras.keuzes },
       date,
       slot,
       customer_type: customerType === "pro" ? "zakelijk" : "particulier",
@@ -255,6 +333,38 @@ const AfhaalBoekingPage = () => {
       vat_number: vat.trim(),
       notes: note.trim(),
     };
+    /*
+      Gratis reserveren bij een afhaling: geen Stripe-sessie, want € 0 bestaat
+      daar niet. De order gaat langs `api/order.ts` met `kind: "afhaal"` --
+      dezelfde weg als de oude afhaalpagina, inclusief de controle op
+      beschikbaarheid, de push naar het portaal en de afhaalmails. Daarna
+      meteen naar de bevestiging.
+    */
+    if (gratisReservatie) {
+      try {
+        const response = await fetch("/api/order", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ kind: "afhaal", data: order }),
+        });
+        const result = (await response.json().catch(() => ({}))) as {
+          reference?: string;
+          error?: string;
+        };
+        if (!response.ok) {
+          setError(
+            result.error ??
+              "Uw reservatie kon niet doorgegeven worden. Probeer het opnieuw of bel ons op 03 689 90 65.",
+          );
+          return;
+        }
+        navigate(`${AFHAAL.bevestiging}?ref=${encodeURIComponent(result.reference ?? "")}&gratis=1`);
+        return;
+      } finally {
+        setBusy(false);
+      }
+    }
+
     // De betaalwijze zit mee in de vingerafdruk: wie wisselt, krijgt een
     // nieuwe sessie met het juiste bedrag in plaats van de vorige.
     const fingerprint = bookingFingerprint({ ...order, payment, wijze: wagen.wijze });
@@ -329,15 +439,52 @@ const AfhaalBoekingPage = () => {
 
       <main className="page">
         <div className="wrap">
-          <Stappen huidig={stap === "afhalen" ? 0 : stap === "gegevens" ? 1 : 2} />
+          <Stappen
+            huidig={
+              stap === "wijze" ? 0 : stap === "gegevens" ? 1 : stap === "moment" ? 2 : stap === "extras" ? 3 : 4
+            }
+            labels={["Afhalen of leveren", "Gegevens", leveren ? "Bezorgadres" : "Afhaalmoment", "Extra's", "Betaling"]}
+          />
 
           <div className="two">
             <div>
-              {stap === "afhalen" && (
+              {stap === "wijze" && (
                 <section className="blk">
                   <WijzeKeuze compact metPostcode={false} />
-                  {wagen.wijze && (
-                    <>
+                  {showMissing && missingWijze.length > 0 && (
+                    <ul className="miss">
+                      {missingWijze.map((m) => (
+                        <li key={m.text}>{m.text}</li>
+                      ))}
+                    </ul>
+                  )}
+                  <div className="nav">
+                    <Link className="btn ghost" to={AFHAAL.wagen}>
+                      ← Winkelwagen
+                    </Link>
+                    {/*
+                      Zolang er niets gekozen is, staat er geen "Verder": er
+                      valt niets te bevestigen, en een knop die daar al
+                      klaarstaat suggereert dat de vraag overgeslagen mag
+                      worden.
+                    */}
+                    {wagen.wijze && (
+                      <button className="btn" type="button" onClick={() => verder("gegevens")}>
+                        Verder naar uw gegevens →
+                      </button>
+                    )}
+                  </div>
+                </section>
+              )}
+
+              {/*
+                Waar of wanneer: het leveradres of het afhaalmoment. Stond als
+                tweede helft op de keuzestap, waardoor die stap twee vragen
+                tegelijk stelde en de klant zijn adres invulde voor hij wist
+                wat het transport kostte. Nu een eigen stap, ná de gegevens.
+              */}
+              {stap === "moment" && (
+                <section className="blk">
                   <h2>{leveren ? "Waar leveren we?" : "Hoe laat komt u uw toestellen halen?"}</h2>
                   <p className="bs">
                     {leveren
@@ -456,35 +603,24 @@ const AfhaalBoekingPage = () => {
 
                     </>
                   )}
-
-                    </>
-                  )}
-
-                  {showMissing && missingAfhalen.length > 0 && (
+                  {showMissing && missingMoment.length > 0 && (
                     <ul className="miss">
-                      {missingAfhalen.map((m) => (
+                      {missingMoment.map((m) => (
                         <li key={m.text}>{m.text}</li>
                       ))}
                     </ul>
                   )}
                   <div className="nav">
-                    <Link className="btn ghost" to={AFHAAL.wagen}>
-                      ← Winkelwagen
-                    </Link>
-                    {/*
-                      Zolang er niets gekozen is, staat er geen "Verder": er
-                      valt niets te bevestigen, en een knop die daar al
-                      klaarstaat suggereert dat de vraag overgeslagen mag
-                      worden.
-                    */}
-                    {wagen.wijze && (
-                      <button className="btn" type="button" onClick={() => verder("gegevens")}>
-                        Verder naar uw gegevens →
-                      </button>
-                    )}
+                    <button className="btn ghost" type="button" onClick={() => setStap("gegevens")}>
+                      ← Terug
+                    </button>
+                    <button className="btn" type="button" onClick={() => verder("extras")}>
+                      Verder naar de extra's →
+                    </button>
                   </div>
                 </section>
               )}
+
 
               {stap === "gegevens" && (
                 <section className="blk">
@@ -549,8 +685,105 @@ const AfhaalBoekingPage = () => {
                     </ul>
                   )}
                   <div className="nav">
-                    <button className="btn ghost" type="button" onClick={() => setStap("afhalen")}>
-                      ← {leveren ? "Leveradres" : "Afhaalmoment"}
+                    <button className="btn ghost" type="button" onClick={() => setStap("wijze")}>
+                      ← Afhalen of leveren
+                    </button>
+                    <button className="btn" type="button" onClick={() => verder("moment")}>
+                      Verder naar {leveren ? "het bezorgadres" : "het afhaalmoment"} →
+                    </button>
+                  </div>
+                </section>
+              )}
+
+              {/*
+                Extra's, zoals bij de pakketboeking. De bedragen komen uit het
+                portaal (`EXTRAS`, `PUMP`), nooit uit deze pagina -- een fiche
+                die haar eigen bedrag uitschrijft wijkt af zodra het portaal
+                iets anders publiceert. De vochtmeting staat er als
+                "inbegrepen" en niet als keuze: ze zit altijd in de huur.
+              */}
+              {stap === "extras" && (
+                <section className="blk">
+                  <h2>Standaard inbegrepen &amp; extra zekerheid</h2>
+                  <p className="bs">
+                    Alles hieronder kan er los bij. U kunt deze stap ook gewoon overslaan.
+                  </p>
+
+                  <ul className="xtra">
+                    <li>
+                      <img src="/vernast/vochtmeting-thumb.webp" alt="" loading="lazy" />
+                      <span className="xtra-tekst">
+                        <b>Vochtmeting voor &amp; na</b>
+                        <small>Wij meten bij het begin en bij het einde, zodat u zwart op wit weet wanneer het droog is.</small>
+                      </span>
+                      <span className="xtra-in">✓ Inbegrepen</span>
+                    </li>
+
+                    {maxPompen > 0 && (
+                      <li>
+                        <img src="/vernast/condenspomp-product-v2.webp" alt="" loading="lazy" />
+                        <span className="xtra-tekst">
+                          <b>Automatische waterafvoer</b>
+                          <small>
+                            De condenspomp voert het water continu af, zodat u de opvangbak nooit
+                            hoeft te legen en het toestel ’s nachts doorloopt. Eén per bouwdroger.
+                          </small>
+                        </span>
+                        <span className="xtra-prijs">
+                          <b>{euro(prijsVanExtra("pomp"))}</b>
+                          <small>{euro(prijs(PUMP.price))} per toestel per dag</small>
+                        </span>
+                        <span className="qty light">
+                          <button
+                            type="button"
+                            aria-label="Eén condenspomp minder"
+                            disabled={pompen <= 0}
+                            onClick={() => zetPompen(pompen - 1)}
+                          >
+                            −
+                          </button>
+                          <output aria-live="polite">{pompen}</output>
+                          <button
+                            type="button"
+                            aria-label="Eén condenspomp meer"
+                            disabled={pompen >= maxPompen}
+                            onClick={() => zetPompen(pompen + 1)}
+                          >
+                            +
+                          </button>
+                        </span>
+                      </li>
+                    )}
+
+                    {EXTRAS.map((x) => {
+                      const aan = wagen.extras.keuzes.includes(x.k);
+                      return (
+                        <li key={x.k}>
+                          <img src={x.k === "rapport" ? "/vernast/vochtrapport-thumb.webp" : "/vernast/werfstroomkast-thumb.webp"} alt="" loading="lazy" />
+                          <span className="xtra-tekst">
+                            <b>{x.name}</b>
+                            <small>{x.sub}</small>
+                          </span>
+                          <span className="xtra-prijs">
+                            <b>{euro(prijsVanExtra(x.k))}</b>
+                            <small>{x.unit}</small>
+                          </span>
+                          <button
+                            type="button"
+                            className={aan ? "btn add" : "btn info"}
+                            aria-pressed={aan}
+                            onClick={() => wisselExtra(x.k)}
+                          >
+                            {aan ? "Toegevoegd" : "Toevoegen"}
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+
+                  <div className="nav">
+                    <button className="btn ghost" type="button" onClick={() => setStap("moment")}>
+                      ← Terug
                     </button>
                     <button className="btn" type="button" onClick={() => verder("betaling")}>
                       Naar overzicht &amp; betaling →
@@ -576,7 +809,7 @@ const AfhaalBoekingPage = () => {
                         `, ${slot}`
                       )}
                       <br />
-                      <button type="button" className="lnk" onClick={() => setStap("afhalen")}>
+                      <button type="button" className="lnk" onClick={() => setStap("moment")}>
                         Wijzig
                       </button>
                     </div>
@@ -601,13 +834,22 @@ const AfhaalBoekingPage = () => {
                       <span className="amt">{euro(onlineGross)}</span>
                       {savings > 0 && <span>U bespaart {euro(savings)}</span>}
                     </button>
+                    {/*
+                      Bij een afhaling staat er niets vooruit: er rijdt niemand,
+                      dus er is geen rit die voorgefinancierd moet worden, en de
+                      klant rekent aan de balie af. Bij een levering blijft het
+                      voorschot wél staan.
+                    */}
                     <button type="button" className="payopt" aria-pressed={payment === "afhaling"} onClick={() => setPayment("afhaling")}>
-                      <b>Reserveren met {euro(DEPOSIT_GROSS)}</b>
+                      <b>{gratisMogelijk ? "Gratis reserveren" : `Reserveren met ${euro(DEPOSIT_GROSS)}`}</b>
                       <span>
-                        U zet uw reservatie vast met {euro(DEPOSIT_GROSS)}. Het saldo betaalt u bij de{" "}
-                        {woord.saldoMoment} via QR-code: Bancontact, kaart of Apple Pay.
+                        {gratisMogelijk
+                          ? "U betaalt het volledige bedrag bij de afhaling in Aartselaar: Bancontact, kaart of cash. Wij zetten uw toestellen klaar."
+                          : `U zet uw reservatie vast met ${euro(DEPOSIT_GROSS)}. Het saldo betaalt u bij de ${woord.saldoMoment} via QR-code: Bancontact, kaart of Apple Pay.`}
                       </span>
-                      <span className="amt">{euro(Math.min(DEPOSIT_GROSS, fullGross))} nu</span>
+                      <span className="amt">
+                        {gratisMogelijk ? "Niets vooruit" : `${euro(Math.min(DEPOSIT_GROSS, fullGross))} nu`}
+                      </span>
                       <span>Totaal {euro(fullGross)}</span>
                     </button>
                   </div>
@@ -633,7 +875,11 @@ const AfhaalBoekingPage = () => {
                       ← Gegevens
                     </button>
                     <button className="btn" type="button" disabled={busy} onClick={reserve}>
-                      {busy ? "Even geduld…" : `Betalen, ${euro(totals.payableGross)}`}
+                      {busy
+                        ? "Even geduld…"
+                        : gratisReservatie
+                          ? "Reservatie bevestigen"
+                          : `Betalen, ${euro(totals.payableGross)}`}
                     </button>
                   </div>
                 </section>
@@ -689,6 +935,13 @@ const AfhaalBoekingPage = () => {
               )}
             </div>
 
+            {/*
+              Het besteloverzicht hoort bij het afrekenen, niet bij elke vraag.
+              Het stond naast elke stap en toonde daar al het eindbedrag met
+              transport en onlinekorting -- terwijl de klant nog bezig was met
+              zijn adres. Nu pas op de betaalstap, zoals de pakketboeking.
+            */}
+            {stap === "betaling" && (
             <aside className="ovz" aria-label="Uw bestelling">
               <h2>Uw bestelling</h2>
               {summary.lines.length > 0 && (
@@ -728,6 +981,17 @@ const AfhaalBoekingPage = () => {
                   <b>− {euro(summary.longStay)}</b>
                 </div>
               )}
+              {/*
+                De extra's apart op het overzicht. Ze zitten in het totaal, en
+                een bedrag dat in het totaal zit maar nergens benoemd staat, is
+                precies wat een klant doet bellen voor hij afrekent.
+              */}
+              {summary.extras.map((extra) => (
+                <div className="row" key={extra.k}>
+                  <span>{extra.label}</span>
+                  <b>{euro(extra.net)}</b>
+                </div>
+              ))}
               {leveren && transport > 0 && (
                 <div className="row">
                   <span>Levering en ophaling</span>
@@ -763,6 +1027,7 @@ const AfhaalBoekingPage = () => {
                 </Link>
               </p>
             </aside>
+            )}
           </div>
         </div>
       </main>

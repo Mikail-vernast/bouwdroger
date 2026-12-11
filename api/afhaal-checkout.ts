@@ -276,6 +276,13 @@ export async function POST(request: Request): Promise<Response> {
   */
   const payment = normalizePickupPayment(body.payment);
   const totals = pickupTotals(order.summary.net, payment, transport);
+  /*
+    De extra's staan al in `order.summary.net` -- `afhaalOrder` heeft ze
+    herrekend. Hier zijn ze alleen nog tekst: op het ontvangstbewijs van
+    Stripe en in het portaal moet staan wat er mee de deur uit gaat, anders
+    laadt de technieker een pomp te weinig.
+  */
+  const extraTekst = order.summary.extras.map((e) => e.label).join(" · ");
   const online = payment === "online";
   const reference = newReference();
   const origin = safeOrigin(request);
@@ -339,13 +346,14 @@ export async function POST(request: Request): Promise<Response> {
                 het ontvangstbewijs. Zelfde regel als in `api/checkout.ts`.
               */
               description: trim(
-                leveren
+                (leveren
                   ? online
                     ? `${order.days} dagen · levering op ${order.date} in ${order.postcode} ${order.city} · transport ${transport.toFixed(2)} EUR excl. btw · 5% online korting op de huur`
                     : `${order.days} dagen · levering op ${order.date} in ${order.postcode} ${order.city} · transport ${transport.toFixed(2)} EUR excl. btw · orderbevestiging, saldo ${totals.balance.toFixed(2)} EUR incl. btw bij de levering`
                   : online
                     ? `${order.days} dagen · afhalen op ${order.date} (${order.slot}) in Aartselaar · 5% online korting`
-                    : `${order.days} dagen · afhalen op ${order.date} (${order.slot}) in Aartselaar · orderbevestiging, saldo ${totals.balance.toFixed(2)} EUR incl. btw bij de afhaling`,
+                    : `${order.days} dagen · afhalen op ${order.date} (${order.slot}) in Aartselaar · orderbevestiging, saldo ${totals.balance.toFixed(2)} EUR incl. btw bij de afhaling`) +
+                  (extraTekst ? ` · ${extraTekst}` : ""),
                 500,
               ),
               images: [`${origin}/verhuur/checkout-merk.png`],
@@ -383,6 +391,7 @@ export async function POST(request: Request): Promise<Response> {
         */
         betaalwijze: online ? "online" : "levering",
         machine: trim(label, 200),
+        extras: trim(extraTekst, 400),
         totaal: totals.net.toFixed(2),
         korting: totals.discount.toFixed(2),
         btw: totals.vat.toFixed(2),

@@ -26,10 +26,11 @@ const STAPPEN: { label: string; to?: string }[] = [
  * doorlopende lijn, met het label ernaast. Een afgeronde stap krijgt een
  * vinkje, de huidige een zwarte bol.
  */
-export function Stappen({ huidig }: { huidig: number }) {
+export function Stappen({ huidig, labels }: { huidig: number; labels?: string[] }) {
+  const rij = labels ? labels.map((label) => ({ label, to: undefined as string | undefined })) : STAPPEN;
   return (
     <ol className="steps" aria-label="Stappen van uw bestelling">
-      {STAPPEN.map((stap, i) => {
+      {rij.map((stap, i) => {
         const klaar = i < huidig;
         const nu = i === huidig;
         const inhoud = (
