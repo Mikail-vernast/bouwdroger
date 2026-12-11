@@ -166,10 +166,9 @@
   padding: 7px 14px; border-radius: 99px; background: rgba(255, 255, 255, 0.94); color: var(--txt);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
 }
-.as .card .ph .badge {
-  position: absolute; top: 12px; right: 12px; z-index: 2; background: var(--red); color: #fff; font-size: 12px;
-  font-weight: 700; padding: 7px 12px; border-radius: 99px;
-}
+/* Hier stond een rode pil "2 in wagen" over de foto. Het aantal staat al in de
+   teller onderaan de kaart en in het winkelwagenpaneel; over de foto dekte hij
+   het toestel af en botste hij met de pil linksboven. */
 .as .card .bd { padding: 16px 4px 2px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
 .as .card h3 { font-size: 22px; }
 /* De chips komen van `SpecChips`, net als op de homepage. Hier stonden ze in
@@ -219,8 +218,15 @@
 .as .uit { font-size: 13px; color: var(--txt-mid); font-weight: 600; }
 
 /* teller op de kaart en in de winkelwagen */
+/*
+  De teller is de toestand ná "Toevoegen", dus hij draagt dezelfde kleur als
+  die knop. In het zwart las hij als een derde kleur op de kaart, en was niet
+  te zien dat het toestel al in de wagen zat. De lichte variant op de
+  winkelwagenpagina (`.qty.light`) blijft wit: daar is de hele pagina al de
+  wagen.
+*/
 .as .qty {
-  display: inline-flex; align-items: center; border-radius: 99px; background: var(--txt); color: #fff;
+  display: inline-flex; align-items: center; border-radius: 99px; background: var(--ok); color: #fff;
   height: 44px;
 }
 .as .qty button {

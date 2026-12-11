@@ -190,7 +190,6 @@ const VerhuurAfhalenPage = () => {
                   >
                     <img src={product.image} alt={product.name} loading="lazy" decoding="async" />
                     {product.badge && <span className="tag">{product.badge}</span>}
-                    {aantal > 0 && <span className="badge">{aantal} in wagen</span>}
                     <span className="info-hint">Bekijk info</span>
                   </button>
                   <div className="bd">

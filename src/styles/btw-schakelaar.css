@@ -11,11 +11,20 @@
   Plaatsing hoort niet hier: waar de schakelaar staat, bepaalt de pagina
   (`home-v3-fixes.css`, `afhaalshop.css`).
 */
+/*
+  Wit met een haarlijn, niet gebroken wit. De rail stond op #ECEAEA en de
+  webshop heeft #F1EFEF als paginakleur: gebroken wit op gebroken wit, dus de
+  rail verdween en alleen de rode pil bleef over. Dan leest het als één knop
+  in plaats van als een keuze tussen twee. Wit springt op de gebroken witte
+  pagina naar voren, en de lijn houdt hem zichtbaar waar de sectie zelf wit is
+  (de homepage).
+*/
 .btw-schakelaar {
   position: relative;
   display: inline-flex;
   padding: 3px;
-  background: #ECEAEA;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgba(20, 20, 20, .14);
   border-radius: 99px;
 }
 /*
