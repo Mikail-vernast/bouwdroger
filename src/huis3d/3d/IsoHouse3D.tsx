@@ -80,8 +80,16 @@ const STARTBEELD_RUIM = typeof window === "undefined" ? 1 : Math.min(3, Math.max
  */
 const STRAAT_DRAAI = Math.PI / 12;
 
-/** Hoe lang de 3D hooguit op de scherpe straat wacht voor ze zich klaar meldt (ms). */
-const STRAAT_WACHT = 4000;
+/**
+ * Hoe lang de 3D, zodra er een straat staat (de kleine), nog op de scherpe wacht voor ze zich
+ * klaar meldt (ms). Op een snelle lijn is de scherpe er ruim binnen die tijd; op een trage staat
+ * de woning er zo eerder, op de kleine straat, die daarna enkel scherper wordt (zelfde beeld).
+ * Was 4000 vanaf het tekenen van het huis: op Slow 4G de helft van de wachttijd na "Start"
+ * (11-12-2026).
+ */
+const STRAAT_WACHT = 1500;
+/** Hooguit zo lang (ms) na het tekenen van het huis, ook als er nog geen enkele straat staat. */
+const STRAAT_WACHT_MAX = 4000;
 
 const REV = 0.09; // hoe diep het schrijnwerk in de muur staat
 const OV = 0.35; // dakoversteek
@@ -679,6 +687,10 @@ function dakBouw(b: Bouwer, { dak, w, l, buren, lagen, periode }: { dak: Dak; w:
 
 /** Werpen geen schaduw: glas, en de trap (zijn treden en spijlen tekenden een rooster op de vloer). */
 const ZONDER_SCHADUW = new Set(["glas", "trede", "trapzij", "leuning"]);
+/** The stairs' own materials: they fade together when the stairs make way (IsoHouseProps.wijk, group "trap"). */
+const TRAP_MATERIAAL = ["trede", "trapzij", "leuning"] as const;
+/** Seconds for the stairs to fade out or back in. */
+const TRAP_VERVAAG = 0.6;
 
 function Meshes({ geos, mats, schaduw = true }: { geos: Map<string, BufferGeometry>; mats: MatSet; schaduw?: boolean }) {
   return (
@@ -1282,18 +1294,28 @@ function Scene(props: SceneProps) {
   const [scherpe, setScherpe] = useState<string | null>(null);
   const klaarGemeld = useRef(false);
   const onKlaar = props.onKlaar;
+  const meldKlaar = useCallback(() => {
+    if (klaarGemeld.current) return;
+    klaarGemeld.current = true;
+    onKlaar?.();
+  }, [onKlaar]);
+  // Staat er al een straat (de kleine volstaat): dan wacht de woning nog even op de scherpe.
+  // Zonder deze voorwaarde stond er op een trage lijn na STRAAT_WACHT een kaal huis op een lege
+  // achtergrond, en kwam de straat er pas daarna bij.
+  const eenStraatStaat = straten.some((s) => s.geladen);
   useEffect(() => {
     if (klaarGemeld.current || !getekend) return;
-    const meldKlaar = () => {
-      if (klaarGemeld.current) return;
-      klaarGemeld.current = true;
-      onKlaar?.();
-    };
     if (!heeftStraat(sWoning) || scherpe === straatSleutel) return meldKlaar();
-    // Hooguit zo lang: een trage lijn houdt de 3D niet eindeloos tegen.
+    if (!eenStraatStaat) return;
     const t = window.setTimeout(meldKlaar, STRAAT_WACHT);
     return () => window.clearTimeout(t);
-  }, [getekend, scherpe, straatSleutel, sWoning, onKlaar]);
+  }, [getekend, scherpe, straatSleutel, sWoning, eenStraatStaat, meldKlaar]);
+  // Hooguit zo lang na het tekenen: een trage of kapotte lijn houdt de 3D niet eindeloos tegen.
+  useEffect(() => {
+    if (klaarGemeld.current || !getekend) return;
+    const t = window.setTimeout(meldKlaar, STRAAT_WACHT_MAX);
+    return () => window.clearTimeout(t);
+  }, [getekend, meldKlaar]);
   // Once the street in view is sharp, the ones the visitor may pick next are decoded in the
   // background: the other periods of this street, and the streets the caller names (other types).
   // Without them a switch waited ~0.4 s for its picture while the house had already changed.
@@ -1302,7 +1324,7 @@ function Scene(props: SceneProps) {
   useEffect(() => {
     if (scherpe !== straatSleutel || doelMaat === "mini" || reduced) return;
     const t = window.setTimeout(() => {
-      const periodes: Periode[] = sWoning === "appartement" ? [] : (["voor1950", "1950-1990", "na1990"] as const).filter((p) => p !== straatPeriode);
+      const periodes: Periode[] = sWoning === "appartement" || props.periodesVooraf === false ? [] : (["voor1950", "1950-1990", "na1990"] as const).filter((p) => p !== straatPeriode);
       const urls = [
         ...periodes.flatMap((p) => [...straatBeelden(sWoning, sW, "mini", straatLagen, p), ...straatBeelden(sWoning, sW, doelMaat, straatLagen, p)]),
         ...(straatVooraf ?? []).filter((s) => heeftStraat(s.woning) && !(s.woning === sWoning && s.breedte === sW)).flatMap((s) => [
@@ -1318,7 +1340,7 @@ function Scene(props: SceneProps) {
       warm(urls);
     }, 600);
     return () => window.clearTimeout(t);
-  }, [scherpe, straatSleutel, doelMaat, reduced, sWoning, sW, straatLagen, straatPeriode, straatVooraf, draaitOoit]);
+  }, [scherpe, straatSleutel, doelMaat, reduced, sWoning, sW, straatLagen, straatPeriode, straatVooraf, draaitOoit, props.periodesVooraf]);
 
   // Staat de nieuwste straat er, dan mag de woning van type wisselen (useTypeNaStraat).
   const onStraat = props.onStraat;
@@ -1401,6 +1423,16 @@ function Scene(props: SceneProps) {
   const inrichtingRef = useRef<Group>(null);
   const vaagMats = useMemo(() => [...sets.vaag.values(), ...sets.boven.values()], [sets]);
   const transparant = useRef(true);
+  /**
+   * The stairs' materials in every set, with whether they fade with the cut walls (vaag) and
+   * their own transparency: the stairs make way for the works like the furniture (wijk group
+   * "trap"), and the crew walked round them or worked behind them (Brent, 11-12-2026).
+   */
+  const trapMats = useMemo(() => Object.entries(sets).filter(([k]) => k !== "omgeving").flatMap(([, set]) => TRAP_MATERIAAL.flatMap((n) => {
+    const m = set.get(n);
+    return m ? [{ m, vaag: vaagMats.includes(m), eigen: m.transparent }] : [];
+  })), [sets, vaagMats]);
+  const trapStand = useRef(1);
   const frames = useRef(0);
 
   // Buiten het droogplan tekent het canvas alleen op vraag (frameloop "demand"):
@@ -1541,6 +1573,24 @@ function Scene(props: SceneProps) {
       if (nuTransparant !== transparant.current) { m.transparent = nuTransparant; m.needsUpdate = true; }
     }
     transparant.current = nuTransparant;
+    // The stairs make way (wijk "trap"): faded out over TRAP_VERVAAG, back the same way.
+    const trapDoel = props.wijk?.zicht.current.trap ?? 1;
+    const trapWas = trapStand.current;
+    if (trapWas !== trapDoel || trapWas < 1) {
+      const stap = Math.min(1, delta) / TRAP_VERVAAG;
+      const trap = trapDoel > trapWas ? Math.min(trapDoel, trapWas + stap) : Math.max(trapDoel, trapWas - stap);
+      trapStand.current = trap;
+      for (const { m, vaag, eigen } of trapMats) {
+        const basis = vaag ? zicht : 1;
+        m.opacity = basis * trap;
+        m.visible = trap > 0.01;
+        const tr = trap < 0.999 || (vaag ? nuTransparant : eigen);
+        if (m.transparent !== tr) { m.transparent = tr; m.needsUpdate = true; }
+        if (trap < 0.999) m.depthWrite = false;
+        else m.depthWrite = vaag ? zicht > 0.98 : true;
+      }
+      if (trap !== trapDoel) volgende();
+    }
     spook.vlak.opacity = 0.035 * zicht;
     spook.lijn.opacity = 0.6 * zicht;
 
@@ -1812,7 +1862,7 @@ export default function IsoHouse3D(alleProps: IsoHouse3DProps) {
         aria-hidden="true"
       >
         <Suspense fallback={null}>
-          <Scene {...props} kamers={kamers} straatWoning={alleProps.woning} straatBreedte={alleProps.breedte} straatPeriodeKeuze={alleProps.periode} straatVooraf={alleProps.straatVooraf} onStraat={onStraat} anim={anim} labels={labels} reduced={reduced} onKlaar={onKlaar} />
+          <Scene {...props} kamers={kamers} straatWoning={alleProps.woning} straatBreedte={alleProps.breedte} straatPeriodeKeuze={alleProps.periode} straatVooraf={alleProps.straatVooraf} periodesVooraf={alleProps.periodesVooraf} onStraat={onStraat} anim={anim} labels={labels} reduced={reduced} onKlaar={onKlaar} />
         </Suspense>
       </Canvas>
       <div className="ds-labels3d" aria-hidden="true">
