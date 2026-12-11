@@ -20,7 +20,11 @@
   --line: rgba(20, 20, 20, 0.1);
   --line-2: rgba(20, 20, 20, 0.18);
   --page: #f1efef;
-  --ok: #1f7a3d;
+  /* Hetzelfde groen als de boekknop op de pakketpagina en de "Verder" in de
+     boekingswizard (`verhuur.css`). Stond hier op #1f7a3d: donkerder en doffer,
+     en daardoor een tweede groen op dezelfde site. */
+  --ok: #12a558;
+  --ok-d: #0e8a49;
   --fb: "Plus Jakarta Sans", "DM Sans", system-ui, sans-serif;
   --wrap: 1260px;
   background: var(--page);
@@ -55,10 +59,22 @@
 /* Zwart voor lezen, groen voor doen. Allebei rood maken zou de twee knoppen
    even zwaar maken, en dan kiest niemand. Groen en niet rood voor "Toevoegen":
    rood is op deze site ook de kleur van wat ontbreekt of misgaat. */
-.as .btn.info { background: var(--txt); color: #fff; }
-.as .btn.info:hover { background: #000; color: #fff; }
+/*
+  "Meer info" is de tweede keuze, niet de tweede call to action. Als gevulde
+  zwarte pil woog hij even zwaar als "Toevoegen" en stonden er twee knoppen om
+  uit te kiezen; omlijnd leest hij als de rustige kant van het paar. Zelfde
+  vorm als `.btn.ghost`, maar met de donkere lijn in plaats van de grijze.
+*/
+.as .btn.info {
+  background: transparent; color: var(--txt);
+  box-shadow: inset 0 0 0 1.5px rgba(20, 20, 20, 0.22);
+}
+.as .btn.info:hover {
+  background: transparent; color: var(--txt);
+  box-shadow: inset 0 0 0 1.5px var(--txt);
+}
 .as .btn.add { background: var(--ok); color: #fff; }
-.as .btn.add:hover { background: #18652f; color: #fff; }
+.as .btn.add:hover { background: var(--ok-d); color: #fff; }
 .as .lnk { background: none; border: 0; padding: 0; color: var(--red); font-weight: 600; cursor: pointer; font-size: inherit; }
 .as .lnk:hover { color: var(--red-d); text-decoration: underline; }
 
@@ -320,7 +336,7 @@
 .as .ovz .tot span { font-weight: 700; }
 .as .ovz .tot b { font-size: 24px; font-weight: 800; }
 .as .save {
-  margin: 14px 0; background: rgba(31, 122, 61, 0.08); color: var(--ok); border-radius: 14px; padding: 12px 14px;
+  margin: 14px 0; background: rgba(18, 165, 88, 0.09); color: var(--ok); border-radius: 14px; padding: 12px 14px;
   font-size: 14px; display: flex; justify-content: space-between; gap: 12px; font-weight: 600;
 }
 .as .save b { font-weight: 800; white-space: nowrap; }
