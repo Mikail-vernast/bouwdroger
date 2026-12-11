@@ -78,9 +78,11 @@
 */
 .as .mini .btn.full:not([disabled]),
 .as .ovz .btn.full:not([disabled]),
+.as .nav .btn:not(.ghost):not([disabled]),
 .as .bar .btn { background: var(--ok); color: #fff; }
 .as .mini .btn.full:not([disabled]):hover,
 .as .ovz .btn.full:not([disabled]):hover,
+.as .nav .btn:not(.ghost):not([disabled]):hover,
 .as .bar .btn:hover { background: var(--ok-d); color: #fff; }
 .as .lnk { background: none; border: 0; padding: 0; color: var(--red); font-weight: 600; cursor: pointer; font-size: inherit; }
 .as .lnk:hover { color: var(--red-d); text-decoration: underline; }
@@ -122,13 +124,41 @@
 .as .wijze { margin-top: 18px; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 26px; }
 .as .wijze h2 { font-size: 20px; font-weight: 800; margin-bottom: 14px; }
 .as .wijze-opties { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+/*
+  Twee kaarten met een icoon in plaats van twee tekstblokjes. Dit is de eerste
+  en de enige echte vraag van de funnel -- alles erna volgt eruit -- en hij
+  stond er als twee regels tekst tussen de rest. De punten eronder zeggen waar
+  het verschil zit: transportkosten, uren, wie er rijdt.
+*/
 .as .wijze-opties button {
-  text-align: left; border: 1.5px solid var(--line-2); background: #fff; border-radius: 16px;
-  padding: 16px 18px; cursor: pointer; display: grid; gap: 4px; color: var(--txt);
+  text-align: left; border: 1.5px solid var(--line-2); background: #fff; border-radius: 18px;
+  padding: 22px 20px 20px; cursor: pointer; display: grid; gap: 6px; color: var(--txt);
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
 }
-.as .wijze-opties button b { font-size: 16px; }
-.as .wijze-opties button span { font-size: 13.5px; color: var(--txt-mid); line-height: 1.4; }
-.as .wijze-opties button[aria-pressed="true"] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); background: #fff7f8; }
+.as .wijze-opties button:hover { border-color: rgba(20, 20, 20, 0.34); }
+.as .wijze-ico {
+  width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--page); color: var(--txt); margin-bottom: 6px;
+}
+.as .wijze-opties button b { font-size: 18px; }
+.as .wijze-opties button .wijze-sub { font-size: 13.5px; color: var(--txt-mid); line-height: 1.45; }
+.as .wijze-punten { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.as .wijze-punten li {
+  position: relative; padding-left: 20px; font-size: 13.5px; color: var(--txt-mid); line-height: 1.4;
+}
+/* Het vinkje als achtergrond: een <li> met ::before houdt de tekst uitgelijnd
+   wanneer hij over twee regels loopt. */
+.as .wijze-punten li::before {
+  content: ""; position: absolute; left: 0; top: 4px; width: 12px; height: 7px;
+  border-left: 2px solid var(--ok); border-bottom: 2px solid var(--ok); transform: rotate(-45deg);
+}
+.as .wijze-opties button[aria-pressed="true"] {
+  border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); background: #f4fbf7;
+}
+.as .wijze-opties button[aria-pressed="true"] .wijze-ico { background: var(--ok); color: #fff; }
+@media (max-width: 680px) {
+  .as .wijze-opties { grid-template-columns: 1fr; }
+}
 .as .wijze-pc { margin-top: 16px; display: grid; gap: 8px; }
 .as .wijze-pc label { font-size: 13px; font-weight: 700; }
 .as .wijze-pc-rij { display: flex; gap: 8px; max-width: 360px; }

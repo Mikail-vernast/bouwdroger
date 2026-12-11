@@ -1,4 +1,15 @@
-import { PinIcon } from "@/components/home-v3/icons";
+import { PinIcon, TruckIcon } from "@/components/home-v3/icons";
+
+/* Het magazijn als winkelpui. Staat hier en niet in de v3-iconenset: hij wordt
+   enkel in deze keuze gebruikt, naast de vrachtwagen die er wel in zit. */
+const MagazijnIcoon = ({ size = 30 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M3 8.5 4.6 4.5h14.8L21 8.5" />
+    <path d="M3 8.5h18" />
+    <path d="M4.5 8.5V20h15V8.5" />
+    <path d="M9.5 20v-6.5h5V20" />
+  </svg>
+);
 import { useAfhaalWagen } from "@/hooks/useAfhaalWagen";
 import { euro, inclBtw, wagenTransport } from "./afhaal";
 
@@ -31,12 +42,28 @@ export function WijzeKeuze({
       <h2 id="wijzeTitel">Afhalen of leveren?</h2>
       <div className="wijze-opties" role="group" aria-labelledby="wijzeTitel">
         <button type="button" aria-pressed={wagen.wijze === "afhalen"} onClick={() => zet({ wijze: "afhalen" })}>
+          <span className="wijze-ico" aria-hidden="true">
+            <MagazijnIcoon />
+          </span>
           <b>Zelf afhalen</b>
-          <span>In Aartselaar, vlak bij de A12. Zonder transportkosten.</span>
+          <span className="wijze-sub">Boomsesteenweg 12, Aartselaar — vlak aan de afrit van de A12.</span>
+          <ul className="wijze-punten">
+            <li>Geen transportkosten</li>
+            <li>Ma–vr 08:00–17:00, parking voor de deur</li>
+            <li>Uitleg over plaatsing bij de afhaling</li>
+          </ul>
         </button>
         <button type="button" aria-pressed={wagen.wijze === "leveren"} onClick={() => zet({ wijze: "leveren" })}>
+          <span className="wijze-ico" aria-hidden="true">
+            <TruckIcon size={30} />
+          </span>
           <b>Laten leveren</b>
-          <span>Wij brengen en halen op. Transport volgens uw postcode.</span>
+          <span className="wijze-sub">Wij brengen de machines en halen ze na de huurperiode weer op.</span>
+          <ul className="wijze-punten">
+            <li>Transportprijs volgens uw postcode</li>
+            <li>Op de dag die u koos</li>
+            <li>Ophaling inbegrepen in dezelfde prijs</li>
+          </ul>
         </button>
       </div>
 

@@ -470,9 +470,17 @@ const AfhaalBoekingPage = () => {
                     <Link className="btn ghost" to={AFHAAL.wagen}>
                       ← Winkelwagen
                     </Link>
-                    <button className="btn" type="button" onClick={() => verder("gegevens")}>
-                      Verder naar uw gegevens →
-                    </button>
+                    {/*
+                      Zolang er niets gekozen is, staat er geen "Verder": er
+                      valt niets te bevestigen, en een knop die daar al
+                      klaarstaat suggereert dat de vraag overgeslagen mag
+                      worden.
+                    */}
+                    {wagen.wijze && (
+                      <button className="btn" type="button" onClick={() => verder("gegevens")}>
+                        Verder naar uw gegevens →
+                      </button>
+                    )}
                   </div>
                 </section>
               )}
