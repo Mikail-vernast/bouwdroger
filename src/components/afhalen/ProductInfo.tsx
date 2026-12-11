@@ -73,15 +73,15 @@ export function ProductInfo({
           </ul>
           <dl className="prijzen" aria-label={`Huurprijs, ${btwLabel.toLowerCase()}`}>
             <div>
-              <dt>Dag</dt>
-              <dd>{euro(prijs(product.day))}</dd>
-            </div>
-            <div>
-              <dt>Week</dt>
+              <dt>1 week</dt>
               <dd>{euro(prijs(pickupSummary([{ product, qty: 1 }], 7).net))}</dd>
             </div>
             <div>
-              <dt>Maand</dt>
+              <dt>2 weken</dt>
+              <dd>{euro(prijs(pickupSummary([{ product, qty: 1 }], 14).net))}</dd>
+            </div>
+            <div>
+              <dt>4 weken</dt>
               <dd>{euro(prijs(pickupSummary([{ product, qty: 1 }], 28).net))}</dd>
             </div>
           </dl>

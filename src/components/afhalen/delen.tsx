@@ -52,18 +52,18 @@ export function WagenIcoon({ size = 18 }: { size?: number }) {
  */
 export function WagenBalk({
   units,
-  perDag,
+  perWeek,
   btwLabel = "Inclusief btw",
 }: {
   units: number;
-  perDag: number;
+  perWeek: number;
   btwLabel?: string;
 }) {
   return (
     <div className={`bar${units > 0 ? " on" : ""}`} aria-hidden={units === 0}>
       <div>
         <b>
-          {units} toestel{units === 1 ? "" : "len"} · {euro(perDag)} / dag
+          {units} toestel{units === 1 ? "" : "len"} · {euro(perWeek)} / week
         </b>
         <small>{btwLabel}</small>
       </div>

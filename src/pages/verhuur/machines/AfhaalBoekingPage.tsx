@@ -13,6 +13,7 @@ import { SEO } from "@/data/seo";
 import {
   earliestPickupDate,
   langhuurKorting,
+  lijnPrijs,
   parseSelection,
   pickupSummary,
   pickupTotals,
@@ -697,7 +698,7 @@ const AfhaalBoekingPage = () => {
                   <span>
                     {line.qty}× {line.product.short}
                   </span>
-                  <b>{euro(line.product.day * line.qty * days)}</b>
+                  <b>{euro(lijnPrijs(line, days))}</b>
                 </div>
               ))}
               <div className="row">

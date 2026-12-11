@@ -45,6 +45,16 @@ export interface ToestelCopy {
   totaal: string;
   nietBeschikbaar: string;
   reserveer: string;
+  inWinkelwagen: string;
+  totaalExcl: string;
+  /** "+ € 17,64 btw (21%) · € 101,64 incl. btw" */
+  btwNote: (btw: string, pct: number, incl: string) => string;
+  volgeboekt: string;
+  beschikbaarVanaf: (datum: string) => string;
+  vergroten: string;
+  sluiten: string;
+  vorigeFoto: string;
+  volgendeFoto: string;
   noteVoor: string;
   perPakket: string;
   waarvoor: string;
@@ -151,6 +161,15 @@ export const COPY = {
     totaal: "Totaal",
     nietBeschikbaar: "Niet beschikbaar op deze datum",
     reserveer: "Reserveer voor afhaling,",
+    inWinkelwagen: "In winkelwagen",
+    totaalExcl: "Totaal excl. btw",
+    btwNote: (btw, pct, incl) => `+ ${btw} btw (${pct}%) · ${incl} incl. btw`,
+    volgeboekt: "Momenteel volgeboekt",
+    beschikbaarVanaf: (datum) => `Beschikbaar vanaf ${datum}`,
+    vergroten: "Foto vergroten",
+    sluiten: "Sluiten",
+    vorigeFoto: "Vorige foto",
+    volgendeFoto: "Volgende foto",
     noteVoor:
       "5% korting bij online betalen · lagere afhaalprijzen · liever geleverd én geïnstalleerd? Dat kan",
     perPakket: "per pakket",
@@ -265,6 +284,15 @@ export const COPY = {
     totaal: "Total",
     nietBeschikbaar: "Pas disponible à cette date",
     reserveer: "Réserver pour enlèvement,",
+    inWinkelwagen: "Ajouter au panier",
+    totaalExcl: "Total HTVA",
+    btwNote: (btw, pct, incl) => `+ ${btw} TVA (${pct}\u202f%) · ${incl} TVAC`,
+    volgeboekt: "Actuellement complet",
+    beschikbaarVanaf: (datum) => `Disponible à partir du ${datum}`,
+    vergroten: "Agrandir la photo",
+    sluiten: "Fermer",
+    vorigeFoto: "Photo précédente",
+    volgendeFoto: "Photo suivante",
     noteVoor:
       "5 % de réduction en payant en ligne · prix plus bas à l'enlèvement · vous préférez la livraison et l'installation ? C'est possible",
     perPakket: "par pack",
@@ -378,6 +406,15 @@ export const COPY = {
     totaal: "Total",
     nietBeschikbaar: "Not available on this date",
     reserveer: "Book for collection,",
+    inWinkelwagen: "Add to cart",
+    totaalExcl: "Total excl. VAT",
+    btwNote: (btw, pct, incl) => `+ ${btw} VAT (${pct}%) · ${incl} incl. VAT`,
+    volgeboekt: "Currently fully booked",
+    beschikbaarVanaf: (datum) => `Available from ${datum}`,
+    vergroten: "Enlarge photo",
+    sluiten: "Close",
+    vorigeFoto: "Previous photo",
+    volgendeFoto: "Next photo",
     noteVoor:
       "5% discount when paying online · lower collection prices · prefer delivery and installation? That's possible",
     perPakket: "as a package",

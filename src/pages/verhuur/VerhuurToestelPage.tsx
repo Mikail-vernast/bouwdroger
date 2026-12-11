@@ -1,15 +1,14 @@
-import { useEffect, useMemo, useState } from "react";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { Head } from "vite-react-ssg";
 import PageMeta from "@/components/PageMeta";
 import V3Header from "@/components/home-v3/V3Header";
 import V3Footer from "@/components/home-v3/V3Footer";
 import { ArrowRightIcon, CaretIcon, CheckIcon } from "@/components/verhuur/icons";
 import { PinIcon } from "@/components/home-v3/icons";
-import Datumkiezer from "@/components/Datumkiezer";
 import ToestelKaart from "@/components/ToestelKaart";
 import {
-  PRODUCT_ADDONS,
   PRODUCT_ORDER,
   productImageAlt,
   PRODUCTS,
@@ -18,15 +17,25 @@ import {
   type Product,
 } from "@/data/verhuur";
 import { productInTaal, scLabelInTaal, toestelChipsInTaal, toestelTitelEn, toestelTitelFr } from "@/data/verhuur.fr";
-import { PICKUP_BY_KEY, PICKUP_PERIODS, PICKUP_SLOTS } from "@/data/afhalen";
+import { PICKUP_BY_KEY, PICKUP_PERIODS } from "@/data/afhalen";
 import { toestelLabelIn } from "@/data/navigation";
 import { useCopy, useLokaalPad, useTaal, useToonBedrag } from "@/i18n/useTaal";
 import { NUMBER_LOCALE } from "@/i18n/taal";
 import { COPY } from "./VerhuurToestelPage.copy";
 import { MAPS_URL } from "@/lib/site";
-import { earliestPickupDate, langhuurKorting, longStayDiscount, serializeSelection } from "@/lib/afhalen";
+import {
+  earliestPickupDate,
+  langhuurKorting,
+  langhuurVoor,
+  parseSelection,
+  pickupSummary,
+  serializeSelection,
+  VAT_RATE,
+} from "@/lib/afhalen";
+import { useAfhaalWagen } from "@/hooks/useAfhaalWagen";
+import { AFHAAL } from "@/components/afhalen/afhaal";
 import { firstFreeDate, usePickupAvailability } from "@/hooks/usePickupAvailability";
-import { addDays, euroInt, isoDate } from "@/lib/verhuur";
+import { euroInt } from "@/lib/verhuur";
 import { toestelTitel } from "@/lib/toestelTitel";
 import { breadcrumbSchema, faqSchema, productSchema } from "@/lib/schema";
 import "@/styles/verhuur.css";
@@ -58,9 +67,18 @@ const PERIODS = PICKUP_PERIODS;
  */
 function useGeld(): (excl: number) => string {
   const toon = useToonBedrag();
+  const euro = useEuro();
+  return (excl: number) => euro(toon(excl).bedrag);
+}
+
+/**
+ * Een bedrag zoals het is, zonder de btw-voorkeur toe te passen. Het boekblok
+ * toont bewust excl. btw (met de btw klein eronder): vanaf de winkelwagen staat
+ * alles incl.
+ */
+function useEuro(): (bedrag: number) => string {
   const taal = useTaal();
-  return (excl: number) => {
-    const { bedrag } = toon(excl);
+  return (bedrag: number) => {
     if (taal === "nl") return euroInt(bedrag);
     const centen = Math.round(bedrag * 100) % 100 !== 0;
     // Engels zet het teken vóór het bedrag, met een decimale punt: `€29.50`.
@@ -144,9 +162,10 @@ const VerhuurToestelPage = () => {
     Math.max(1, Math.min(maxQty, parseInt(searchParams.get("units") || "1", 10) || 1))
   );
   const [days, setDays] = useState(7);
-  const [addons, setAddons] = useState<Record<string, boolean>>({});
   const [shot, setShot] = useState(0);
-  const [slot, setSlot] = useState(PICKUP_SLOTS[1]);
+  const { wagen, zet } = useAfhaalWagen();
+  const navigate = useNavigate();
+  const euro = useEuro();
   const [openFaq, setOpenFaq] = useState(0);
 
   /*
@@ -157,85 +176,84 @@ const VerhuurToestelPage = () => {
     opnieuw opbouwde.
 
     `minDate` is morgen en niet vandaag: wij zetten een toestel minstens 24 uur
-    op voorhand klaar. De datumkiezer liet vandaag toe, en wie om 16.50 u voor
-    dezelfde dag reserveerde stond tien minuten later voor een deur waar niets
-    klaarstond. `pickupDate` in `orderIntake.ts` weigert diezelfde datum
-    server-side — een `min` in de browser is geen controle.
+    op voorhand klaar; vanaf die dag kijkt de badge of het toestel vrij is.
+    `pickupDate` in `orderIntake.ts` weigert een vroegere datum server-side.
   */
-  const [startDate, setStartDate] = useState("");
   const [minDate, setMinDate] = useState("");
   useEffect(() => {
-    const min = earliestPickupDate();
-    setMinDate(min);
-    setStartDate((current) => (current && current >= min ? current : min));
+    setMinDate(earliestPickupDate());
   }, []);
+
+  /*
+    Kleine foto's op één rij met pijlen, en een vergrote weergave bij een klik
+    op de hoofdfoto. Houd de gekozen foto in beeld in de rij: zelf
+    `scrollLeft` zetten en geen `scrollIntoView`, want dat laatste schuift ook
+    de pagina verticaal mee.
+  */
+  const stripRef = useRef<HTMLDivElement>(null);
+  const [groot, setGroot] = useState(false);
+  const vorige = () => setShot((i) => (i - 1 + shots.length) % shots.length);
+  const volgende = () => setShot((i) => (i + 1) % shots.length);
+  useEffect(() => {
+    const rij = stripRef.current;
+    const knop = rij?.children[shot] as HTMLElement | undefined;
+    if (!rij || !knop) return;
+    const links = knop.offsetLeft - rij.offsetLeft;
+    if (links < rij.scrollLeft) rij.scrollTo({ left: links, behavior: "smooth" });
+    else if (links + knop.offsetWidth > rij.scrollLeft + rij.clientWidth)
+      rij.scrollTo({ left: links + knop.offsetWidth - rij.clientWidth, behavior: "smooth" });
+  }, [shot]);
+  useEffect(() => {
+    if (!groot) return;
+    const toets = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setGroot(false);
+      else if (e.key === "ArrowLeft") setShot((i) => (i - 1 + shots.length) % shots.length);
+      else if (e.key === "ArrowRight") setShot((i) => (i + 1) % shots.length);
+    };
+    const vorigOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", toets);
+    return () => {
+      document.body.style.overflow = vorigOverflow;
+      window.removeEventListener("keydown", toets);
+    };
+  }, [groot, shots.length]);
 
   // Een ander toestel is een andere pagina: herstart de boekmodule.
   useEffect(() => {
-    setAddons({});
     setShot(0);
+    setGroot(false);
     setOpenFaq(0);
   }, [key]);
 
-  const addonKeys = PRODUCT_ADDONS[key] || [];
-  const base = prod.day * qty * days;
-
-  const chosenAddons = addonKeys.filter((k) => addons[k]);
-  const addTotal = chosenAddons.reduce((s, k) => s + PRODUCTS[k].day * days, 0);
   /*
-    Vanaf vier weken zakt de huurprijs met 10%. Hetzelfde `longStayDiscount`
-    dat `pickupSummary` gebruikt, zodat het bedrag op deze knop gelijk is aan
-    wat de afhaalpagina toont en aan wat `api/afhaal-checkout.ts` server-side
-    opnieuw uitrekent. De 5% voor online betalen komt daar op de afhaalpagina
-    nog bovenop; die keuze staat hier nog niet.
+    Alleen toestel, aantal en periode: afhaalpunt, startdatum, afhaalmoment en
+    toebehoren vraagt de winkelwagen en de boeking. Het bedrag komt uit
+    hetzelfde `pickupSummary` als de winkelwagen en `api/afhaal-checkout.ts`,
+    met de weekprijzen uit `data/afhalen.ts`.
   */
-  const longStay = longStayDiscount(base + addTotal, days);
-  const total = base + addTotal - longStay;
-
-  /*
-    Wat de bezoeker hier instelt, gaat mee naar de afhaal-checkout. Zonder deze
-    parameters landde hij daar met een leeg formulier en moest hij toestel,
-    aantal, periode en afhaalmoment opnieuw kiezen — terwijl hij dat net had
-    gedaan. De pagina aan de andere kant leest ze met `parseSelection`.
-  */
-  const selection = serializeSelection({
-    [key]: qty,
-    ...Object.fromEntries(chosenAddons.map((k) => [k, 1])),
-  });
+  const selection = serializeSelection({ [key]: qty });
+  const lijnen = parseSelection(selection);
+  const som = pickupSummary(lijnen, days);
 
   const pickupQuery = new URLSearchParams({
     d: selection,
     days: String(days),
-    date: startDate,
-    slot,
   }).toString();
 
   /*
-    Van sommige toestellen hebben we er één. Zonder deze controle stelde de
-    pagina "Direct beschikbaar" en een startdatum voor die al verhuurd was, en
-    liep de bezoeker pas bij het afrekenen tegen een weigering aan.
+    Van sommige toestellen hebben we er één. Zonder startdatum op deze pagina
+    zegt de badge vanaf wanneer het toestel vrij is; de harde controle zit in
+    `api/afhaal-checkout.ts` en geeft een 409.
   */
   const { blocked, loading: checkingDates, horizonDays } = usePickupAvailability(selection, days);
-  const dateBlocked = blocked.includes(startDate);
-  const suggestion = dateBlocked ? firstFreeDate(startDate, blocked, horizonDays) : null;
-
-  /*
-    Van wanneer tot wanneer. Alle periodes zijn veelvouden van zeven dagen, dus
-    de terugbrengdag valt op dezelfde weekdag als de afhaaldag en nooit in het
-    weekend, wanneer het magazijn dicht is.
-  */
-  const terug = useMemo(() => {
-    const start = startDate ? new Date(`${startDate}T00:00:00`) : null;
-    if (!start || Number.isNaN(start.getTime())) return null;
-    return { start, eind: addDays(start, days) };
-  }, [startDate, days]);
+  const eersteVrij = minDate && !checkingDates ? firstFreeDate(minDate, blocked, horizonDays) : minDate;
+  const volgeboekt = !!minDate && !checkingDates && eersteVrij === null;
+  const later = !!eersteVrij && !!minDate && eersteVrij > minDate;
 
   const cross = PRODUCT_ORDER.filter((k) => k !== key);
   const periodeLabel = (dagen: number) =>
     t.periode(dagen, PERIODS.find(([v]) => v === dagen)?.[1] ?? String(dagen));
-  const langeDatum = (iso: string) =>
-    new Date(`${iso}T00:00:00`).toLocaleDateString(NUMBER_LOCALE[taal], { day: "numeric", month: "long" });
-  const [retourVoor, retourMidden, retourNa] = t.retour(days);
   const vol = searchParams.get("vol");
   const sc = searchParams.get("sc");
 
@@ -292,21 +310,87 @@ const VerhuurToestelPage = () => {
                 <Head>
                   <link rel="preload" href="/vernast/bg-red-wide-2.webp" as="image" type="image/webp" fetchPriority="high" />
                 </Head>
-                <img src={shots[shot]?.src} alt={shots[shot]?.alt ?? ""} fetchPriority="high" decoding="async" />
+                <button type="button" className="gzoom" onClick={() => setGroot(true)} aria-label={t.vergroten}>
+                  <img src={shots[shot]?.src} alt={shots[shot]?.alt ?? ""} fetchPriority="high" decoding="async" />
+                </button>
               </div>
-              {shots.length > 1 && (
-                <div className="thumbs">
-                  {shots.map((s, i) => (
-                    <button
-                      key={s.src}
-                      type="button"
-                      className={i === shot ? "on" : undefined}
-                      onClick={() => setShot(i)}
-                      aria-label={t.afbeelding(i + 1)}
-                    >
-                      <img src={s.src} alt={s.alt} loading="lazy" decoding="async" />
+              {/*
+                Vergrote weergave via een portal naar `body`: een `position:
+                fixed` binnen een ouder met een transform of filter blijft in
+                die ouder vastzitten.
+              */}
+              {groot &&
+                createPortal(
+                  <div
+                    className="glight"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label={naam}
+                    onClick={() => setGroot(false)}
+                  >
+                    <button type="button" className="gl-x" aria-label={t.sluiten} autoFocus>
+                      ×
                     </button>
-                  ))}
+                    {shots.length > 1 && (
+                      <button
+                        type="button"
+                        className="gl-pijl l"
+                        aria-label={t.vorigeFoto}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          vorige();
+                        }}
+                      >
+                        <CaretIcon size={22} />
+                      </button>
+                    )}
+                    <img src={shots[shot]?.src} alt={shots[shot]?.alt ?? ""} onClick={(e) => e.stopPropagation()} />
+                    {shots.length > 1 && (
+                      <button
+                        type="button"
+                        className="gl-pijl r"
+                        aria-label={t.volgendeFoto}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          volgende();
+                        }}
+                      >
+                        <CaretIcon size={22} />
+                      </button>
+                    )}
+                    <div className="gl-n" aria-live="polite">
+                      {shot + 1} / {shots.length}
+                    </div>
+                  </div>,
+                  document.body,
+                )}
+              {/*
+                Kleine foto's op één rij met pijlen. Het raster van vier per rij
+                liep bij negen foto's uit tot drie rijen grote tegels onder de
+                hoofdfoto en duwde de rest van de pagina naar beneden.
+              */}
+              {shots.length > 1 && (
+                <div className="gstrip">
+                  <button type="button" className="gpijl l" aria-label={t.vorigeFoto} onClick={vorige}>
+                    <CaretIcon size={16} />
+                  </button>
+                  <div className="gstrip-rij" ref={stripRef}>
+                    {shots.map((s, i) => (
+                      <button
+                        key={s.src}
+                        type="button"
+                        className={i === shot ? "on" : undefined}
+                        onClick={() => setShot(i)}
+                        aria-label={t.afbeelding(i + 1)}
+                        aria-pressed={i === shot}
+                      >
+                        <img src={s.src} alt={s.alt} loading="lazy" decoding="async" />
+                      </button>
+                    ))}
+                  </div>
+                  <button type="button" className="gpijl r" aria-label={t.volgendeFoto} onClick={volgende}>
+                    <CaretIcon size={16} />
+                  </button>
                 </div>
               )}
             </div>
@@ -367,53 +451,30 @@ const VerhuurToestelPage = () => {
                 <div className="bh">
                   <span className="bt">{t.afhaalreservatie}</span>
                   {/*
-                    Antwoordt de controle niet, dan staat er "Beschikbaar" en
-                    niet "Beschikbaarheid onbekend". Dat laatste stond er bij
-                    elke storing van het portaal, en bij een bezoeker die nog
-                    niets gekozen heeft stáát er ook geen selectie om na te
-                    kijken — de badge zei dan iets verontrustends over een
-                    toestel dat gewoon in het rek staat. De harde controle zit
-                    in `api/afhaal-checkout.ts` en geeft een 409; alleen een
-                    datum die écht bezet blijkt, houdt de knop hier tegen.
+                    Antwoordt de controle niet, dan staat er "Beschikbaar": de
+                    harde controle zit in `api/afhaal-checkout.ts`. Zonder
+                    startdatum op deze pagina zegt de badge vanaf wanneer het
+                    toestel vrij is.
                   */}
-                  <span className={`stock${dateBlocked ? " op" : ""}`}>
+                  <span className={`stock${volgeboekt || later ? " op" : ""}`}>
                     <span className="d" />{" "}
                     {checkingDates
                       ? t.nakijken
-                      : dateBlocked
-                        ? t.bezet
-                        : t.beschikbaar}
+                      : volgeboekt
+                        ? t.volgeboekt
+                        : later && eersteVrij
+                          ? t.beschikbaarVanaf(kortDatum(new Date(`${eersteVrij}T00:00:00`)))
+                          : t.beschikbaar}
                   </span>
                 </div>
                 <div className="bb">
-                  <div className="pickupline">
-                    <PinIcon size={15} />
-                    <span>
-                      {t.afhaalpunt}
-                      <small>{t.afhaalpuntSub}</small>
-                    </span>
-                  </div>
+                  {/*
+                    Alleen huurperiode en aantal. Afhaalpunt, startdatum,
+                    afhaalmoment en toebehoren vraagt de winkelwagen en de
+                    boeking; hier stonden ze alle vier boven de prijs en moest de
+                    bezoeker ze daarna toch opnieuw bevestigen.
+                  */}
                   <div className="brow">
-                    <div className="fld">
-                      <label htmlFor="startDate">{t.startdatum}</label>
-                      {/*
-                        Geen `<input type="date">` meer: die opent de kalender
-                        van de browser, en daarin is niet te zien dat het
-                        magazijn in het weekend dicht is of dat een dag volzit.
-                        Zie `components/Datumkiezer.tsx`.
-                      */}
-                      <Datumkiezer
-                        id="startDate"
-                        value={startDate}
-                        min={minDate}
-                        blocked={blocked}
-                        rangeDays={days}
-                        rangeLabel={periodeLabel(days)}
-                        invalid={dateBlocked}
-                        describedBy={dateBlocked ? "dateWarn" : undefined}
-                        onChange={setStartDate}
-                      />
-                    </div>
                     <div className="fld">
                       <label htmlFor="period">{t.huurperiode}</label>
                       <select
@@ -422,13 +483,12 @@ const VerhuurToestelPage = () => {
                         onChange={(e) => setDays(Number(e.target.value))}
                       >
                         {/*
-                          De korting staat in de keuzelijst zelf en niet alleen
-                          onderaan bij het totaal: dit is het moment waarop de
-                          bezoeker de periode kiest, en een voordeel dat hij pas
-                          ziet nadat hij gekozen heeft, stuurt zijn keuze niet.
+                          Een eventuele korting staat in de keuzelijst zelf: dit
+                          is het moment waarop de bezoeker de periode kiest. Met
+                          weekprijzen zit de daling al in het bedrag.
                         */}
                         {PERIODS.map(([v]) => {
-                          const pct = Math.round(langhuurKorting(v) * 100);
+                          const pct = Math.round(langhuurVoor(lijnen, v) * 100);
                           return (
                             <option key={v} value={v}>
                               {periodeLabel(v)}
@@ -438,24 +498,6 @@ const VerhuurToestelPage = () => {
                         })}
                       </select>
                     </div>
-                  </div>
-
-                  {/*
-                    De terugbrengdatum staat hier en niet alleen in de kalender:
-                    wie de periode wisselt heeft die kalender meestal dicht, en
-                    moest "1 week" dan zelf omrekenen naar een dag.
-                  */}
-                  {terug && (
-                    <p className="retour">
-                      {retourVoor}
-                      <b>{kortDatum(terug.start)}</b>
-                      {retourMidden}
-                      <b>{kortDatum(terug.eind)}</b>
-                      {retourNa}
-                    </p>
-                  )}
-
-                  <div className="brow">
                     <div className="fld">
                       <label htmlFor="qtyIn">{t.aantal}</label>
                       <div className="qty">
@@ -477,115 +519,52 @@ const VerhuurToestelPage = () => {
                         </button>
                       </div>
                     </div>
-                    <div className="fld">
-                      <label htmlFor="slot">{t.afhaalmoment}</label>
-                      <select id="slot" value={slot} onChange={(e) => setSlot(e.target.value)}>
-                        {PICKUP_SLOTS.map((option) => (
-                          <option key={option}>{option}</option>
-                        ))}
-                      </select>
-                    </div>
                   </div>
 
-                  {dateBlocked && (
-                    <div className="datewarn" id="dateWarn" role="status">
-                      <b>{t.datumBezet(langeDatum(startDate), qty > 1)}</b>
-                      {suggestion ? (
-                        <>
-                          {" "}
-                          {t.eerstVrij}{" "}
-                          <button type="button" onClick={() => setStartDate(suggestion)}>
-                            {langeDatum(suggestion)}
-                          </button>
-                          .
-                        </>
-                      ) : (
-                        t.nietsVrij
-                      )}
-                    </div>
-                  )}
-
-                  {addonKeys.length > 0 && (
-                    <div className="addons">
-                      <div className="al">{t.aanbevolen}</div>
-                      <div>
-                        {addonKeys.map((k) => {
-                          const a = productInTaal(k, taal);
-                          return (
-                            <label className={`addon${addons[k] ? " on" : ""}`} key={k}>
-                              <input
-                                type="checkbox"
-                                checked={!!addons[k]}
-                                onChange={(e) =>
-                                  setAddons((p) => ({ ...p, [k]: e.target.checked }))
-                                }
-                              />
-                              <img src={a.img[0]} alt={productImageAlt(a, 0)} loading="lazy" decoding="async" />
-                              <span className="at">
-                                {a.short}
-                                <small>{a.type}</small>
-                              </span>
-                              <span className="ap">
-                                {geld(a.day)}
-                                {t.perDag}
-                              </span>
-                            </label>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
-
+                  {/*
+                    Hier excl. btw, met de btw klein eronder zodat het bedrag in
+                    de winkelwagen geen verrassing is; vanaf de winkelwagen
+                    staat alles incl. btw.
+                  */}
                   <div className="total">
                     <div className="tline">
                       <span>
-                        {prod.short} × {qty} × {days} {t.dagen}
+                        {prod.short} × {qty} · {periodeLabel(days)}
                       </span>
-                      <span>{geld(base)}</span>
+                      <span>{euro(som.listNet)}</span>
                     </div>
-                    {addTotal > 0 && (
-                      <div className="tline" style={{ display: "flex" }}>
-                        <span>
-                          {chosenAddons.map((k) => PRODUCTS[k].short).join(" + ")} × {days} {t.dagen}
-                        </span>
-                        <span>{geld(addTotal)}</span>
-                      </div>
-                    )}
-                    {longStay > 0 && (
+                    {som.longStay > 0 && (
                       <div className="tline">
                         <span>{t.langhuur(Math.round(langhuurKorting(days) * 100))}</span>
-                        <span className="disc">− {geld(longStay)}</span>
+                        <span className="disc">− {euro(som.longStay)}</span>
                       </div>
                     )}
-                    <div className="tline">
-                      <span>{t.afhalenGratis}</span>
-                      <span className="disc">{t.gratis}</span>
-                    </div>
                     <div className="tline big">
-                      <span className="tl-lab">
-                        {t.totaal} {btw}
-                      </span>
-                      <span className="tl-val">{geld(total)}</span>
+                      <span className="tl-lab">{t.totaalExcl}</span>
+                      <span className="tl-val">{euro(som.net)}</span>
                     </div>
+                    <p className="btwnote">{t.btwNote(euro(som.vat), Math.round(VAT_RATE * 100), euro(som.gross))}</p>
                   </div>
                 </div>
                 <div className="bf">
                   {/*
-                    Een bezette datum stopt hier, niet pas op de afhaalpagina: die
-                    zou dezelfde datum overnemen en pas bij het afrekenen weigeren.
-                    Faalt de controle zelf, dan blijft de knop gewoon werken — de
-                    server kijkt het daar hoe dan ook opnieuw na.
+                    Alles loopt via de winkelwagen. Een echte link (ook zonder
+                    JavaScript bruikbaar via `?d=…` op de shop); met JavaScript
+                    zet hij het toestel meteen in de wagen. Groen zoals de
+                    afrekenknoppen, en zonder bedrag: dat staat er net boven.
                   */}
-                  {dateBlocked ? (
-                    <button className="btn btn-red" type="button" disabled>
-                      {t.nietBeschikbaar}
-                    </button>
-                  ) : (
-                    <Link className="btn btn-red" to={lp(`/verhuur/machines?${pickupQuery}`)}>
-                      {t.reserveer} {geld(total)}
-                      <ArrowRightIcon strokeWidth={2.4} />
-                    </Link>
-                  )}
+                  <Link
+                    className="btn btn-wagen"
+                    to={lp(`${AFHAAL.shop}?${pickupQuery}`)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      zet({ qty: { ...wagen.qty, [key]: qty }, days });
+                      navigate(lp(AFHAAL.wagen));
+                    }}
+                  >
+                    {t.inWinkelwagen}
+                    <ArrowRightIcon strokeWidth={2.4} />
+                  </Link>
                   <div className="note">
                     {t.noteVoor}{" "}
                     <Link to={lp("/verhuur/simulator")} style={{ color: "var(--red)", fontWeight: 700 }}>

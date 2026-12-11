@@ -11,6 +11,7 @@
  * Onbekende sleutels vallen overal stil weg.
  */
 import {
+  AFHAAL_WEEKPRIJZEN,
   LANGHUUR_STAFFEL,
   MAX_PER_PRODUCT,
   PICKUP_BY_KEY,
@@ -162,9 +163,70 @@ export function longStayDiscount(net: number, days: number): number {
   return round(net * langhuurKorting(days));
 }
 
+/** Heeft dit toestel een vaste weekprijs bij afhalen? */
+export function heeftWeekprijs(key: string): boolean {
+  return key in AFHAAL_WEEKPRIJZEN;
+}
+
+/** De prijs voor een aantal volle weken; boven vier komt er per week een kwart van vier bij. */
+function volleWeken(tabel: readonly number[], weken: number): number {
+  if (weken <= tabel.length) return tabel[weken - 1];
+  const vier = tabel[tabel.length - 1];
+  return round(vier + (weken - tabel.length) * (vier / tabel.length));
+}
+
+/**
+ * De huurprijs van één toestel voor een aantal dagen, excl. btw, of `null`
+ * zonder weekprijs.
+ *
+ * Volle weken aan de weekprijs; losse dagen daarna aan het dagtarief van de
+ * week waarin ze vallen. 15 dagen Boost = 2 weken (€ 154) + 1 dag aan het
+ * tarief van 3 weken (€ 210 / 21 = € 10) = € 164. Nooit meer dan de volgende
+ * volle week: 20 dagen zou anders € 214 kosten, duurder dan 3 weken (€ 210).
+ * Minder dan een week verhuren we niet: dat kost een week.
+ */
+export function weekprijs(key: string, days: number): number | null {
+  const tabel = AFHAAL_WEEKPRIJZEN[key];
+  if (!tabel) return null;
+  const dagen = Math.max(7, Math.round(days));
+  const weken = Math.floor(dagen / 7);
+  const rest = dagen - weken * 7;
+  if (rest === 0) return volleWeken(tabel, weken);
+  const volgende = volleWeken(tabel, weken + 1);
+  const dagtarief = volgende / ((weken + 1) * 7);
+  return round(Math.min(volleWeken(tabel, weken) + rest * dagtarief, volgende));
+}
+
+/**
+ * Wat één regel kost vóór de langhuurkorting, excl. btw. Met weekprijs is dat
+ * meteen het eindbedrag; zonder valt de staffel er in `pickupSummary` nog af.
+ */
+export function lijnPrijs(line: PickupLine, days: number): number {
+  const vast = weekprijs(line.product.key, days);
+  return round((vast ?? line.product.day * days) * line.qty);
+}
+
+/**
+ * Langhuurkorting in procenten voor wat er in de wagen ligt: nul als alles een
+ * weekprijs heeft. Anders stond "−10%" bij vier weken terwijl er op die
+ * toestellen niets meer van afging.
+ */
+export function langhuurVoor(lines: PickupLine[], days: number): number {
+  return lines.some((l) => !heeftWeekprijs(l.product.key)) ? langhuurKorting(days) : 0;
+}
+
+/** De weekprijs van één toestel, excl. btw: wat de shop als prijs toont. */
+export function prijsPerWeek(product: PickupProduct): number {
+  return lijnPrijs({ product, qty: 1 }, 7);
+}
+
 export function pickupSummary(lines: PickupLine[], days: number): PickupSummary {
-  const listNet = round(lines.reduce((sum, l) => sum + l.product.day * l.qty * days, 0));
-  const longStay = longStayDiscount(listNet, days);
+  const listNet = round(lines.reduce((sum, l) => sum + lijnPrijs(l, days), 0));
+  // De staffel alleen op toestellen zonder weekprijs: die zit al in de weekprijs.
+  const dagNet = round(
+    lines.filter((l) => !heeftWeekprijs(l.product.key)).reduce((sum, l) => sum + lijnPrijs(l, days), 0),
+  );
+  const longStay = longStayDiscount(dagNet, days);
   const net = round(listNet - longStay);
   const vat = round(net * VAT_RATE);
   return {
