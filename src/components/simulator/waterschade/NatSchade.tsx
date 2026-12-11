@@ -312,8 +312,9 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, w
     for (let c = 0; c < kaart.afstand.length; c++) if (Number.isFinite(kaart.afstand[c])) d.push(kaart.afstand[c]);
     // Several wet rooms: the visitor counted them, so all of them get wet (a converted attic with
     // 3 wet rooms showed 2: the m² ran out in the hall before the storage room, Brent 01-12-2026).
-    const geteld = kamers.filter((k) => k.soort !== "circulatie").length;
-    if (!m2 || geteld > 1 || d.length * opp <= m2 * 1.5) return kaart.verst + 1.2;
+    // The landing counts too: the visitor counts it as a room on a converted attic, and two wet
+    // rooms (bedroom + landing) left the landing dry once the bedroom used up the m² (Brent 11-12-2026).
+    if (!m2 || kamers.length > 1 || d.length * opp <= m2 * 1.5) return kaart.verst + 1.2;
     d.sort((a, b) => a - b);
     return d[Math.min(d.length - 1, Math.round(m2 / opp))] + 0.3;
   }, [kaart, m2, kamers]);
