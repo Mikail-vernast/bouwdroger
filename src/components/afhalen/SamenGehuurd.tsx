@@ -1,5 +1,5 @@
 import { PICKUP_PRODUCTS, type PickupProduct } from "@/data/afhalen";
-import type { PickupLine } from "@/lib/afhalen";
+import { prijsPerWeek, type PickupLine } from "@/lib/afhalen";
 import { euro, inclBtw } from "./afhaal";
 
 /**
@@ -55,7 +55,7 @@ export default function SamenGehuurd({
             <b>{p.name}</b>
             <div className="ft">
               <small>
-                <strong>{euro(inclBtw(p.day))}</strong> / dag
+                <strong>{euro(inclBtw(prijsPerWeek(p)))}</strong> / week
               </small>
               <button type="button" className="btn add" onClick={() => onAdd(p.key)} aria-label={`${p.name} toevoegen`}>
                 +

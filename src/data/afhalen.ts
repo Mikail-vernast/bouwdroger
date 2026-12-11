@@ -214,6 +214,32 @@ export const LANGHUUR_STAFFEL: [dagen: number, fractie: number][] = [
   [56, 0.15],
 ];
 
+/**
+ * Weekprijzen voor afhalen, excl. btw, per toestel en per stuk: 1, 2, 3 en 4
+ * weken. Wie langer huurt, betaalt per extra week een kwart van de prijs
+ * voor vier weken (zie `weekprijs` in `lib/afhalen.ts`).
+ *
+ * Een weekprijs vervangt dagprijs × dagen én de langhuurstaffel: de daling
+ * per week zit al in de bedragen (Boost 12 → 11 → 10 → 9 euro per dag).
+ * Een toestel dat hier niet staat (een nieuw toestel uit het portaal)
+ * rekent zoals voorheen met zijn dagprijs en de staffel hierboven.
+ *
+ * Staat bewust hier en niet in het portaal, omdat het portaal per toestel nog
+ * alleen een dagprijs kent. Zodra het weekprijzen publiceert, hoort deze
+ * tabel uit `tarieven.ts` te komen in plaats van hier.
+ */
+export const AFHAAL_WEEKPRIJZEN: Record<string, readonly [number, number, number, number]> = {
+  ttk170: [84, 154, 210, 252],
+  ttk350: [105, 196, 273, 336],
+  ttk650: [133, 252, 357, 448],
+  revolution: [196, 378, 546, 700],
+  ttv4500: [42, 70, 94.5, 112],
+  radiaal2250: [49, 84, 115.5, 140],
+  // In de prijslijst "elektrische kachel 3,30 kW" en "2,50 kW".
+  teddh30: [42, 70, 94.5, 112],
+  teddh20: [35, 56, 73.5, 84],
+};
+
 /** De eerste trede: vanaf hier staat er überhaupt korting op. */
 export const LONG_STAY_DAYS = LANGHUUR_STAFFEL[0][0];
 

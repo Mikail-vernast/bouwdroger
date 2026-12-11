@@ -11,7 +11,7 @@ import SpecChips from "@/components/SpecChips";
 import { toestelPad } from "@/data/verhuur";
 import { PICKUP_GROUPS, PICKUP_PRODUCTS } from "@/data/afhalen";
 import { SEO } from "@/data/seo";
-import { normalizeDays, normalizeSlot, parseSelection, pickupSummary } from "@/lib/afhalen";
+import { normalizeDays, normalizeSlot, parseSelection, pickupSummary, prijsPerWeek } from "@/lib/afhalen";
 import { ONLINE_DISCOUNT } from "@/lib/booking";
 import { breadcrumbSchema, offerCatalogSchema } from "@/lib/schema";
 import { useAfhaalWagen, wagenSelectie } from "@/hooks/useAfhaalWagen";
@@ -110,10 +110,9 @@ const VerhuurAfhalenPage = () => {
   const excl = klant === "bedrijf";
   const prijs = (net: number) => (excl ? net : inclBtw(net));
   const btwLabel = excl ? "Exclusief btw" : "Inclusief btw";
-  const perDag = useMemo(
-    () => summary.lines.reduce((sum, l) => sum + l.product.day * l.qty, 0),
-    [summary.lines],
-  );
+  // Per week en niet per dag: de kortste huur is een week, en de weekprijzen
+  // zijn geen veelvoud van een dagprijs.
+  const perWeek = useMemo(() => pickupSummary(summary.lines, 7).net, [summary.lines]);
 
   const zichtbaar = cat === ALLES ? PICKUP_PRODUCTS : PICKUP_PRODUCTS.filter((p) => p.group === cat);
 
@@ -128,7 +127,7 @@ const VerhuurAfhalenPage = () => {
               name: product.name,
               description: product.sub,
               path: "/verhuur/machines",
-              pricePerDay: product.day,
+              pricePerWeek: prijsPerWeek(product),
             })),
           ),
           breadcrumbSchema([
@@ -200,12 +199,12 @@ const VerhuurAfhalenPage = () => {
                     {/* Drie specificaties, niet twee: de vierde ("reservoir",
                         "pompklaar") is geen cijfer om op te vergelijken. */}
                     <SpecChips eco={product.eco} chips={product.specs.slice(0, 3)} />
-                    {/* Enkel de dagprijs: wat een vergelijker zoekt. Week en
-                        maand staan in de productinfo (`ProductInfo`). */}
+                    {/* De weekprijs: de kortste huur is een week. Twee en vier
+                        weken staan in de productinfo (`ProductInfo`). */}
                     <p className="dagprijs">
-                      <b>{euro(prijs(product.day))}</b>
+                      <b>{euro(prijs(prijsPerWeek(product)))}</b>
                       <span>
-                        /dag · {excl ? "excl." : "incl."} btw
+                        /week · {excl ? "excl." : "incl."} btw
                       </span>
                     </p>
                     <div className="ft">
@@ -270,7 +269,7 @@ const VerhuurAfhalenPage = () => {
                       <img src={line.product.image} alt="" loading="lazy" />
                       <span>
                         <b>{line.product.short}</b>
-                        <small>{euro(prijs(line.product.day))} / dag</small>
+                        <small>{euro(prijs(prijsPerWeek(line.product)))} / week</small>
                       </span>
                       <span>{line.qty}×</span>
                     </li>
@@ -281,7 +280,7 @@ const VerhuurAfhalenPage = () => {
                     {summary.units} toestel{summary.units === 1 ? "" : "len"}
                     <small>{btwLabel}</small>
                   </span>
-                  <b>{euro(prijs(perDag))} / dag</b>
+                  <b>{euro(prijs(perWeek))} / week</b>
                 </div>
               </>
             )}
@@ -314,7 +313,7 @@ const VerhuurAfhalenPage = () => {
           ) : null;
         })()}
 
-      <WagenBalk units={summary.units} perDag={prijs(perDag)} btwLabel={btwLabel} />
+      <WagenBalk units={summary.units} perWeek={prijs(perWeek)} btwLabel={btwLabel} />
       <V3Footer />
     </div>
   );
