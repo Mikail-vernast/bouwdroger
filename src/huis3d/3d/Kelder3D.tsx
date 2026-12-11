@@ -382,13 +382,15 @@ export default function Kelder3D({ w, l, hoek, trappen, straat, maat }: Props) {
   const [grondTex, betonTex, steenTex] = useLoader(TextureLoader, [KELDER_TEXTUUR.grond, KELDER_TEXTUUR.beton, TEXTUUR.baksteen]);
   const mats = useMemo(() => {
     const grond = tegel(grondTex, 1, 3.4), beton = tegel(betonTex, 1, 1), steen = tegel(steenTex, 16 * 0.202, 32 * 0.062);
-    const aarde = tegel(grondTex, 1.6, 1.6), tegels = tegel(betonTex, 0.4, 0.4);
+    // The soil texture is a section through its layers (for the cut faces): seen from above it
+    // reads as stripes. The top of the soil takes the concrete's fine speckle, in earth colours.
+    const aarde = tegel(betonTex, 1.4, 1.4), tegels = tegel(betonTex, 0.4, 0.4);
     const s = (color: string, o: Partial<MeshStandardMaterial> = {}) => Object.assign(new MeshStandardMaterial({ color, roughness: 0.9 }), o);
     return new Map<string, MeshStandardMaterial>([
       ["grond", s("#ffffff", { map: grond, roughness: 0.97 })],
       ["gras", s("#6a8a43", { roughness: 0.95, transparent: true })],
       // Bare soil where the house stands beyond a smaller cellar: inside the pit, so it stays.
-      ["aarde", s("#b8a890", { map: aarde, roughness: 1 })],
+      ["aarde", s("#8f7356", { map: aarde, roughness: 1 })],
       ["tegel", s("#cdc3b4", { map: tegels, roughness: 0.5 })],
       ["beton", s("#d2cfc8", { map: beton })],
       ["vloer", s("#bdb9b1", { map: beton, roughness: 0.85 })],
