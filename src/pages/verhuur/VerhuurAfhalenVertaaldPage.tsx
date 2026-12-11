@@ -22,6 +22,9 @@ import { AFHAAL_COPY, afhaalProductInTaal, groepInTaal, periodeInTaal } from "./
 import {
   earliestPickupDate,
   langhuurKorting,
+  langhuurVoor,
+  lijnPrijs,
+  prijsPerWeek,
   normalizeDays,
   normalizeSlot,
   parseSelection,
@@ -525,7 +528,7 @@ const VerhuurAfhalenVertaaldPage = () => {
               name: product.name,
               description: product.sub,
               path: lp("/verhuur/machines"),
-              pricePerDay: product.day,
+              pricePerWeek: prijsPerWeek(product),
             }))
           ),
           breadcrumbSchema([
@@ -626,7 +629,7 @@ const VerhuurAfhalenVertaaldPage = () => {
                           </span>
                           <span className="pr">
                             <span className="px">
-                              {euro(product.day)} <i>{t.perDag}</i>
+                              {euro(prijsPerWeek(product))} <i>{t.perWeek}</i>
                             </span>
                             {/*
                               Staat het laatste exemplaar in onderhoud, dan is
@@ -687,7 +690,7 @@ const VerhuurAfhalenVertaaldPage = () => {
                     dat hij pas in het overzicht ziet stuurt die keuze niet.
                   */}
                   {PICKUP_PERIODS.map(([value, label]) => {
-                    const pct = Math.round(langhuurKorting(value) * 100);
+                    const pct = Math.round(langhuurVoor(summary.lines, value) * 100);
                     return (
                       <option key={value} value={value}>
                         {periodeInTaal(value, label, taal)}
@@ -1036,7 +1039,7 @@ const VerhuurAfhalenVertaaldPage = () => {
                 <span>
                   {line.qty}× {line.product.short} · {days} {t.dagAfkorting}
                 </span>
-                <b>{euro(line.product.day * line.qty * days)}</b>
+                <b>{euro(lijnPrijs(line, days))}</b>
               </div>
             ))}
             {returnDate && (

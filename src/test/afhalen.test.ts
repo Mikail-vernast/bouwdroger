@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 import {
+  AFHAAL_WEEKPRIJZEN,
   LANGHUUR_STAFFEL,
   LONG_STAY_DAYS,
   PICKUP_BY_KEY,
@@ -10,6 +11,7 @@ import {
   earliestPickupDate,
   isPickupDay,
   langhuurKorting,
+  langhuurVoor,
   normalizeDays,
   normalizePickupPayment,
   parseSelection,
@@ -19,6 +21,7 @@ import {
   pickupSummary,
   pickupTotals,
   serializeSelection,
+  weekprijs,
 } from "@/lib/afhalen";
 import { DEPOSIT_GROSS, ONLINE_DISCOUNT, VAT_RATE } from "@/lib/booking";
 import { afhaalOrder } from "@/lib/orderIntake";
@@ -58,8 +61,11 @@ describe("huurperiodes", () => {
 });
 
 describe("langhuurkorting vanaf vier weken", () => {
-  const lijn = parseSelection("ttk170:1");
-  const dag = PICKUP_BY_KEY.ttk170.day;
+  // De staffel geldt alleen nog voor een toestel zonder weekprijs: een nieuw
+  // toestel dat het portaal publiceert vóór het in AFHAAL_WEEKPRIJZEN staat.
+  const zonderWeekprijs = { ...PICKUP_BY_KEY.teddh30, key: "nieuw" };
+  const lijn = [{ product: zonderWeekprijs, qty: 1 }];
+  const dag = zonderWeekprijs.day;
 
   test("onder vier weken gaat er niets af", () => {
     const summary = pickupSummary(lijn, 21);
@@ -226,7 +232,7 @@ describe("pickupSummary", () => {
   test("rekent dagprijs × aantal × dagen, met btw erbovenop", () => {
     const lines = parseSelection("ttk170:2,ttv4500:1");
     const summary = pickupSummary(lines, 7);
-    const net = (PICKUP_BY_KEY.ttk170.day * 2 + PICKUP_BY_KEY.ttv4500.day) * 7;
+    const net = 84 * 2 + 42;
 
     expect(summary.units).toBe(3);
     expect(summary.net).toBe(net);
@@ -303,6 +309,75 @@ describe("eerstvolgende vrije afhaaldatum", () => {
   });
 });
 
+describe("weekprijzen bij afhalen", () => {
+  test("de Boost kost de weekprijs uit de tabel, excl. btw", () => {
+    expect(weekprijs("ttk170", 7)).toBe(84);
+    expect(weekprijs("ttk170", 14)).toBe(154);
+    expect(weekprijs("ttk170", 21)).toBe(210);
+    expect(weekprijs("ttk170", 28)).toBe(252);
+  });
+
+  test("na vier weken komt er per week een kwart van de vierwekenprijs bij", () => {
+    expect(weekprijs("ttk170", 35)).toBe(315);
+    expect(weekprijs("ttk170", 56)).toBe(504);
+    expect(weekprijs("ttv4500", 35)).toBe(140);
+  });
+
+  test("op een weekprijs gaat geen langhuurkorting meer af: die zit er al in", () => {
+    const summary = pickupSummary(parseSelection("ttk170:1"), 28);
+
+    expect(summary.longStay).toBe(0);
+    expect(summary.net).toBe(252);
+    expect(summary.gross).toBeCloseTo(252 * 1.21, 2);
+    expect(langhuurVoor(parseSelection("ttk170:1"), 28)).toBe(0);
+  });
+
+  test("in een gemengde wagen gaat de staffel alleen van de toestellen zonder weekprijs", () => {
+    const nieuw = { ...PICKUP_BY_KEY.teddh30, key: "nieuw" };
+    const summary = pickupSummary([...parseSelection("ttk170:1"), { product: nieuw, qty: 1 }], 28);
+    const kachel = nieuw.day * 28;
+
+    expect(summary.listNet).toBeCloseTo(252 + kachel, 2);
+    expect(summary.longStay).toBeCloseTo(kachel * 0.1, 2);
+  });
+
+  test("losse dagen na volle weken tellen aan het dagtarief van de volgende week", () => {
+    // 15 dagen: 2 weken (154) + 1 dag aan 210 / 21 = 10.
+    expect(weekprijs("ttk170", 15)).toBe(164);
+    expect(weekprijs("ttk350", 15)).toBe(196 + 13);
+  });
+
+  test("losse dagen kosten nooit meer dan de volgende volle week", () => {
+    expect(weekprijs("ttk170", 20)).toBe(210);
+    for (const key of Object.keys(AFHAAL_WEEKPRIJZEN)) {
+      for (let d = 8; d <= 56; d++) {
+        expect(weekprijs(key, d)!).toBeLessThanOrEqual(weekprijs(key, Math.ceil(d / 7) * 7)!);
+        expect(weekprijs(key, d)!).toBeGreaterThanOrEqual(weekprijs(key, d - 1)!);
+      }
+    }
+  });
+
+  test("korter dan een week kost een week", () => {
+    expect(weekprijs("ttk170", 3)).toBe(84);
+  });
+
+  test("een onbekend toestel heeft geen weekprijs", () => {
+    expect(weekprijs("nieuw", 7)).toBeNull();
+  });
+
+  test("elk afhaalbaar toestel heeft een weekprijs", () => {
+    for (const p of PICKUP_PRODUCTS) expect(weekprijs(p.key, 7), p.key).not.toBeNull();
+  });
+
+  test("langer huren kost nooit minder dan korter huren, ook met weekprijzen", () => {
+    for (const key of Object.keys(AFHAAL_WEEKPRIJZEN)) {
+      for (let i = 1; i < PICKUP_DAYS.length; i++) {
+        expect(weekprijs(key, PICKUP_DAYS[i])!).toBeGreaterThan(weekprijs(key, PICKUP_DAYS[i - 1])!);
+      }
+    }
+  });
+});
+
 describe("afhaalOrder, de server bepaalt het bedrag", () => {
   const base = {
     lines: "ttk170:2",
@@ -318,7 +393,7 @@ describe("afhaalOrder, de server bepaalt het bedrag", () => {
   test("negeert een totaal dat de bezoeker meestuurt", () => {
     const order = afhaalOrder({ ...base, total_price: 1, prijs: 0 });
 
-    expect(order.summary.net).toBe(PICKUP_BY_KEY.ttk170.day * 2 * 7);
+    expect(order.summary.net).toBe(84 * 2);
     expect(order).not.toHaveProperty("total_price");
   });
 

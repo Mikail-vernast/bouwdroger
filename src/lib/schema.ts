@@ -327,8 +327,10 @@ export interface OfferCatalogItem {
   name: string;
   description: string;
   path: string;
-  /** Huurprijs per dag in euro. */
-  pricePerDay: number;
+  /** Huurprijs per dag in euro, excl. btw. */
+  pricePerDay?: number;
+  /** Of per week: de machineshop verhuurt per hele week, tegen weekprijzen. */
+  pricePerWeek?: number;
 }
 
 /**
@@ -346,26 +348,32 @@ export function offerCatalogSchema(name: string, items: OfferCatalogItem[]): Jso
     "@type": "OfferCatalog",
     name,
     numberOfItems: items.length,
-    itemListElement: items.map((item, i) => ({
-      "@type": "Offer",
-      position: i + 1,
-      name: item.name,
-      description: item.description,
-      url: absoluteUrl(item.path),
-      price: item.pricePerDay,
-      priceCurrency: "EUR",
-      availability: "https://schema.org/InStock",
-      businessFunction: "https://purl.org/goodrelations/v1#LeaseOut",
-      seller: { "@id": ORGANIZATION_ID },
-      priceSpecification: {
-        "@type": "UnitPriceSpecification",
-        price: item.pricePerDay,
+    itemListElement: items.map((item, i) => {
+      const perWeek = item.pricePerWeek !== undefined;
+      const price = perWeek ? item.pricePerWeek : item.pricePerDay;
+      // UN/CEFACT: "DAY" en "WEE".
+      const unit = perWeek ? "WEE" : "DAY";
+      return {
+        "@type": "Offer",
+        position: i + 1,
+        name: item.name,
+        description: item.description,
+        url: absoluteUrl(item.path),
+        price,
         priceCurrency: "EUR",
-        unitCode: "DAY",
-        valueAddedTaxIncluded: false,
-        referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "DAY" },
-      },
-    })),
+        availability: "https://schema.org/InStock",
+        businessFunction: "https://purl.org/goodrelations/v1#LeaseOut",
+        seller: { "@id": ORGANIZATION_ID },
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price,
+          priceCurrency: "EUR",
+          unitCode: unit,
+          valueAddedTaxIncluded: false,
+          referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: unit },
+        },
+      };
+    }),
   });
 }
 

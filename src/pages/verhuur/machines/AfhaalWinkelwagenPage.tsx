@@ -9,7 +9,7 @@ import SamenGehuurd from "@/components/afhalen/SamenGehuurd";
 import { AFHAAL, euro, inclBtw } from "@/components/afhalen/afhaal";
 import { PICKUP_PERIODS } from "@/data/afhalen";
 import { SEO } from "@/data/seo";
-import { earliestPickupDate, langhuurKorting, parseSelection, pickupSummary, pickupTotals } from "@/lib/afhalen";
+import { earliestPickupDate, langhuurVoor, parseSelection, pickupSummary, pickupTotals } from "@/lib/afhalen";
 import { isValidEmail, maskEmail } from "@/lib/inputMask";
 import { useAfhaalWagen, wagenSelectie } from "@/hooks/useAfhaalWagen";
 import { useKlant } from "@/i18n/useTaal";
@@ -58,7 +58,7 @@ const AfhaalWinkelwagenPage = () => {
   const excl = useKlant() === "bedrijf";
   const zonderKorting = pickupTotals(summary.net, "afhaling");
 
-  const langhuur = Math.round(langhuurKorting(wagen.days) * 100);
+  const langhuur = Math.round(langhuurVoor(summary.lines, wagen.days) * 100);
   const periodeLabel =
     PICKUP_PERIODS.find(([d]) => d === wagen.days)?.[1] ?? (wagen.days === 1 ? "1 dag" : `${wagen.days} dagen`);
 
@@ -104,7 +104,7 @@ const AfhaalWinkelwagenPage = () => {
             <div>
               <section className="blk" aria-labelledby="periode-titel">
                 <h2 id="periode-titel">Wanneer wilt u huren?</h2>
-                <p className="bs">Kies zelf van wanneer tot wanneer; vanaf vier weken krijgt u langhuurkorting.</p>
+                <p className="bs">Kies zelf van wanneer tot wanneer; hoe langer u huurt, hoe lager de prijs per week.</p>
                 <AfhaalAgenda
                   start={start}
                   days={wagen.days}
@@ -178,7 +178,7 @@ const AfhaalWinkelwagenPage = () => {
                           </div>
                         </div>
                         {/* De prijs van deze regel voor de gekozen periode, met
-                            de langhuurkorting erin; de periode zelf staat in de
+                            de weekprijs voor die periode; de periode zelf staat in de
                             agenda en hoeft hier niet nog eens. */}
                         <div className="lt">
                           {euro(

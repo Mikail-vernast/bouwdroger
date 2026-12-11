@@ -47,6 +47,7 @@ export interface AfhaalTeksten {
   stap1Sub: string;
   gekozen: (n: number) => string;
   perDag: string;
+  perWeek: string;
   nietBeschikbaar: string;
   minder: (kort: string) => string;
   meer: (kort: string) => string;
@@ -157,6 +158,7 @@ const nl: AfhaalTeksten = {
   stap1Sub: "Kies per categorie het aantal dat u nodig heeft. Alle prijzen zijn per dag, excl. btw.",
   gekozen: (n) => `${n} gekozen`,
   perDag: "per dag",
+  perWeek: "per week",
   nietBeschikbaar: "Tijdelijk niet beschikbaar",
   minder: (kort) => `Minder ${kort}`,
   meer: (kort) => `Meer ${kort}`,
@@ -294,6 +296,7 @@ const fr: AfhaalTeksten = {
   stap1Sub: "Choisissez par catégorie le nombre dont vous avez besoin. Tous les prix sont par jour, HTVA.",
   gekozen: (n) => `${n} choisi${n === 1 ? "" : "s"}`,
   perDag: "par jour",
+  perWeek: "par semaine",
   nietBeschikbaar: "Temporairement indisponible",
   minder: (kort) => `${kort} en moins`,
   meer: (kort) => `${kort} en plus`,
@@ -432,6 +435,7 @@ const en: AfhaalTeksten = {
   stap1Sub: "Choose how many you need in each category. All prices are per day, excl. VAT.",
   gekozen: (n) => `${n} chosen`,
   perDag: "per day",
+  perWeek: "per week",
   nietBeschikbaar: "Temporarily unavailable",
   minder: (kort) => `Fewer ${kort}`,
   meer: (kort) => `More ${kort}`,
