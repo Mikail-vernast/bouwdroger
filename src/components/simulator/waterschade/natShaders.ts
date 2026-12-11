@@ -111,7 +111,7 @@ void main() {
   float rafelX = (ruis(vec2(p.y * 3.0, 9.0)) - 0.5) * 0.5;
   float stuk = smoothstep(uSchimmelVan.x - 0.2, uSchimmelVan.x + 0.3, p.x + rafelX) * ssOm(uSchimmelVan.y - 0.3, uSchimmelVan.y + 0.2, p.x + rafelX);
   float wolk = smoothstep(0.45, 0.85, ruis(p * 1.7 + 11.0) * 0.7 + hoek * 0.45 + onderRand * 0.2)
-    * ssOm(sTop - 0.05, sTop + 0.01, p.y) * stuk * uSchimmel * (1.0 - 0.6 * uDoor);
+    * ssOm(sTop - 0.05, sTop + 0.01, p.y) * stuk * uSchimmel * smoothstep(0.0, 0.3, uZicht);
   if (nat <= 0.002 && wolk <= 0.002) discard;
 
   vec3 rgb = vec3(0.0);
@@ -512,10 +512,12 @@ bool inGat() { return vOpVloer.x > uGat.x && vOpVloer.x < uGat.z && vOpVloer.y >
 
 /** The floor build-up, in metres below the finished floor (NatSchade's PUT.diep is the bottom). */
 const OPBOUW = /* glsl */ `
-const float AFW = 0.018;   // finish: tiles or parquet
-const float CHAPE = 0.115; // screed, the heating pipes lie at its foot
-const float BUIS = 0.1;    // the pipes' centre
+// A little deeper than real (≈ 17 cm), so the layers read from the iso camera.
+const float AFW = 0.025;   // finish: tiles or parquet
+const float CHAPE = 0.15;  // screed, the heating pipes lie at its foot
+const float BUIS = 0.13;   // the pipes' centre
 const float STEEK = 0.15;  // pipe spacing
+const float PEIL = 0.23;   // where the water under the floor stands (below it: the insulation is under water)
 `;
 
 /**
@@ -550,11 +552,21 @@ void main() {
     if (d < CHAPE + 0.004) kleur = vec3(0.78, 0.8, 0.82);
   }
   // Wet: the insulation and the foot of the screed, the wet climbing higher the longer it stood.
-  float natTot = mix(0.075, 0.035, uOud) + (ruis(vec2(u * 6.0, 1.0)) - 0.5) * 0.02;
+  float natTot = mix(0.11, 0.05, uOud) + (ruis(vec2(u * 6.0, 1.0)) - 0.5) * 0.02;
   float nat = smoothstep(natTot - 0.012, natTot + 0.012, d);
-  kleur *= 1.0 - nat * (0.32 + 0.12 * uOud);
+  kleur *= 1.0 - nat * (0.4 + 0.12 * uOud);
   kleur = mix(kleur, kleur * vec3(0.9, 0.82, 0.68), nat * uOud * 0.8);
-  gl_FragColor = vec4(kleur, uZicht);
+  // A thin dark line between the layers, so the build-up reads as layers.
+  float naad = max(1.0 - smoothstep(0.0, 0.004, abs(d - AFW)), 1.0 - smoothstep(0.0, 0.004, abs(d - CHAPE)));
+  kleur *= 1.0 - naad * 0.45;
+  // The water under the floor, seen in section: a blue band with a bright line where it stands.
+  float golfje = (ruis(vec2(u * 5.0, 2.0)) - 0.5) * 0.008;
+  float onder = smoothstep(PEIL + golfje - 0.002, PEIL + golfje + 0.002, d);
+  vec3 water = mix(vec3(0.16, 0.34, 0.46), vec3(0.32, 0.27, 0.16), uOud);
+  kleur = mix(kleur, water, onder * 0.85);
+  kleur = mix(kleur, vec3(0.75, 0.88, 0.95), (1.0 - smoothstep(0.0, 0.004, abs(d - PEIL - golfje))) * (1.0 - 0.6 * uOud));
+  // Picked as seen on screen; the frame is converted to sRGB afterwards (see MUUR_VOCHT_FRAG).
+  gl_FragColor = vec4(pow(kleur, vec3(2.2)), uZicht);
 }
 `;
 
@@ -575,18 +587,19 @@ void main() {
   vec2 p = vUv * uMaat;
   // The foil over the insulation, with its printed grid (that is how a heating floor looks open).
   vec3 kleur = vec3(0.8, 0.82, 0.84) * (0.92 + ruis(p * 14.0) * 0.1);
-  vec2 g = abs(fract(p / 0.05) - 0.5);
-  kleur *= 1.0 - (1.0 - smoothstep(0.0, 0.04, min(g.x, g.y))) * 0.08;
   // Water: where the bottom is lowest (noise), more of it the fresher it is.
   float laag = ruis(p * 2.6 + 3.0) * 0.7 + ruis(p * 7.0) * 0.3;
-  float peil = mix(0.72, 0.5, uOud);
+  float peil = mix(0.97, 0.8, uOud);
   float water = smoothstep(peil - 0.04, peil + 0.04, 1.0 - laag);
+  // The printed grid shows only where the foil is dry.
+  vec2 g = abs(fract(p / 0.05) - 0.5);
+  kleur *= 1.0 - (1.0 - smoothstep(0.0, 0.04, min(g.x, g.y))) * 0.08 * (1.0 - water);
   // Older: a dark tide stain round each pool, and black spots on the foil.
   float rand = (1.0 - smoothstep(0.0, 0.06, abs(1.0 - laag - peil + 0.05))) * uOud;
   kleur = mix(kleur, vec3(0.42, 0.34, 0.22), rand * 0.7);
   float vlek = step(0.985 - 0.02 * uOud, hash(floor(p * 60.0))) * smoothstep(0.4, 0.8, ruis(p * 4.0)) * uOud;
   kleur = mix(kleur, vec3(0.08, 0.08, 0.07), vlek);
-  vec3 helder = mix(vec3(0.2, 0.32, 0.38), vec3(0.3, 0.26, 0.17), uOud);
+  vec3 helder = mix(vec3(0.14, 0.32, 0.44), vec3(0.3, 0.26, 0.17), uOud);
   float golf = ruis(p * vec2(9.0, 7.0) + vec2(uTijd * 0.15, 0.0));
   vec3 w = mix(helder, mix(vec3(0.42, 0.55, 0.6), vec3(0.36, 0.31, 0.22), uOud), smoothstep(0.7, 0.95, golf) * (1.0 - 0.6 * uOud));
   kleur = mix(kleur, w, water * (0.78 + 0.12 * uOud));
@@ -596,7 +609,16 @@ void main() {
   vec3 pijp = mix(vec3(0.9, 0.42, 0.24), vec3(0.62, 0.32, 0.2), uOud) * (0.75 + 0.45 * (1.0 - abs(v) / 0.085));
   float onderWater = water * 0.35;
   kleur = mix(kleur, mix(pijp, w, onderWater), buis);
-  gl_FragColor = vec4(kleur, uZicht);
+  // What makes it read as water from above: the room mirrored in it, a soft light sheet drifting
+  // across, and sharp glints. A murky old puddle mirrors less.
+  float spiegel = smoothstep(0.35, 0.8, ruis(vec2(p.x * 1.2 + p.y * 0.8, p.y * 0.6) + vec2(uTijd * 0.05, 0.0)));
+  kleur = mix(kleur, vec3(0.85, 0.9, 0.93), water * spiegel * (0.32 - 0.16 * uOud));
+  float glim = smoothstep(0.82, 0.92, ruis(p * 11.0 + vec2(uTijd * 0.4, -uTijd * 0.25)));
+  kleur = mix(kleur, vec3(1.0), water * glim * (0.7 - 0.4 * uOud));
+  // Shade along the edges: the floor around overhangs it, this is a hole, not a mat.
+  float kant = min(min(p.x, uMaat.x - p.x), min(p.y, uMaat.y - p.y));
+  kleur *= 0.55 + 0.45 * smoothstep(0.0, 0.12, kant);
+  gl_FragColor = vec4(pow(kleur, vec3(2.2)), uZicht);
 }
 `;
 
