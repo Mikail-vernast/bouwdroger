@@ -386,6 +386,15 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, w
   }, [losse, vloer]);
   const losStand = useRef({ op: 0, zicht: 0 });
   const droging = useRef<Droging>({ actief: false, pomp: 0, droog: 0 });
+  /*
+    Once a drying film has finished, dry stays dry: DroogFilm resets its state when it unmounts or
+    rebuilds, and everything came back wet at the end of the film (Brent 11-12-2026). Reset only
+    by a new film (replay) or by leaving the film (back to the questions).
+  */
+  const droogKlaar = useRef(false);
+  useEffect(() => { droogKlaar.current = false; }, [droogfilm]);
+  /** The same, for the attic's boxes. */
+  const rommelDroog = useRef({ actief: false, droog: 0 });
 
   /*
     Which rooms: as soon as the visitor says how much is wet, those rooms show it — a damp floor
@@ -559,8 +568,11 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, w
     // Boards come up only when the water stood long (not after a week): 0 at a week, 1 at longer.
     // Drying puts it back: the planks settle and the loose tiles lie down as the floor dries, so
     // once it is dry nothing wet or raised is left (Brent 11-12-2026).
-    const gedroogd = droging.current.actief ? droging.current.droog : 0;
+    if (droging.current.actief && droging.current.droog >= 0.999) droogKlaar.current = true;
+    const gedroogd = droogfilm > 0 && droogKlaar.current ? 1 : droging.current.actief ? droging.current.droog : 0;
     if (droogStand) droogStand.current = gedroogd;
+    rommelDroog.current.actief = gedroogd > 0;
+    rommelDroog.current.droog = gedroogd;
     losStand.current.op = Math.min(1, Math.max(0, (oud - 0.55) / 0.2)) * (1 - gedroogd);
 
     // The wet rooms: in once the house stands open and the extent is answered (after the cause's
@@ -570,7 +582,8 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, w
     // The drying film: the water vacuum takes the standing water away. The target itself goes
     // down with it, or the water would keep "moving" towards 1 and the house never rest.
     const dr = droging.current;
-    const waterDoel = toonDoel && water ? 1 - (dr.actief ? dr.pomp : 0) : 0;
+    const gepompt = droogfilm > 0 && droogKlaar.current ? 1 : dr.actief ? dr.pomp : 0;
+    const waterDoel = toonDoel && water ? 1 - gepompt : 0;
     r.zicht = stapNaar(r.zicht, toonDoel, delta, 0.8, reduced);
     // Draining is slow enough to watch (the water sinks away, deepest spots last); coming back is quick.
     r.water = stapNaar(r.water, waterDoel, delta, waterDoel < r.water ? 2.6 : 0.9, reduced);
@@ -612,14 +625,14 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, w
     u.uTijd.value = golfTijd.current;
     u.uFront.value = Math.max(0, front.current);
     u.uStroomt.value = stroomt ? 1 : 0;
-    u.uDroog.value = dr.actief ? dr.droog : 0;
+    u.uDroog.value = gedroogd;
     u.uSchimmel.value = sch;
     u.uOud.value = oud;
     u.uVers.value = vers;
     u.uOnder.value = ease(s.isolatie);
     if (vloerRef.current) vloerRef.current.visible = z > 0.001 && front.current > 0;
     const sm = ease(s.muren);
-    const droogt = dr.actief ? dr.droog : 0;
+    const droogt = gedroogd;
     muren.forEach((m, i) => {
       const bu = m.band.uniforms;
       // Ticked: soaked up to where time has wicked it (higher on a full-height far wall).
@@ -707,7 +720,7 @@ export default function NatSchade({ oorzaak, nat, omvang, grootte, aantal, m2, w
       )}
       {losse.stukken.length > 0 && <LosseVloer stukken={losse.stukken} yf={yf} stand={losStand} />}
       {losse.bollen.map(({ bol, tint }) => <BolVloer key={`${bol.xc}:${bol.z0}`} bol={bol} tint={tint} yf={yf} stand={losStand} zon={zonRicht.d} />)}
-      {rommel.length > 0 && <ZolderRommel droging={droging} groepen={rommel} kaart={kaart} front={front} toon={toon} yf={yf} reduced={reduced} />}
+      {rommel.length > 0 && <ZolderRommel droging={rommelDroog} groepen={rommel} kaart={kaart} front={front} toon={toon} yf={yf} reduced={reduced} />}
       <instancedMesh ref={drupRef} args={[drup.geo, drup.mat, DRUP_N]} frustumCulled={false} visible={false} renderOrder={4} />
     </>
   );
