@@ -56,7 +56,7 @@ import os
 import random
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 ASSETS = os.environ["ASSETS"]
 OUT = os.environ["OUT"]
@@ -1133,6 +1133,106 @@ MODELLEN = {
 }
 
 
+# The car on every driveway: a Volvo S90 Recharge, a Belgian company car. Model "Volvo S90
+# Recharge (Free)" by lazercar on Sketchfab, CC BY 4.0
+# (https://sketchfab.com/3d-models/volvo-s90-recharge-free-9462b07c10244fd4a28d86846dc9e3a9),
+# made light with auto-voorbereiden.py (no interior, 150 000 faces, nose at x = 0). It lives
+# outside the repo, next to the Poly Haven assets: ~/Blender/huis3d/auto. Missing file = the
+# procedural cars below, so a street still renders. AUTO_GLB picks another model (the BMW 335d
+# Touring by tonielpro520, also CC BY, is there too).
+AUTO_GLB = os.environ.get("AUTO_GLB", os.path.join(os.path.dirname(ASSETS.rstrip("/")), "auto", "volvo-s90.glb"))
+AUTO_LENGTE = float(os.environ.get("AUTO_LENGTE", "4.963"))  # S90: 4963 mm; BMW E91: 4.52
+
+# The models' own materials light differently from the street; the script's car materials match
+# it. Badges and plate textures go black: no brand on the driveway. The paint (LAK_MAT) is set
+# per car.
+LAK_MAT = {"body_color", "Car_Paint"}
+AUTO_MAT = {
+    # BMW 335d Touring
+    "glass_window": "ruit", "chrome": "chroom", "aluminium": "chroom", "rims_1": "velg",
+    "steel": "velgdonker", "tyre": "band", "black_gloss": "kunststof", "black_matt": "kunststof",
+    "FrontColor": "kunststof", "logoe91": "kunststof", "glass_lamp": "koplamp",
+    "glass_lamp_fr": "koplamp", "light": "koplamp", "glass_lamp_rear": "achterlicht",
+    "light_red_1": "achterlicht", "light2": "knipper", "interior_3": "interieur",
+    # Volvo S90
+    "Glass": "ruit", "Black_Glass": "ruit", "crystal": "ruit", "Glass_wavey": "ruit",
+    "Chrome": "chroom", "metal_rough": "chroom", "Metal_Turnsignal": "chroom", "tailpipes": "chroom",
+    "Rims": "velg", "disc": "velgdonker", "caliper": "velgdonker", "Metal_Rough": "velgdonker",
+    "Metal_Black_Rough": "kunststof", "Tire": "band", "rubber": "band",
+    "Plastic": "kunststof", "Black_Glossy": "kunststof", "null": "kunststof", "heaxagon_glass": "kunststof",
+    "Glass_headlights": "koplamp", "Headlight_Insides": "koplamp", "GlassRunninglight": "koplamp",
+    # Both sit only in the taillights of the Volvo (MainReflectors, Diffusers Taillight).
+    "emission": "achterlicht", "Translucent_Glass": "achterlicht",
+    "Taillight": "achterlicht", "Glass_Taillight": "achterlicht",
+    "turnsignal": "knipper", "Turn_signaltaillight": "knipper", "Shell": "interieur",
+}
+M["knipper"] = lichtmat("knipper", "#e07a10", 0.3)
+M["interieur"] = kleur("interieur", srgb("#2a2b2d"), 0.8)
+
+
+def importeer_auto():
+    """The car model as one hidden mesh in metres: nose at x = 0, the body along +x, centred
+    across y, wheels on z = 0. None when the file is missing."""
+    if not os.path.exists(AUTO_GLB):
+        print("geen auto-model:", AUTO_GLB)
+        return None
+    voor_obj = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=AUTO_GLB)
+    nieuw = [o for o in bpy.data.objects if o not in voor_obj]
+    namen = [o.name for o in nieuw]
+    meshes = [o for o in nieuw if o.type == "MESH"]
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in meshes:
+        mw = o.matrix_world.copy()
+        o.parent = None
+        o.matrix_world = mw
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = meshes[0]
+    if len(meshes) > 1:
+        bpy.ops.object.join()
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    bron = bpy.context.view_layer.objects.active
+    for nm in namen:
+        o = bpy.data.objects.get(nm)
+        if o is not None and o != bron:
+            bpy.data.objects.remove(o)
+    me = bron.data
+    lo = Vector([min(v.co[i] for v in me.vertices) for i in range(3)])
+    hi = Vector([max(v.co[i] for v in me.vertices) for i in range(3)])
+    f = AUTO_LENGTE / (hi.x - lo.x)
+    me.transform(Matrix.Scale(f, 4) @ Matrix.Translation(Vector((-lo.x, -(lo.y + hi.y) / 2, -lo.z))))
+    for slot in bron.material_slots:
+        naam = slot.material.name.split(".")[0] if slot.material else ""
+        if naam in AUTO_MAT:
+            slot.material = M[AUTO_MAT[naam]]
+    bron.hide_render = True
+    bron.hide_viewport = True
+    bron.name = "auto-model"
+    return bron
+
+
+AUTO_BRON = importeer_auto()
+
+
+def auto_model(cx, zn, d, lakmat):
+    """The car model with its nose on z = `zn`, pointing in direction `d` (+1/-1 along z), in
+    `lakmat`. A linked duplicate: the paint is set per object, the rest is shared."""
+    o = AUTO_BRON.copy()
+    sc.collection.objects.link(o)
+    o.hide_render = False
+    o.hide_viewport = False
+    # The model points along -x (nose at x = 0, body along +x); the body must run from the
+    # nose against `d`, which is +d along Blender y (V flips z).
+    o.rotation_mode = "XYZ"  # the glTF import leaves quaternions, which ignore rotation_euler
+    o.rotation_euler = (0, 0, d * math.pi / 2)
+    o.location = V(cx, 0.0, zn)
+    for slot in o.material_slots:
+        if slot.material and slot.material.name.split(".")[0] in LAK_MAT:
+            slot.link = "OBJECT"
+            slot.material = lakmat
+    return link(o)
+
+
 def auto(cx, zn, d, model, lakmat):
     """Een personenwagen in de lengte van z, met de neus op z = `zn` en in richting
     `d` (+1/-1 langs z). Een carrosserie met zijprofiel en wielkasten, een cabine van
@@ -1276,8 +1376,12 @@ def parkeer(cx, s_neus, kant):
     AUTOS["n"] += 1
     if n % 3 == 2:
         return
+    lakmat = LAKKEN[(n * 3 + n // 4) % len(LAKKEN)]
+    if AUTO_BRON is not None:
+        auto_model(cx, zs(kant, s_neus), -kant, lakmat)
+        return
     model = ("hatchback", "break", "suv", "break", "hatchback")[n % 5]
-    auto(cx, zs(kant, s_neus), -kant, model, LAKKEN[(n * 3 + n // 4) % len(LAKKEN)])
+    auto(cx, zs(kant, s_neus), -kant, model, lakmat)
 
 
 def kavel(i, kant, x0, x1, hx0, hx1, oprit=None, eigen=False, vrij_l=False, vrij_r=False,
@@ -1619,8 +1723,15 @@ def kern(x0, x1, inkom=True):
     blok("liftkap", x0 + 0.32, x1 - 0.32, TOP + 1.3, TOP + 1.42, 2.42, 5.28, M["zinkrand"])
 
 
-def app_auto(x, z, mat, lang=4.3, breed=1.8):
-    """Een geparkeerde auto, langs de straat (lengte langs x)."""
+def app_auto(x, z, mat, lang=4.3, breed=1.8, neus=-1):
+    """Een geparkeerde auto, langs de straat (lengte langs x), met de neus naar `neus`
+    (-1/+1 langs x). With the car model it is the same car as on the driveways."""
+    if AUTO_BRON is not None:
+        lakmat = LAKKEN[int(mat[-1]) % len(LAKKEN)]
+        o = auto_model(x + neus * AUTO_LENGTE / 2, z, 1, lakmat)
+        # auto_model points along z; turn it to lie along x, the nose towards `neus`.
+        o.rotation_euler = (0, 0, 0.0 if neus < 0 else math.pi)
+        return o
     x0, x1, z0, z1 = x - lang / 2, x + lang / 2, z - breed / 2, z + breed / 2
     blok("auto", x0, x1, 0.3, 0.95, z0, z1, M[mat], bevel=0.14)
     blok("auto-ramen", x0 + 1.0, x1 - 0.8, 0.9, 1.42, z0 + 0.12, z1 - 0.12, M["glas"], bevel=0.12)
@@ -1801,7 +1912,7 @@ def omgeving_appartement():
         if wat == "boom":
             straatboom(vx, FIETS1, PARK1, pz2)
         else:
-            app_auto(vx, pz2, wat)
+            app_auto(vx, pz2, wat, neus=1)  # the far side drives the other way
     for lx in (-26.0, W + 1.0):
         lantaarn(lx, BOORD1 + 0.35, -1)
 
