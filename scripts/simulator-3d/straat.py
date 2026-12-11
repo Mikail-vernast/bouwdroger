@@ -56,7 +56,7 @@ import os
 import random
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 ASSETS = os.environ["ASSETS"]
 OUT = os.environ["OUT"]
@@ -1133,6 +1133,91 @@ MODELLEN = {
 }
 
 
+# The car on every driveway: a BMW 335d Touring (E91), the Belgian company estate. Model
+# "2009 BMW 335d Touring" by tonielpro520 on Sketchfab, CC BY 4.0
+# (https://sketchfab.com/3d-models/2009-bmw-335d-touring-1e23d7c74d134f47918ac21e6ddde6bc).
+# It lives outside the repo, next to the Poly Haven assets: ~/Blender/huis3d/auto. Missing
+# file = the procedural cars below, so a street still renders.
+AUTO_GLB = os.environ.get("AUTO_GLB", os.path.join(os.path.dirname(ASSETS.rstrip("/")), "auto", "bmw-335d-touring.glb"))
+AUTO_LENGTE = 4.52  # E91: 4527 mm
+
+# The model's own materials are an OBJ conversion (flat colours, no gloss); the script's car
+# materials light like the rest of the street. Badges and plate texture (logoe91) go black:
+# no brand on the driveway. body_color is the paint, set per car.
+AUTO_MAT = {
+    "glass_window": "ruit", "chrome": "chroom", "aluminium": "chroom", "rims_1": "velg",
+    "steel": "velgdonker", "tyre": "band", "black_gloss": "kunststof", "black_matt": "kunststof",
+    "FrontColor": "kunststof", "logoe91": "kunststof", "glass_lamp": "koplamp",
+    "glass_lamp_fr": "koplamp", "light": "koplamp", "glass_lamp_rear": "achterlicht",
+    "light_red_1": "achterlicht", "light2": "knipper", "interior_3": "interieur",
+}
+M["knipper"] = lichtmat("knipper", "#e07a10", 0.3)
+M["interieur"] = kleur("interieur", srgb("#2a2b2d"), 0.8)
+
+
+def importeer_auto():
+    """The BMW as one hidden mesh in metres: nose at x = 0, the body along +x, centred
+    across y, wheels on z = 0. None when the file is missing."""
+    if not os.path.exists(AUTO_GLB):
+        print("geen auto-model:", AUTO_GLB)
+        return None
+    voor_obj = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=AUTO_GLB)
+    nieuw = [o for o in bpy.data.objects if o not in voor_obj]
+    namen = [o.name for o in nieuw]
+    meshes = [o for o in nieuw if o.type == "MESH"]
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in meshes:
+        mw = o.matrix_world.copy()
+        o.parent = None
+        o.matrix_world = mw
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = meshes[0]
+    if len(meshes) > 1:
+        bpy.ops.object.join()
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    bron = bpy.context.view_layer.objects.active
+    for nm in namen:
+        o = bpy.data.objects.get(nm)
+        if o is not None and o != bron:
+            bpy.data.objects.remove(o)
+    me = bron.data
+    lo = Vector([min(v.co[i] for v in me.vertices) for i in range(3)])
+    hi = Vector([max(v.co[i] for v in me.vertices) for i in range(3)])
+    f = AUTO_LENGTE / (hi.x - lo.x)
+    me.transform(Matrix.Scale(f, 4) @ Matrix.Translation(Vector((-lo.x, -(lo.y + hi.y) / 2, -lo.z))))
+    for slot in bron.material_slots:
+        naam = slot.material.name.split(".")[0] if slot.material else ""
+        if naam in AUTO_MAT:
+            slot.material = M[AUTO_MAT[naam]]
+    bron.hide_render = True
+    bron.hide_viewport = True
+    bron.name = "bmw"
+    return bron
+
+
+AUTO_BRON = importeer_auto()
+
+
+def bmw(cx, zn, d, lakmat):
+    """The BMW with its nose on z = `zn`, pointing in direction `d` (+1/-1 along z), in
+    `lakmat`. A linked duplicate: the paint is set per object, the rest is shared."""
+    o = AUTO_BRON.copy()
+    sc.collection.objects.link(o)
+    o.hide_render = False
+    o.hide_viewport = False
+    # The model points along -x (nose at x = 0, body along +x); the body must run from the
+    # nose against `d`, which is +d along Blender y (V flips z).
+    o.rotation_mode = "XYZ"  # the glTF import leaves quaternions, which ignore rotation_euler
+    o.rotation_euler = (0, 0, d * math.pi / 2)
+    o.location = V(cx, 0.0, zn)
+    for slot in o.material_slots:
+        if slot.material and slot.material.name.split(".")[0] == "body_color":
+            slot.link = "OBJECT"
+            slot.material = lakmat
+    return link(o)
+
+
 def auto(cx, zn, d, model, lakmat):
     """Een personenwagen in de lengte van z, met de neus op z = `zn` en in richting
     `d` (+1/-1 langs z). Een carrosserie met zijprofiel en wielkasten, een cabine van
@@ -1276,8 +1361,12 @@ def parkeer(cx, s_neus, kant):
     AUTOS["n"] += 1
     if n % 3 == 2:
         return
+    lakmat = LAKKEN[(n * 3 + n // 4) % len(LAKKEN)]
+    if AUTO_BRON is not None:
+        bmw(cx, zs(kant, s_neus), -kant, lakmat)
+        return
     model = ("hatchback", "break", "suv", "break", "hatchback")[n % 5]
-    auto(cx, zs(kant, s_neus), -kant, model, LAKKEN[(n * 3 + n // 4) % len(LAKKEN)])
+    auto(cx, zs(kant, s_neus), -kant, model, lakmat)
 
 
 def kavel(i, kant, x0, x1, hx0, hx1, oprit=None, eigen=False, vrij_l=False, vrij_r=False,
