@@ -43,6 +43,11 @@ export interface IsoHouseProps {
    * a switch does not wait for its picture. The other periods of the shown street come by themselves.
    */
   straatVooraf?: ReadonlyArray<{ woning: Woning; breedte: number }>;
+  /**
+   * The other periods of the shown street, decoded ahead as well (default true). Off once the
+   * period can no longer change: a street picture is ~170-370 kB, wasted on a phone line.
+   */
+  periodesVooraf?: boolean;
   verdiepingen: number;
   dak: Dak;
   kamers: Kamer[];
