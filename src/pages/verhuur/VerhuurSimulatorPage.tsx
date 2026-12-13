@@ -52,6 +52,17 @@ import {
   type Woning,
 } from "@/lib/droogSimulator";
 import { CD_VALUES, DEFAULT_CD, DEFAULT_PD, PD_VALUES, SIZE_VALUES, configToQuery } from "@/lib/verhuur";
+import {
+  AFWERKINGEN,
+  VERWARMINGEN,
+  beoordeel,
+  droogdoelNaarQuery,
+  isAfwerking,
+  isVerwarming,
+  verwarmingTelt,
+  type Afwerking,
+  type Verwarming,
+} from "@/lib/droogdoel";
 import { leverzoneNaarQuery, transportTarief, zoneVoor, type Leverzone } from "@/lib/levering";
 import { toegangNaarQuery, type Access } from "@/lib/booking";
 import { ACCESS_PROVISION_FEE, LADDER_FEE } from "@/data/verhuur";
@@ -174,13 +185,75 @@ const TOEGANG_FOTO: Record<Access, string> = {
   geen: "/vernast/toegang-vernast-v3.webp",
 };
 
+type Bouw = "renovatie" | "nieuwbouw";
+const BOUWEN: Bouw[] = ["renovatie", "nieuwbouw"];
+const BOUW_FOTO: Record<Bouw, string> = {
+  renovatie: "/simulator/bouw-renovatie.webp",
+  nieuwbouw: "/simulator/bouw-nieuwbouw.webp",
+};
+/*
+  De gevelbreedtes waarvoor er een witte straat (periode na1990) gerenderd is. Een
+  straat die er niet is kost het hele beeld (StraatVangnet in bestanden.ts), dus
+  krijgt een nieuwbouw de dichtstbijzijnde breedte uit deze lijst. De breedte is
+  alleen tekening: het pakket hangt aan de m², niet aan de gevel. Een appartement
+  heeft geen eigen straat per periode en houdt zijn breedte.
+*/
+const NIEUWBOUW_BREEDTES: Partial<Record<Woning, readonly number[]>> = {
+  rijwoning: [6, 7.5],
+  halfopen: [8],
+  open: [10],
+};
+function nieuwbouwBreedte(woning: Woning, b: number): number {
+  const lijst = NIEUWBOUW_BREEDTES[woning];
+  if (!lijst) return b;
+  return lijst.reduce((best, x) => (Math.abs(x - b) < Math.abs(best - b) ? x : best), lijst[0]);
+}
+
+/** Eén scherm binnen stap 3: een laagdikte (gsm), de afwerking, de verwarming of de stroom. */
+type Deelscherm = { k: "dikte"; laag: "pd" | "cd" } | { k: "afwerking" } | { k: "warm" } | { k: "stroom" };
+
+/*
+  De foto's van de tien nieuwe kaarten, onder de namen uit de opdracht (V3 §7.2).
+  Zolang de definitieve foto's er niet zijn, staat op elk pad een lichte
+  placeholder met een lijntekening, in dezelfde verhouding: geen kapotte link en
+  geen verspringende kaart. Vervangen = het bestand overschrijven.
+*/
+const AFWERKING_FOTO: Record<Afwerking, string> = {
+  ceramic_tiles: "/simulator/floor-ceramic-tiles.webp",
+  parquet: "/simulator/floor-parquet.webp",
+  laminate: "/simulator/floor-laminate.webp",
+  pvc_vinyl: "/simulator/floor-pvc-vinyl.webp",
+  resin_floor: "/simulator/floor-resin.webp",
+  other_unknown: "/simulator/floor-other-unknown.webp",
+};
+const VERWARMING_FOTO: Record<Verwarming, string> = {
+  radiators: "/simulator/heating-radiators.webp",
+  underfloor: "/simulator/heating-underfloor.webp",
+  electric: "/simulator/heating-electric.webp",
+  none: "/simulator/heating-none.webp",
+};
+
 const GROOTSTE = MATEN[MATEN.length - 1] ?? 300;
 const KLEINSTE = MATEN[0] ?? 40;
 
 interface State extends Omit<SimAnswers, "woning" | "wat" | "fase" | "verwarmt" | "ruimtes"> {
   woning: Woning | null;
   fase: Fase | null;
-  verwarmt: boolean | null;
+  /*
+    Calculator V3: de vier verwarmingen in plaats van ja/nee. `verwarmt` (wel of
+    geen kachels) volgt daaruit, zie `verwarmingTelt` in src/lib/droogdoel.ts.
+    Een oude stand met alleen `verwarmt` vult hier niets in: uit "ja" valt niet
+    af te leiden of het radiatoren, vloerverwarming of elektrisch is.
+  */
+  verwarming: Verwarming | null;
+  /** De vloerafwerking op de chape; alleen relevant zolang er chape gedroogd wordt. */
+  afwerking: Afwerking | null;
+  /**
+    Renovatie of nieuwbouw (12-12-2026, op vraag), meteen na het woningtype.
+    Alleen voor het beeld: nieuwbouw tekent het huis wit gecrepied, zoals de
+    vochtsimulator een woning van na 1990. Het pakket verandert er niet door.
+  */
+  bouw: Bouw | null;
   /** welke ruimtes per bouwlaag; een lege plek = de standaardindeling */
   kamers: (Programma | undefined)[];
 }
@@ -193,7 +266,9 @@ const START: State = {
   pd: DEFAULT_PD,
   cd: DEFAULT_CD,
   fase: null,
-  verwarmt: null,
+  verwarming: null,
+  afwerking: null,
+  bouw: null,
   kamers: [],
 };
 
@@ -211,7 +286,10 @@ function volledig(s: State, wat: Wat | null): SimAnswers {
     pd: laagWaarde(s.pd, DEFAULT_PD),
     cd: laagWaarde(s.cd, DEFAULT_CD),
     fase,
-    verwarmt: s.verwarmt ?? FASE[fase].verwarmtWaarschijnlijk,
+    // Nog geen verwarming gekozen (de film draait al mee): wat bij die fase hoort.
+    verwarmt: s.verwarming
+      ? verwarmingTelt(s.verwarming, wat === "chape" || wat === "beide")
+      : FASE[fase].verwarmtWaarschijnlijk,
   };
 }
 
@@ -334,6 +412,8 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   */
   const [gsm, setGsm] = useState(false);
   const [deel, setDeel] = useState<0 | 1>(0);
+  /** Stap 0, tweede scherm: renovatie of nieuwbouw, na het woningtype. */
+  const [bouwScherm, setBouwScherm] = useState(false);
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 899px)");
     const kijk = () => setGsm(mq.matches);
@@ -365,7 +445,9 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   // house must not jump with it (Brent 01-12-2026).
   // The attic is a storey on top, not a reason to draw the house narrower: the width is that of
   // the house without it (woningBreedte spreads the area over the storeys; Brent 01-12-2026).
-  const breedte = soort === "water" && ws?.m2 && ws.m2Gezet ? wsBreedte(ws.m2, BREEDTES[woning]) : woningBreedte(woning, huis.size, soort === "water" ? 2 : lagen);
+  const breedteBasis = soort === "water" && ws?.m2 && ws.m2Gezet ? wsBreedte(ws.m2, BREEDTES[woning]) : woningBreedte(woning, huis.size, soort === "water" ? 2 : lagen);
+  const nieuwbouw = soort === "werf" && s.bouw === "nieuwbouw";
+  const breedte = nieuwbouw ? nieuwbouwBreedte(woning, breedteBasis) : breedteBasis;
   // Bij de woningvraag de mini-straat van de andere types al ophalen, in de breedte waarop
   // een wissel uitkomt (kiesWoning zet de geschatte oppervlakte van dat type). Zonder dit
   // stond er na een wissel even geen straat, tot het beeld binnen was.
@@ -432,7 +514,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   const resultaat = useMemo(
     () => (wat ? simResultaat({ ...antwoorden, ruimtes: aantallen.reduce((a, b) => a + b, 0) }) : null),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [wat, s.size, s.pd, s.cd, s.fase, s.verwarmt, woning, lagen, sleutelPlan],
+    [wat, s.size, s.pd, s.cd, s.fase, s.verwarming, woning, lagen, sleutelPlan],
   );
   const aantalToestellen = resultaat ? resultaat.items.reduce((n, it) => n + it.q, 0) : 0;
   /*
@@ -596,16 +678,17 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
     setRonde((r) => r + 1);
   };
 
-  const naar = (n: number, metZone = false) => {
+  const naar = (n: number, metZone = false, deelNa = 0) => {
     // Het droogplan rekent de rit mee: zonder werf eerst de postcodevraag.
     if (n === 4 && soort === "werf" && !metZone) {
       setVraagPc(true);
       return;
     }
     setVraagPc(false);
+    setBouwScherm(false);
     setStap(n);
     setDeel(0);
-    setDeel3(0);
+    setDeel3(deelNa);
     setToonPlan(false);
     // De verdieping die de bezoeker bij de ruimtes koos, blijft in beeld tot het droogplan;
     // daar kiest de film. Terug naar het gelijkvloers liet zijn kamers boven verdwenen lijken.
@@ -631,6 +714,12 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
         fase: k === "chape" ? "chape" : "gepleisterd",
         pd: k === "chape" ? "geen" : p.pd === "geen" ? DEFAULT_PD : p.pd,
         cd: k === "pleister" ? "geen" : p.cd === "geen" ? DEFAULT_CD : p.cd,
+        /*
+          Zonder chape is er geen afwerking om naar te drogen: de waarde gaat weg,
+          en wie daarna toch weer chape aanduidt kiest opnieuw (opdracht F08) —
+          niet stil de vorige keuze terug.
+        */
+        afwerking: k === "pleister" ? null : p.afwerking,
       };
     });
 
@@ -668,7 +757,21 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
     let st: Record<string, unknown> | null = null;
     try { st = JSON.parse(sessionStorage.getItem(STAND_SLEUTEL) ?? "null"); } catch { st = null; }
     if (!st || typeof st !== "object" || !st.s || !st.zone) return;
-    setS(st.s as State);
+    /*
+      Calculator V3: een stand van vóór de nieuwe vragen heeft geen verwarmingstype
+      (alleen `verwarmt`) en geen afwerking. Die verzinnen we niet — "ja" zegt niet
+      welke verwarming het is, en een oude chape heeft geen impliciete tegels.
+      Alles wat geldig is blijft staan; de bezoeker landt op de eerste vraag die
+      nog open is, in plaats van op een droogplan dat er niet mee rekent.
+    */
+    const oud = st.s as Partial<State> & Record<string, unknown>;
+    const drog = st.drogen === "chape" || st.drogen === "pleister" || st.drogen === "beide" ? st.drogen : null;
+    const metChape = drog === "chape" || drog === "beide";
+    const verwarming = isVerwarming(oud.verwarming) ? oud.verwarming : null;
+    const afwerking = metChape && isAfwerking(oud.afwerking) ? oud.afwerking : null;
+    const { verwarmt: _oudVerwarmt, ...rest } = oud;
+    void _oudVerwarmt;
+    setS({ ...START, ...(rest as Partial<State>), verwarming, afwerking });
     setZone(st.zone as Leverzone);
     setPlaats((st.plaats as Plaats) ?? null);
     setContact(typeof st.contact === "string" ? st.contact : "");
@@ -683,6 +786,17 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
     setLagenGezet(st.lagenGezet === true);
     setGestart(true);
     setVraagPc(false);
+    const stroomOk = typeof st.stroom === "string";
+    const open = (metChape && !afwerking) ? "afwerking" : !verwarming ? "warm" : !stroomOk ? "stroom" : null;
+    if (open) {
+      // Dezelfde volgorde als `deelSchermen`: op gsm eerst één diktescherm per laag.
+      const opGsm = window.matchMedia("(max-width: 899px)").matches;
+      const lagenVoor = opGsm ? (drog === "beide" ? 2 : 1) : 0;
+      const plek = open === "afwerking" ? lagenVoor : lagenVoor + (metChape ? 1 : 0) + (open === "stroom" ? 1 : 0);
+      setStap(3);
+      setDeel3(plek);
+      return;
+    }
     setStap(4);
     setFilmKlaar(true);
     // Alleen bij het openen: een latere wijziging van de navigatie mag de stand niet terugzetten.
@@ -709,7 +823,8 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
     staat op deze stap dan ook niet meer (zie .ds-sim[data-stap="0"] .ds-next).
   */
   const kiesWoning = (w: Woning) => {
-    window.setTimeout(() => naar(1), 340);
+    // Eerst nog renovatie of nieuwbouw, dan pas de oppervlakte.
+    window.setTimeout(() => setBouwScherm(true), 340);
     // Hetzelfde type opnieuw aanklikken verandert niets: de keuzes van stap 2 blijven staan.
     if (w === s.woning) return;
     // Niet meer bouwlagen dan dit type toelaat: open bebouwing met vier lagen past in geen pakket.
@@ -722,6 +837,12 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
     setGeraakt([]);
     // Een ander woningtype heeft een andere indeling: de kamers beginnen opnieuw.
     setS((prev) => ({ ...prev, woning: w, verdiepingen, dak: WONING[w].dakToegelaten[0], kamers: [] }));
+  };
+
+  /** Renovatie of nieuwbouw: ook dit is het enige antwoord van zijn scherm, dus zelf door. */
+  const kiesBouw = (b: Bouw) => {
+    setS((p) => ({ ...p, bouw: b }));
+    window.setTimeout(() => naar(1), 340);
   };
 
   /** Bouwlagen of dak gewijzigd: een laag die van soort verandert (zolder wordt verdieping) begint opnieuw. */
@@ -798,8 +919,6 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   /** Standen op de balk, in procent: wat de bezoeker zet en wat wij schatten. */
   const opIk = ((m2 - KLEINSTE) / (GROOTSTE - KLEINSTE)) * 100;
   const opSchat = ((Math.min(GROOTSTE, Math.max(KLEINSTE, schatting)) - KLEINSTE) / (GROOTSTE - KLEINSTE)) * 100;
-  // Before a phase is chosen, neither answer is shown as picked.
-  const verwarmd = s.verwarmt ?? (s.fase ? FASE[s.fase].verwarmtWaarschijnlijk : null);
 
   /**
    * Waterschade: the house opens on the storey the visitor ticked last, and the cause plays there
@@ -840,6 +959,36 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
     drogen === "chape" ? ["cd"] : drogen === "pleister" ? ["pd"] : ["pd", "cd"];
   /** Op desktop staan de keuze en de dikte op één scherm; de verwarming volgt erna. */
   const samen = !gsm;
+  /*
+    De deelschermen van stap 3, als lijst in plaats van tellers (calculator V3,
+    11-12-2026). Op gsm eerst één diktescherm per laag; dan — alleen met chape —
+    de vloerafwerking, direct na de chapedikte; dan verwarming en stroom, elk op
+    een eigen scherm. Op desktop stond de dikte al bij "wat wilt u drogen", en
+    stonden verwarming en stroom samen op één scherm: dat zijn er nu twee.
+    Volgende, Terug en de voortgangsbalk lezen allemaal deze lijst, zodat een
+    andere materiaalkeuze nooit een lege of overgeslagen pagina oplevert.
+  */
+  const chapeNat = faseLagen.includes("cd");
+  const deelSchermen: Deelscherm[] = [
+    ...(samen ? [] : faseLagen.map((laag): Deelscherm => ({ k: "dikte", laag }))),
+    ...(chapeNat ? [{ k: "afwerking" } as const] : []),
+    { k: "warm" },
+    { k: "stroom" },
+  ];
+  const deelNu = deelSchermen[Math.min(deel3, deelSchermen.length - 1)];
+  const laatsteDeel = deel3 >= deelSchermen.length - 1;
+  const oordeel = beoordeel({
+    chapeNat,
+    afwerking: chapeNat ? s.afwerking : null,
+    verwarming: s.verwarming,
+  });
+  const controle = oordeel.status === "controle";
+  const deelNaam = (d: Deelscherm) =>
+    d.k === "afwerking" ? t.v3.stapAfw : d.k === "warm" ? t.v3.stapWarm : d.k === "stroom" ? t.v3.stapStroom : STAPPEN[3];
+  /** Waar de bezoeker staat op de balk: stappen 0–2, de deelschermen van 3, de postcode. */
+  const balkTotaal = 1 + 3 + deelSchermen.length + 1;
+  const balkNu = stap === 0 ? (bouwScherm ? 2 : 1) : stap < 3 ? stap + 2 : vraagPc ? balkTotaal : 4 + Math.min(deel3, deelSchermen.length - 1) + 1;
+  const balkNaam = stap === 0 && bouwScherm ? t.v3.stapBouw : stap < 3 ? STAPPEN[stap] : vraagPc ? t.pcStap : deelNaam(deelNu);
   const verder = stap + 1;
   const zichtbareStappen = STAPPEN.map((naam, i) => ({ naam, i }));
   const stapNr = zichtbareStappen.findIndex(({ i }) => i === stap) + 1;
@@ -895,7 +1044,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
     ...(!(gsm && deel === 0) && programmas.some((_, v) => !geraakt.includes(v)) ? ["kamers"] : []),
   ];
   const volgende: { ok: boolean; label: string; melding?: string; mist?: string[] } =
-    stap === 0 ? { ok: !!s.woning, label: t.volgende }
+    stap === 0 ? (bouwScherm ? { ok: !!s.bouw, label: t.volgende } : { ok: !!s.woning, label: t.volgende })
     /*
       De kamers moeten aangeraakt zijn (07-12-2026, op vraag): met de
       standaardindeling klikte men door zonder te kijken, en het aantal kamers
@@ -935,33 +1084,36 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
       }
     : stap === 3 ? (() => {
         /*
-          De dikte moet gezegd zijn, ook als ze "ik weet het nog niet" is. Elke
-          laag opent op een gangbare maat, dus zag de bezoeker een ingevuld
-          scherm en klikte hij door op ónze schatting — en die maat bepaalt mee
-          hoeveel toestellen er komen. `laagGezet` houdt bij wat hij zelf
-          aanraakte; de uitweg eronder telt daarvoor mee.
+          Elk deelscherm vraagt zijn eigen antwoord. De dikte moet gezegd zijn,
+          ook als ze "ik weet het nog niet" is: elke laag opent op een gangbare
+          maat, en zonder `laagGezet` klikte men door op ónze schatting.
+          Afwerking, verwarming en stroom staan nooit voorgeselecteerd
+          (07-12-2026 en opdracht V3 §3.2/§4.1): wie niets kiest, kan niet door.
         */
-        const teTonen = samen ? faseLagen : faseLagen.slice(deel3, deel3 + 1);
-        const diktesGezet = teTonen.every((l) => laagGezet.includes(l));
-        /*
-          Verwarming en stroom moeten ook echt gekozen zijn (07-12-2026, op vraag):
-          zonder keuze klikte men door, en beide bepalen mee het pakket.
-        */
-        const warmGezet = !(samen || deel3 === faseLagen.length) || s.verwarmt !== null;
-        const stroomGezet = !(samen || deel3 === faseLagen.length + 1) || stroom !== null;
+        const diktesGezet = deelNu.k !== "dikte" || laagGezet.includes(deelNu.laag);
+        const afwGezet = deelNu.k !== "afwerking" || s.afwerking !== null;
+        const warmGezet = deelNu.k !== "warm" || s.verwarming !== null;
+        const stroomGezet = deelNu.k !== "stroom" || stroom !== null;
         return {
-          mist: [...(!samen && !diktesGezet ? ["dikte"] : []), ...(!warmGezet ? ["warm"] : []), ...(!stroomGezet ? ["stroom"] : [])],
-          ok: !!wat && diktesGezet && warmGezet && stroomGezet,
-          label: gsm && deel3 < faseLagen.length + 1 ? t.volgende : t.toonPlan,
+          mist: [
+            ...(!diktesGezet ? ["dikte"] : []),
+            ...(!afwGezet ? ["afw"] : []),
+            ...(!warmGezet ? ["warm"] : []),
+            ...(!stroomGezet ? ["stroom"] : []),
+          ],
+          ok: !!wat && diktesGezet && afwGezet && warmGezet && stroomGezet,
+          label: laatsteDeel ? t.toonPlan : t.volgende,
           melding: !wat
             ? (faseLagen.length > 1 ? t.minstensEen : t.nietsNat)
             : !diktesGezet
               ? t.kiesDikte
-              : !warmGezet
-                ? t.kiesWarm
-                : !stroomGezet
-                  ? t.kiesStroom
-                  : undefined,
+              : !afwGezet
+                ? t.v3.kiesAfw
+                : !warmGezet
+                  ? t.v3.kiesWarm
+                  : !stroomGezet
+                      ? t.kiesStroom
+                      : undefined,
         };
       })()
     : { ok: true, label: t.volgende };
@@ -969,8 +1121,16 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   /* De knop naar het pakket staat in de kaart (desktop) én in de voet (gsm): één adres, één toestand. */
   const planKlaar = filmKlaar || filmDeel >= 1;
   const planHref = resultaat
-    ? lp(`/verhuur/pakket?${configToQuery(resultaat.config)}${leverzoneNaarQuery(zone?.land ?? null, zone?.postcode ?? null)}${toegangNaarQuery(metToegang ? toegang : null)}`)
+    ? lp(`/verhuur/pakket?${configToQuery(resultaat.config)}${leverzoneNaarQuery(zone?.land ?? null, zone?.postcode ?? null)}${toegangNaarQuery(metToegang ? toegang : null)}${droogdoelNaarQuery({ afwerking: chapeNat ? s.afwerking : null, verwarming: s.verwarming })}`)
     : "";
+  /*
+    Een plan dat technische controle vraagt, gaat niet naar het pakket en de
+    betaling: daar zou het als gewone, gegarandeerde boeking verder lopen
+    (opdracht V3 §6.4). Het gaat naar de boekingsaanvraag zonder online
+    betaling — dezelfde weg als een combinatie zonder vast pakket.
+  */
+  const ctaHref = controle ? lp("/booking") : planHref;
+  const ctaTekst = controle ? t.v3.controleKnop : t.planKnop;
 
   // Weergave volgens de klant (TVAC/HTVA); de prijs zelf blijft die van de catalogus.
   const prijs = resultaat ? toon(resultaat.prijs) : null;
@@ -1154,7 +1314,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   }
 
   return (
-    <div className="vh-calc ds-sim" data-stap={stap} data-soort={soort} ref={root}>
+    <div className="vh-calc ds-sim" data-stap={stap} data-soort={soort} data-bouw={stap === 0 && bouwScherm ? "" : undefined} ref={root}>
       <PageMeta
         {...seo}
         jsonLd={[
@@ -1202,8 +1362,28 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
               />
             ) : (
             <>
-            <div className="ds-body" key={stap}>
-              {stap === 0 && (
+            {/* De sleutel noemt elk scherm, niet alleen de stap (12-12-2026, op vraag): de
+                tussenschermen (renovatie/nieuwbouw, afwerking, verwarming, stroom, postcode)
+                verschenen anders zonder de inloop die een nieuwe stap wel kreeg. */}
+            <div className="ds-body" key={`${stap}-${bouwScherm ? "b" : ""}${deel}-${deel3}-${vraagPc ? "pc" : ""}`}>
+              {stap === 0 && bouwScherm && (
+                <div className="ds-kaart ds-stroom ds-v3">
+                  <div className="ds-dikte-kop" id="ds-bouw-kop">{t.v3.bouwKop}</div>
+                  <div className="ds-stroomset" role="radiogroup" aria-labelledby="ds-bouw-kop">
+                    {BOUWEN.map((b) => (
+                      <button key={b} type="button" role="radio" aria-checked={s.bouw === b}
+                        className={`ds-stroomk${s.bouw === b ? " on" : ""}`} onClick={() => kiesBouw(b)}>
+                        <span className="ds-stroom-beeld" aria-hidden="true">
+                          <img src={BOUW_FOTO[b]} alt="" width={148} height={116} loading="lazy" decoding="async" />
+                        </span>
+                        <span className="ds-stroom-t"><b>{t.v3.bouw[b][0]}</b><small>{t.v3.bouw[b][1]}</small></span>
+                        <i className="ds-stroom-v" aria-hidden="true"><Vink grootte={13} /></i>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {stap === 0 && !bouwScherm && (
                 <>
                   <h2>{t.s1Kop}</h2>
                   <div className="ds-cards" role="radiogroup" aria-label={t.typeWoning}>
@@ -1515,59 +1695,68 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                     pleister. Samen op één scherm werd een lijst om door te scrollen.
                     Op desktop stond de dikte al bij de keuze.
                   */}
-                  {!samen && deel3 < faseLagen.length && (
+                  {deelNu.k === "dikte" && (
                     <>
                       <h2>{t.s4Kop}</h2>
                       {diktePaneel}
                     </>
                   )}
                   {/*
-                    De verwarming is een eigen vraag, ná de dikte: zonder verwarming
-                    komen er kachels in het pakket en dat kost geld. Ja/nee verzwijgt
-                    dat; deze twee kaarten zetten het gevolg in het antwoord zelf,
-                    met een vlam en een ijsblokje die het al zeggen voor je leest.
+                    De vloerafwerking: een eigen scherm direct na de chapedikte, alleen
+                    als er chape gedroogd wordt (opdracht V3 §3). Dezelfde fotorijen als
+                    de stroomvraag. Niets voorgeselecteerd: tegels als standaard zou een
+                    droogdoel aannemen dat de klant niet koos. De foto's staan in
+                    public/simulator/ onder de namen uit de opdracht (§7.2); vervang het
+                    bestand en de kaart volgt, zonder codewijziging.
                   */}
-                  {/*
-                    Verwarming en stroom zijn dezelfde soort vraag: twee vakken in
-                    gebroken wit, met rijen eronder. Niets staat voorgeselecteerd —
-                    een groene kaart die de bezoeker niet zelf aanduidde las als een
-                    antwoord dat hij al gegeven had. Antwoordt hij niet, dan rekent
-                    `verwarmd` met wat bij die fase hoort.
-                  */}
-                  {(samen || deel3 === faseLagen.length) && (
-                  <div className={`ds-kaart ds-stroom${rood("warm") ? " ds-kaart--mist" : ""}`}>
-                    {mistLabel("warm")}
-                    <div className="ds-dikte-kop">{t.warmKop}</div>
-                    {/*
-                      Het i-knopje staat náást de keuzeknop, niet erin: een knop
-                      in een knop vuurt bij elke tik ook de keuze af, en dan kiest
-                      iemand "geen verwarming" terwijl hij alleen wilde lezen
-                      waarom dat uitmaakt. De wikkel is `presentation`, zodat de
-                      radiogroep zijn twee radio's blijft zien.
-                    */}
-                    <div className="ds-stroomset" role="radiogroup" aria-label={t.warmKop}>
-                      <span className="ds-keuze" role="presentation">
-                        <button type="button" role="radio" aria-checked={s.verwarmt === true}
-                          className={`ds-stroomk${s.verwarmt === true ? " on" : ""}`} onClick={() => setS((p) => ({ ...p, verwarmt: true }))}>
-                          <span className="ds-stroom-beeld ds-stroom-beeld--warm" aria-hidden="true"><Vlam /></span>
-                          <span className="ds-stroom-t"><b>{t.warmJa[0]}</b><small>{t.warmJa[1]}</small></span>
+                  {deelNu.k === "afwerking" && (
+                  <div className={`ds-kaart ds-stroom ds-v3${rood("afw") ? " ds-kaart--mist" : ""}`}>
+                    {mistLabel("afw")}
+                    <div className="ds-dikte-kop" id="ds-afw-kop">{t.v3.afwKop}</div>
+                    <p className="ds-v3-sub">{t.v3.afwSub}</p>
+                    <div className="ds-stroomset" role="radiogroup" aria-labelledby="ds-afw-kop">
+                      {AFWERKINGEN.map((k) => (
+                        <button key={k} type="button" role="radio" aria-checked={s.afwerking === k}
+                          className={`ds-stroomk${s.afwerking === k ? " on" : ""}`}
+                          onClick={() => setS((p) => ({ ...p, afwerking: k }))}>
+                          <span className="ds-stroom-beeld" aria-hidden="true">
+                            <img src={AFWERKING_FOTO[k]} alt="" width={148} height={116} loading="lazy" decoding="async" />
+                          </span>
+                          <span className="ds-stroom-t"><b>{t.v3.afwerking[k]}</b></span>
                           <i className="ds-stroom-v" aria-hidden="true"><Vink grootte={13} /></i>
                         </button>
-                        <InfoKnop gangbaar={t.warmUitleg[0]} titel={t.warmJa[0]} />
-                      </span>
-                      <span className="ds-keuze" role="presentation">
-                        <button type="button" role="radio" aria-checked={s.verwarmt === false}
-                          className={`ds-stroomk${s.verwarmt === false ? " on" : ""}`} onClick={() => setS((p) => ({ ...p, verwarmt: false }))}>
-                          <span className="ds-stroom-beeld ds-stroom-beeld--warm" aria-hidden="true"><IJsblok /></span>
-                          <span className="ds-stroom-t"><b>{t.warmNee[0]}</b><small>{t.warmNee[1]}</small></span>
-                          <i className="ds-stroom-v" aria-hidden="true"><Vink grootte={13} /></i>
-                        </button>
-                        <InfoKnop gangbaar={t.warmUitleg[1]} titel={t.warmNee[0]} />
-                      </span>
+                      ))}
                     </div>
                   </div>
                   )}
-                  {(samen || deel3 === faseLagen.length + 1) && (
+                  {/*
+                    De verwarming: vier fotokaarten op een eigen scherm, vóór de stroom
+                    (opdracht V3 §4). Ze vervangen "ja, de verwarming werkt / nee, nog
+                    niet". De vervolgvraag "mag ze draaien tijdens het drogen?" is er
+                    op 12-12-2026 op vraag weer uit: wie een verwarming aanduidt, zegt
+                    dat ze werkt. Een ander type kiezen laat de stroomkeuze staan.
+                  */}
+                  {deelNu.k === "warm" && (
+                  <div className={`ds-kaart ds-stroom ds-v3${rood("warm") ? " ds-kaart--mist" : ""}`}>
+                    {mistLabel("warm")}
+                    <div className="ds-dikte-kop" id="ds-warm-kop">{t.v3.warmKop}</div>
+                    <p className="ds-v3-sub">{t.v3.warmSub}</p>
+                    <div className="ds-stroomset" role="radiogroup" aria-labelledby="ds-warm-kop">
+                      {VERWARMINGEN.map((k) => (
+                        <button key={k} type="button" role="radio" aria-checked={s.verwarming === k}
+                          className={`ds-stroomk${s.verwarming === k ? " on" : ""}`}
+                          onClick={() => setS((p) => ({ ...p, verwarming: k }))}>
+                          <span className="ds-stroom-beeld" aria-hidden="true">
+                            <img src={VERWARMING_FOTO[k]} alt="" width={148} height={116} loading="lazy" decoding="async" />
+                          </span>
+                          <span className="ds-stroom-t"><b>{t.v3.verwarming[k][0]}</b><small>{t.v3.verwarming[k][1]}</small></span>
+                          <i className="ds-stroom-v" aria-hidden="true"><Vink grootte={13} /></i>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  )}
+                  {deelNu.k === "stroom" && (
                   <div className={`ds-kaart ds-stroom${rood("stroom") ? " ds-kaart--mist" : ""}`}>
                     {mistLabel("stroom")}
                     <div className="ds-dikte-kop">{t.stroomKop}</div>
@@ -1648,6 +1837,12 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                       <b>{t.toestelTel(geplaatstNu || aantalToestellen)}</b>
                     </li>
                   </ul>
+                  {controle && (
+                    <div className="ds-plan-controle" role="note">
+                      <b>{t.v3.controleKop}</b>
+                      {oordeel.redenen.map((r) => <p key={r}>{t.v3.controleReden[r]}</p>)}
+                    </div>
+                  )}
                   {/*
                     De knop staat er vanaf de eerste seconde (Brent 07-12-2026):
                     wie zijn antwoord al ziet, hoeft de film niet uit te kijken.
@@ -1664,10 +1859,10 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                         <Link
                           className={`ds-plan-knop${klaar ? " klaar" : ""}`}
                           style={{ "--v": klaar ? 1 : filmDeel } as CSSProperties}
-                          to={planHref}
+                          to={ctaHref}
                           onClick={bewaarStand}
                         >
-                          <span>{t.planKnop}</span> <span className="ds-plan-pijl" aria-hidden="true">→</span>
+                          <span>{ctaTekst}</span> <span className="ds-plan-pijl" aria-hidden="true">→</span>
                         </Link>
                       </div>
                     );
@@ -1699,12 +1894,16 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
             <div className="ds-foot">
               <button className={stap === 4 && resultaat ? "ds-rond" : "ds-back"} type="button" aria-label={t.terug}
                 // De eerste vraag heeft geen vorige: de knop houdt zijn plaats, zodat de balk niet verspringt.
-                style={stap === 0 ? { visibility: "hidden" } : undefined}
+                style={stap === 0 && !bouwScherm ? { visibility: "hidden" } : undefined}
                 onClick={() =>
-                  stap === 0 ? undefined
+                  stap === 0 ? (bouwScherm ? setBouwScherm(false) : undefined)
                   : vraagPc ? setVraagPc(false)
                   : ruimteScherm ? setDeel(0)
-                  : gsm && stap === 3 && deel3 > 0 ? setDeel3(deel3 - 1)
+                  // Terug uit de oppervlakte: naar renovatie/nieuwbouw, het scherm dat er net voor kwam.
+                  : stap === 1 ? (naar(0), setBouwScherm(true))
+                  : stap === 3 && deel3 > 0 ? setDeel3(deel3 - 1)
+                  // Terug uit het droogplan: naar het laatste deelscherm (de stroom), niet naar het eerste.
+                  : stap === 4 ? naar(3, false, deelSchermen.length - 1)
                   : naar(terug)
                 }>
                 {stap === 4 && resultaat ? (
@@ -1716,21 +1915,40 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
               {melding && <p className={`ds-melding${teVroeg ? " ds-melding--fout" : ""}`} role={teVroeg ? "alert" : "status"}>{melding}</p>}
               {/* De voortgang staat tussen Terug en Volgende, zoals in het ontwerp; in het droogplan is daar de boekknop. */}
               {stap < 4 && !melding && (
+                /*
+                  Eén punt per scherm van de werkelijke route (calculator V3): stap 3
+                  telt zoveel punten als ze deelschermen heeft — met chape één meer
+                  (de afwerking), op gsm ook de diktes. Zo klopt de voortgang voor
+                  alleen pleister, alleen chape en allebei, zonder vaste nummers.
+                */
                 <ol className="ds-bar" aria-label={soort === "werf"
-                  ? t.stapVan(stapNr + (vraagPc ? 1 : 0), zichtbareStappen.length + 1, vraagPc ? t.pcStap : STAPPEN[stap])
+                  ? t.stapVan(balkNu, balkTotaal, balkNaam)
                   : t.stapVan(stapNr, zichtbareStappen.length, STAPPEN[stap])}>
                   {zichtbareStappen.map(({ naam, i }) => {
-                    const klaar = i < stap || (i === stap && vraagPc);
-                    const nu = i === stap && !vraagPc;
-                    return (
-                      <Fragment key={naam}>
-                        <li className={klaar ? "done" : nu ? "on" : undefined} aria-current={nu ? "step" : undefined} />
-                        {/* De postcode is een eigen stap vlak vóór het droogplan. */}
-                        {soort === "werf" && i === 3 && (
+                    if (soort === "werf" && i === 0) {
+                      return (
+                        <Fragment key={naam}>
+                          <li className={stap > 0 || bouwScherm ? "done" : "on"} aria-current={stap === 0 && !bouwScherm ? "step" : undefined} />
+                          <li className={stap > 0 ? "done" : bouwScherm ? "on" : undefined} aria-current={stap === 0 && bouwScherm ? "step" : undefined} />
+                        </Fragment>
+                      );
+                    }
+                    if (soort === "werf" && i === 3) {
+                      return (
+                        <Fragment key={naam}>
+                          {deelSchermen.map((d, j) => {
+                            const klaar = stap > 3 || vraagPc || (stap === 3 && j < deel3);
+                            const nu = stap === 3 && !vraagPc && j === deel3;
+                            return <li key={`${d.k}-${j}`} className={klaar ? "done" : nu ? "on" : undefined} aria-current={nu ? "step" : undefined} />;
+                          })}
+                          {/* De postcode is een eigen stap vlak vóór het droogplan. */}
                           <li className={vraagPc ? "on" : stap > 3 ? "done" : undefined} aria-current={vraagPc ? "step" : undefined} />
-                        )}
-                      </Fragment>
-                    );
+                        </Fragment>
+                      );
+                    }
+                    const klaar = i < stap;
+                    const nu = i === stap;
+                    return <li key={naam} className={klaar ? "done" : nu ? "on" : undefined} aria-current={nu ? "step" : undefined} />;
                   })}
                 </ol>
               )}
@@ -1741,8 +1959,9 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                   onClick={() =>
                     !volgende.ok ? setTeVroeg(true)
                     : vraagPc ? (pcProef && (setZone(pcProef), naar(4, true)))
+                    : stap === 0 && !bouwScherm ? setBouwScherm(true)
                     : gsm && stap === 1 && deel === 0 ? setDeel(1)
-                    : gsm && stap === 3 && deel3 < faseLagen.length + 1 ? setDeel3(deel3 + 1)
+                    : stap === 3 && !laatsteDeel ? setDeel3(deel3 + 1)
                     : naar(verder)
                   }>
                   {volgende.label}
@@ -1760,10 +1979,10 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                 <Link
                   className={`ds-plan-knop ds-plan-knop--voet${planKlaar ? " klaar" : ""}`}
                   style={{ "--v": planKlaar ? 1 : filmDeel } as CSSProperties}
-                  to={planHref}
+                  to={ctaHref}
                   onClick={bewaarStand}
                 >
-                  <span>{t.planKnop}</span> <span className="ds-plan-pijl" aria-hidden="true">→</span>
+                  <span>{ctaTekst}</span> <span className="ds-plan-pijl" aria-hidden="true">→</span>
                 </Link>
                 <button className="ds-rond ds-rond--rechts" type="button" aria-label={t.opnieuwBeginnen} title={t.opnieuw} onClick={() => { try { sessionStorage.removeItem(STAND_SLEUTEL); } catch { /* niets te wissen */ } setS(START); setDrogen(null); setLaagGezet([]); naar(0); }}>
                   <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5M4 3v3.5h3.5" /></svg>
@@ -1803,6 +2022,8 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                 startBeeld={s === START && stap === 0 && wsPlekken.length === 0}
                 woning={woning}
                 breedte={breedte}
+                // Nieuwbouw: wit gecrepied, met de straat van na 1990 (periode.ts).
+                periode={nieuwbouw ? "na1990" : undefined}
                 verdiepingen={lagen}
                 dak={dak}
                 kamers={kamers}
@@ -2065,20 +2286,6 @@ const LAAG = {
     weken: (cm: number) => (cm <= 4 ? cm : 4 + 2 * (cm - 4)),
   },
 } as const;
-
-/*
-  Vuur en ijs voor de verwarmingsvraag. Geen bibliotheek en geen videobestand:
-  drie gestapelde vlamlagen en een kubus van zes vlakken, alles in CSS (zie
-  `.ds-vlam` en `.ds-ijs` in droogsimulator.css). Blijft scherp op elk scherm en
-  staat stil zodra de bezoeker beweging uitzet.
-*/
-const Vlam = () => (
-  <span className="ds-vlam" aria-hidden="true"><i /><i /><i /></span>
-);
-
-const IJsblok = () => (
-  <span className="ds-ijs" aria-hidden="true"><span><i /><i /><i /><i /><i /><i /></span></span>
-);
 
 const Vink = ({ grootte = 10 }: { grootte?: number }) => (
   <svg width={grootte} height={grootte} viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

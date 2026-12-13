@@ -194,6 +194,31 @@ export interface SimCopy {
   stroomWaarschuwing: string;
   warmJa: [titel: string, gevolg: string];
   warmNee: [titel: string, gevolg: string];
+  /**
+    Calculator V3 (11-12-2026): de vloerafwerking na de chapedikte, de vier
+    verwarmingen op een eigen scherm en de samenvatting van het droogdoel in het
+    droogplan. De kaartlabels staan vast in de opdracht; de waarden zelf staan in
+    src/lib/droogdoel.ts.
+  */
+  v3: {
+    afwKop: string;
+    afwSub: string;
+    afwerking: Record<"ceramic_tiles" | "parquet" | "laminate" | "pvc_vinyl" | "resin_floor" | "other_unknown", string>;
+    warmKop: string;
+    warmSub: string;
+    verwarming: Record<"radiators" | "underfloor" | "electric" | "none", [titel: string, uitleg: string]>;
+    kiesAfw: string;
+    kiesWarm: string;
+    controleKop: string;
+    controleReden: Record<"afwerking_onbekend" | "elektrische_last_onbekend", string>;
+    controleKnop: string;
+    stapAfw: string;
+    stapWarm: string;
+    stapStroom: string;
+    bouwKop: string;
+    bouw: Record<"renovatie" | "nieuwbouw", [titel: string, uitleg: string]>;
+    stapBouw: string;
+  };
   ja: string;
   nee: string;
   kachelsErbij: [vet: string, rest: string];
@@ -477,6 +502,43 @@ export const COPY: Copy<SimCopy> = {
     stroomWaarschuwing: "Zonder stroom kunnen de toestellen niet draaien. We bekijken samen met u wat er mogelijk is.",
     warmJa: ["Ja, de verwarming werkt", "Drogers en ventilatoren doen de rest"],
     warmNee: ["Nee, nog niet", "Wij nemen kachels mee, in uw pakket inbegrepen"],
+    v3: {
+      afwKop: "Welke vloerafwerking gaat u plaatsen?",
+      afwSub: "Zo bepalen we hoe droog uw chape moet zijn.",
+      afwerking: {
+        ceramic_tiles: "Keramische tegels",
+        parquet: "Parket",
+        laminate: "Laminaat",
+        pvc_vinyl: "PVC / vinyl",
+        resin_floor: "Gietvloer (epoxy of PU)",
+        other_unknown: "Andere / nog onbekend",
+      },
+      warmKop: "Welke verwarming heeft uw woning?",
+      warmSub: "Zo weten we of bijkomende verwarming nodig is voor uw droogpakket.",
+      verwarming: {
+        radiators: ["Radiatoren (chauffage)", "Centrale verwarming met radiatoren"],
+        underfloor: ["Vloerverwarming", "Verwarming in de vloer"],
+        electric: ["Elektrische verwarming", "Elektrische kachels of elektrische radiatoren"],
+        none: ["Geen verwarming", "Er is geen verwarming beschikbaar"],
+      },
+      kiesAfw: "Kies de vloerafwerking, of 'Andere / nog onbekend'.",
+      kiesWarm: "Kies welke verwarming er is.",
+      controleKop: "Voorlopig plan: eerst een technische controle",
+      controleReden: {
+        afwerking_onbekend: "De vloerafwerking is nog niet gekend. Een technieker legt het droogdoel vast vóór we een pakket bevestigen.",
+        elektrische_last_onbekend: "Uw elektrische verwarming gebruikt dezelfde stroom als de drogers. Een technieker kijkt na of de aansluiting dat aankan.",
+      },
+      controleKnop: "Vraag een technische controle aan →",
+      stapAfw: "Vloerafwerking",
+      stapWarm: "Verwarming",
+      stapStroom: "Stroom",
+      bouwKop: "Selecteer het type werk",
+      bouw: {
+        renovatie: ["Renovatie", "Een bestaande woning die verbouwd wordt"],
+        nieuwbouw: ["Nieuwbouw", "Een nieuwe woning in opbouw"],
+      },
+      stapBouw: "Renovatie of nieuwbouw",
+    },
     ja: "Ja",
     nee: "Nee",
     kachelsErbij: ["Kachels", " erbij in uw pakket."],
@@ -746,6 +808,43 @@ export const COPY: Copy<SimCopy> = {
     stroomWaarschuwing: "Sans courant, les appareils ne tournent pas. Nous examinons avec vous ce qui est possible.",
     warmJa: ["Oui, le chauffage fonctionne", "Déshumidificateurs et ventilateurs font le reste"],
     warmNee: ["Non, pas encore", "Nous apportons des chauffages, compris dans votre pack"],
+    v3: {
+      afwKop: "Quel revêtement de sol allez-vous poser ?",
+      afwSub: "Cela détermine à quel point votre chape doit être sèche.",
+      afwerking: {
+        ceramic_tiles: "Carrelage céramique",
+        parquet: "Parquet",
+        laminate: "Stratifié",
+        pvc_vinyl: "PVC / vinyle",
+        resin_floor: "Sol coulé (époxy ou PU)",
+        other_unknown: "Autre / pas encore connu",
+      },
+      warmKop: "Quel chauffage a votre logement ?",
+      warmSub: "Ainsi nous savons si un chauffage d'appoint est nécessaire pour votre pack.",
+      verwarming: {
+        radiators: ["Radiateurs (chauffage central)", "Chauffage central avec radiateurs"],
+        underfloor: ["Chauffage par le sol", "Chauffage intégré au sol"],
+        electric: ["Chauffage électrique", "Convecteurs ou radiateurs électriques"],
+        none: ["Pas de chauffage", "Aucun chauffage disponible"],
+      },
+      kiesAfw: "Choisissez le revêtement, ou « Autre / pas encore connu ».",
+      kiesWarm: "Choisissez le chauffage présent.",
+      controleKop: "Plan provisoire : d'abord un contrôle technique",
+      controleReden: {
+        afwerking_onbekend: "Le revêtement n'est pas encore connu. Un technicien fixe l'objectif de séchage avant de confirmer un pack.",
+        elektrische_last_onbekend: "Votre chauffage électrique utilise le même courant que les déshumidificateurs. Un technicien vérifie que le raccordement le supporte.",
+      },
+      controleKnop: "Demander un contrôle technique →",
+      stapAfw: "Revêtement",
+      stapWarm: "Chauffage",
+      stapStroom: "Électricité",
+      bouwKop: "Sélectionnez le type de travaux",
+      bouw: {
+        renovatie: ["Rénovation", "Un logement existant en travaux"],
+        nieuwbouw: ["Construction neuve", "Un nouveau logement en construction"],
+      },
+      stapBouw: "Rénovation ou neuf",
+    },
     ja: "Oui",
     nee: "Non",
     kachelsErbij: ["Chauffages", " ajoutés à votre pack."],
@@ -1014,6 +1113,43 @@ export const COPY: Copy<SimCopy> = {
     stroomWaarschuwing: "Without power the units cannot run. We will look at the options with you.",
     warmJa: ["Yes, the heating works", "Dehumidifiers and fans do the rest"],
     warmNee: ["No, not yet", "We bring heaters, included in your package"],
+    v3: {
+      afwKop: "Which floor finish will you install?",
+      afwSub: "This determines how dry your screed needs to be.",
+      afwerking: {
+        ceramic_tiles: "Ceramic tiles",
+        parquet: "Parquet",
+        laminate: "Laminate",
+        pvc_vinyl: "PVC / vinyl",
+        resin_floor: "Poured floor (epoxy or PU)",
+        other_unknown: "Other / not known yet",
+      },
+      warmKop: "What heating does your home have?",
+      warmSub: "So we know whether extra heating is needed for your drying package.",
+      verwarming: {
+        radiators: ["Radiators (central heating)", "Central heating with radiators"],
+        underfloor: ["Underfloor heating", "Heating in the floor"],
+        electric: ["Electric heating", "Electric heaters or electric radiators"],
+        none: ["No heating", "No heating is available"],
+      },
+      kiesAfw: "Choose the floor finish, or 'Other / not known yet'.",
+      kiesWarm: "Choose which heating there is.",
+      controleKop: "Provisional plan: technical check first",
+      controleReden: {
+        afwerking_onbekend: "The floor finish isn't known yet. A technician sets the drying goal before we confirm a package.",
+        elektrische_last_onbekend: "Your electric heating uses the same power supply as the dehumidifiers. A technician checks that the connection can handle it.",
+      },
+      controleKnop: "Request a technical check →",
+      stapAfw: "Floor finish",
+      stapWarm: "Heating",
+      stapStroom: "Power",
+      bouwKop: "Select the type of work",
+      bouw: {
+        renovatie: ["Renovation", "An existing home being renovated"],
+        nieuwbouw: ["New build", "A new home under construction"],
+      },
+      stapBouw: "Renovation or new build",
+    },
     ja: "Yes",
     nee: "No",
     kachelsErbij: ["Heaters", " added to your package."],

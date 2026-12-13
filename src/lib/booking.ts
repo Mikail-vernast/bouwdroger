@@ -16,6 +16,7 @@ import {
   type DeviceKey,
 } from "../data/verhuur.js";
 import { TARIEVEN } from "../data/tarieven.js";
+import { isAfwerking, isVerwarming, type Afwerking, type Verwarming } from "./droogdoel.js";
 import {
   isLand,
   normaliseerPostcode,
@@ -120,6 +121,13 @@ export interface BookingOptions {
   postcode: string | null;
   /** Leveren buiten de vaste ritdag van de zone, tegen een toeslag. */
   spoed: boolean;
+  /**
+   * Wat de simulator vroeg over het droogdoel (calculator V3): de vloerafwerking
+   * op de chape en de verwarming. Het verandert de prijs niet — die volgt uit
+   * het pakket in `config` — maar Vernast moet bij de eindmeting weten naar welk
+   * droogdoel er gedroogd werd. Optioneel: een boeking zonder simulator heeft het niet.
+   */
+  droogdoel?: { afwerking: Afwerking | null; verwarming: Verwarming | null };
 }
 
 export interface BookingLine {
@@ -203,6 +211,7 @@ function clampInt(n: unknown, min: number, max: number): number {
 /** Maakt van een onbetrouwbare payload een geldige BookingOptions. */
 export function normalizeOptions(raw: unknown): BookingOptions {
   const o = (raw ?? {}) as Partial<BookingOptions>;
+  const droogdoel = droogdoelUit(o.droogdoel);
   const dev: Partial<Record<DeviceKey, number>> = {};
   for (const k of DEVICE_KEYS) {
     const q = clampInt(o.dev?.[k] ?? 0, 0, MAX_EXTRA_DEVICES);
@@ -220,7 +229,19 @@ export function normalizeOptions(raw: unknown): BookingOptions {
     land: isLand(o.land) ? o.land : null,
     postcode: normaliseerPostcode(o.postcode),
     spoed: o.spoed === true,
+    // Alleen waarden uit de vaste lijsten; de rest valt stil weg, zoals elders in deze allowlist.
+    ...(droogdoel ? { droogdoel } : {}),
   };
+}
+
+function droogdoelUit(raw: unknown): BookingOptions["droogdoel"] | null {
+  if (!raw || typeof raw !== "object") return null;
+  const d = raw as Record<string, unknown>;
+  const uit = {
+    afwerking: isAfwerking(d.afwerking) ? d.afwerking : null,
+    verwarming: isVerwarming(d.verwarming) ? d.verwarming : null,
+  };
+  return uit.afwerking || uit.verwarming ? uit : null;
 }
 
 /** Bedrag in eurocent, voor Stripe. */

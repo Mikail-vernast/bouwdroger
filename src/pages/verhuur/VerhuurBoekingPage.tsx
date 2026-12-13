@@ -61,6 +61,7 @@ import {
   ONLINE_DISCOUNT,
   withVat,
 } from "@/lib/booking";
+import { droogdoelNaarQuery, droogdoelUitQuery } from "@/lib/droogdoel";
 import {
   GRATIS_LEVERING_VOETNOOT,
   leverzoneNaarQuery,
@@ -426,6 +427,15 @@ const VerhuurBoekingPage = () => {
     vragen we ze hier niet opnieuw tussen de contactgegevens.
   */
   const toegangUitLink = useMemo(() => toegangUitQuery(searchParams), [searchParams]);
+  /*
+    Het droogdoel uit de simulator (calculator V3): afwerking en verwarming reizen
+    mee in de link en gaan met de order naar het portaal, zodat Vernast bij de
+    eindmeting weet naar welk doel er gedroogd werd. De server filtert opnieuw.
+  */
+  const droogdoelUitLink = useMemo(() => {
+    const d = droogdoelUitQuery(searchParams);
+    return d.afwerking || d.verwarming ? d : null;
+  }, [searchParams]);
   const [access, setAccess] = useState<Access>(() => toegangUitLink ?? normalizeOptions(stored?.options).access);
   /*
     Vast op de enige leverwijze uit `DELIVERY`: de keuzekaart is weg, maar de
@@ -508,7 +518,7 @@ const VerhuurBoekingPage = () => {
   const terugWerf = `${leverzoneNaarQuery(
     uitQuery?.land ?? (customer.land || null),
     uitQuery?.postcode ?? (customer.post || null),
-  )}${toegangNaarQuery(toegangUitLink ?? null)}`;
+  )}${toegangNaarQuery(toegangUitLink ?? null)}${droogdoelUitLink ? droogdoelNaarQuery(droogdoelUitLink) : ""}`;
   /*
     De werf zoals de zoeker ze toont. De postcode blijft de waarheid voor het
     tarief; de gemeente gaat mee naar het leveradres in stap 3, zodat de
@@ -670,8 +680,9 @@ const VerhuurBoekingPage = () => {
         de telefoon, met het bedrag uit `ZONES[].spoed` erbij.
       */
       spoed: false,
+      ...(droogdoelUitLink ? { droogdoel: droogdoelUitLink } : {}),
     }),
-    [cover, extras, pumps, dev, floors, access, delivery, payment, customer.land, customer.post]
+    [cover, extras, pumps, dev, floors, access, delivery, payment, customer.land, customer.post, droogdoelUitLink]
   );
 
   const summary = useMemo(() => bookingSummary(config, options), [config, options]);
