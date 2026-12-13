@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { useWagenAantal } from "@/hooks/useWagenAantal";
 import { CaretIcon, CartIcon, MailIcon, PhoneIcon } from "./icons";
 import FontPreload from "@/components/FontPreload";
 import MobileNav, { MobileNavActions } from "@/components/MobileNav";
@@ -64,6 +65,7 @@ const V3Header = ({ lightAfter = 560, alwaysLightBelow, darkUntil }: V3HeaderPro
   const lastY = useRef(0);
   const t = useCopy(SCHIL_COPY);
   const lp = useLokaalPad();
+  const wagenAantal = useWagenAantal();
   const { ALLES_OVER_DROGEN, MENU_SITUATIES, PAKKETTEN, TOESTELLEN } = navigatie(useTaal());
 
   useEffect(() => {
@@ -328,9 +330,10 @@ const V3Header = ({ lightAfter = 560, alwaysLightBelow, darkUntil }: V3HeaderPro
           <MobileNavActions open={menuOpen} onClick={() => (menuOpen ? sluitMenu() : setMenuOpen(true))} />
         </div>
 
-        <Link className="cart mnav-hide-sm" to={lp("/verhuur/simulator")} aria-label={t.winkelwagen}>
+        {/* Het mandje is de winkelwagen van de afhaalshop, niet de calculator (13-12-2026, op vraag). */}
+        <Link className="cart mnav-hide-sm" to={lp("/verhuur/machines/winkelwagen")} aria-label={t.winkelwagen}>
           <CartIcon />
-          <i id="cartCount">1</i>
+          {wagenAantal > 0 && <i id="cartCount">{wagenAantal}</i>}
         </Link>
         <Link className="btn-offerte mnav-cta-sm" to={lp("/verhuur/simulator")}>
           {t.calculatorKnop}
