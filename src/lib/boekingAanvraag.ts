@@ -35,6 +35,7 @@ import {
   toDeviceLines,
   type DeviceLine,
 } from "./verhuur.js";
+import { droogdoelNotitie } from "./droogdoel.js";
 
 export interface CheckoutBody {
   config?: unknown;
@@ -337,6 +338,12 @@ export async function bereidBoekingVoor(
     nu_betaald: summary.payableGross.toFixed(2),
     saldo_bij_levering: (summary.grossTotal - summary.payableGross).toFixed(2),
     regels: trim(summary.lines.map((l) => `${l.l}: ${l.inc ? "inbegrepen" : l.v}`).join(" | ")),
+    /*
+      Het droogdoel uit de simulator (calculator V3): naar welke afwerking de
+      chape droogt en op welke verwarming gerekend werd. Zonder dat weet de
+      technieker bij de eindmeting niet welke grens geldt. Leeg zonder simulator.
+    */
+    droogdoel: trim(options.droogdoel ? droogdoelNotitie(options.droogdoel) : "", 300),
     klant: trim(customer.name, 120),
     klanttype: type,
     bedrijf: company,

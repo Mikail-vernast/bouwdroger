@@ -17,6 +17,7 @@ import {
 import { catInTaal, productInTaal, packageGalleryAltsInTaal, roleInTaal, specsInTaal } from "@/data/verhuur.fr";
 import { formatEuro, useCopy, useKlant, useLokaalPad, useTaal, useToonBedrag, type Copy } from "@/i18n/useTaal";
 import { DEPOSIT_GROSS, extraNaarQuery, extraUitQuery, onlineKorting, toegangNaarQuery, toegangUitQuery } from "@/lib/booking";
+import { droogdoelNaarQuery, droogdoelUitQuery } from "@/lib/droogdoel";
 import {
   GRATIS_TOT_KM,
   LAAGSTE_TARIEF,
@@ -722,7 +723,7 @@ const VerhuurPakketPage = () => {
   const transportOpMaat = Boolean(leverzone) && transport === null;
   // De toegang uit de simulator reist mee, zodat de boeking ze niet opnieuw vraagt.
   const toegang = toegangUitQuery(searchParams);
-  const bookingHref = `${lp("/verhuur/boeking")}?${configToQuery(config)}${extraNaarQuery(extra)}${leverzoneNaarQuery(leverzone?.land ?? null, leverzone?.postcode ?? null)}${toegangNaarQuery(toegang)}`;
+  const bookingHref = `${lp("/verhuur/boeking")}?${configToQuery(config)}${extraNaarQuery(extra)}${leverzoneNaarQuery(leverzone?.land ?? null, leverzone?.postcode ?? null)}${toegangNaarQuery(toegang)}${droogdoelNaarQuery(droogdoelUitQuery(searchParams))}`;
   /*
     Twee prijzen, zoals de boeking ze ook aanbiedt: volledig online met korting,
     of een vast voorschot nu en de rest bij de installatie. Stond hier alleen de

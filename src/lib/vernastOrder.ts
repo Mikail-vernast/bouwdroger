@@ -209,7 +209,8 @@ export function sessionToVernast(
     rental_end_date: meta(session, "huur_eind"),
     duration_days: Number(meta(session, "huurdagen")) || null,
     order_lines: parseDeviceLines(meta(session, "toestellen")),
-    customer_note: meta(session, "regels"),
+    // Het droogdoel (calculator V3) achter de regels: het portaal heeft er nog geen eigen veld voor.
+    customer_note: [meta(session, "regels"), meta(session, "droogdoel")].filter(Boolean).join(" | ") || null,
     total_price: total,
     currency: (session.currency ?? "eur").toUpperCase(),
     payment_status: paid ? "paid" : "unpaid",

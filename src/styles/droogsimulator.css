@@ -4155,3 +4155,41 @@
 
 /* Welke verdieping nog niet aangepast is: die rij zelf in het rood (09-12-2026). */
 .ds-sim .ds-laagrij.ds-laagrij--mist{box-shadow:0 0 0 2px #c8102e inset;background:#fff5f6}
+
+/* ── Calculator V3 (11-12-2026): afwerking, verwarming en het droogdoel ──
+   Dezelfde fotorijen als de stroomvraag, zodat de nieuwe schermen er niet
+   bijgezet uitzien. Alleen wat er echt nieuw is staat hier: de uitlegzin onder
+   de kop, de noot bij vloerverwarming, en de controlemelding in het plan. */
+.ds-v3-sub{margin:-4px 0 2px;font-size:12.5px;line-height:1.35;color:var(--mid)}
+/* Onder elkaar, net als de stroomvraag (11-12-2026, op vraag): twee kolommen
+   braken de labels in drie regels en leken op een andere vraag. */
+.ds-v3-noot{margin:0;padding:8px 11px;border-radius:11px;background:#fff4e5;color:#6b3a00;font-size:12px;line-height:1.35}
+
+.ds-plan-controle{margin:10px 20px 0;padding:10px 12px;border-radius:12px;background:#fff4e5;color:#6b3a00;font-size:12.5px;line-height:1.4}
+.ds-plan-controle b{display:block;margin-bottom:3px;font-size:13px}
+.ds-plan-controle p{margin:0}
+.ds-plan-controle p + p{margin-top:4px}
+@media (max-width:899px){
+  .ds-plan-controle{margin:8px 14px 0;font-size:12px}
+}
+
+/* Renovatie of nieuwbouw (12-12-2026, op vraag) is het tweede scherm van stap 0: daar
+   hoort wél een Terug-knop, naar het woningtype. De regel hierboven verbergt hem op
+   heel stap 0, omdat het woningtype geen vorige vraag heeft. */
+.ds-sim[data-stap="0"][data-bouw] .ds-foot{justify-content:space-between}
+.ds-sim[data-stap="0"][data-bouw] .ds-foot .ds-back{display:block}
+
+/* Inloop per kaart (12-12-2026, op vraag): elk scherm laadt zoals de woningkeuze, de
+   kaarten schuiven één na één binnen in plaats van alles tegelijk te verschijnen. */
+.ds-sim .ds-cards > .ds-card,
+.ds-sim .ds-stroomset > .ds-stroomk,
+.ds-sim .ds-body > .ds-kaart{animation:ds-kaart-in .5s cubic-bezier(.2,.8,.2,1) backwards}
+.ds-sim .ds-cards > :nth-child(2),.ds-sim .ds-stroomset > :nth-child(2),.ds-sim .ds-body > .ds-kaart:nth-child(2){animation-delay:.06s}
+.ds-sim .ds-cards > :nth-child(3),.ds-sim .ds-stroomset > :nth-child(3),.ds-sim .ds-body > .ds-kaart:nth-child(3){animation-delay:.12s}
+.ds-sim .ds-cards > :nth-child(4),.ds-sim .ds-stroomset > :nth-child(4),.ds-sim .ds-body > .ds-kaart:nth-child(4){animation-delay:.18s}
+.ds-sim .ds-cards > :nth-child(5),.ds-sim .ds-stroomset > :nth-child(5){animation-delay:.24s}
+.ds-sim .ds-cards > :nth-child(6),.ds-sim .ds-stroomset > :nth-child(6){animation-delay:.3s}
+@keyframes ds-kaart-in{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .ds-sim .ds-cards > .ds-card,.ds-sim .ds-stroomset > .ds-stroomk,.ds-sim .ds-body > .ds-kaart{animation:none}
+}
