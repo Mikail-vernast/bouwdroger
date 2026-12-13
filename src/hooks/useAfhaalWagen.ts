@@ -1,5 +1,6 @@
 import { useCallback, useSyncExternalStore } from "react";
 import { PICKUP_BY_KEY } from "@/data/afhalen";
+import { WAGEN_EVENT, WAGEN_KEY } from "@/hooks/useWagenAantal";
 import { normalizeDays, normalizeExtras, normalizeSlot, parseSelection, serializeSelection, type PickupExtras } from "@/lib/afhalen";
 
 /**
@@ -38,7 +39,7 @@ export interface AfhaalWagen {
   extras: PickupExtras;
 }
 
-const KEY = "vernast-afhaalwagen";
+const KEY = WAGEN_KEY;
 
 /** Twee weken: de periode die de meeste afhalers nemen, en die het ontwerp toont. */
 const LEEG: AfhaalWagen = {
@@ -108,6 +109,8 @@ function schrijf(next: AfhaalWagen): void {
     // Zie `lees`: zonder opslag blijft de wagen staan tot de pagina sluit.
   }
   luisteraars.forEach((fn) => fn());
+  // Het mandje in de header (useWagenAantal) luistert hierop: `storage` vuurt niet in dit tabblad.
+  window.dispatchEvent(new Event(WAGEN_EVENT));
 }
 
 function abonneer(fn: () => void): () => void {

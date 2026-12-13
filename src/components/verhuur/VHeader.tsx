@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { useWagenAantal } from "@/hooks/useWagenAantal";
 import { CaretIcon, CartIcon, MailIcon, PhoneIcon } from "./icons";
 import { navigatie } from "@/data/navigation";
 import { useCopy, useLokaalPad, useTaal } from "@/i18n/useTaal";
@@ -27,6 +28,7 @@ const VHeader = () => {
   const ticking = useRef(false);
   const t = useCopy(SCHIL_COPY);
   const lp = useLokaalPad();
+  const wagenAantal = useWagenAantal();
   const { ALLES_OVER_DROGEN, MENU_SITUATIES, PAKKETTEN, TOESTELLEN } = navigatie(useTaal());
 
   useEffect(() => {
@@ -244,9 +246,10 @@ const VHeader = () => {
           <MobileNavActions open={menuOpen} onClick={() => (menuOpen ? sluitMenu() : setMenuOpen(true))} />
         </div>
 
-        <Link className="cart mnav-hide-sm" to={lp("/verhuur/boeking")} aria-label={t.winkelwagen}>
+        {/* Het mandje is de winkelwagen van de afhaalshop, niet de calculator (13-12-2026, op vraag). */}
+        <Link className="cart mnav-hide-sm" to={lp("/verhuur/machines/winkelwagen")} aria-label={t.winkelwagen}>
           <CartIcon />
-          <i>1</i>
+          {wagenAantal > 0 && <i>{wagenAantal}</i>}
         </Link>
 
         <Link className="btn-offerte mnav-cta-sm" to={lp("/verhuur/simulator")}>
