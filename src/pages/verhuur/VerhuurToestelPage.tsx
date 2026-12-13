@@ -43,11 +43,6 @@ import "@/styles/verhuur-fixes.css";
 
 const MAX_QTY = 12;
 
-/** `16/11/26` — dezelfde notatie als in de kalender, zie `Datumkiezer`. */
-const kortDatum = (d: Date) =>
-  `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${String(
-    d.getFullYear(),
-  ).slice(-2)}`;
 
 /*
   De afhaalvragen en -stappen gelden voor elk toestel; ze staan in
@@ -240,14 +235,13 @@ const VerhuurToestelPage = () => {
   }).toString();
 
   /*
-    Van sommige toestellen hebben we er één. Zonder startdatum op deze pagina
-    zegt de badge vanaf wanneer het toestel vrij is; de harde controle zit in
+    Van sommige toestellen hebben we er één. De badge zegt alleen nog of het
+    toestel volledig volgeboekt is; de harde controle zit in
     `api/afhaal-checkout.ts` en geeft een 409.
   */
   const { blocked, loading: checkingDates, horizonDays } = usePickupAvailability(selection, days);
   const eersteVrij = minDate && !checkingDates ? firstFreeDate(minDate, blocked, horizonDays) : minDate;
   const volgeboekt = !!minDate && !checkingDates && eersteVrij === null;
-  const later = !!eersteVrij && !!minDate && eersteVrij > minDate;
 
   const cross = PRODUCT_ORDER.filter((k) => k !== key);
   const periodeLabel = (dagen: number) =>
@@ -396,19 +390,6 @@ const VerhuurToestelPage = () => {
             <div className="pinfo" id="boeken">
               <div className="ptype">{prod.type}</div>
               <h1>{naam}</h1>
-              <div className="promo-online">
-                <CheckIcon size={15} strokeWidth={2.4} />
-                <b>{t.promo}</b>
-                {/*
-                  Proforma, niet "factuur". Wat er na het reserveren vertrekt is
-                  een proforma: de huur loopt nog en de definitieve factuur
-                  volgt pas na de terugbreng, wanneer de periode en eventuele
-                  extra dagen vastliggen. "Instant factuur in uw mailbox" wekte
-                  de verwachting van een boekhoudkundig stuk dat er dan nog niet
-                  is.
-                */}
-                <span>&nbsp;· {t.proforma}</span>
-              </div>
               <p className="psum">{prod.sum}</p>
 
               {vol && (
@@ -448,20 +429,15 @@ const VerhuurToestelPage = () => {
               <div className="book">
                 <div className="bh">
                   {/*
-                    Antwoordt de controle niet, dan staat er "Beschikbaar": de
-                    harde controle zit in `api/afhaal-checkout.ts`. Zonder
-                    startdatum op deze pagina zegt de badge vanaf wanneer het
-                    toestel vrij is.
+                    Gewoon "Beschikbaar", ook als het toestel pas later vrij is:
+                    "Beschikbaar vanaf 16/12/26" las als een toestel dat er nu
+                    niet is, terwijl de bezoeker de startdatum pas in de
+                    winkelwagen kiest en de kalender daar volle dagen
+                    uitschakelt. Alleen volgeboekt zeggen we nog; de harde
+                    controle zit in `api/afhaal-checkout.ts`.
                   */}
-                  <span className={`stock${volgeboekt || later ? " op" : ""}`}>
-                    <span className="d" />{" "}
-                    {checkingDates
-                      ? t.nakijken
-                      : volgeboekt
-                        ? t.volgeboekt
-                        : later && eersteVrij
-                          ? t.beschikbaarVanaf(kortDatum(new Date(`${eersteVrij}T00:00:00`)))
-                          : t.beschikbaar}
+                  <span className={`stock${volgeboekt ? " op" : ""}`}>
+                    <span className="d" /> {volgeboekt ? t.volgeboekt : t.beschikbaar}
                   </span>
                 </div>
                 <div className="bb">
@@ -725,6 +701,8 @@ const VerhuurToestelPage = () => {
         titel={t.faqTitel}
         vragen={questions.map(([q, a]) => ({ q, a }))}
         sleutel="toestel-faq"
+        variant="wit"
+        vraagHref={`${lp("/contact")}#formulier`}
       />
 
       <section className="cta">
