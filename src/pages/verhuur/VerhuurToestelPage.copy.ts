@@ -13,8 +13,6 @@ export interface ToestelCopy {
   home: string;
   toestellen: string;
   afbeelding: (n: number) => string;
-  promo: string;
-  proforma: string;
   ctxBasis: string;
   ctxToestellen: (n: number) => string;
   ctxAanbevolen: string;
@@ -47,7 +45,6 @@ export interface ToestelCopy {
   inWinkelwagen: string;
   totaalExcl: string;
   volgeboekt: string;
-  beschikbaarVanaf: (datum: string) => string;
   vergroten: string;
   sluiten: string;
   vorigeFoto: string;
@@ -127,8 +124,6 @@ export const COPY = {
     home: "Home",
     toestellen: "Toestellen",
     afbeelding: (n) => `Afbeelding ${n}`,
-    promo: "5% korting bij online betalen",
-    proforma: "proforma factuur meteen in uw mailbox",
     ctxBasis: "Op basis van uw berekening:",
     ctxToestellen: (n) => `${n} toestellen`,
     ctxAanbevolen: "aanbevolen",
@@ -160,7 +155,6 @@ export const COPY = {
     inWinkelwagen: "In winkelwagen",
     totaalExcl: "Totaal excl. btw",
     volgeboekt: "Momenteel volgeboekt",
-    beschikbaarVanaf: (datum) => `Beschikbaar vanaf ${datum}`,
     vergroten: "Foto vergroten",
     sluiten: "Sluiten",
     vorigeFoto: "Vorige foto",
@@ -247,8 +241,6 @@ export const COPY = {
     home: "Accueil",
     toestellen: "Appareils",
     afbeelding: (n) => `Image ${n}`,
-    promo: "5 % de réduction en payant en ligne",
-    proforma: "facture pro forma immédiatement dans votre boîte mail",
     ctxBasis: "Sur la base de votre calcul :",
     ctxToestellen: (n) => `${n} appareils`,
     ctxAanbevolen: "recommandés",
@@ -281,7 +273,6 @@ export const COPY = {
     inWinkelwagen: "Ajouter au panier",
     totaalExcl: "Total HTVA",
     volgeboekt: "Actuellement complet",
-    beschikbaarVanaf: (datum) => `Disponible à partir du ${datum}`,
     vergroten: "Agrandir la photo",
     sluiten: "Fermer",
     vorigeFoto: "Photo précédente",
@@ -368,8 +359,6 @@ export const COPY = {
     home: "Home",
     toestellen: "Units",
     afbeelding: (n) => `Image ${n}`,
-    promo: "5% discount when paying online",
-    proforma: "pro forma invoice straight to your inbox",
     ctxBasis: "Based on your calculation:",
     ctxToestellen: (n) => `${n} units`,
     ctxAanbevolen: "recommended",
@@ -401,7 +390,6 @@ export const COPY = {
     inWinkelwagen: "Add to cart",
     totaalExcl: "Total excl. VAT",
     volgeboekt: "Currently fully booked",
-    beschikbaarVanaf: (datum) => `Available from ${datum}`,
     vergroten: "Enlarge photo",
     sluiten: "Close",
     vorigeFoto: "Previous photo",

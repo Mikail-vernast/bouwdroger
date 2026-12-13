@@ -44,28 +44,22 @@
   display: grid;
   grid-template-columns: .72fr 1.28fr;
   gap: 48px;
-  /* `stretch` en niet `start`: de linkerkolom moet de hoogte van de vragen
-     krijgen om haar kaartje naar de onderrand te kunnen duwen. */
-  align-items: stretch;
+  align-items: start;
 }
 @media (max-width: 1040px) {
   .fq-grid { grid-template-columns: 1fr; gap: 34px }
 }
 
 /* ---- de linkerkolom ----
-   De kolom rekt mee met de vragenlijst ernaast en het hulpkaartje zakt naar de
-   onderrand. Het kaartje plakte eerder tegen de titel, met daaronder een gat
-   zo hoog als de kaart zelf: de sectie oogde half leeg terwijl ze vol stond.
-   Nu hangt de titel bovenaan en het kaartje onderaan, en vult de kolom de
-   hoogte van de vragen.
-
-   Sticky kan daardoor niet meer — een element dat de volle rijhoogte heeft,
-   heeft niets om in te schuiven. Dat was hier toch al geen winst: geen enkele
-   FAQ op deze site is lang genoeg om de kolom voorbij te scrollen. */
-.fq-zij { display: flex; flex-direction: column }
-.fq-zij .fq-help { margin-top: auto }
+   Het hulpkaartje staat direct onder de titel. Het zakte eerder met
+   `margin-top:auto` naar de onderrand van de vragenlijst, maar met de eerste
+   vraag open (een lang antwoord) belandde het zo ver onderaan dat het op de
+   toestelpagina pas na scrollen in beeld kwam -- terwijl het juist de uitweg
+   is voor wie zijn vraag niet ziet staan (12-2026). Sticky, zodat het meeloopt
+   wanneer de lijst langer is dan het scherm. */
+.fq-zij { position: sticky; top: 96px }
 @media (max-width: 1040px) {
-  .fq-zij { display: block }
+  .fq-zij { position: static }
   .fq-zij .fq-help { margin-top: 26px }
 }
 .fq-kick {
@@ -81,11 +75,8 @@
   font-weight: 800; font-size: clamp(28px, 3.2vw, 42px); line-height: 1.08;
   letter-spacing: -.025em; text-wrap: balance;
   color: var(--txt, #141414);
-  /* Een echte ondermarge, geen `auto` alleen: het hulpkaartje zakt met
-     `margin-top:auto` naar de onderrand, en wanneer de kolom even hoog is als
-     de vragenlijst blijft daar niets van over -- dan plakte de kaart tegen de
-     titel. Deze marge is het minimum dat er altijd tussen staat. */
-  margin: 0 0 34px;
+  /* De afstand tot het hulpkaartje zit in de `margin-top` van `.fq-help`. */
+  margin: 0;
 }
 .fq.rood .fq-titel { color: #fff }
 
