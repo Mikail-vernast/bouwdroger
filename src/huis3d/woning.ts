@@ -684,6 +684,16 @@ function laagPlan(woning: Woning, v: number, lagen: number, dak: Dak, programma:
   const zb = gangDiepte(l, band);
   const trappen = lagen > 1 ? trappenVan(v, lagen, w, zb) : [];
 
+  // One room on a single storey (no stair to reach): the whole floor is that room, with the front
+  // door straight into it. Otherwise the leftover strip became a hall as big as the room itself,
+  // and one chosen room showed as two (Brent, 14-12-2026).
+  if (trappen.length === 0 && v === 0 && ruimtes.length === 1) {
+    const voordeur: Opening = woning === "appartement"
+      ? { verdieping: v, as: "z", vast: 0, van: l / 2 - 0.45, tot: l / 2 + 0.45, soort: "voordeur", kant: 1 }
+      : { verdieping: v, as: "x", vast: l, van: woning === "open" ? w / 2 - 0.45 : 0.25, tot: woning === "open" ? w / 2 + 0.45 : 1.15, soort: "voordeur", kant: -1 };
+    return { kamers: [{ id: `${v}-0`, naam: ruimtes[0].naam, verdieping: v, x: 0, z: 0, w, l, soort: "kamer" }], openingen: [voordeur], trappen };
+  }
+
   // Een open zolder is één ruimte: de trap komt erin uit.
   if (soort === "zolder" && ruimtes.length === 1 && ruimtes[0].naam === "Zolder") {
     return { kamers: [{ id: `${v}-0`, naam: "Zolder", verdieping: v, x: 0, z: 0, w, l, soort: "kamer" }], openingen: [], trappen };
