@@ -46,7 +46,7 @@ function tegel(t: Texture, pw: number, ph: number): Texture {
   return c;
 }
 
-function bouwKelder(W: number, L: number, hoek: Hoek, trap: KelderTrap, raam: Raam | null, maat?: KelderMaat) {
+function bouwKelder(W: number, L: number, hoek: Hoek, trap: KelderTrap, raam: Raam | null, maat?: KelderMaat, vrijRaam: Raam | null = raam) {
   const B = new Bouwer();
   // The floor: one storey down, or as far down as a cellar of its own height.
   const yf = maat ? -maat.h : KELDER * FH + SLAB, yb = yf - SLAB;
@@ -194,7 +194,7 @@ function bouwKelder(W: number, L: number, hoek: Hoek, trap: KelderTrap, raam: Ra
     blokA("leuning", aOp(d) - 0.012, aOp(d) + 0.012, y - 0.03, y, Math.min(cW, c0 + 0.001), Math.max(cW, c0 + 0.001));
   }
 
-  inrichten(B, w, l, hoek, trap, raam, yf, Boolean(maat), binnen);
+  inrichten(B, w, l, hoek, trap, vrijRaam, yf, Boolean(maat), binnen);
   return B.bouw();
 }
 
@@ -369,10 +369,19 @@ function plaatsStukken(w: number, l: number, hoek: Hoek, trap: KelderTrap, raam:
  * of them, like the water damage simulator's burst pipe. With each, the height its body spans
  * (`onder` to `hoog`, above the floor), for what must know what it hides from the camera.
  */
+/**
+ * Where the window is, or would be, for laying out the contents: the same spot kept free with
+ * or without a window, so switching the window on or off (KelderMaat.raam) only takes the
+ * window away and does not move every piece in the cellar.
+ */
+function plaatsRaam(trappen: readonly Trap[], w: number, maat?: KelderMaat): Raam | null {
+  return kelderRaam(trappen, w, maat && { ...maat, raam: true });
+}
+
 export function kelderBezet(w: number, l: number, hoek: Hoek, trappen: readonly Trap[], maat?: KelderMaat): { vak: Rechthoek; onder: number; hoog: number }[] {
   const trap = kelderTrap(trappen, w, maat);
   const binnen = maat ? kelderBinnenmuren(maat, trap) : [];
-  return plaatsStukken(maat?.w ?? w, maat?.l ?? l, hoek, trap, kelderRaam(trappen, w, maat), Boolean(maat), maat?.h, binnen).gekozen.map((g) => ({ vak: g.vak, onder: g.stuk.onder ?? 0, hoog: g.stuk.hoog }));
+  return plaatsStukken(maat?.w ?? w, maat?.l ?? l, hoek, trap, plaatsRaam(trappen, w, maat), Boolean(maat), maat?.h, binnen).gekozen.map((g) => ({ vak: g.vak, onder: g.stuk.onder ?? 0, hoog: g.stuk.hoog }));
 }
 
 function inrichten(B: Bouwer, w: number, l: number, hoek: Hoek, trap: KelderTrap, raam: Raam | null, yf: number, meer: boolean,
@@ -466,7 +475,8 @@ export default function Kelder3D({ w, l, hoek, trappen, straat, maat }: Props) {
   [mw, ml, mh, mk, mr]);
   const trap = useMemo(() => kelderTrap(trappen, w, m), [trappen, w, m]);
   const raam = useMemo(() => kelderRaam(trappen, w, m), [trappen, w, m]);
-  const geos = useMemo(() => bouwKelder(w, l, hoek, trap, raam, m), [w, l, hoek, trap, raam, m]);
+  const vrijRaam = useMemo(() => plaatsRaam(trappen, w, m), [trappen, w, m]);
+  const geos = useMemo(() => bouwKelder(w, l, hoek, trap, raam, m, vrijRaam), [w, l, hoek, trap, raam, m, vrijRaam]);
   useEffect(() => () => { for (const g of geos.values()) g.dispose(); }, [geos]);
 
   return (
