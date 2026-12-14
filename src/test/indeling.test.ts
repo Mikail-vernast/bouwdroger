@@ -103,7 +103,9 @@ function overtredingen({ woning, b: w, lagen, v, dak, plan }: Geval): string[] {
   const circ = laag.filter((k) => k.soort === "circulatie");
   const circV = circ.map(vak);
   const kamers = laag.filter((k) => k.soort === "kamer");
-  const open = laag.length === 1 && laag[0].naam === "Zolder";
+  // A single storey with one room is a studio: the front door opens straight into it, no hall.
+  const studio = v === 0 && laag.length === 1 && laag[0].soort === "kamer" && plan.trappen.length === 0;
+  const open = studio || (laag.length === 1 && laag[0].naam === "Zolder");
   const openingen = plan.openingen.filter((o) => o.verdieping === v);
   const trappen = plan.trappen.filter((t) => t.verdieping === v);
   const trapV = trappen.map((t) => ({ x0: t.x, x1: t.x + t.w, z0: t.z, z1: t.z + t.l }));
@@ -119,7 +121,7 @@ function overtredingen({ woning, b: w, lagen, v, dak, plan }: Geval): string[] {
       const binnenkant = app ? { x0: 0, x1: 0.6, z0: o.van, z1: o.tot } : { x0: o.van, x1: o.tot, z0: l - 0.6, z1: l };
       const hal = circ.find((k) => binnen(binnenkant, [vak(k)]));
       if (app ? o.as !== "z" || Math.abs(o.vast) > E : o.as !== "x" || Math.abs(o.vast - l) > E) fout.push(app ? "voordeur niet in de linkerwand" : "voordeur niet in de voorgevel");
-      if (!hal || hal.naam !== "Hal") fout.push(`voordeur komt uit in ${hal?.naam ?? "een kamer"}, niet in de hal`);
+      if (!studio && (!hal || hal.naam !== "Hal")) fout.push(`voordeur komt uit in ${hal?.naam ?? "een kamer"}, niet in de hal`);
     }
   }
 

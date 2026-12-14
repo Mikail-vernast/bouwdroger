@@ -208,7 +208,9 @@ describe("kamersVoor", () => {
             expect(laag.filter((k) => k.soort === "kamer").length, `${woning} ${b} ${dak} laag ${v}`).toBe(Math.min(n, maxKamers(woning, v, lagen, dak, b)));
             // Een open zolder is één ruimte met de trap erin: daar is geen overloop.
             const openZolder = laag.length === 1 && laag[0].naam === "Zolder";
-            expect(openZolder || laag.some((k) => k.soort === "circulatie")).toBe(true);
+            // One room on a single storey is a studio: the front door opens into it.
+            const studio = lagen === 1 && laag.length === 1;
+            expect(openZolder || studio || laag.some((k) => k.soort === "circulatie")).toBe(true);
             const som = laag.reduce((s, k) => s + k.w * k.l, 0);
             expect(som, `${woning} ${b} ${dak} ${lagen} laag ${v}`).toBeCloseTo(w * l, 6);
             expect(w).toBeCloseTo(b, 6);
