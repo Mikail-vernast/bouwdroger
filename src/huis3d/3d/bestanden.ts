@@ -71,11 +71,27 @@ export function heeftStraat(woning: string): woning is StraatWoning {
 }
 
 /**
+ * The widths with a modern apartment block around the unit (straat.py MODERN, PERIODE=na1990):
+ * the drying simulator draws a new-build apartment at 9 m (VerhuurSimulatorPage:
+ * NIEUWBOUW_BREEDTES). At any other width, and before 1950 (no render), an apartment keeps the
+ * brick block: a street that is not there costs the whole picture (StraatVangnet).
+ */
+const APPARTEMENT_NA1990: ReadonlySet<number> = new Set([90]);
+
+/** The period of the street a house of this type, period and width stands in. */
+export function straatPeriodeVan(woning: string, periode: Periode, breedte?: number): Periode {
+  if (woning !== "appartement" || periode === "1950-1990") return periode;
+  if (periode === "voor1950") return "1950-1990";
+  return breedte === undefined || APPARTEMENT_NA1990.has(Math.round(breedte * 10)) ? periode : "1950-1990";
+}
+
+/**
  * One render per facade width (BREEDTES), named by decimetres: halfopen-b80-achter.webp.
  * An apartment also has one per number of storeys (1 or 2): the roof edge of the
  * building around it follows the top of the unit, appartement-b90-l2-achter.webp.
  */
-/** A building period other than 1950–1990 has its own street, with neighbours of that time: -voor1950, -na1990. */
+/** A building period other than 1950–1990 has its own street, with neighbours of that time: -voor1950, -na1990.
+ * An apartment has a brick block (1950–1990) and a modern one (-na1990, see straatPeriodeVan). */
 /** `doorsnede` 1|2: the same street with the neighbours cut at that storey's ceiling (straat.py SNEDE). */
 /**
  * `hoek`: the corner the camera looks from. Front right is the street every simulator has; a
@@ -86,7 +102,8 @@ export function heeftStraat(woning: string): woning is StraatWoning {
 export function straatBeelden(woning: StraatWoning, breedte: number, maat: StraatMaat, lagen = 1, periode: Periode = "1950-1990", doorsnede = 0, hoek?: Hoek): [string, string] {
   const s = maat === "groot" ? "" : `-${maat}`;
   const l = woning === "appartement" ? `-l${Math.min(2, Math.max(1, Math.round(lagen)))}` : "";
-  const p = periode === "1950-1990" || woning === "appartement" ? "" : `-${periode}`;
+  const sp = straatPeriodeVan(woning, periode, breedte);
+  const p = sp === "1950-1990" ? "" : `-${sp}`;
   const h = !doorsnede && straatHoekEcht(woning, breedte, periode, hoek) ? `-${hoekCode(hoek!)}` : "";
   const b = `${woning}-b${Math.round(breedte * 10)}${l}${p}${doorsnede ? `-snede${doorsnede}` : ""}${h}`;
   // De scherpe maten zijn AVIF: de helft van de bytes van WebP voor dit gras en deze hagen.
