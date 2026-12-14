@@ -196,12 +196,14 @@ const BOUW_FOTO: Record<Bouw, string> = {
   straat die er niet is kost het hele beeld (StraatVangnet in bestanden.ts), dus
   krijgt een nieuwbouw de dichtstbijzijnde breedte uit deze lijst. De breedte is
   alleen tekening: het pakket hangt aan de m², niet aan de gevel. Een appartement
-  heeft geen eigen straat per periode en houdt zijn breedte.
+  staat na 1990 in het moderne blok (witte crepi, straat.py MODERN), dat er alleen
+  op 9 m is.
 */
 const NIEUWBOUW_BREEDTES: Partial<Record<Woning, readonly number[]>> = {
   rijwoning: [6, 7.5],
   halfopen: [8],
   open: [10],
+  appartement: [9],
 };
 function nieuwbouwBreedte(woning: Woning, b: number): number {
   const lijst = NIEUWBOUW_BREEDTES[woning];

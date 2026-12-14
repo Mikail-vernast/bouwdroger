@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { nokHoogte } from "./maten";
 import { periodeVan } from "./periode";
 import { planVoor, WONING } from "./woning";
-import { straatBeelden, straatHoekEcht } from "./3d/bestanden";
+import { straatBeelden, straatHoekEcht, straatPeriodeVan } from "./3d/bestanden";
 
 describe("building period of the drawn house", () => {
   it("falls back to 1950–1990, the house it always drew, without a known period", () => {
@@ -40,11 +40,21 @@ describe("building period of the drawn house", () => {
     for (const r of na) expect(r.onder).toBeLessThan(0.1);
   });
 
-  it("gives each period its own street, except 1950–1990 and the apartment", () => {
+  it("gives each period its own street, except 1950–1990", () => {
     expect(straatBeelden("halfopen", 8, "mini")[0]).toBe("/simulator/straat/halfopen-b80-achter-mini.webp");
     expect(straatBeelden("halfopen", 8, "mini", 1, "1950-1990")[0]).toBe("/simulator/straat/halfopen-b80-achter-mini.webp");
     expect(straatBeelden("halfopen", 8, "groot", 1, "voor1950")[1]).toBe("/simulator/straat/halfopen-b80-voor1950-voor.avif");
-    expect(straatBeelden("appartement", 9, "mini", 2, "na1990")[0]).toBe("/simulator/straat/appartement-b90-l2-achter-mini.webp");
+  });
+
+  it("puts a new-build apartment in the modern block at 9 m, and keeps the brick block otherwise", () => {
+    expect(straatBeelden("appartement", 9, "mini", 2, "na1990")[0]).toBe("/simulator/straat/appartement-b90-l2-na1990-achter-mini.webp");
+    expect(straatBeelden("appartement", 9, "groot", 1, "na1990")[1]).toBe("/simulator/straat/appartement-b90-l1-na1990-voor.avif");
+    // No render of these: the brick block, never a picture that is not there (StraatVangnet).
+    expect(straatBeelden("appartement", 9, "mini", 1, "voor1950")[0]).toBe("/simulator/straat/appartement-b90-l1-achter-mini.webp");
+    expect(straatBeelden("appartement", 8, "mini", 1, "na1990")[0]).toBe("/simulator/straat/appartement-b80-l1-achter-mini.webp");
+    expect(straatPeriodeVan("appartement", "voor1950")).toBe("1950-1990");
+    expect(straatPeriodeVan("appartement", "na1990")).toBe("na1990");
+    expect(straatPeriodeVan("halfopen", "voor1950")).toBe("voor1950");
   });
 
   it("takes a corner's own street only when it is in STRAAT_HOEKEN, and never for the cut street", () => {

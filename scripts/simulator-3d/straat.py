@@ -81,6 +81,8 @@ CONTROLE = bool(os.environ.get("CONTROLE"))
 BOUWLAGEN = int(os.environ.get("BOUWLAGEN", "1"))
 PERIODE = os.environ.get("PERIODE", "")
 assert PERIODE in ("", "voor1950", "na1990"), PERIODE
+# Een appartement bestaat in 1950–1990 (baksteen) en na 1990 (het moderne blok, MODERN).
+assert not (WONING == "appartement" and PERIODE == "voor1950"), "appartement: geen voor1950"
 # SNEDE=1|2: the same street with every neighbour's house cut flat at the ceiling of the open
 # storey of the live house (1 = ground floor, 2 = first floor), like an architect's section of
 # the whole row. The simulator blends to it while the live house opens (straat.tsx): before,
@@ -268,7 +270,7 @@ def pbr(naam, map_, maat, tint=None):
     return m
 
 
-def tegel(naam, pad, rough=0.85, tint=None):
+def tegel(naam, pad, rough=0.85, tint=None, reliëf=0.5):
     """Een tegel uit de simulator zelf (public/simulator/3d), op UV in meter, met reliëf."""
     m = bpy.data.materials.new(naam)
     m.use_nodes = True
@@ -284,7 +286,7 @@ def tegel(naam, pad, rough=0.85, tint=None):
     bw = nt.nodes.new("ShaderNodeRGBToBW")
     nt.links.new(t.outputs["Color"], bw.inputs["Color"])
     bump = nt.nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 0.5
+    bump.inputs["Strength"].default_value = reliëf
     bump.inputs["Distance"].default_value = 0.01
     nt.links.new(bw.outputs["Val"], bump.inputs["Height"])
     nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
@@ -432,6 +434,19 @@ elif PERIODE == "na1990":
     M["pannen"] = tegel("pannen", f"{REPO}/public/simulator/3d/dakpannen.webp", 0.5, tint=srgb("#7a7c80"))
     M["kader"] = kleur("kader", srgb("#2b2d30"), 0.35)
     M["deur"] = kleur("deur", srgb("#2b2d30"), 0.4)
+    if WONING == "appartement":
+        # Het moderne blok (MODERN): exact de crepi van de live unit (periode.ts na1990:
+        # #eef1f4 op pleister.webp, IsoHouse3D roughness 0,97 en een zacht reliëf), een sokkel
+        # in donkergrijze gevelsteen, trappenhallen in donkere baksteen, balkons in
+        # lichtgrijs architectonisch beton.
+        M["crepiapp"] = tegel("crepiapp", PLEISTER, 0.97, tint=srgb("#eef1f4"), reliëf=0.25)
+        # De baksteentegel is zelf rood (gemiddeld lineair 0,331 / 0,186 / 0,135): een grijze
+        # tint erover bleef bruin. Gedeeld door dat gemiddelde komt de gevel uit op de tint.
+        gem = (0.331, 0.186, 0.135)
+        grijs = lambda h: tuple(c / g for c, g in zip(srgb(h), gem))
+        M["sokkel"] = tegel("sokkel", BAKSTEEN, 0.9, tint=grijs("#5a5b5e"))
+        M["kernsteen"] = tegel("kernsteen", BAKSTEEN, 0.9, tint=grijs("#3f4043"))
+        M["archbeton"] = kleur("archbeton", srgb("#c4c4c1"), 0.8)
 
 if ROUW:
     # Grijze blokken: alleen volume en uitlijning beoordelen.
@@ -468,17 +483,19 @@ def vlak(naam, x0, z0, x1, z1, mat, y=0.0):
 BLOK_VLAKKEN = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (2, 3, 7, 6), (0, 4, 7, 3), (1, 2, 6, 5)]
 
 
-def live_uv(p, ax):
+def live_uv(p, ax, per=(3.232, 1.984)):
     """UV zoals de live woning (geo.ts: wereldUv) in baksteenperiodes: gevels op x of
     z en de hoogte boven de vloer van de unit, vloeren op x/z. Zo lopen de lagen
-    baksteen van de render en van de live gevel op dezelfde hoogte door."""
+    baksteen van de render en van de live gevel op dezelfde hoogte door. De crepi
+    (na 1990) legt één pleistertegel per 1,5 m (IsoHouse3D: crepi.repeat 1/1,5) op
+    dezelfde oorsprong: per=(1.5, 1.5), anders verspringt de korrel op de naad."""
     x, z, y = p[0], -p[1], p[2] - YU
     if ax == 2:
-        return (x / 3.232, z / 1.984)
-    return ((z if ax == 0 else x) / 3.232, y / 1.984)
+        return (x / per[0], z / per[1])
+    return ((z if ax == 0 else x) / per[0], y / per[1])
 
 
-def blok(naam, x0, x1, y0, y1, z0, z1, mat, bevel=0.0, uv_live=False):
+def blok(naam, x0, x1, y0, y1, z0, z1, mat, bevel=0.0, uv_live=False, per=(3.232, 1.984)):
     """Een balk via de data-API: bpy.ops kost per aanroep een scène-update, en met
     een paar duizend blokken (ramen, palen, schermen) was dat minuten opbouwtijd."""
     x0, x1 = sorted((x0, x1))
@@ -492,7 +509,7 @@ def blok(naam, x0, x1, y0, y1, z0, z1, mat, bevel=0.0, uv_live=False):
         nrm = (a[1] - a[0]).cross(a[2] - a[0])
         ax = max(range(3), key=lambda k: abs(nrm[k]))
         u_as, v_as = [k for k in range(3) if k != ax]
-        uvs += [live_uv(p, ax) if uv_live else (p[u_as] / 3.232, p[v_as] / 1.984) for p in a]
+        uvs += [live_uv(p, ax, per) if uv_live else (p[u_as] / 3.232, p[v_as] / 1.984) for p in a]
     o = mesh(naam, vs, BLOK_VLAKKEN, mat, uvs=uvs)
     if bevel:
         b = o.modifiers.new("bevel", "BEVEL")
@@ -535,7 +552,7 @@ class Gevel:
             return blok(naam, u0, u1, y0, y1, a, b, mat)
         return blok(naam, a, b, y0, y1, u0, u1, mat)
 
-    def raam(self, u0, u1, y0, y1, dorpel=True, kader="kader", kalf=0.0):
+    def raam(self, u0, u1, y0, y1, dorpel=True, kader="kader", kalf=0.0, stijl=None):
         self.blok("glas", u0, u1, y0, y1, 0, 0.015, M["glas"])
         # De latten stuiken tegen elkaar en overlappen nergens: in Blender 5.3 (Metal)
         # gaven de samenvallende vlakken van overlappende latten zwarte stippen in elke hoek.
@@ -544,7 +561,7 @@ class Gevel:
             self.blok("kader", a0, a1, b0, b1, 0, 0.05, M[kader])
         if kalf:  # bovenlicht, zoals de ramen van de live unit
             self.blok("kader", u0 + k, u1 - k, y1 - kalf - 0.035, y1 - kalf + 0.035, 0, 0.05, M[kader])
-        if u1 - u0 > 1.1:  # middenstijl zoals bij een draai-kipraam
+        if (u1 - u0 > 1.1) if stijl is None else stijl:  # middenstijl zoals bij een draai-kipraam
             um = (u0 + u1) / 2
             self.blok("kader", um - 0.035, um + 0.035, y0 + k, y1 - (kalf + 0.035 if kalf else k), 0, 0.05, M[kader])
         if dorpel:
@@ -1599,6 +1616,10 @@ def omgeving():
 # privétuintjes van de gelijkvloerse units.
 
 TOP = YU + BOUWLAGEN * FH  # bovenkant van de gevels = daktop van de live unit
+# Na 1990 (PERIODE=na1990) het moderne blok: witte crepi zoals de live unit, een donkere
+# sokkel op het gelijkvloers, donkere trappenhallen, antraciet schrijnwerk. Zonder periode
+# blijft alles exact zoals de 18 bakstenen renders.
+MODERN = APP and PERIODE == "na1990"
 KERN = 3.2
 UB = W + 2 * T  # een unit buitenwerks
 BALKON = os.environ.get("BALKON", "1") != "0"
@@ -1609,7 +1630,22 @@ def vlak_mat(naam, x0, z0, x1, z1, mat, y):
 
 
 def steen(naam, x0, x1, y0, y1, z0, z1, mat="steenapp"):
-    return blok(naam, x0, x1, y0, y1, z0, z1, M[mat], uv_live=True)
+    per = (1.5, 1.5) if mat == "crepiapp" else (3.232, 1.984)
+    return blok(naam, x0, x1, y0, y1, z0, z1, M[mat], uv_live=True, per=per)
+
+
+def gevelmassa(naam, x0, x1, y1, z0, z1):
+    """Het volume van een travee of van het gebouw onder de unit, van de straat tot y1.
+    MODERN: het gelijkvloers als sokkel in donkere gevelsteen, crepi erboven."""
+    if not MODERN:
+        return steen(naam, x0, x1, 0, y1, z0, z1)
+    steen(naam + "-sokkel", x0, x1, 0, FH, z0, z1, "sokkel")
+    return steen(naam, x0, x1, FH, y1, z0, z1, "crepiapp")
+
+
+def app_stijl(a0, a1):
+    """Middenstijl zoals de live unit (IsoHouse3D gevelGaten): na 1990 pas boven 1,9 m."""
+    return (a1 - a0 > 1.9) if MODERN else None
 
 
 def dakrand(x0, x1, z0, z1, y):
@@ -1638,17 +1674,21 @@ def app_ramen(v, terras=False):
     """De voorramen van een appartement zoals de live unit ze krijgt (huis3d/woning.ts:
     gevelKolommen en raamMaat, zonder voordeur in de gevel): een kolomraster over de
     breedte, beneden breed en laag, boven smaller. Met `terras` zijn het raamdeuren.
-    Geeft (a0, a1, borstwering, bovenlicht) vanaf de binnenkant van de linkermuur; de
-    latei ligt op 2,30 m. Het plan laat soms een kolom weg (een keuken tegen de gevel)
-    of maakt er een hoog raam van; de render toont de gewone gevel."""
+    Geeft (a0, a1, borstwering, bovenlicht, latei) vanaf de binnenkant van de linkermuur.
+    Het plan laat soms een kolom weg (een keuken tegen de gevel) of maakt er een hoog
+    raam van; de render toont de gewone gevel. MODERN volgt raamMaat voor na1990:
+    breed en tot op de vloer, latei 2,35 m beneden, geen bovenlicht."""
     n = 2 if W < 7 else 3 if W < 9.5 else 4
     stapw = W / n
     bw = min(1.3, stapw * 0.58)
+    if MODERN:
+        breed, onder, boven = (min(2.4, bw * 1.75), 0.02, 2.35) if v == 0 else (min(1.7, bw * 1.25), 0.6, 2.3)
+        return [(stapw * (k + 0.5) - breed / 2, stapw * (k + 0.5) + breed / 2, onder, 0.0, boven) for k in range(n)]
     breed, onder = (min(1.75, bw * 1.3), 0.45) if v == 0 else (min(1.1, bw * 0.82), 1.0)
     if terras and v == 0:
         onder = 0.02
     kalf = 0.5 if 2.3 - onder > 1.2 and onder > 0.1 else 0.0
-    return [(stapw * (k + 0.5) - breed / 2, stapw * (k + 0.5) + breed / 2, onder, kalf) for k in range(n)]
+    return [(stapw * (k + 0.5) - breed / 2, stapw * (k + 0.5) + breed / 2, onder, kalf, 2.3) for k in range(n)]
 
 
 def app_zijramen(v):
@@ -1666,24 +1706,26 @@ def app_laag(g, x0, yf, v, terras=False, balkons=False):
     """Ramen van één appartement in de voorgevel (x0 = binnenkant linkermuur), en
     met `balkons` een balkon voor de raamdeur van de leefruimte."""
     ramen = app_ramen(v, terras)
-    for a0, a1, b0, kalf in ramen:
-        g.raam(x0 + a0, x0 + a1, yf + b0, yf + 2.3, dorpel=b0 > 0.1, kalf=kalf)
+    for a0, a1, b0, kalf, boven in ramen:
+        g.raam(x0 + a0, x0 + a1, yf + b0, yf + boven, dorpel=b0 > 0.1, kalf=kalf, stijl=app_stijl(a0, a1))
     if balkons and terras and v == 0:
         # Terras over de hele breedte, voor alle raamdeuren.
         balkon(x0 + 0.3, x0 + W - 0.3, yf - 0.02)
 
 
 def balkon(x0, x1, yv, diep=1.5, naam="balkon"):
-    """Balkonplaat met glazen borstwering en een paar bakken met planten."""
-    blok(naam, x0, x1, yv - 0.2, yv, F, F + diep, M["beton"], bevel=0.01)
+    """Balkonplaat met glazen borstwering en een paar bakken met planten. MODERN: een
+    dunnere plaat in lichtgrijs architectonisch beton en een antraciet leuning."""
+    blok(naam, x0, x1, yv - (0.14 if MODERN else 0.2), yv, F, F + diep, M["archbeton" if MODERN else "beton"], bevel=0.01)
+    leuning = M["kader" if MODERN else "alu"]
     yb = yv + 1.0
     for a in ((x0 + 0.03, x1 - 0.03, F + diep - 0.04, F + diep - 0.02),):
         blok(naam + "-glas", a[0], a[1], yv + 0.05, yb, a[2], a[3], M["balkonglas"])
     for xx in (x0 + 0.03, x1 - 0.05):
         blok(naam + "-glas", xx, xx + 0.02, yv + 0.05, yb, F + 0.05, F + diep - 0.04, M["balkonglas"])
-    blok(naam + "-leuning", x0, x1, yb, yb + 0.04, F + diep - 0.06, F + diep, M["alu"])
+    blok(naam + "-leuning", x0, x1, yb, yb + 0.04, F + diep - 0.06, F + diep, leuning)
     for xx in (x0, x1 - 0.04):
-        blok(naam + "-leuning", xx, xx + 0.04, yb, yb + 0.04, F, F + diep, M["alu"])
+        blok(naam + "-leuning", xx, xx + 0.04, yb, yb + 0.04, F, F + diep, leuning)
     if not ROUW:
         for k in range(2):
             px = x0 + 0.5 + k * (x1 - x0 - 1.0)
@@ -1704,7 +1746,7 @@ def unit_gevel(x0, balkons=True):
 
 def kern(x0, x1, inkom=True):
     """Trappenhal met lift: een glazen strook over de volle hoogte en de inkom eronder."""
-    steen("kern", x0, x1, 0, TOP, -T, F)
+    steen("kern", x0, x1, 0, TOP, -T, F, "kernsteen" if MODERN else "steenapp")
     band(x0, x1, 0)
     g = Gevel("z", F, 1)
     xm = (x0 + x1) / 2
@@ -1719,7 +1761,7 @@ def kern(x0, x1, inkom=True):
         blok("brievenbussen", x0 + 0.15, x0 + 0.65, 0.5, 1.7, F, F + 0.35, M["alu"], bevel=0.01)
         blok("bellenbord", x1 - 0.45, x1 - 0.2, 1.1, 1.6, F, F + 0.03, M["alu"])
     # Liftopbouw boven het dak, achter de dakrand.
-    blok("liftkoker", x0 + 0.4, x1 - 0.4, TOP, TOP + 1.3, 2.5, 5.2, M["steenapp"])
+    blok("liftkoker", x0 + 0.4, x1 - 0.4, TOP, TOP + 1.3, 2.5, 5.2, M["kernsteen" if MODERN else "steenapp"])
     blok("liftkap", x0 + 0.32, x1 - 0.32, TOP + 1.3, TOP + 1.42, 2.42, 5.28, M["zinkrand"])
 
 
@@ -1761,7 +1803,7 @@ def omgeving_appartement():
     straat()
 
     # ── A: de twee bouwlagen onder de live unit ──
-    steen("onder", -T, W + T, 0, YU, -T, F)
+    gevelmassa("onder", -T, W + T, YU, -T, F)
     for k in (0, 1):
         band(-T, W + T, k * FH, zij=W + T)
     g = Gevel("z", F, 1)
@@ -1770,7 +1812,7 @@ def omgeving_appartement():
     # (leefruimte met raamdeur en balkon), ook in de zijgevel.
     app_laag(g, 0.0, FH + 0.3, 0, terras=True, balkons=BALKON)
     for z0_, z1_, b0, kalf in app_zijramen(0):
-        zij.raam(z0_, z1_, FH + 0.3 + b0, FH + 0.3 + 2.3, kalf=kalf)
+        zij.raam(z0_, z1_, FH + 0.3 + b0, FH + 0.3 + 2.3, kalf=0.0 if MODERN else kalf, stijl=app_stijl(z0_, z1_))
     # Gelijkvloers: fietsenberging links, garagepoort rechts (hellingbaan binnen naar de kelder).
     g.raam(1.0, 2.1, 0.3, 2.45, dorpel=False, kader="alu")
     blok("garagepoort", W - 4.4, W - 0.6, 0.0, 2.45, F, F + 0.03, M["poort"])
@@ -1795,9 +1837,12 @@ def omgeving_appartement():
         if soort == "kern":
             kern(x0, x1)
         else:
-            steen("unit", x0, x1, 0, TOP, -T, F)
+            gevelmassa("unit", x0, x1, TOP, -T, F)
             for k in range(int(round(TOP / FH))):
-                band(x0, x1, k * FH)
+                # MODERN: de crepi loopt boven de vloer van de unit door zoals bij haar
+                # (IsoHouse3D plaat: alleen de onderste vloerplaat is arduin).
+                if not MODERN or k * FH <= YU + 0.01:
+                    band(x0, x1, k * FH)
             unit_gevel(x0, balkons=BALKON)
             # Plantvak voor de ramen van de gelijkvloerse unit.
             verhard("plantvak", x0 + 0.4, x1 - 0.4, F + 0.15, F + 1.0, M["schors"], 0.16)

@@ -42,7 +42,7 @@ import { bouwOmgeving } from "./omgeving";
 import { PERIODE_STIJL, periodeVan, type Periode } from "../periode";
 import { useReducedMotion } from "../useReducedMotion";
 import { useTaal } from "../taal";
-import { TEXTUUR, budget3D, heeftStraat, hoekSleutel, meld, naRust, straatBeelden, straatMaat, voorlaad, warm, type StraatWoning, GRAS_TEXTUUR } from "./bestanden";
+import { TEXTUUR, budget3D, heeftStraat, hoekSleutel, meld, naRust, straatBeelden, straatMaat, straatPeriodeVan, voorlaad, warm, type StraatWoning, GRAS_TEXTUUR } from "./bestanden";
 import Straat3D, { StraatVangnet } from "./straat";
 
 /*
@@ -1234,7 +1234,8 @@ function Scene(props: SceneProps) {
   const sL = WONING[sWoning].l;
   const straatLagen = 1;
   // Another period has its own street (neighbours of that time): it cross-fades like another width.
-  const straatPeriode: Periode = sWoning === "appartement" ? "1950-1990" : periodeVan(props.straatPeriodeKeuze ?? periode);
+  // An apartment has a brick block and a modern one (na1990); before 1950 it keeps the brick one.
+  const straatPeriode: Periode = straatPeriodeVan(sWoning, periodeVan(props.straatPeriodeKeuze ?? periode));
   const straatSleutel = `${sWoning}-${sW}-${straatLagen}-${straatPeriode}`;
   const [straten, setStraten] = useState<StraatLaag[]>(() =>
     heeftStraat(sWoning) ? [{ sleutel: straatSleutel, woning: sWoning, w: sW, l: sL, lagen: straatLagen, periode: straatPeriode, zicht: { current: 1 }, weg: -1, geladen: false }] : [],
@@ -1324,12 +1325,12 @@ function Scene(props: SceneProps) {
   useEffect(() => {
     if (scherpe !== straatSleutel || doelMaat === "mini" || reduced) return;
     const t = window.setTimeout(() => {
-      const periodes: Periode[] = sWoning === "appartement" || props.periodesVooraf === false ? [] : (["voor1950", "1950-1990", "na1990"] as const).filter((p) => p !== straatPeriode);
+      const periodes: Periode[] = props.periodesVooraf === false ? [] : (sWoning === "appartement" ? (["1950-1990", "na1990"] as const) : (["voor1950", "1950-1990", "na1990"] as const)).filter((p) => p !== straatPeriode);
       const urls = [
         ...periodes.flatMap((p) => [...straatBeelden(sWoning, sW, "mini", straatLagen, p), ...straatBeelden(sWoning, sW, doelMaat, straatLagen, p)]),
         ...(straatVooraf ?? []).filter((s) => heeftStraat(s.woning) && !(s.woning === sWoning && s.breedte === sW)).flatMap((s) => [
-          ...straatBeelden(s.woning, s.breedte, "mini", straatLagen, s.woning === "appartement" ? "1950-1990" : straatPeriode),
-          ...straatBeelden(s.woning, s.breedte, doelMaat, straatLagen, s.woning === "appartement" ? "1950-1990" : straatPeriode),
+          ...straatBeelden(s.woning, s.breedte, "mini", straatLagen, straatPeriodeVan(s.woning, straatPeriode)),
+          ...straatBeelden(s.woning, s.breedte, doelMaat, straatLagen, straatPeriodeVan(s.woning, straatPeriode)),
         ]),
       ];
       // A house that turns: the other corners' pictures of this street, so a turn finds its
@@ -1782,7 +1783,7 @@ const WACHT_TYPE = 2500;
 function useTypeNaStraat(props: IsoHouse3DProps, reduced: boolean) {
   // The period waits for its street too: its neighbours wear that period, and the house took its
   // new colours ~0.4 s before them (Brent 04-12-2026). The key is the street's own period.
-  const sleutelVan = (woning: string, p: Periode | undefined) => `${woning}|${woning === "appartement" ? "1950-1990" : periodeVan(p)}`;
+  const sleutelVan = (woning: string, p: Periode | undefined) => `${woning}|${straatPeriodeVan(woning, periodeVan(p))}`;
   const doel = sleutelVan(props.woning, props.periode);
   const [klaar, setKlaar] = useState(doel);
   const vast = useRef(props);

@@ -8,6 +8,7 @@
 #   scripts/simulator-3d/render-straat.sh alles                    # every type, width and period
 #   scripts/simulator-3d/render-straat.sh rijwoning 7.5 na1990 1   # neighbours cut at the ground floor's ceiling
 #   scripts/simulator-3d/render-straat.sh appartementen            # the 18 apartment streets
+#   scripts/simulator-3d/render-straat.sh appartementen-na1990     # the modern apartment block (2)
 #   scripts/simulator-3d/render-straat.sh doorsnede                # every cut street the simulators use
 #   HOEK=vl scripts/simulator-3d/render-straat.sh halfopen 8 na1990 # from another corner (vl, ar, al)
 #   scripts/simulator-3d/render-straat.sh hoeken                   # every corner the damp simulator turns to
@@ -69,6 +70,11 @@ elif [[ ${1:-} == appartementen ]]; then
     for l in 1 2; do BOUWLAGEN=$l render appartement $b; done
   done
   echo "APPARTEMENTEN KLAAR"
+elif [[ ${1:-} == appartementen-na1990 ]]; then
+  # The modern block (straat.py MODERN: white render, dark plinth and stair cores) around a
+  # new-build unit, at the one width the drying simulator draws it (NIEUWBOUW_BREEDTES).
+  for l in 1 2; do BOUWLAGEN=$l render appartement 9 na1990; done
+  echo "APPARTEMENTEN NA1990 KLAAR"
 elif [[ ${1:-} == doorsnede ]]; then
   # The cut streets (SNEDE in straat.py) the simulator blends to while the house opens: per
   # storey (1 = ground floor, 2 = first floor) and period. Only a row house has a neighbour on
