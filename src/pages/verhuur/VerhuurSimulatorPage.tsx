@@ -2,8 +2,9 @@ import { Fragment, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useS
 import { Link, useNavigate, useNavigationType } from "react-router-dom";
 import PageMeta from "@/components/PageMeta";
 import NatteMuur from "@/components/simulator/NatteMuur";
+import { useStartOvergang } from "./startOvergang";
 import IsoHouse from "@/components/simulator/IsoHouse";
-import IsoHouseAuto from "@/components/simulator/IsoHouseAuto";
+import IsoHouseAuto, { StartBeeld } from "@/components/simulator/IsoHouseAuto";
 import WaterschadeAanvraag from "@/components/simulator/WaterschadeAanvraag";
 import { COPY as WS_COPY, type Antwoorden as WsAntwoorden } from "@/components/simulator/WaterschadeAanvraag.copy";
 import { BLUS_OPEN, DAK_OPEN, lekKamer, OVERSTROMING_OPEN } from "@/components/simulator/waterschade/plaatsing";
@@ -434,6 +435,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   }, []);
   const ruimteScherm = gsm && stap === 1 && deel === 1;
   const root = useRef<HTMLDivElement>(null);
+  const { vertrek, start: overgang } = useStartOvergang(root);
 
   const wat = s.fase ? watVoor(s.fase, s.pd, s.cd) : null;
   // Bij waterschade is er geen woningvraag: het huis is een gewone halfopen woning, met een
@@ -1189,6 +1191,16 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
     eerste teken, en de muur is droog zodra het contact klopt.
   */
   const opStart = soort === "werf" && !gestart;
+  // De foto's van de eerste vraag alvast ophalen: ze vallen meteen na "Start" in beeld.
+  useEffect(() => {
+    if (!opStart || !contactOk) return;
+    const breed = window.matchMedia("(min-width: 900px)").matches;
+    for (const w of WONINGEN) {
+      const img = new Image();
+      img.sizes = breed ? "22vw" : "45vw";
+      img.srcset = fotoSrcSet(`/simulator/woning-${w}-${breed ? "panorama-v1" : "foto-v2"}.webp`);
+    }
+  }, [opStart, contactOk]);
   const googleScore = GOOGLE_VERNAST.score.toLocaleString(NUMBER_LOCALE[taal], { minimumFractionDigits: 1 });
   const droogte = contactOk ? 1 : Math.min(contact.trim().length / 12, 1) * 0.7;
   const startscherm = (
@@ -1227,6 +1239,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
               const { mail } = splitsContact(contact);
               if (!mail) {
                 bewaarContact(contact);
+                vertrek();
                 setGestart(true);
                 return;
               }
@@ -1236,6 +1249,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                 setMailOordeel(oordeel);
                 if (oordeel.ok) {
                   bewaarContact(contact);
+                  vertrek();
                   setGestart(true);
                 }
               });
@@ -1340,11 +1354,25 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
           <h1 className="sr-only">{soort === "water" ? t.h1Ws : opStart ? t.pcH1 : t.h1}</h1>
 
           {/* ───────────── vraagpaneel ───────────── */}
-          <section
-            className={`ds-panel${opStart ? " ds-start" : ""}`}
-            data-droog={opStart ? contactOk : undefined}
-            aria-label={t.vragen}
-          >
+          {/* Het startscherm blijft nog even staan terwijl het wegschuift (startOvergang.ts). */}
+          {(opStart || overgang) && (
+            <section
+              key="start"
+              className="ds-panel ds-start"
+              data-droog={contactOk}
+              aria-label={t.vragen}
+              {...(overgang && {
+                inert: "",
+                "aria-hidden": true,
+                "data-weg": "",
+                style: { left: overgang.kaart.x, top: overgang.kaart.y, width: overgang.kaart.w, height: overgang.kaart.h },
+              })}
+            >
+              {startscherm}
+            </section>
+          )}
+          {!opStart && (
+          <section key="vragen" className="ds-panel" aria-label={t.vragen}>
             {/* Het merk staat niet meer boven de vraag maar linksonder in de tekening
                 (zie .ds-merk--vlag): de vraag mag als eerste gelezen worden, en op een
                 gsm nam de kop met merk én stapteller een tiende van het paneel. */}
@@ -1359,7 +1387,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                 onFilmOpnieuw={() => setWsFilm((r) => r + 1)}
                 onWijzig={(a) => setWs({ plekken: a.plekken, nat: a.nat, oorzaak: a.oorzaak, hersteld: a.hersteld, waterStaat: a.waterStaat, omvang: a.omvang, grootte: a.grootte, kamers: a.kamers, m2: a.m2, m2Gezet: a.m2Gezet, zolder: a.zolder, zolderKamers: a.zolderKamers, schimmel: a.schimmel, sinds: a.sinds })}
               />
-            ) : opStart ? startscherm : (
+            ) : (
             <>
             {/* De sleutel noemt elk scherm, niet alleen de stap (12-12-2026, op vraag): de
                 tussenschermen (renovatie/nieuwbouw, afwerking, verwarming, stroom, postcode)
@@ -2021,9 +2049,10 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
             </>
             )}
           </section>
+          )}
 
           {/* ───────────── tekening ───────────── */}
-          <section className="ds-stage" aria-label={t.tekening}>
+          <section className="ds-stage" data-schuift={overgang ? "" : undefined} aria-label={t.tekening}>
             {/*
               Geen legende meer in de rechterbovenhoek (04-12-2026). Vier
               kleurvakjes met "Droger, Ventilator, Kachel, Vocht" stonden er op
@@ -2033,6 +2062,8 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
             */}
 
             <div className="ds-canvas">
+              {/* Dezelfde scène als foto: vult de randen die de 3D tijdens het meegroeien niet dekt. */}
+              {overgang && <StartBeeld />}
               <IsoHouseAuto
                 startBeeld={s === START && stap === 0 && wsPlekken.length === 0}
                 woning={woning}
