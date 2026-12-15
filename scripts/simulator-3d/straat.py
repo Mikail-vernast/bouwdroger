@@ -83,7 +83,7 @@ PERIODE = os.environ.get("PERIODE", "")
 assert PERIODE in ("", "voor1950", "na1990"), PERIODE
 # Een appartement bestaat in 1950–1990 (baksteen) en na 1990 (het moderne blok, MODERN).
 assert not (WONING == "appartement" and PERIODE == "voor1950"), "appartement: geen voor1950"
-# SNEDE=1|2: the same street with the neighbour on the camera side cut flat at the height of the
+# SNEDE=1|2: the same street with the two neighbours on the camera side cut flat at the height of the
 # live house's own cut walls (1 = ground floor, 2 = first floor), like an architect's section
 # (doorsnijden). The simulator blends to it while the live house opens (straat.tsx): before,
 # the neighbours stood at full height beside the opened house and their roofs hid its rooms
@@ -98,9 +98,9 @@ HOEK = os.environ.get("HOEK", "vr") or "vr"
 assert HOEK in ("vr", "vl", "ar", "al"), HOEK
 SX = -1 if HOEK[1] == "l" else 1  # the camera's side along x: +1 right of the house, -1 left
 SZ = -1 if HOEK[0] == "a" else 1  # along z: +1 in front (the street), -1 behind (the gardens)
-# The apartment and the cut street are laid out for front right only: the apartment keeps the
-# camera side empty, and SNEDE cuts the neighbour against the right side wall.
-assert HOEK == "vr" or (WONING != "appartement" and not SNEDE), "HOEK alleen voor rijwoning, halfopen en open, zonder SNEDE"
+# The apartment is laid out for front right only: it keeps the camera side empty.
+assert HOEK == "vr" or WONING != "appartement", "HOEK alleen voor rijwoning, halfopen en open"
+assert not SNEDE or WONING == "rijwoning", "SNEDE alleen voor rijwoning"
 NAAM = f"{WONING}-b{round(W * 10)}" + (f"-l{BOUWLAGEN}" if APP else "") + (f"-{PERIODE}" if PERIODE else "") + (f"-snede{SNEDE}" if SNEDE else "") + (f"-{HOEK}" if HOEK != "vr" else "")
 T, FH = 0.24, 2.9
 # Vloer van de live unit boven de straat: twee bouwlagen eronder (IsoHouse3D: het spook-blok).
@@ -540,6 +540,9 @@ def cilinder(naam, a, b, r, mat, n=16):
     return link(o)
 
 
+OPENINGEN = []  # (as, vast, u0, u1, y0, y1, "raam" | "deur") per window and door, for SNEDE
+
+
 class Gevel:
     """Een gevelvlak om ramen op te zetten: u loopt langs de gevel, d naar buiten."""
 
@@ -553,6 +556,7 @@ class Gevel:
         return blok(naam, a, b, y0, y1, u0, u1, mat)
 
     def raam(self, u0, u1, y0, y1, dorpel=True, kader="kader", kalf=0.0, stijl=None):
+        OPENINGEN.append((self.as_, self.vast, u0, u1, y0, y1, "raam"))
         self.blok("glas", u0, u1, y0, y1, 0, 0.015, M["glas"])
         # De latten stuiken tegen elkaar en overlappen nergens: in Blender 5.3 (Metal)
         # gaven de samenvallende vlakken van overlappende latten zwarte stippen in elke hoek.
@@ -569,6 +573,7 @@ class Gevel:
 
     def deur(self, u0, u1):
         y0, y1 = 0.3, 2.45
+        OPENINGEN.append((self.as_, self.vast, u0, u1, y0, y1, "deur"))
         self.blok("deur", u0, u1, y0, y1, 0, 0.03, M["deur"])
         for a0, a1, b0, b1 in ((u0 - 0.06, u0, y0, y1 + 0.06), (u1, u1 + 0.06, y0, y1 + 0.06), (u0, u1, y1, y1 + 0.06)):
             self.blok("deurkader", a0, a1, b0, b1, 0, 0.05, M["boei"])
@@ -646,14 +651,14 @@ def periode_ramen(bw, van, tot, v, variant=0):
     return gaten
 
 
-BUURHUIZEN = []  # (x0, x1, z0, z1, kant, naam) per neighbour's house, for SNEDE
+BUURHUIZEN = []  # (x0, x1, z0, z1, kant, naam, deur_rechts) per neighbour's house, for SNEDE
 
 
 def huis(naam, x0, x1, kant, vrij_l, vrij_r, steen, deur_rechts, schouw, variant=0):
     """Een buurhuis van twee bouwlagen met zadeldak, in de bouwstijl van de live woning.
     Geeft het midden van de voordeur terug (langs x)."""
     z0, z1 = zr(kant, TUIN, TUIN + D)
-    BUURHUIZEN.append((x0, x1, min(z0, z1), max(z0, z1), kant, naam))
+    BUURHUIZEN.append((x0, x1, min(z0, z1), max(z0, z1), kant, naam, deur_rechts))
     h = LAGEN * FH
     zm = (z0 + z1) / 2
     mat = M[steen]
@@ -2169,76 +2174,101 @@ def sorteer_voor():
 
 
 def doorsnijden():
-    """SNEDE: the neighbour on the camera side as an architect's section, so the opened house
+    """SNEDE: the two neighbours on the camera side as an architect's section, so the opened house
     stays in view and the row still reads as one street.
 
-    Only that one: the camera looks from +x, so only the house against the right side wall can
-    stand between it and the opened house. The one on the left, those further along and across
-    the street stay whole (Brent 04-12-2026: cutting them all made the street look cheap).
+    Only that side: the camera looks from SX, so only the houses against that side wall can stand
+    between it and the opened house. The row on the other side and across the street stay whole
+    (Brent 04-12-2026: cutting them all made the street look cheap). Two of them: behind the full
+    roof of the next house most of a single cut one was hidden (Brent 15-12-2026).
 
-    It is cut level at the height of the live house's own cut walls (yf + HC, maten.ts), so the
-    two read as one floor plan and the next house's full roof starts a house further on. Two
-    earlier cuts failed. Level at the *ceiling*, under a grey lid, it still hid a strip of the open
-    room (Brent 10-12-2026). Only the part in the line of sight, with faces along the view, hid
-    nothing, but those faces cannot be seen either: the rest of its roof seemed to run on behind
-    and under the live house, which looked as if it floated (Brent 15-12-2026).
+    They are cut level at the height of the live house's own cut walls (yf + HC, maten.ts), so
+    they read as one floor plan; the wall on the far side stands to the ceiling, like the live
+    house's. Two earlier cuts failed. Level at the *ceiling*, under a grey lid, it still hid a strip
+    of the open room (Brent 10-12-2026). Only the part in the line of sight, with faces along the
+    view, hid nothing, but those faces cannot be seen either: the rest of its roof seemed to run on
+    behind and under the live house, which looked as if it floated (Brent 15-12-2026).
 
-    What is cut is shown as on a drawing, the walls at their real thickness in the section colour
-    and the floor light. The house is a hollow shell (brick and tiles have no thickness), so for
-    this one house the walls, inner walls, floor and roof pack are built as solids just behind its
-    skin and cut by a boolean whose cutter carries the section colour onto the cut faces.
+    The houses are EMPTY: walls, floors, windows and stairs, never furniture or a kitchen (Brent
+    15-12-2026), so the eye stays on the visitor's own house."""
+    eigen_rij = [h for h in BUURHUIZEN if h[2] < L and h[3] > 0]
+    naast = [h for h in eigen_rij if (h[0] >= W - 0.01 if SX > 0 else h[1] <= 0.01)]
+    naast.sort(key=lambda h: h[0] * SX)
+    assert len(naast) >= 2, "geen twee buren aan de camerakant"
+    M["snede"] = kleur("snede", srgb("#2a2422"), 0.95)  # IsoHouse3D "snede"
+    M["binnen"] = kleur("binnen", srgb("#f2eee7"), 0.9)  # plaster, palet.ts "wit"
+    M["achterwand"] = kleur("achterwand", srgb("#221f1d"), 0.95)  # seen through the windows: dark, as before
+    M["trede"] = kleur("trede", srgb("#c4a684"), 0.55)  # IsoHouse3D "trede"
+    for v in ("planken", "visgraat", "tegelwarm"):
+        M[f"vloer-{v}"] = tegel(f"vloer-{v}", f"{REPO}/public/simulator/3d/interieur/{v}.webp", 0.6, reliëf=0.15)
+    M["accent0"] = kleur("accent0", srgb("#a8b7c6"), 0.9)  # palet.ts "mistblauw"
+    M["accent1"] = kleur("accent1", srgb("#b3bea0"), 0.9)  # palet.ts "salie"
+    for nr, h in enumerate(naast[:2]):
+        snijd_huis(nr, *h)
+
+
+# Metres a floor tile covers (Interieur.tsx: PERIODE).
+VLOERMAAT = {"planken": (1.2, 2.0), "visgraat": (1.2, 1.2), "tegelwarm": (2.4, 2.4)}
+# The roof's parts of the skin, and the rain pipe: they go wherever they rise above the cut, also on the far side.
+DAKDELEN = ("dak", "boei", "goot", "nok", "windveer", "schouw", "schouwkap", "puntgevel", "afvoer")
+
+
+def snijd_huis(nr, x0, x1, z0, z1, kant, naam, deur_rechts):
+    """Cuts one neighbour (doorsnijden). The house is a hollow shell (brick and tiles have no
+    thickness), so its walls, inner walls and floor are built just behind its skin.
 
     Selected by place, not by name: a house's windows and doors are called "glas", "kader" and so
     on without the house in it. Trees, cars and hedges stand off its footprint and stay."""
     import bmesh
     fl = (SNEDE - 1) * FH + 0.3  # the storey's floor (maten.ts: yf = act·FH + SLAB)
     y0 = fl + 1.1  # its walls' cut (yf + HC): the house is open from here
-    rand = 0.7
-    eigen_rij = [h for h in BUURHUIZEN if h[2] < L and h[3] > 0]
-    rechts = [h for h in eigen_rij if W - 0.01 <= h[0] <= W + T + 0.5]
-    gesneden = rechts[:1]
-    assert gesneden, "geen buur aan de camerakant: SNEDE is alleen voor een rijwoning"
-    x0, x1, z0, z1, kant, naam = gesneden[0]
     h = LAGEN * FH
-    # What goes, in three.js coordinates, as half-spaces (normal, offset): n·p >= offset.
-    halve = [((0, 1, 0), y0)]
-
-    def binnen(p3, marge=1e-5):
-        return all(Vector(n_).dot(p3) >= o_ - marge for n_, o_ in halve)
-
+    y1 = min(fl + 2.6, h - 0.02)  # the far wall's: the storey's ceiling, just under the eaves
+    e, TW, TIN = 0.012, T, 0.12  # skin gap, outer and inner wall
+    zver, zin = (z0, z0 + TW) if SZ > 0 else (z1, z1 - TW)  # the far wall: its outside and inside
     to3 = lambda q: Vector((q.x, q.z, -q.y))
-    to_b = lambda v: Vector((v[0], -v[2], v[1]))
+
+    def weggesneden(p, dakdeel):
+        """Is this point (three.js) in the part that goes?"""
+        ver = (p.z - zin) * SZ < 0 and not dakdeel
+        return p.y > (y1 if ver else y0)
 
     # 1. The skin: split along the cut's faces, then what lies in the cut goes.
-    zone = (x0 - rand, x1 + rand, z0 - rand, z1 + rand)
     weg, n = [], 0
     for o in list(col_achter.objects):
         if o.type != "MESH" or o.hide_render:
             continue
-        pts = [o.matrix_world @ Vector(c) for c in o.bound_box]
-        cx = sum(p.x for p in pts) / 8
-        cz = -sum(p.y for p in pts) / 8
-        if not (zone[0] <= cx <= zone[1] and zone[2] <= cz <= zone[3]):
+        pts = [to3(o.matrix_world @ Vector(c)) for c in o.bound_box]
+        cx, cz = sum(p.x for p in pts) / 8, sum(p.z for p in pts) / 8
+        # Tight along the row: the next house's door frame stands 0.6 m from the shared wall.
+        if not (x0 - 0.05 <= cx <= x1 + 0.05 and z0 - 0.7 <= cz <= z1 + 0.7):
             continue
         # A part named after another house stays, even on the shared wall: the next house's
         # gable stands on the cut one's boundary, and cutting it left a hole through which the
         # inside of that roof showed, a brown triangle over the cut (Mac mini, 04-12-2026).
         if o.name.startswith("huis") and not o.name.startswith(f"{naam}-"):
             continue
-        if not any(binnen(to3(p)) for p in pts) and max(to3(p).y for p in pts) < y0:
+        plint = o.name.startswith(f"{naam}-plint")
+        if max(p.y for p in pts) < y0 and not plint:
             continue
+        dakdeel = o.name.startswith("huis") and o.name.split(".")[0].rsplit("-", 1)[-1] in DAKDELEN
         if o.data.users > 1:
             o.data = o.data.copy()
         o.data.transform(o.matrix_world)
         o.matrix_world.identity()
         bm = bmesh.new()
         bm.from_mesh(o.data)
-        for n_, o_ in halve:
-            nb = to_b(Vector(n_)).normalized()
-            # A point on the plane n·p = o: along n from the origin.
-            pc = to_b(Vector(n_) * (o_ / Vector(n_).length_squared))
-            bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=pc, plane_no=nb)
-        dood = [f for f in bm.faces if binnen(to3(f.calc_center_median()))]
+        # The plinth is one closed block under the whole house, its top 2 cm over the ground
+        # floor: open it inside the walls, or every room has a grey stone floor.
+        vlakken = ((V(x0, 0, 0), V(1, 0, 0)), (V(x1, 0, 0), V(1, 0, 0)), (V(0, 0, z0), V(0, 0, 1)), (V(0, 0, z1), V(0, 0, 1))) if plint else \
+            ((V(0, y0, 0), V(0, 1, 0)), (V(0, y1, 0), V(0, 1, 0)), (V(0, 0, zin), V(0, 0, 1)))
+        for co, no in vlakken:
+            bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=co, plane_no=no)
+        if plint:
+            binnen = lambda c: x0 < c.x < x1 and z0 < c.z < z1
+            dood = [f for f in bm.faces if abs(f.normal.z) > 0.9 and binnen(to3(f.calc_center_median()))]
+        else:
+            dood = [f for f in bm.faces if weggesneden(to3(f.calc_center_median()), dakdeel)]
         if dood:
             bmesh.ops.delete(bm, geom=dood, context="FACES")
             n += 1
@@ -2250,98 +2280,99 @@ def doorsnijden():
     for o in weg:
         bpy.data.objects.remove(o, do_unlink=True)
 
-    # 2. The solids, 12 mm behind the skin so nothing is coplanar with it.
-    M["snede"] = kleur("snede", srgb("#2a2422"), 0.95)  # IsoHouse3D "snede"
-    M["binnen"] = kleur("binnen", srgb("#e7e1d7"), 0.9)  # plaster
-    M["snedevloer"] = kleur("snedevloer", srgb("#d8cfbf"), 0.9)  # the floor in the section, light
-    M["achterwand"] = kleur("achterwand", srgb("#221f1d"), 0.95)  # seen through the windows: dark, as before
-    e, TW, TIN = 0.012, T, 0.12  # skin gap, outer and inner wall
+    # 2. The walls and the floor, 12 mm behind the skin so nothing is coplanar with it. Plain boxes
+    # at their final height, their tops in the section colour, that touch and never overlap. They
+    # were full-height solids cut by a boolean before; that dropped the far wall's inside on the
+    # first floor and showed its black back (15-12-2026).
     zm = (z0 + z1) / 2
-    sa, sb, sza, szb = x0 + e, x1 - e, z0 + e, z1 - e  # the solids' outside
-    cx, cz = (x0 + x1) / 2, zm
-    bm = bmesh.new()
+    sa, sb, sza, szb = x0 + e, x1 - e, z0 + e, z1 - e  # their outside
+    xi0, xi1, zi0, zi1 = x0 + TW, x1 - TW, z0 + TW, z1 - TW
+    verts, faces, soorten = [], [], []
 
-    def prisma(poly, xl, xr):
-        """A solid: `poly` (z, y) points of its section across the house, from xl to xr."""
-        a = [bm.verts.new(V(xl, y, z)) for z, y in poly]
-        b = [bm.verts.new(V(xr, y, z)) for z, y in poly]
-        bm.faces.new(a[::-1]); bm.faces.new(b)
-        for i in range(len(poly)):
-            j = (i + 1) % len(poly)
-            bm.faces.new((a[i], a[j], b[j], b[i]))
-
-    def kist(xl, xr, y0, y1, zl, zr):
-        prisma([(zl, y0), (zr, y0), (zr, y1), (zl, y1)], xl, xr)
+    def kist(xl, xr, yl, yr, zl, zr, boven="snede"):
+        (xl, xr), (zl, zr), k = sorted((xl, xr)), sorted((zl, zr)), len(verts)
+        verts.extend(V(x, y, z) for y in (yl, yr) for x, z in ((xl, zr), (xr, zr), (xr, zl), (xl, zl)))
+        buiten = lambda w, *randen: "achterwand" if any(abs(w - r_) < 1e-6 for r_ in randen) else "binnen"
+        for f, m_ in (((3, 2, 1, 0), "achterwand"), ((4, 5, 6, 7), boven),
+                      ((0, 1, 5, 4), buiten(zr, szb)), ((2, 3, 7, 6), buiten(zl, sza)),
+                      ((1, 2, 6, 5), buiten(xr, sb)), ((3, 0, 4, 7), buiten(xl, sa))):
+            faces.append(tuple(k + i for i in f))
+            soorten.append(m_)
 
     f0 = fl - 0.25
-    # Front and back wall, the full width, to the eaves.
-    kist(sa, sb, f0, h, szb - TW + e, szb)
-    kist(sa, sb, f0, h, sza, sza + TW - e)
-    # The two gables, between them, to the ridge.
-    gevel = [(sza + TW - e, f0), (szb - TW + e, f0), (szb - TW + e, h), (zm, h + NOK - 0.05), (sza + TW - e, h)]
-    prisma(gevel, sa, sa + TW - e)
-    prisma(gevel, sb - TW + e, sb)
-    xi0, xi1, zi0, zi1 = x0 + TW, x1 - TW, z0 + TW, z1 - TW
-    # Inner walls: across the house halfway (with a door), and the hall along the front door's side.
-    kist(xi0, xi0 + 0.9, f0, h, zm - TIN / 2, zm + TIN / 2)
-    kist(xi0 + 1.8, xi1, f0, h, zm - TIN / 2, zm + TIN / 2)
-    kist(xi0 + 1.1, xi0 + 1.1 + TIN, f0, h, zm + TIN / 2 if kant > 0 else zi0, zi1 if kant > 0 else zm - TIN / 2)
+    # Front and back wall, the full width, and the two party walls between them.
+    kist(sa, sb, f0, y1 if SZ < 0 else y0, zi1, szb)
+    kist(sa, sb, f0, y1 if SZ > 0 else y0, sza, zi0)
+    kist(sa, xi0, f0, y0, zi0, zi1)
+    kist(xi1, sb, f0, y0, zi0, zi1)
+    # The plan, from the front door's side (u) and from the street (d): a hall with the stairs,
+    # the living room beside it, one room across the back.
+    ux = (lambda u: xi1 - u) if deur_rechts else (lambda u: xi0 + u)
+    zvoor = zi1 if kant > 0 else zi0
+    dz = lambda d: zvoor - kant * d
+    breed, hal = xi1 - xi0, 1.75
+    dm = abs(zvoor - zm) - TIN / 2  # the cross wall, from the street
+    kist(ux(0), ux(0.45), fl, y0, dz(dm), dz(dm + TIN))
+    kist(ux(1.35), ux(breed), fl, y0, dz(dm), dz(dm + TIN))
+    kist(ux(hal - TIN / 2), ux(hal + TIN / 2), fl, y0, dz(0), dz(1.2))
+    kist(ux(hal - TIN / 2), ux(hal + TIN / 2), fl, y0, dz(2.1), dz(dm))
     # The floor of the storey that was cut; the one under it stays hidden.
-    kist(xi0, xi1, f0, fl, zi0, zi1)
-    # The roof pack under the tiles: 22 cm, from the walls to the ridge.
-    d = 0.22
-    for zw, zi in ((szb, zi1), (sza, zi0)):
-        sgn = 1 if zw > zm else -1
-        prisma([(zw, h), (zm, h + NOK - 0.05), (zm, h + NOK - 0.05 - d * 1.3), (zw - sgn * d, h)] if sgn > 0 else
-               [(zm, h + NOK - 0.05), (zw, h), (zw - sgn * d, h), (zm, h + NOK - 0.05 - d * 1.3)], xi0, xi1)
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    me = bpy.data.meshes.new(f"{naam}-snedemassa")
-    bm.to_mesh(me); bm.free()
-    for m_ in ("binnen", "achterwand", "snedevloer", "snede"):
-        me.materials.append(M[m_])
-    # Faces looking into the house: plaster; out to the street (behind the glass): dark; the
-    # floor's top: light.
-    for p in me.polygons:
-        c, nrm = p.center, p.normal
-        naar_binnen = (Vector((cx, -cz, c.z)) - c).dot(nrm) > 0
-        p.material_index = 0 if naar_binnen else 1
-        if nrm.z > 0.9 and abs(c.z - fl) < 0.01:
-            p.material_index = 2
-    massa = bpy.data.objects.new(f"{naam}-snedemassa", me)
-    sc.collection.objects.link(massa)
-    link(massa)
+    kist(xi0, xi1, f0, fl, zi0, zi1, boven="binnen")
+    # Over the gap between two houses' walls on the shared boundary.
+    for xr_ in (x0, x1):
+        blok(f"{naam}-snedenaad", xr_ - 0.02, xr_ + 0.02, y0 - 0.02, y0 + 0.002 + 0.001 * nr, zi0, zi1, M["snede"])
+    if nr == 0:  # and up the far wall, between the two houses
+        xr_ = x1 if SX > 0 else x0
+        blok(f"{naam}-muurnaad", xr_ - 0.02, xr_ + 0.02, y0 + 0.004, y1 - 0.01, zin - SZ * 0.05, zin + SZ * 0.002, M["binnen"])
+        blok(f"{naam}-snedenaad", xr_ - 0.02, xr_ + 0.02, y1 - 0.01, y1 + 0.002, sza if SZ > 0 else zi1, zi0 if SZ > 0 else szb, M["snede"])
+    massa = mesh(f"{naam}-snedemassa", verts, faces, M["binnen"])
+    namen = ("binnen", "achterwand", "snede")
+    for m_ in namen[1:]:
+        massa.data.materials.append(M[m_])
+    for p, m_ in zip(massa.data.polygons, soorten):
+        p.material_index = namen.index(m_)
 
-    # 3. The cutter: a box over the whole house from the cut up, in the section colour, which the boolean carries onto the
-    # faces it cuts.
-    hoek = [(x0 - 1, z0 - 1), (x1 + 1, z0 - 1), (x1 + 1, z1 + 1), (x0 - 1, z1 + 1)]
-    vs = [to_b(Vector((x, y, z))) for y in (y0, h + NOK + 2) for x, z in hoek]
-    snij = bpy.data.meshes.new("snij")
-    snij.from_pydata([tuple(v) for v in vs], [], [(0, 1, 2, 3), (4, 7, 6, 5), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)])
-    bm = bmesh.new(); bm.from_mesh(snij); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(snij); bm.free()
-    snij.materials.append(M["snede"])
-    snijder = bpy.data.objects.new("snij", snij)
-    sc.collection.objects.link(snijder)
-    b = massa.modifiers.new("snede", "BOOLEAN")
-    b.operation, b.solver, b.object = "DIFFERENCE", "EXACT", snijder
-    b.use_self = True
-    b.material_mode = "TRANSFER"
-    bpy.context.view_layer.objects.active = massa
-    for o in bpy.context.selected_objects:
-        o.select_set(False)
-    massa.select_set(True)
-    bpy.ops.object.modifier_apply(modifier="snede")
-    bpy.data.objects.remove(snijder, do_unlink=True)
-    cut = sum(1 for p in massa.data.polygons if massa.data.materials[p.material_index].name.startswith("snede"))
-    print("snede", SNEDE, "vanaf", round(y0, 2), "m:", n, "objecten gesneden,", len(weg), "weg,", cut, "snedevlakken")
+    # 3. The finish: floors, one tinted wall, the stairs, and the far wall's windows and doors
+    # seen from inside.
+    def vloer(soort, xa, xb, za, zb):
+        xa, xb = sorted((xa, xb))
+        za, zb = sorted((za, zb))
+        (pu, pv), y = VLOERMAAT[soort], fl + 0.004
+        mesh(f"{naam}-vloer", [V(xa, y, zb), V(xb, y, zb), V(xb, y, za), V(xa, y, za)], [(0, 1, 2, 3)], M[f"vloer-{soort}"],
+             uvs=[(xa / pu, -zb / pv), (xb / pu, -zb / pv), (xb / pu, -za / pv), (xa / pu, -za / pv)])
+
+    zachter = zi0 if kant > 0 else zi1
+    vloer("tegelwarm", xi0, xi1, zachter, dz(dm))
+    vloer("tegelwarm", ux(0), ux(hal), dz(0), dz(dm))
+    vloer("visgraat" if nr else "planken", ux(hal), ux(breed), dz(0), dz(dm))
+    blok(f"{naam}-accent", ux(hal + TIN / 2), ux(breed), fl, y0 - 0.005, dz(dm), dz(dm - 0.004), M[f"accent{nr}"])
+    if SNEDE == 1:
+        for i in range(6):
+            blok(f"{naam}-trede", ux(0.05), ux(0.92), fl, fl + 0.18 * (i + 1) - 0.01, dz(1.5 + i * 0.27), dz(1.77 + i * 0.27), M["trede"])
+    zb = lambda d: zin + SZ * d
+    gaten = 0
+    for as_, vast, u0, u1, b0, b1, soort in OPENINGEN:
+        if as_ != "z" or abs(vast - zver) > 0.01 or not (x0 < (u0 + u1) / 2 < x1) or not (fl - 0.05 <= b0 < y1):
+            continue
+        gaten += 1
+        b0, k_ = max(b0, fl + 0.005), 0.07
+        blok("binnenglas", u0 + k_, u1 - k_, b0 + k_, b1 - k_, zb(0.0), zb(0.012), M["deur" if soort == "deur" else "glas"])
+        latten = [(u0, u0 + k_, b0, b1), (u1 - k_, u1, b0, b1), (u0 + k_, u1 - k_, b0, b0 + k_), (u0 + k_, u1 - k_, b1 - k_, b1)]
+        if soort == "raam" and u1 - u0 > 1.1:
+            um = (u0 + u1) / 2
+            latten.append((um - 0.035, um + 0.035, b0 + k_, b1 - k_))
+        for a0, a1, c0, c1 in latten:
+            blok("binnenkader", a0, a1, c0, c1, zb(0.0), zb(0.035), M["kader"])
+    print("snede", SNEDE, naam, "vanaf", round(y0, 2), "m:", n, "objecten gesneden,", len(weg), "weg,", gaten, "openingen in de verre muur")
     open_verdieping(x0, x1, z0, z1, naam)
 
 
-KIJK3 = Vector((1, 1, 1)).normalized()  # three.js
+KIJK3 = Vector((SX, 1, SZ)).normalized()  # three.js
 
 
 def open_verdieping(x0, x1, z0, z1, naam):
     """The check Brent asked for: does anything of the cut neighbour stand in front of the opened
-    storey of the live house, seen along KIJK (1,1,1)? The room is seen through its open top, over
+    storey of the live house, seen along KIJK3? The room is seen through its open top, over
     its walls cut at yf + HC (maten.ts). From a grid of points on that opening a ray runs to the
     camera; prints the share of them the neighbour's house (skin and solids) stops."""
     from mathutils.bvhtree import BVHTree
@@ -2378,10 +2409,10 @@ def open_verdieping(x0, x1, z0, z1, naam):
                 treffer[bron[fi]] = treffer.get(bron[fi], 0) + 1
                 raak += 1
                 rij.append(x)
-    strook = W - min(rij) if rij else 0.0
+    strook = (W - min(rij) if SX > 0 else max(rij)) if rij else 0.0
     if treffer:
         print("iso-test: in de weg:", sorted(treffer.items(), key=lambda kv: -kv[1])[:8])
-    print(f"iso-test: {raak} van {n} punten van de open bovenkant ({100 * raak / n:.1f} %) achter de buur; strook tot {strook:.2f} m van de rechtermuur")
+    print(f"iso-test: {raak} van {n} punten van de open bovenkant ({100 * raak / n:.1f} %) achter de buur; {naam}; strook tot {strook:.2f} m van de gemene muur")
 
 if SNEDE:
     doorsnijden()

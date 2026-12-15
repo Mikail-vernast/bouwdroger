@@ -55,8 +55,8 @@ interface Props {
   vloer?: number;
   /**
    * The cut street for the open storey (1 = ground floor, 2 = first floor, 0 = none): the
-   * neighbour on the camera side cut level with the house's own walls, blended in as it opens. Loaded once the house
-   * opens (`doorsnedeNodig`); without the picture the whole street stays.
+   * two neighbours on the camera side cut level with the house's own walls, blended in as it
+   * opens. Loaded once the house opens (`doorsnedeNodig`); without the picture the whole street stays.
    */
   doorsnede?: number;
   doorsnedeNodig?: boolean;
@@ -278,9 +278,9 @@ export default function Straat3D(props: Props) {
 
 function StraatBeeld({ woning, w, l, lagen, periode, doel, open, snede = 0, plafond = snede + 1.5, vloer = snede - 1.1, zicht = HEEL, orde = 0, onKlaar, onScherp, hoek, draai, hoekStaat, gaten, mini, doorsnede: doorsnedeVraag = 0, doorsnedeNodig = false }: Props & { mini: [Texture, Texture] }) {
   const echt = straatHoekEcht(woning, w, periode, hoek);
-  // The cut street is rendered from front right only: mirrored over a corner's own render, its
-  // neighbours would jump sides as the house opens. There the whole street stays.
-  const doorsnede = echt ? 0 : doorsnedeVraag;
+  // A corner with a render of its own has its own cut street too (straatBeelden): the camera turns
+  // to front left for damp on the right party wall, and there the left neighbour is in front.
+  const doorsnede = doorsnedeVraag;
   const [scherp, setScherp] = useState<[Texture, Texture] | null>(null);
   const klaar = useRef(onKlaar);
   klaar.current = onKlaar;
@@ -346,7 +346,7 @@ function StraatBeeld({ woning, w, l, lagen, periode, doel, open, snede = 0, plaf
     if (!cutWil || cut?.n === doorsnede) return;
     let weg = false;
     const maat = doel === "mini" ? "klein" : doel;
-    Promise.all(straatBeelden(woning, w, maat, lagen, periode, doorsnede).map(laadScherp)).then(
+    Promise.all(straatBeelden(woning, w, maat, lagen, periode, doorsnede, hoek).map(laadScherp)).then(
       (t) => {
         if (weg) return t.forEach((x) => x.dispose());
         t.forEach(zetKleur);
@@ -356,7 +356,7 @@ function StraatBeeld({ woning, w, l, lagen, periode, doel, open, snede = 0, plaf
       () => meld("straat", `doorsnede ${doorsnede} ontbreekt`),
     );
     return () => { weg = true; };
-  }, [cutWil, cut, doorsnede, woning, w, lagen, periode, doel, gl]);
+  }, [cutWil, cut, doorsnede, woning, w, lagen, periode, doel, gl]); // eslint-disable-line react-hooks/exhaustive-deps -- hoek: a corner that changes the picture remounts this (Straat3D)
   useEffect(() => () => cut?.tex.forEach((t) => t.dispose()), [cut]);
   const cutRef = useRef<{ achter: Mesh | null; voor: Mesh | null }>({ achter: null, voor: null });
 

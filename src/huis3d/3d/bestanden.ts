@@ -92,19 +92,19 @@ export function straatPeriodeVan(woning: string, periode: Periode, breedte?: num
  */
 /** A building period other than 1950–1990 has its own street, with neighbours of that time: -voor1950, -na1990.
  * An apartment has a brick block (1950–1990) and a modern one (-na1990, see straatPeriodeVan). */
-/** `doorsnede` 1|2: the same street with the neighbours cut at that storey's ceiling (straat.py SNEDE). */
+/** `doorsnede` 1|2: the same street with the neighbours on the camera side cut open at that storey (straat.py SNEDE). */
 /**
  * `hoek`: the corner the camera looks from. Front right is the street every simulator has; a
  * corner in STRAAT_HOEKEN has its own render (-vl, -ar, -al), the others get front right and
- * straat.tsx mirrors it (straatHoekEcht). A cut street exists for front right only: with a
- * corner of its own, there is none (the whole street stays, see straat.tsx).
+ * straat.tsx mirrors it (straatHoekEcht). A cut street follows the same corner (-snede1-vl);
+ * one that is not rendered yet leaves the whole street standing (straat.tsx).
  */
 export function straatBeelden(woning: StraatWoning, breedte: number, maat: StraatMaat, lagen = 1, periode: Periode = "1950-1990", doorsnede = 0, hoek?: Hoek): [string, string] {
   const s = maat === "groot" ? "" : `-${maat}`;
   const l = woning === "appartement" ? `-l${Math.min(2, Math.max(1, Math.round(lagen)))}` : "";
   const sp = straatPeriodeVan(woning, periode, breedte);
   const p = sp === "1950-1990" ? "" : `-${sp}`;
-  const h = !doorsnede && straatHoekEcht(woning, breedte, periode, hoek) ? `-${hoekCode(hoek!)}` : "";
+  const h = straatHoekEcht(woning, breedte, periode, hoek) ? `-${hoekCode(hoek!)}` : "";
   const b = `${woning}-b${Math.round(breedte * 10)}${l}${p}${doorsnede ? `-snede${doorsnede}` : ""}${h}`;
   // De scherpe maten zijn AVIF: de helft van de bytes van WebP voor dit gras en deze hagen.
   // De mini blijft WebP, die elke browser leest: een browser zonder AVIF (Safari < 16.4)
