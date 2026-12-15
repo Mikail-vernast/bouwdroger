@@ -252,7 +252,7 @@ export const SEO = {
   verhuurAfhalen: {
     title: "Machines huren: afhalen of laten leveren | Vernast",
     description:
-      "Huur losse bouwdrogers, ventilatoren en kachels per week. Zelf afhalen in Aartselaar of laten leveren, transport volgens postcode. 5% korting online.",
+      "Huur losse bouwdrogers, ventilatoren en kachels per dag, vanaf één week. Zelf afhalen in Aartselaar of laten leveren, transport volgens postcode.",
   },
   /* De stappen ná de productenpagina: persoonlijk, zonder eigen zoekintentie. */
   verhuurAfhalenWinkelwagen: {

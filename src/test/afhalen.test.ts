@@ -21,6 +21,8 @@ import {
   pickupSummary,
   pickupTotals,
   serializeSelection,
+  prijsPerDag,
+  prijsPerWeek,
   weekprijs,
 } from "@/lib/afhalen";
 import { DEPOSIT_GROSS, ONLINE_DISCOUNT, VAT_RATE } from "@/lib/booking";
@@ -321,6 +323,18 @@ describe("weekprijzen bij afhalen", () => {
     expect(weekprijs("ttk170", 35)).toBe(315);
     expect(weekprijs("ttk170", 56)).toBe(504);
     expect(weekprijs("ttv4500", 35)).toBe(140);
+  });
+
+  /*
+    De catalogus toont sinds 15-12-2026 een dagprijs. Die moet de weekprijs
+    gedeeld door zeven zijn: `weekprijs(key, 1)` geeft terecht een volle week
+    terug (minder verhuren we niet) en zou als dagprijs zeven keer te duur
+    staan.
+  */
+  test("de dagprijs van de catalogus is een zevende van de weekprijs", () => {
+    expect(prijsPerDag(PICKUP_BY_KEY.ttk170)).toBe(12);
+    expect(prijsPerDag(PICKUP_BY_KEY.ttk350)).toBe(15);
+    expect(prijsPerDag(PICKUP_BY_KEY.ttk170) * 7).toBe(prijsPerWeek(PICKUP_BY_KEY.ttk170));
   });
 
   test("op een weekprijs gaat geen langhuurkorting meer af: die zit er al in", () => {

@@ -11,7 +11,7 @@ import SpecChips from "@/components/SpecChips";
 import { toestelPad } from "@/data/verhuur";
 import { PICKUP_GROUPS, PICKUP_PRODUCTS } from "@/data/afhalen";
 import { SEO } from "@/data/seo";
-import { normalizeDays, normalizeSlot, parseSelection, pickupSummary, prijsPerWeek } from "@/lib/afhalen";
+import { normalizeDays, normalizeSlot, parseSelection, pickupSummary, prijsPerDag } from "@/lib/afhalen";
 import { ONLINE_DISCOUNT } from "@/lib/booking";
 import { breadcrumbSchema, offerCatalogSchema } from "@/lib/schema";
 import { useAfhaalWagen, wagenSelectie } from "@/hooks/useAfhaalWagen";
@@ -110,9 +110,13 @@ const VerhuurAfhalenPage = () => {
   const excl = klant === "bedrijf";
   const prijs = (net: number) => (excl ? net : inclBtw(net));
   const btwLabel = excl ? "Exclusief btw" : "Inclusief btw";
-  // Per week en niet per dag: de kortste huur is een week, en de weekprijzen
-  // zijn geen veelvoud van een dagprijs.
-  const perWeek = useMemo(() => pickupSummary(summary.lines, 7).net, [summary.lines]);
+  /*
+    Per dag en niet per week (15-12-2026, op vraag): een dagbedrag is wat een
+    huurder vergelijkt. Het is de weekprijs gedeeld door zeven -- huren doen
+    we per hele week, en dat staat erbij -- zodat de optelsom in de
+    winkelwagen klopt met wat hier staat.
+  */
+  const perDag = useMemo(() => Math.round((pickupSummary(summary.lines, 7).net / 7) * 100) / 100, [summary.lines]);
 
   const zichtbaar = cat === ALLES ? PICKUP_PRODUCTS : PICKUP_PRODUCTS.filter((p) => p.group === cat);
 
@@ -127,7 +131,7 @@ const VerhuurAfhalenPage = () => {
               name: product.name,
               description: product.sub,
               path: "/verhuur/machines",
-              pricePerWeek: prijsPerWeek(product),
+              pricePerDay: prijsPerDag(product),
             })),
           ),
           breadcrumbSchema([
@@ -140,8 +144,8 @@ const VerhuurAfhalenPage = () => {
 
       <AfhaalHero titel="Machines huren">
         <p className="sub">
-          Losse bouwdrogers, ventilatoren en kachels per week. Zelf afhalen in Aartselaar of laten
-          leveren.
+          Losse bouwdrogers, ventilatoren en kachels per dag, vanaf één week. Zelf afhalen in
+          Aartselaar of laten leveren.
         </p>
       </AfhaalHero>
 
@@ -199,12 +203,12 @@ const VerhuurAfhalenPage = () => {
                     {/* Drie specificaties, niet twee: de vierde ("reservoir",
                         "pompklaar") is geen cijfer om op te vergelijken. */}
                     <SpecChips eco={product.eco} chips={product.specs.slice(0, 3)} />
-                    {/* De weekprijs: de kortste huur is een week. Twee en vier
-                        weken staan in de productinfo (`ProductInfo`). */}
+                    {/* De dagprijs: de langere periodes (week, twee weken,
+                        vier weken) staan in de productinfo (`ProductInfo`). */}
                     <p className="dagprijs">
-                      <b>{euro(prijs(prijsPerWeek(product)))}</b>
+                      <b>{euro(prijs(prijsPerDag(product)))}</b>
                       <span>
-                        /week · {excl ? "excl." : "incl."} btw
+                        /dag · {excl ? "excl." : "incl."} btw
                       </span>
                     </p>
                     <div className="ft">
@@ -269,7 +273,7 @@ const VerhuurAfhalenPage = () => {
                       <img src={line.product.image} alt="" loading="lazy" />
                       <span>
                         <b>{line.product.short}</b>
-                        <small>{euro(prijs(prijsPerWeek(line.product)))} / week</small>
+                        <small>{euro(prijs(prijsPerDag(line.product)))} / dag</small>
                       </span>
                       <span>{line.qty}×</span>
                     </li>
@@ -280,7 +284,7 @@ const VerhuurAfhalenPage = () => {
                     {summary.units} toestel{summary.units === 1 ? "" : "len"}
                     <small>{btwLabel}</small>
                   </span>
-                  <b>{euro(prijs(perWeek))} / week</b>
+                  <b>{euro(prijs(perDag))} / dag</b>
                 </div>
               </>
             )}
@@ -313,7 +317,7 @@ const VerhuurAfhalenPage = () => {
           ) : null;
         })()}
 
-      <WagenBalk units={summary.units} perWeek={prijs(perWeek)} btwLabel={btwLabel} />
+      <WagenBalk units={summary.units} perDag={prijs(perDag)} btwLabel={btwLabel} />
       <V3Footer />
     </div>
   );
