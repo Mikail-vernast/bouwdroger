@@ -61,8 +61,8 @@ export interface SimCopy {
   pcKop: string;
   pcSub: string;
   /** De vertrouwensbalk boven de vraag, naar het model van /gratis-vochtinspectie. */
-  pcBalkKop: string;
-  pcBalkSub: string;
+  pcGoogleAantal: (n: number) => string;
+  pcGoogleLabel: (score: string, n: number) => string;
   /** Drie korte beloftes onder de vraag. */
   pcVoet: [string, string, string];
   /*
@@ -437,8 +437,8 @@ export const COPY: Copy<SimCopy> = {
     pcGeenVerplichting: "Geen aankoopverplichting",
     pcBewaren: "We bewaren uw e-mailadres of telefoonnummer om u uw droogplan te bezorgen en u op te volgen.",
     pcPrivacyLink: "Privacyverklaring",
-    pcBalkKop: "Gecertificeerde droogexperts",
-    pcBalkSub: "100% drooggarantie",
+    pcGoogleAantal: (n) => `${n} Google-reviews`,
+    pcGoogleLabel: (score, n) => `Vernast krijgt ${score} op 5 uit ${n} Google-reviews (opent Google Maps in een nieuw tabblad)`,
     pcVoet: ["Incl. levering & ophaling", "Vaste prijs", "Drooggarantie"],
     pcKnop: "Start mijn droogplan",
     pcH1: "Uw droogplan in één minuut",
@@ -746,8 +746,8 @@ export const COPY: Copy<SimCopy> = {
     pcGeenVerplichting: "Sans obligation d'achat",
     pcBewaren: "Nous conservons votre e-mail ou numéro de téléphone pour vous envoyer votre plan de séchage et assurer le suivi.",
     pcPrivacyLink: "Politique de confidentialité",
-    pcBalkKop: "Experts en séchage certifiés",
-    pcBalkSub: "Garantie de séchage 100 %",
+    pcGoogleAantal: (n) => `${n} avis Google`,
+    pcGoogleLabel: (score, n) => `Vernast obtient ${score} sur 5 selon ${n} avis Google (ouvre Google Maps dans un nouvel onglet)`,
     pcVoet: ["Livraison et reprise incluses", "Prix fixe", "Garantie de séchage"],
     pcKnop: "Lancer mon plan de séchage",
     pcH1: "Votre plan de séchage en une minute",
@@ -1054,8 +1054,8 @@ export const COPY: Copy<SimCopy> = {
     pcGeenVerplichting: "No obligation to buy",
     pcBewaren: "We keep your email or phone number to send you your drying plan and follow up.",
     pcPrivacyLink: "Privacy policy",
-    pcBalkKop: "Certified drying experts",
-    pcBalkSub: "100% drying guarantee",
+    pcGoogleAantal: (n) => `${n} Google reviews`,
+    pcGoogleLabel: (score, n) => `Vernast is rated ${score} out of 5 from ${n} Google reviews (opens Google Maps in a new tab)`,
     pcVoet: ["Delivery & collection included", "Fixed price", "Drying guarantee"],
     pcKnop: "Start my drying plan",
     pcH1: "Your drying plan in one minute",

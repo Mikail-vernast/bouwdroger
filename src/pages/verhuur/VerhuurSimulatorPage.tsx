@@ -1,8 +1,10 @@
 import { Fragment, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, useNavigate, useNavigationType } from "react-router-dom";
 import PageMeta from "@/components/PageMeta";
+import NatteMuur from "@/components/simulator/NatteMuur";
+import { useStartOvergang } from "./startOvergang";
 import IsoHouse from "@/components/simulator/IsoHouse";
-import IsoHouseAuto from "@/components/simulator/IsoHouseAuto";
+import IsoHouseAuto, { StartBeeld } from "@/components/simulator/IsoHouseAuto";
 import WaterschadeAanvraag from "@/components/simulator/WaterschadeAanvraag";
 import { COPY as WS_COPY, type Antwoorden as WsAntwoorden } from "@/components/simulator/WaterschadeAanvraag.copy";
 import { BLUS_OPEN, DAK_OPEN, lekKamer, OVERSTROMING_OPEN } from "@/components/simulator/waterschade/plaatsing";
@@ -72,7 +74,8 @@ import { controleerEmail, type MailOordeel } from "@/lib/emailControle";
 import type { Plaats } from "@/lib/plaatsZoeker";
 import { CAT } from "@/data/verhuur";
 import { catInTaal } from "@/data/verhuur.fr";
-import { CONTACT } from "@/lib/site";
+import { CONTACT, GOOGLE_VERNAST } from "@/lib/site";
+import { GoogleIcon } from "@/components/home-v3/icons";
 import { useSeo } from "@/data/seo";
 import { NUMBER_LOCALE } from "@/i18n/taal";
 import { useCopy, useLokaalPad, useTaal, useToonBedrag } from "@/i18n/useTaal";
@@ -432,6 +435,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   }, []);
   const ruimteScherm = gsm && stap === 1 && deel === 1;
   const root = useRef<HTMLDivElement>(null);
+  const { vertrek, start: overgang } = useStartOvergang(root);
 
   const wat = s.fase ? watVoor(s.fase, s.pd, s.cd) : null;
   // Bij waterschade is er geen woningvraag: het huis is een gewone halfopen woning, met een
@@ -1178,154 +1182,148 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   */
   const melding = teVroeg && !blokRood && !volgende.ok ? volgende.melding ?? t.maakKeuze : undefined;
 
-  if (soort === "werf" && !gestart) {
-    return (
-      <div className="vh-calc ds-sim ds-sim--pc" ref={root}>
-        <PageMeta {...seo} />
-        <div className="ds-pc">
-          {/*
-            Een echt beeld in plaats van tekst (07-12-2026, op vraag): een
-            vakman die installeert, links in beeld, en het rood dat erover
-            uitvloeit naar de kaart. De foto vult alleen de linkerhelft en loopt
-            kort en scherp in het rood over, zodat de vakman zelf ongekleurd
-            blijft. Voorlopig een AI-beeld; het bestand is los te vervangen. De h1 blijft voor schermlezers en
-            crawlers, alleen niet meer zichtbaar — de kaart draagt de kop.
-          */}
-          <div className="ds-pc-foto" aria-hidden="true">
-            <img src="/vernast/dienst-installatie-voorbeeld.webp" alt="" width={1536} height={1024} decoding="async" fetchPriority="high" />
-          </div>
-          <div className="ds-pc-zij">
-            <h1>{t.pcH1}</h1>
-          </div>
-          <div className="ds-pc-kaart">
-            {/*
-              De vertrouwensbalk staat bóven de vraag en niet eronder: dit is het
-              eerste wat iemand van ons ziet, en een postcode geef je pas als je
-              weet aan wie. Het model is /gratis-vochtinspectie op vernast.be.
-            */}
-            <div className="ds-pc-balk">
-              {/* Hetzelfde schild als op /gratis-vochtinspectie, met zijn eigen
-                  reliëf en transparante rand — geen nagetekende SVG ernaast. */}
-              <img className="ds-pc-schild" src="/vernast/golden-shield.webp" alt="" width={52} height={52} decoding="async" />
-              <span className="ds-pc-balk-t">
-                <b>{t.pcBalkKop}</b>
-                <small>{t.pcBalkSub}</small>
-              </span>
-              <img className="ds-pc-mannen" src="/vernast/drie-vakmannen-500.webp" alt="" width={500} height={333} decoding="async" />
-            </div>
+  /*
+    Het startscherm staat in dezelfde schil als de vragen (15-12-2026, op vraag): links het
+    contact, rechts meteen de woning in 3D, zoals op de vochtsimulator van vernast.be. De
+    woning blijft zo staan als de bezoeker start, in plaats van dan pas te laden.
 
-            {/*
-              Startscherm in plaats van een kale postcodevraag (07-12-2026, op
-              vraag): eerst wat de bezoeker krijgt, dan de twee velden, dan één
-              knop. De postcode blijft verplicht — zonder kan de pakketprijs het
-              transport niet meerekenen — het contact is optioneel.
-            */}
-            {!gestart && (
-            <div className="ds-pc-mid ds-pc-start">
-              <h2>{t.pcKop}</h2>
-              <p>{t.pcSub}</p>
-              <ul className="ds-pc-vink">
-                {t.pcVinkjes.map((regel) => (
-                  <li key={regel}>
-                    <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.2" /><path d="M6.4 10.3l2.4 2.4 4.8-4.8" /></svg>
-                    {regel}
-                  </li>
-                ))}
-              </ul>
-              <form
-                className="ds-pc-velden"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  setContactGezien(true);
-                  setContactGeprobeerd(true);
-                  if (!contactOk || mailOordeel === "bezig") {
-                    document.getElementById("ds-pc-contact")?.focus();
-                    return;
-                  }
-                  const { mail } = splitsContact(contact);
-                  if (!mail) {
-                    bewaarContact(contact);
-                    setGestart(true);
-                    return;
-                  }
-                  // Een e-mailadres moet echt mail kunnen ontvangen: daar gaat het droogplan naartoe.
-                  setMailOordeel("bezig");
-                  void controleerEmail(mail).then((oordeel) => {
-                    setMailOordeel(oordeel);
-                    if (oordeel.ok) {
-                      bewaarContact(contact);
-                      setGestart(true);
-                    }
-                  });
+    De kaart is een natte muur met een bouwdroger ervoor: die begint te draaien bij het
+    eerste teken, en de muur is droog zodra het contact klopt.
+  */
+  const opStart = soort === "werf" && !gestart;
+  // De foto's van de eerste vraag alvast ophalen: ze vallen meteen na "Start" in beeld.
+  useEffect(() => {
+    if (!opStart || !contactOk) return;
+    const breed = window.matchMedia("(min-width: 900px)").matches;
+    for (const w of WONINGEN) {
+      const img = new Image();
+      img.sizes = breed ? "22vw" : "45vw";
+      img.srcset = fotoSrcSet(`/simulator/woning-${w}-${breed ? "panorama-v1" : "foto-v2"}.webp`);
+    }
+  }, [opStart, contactOk]);
+  const googleScore = GOOGLE_VERNAST.score.toLocaleString(NUMBER_LOCALE[taal], { minimumFractionDigits: 1 });
+  const droogte = contactOk ? 1 : Math.min(contact.trim().length / 12, 1) * 0.7;
+  const startscherm = (
+    <>
+      <div className="ds-start-top">
+        <Link to={lp("/")}><img src="/vernast/logo-horizontal-black.webp" alt="Vernast" /></Link>
+        <a href={`tel:${CONTACT.phoneE164}`}>{CONTACT.phoneLocal}</a>
+      </div>
+      <div className="ds-start-midden">
+        <div className="ds-start-kolom">
+          <a
+            className="ds-start-google"
+            href={GOOGLE_VERNAST.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t.pcGoogleLabel(googleScore, GOOGLE_VERNAST.aantal)}
+          >
+            <GoogleIcon size={20} />
+            <b>{googleScore}</b>
+            <span className="ds-start-sterren" style={{ "--score": `${GOOGLE_VERNAST.score * 20}%` } as CSSProperties} aria-hidden="true" />
+            <span>{t.pcGoogleAantal(GOOGLE_VERNAST.aantal)}</span>
+          </a>
+          <h2>{t.pcKop}</h2>
+          <p className="ds-start-sub">{t.pcSub}</p>
+          <form
+            className="ds-start-vak"
+            noValidate
+            onSubmit={(e) => {
+              e.preventDefault();
+              setContactGezien(true);
+              setContactGeprobeerd(true);
+              if (!contactOk || mailOordeel === "bezig") {
+                document.getElementById("ds-pc-contact")?.focus();
+                return;
+              }
+              const { mail } = splitsContact(contact);
+              if (!mail) {
+                bewaarContact(contact);
+                vertrek();
+                setGestart(true);
+                return;
+              }
+              // Een e-mailadres moet echt mail kunnen ontvangen: daar gaat het droogplan naartoe.
+              setMailOordeel("bezig");
+              void controleerEmail(mail).then((oordeel) => {
+                setMailOordeel(oordeel);
+                if (oordeel.ok) {
+                  bewaarContact(contact);
+                  vertrek();
+                  setGestart(true);
+                }
+              });
+            }}
+          >
+            <label className="ds-start-lbl" htmlFor="ds-pc-contact">{t.pcContactLabel}</label>
+            <div className="ds-start-pil">
+              <input
+                id="ds-pc-contact"
+                className="ds-start-in"
+                type="text"
+                inputMode="email"
+                autoComplete="email"
+                placeholder={t.pcContactPh}
+                value={contact}
+                aria-invalid={(contactGeprobeerd && contact.trim() === "") || (contactGezien && contact.trim() !== "" && !contactOk) || (mailOordeel !== null && mailOordeel !== "bezig" && !mailOordeel.ok) || undefined}
+                aria-describedby="ds-pc-fout"
+                onBlur={() => setContactGezien(true)}
+                onChange={(e) => {
+                  setContact(e.target.value);
+                  setMailOordeel(null);
                 }}
-              >
-                <label className="ds-pc-lbl" htmlFor="ds-pc-contact">{t.pcContactLabel}</label>
-                <input
-                  id="ds-pc-contact"
-                  className="ds-pc-contact"
-                  type="text"
-                  inputMode="email"
-                  autoComplete="email"
-                  placeholder={t.pcContactPh}
-                  value={contact}
-                  aria-invalid={(contactGeprobeerd && contact.trim() === "") || (contactGezien && contact.trim() !== "" && !contactOk) || (mailOordeel !== null && mailOordeel !== "bezig" && !mailOordeel.ok) || undefined}
-                  aria-describedby="ds-pc-fout"
-                  onBlur={() => setContactGezien(true)}
-                  onChange={(e) => {
-                    setContact(e.target.value);
-                    setMailOordeel(null);
-                  }}
-                />
-                <p id="ds-pc-fout" className="ds-pc-fout" role="alert">
-                  {mailOordeel && mailOordeel !== "bezig" && !mailOordeel.ok ? (
-                    mailOordeel.suggestie ? (
-                      <>
-                        {t.mailBedoelt}{" "}
-                        <button
-                          type="button"
-                          className="ds-pc-suggestie"
-                          onClick={() => {
-                            setContact(mailOordeel.suggestie ?? "");
-                            setMailOordeel(null);
-                          }}
-                        >
-                          {mailOordeel.suggestie}
-                        </button>
-                        ?
-                      </>
-                    ) : mailOordeel.reden === "domein" ? (
-                      t.mailBestaatNiet
-                    ) : (
-                      t.mailNep
-                    )
-                  ) : contactGeprobeerd && contact.trim() === "" ? (
-                    t.contactLeeg
-                  ) : contactGezien && contact.trim() !== "" && !contactOk ? (
-                    t.contactOngeldig
-                  ) : null}
-                </p>
-                <button className={`ds-pc-knop${contactOk ? " klaar" : ""}`} type="submit" disabled={mailOordeel === "bezig"}>
-                  {mailOordeel === "bezig" ? t.mailControleren : t.pcKnop} <span aria-hidden="true">→</span>
-                </button>
-              </form>
-              <p className="ds-pc-slot">
-                <svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2" /><path d="M7 9V6.5a3 3 0 0 1 6 0V9" /></svg>
-                {t.pcGeenVerplichting}
-              </p>
-              {/* Het contact gaat naar Vernast en hangt aan deze sessie (08-12-2026): dat staat er dus ook. */}
-              <p className="ds-pc-bewaren">
-                {t.pcBewaren} <Link to={lp("/privacy")}>{t.pcPrivacyLink}</Link>
-              </p>
+              />
+              <button className="ds-start-knop" type="submit" disabled={mailOordeel === "bezig"}>
+                {mailOordeel === "bezig" ? t.mailControleren : t.pcKnop} <span aria-hidden="true">→</span>
+              </button>
             </div>
-            )}
-          </div>
+            <p id="ds-pc-fout" className="ds-start-fout" role="alert">
+              {mailOordeel && mailOordeel !== "bezig" && !mailOordeel.ok ? (
+                mailOordeel.suggestie ? (
+                  <>
+                    {t.mailBedoelt}{" "}
+                    <button
+                      type="button"
+                      className="ds-start-suggestie"
+                      onClick={() => {
+                        setContact(mailOordeel.suggestie ?? "");
+                        setMailOordeel(null);
+                      }}
+                    >
+                      {mailOordeel.suggestie}
+                    </button>
+                    ?
+                  </>
+                ) : mailOordeel.reden === "domein" ? (
+                  t.mailBestaatNiet
+                ) : (
+                  t.mailNep
+                )
+              ) : contactGeprobeerd && contact.trim() === "" ? (
+                t.contactLeeg
+              ) : contactGezien && contact.trim() !== "" && !contactOk ? (
+                t.contactOngeldig
+              ) : null}
+            </p>
+          </form>
+          {/* Het contact gaat naar Vernast en hangt aan deze sessie (08-12-2026): dat staat er dus ook. */}
+          <p className="ds-start-klein">
+            {t.pcGeenVerplichting}. {t.pcBewaren} <Link to={lp("/privacy")}>{t.pcPrivacyLink}</Link>
+          </p>
+          <ul className="ds-start-vink">
+            {t.pcVinkjes.map((regel) => <li key={regel}><Vink grootte={13} />{regel}</li>)}
+          </ul>
         </div>
       </div>
-    );
-  }
+      <div className="ds-start-kamer">
+        <div className="ds-start-vloer" aria-hidden="true" />
+        <NatteMuur droogte={droogte} aan={contact.trim() !== ""} />
+      </div>
+    </>
+  );
 
   return (
-    <div className="vh-calc ds-sim" data-stap={stap} data-soort={soort} data-bouw={stap === 0 && bouwScherm ? "" : undefined} ref={root}>
+    <div className="vh-calc ds-sim" data-stap={stap} data-soort={soort} data-bouw={stap === 0 && bouwScherm ? "" : undefined} data-start={opStart ? "" : undefined} ref={root}>
       <PageMeta
         {...seo}
         jsonLd={[
@@ -1353,10 +1351,28 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
       <div className="ds-app">
 
         <main className="ds-main">
-          <h1 className="sr-only">{soort === "water" ? t.h1Ws : t.h1}</h1>
+          <h1 className="sr-only">{soort === "water" ? t.h1Ws : opStart ? t.pcH1 : t.h1}</h1>
 
           {/* ───────────── vraagpaneel ───────────── */}
-          <section className="ds-panel" aria-label={t.vragen}>
+          {/* Het startscherm blijft nog even staan terwijl het wegschuift (startOvergang.ts). */}
+          {(opStart || overgang) && (
+            <section
+              key="start"
+              className="ds-panel ds-start"
+              data-droog={contactOk}
+              aria-label={t.vragen}
+              {...(overgang && {
+                inert: "",
+                "aria-hidden": true,
+                "data-weg": "",
+                style: { left: overgang.kaart.x, top: overgang.kaart.y, width: overgang.kaart.w, height: overgang.kaart.h },
+              })}
+            >
+              {startscherm}
+            </section>
+          )}
+          {!opStart && (
+          <section key="vragen" className="ds-panel" aria-label={t.vragen}>
             {/* Het merk staat niet meer boven de vraag maar linksonder in de tekening
                 (zie .ds-merk--vlag): de vraag mag als eerste gelezen worden, en op een
                 gsm nam de kop met merk én stapteller een tiende van het paneel. */}
@@ -2033,9 +2049,10 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
             </>
             )}
           </section>
+          )}
 
           {/* ───────────── tekening ───────────── */}
-          <section className="ds-stage" aria-label={t.tekening}>
+          <section className="ds-stage" data-schuift={overgang ? "" : undefined} aria-label={t.tekening}>
             {/*
               Geen legende meer in de rechterbovenhoek (04-12-2026). Vier
               kleurvakjes met "Droger, Ventilator, Kachel, Vocht" stonden er op
@@ -2045,6 +2062,8 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
             */}
 
             <div className="ds-canvas">
+              {/* Dezelfde scène als foto: vult de randen die de 3D tijdens het meegroeien niet dekt. */}
+              {overgang && <StartBeeld />}
               <IsoHouseAuto
                 startBeeld={s === START && stap === 0 && wsPlekken.length === 0}
                 woning={woning}

@@ -179,6 +179,20 @@ export const REVIEWS: ReviewSummary | null = null;
 export const GOOGLE_SCORE_PAKKETPAGINA: string | null = "4,8";
 
 /**
+ * De Google-score van Vernast op het startscherm van de droogsimulator.
+ *
+ * Afgelezen op 15-12-2026 van het Google-profiel "Vernast" (Ballaarstraat 99,
+ * Antwerpen). Dat is het profiel van de groep, niet van deze site: alleen tonen
+ * met de naam Vernast erbij en niet in `aggregateRating` (zie `REVIEWS`).
+ * Het cijfer loopt niet vanzelf mee: pas bij een wijziging score, aantal en datum aan.
+ */
+export const GOOGLE_VERNAST = {
+  score: 4.6,
+  aantal: 92,
+  url: "https://www.google.com/maps?cid=5995619589137974584",
+} as const;
+
+/**
  * Wat Google en de AI-assistenten nodig hebben om deze host aan hetzelfde
  * bedrijf te koppelen als de drie andere.
  *
