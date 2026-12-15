@@ -1110,7 +1110,10 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
             ...(!stroomGezet ? ["stroom"] : []),
           ],
           ok: !!wat && diktesGezet && afwGezet && warmGezet && stroomGezet,
-          label: laatsteDeel ? t.toonPlan : t.volgende,
+          /* Nooit al "Droogplan" op het laatste deelscherm: bij een werf komt
+             daarna eerst de postcode (zie `naar`), en pas op dát scherm staat
+             het droogplan achter de knop (Brent, 15-12-2026). */
+          label: laatsteDeel && soort !== "werf" ? t.toonPlan : t.volgende,
           melding: !wat
             ? (faseLagen.length > 1 ? t.minstensEen : t.nietsNat)
             : !diktesGezet
