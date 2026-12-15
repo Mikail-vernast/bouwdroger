@@ -322,9 +322,28 @@ export function langhuurVoor(lines: PickupLine[], days: number): number {
   return lines.some((l) => !heeftWeekprijs(l.product.key)) ? langhuurKorting(days) : 0;
 }
 
-/** De weekprijs van één toestel, excl. btw: wat de shop als prijs toont. */
+/** De weekprijs van één toestel, excl. btw. */
 export function prijsPerWeek(product: PickupProduct): number {
   return lijnPrijs({ product, qty: 1 }, 7);
+}
+
+/**
+ * De dagprijs van een los toestel bij de kortste huurperiode, excl. btw:
+ * wat de catalogus en de publieke tarieflijst tonen. `null` zonder weekprijs.
+ *
+ * De weekprijs gedeeld door zeven, en niet `weekprijs(key, 1)`: minder dan
+ * een week verhuren we niet, dus die functie geeft terecht de volle week
+ * terug -- als dagprijs zou dat zeven keer te veel zijn. En niet de dagprijs
+ * uit het portaal: dat is de ondergrens van de staffel (het tarief bij vier
+ * weken), dus als dagprijs op een pagina werd het een "vanaf"-bedrag dat bij
+ * het afrekenen hoger uitviel.
+ *
+ * De weekprijzen zijn met opzet een veelvoud van zeven (Boost 84 = 7 x 12),
+ * dus dit valt op ronde bedragen uit.
+ */
+export function prijsPerDag(key: string): number | null {
+  const week = weekprijs(key, 7);
+  return week === null ? null : round(week / 7);
 }
 
 export function pickupSummary(

@@ -30,6 +30,7 @@ import {
   langhuurVoor,
   parseSelection,
   pickupSummary,
+  prijsPerDag,
   serializeSelection,
 } from "@/lib/afhalen";
 import { useAfhaalWagen } from "@/hooks/useAfhaalWagen";
@@ -122,13 +123,20 @@ const VerhuurToestelPage = () => {
 
   // Soortwoord, kerncijfer en dagprijs — zie toestelTitel.ts voor het waarom.
   const nl = PRODUCTS[key];
+  /*
+    De dagprijs die in de titel, de schema en de kaarten staat, is die van de
+    kortste huurperiode (`prijsPerDag`). De dagprijs uit het portaal is sinds
+    de weekprijzen (#186) het tarief bij vier weken; in een titel werd dat een
+    vanaf-prijs die in het boekblok eronder meteen hoger uitviel.
+  */
+  const dagNet = prijsPerDag(key) ?? nl.day;
   const naam = toestelLabelIn(key, taal);
   const pageTitle =
     taal === "nl"
-      ? toestelTitel({ short: nl.short, type: nl.type, day: nl.day, spec: nl.key[0] })
+      ? toestelTitel({ short: nl.short, type: nl.type, day: dagNet, spec: nl.key[0] })
       : taal === "fr"
-        ? toestelTitelFr(naam, geld(prod.day))
-        : toestelTitelEn(naam, geld(prod.day));
+        ? toestelTitelFr(naam, geld(dagNet))
+        : toestelTitelEn(naam, geld(dagNet));
 
   /*
     De naam die de klant kent, en niet `prod.name`.
@@ -266,7 +274,7 @@ const VerhuurToestelPage = () => {
             description: prod.sum,
             image: prod.img[0],
             path: lp(toestelPad(key)),
-            pricePerDay: prod.day,
+            pricePerDay: dagNet,
             category: prod.type,
             specs: prod.specs,
           }),
@@ -681,7 +689,7 @@ const VerhuurToestelPage = () => {
                   name={toestelLabelIn(k, taal)}
                   blurb={c.sum}
                   chips={toestelChipsInTaal(k, taal)}
-                  price={geld(c.day)}
+                  price={geld(prijsPerDag(k) ?? c.day)}
                   priceNote={`${t.perDag} ${btw}`}
                   cta={t.bekijken}
                 />

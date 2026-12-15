@@ -553,8 +553,6 @@
   .ds-vk-kop{display:none}
 }
 /* gsm: bouwlagen en dak elk een eigen rij, tekening naast de tekst */
-@media (max-width:899px){
-}
 
 /* ═════ indeling: verdiepingstabs, ruimtes en een echt bouwplan ═════ */
 
@@ -571,9 +569,6 @@
 .ds-plan-ingang{fill:#141414}
 .ds-plan-kant{fill:#141414;fill-opacity:.4;font-size:.42px;font-family:var(--fm);letter-spacing:.15em;text-transform:uppercase}
 .ds-kamerlabel--gang{fill:#1a1a1a80;font-size:4.6px}
-
-@media (max-width:899px){
-}
 @container paneel (max-height:640px){
 }
 /* Het bouwplan verdwijnt als er geen bruikbare hoogte voor is — gemeten aan
@@ -3530,75 +3525,16 @@
   .ds-sim[data-stap="3"] .ds-laagk{align-items:stretch}
   .ds-sim[data-stap="3"] .ds-kaart .ds-opp-schaal,.ds-sim[data-stap="3"] .ds-ware-schaal{display:flex}
 }
-
-/* ───── de postcodevraag vóór de simulator (04-12-2026) ─────
-   Eén vraag op het volle scherm, zonder de tekening ernaast: de bezoeker is hier
-   nog niets aan het samenstellen, hij zegt alleen waar de werf ligt. Vorm naar
-   /gratis-vochtinspectie op vernast.be — een groene vertrouwensbalk boven, de
-   vraag in het wit, drie beloftes onder. Waarom ze vooraan staat en niet in de
-   boeking: zie de toelichting bij `zone` in VerhuurSimulatorPage.tsx. */
-.ds-sim--pc{min-height:100vh;min-height:100dvh;display:grid}
-.ds-pc{display:grid;place-items:center;padding:20px;min-height:0}
 /* Desktop: overtuigen links, de vraag rechts — zoals /gratis-vochtinspectie.
    De kolommen zijn niet gelijk: de kaart heeft een vaste maat nodig, de tekst
    mag de rest nemen. */
-@media (min-width:900px){
-  .ds-pc{grid-template-columns:minmax(0,1fr) minmax(0,520px);align-items:center;gap:clamp(30px,6vw,90px);
-    padding:40px clamp(28px,6vw,80px);max-width:1340px;margin:0 auto;width:100%}
-}
-.ds-pc-zij{color:#fff}
-.ds-pc-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 11px;border-radius:99px;
-  background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);
-  font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-.ds-pc-badge i{width:7px;height:7px;border-radius:50%;background:#49C77F;box-shadow:0 0 10px #49C77F}
-.ds-sim .ds-pc-zij h1{margin:18px 0 0;font-size:clamp(34px,4.4vw,52px);font-weight:800;letter-spacing:-.025em;line-height:1.05;color:#fff}
-.ds-pc-zij p{margin:16px 0 0;max-width:30em;font-size:15.5px;line-height:1.5;color:rgba(255,255,255,.72)}
-/* De cijfers als rij, met een scheidingslijn ertussen in plaats van een kader:
-   het zijn bewijsstukken, geen kaarten. */
-.ds-pc-cijfers{display:flex;flex-wrap:wrap;gap:12px 34px;margin:30px 0 0}
-.ds-pc-cijfers dt{font-size:clamp(22px,2.4vw,30px);font-weight:800;letter-spacing:-.02em;color:#fff}
-.ds-pc-cijfers dd{margin:2px 0 0;font-size:12.5px;line-height:1.3;color:rgba(255,255,255,.62)}
 /* Gsm: de kop staat bóven de kaart, net als op /gratis-vochtinspectie — hij
    verkoopt de vraag die eronder komt. Alleen de drie cijfers vallen weg: die
    duwen op een telefoon het invoerveld onder de vouw, en dan moet je scrollen
    naar het enige wat er te doen valt. */
-@media (max-width:899px){
-  .ds-pc{grid-template-columns:minmax(0,1fr);align-content:center;gap:18px;padding:18px 16px 22px}
-  /* Op een telefoon staat alleen de kaart: kop, zin en cijfers duwden het
-     invoerveld onder de vouw, en dan moet je scrollen naar het enige wat er te
-     doen valt. De kolom blijft wel in de DOM — een pagina zonder h1 leest voor
-     een schermlezer als een formulier zonder onderwerp, en een crawler ziet er
-     geen kop meer. Op desktop staat alles gewoon zichtbaar. */
-  .ds-pc-zij{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  .ds-pc-kaart{justify-self:center}
-}
-.ds-pc-kaart{width:min(520px,100%);border-radius:22px;background:#fff;
-  box-shadow:0 2px 6px -1px rgba(60,0,10,.3),0 26px 50px -22px rgba(60,0,10,.75)}
 
 /* De balk: schild en tekst links, de vakmannen rechts half uit beeld. Die foto
    staat op wit, dus het groen loopt eronder door in plaats van ertegenaan. */
-/* Laag en rustig, zoals op /gratis-vochtinspectie. Hij stond op 106 px met een
-   schild van 52 en een vrije baan van 150 px voor de vakmannen — daardoor bleef
-   er nog geen 210 px over voor de tekst en brak zowel de kop als de regel
-   eronder. Minder reservering, kleiner schild, en beide passen op één regel. */
-.ds-pc-balk{position:relative;display:flex;align-items:center;gap:11px;min-height:86px;
-  padding:12px 126px 12px 16px;background:linear-gradient(180deg,#EDF8F1,#E3F3EA);overflow:hidden;border-radius:22px 22px 0 0}
-/* Het schild draagt zijn eigen reliëf en schaduw in de afbeelding: geen vlak,
-   geen rand en geen box-shadow eromheen, anders staat het in een doosje. */
-.ds-pc-schild{flex:none;width:42px;height:42px;object-fit:contain}
-.ds-pc-balk-t{display:block;min-width:0}
-.ds-sim .ds-pc-balk-t b{display:block;font-size:15px;font-weight:800;letter-spacing:-.015em;line-height:1.25;color:#124C33;white-space:nowrap}
-.ds-sim .ds-pc-balk-t small{display:block;margin-top:1px;font-size:12px;line-height:1.3;color:#3C7A5C;white-space:nowrap}
-/* Op de hoogte van de balk schalen, niet op een vaste breedte: bij een kop die
-   over twee regels valt werd de foto anders mee opgerekt en stonden de hoofden
-   boven de balk uit. `bottom:0` houdt ze met de voeten op de rand staan. */
-.ds-pc-mannen{position:absolute;right:-2px;bottom:0;height:98%;width:auto;object-fit:contain;object-position:bottom right;pointer-events:none}
-
-.ds-pc-mid{display:flex;flex-direction:column;align-items:center;
-  padding:clamp(20px,3.4dvh,30px) clamp(18px,4vw,30px) clamp(14px,2dvh,20px);text-align:center}
-.ds-pc-mid>*{width:100%}
-.ds-sim .ds-pc-mid h2{margin:0;font-size:clamp(21px,3.2dvh,27px);font-weight:800;letter-spacing:-.02em;line-height:1.15;color:var(--ink)}
-.ds-pc-mid p{margin:7px 0 0;font-size:13.5px;line-height:1.45;color:var(--mid)}
 /* Het veld is de LeverplaatsZoeker uit de boeking, maar hier zonder landkeuze
    en smaller: een gemeente is kort, en een balk over de volle kaartbreedte gaf
    een invoervak waar je een zin in verwacht. Het label erboven blijft bestaan
@@ -3627,48 +3563,15 @@
    het tegenovergestelde van wat er moet gebeuren (keuze Brent, 04-12-2026).
    `.ds-sim` ervoor: zonder dat weegt `.ds-sim button{color:inherit}` (zie boven)
    zwaarder en erft het label de inktkleur — een knop met onzichtbare tekst. */
-/* Smaller dan het invoervak, niet even breed: twee pillen van dezelfde maat
-   onder elkaar lazen als twee velden in plaats van als veld-en-knop. */
-.ds-sim .ds-pc-knop{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:auto;
-  margin:2px auto 0;padding:10px 22px;border:0;border-radius:99px;background:var(--red);color:#fff!important;
-  font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;transition:transform .15s,background .25s,box-shadow .25s}
-.ds-sim .ds-pc-knop.klaar{background:var(--ok);box-shadow:0 0 0 4px rgba(47,158,91,.18)}
-.ds-sim .ds-pc-knop:hover:not(:disabled){transform:translateY(-1px)}
-.ds-sim .ds-pc-knop:disabled{cursor:not-allowed;transform:none}
-
-.ds-pc-voet{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin:0;padding:13px 16px;
-  list-style:none;background:linear-gradient(180deg,#E3F3EA,#EDF8F1);border-radius:0 0 22px 22px}
-.ds-pc-voet li{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#124C33}
-.ds-pc-voet svg{flex:none;color:var(--ok)}
 
 /* Kleiner op een telefoon: de vraag is kort genoeg om niet te schreeuwen, en de
    balk erboven is een geruststelling, geen kop. Dit blok staat ná de algemene
    regels — in een media query van dezelfde specificiteit wint de laatste, en
    eerder stonden ze erbóven en haalde `clamp(21px,3.2dvh,27px)` het gewoon. */
-@media (max-width:899px){
-  .ds-sim .ds-pc-mid h2{font-size:clamp(15.5px,4vw,17.5px)}
-  .ds-pc-mid p{font-size:12px;margin-top:5px}
-  .ds-pc-mid{padding-top:16px}
-  .ds-sim .ds-pc-balk-t b{font-size:13px}
-  .ds-sim .ds-pc-balk-t small{font-size:11px}
-}
 
 /* De drie beloftes op één regel houden, ook nu "Incl. levering & ophaling" de
    langste is: krimpen mag, afbreken niet — twee regels waarvan de onderste één
    item draagt oogt als een vergeten regel. */
-@media (max-width:899px){
-  .ds-pc-voet{flex-wrap:nowrap;gap:0 10px;padding:12px 10px}
-  .ds-pc-voet li{font-size:11px;gap:4px;white-space:nowrap}
-  .ds-pc-voet svg{width:12px;height:12px}
-}
-@media (max-width:420px){
-  .ds-pc-balk{min-height:78px;padding:10px 104px 10px 13px;gap:9px}
-  .ds-pc-schild{width:36px;height:36px}
-  .ds-sim .ds-pc-balk-t b{font-size:12px}
-  .ds-sim .ds-pc-balk-t small{font-size:10.5px}
-  .ds-pc-voet{gap:0 7px;padding:11px 8px}
-  .ds-pc-voet li{font-size:10px;gap:3px}
-}
 
 /* ───── de overgang van de postcodevraag naar de simulator ─────
    Zonder dit klapte het scherm om: de kaart verdween, en de tekening eronder
@@ -3884,72 +3787,12 @@
   .ds-wsm2-vgl,.ds-wsm2-schuif{grid-column:1 / -1}
   .ds-wsm2-vgl{margin:4px 2px 6px;min-height:0}
 }
-
-/*
-  Startscherm (07-12-2026): kop, vier beloftes, de twee velden en één knop.
-  Links uitgelijnd: een lijst met vinkjes en velden met een label erboven
-  lezen niet gecentreerd. De kaart, de groene balk en het schild blijven.
-*/
-.ds-pc-mid.ds-pc-start{align-items:stretch;text-align:left}
-.ds-sim .ds-pc-start h2{font-size:clamp(23px,3.4dvh,29px)}
-.ds-pc-start>p{font-size:14.5px}
-.ds-pc-vink{list-style:none;margin:14px 0 0;padding:0 0 16px;display:grid;gap:8px;border-bottom:1px solid var(--wl2)}
-.ds-pc-vink li{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:var(--ink)}
-.ds-pc-vink svg{flex:none;color:var(--ok)}
-.ds-pc-velden{margin-top:16px}
-.ds-sim .ds-pc-lbl{display:block;margin:0 0 6px;font-size:12.5px;font-weight:700;color:var(--mid)}
-.ds-pc-start .ds-pc-veld{margin-top:0}
-.ds-pc-start .ds-pc-veld .lpz{max-width:none}
-.ds-pc-start .ds-pc-veld .lpz input{text-align:left;font-size:16px;font-weight:600}
-.ds-pc-start .ds-pc-uitslag{min-height:1.2em;margin-top:4px!important}
-.ds-sim .ds-pc-contact{width:100%;padding:13px 16px;border:0;border-radius:14px;background:var(--p-vlak);
-  box-shadow:inset 0 0 0 1.5px var(--wl2);font:inherit;font-size:16px;font-weight:600;color:var(--ink)}
-.ds-sim .ds-pc-contact::placeholder{font-weight:500;color:#a8a19e}
-.ds-sim .ds-pc-contact:focus{outline:0;box-shadow:inset 0 0 0 2px var(--ok)}
-.ds-pc-start .ds-pc-uitleg{margin:6px 0 0;font-size:12.5px;color:var(--mid)}
-.ds-sim .ds-pc-start .ds-pc-knop{width:100%;margin-top:16px;padding:15px 22px;font-size:15.5px}
-.ds-pc-start .ds-pc-slot{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 0 0;font-size:12.5px;color:var(--mid)}
-.ds-pc-start .ds-pc-bewaren{margin:8px 0 0;font-size:11.5px;line-height:1.45;color:var(--mid);text-align:center}
-.ds-pc-start .ds-pc-bewaren a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-
-/*
-  Startscherm met foto (07-12-2026): links een vakman aan het werk, het rood
-  vloeit erover uit naar rechts zodat de kaart op het effen rood blijft staan.
-  De tekstkolom is weg; de h1 blijft alleen voor schermlezers.
-*/
-.ds-sim--pc{position:relative;overflow:hidden}
-.ds-pc{position:relative;z-index:1}
-.ds-pc-zij{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /*
   Vrijstaande vakman op het rood (07-12-2026, op vraag): geen foto over het
   hele scherm maar een figuur die op de achtergrond staat. Een zachte lichtvlek
   erachter tilt hem van het rood; onderaan loopt hij scherp in het rood over.
 */
-.ds-pc-foto{position:absolute;left:clamp(0px,4vw,80px);bottom:0;width:min(52vw,760px);height:92%;z-index:0;pointer-events:none;
-  display:flex;align-items:flex-end;justify-content:center}
-.ds-pc-foto::before{content:"";position:absolute;left:8%;right:8%;top:14%;bottom:6%;border-radius:50%;
-  background:radial-gradient(closest-side,rgba(255,120,120,.42),rgba(255,80,90,.14) 60%,transparent);filter:blur(10px)}
-.ds-pc-foto img{position:relative;width:auto;height:100%;max-width:100%;object-fit:contain;object-position:bottom center;
-  filter:drop-shadow(0 30px 40px rgba(40,0,6,.45));
-  -webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 100%);
-  mask-image:linear-gradient(180deg,#000 70%,transparent 100%)}
-.ds-pc-foto::after{content:none}
-@media (min-width:900px){
-  .ds-pc{grid-template-columns:minmax(0,1fr) minmax(0,520px)}
-  .ds-pc-kaart{grid-column:2}
-}
 /* Gsm: de vakman klein bovenaan, half achter de kaart. */
-@media (max-width:899px){
-  .ds-pc-foto{left:50%;transform:translateX(-50%);top:0;bottom:auto;width:100%;height:34vh}
-  .ds-pc-foto img{object-position:top center}
-  .ds-pc{padding-top:26vh}
-}
-/* De foto hangt aan het hele scherm, niet aan de gecentreerde kolom, en de kaart ligt erboven. */
-.ds-sim--pc .ds-pc{position:static}
-.ds-pc-kaart{position:relative;z-index:2}
-.ds-pc-start .ds-pc-velden{display:flex;flex-direction:column}
-.ds-sim .ds-pc-terug{margin:10px auto 0;background:none;border:0;font:inherit;font-size:13px;font-weight:600;color:var(--mid);cursor:pointer}
-.ds-sim .ds-pc-terug:hover{color:var(--ink)}
 
 /*
   De kamerkaart (07-12-2026): `.ds-ruimtes` hierboven is ook de klasse van de
@@ -3972,41 +3815,13 @@
   .ds-laagrij .ds-kteller output{min-width:30px;font-size:20px}
 }
 /* Desktop: de vakman groot links, tot aan de onderrand. Het beeld heeft lege zijkanten, dus breed mag. */
-@media (min-width:900px){
-  .ds-pc-foto{left:clamp(-120px,-4vw,0px);width:min(64vw,1100px);height:96%}
-  .ds-pc-foto img{width:100%;height:100%;object-position:bottom left}
-}
-
-/*
-  Fotopaneel (07-12-2026, tweede versie): een scènefoto op de linkerhelft,
-  zonder rode waas over de vakman, met een korte, harde overgang naar het rood
-  aan de rechterrand. Overschrijft de vrijstaande versie hierboven.
-*/
-.ds-pc-foto{left:0!important;top:0;bottom:0;width:56vw!important;height:auto!important;transform:none!important;display:block}
-.ds-pc-foto::before{content:none}
-.ds-pc-foto img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;object-position:35% 45%!important;filter:none;
-  -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 72%,transparent 100%);
-  mask-image:linear-gradient(90deg,#000 0%,#000 72%,transparent 100%)}
 /* Alleen een lichte rand aan boven- en onderkant, zodat het paneel in de pagina valt. */
-.ds-pc-foto::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(90deg,transparent 0%,transparent 70%,rgba(110,0,16,.55) 92%,#6e0010 100%),
-    linear-gradient(180deg,rgba(110,0,16,.35) 0%,transparent 18%,transparent 82%,rgba(110,0,16,.45) 100%)}
-@media (max-width:899px){
-  .ds-pc-foto{width:100%!important;bottom:auto;height:38vh!important}
-  .ds-pc-foto img{object-position:40% 30%!important;
-    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 65%,transparent 100%);
-    mask-image:linear-gradient(180deg,#000 0%,#000 65%,transparent 100%)}
-  .ds-pc-foto::after{background:linear-gradient(180deg,transparent 0%,transparent 60%,#6e0010 100%)}
-  .ds-pc{padding-top:28vh}
-}
 /*
   Installatiefoto (07-12-2026, op vraag): de vochtmeting-foto stond met zijn
   rug naar de kaart, en net zijn meter en de muur verdwenen in de overgang naar
   het rood. Deze vakman kijkt de bezoeker aan en zit links in beeld; de
   ventilator mag in de overgang vallen, het gezicht niet.
 */
-.ds-pc-foto img{object-position:22% 50%!important}
-@media (max-width:899px){.ds-pc-foto img{object-position:30% 40%!important}}
 
 /*
   Foto en kaart raken elkaar niet meer (07-12-2026). Bij 940–1100 px breed lag
@@ -4016,23 +3831,6 @@
   bouwdroger en vakman in. Is er links te weinig plaats, dan gaat de foto
   bovenaan, zoals op gsm.
 */
-@media (min-width:1180px){
-  .ds-pc-foto{width:calc(100vw - max(0px, (100vw - 1340px) / 2) - clamp(28px,6vw,80px) - 520px - 24px)!important}
-  .ds-pc-foto img{object-position:30% 50%!important;
-    -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 78%,transparent 100%);
-    mask-image:linear-gradient(90deg,#000 0%,#000 78%,transparent 100%)}
-  .ds-pc-foto::after{background:linear-gradient(90deg,transparent 0%,transparent 76%,rgba(110,0,16,.5) 94%,#6e0010 100%),
-    linear-gradient(180deg,rgba(110,0,16,.3) 0%,transparent 16%,transparent 84%,rgba(110,0,16,.4) 100%)}
-}
-@media (min-width:900px) and (max-width:1179px){
-  .ds-pc{grid-template-columns:minmax(0,1fr)!important;padding-top:34vh}
-  .ds-pc-kaart{grid-column:1!important;justify-self:center}
-  .ds-pc-foto{width:100%!important;height:44vh!important;bottom:auto}
-  .ds-pc-foto img{object-position:30% 40%!important;
-    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 62%,transparent 100%);
-    mask-image:linear-gradient(180deg,#000 0%,#000 62%,transparent 100%)}
-  .ds-pc-foto::after{background:linear-gradient(180deg,transparent 0%,transparent 58%,#6e0010 100%)}
-}
 
 /* De postcodestap in de simulator: zelfde grijze vak als de stroomvraag, het veld wit erin. */
 .ds-pcstap{padding:16px}
@@ -4042,9 +3840,6 @@
   box-shadow:inset 0 0 0 1px var(--wl);font-size:16px;text-align:left}
 .ds-pcstap .ds-pc-uitslag{margin:10px 2px 0!important;font-weight:500;color:var(--mid)!important}
 /* 900–1179 px: de foto bovenaan, met het hoofd van de vakman in beeld. */
-@media (min-width:900px) and (max-width:1179px){
-  .ds-pc-foto img{object-position:42% 12%!important}
-}
 
 /* Toegangsvraag onder de postcode: dezelfde kaartjes als de stroomvraag. */
 .ds-sim .ds-toegang{margin-top:12px}
@@ -4105,13 +3900,6 @@
 @media (max-width:899px){
   .ds-sim .ds-pcstap .lpz-lijst{position:static;margin-top:6px;max-height:none}
 }
-
-/* Startscherm: wat er mis is met het contact, onder het veld (07-12-2026). */
-.ds-pc-start .ds-pc-fout{margin:8px 2px 0;font-size:13.5px;font-weight:600;line-height:1.4;color:#c8102e;text-align:left}
-.ds-pc-start .ds-pc-fout:empty{display:none}
-.ds-pc-start .ds-pc-suggestie{padding:0;border:0;background:none;color:#141414;font:inherit;font-weight:800;text-decoration:underline;cursor:pointer}
-.ds-pc-start .ds-pc-contact[aria-invalid="true"]{box-shadow:0 0 0 2px #c8102e inset}
-.ds-pc-start .ds-pc-velden .ds-pc-fout{margin:0 2px 2px}
 
 /*
   Droogplan, ook op desktop (07-12-2026, op vraag): de pakketknop staat in de
@@ -4217,3 +4005,147 @@
 @media (prefers-reduced-motion:reduce){
   .ds-sim .ds-cards > .ds-card,.ds-sim .ds-stroomset > .ds-stroomk,.ds-sim .ds-body > .ds-kaart{animation:none}
 }
+
+/*
+  ───── Startscherm (15-12-2026, op vraag) ─────
+  Dezelfde kaart als stap 1 van de vochtsimulator op vernast.be, hier met natte
+  pleister: een bouwdroger droogt de muur terwijl de bezoeker zijn contact invult
+  (NatteMuur.tsx tekent het vocht). Rechts staat de woning al in 3D.
+*/
+.ds-sim .ds-panel.ds-start{container:paneel/size;position:relative;isolation:isolate;display:flex;flex-direction:column;
+  background:linear-gradient(rgba(255,248,233,.66),rgba(255,248,233,.66)),url('/simulator/start/muur.webp') center/420px}
+.ds-start-top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 32px 0}
+.ds-start-top img{display:block;height:24px;width:auto}
+.ds-start-top a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-size:14.5px;font-weight:700;text-decoration:none;white-space:nowrap}
+.ds-start-top a:hover{color:var(--red)}
+.ds-start-top,.ds-start-midden{position:relative;z-index:1}
+.ds-start-midden{flex:1 1 auto;min-height:0;display:flex;padding:16px 32px;overflow-y:auto;scrollbar-width:none}
+.ds-start-kolom{width:100%;max-width:620px;margin:auto;container-type:inline-size}
+/* De sterren vullen tot de echte score: 4,6 is vier sterren en een stuk van de vijfde. */
+.ds-start-google{display:flex;align-items:center;gap:8px;width:fit-content;min-height:32px;margin:0 0 clamp(6px,1.6dvh,16px);font-size:15px;font-weight:600;line-height:1;color:#2f291f;text-decoration:none}
+.ds-start-google svg{flex:none}
+.ds-start-google b{font-size:17px;font-weight:800;color:var(--ink)}
+.ds-start-google:hover span:last-child{text-decoration:underline;text-underline-offset:3px}
+.ds-start-sterren{flex:none;width:90px;height:18px;background:linear-gradient(90deg,#f5a800 var(--score),rgba(60,48,30,.22) var(--score));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z'/%3E%3C/svg%3E") 0 0/18px 18px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z'/%3E%3C/svg%3E") 0 0/18px 18px repeat-x}
+.ds-sim .ds-start-kolom h2{margin:0;font-size:clamp(32px,min(3.1vw,6dvh),54px);font-weight:800;letter-spacing:-.035em;line-height:1.04;text-wrap:balance;color:var(--ink)}
+.ds-sim .ds-start-sub{margin:12px 0 0;font-size:17px;line-height:1.4;font-weight:500;color:#2f291f}
+.ds-start-vak{margin-top:clamp(14px,3dvh,30px)}
+.ds-sim .ds-start-lbl{display:block;margin:0 0 8px;font-size:14px;font-weight:700;color:var(--ink)}
+.ds-start-pil{display:flex;padding:6px;border-radius:99px;border:2px solid var(--ink);background:#fff;box-shadow:0 20px 36px -22px rgba(70,48,14,.75);transition:border-color .3s,box-shadow .2s}
+.ds-start-pil:focus-within{box-shadow:0 0 0 4px rgba(20,20,20,.13),0 20px 36px -22px rgba(70,48,14,.75)}
+.ds-start[data-droog="true"] .ds-start-pil{border-color:var(--ok)}
+.ds-start .ds-start-pil:has([aria-invalid="true"]){border-color:var(--red)}
+.ds-sim .ds-start-in{flex:1;min-width:0;height:56px;padding:0 18px;border:0;border-radius:99px;background:none;font:inherit;font-size:17px;font-weight:600;color:var(--ink)}
+.ds-sim .ds-start-in:focus,.ds-sim .ds-start-in:focus-visible{outline:0;box-shadow:none}
+.ds-sim .ds-start-in::placeholder{color:rgba(20,20,20,.58);font-weight:500}
+.ds-sim .ds-start-knop{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:56px;padding:0 26px;border:0;border-radius:99px;background:var(--red);color:#fff;font-size:17px;font-weight:800;white-space:nowrap;cursor:pointer;transition:background .15s}
+.ds-sim .ds-start-knop:hover{background:#a80d26}
+.ds-sim .ds-start-knop:disabled{cursor:progress;opacity:.8}
+.ds-start-knop span{transition:transform .2s}
+.ds-start-knop:hover span{transform:translateX(3px)}
+.ds-sim .ds-start-fout{width:fit-content;margin:10px 0 0;padding:6px 12px;border-radius:12px;background:#fff;font-size:14px;font-weight:700;line-height:1.4;color:#a80d26}
+.ds-sim .ds-start-fout:empty{display:none}
+.ds-sim .ds-start-suggestie{padding:0;border:0;background:none;color:var(--ink);font-weight:800;text-decoration:underline;cursor:pointer}
+.ds-sim .ds-start-klein{margin:11px 0 0;font-size:12.5px;line-height:1.45;font-weight:500;color:#2f291f;text-wrap:pretty}
+.ds-start-klein a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.ds-start-vink{list-style:none;display:grid;grid-template-columns:repeat(2,max-content);gap:8px 22px;margin:18px 0 0;padding:0;font-size:14px;font-weight:600}
+.ds-start-vink li{display:flex;align-items:center;gap:8px}
+.ds-start-vink svg{flex:none;width:17px;height:17px;padding:3.5px;border-radius:50%;background:#23834a;color:#fff}
+.ds-start-kamer{--vloer:74px;flex:none;height:clamp(190px,36dvh,390px)}
+.ds-start-kamer,.ds-ventilator{pointer-events:none}
+.ds-start-vloer{position:absolute;inset:auto 0 0;height:var(--vloer);background:linear-gradient(rgba(60,48,30,.34),rgba(60,48,30,0) 26px),linear-gradient(rgba(150,132,102,.3),rgba(150,132,102,.3)),url('/simulator/3d/chape.webp') 0 0/260px}
+.ds-vocht{position:absolute;inset:auto 0 var(--vloer);overflow:hidden;visibility:hidden}
+.ds-vocht[data-klaar]{visibility:visible}
+.ds-vocht img{position:absolute;left:50%;top:0;height:100%;max-width:none;transform:translate(-50%,0)}
+.ds-vocht[data-klaar] img{animation:ds-stijg 2.4s .4s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes ds-stijg{from{transform:translate(-50%,82%)}}
+.ds-muur{position:absolute;inset:0;width:100%;height:100%}
+.ds-ventilator{--hoek:0deg;--veeg:0;position:absolute;right:44px;bottom:22px;height:clamp(150px,30dvh,330px);aspect-ratio:630/700}
+.ds-ventilator img{display:block;max-width:none}
+.ds-kast{position:relative;width:100%;height:100%}
+/* Schaduw op de vloer: zacht onder het hele toestel, met een donkere kern onder elke poot waar hij de vloer raakt. */
+.ds-ventilator::before{content:"";position:absolute;inset:auto -6% -4.5%;height:14%;background:radial-gradient(closest-side,rgba(30,20,8,.75),rgba(30,20,8,0)) 12.5% 72%/17% 40% no-repeat,radial-gradient(closest-side,rgba(30,20,8,.75),rgba(30,20,8,0)) 87% 72%/17% 40% no-repeat,radial-gradient(closest-side,rgba(40,28,12,.5),rgba(40,28,12,0)) 50% 50%/100% 100% no-repeat}
+.ds-ventilator-schijf{position:absolute;left:10.16%;top:10.29%;width:79.68%;aspect-ratio:1;border-radius:50%;background:rgba(40,32,20,.16)}
+.ds-ventilator-schijf img{position:absolute;inset:0;width:100%;height:100%;transform:rotate(var(--hoek));will-change:transform}
+.ds-ventilator-schijf .ds-wieken{opacity:calc(1 - var(--veeg)*.82)}
+.ds-ventilator-schijf .ds-veeg{opacity:var(--veeg)}
+.ds-naaf{position:absolute;left:38.89%;top:36.14%;width:22.22%;height:auto}
+@media (min-width:900px){
+  /* Breder dan bij de vragen: het invulveld en de knop staan hier naast elkaar. */
+  .ds-sim.ds-sim[data-start][data-soort] .ds-main{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+}
+@media (min-width:900px) and (max-width:1100px){
+  /* Smaller liet het straatbeeld bovenaan een witte strook vrij. */
+  .ds-sim.ds-sim[data-start][data-soort] .ds-main{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+}
+@container (max-width:490px){
+  .ds-sim .ds-start-in{font-size:14.5px;padding:0 4px 0 14px}
+  .ds-sim .ds-start-knop{padding:0 16px;font-size:15px}
+}
+@container (max-width:400px){
+  /* Naast de knop bleef er te weinig over om een adres te lezen: onder elkaar. */
+  .ds-start-pil{flex-direction:column;border-radius:34px}
+  .ds-sim .ds-start-in{flex:none;font-size:16px;padding:0 18px}
+  .ds-sim .ds-start-knop{font-size:16px}
+  .ds-start-vink{grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:900px) and (max-height:880px){
+  .ds-start-top{padding-top:12px}
+  .ds-start-midden{padding-block:8px}
+  .ds-sim .ds-start-sub{margin-top:6px;font-size:15px}
+  .ds-sim .ds-start-in,.ds-sim .ds-start-knop{height:48px}
+  .ds-start-vink{margin-top:12px;gap:5px 18px;font-size:13px}
+  .ds-start-kamer{height:26dvh}
+  .ds-ventilator{height:23dvh;bottom:16px}
+}
+@media (min-width:900px) and (max-width:1279px){
+  .ds-start-top,.ds-start-midden{padding-inline:24px}
+  .ds-start-kamer{--vloer:54px;height:clamp(140px,26dvh,260px)}
+  .ds-ventilator{right:28px;bottom:16px;height:clamp(128px,23dvh,240px)}
+}
+/* Laag scherm: liever twee vinkjes minder dan een half vinkje achter de muur. */
+@media (min-width:900px) and (max-width:1100px) and (max-height:880px){
+  .ds-start-vink li:nth-child(n+3){display:none}
+}
+@media (min-width:900px) and (max-height:960px){
+  .ds-start-kolom:has(.ds-start-fout:not(:empty)) .ds-start-vink li:nth-child(n+3){display:none}
+}
+@media (max-width:899px){
+  /* Gsm (15-12-2026, op vraag): alles in één scherm, zonder scrollen. De woning loopt tot aan de
+     rand en de kaart schuift eroverheen. Lager dan 540px (gekanteld) mag de pagina wel scrollen. */
+  .ds-sim[data-start] .ds-app{height:max(100svh,540px)}
+  .ds-sim.ds-sim[data-start][data-soort] .ds-main{grid-template-rows:minmax(0,1fr) auto;gap:0;padding:0}
+  .ds-sim[data-start] .ds-stage{min-height:0;margin-bottom:-28px;padding-bottom:40px;border-radius:0}
+  /* Het straatbeeld wordt nooit breder dan ruim twee keer zijn hoogte: laat het boven en onder uitsteken. */
+  .ds-sim[data-start] .ds-canvas{inset:50% 0 auto;height:max(100%,50vw);translate:0 -50%}
+  .ds-sim .ds-panel.ds-start{container:paneel/inline-size;z-index:2;border-radius:28px 28px 0 0;box-shadow:0 -16px 34px -14px rgba(20,10,0,.55)}
+  .ds-start-top,.ds-sim .ds-start-sub{display:none}
+  .ds-start-midden{flex:none;padding:18px 20px 0;overflow:visible}
+  .ds-start-google{gap:7px;min-height:24px;margin-bottom:6px;font-size:14px;white-space:nowrap}
+  .ds-start-google b{font-size:16px}
+  .ds-sim .ds-start-kolom h2{font-size:clamp(25px,7.4vw,32px)}
+  .ds-start-vak{margin-top:12px}
+  /* Het veld zegt zelf al wat er moet komen; voor schermlezers blijft het label bestaan. */
+  .ds-sim .ds-start-lbl{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+  .ds-start-pil{flex-direction:row;padding:5px;border-radius:99px}
+  .ds-sim .ds-start-in{flex:1;height:50px;padding:0 8px 0 16px;font-size:16px}
+  .ds-sim .ds-start-in::placeholder{font-size:14px}
+  /* Enkel de pijl is zichtbaar; de tekst blijft de naam van de knop. */
+  .ds-sim .ds-start-knop{gap:0;width:50px;height:50px;padding:0;font-size:0}
+  .ds-start-knop span{font-size:22px}
+  .ds-sim .ds-start-fout{margin-top:6px;padding:4px 10px;font-size:12.5px}
+  .ds-sim .ds-start-klein{margin-top:8px;font-size:12px;line-height:1.35}
+  /* Geen plaats voor de vinkjes. Niet display:none: NatteMuur meet hier waar het vocht stopt. */
+  .ds-start-vink{height:0;margin:4px 0 0;overflow:hidden;visibility:hidden}
+  .ds-start-kamer{--vloer:38px;height:clamp(110px,22svh,180px)}
+  .ds-ventilator{right:20px;bottom:12px;height:clamp(96px,19svh,160px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .ds-vocht[data-klaar] img{animation:none}
+}
+/* De overgang naar de eerste vraag (startOvergang.ts): de kaart ligt los terwijl ze wegschuift, en
+   het toneel knipt met clip-path in plaats van overflow, zodat het ook buiten zijn nieuwe vak mag. */
+.ds-sim .ds-panel.ds-start[data-weg]{position:fixed;z-index:3;margin:0;animation:none;pointer-events:none;will-change:transform}
+.ds-sim .ds-stage[data-schuift],.ds-stage[data-schuift] .ds-canvas{overflow:visible}
+.ds-stage[data-schuift] .ds-canvas{will-change:transform}
+.ds-canvas > .ds-startbeeld{overflow:visible}

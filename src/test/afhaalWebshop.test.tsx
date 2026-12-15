@@ -1,4 +1,4 @@
-import { prijsPerWeek } from "@/lib/afhalen";
+import { prijsPerDag } from "@/lib/afhalen";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
@@ -193,10 +193,10 @@ describe("afhalen of leveren", () => {
   it("toont de prijzen naar keuze incl. btw", () => {
     toon("/verhuur/machines");
     const p = PICKUP_PRODUCTS.find((x) => x.max > 0)!;
-    // De shop toont de weekprijs: de kortste huur is een week.
-    expect(screen.getAllByText(euro(prijsPerWeek(p))).length).toBeGreaterThan(0);
+    // De shop toont de dagprijs: de weekprijs gedeeld door zeven (15-12-2026).
+    expect(screen.getAllByText(euro(prijsPerDag(p.key)!)).length).toBeGreaterThan(0);
     fireEvent.click(screen.getByRole("button", { name: /incl\. btw/i }));
-    expect(screen.getAllByText(euro(inclBtw(prijsPerWeek(p)))).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(euro(inclBtw(prijsPerDag(p.key)!))).length).toBeGreaterThan(0);
   });
 });
 

@@ -235,9 +235,17 @@ export const AFHAAL_WEEKPRIJZEN: Record<string, readonly [number, number, number
   revolution: [196, 378, 546, 700],
   ttv4500: [42, 70, 94.5, 112],
   radiaal2250: [49, 84, 115.5, 140],
-  // In de prijslijst "elektrische kachel 3,30 kW" en "2,50 kW".
-  teddh30: [42, 70, 94.5, 112],
-  teddh20: [35, 56, 73.5, 84],
+  /*
+    De twee kachels stonden op de rij van de ventilator: 42 euro voor een week
+    30 kW (15-12-2026 rechtgezet). Het commentaar erboven verraadde waarom --
+    "in de prijslijst elektrische kachel 3,30 kW en 2,50 kW" -- maar deze
+    toestellen zijn de TEddH 30 T en 20 T van 30 en 20 kW op 400 V, met een
+    dagprijs van 12 en 9 euro in het portaal. Ze volgen nu dezelfde regel als
+    elk ander toestel hierboven: dagprijs + 3 euro in week 1, en per week een
+    euro minder tot de dagprijs bij vier weken.
+  */
+  teddh30: [105, 196, 273, 336],
+  teddh20: [84, 154, 210, 252],
 };
 
 /** De eerste trede: vanaf hier staat er überhaupt korting op. */

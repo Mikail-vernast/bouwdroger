@@ -173,7 +173,12 @@
 .as .wijze.compact:last-child { border-bottom: 0; padding-bottom: 0; margin-bottom: 0; }
 
 /* ---------- funnel: alleen het logo, zoals de pakketboeking ---------- */
-.as .fun-kop { display: flex; justify-content: center; align-items: center; padding: 18px 20px; background: #fff; border-bottom: 1px solid var(--line); }
+/*
+  Geen witte balk met een lijn eronder (15-12-2026): de pakketboeking
+  (`.vb-kop`) zet het logo gewoon op de gebroken witte achtergrond, en twee
+  funnels naast elkaar met een andere kop lazen als twee sites.
+*/
+.as .fun-kop { display: flex; justify-content: center; align-items: center; padding: 22px 20px 6px; background: none; border-bottom: 0; }
 .as .fun-kop img { display: block; width: auto; height: 30px; }
 .as .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -319,13 +324,24 @@
   linkerhelft van de volgende. Zo loopt hij van bolmidden tot bolmidden, ook
   wanneer de kolommen niet even breed zijn, en hoeft er geen aparte rail in de
   markup te staan.
+
+  Dezelfde dikke rail als op /verhuur/boeking (15-12-2026): daar is hij 6px
+  en loopt hij achter de bollen door, die hun eigen rand uit de paginakleur
+  krijgen. Twee dunne grijze streepjes naast dikke rode bollen lazen als een
+  andere funnel.
 */
 .as .steps li::before,
 .as .steps li::after {
-  content: ""; position: absolute; top: 16px; height: 2px; background: rgba(20, 20, 20, 0.12);
+  content: ""; position: absolute; top: 12px; height: 6px; background: #e4e0dc;
 }
-.as .steps li::before { left: 0; right: 50%; margin-right: 21px; }
-.as .steps li::after { right: 0; left: 50%; margin-left: 21px; }
+/* Een pixel overlap op de kolomrand: anders tekent de browser daar een
+   haarfijne onderbreking, midden tussen twee bollen. */
+.as .steps li::before { left: -1px; right: 50%; }
+.as .steps li::after { right: -1px; left: 50%; }
+/* Alleen de twee uiteinden van de rail zijn rond; ronde koppen op elke helft
+   gaven een knik bij elke bol. */
+.as .steps li:first-child::after { border-radius: 99px 0 0 99px; }
+.as .steps li:last-child::before { border-radius: 0 99px 99px 0; }
 .as .steps li:first-child::before,
 .as .steps li:last-child::after { display: none; }
 /*
@@ -342,26 +358,24 @@
 }
 .as .steps .sn {
   position: relative; z-index: 1;
-  width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%;
-  font-size: 13px; font-weight: 700; background: #fff; border: 1.5px solid rgba(20, 20, 20, 0.16);
-  color: var(--txt-dim);
+  width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%;
+  font-size: 13px; font-weight: 700; background: #fff; border: 2px solid #e4e0dc;
+  color: var(--txt-dim); box-shadow: 0 0 0 5px var(--page);
 }
-.as .steps .sl { font-size: 14px; font-weight: 600; color: var(--txt-dim); text-align: center; }
+.as .steps .sl { font-size: 13.5px; font-weight: 600; color: var(--txt-dim); text-align: center; }
 .as .steps li.done .sn { background: var(--red); border-color: var(--red); color: #fff; }
 .as .steps li.done .sl { color: var(--txt); }
 /* De ring zegt "u staat hier" zonder een vierde kleur toe te voegen. */
 .as .steps li.cur .sn {
   background: var(--red); border-color: var(--red); color: #fff;
-  box-shadow: 0 0 0 5px rgba(200, 16, 46, 0.14);
+  box-shadow: 0 0 0 5px var(--page), 0 0 0 9px rgba(200, 16, 46, 0.18);
 }
 .as .steps li.cur .sl { color: var(--txt); font-weight: 700; }
 .as .steps li > a:hover .sl { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 560px) {
-  .as .steps .sl { font-size: 12px; }
-  .as .steps .sn { width: 28px; height: 28px; font-size: 12px; }
-  .as .steps li::before, .as .steps li::after { top: 13px; }
-  .as .steps li::before { margin-right: 18px; }
-  .as .steps li::after { margin-left: 18px; }
+  .as .steps .sl { font-size: 11px; }
+  .as .steps .sn { width: 26px; height: 26px; font-size: 12px; }
+  .as .steps li::before, .as .steps li::after { top: 10px; height: 5px; }
 }
 
 /* ---------- winkelwagen- en boekingspagina ---------- */
@@ -507,7 +521,7 @@
 }
 @media (max-width: 640px) {
   .as .wrap { padding: 0 16px; }
-  .as .fun-kop { padding: 16px 16px 12px; }
+  .as .fun-kop { padding: 16px 16px 2px; }
   .as .fun-kop img { height: 24px; }
   .as .wijze-opties { grid-template-columns: 1fr; }
   .as .cats-rij { flex-direction: column; gap: 0; }

@@ -1,4 +1,5 @@
 import { PRODUCTS } from "./verhuur.js";
+import { prijsPerDag } from "../lib/afhalen.js";
 import { toestelPad } from "./verhuur";
 
 /**
@@ -206,9 +207,17 @@ const CATALOGUS: Product[] = [
   },
 ];
 
-/** De catalogus met de dagprijzen van het portaal erover. */
+/**
+ * De catalogus met de dagprijzen van het portaal erover.
+ *
+ * `prijsPerDag` en niet `published.day`: sinds de weekprijzen (#186) is de
+ * dagprijs uit het portaal het tarief bij vier weken. Deze pagina's tonen een
+ * prijs voor één toestel zonder periode, en dat hoort het bedrag te zijn dat
+ * de kortste huur kost -- anders staat er minder dan wat de klant betaalt.
+ */
 export const products: Product[] = CATALOGUS.map((product) => {
   const key = TARIEF_KEY[product.id];
   const published = key ? PRODUCTS[key] : undefined;
-  return published ? { ...product, pricePerDay: published.day } : product;
+  if (!published) return product;
+  return { ...product, pricePerDay: (key ? prijsPerDag(key) : null) ?? published.day };
 });

@@ -1831,6 +1831,8 @@ export default function IsoHouse3D(alleProps: IsoHouse3DProps) {
       <Canvas
         // het droogplan is een film (toestellen, ventilatoren, drogen): dan altijd tekenen
         frameloop={props.werkend || props.altijd ? "always" : "demand"}
+        // Own layout size, not the size on screen: a parent may be scaled for a moment by an animation.
+        resize={{ offsetSize: true }}
         orthographic
         shadows={{ type: PCFShadowMap }}
         dpr={[1, GSM ? 1.5 : 2]}

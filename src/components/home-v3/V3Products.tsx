@@ -3,6 +3,7 @@ import BtwSchakelaar from "../BtwSchakelaar";
 import { Link } from "react-router-dom";
 import { ArrowRightIcon, InfoIcon } from "./icons";
 import { PRODUCTS, toestelChips, toestelPad, type Product } from "@/data/verhuur";
+import { prijsPerDag } from "@/lib/afhalen";
 import { DAY_PRICE_MIN } from "@/data/tarieflijst";
 import {
   useCopy,
@@ -38,7 +39,10 @@ function tariff(key: string | undefined, taal: Taal) {
     name: product.short,
     tag: vertaald?.tag ?? product.badge,
     blurb: vertaald?.blurb ?? product.sum,
-    day: product.day,
+    /* De dagprijs van de kortste huur, niet de dagprijs uit het portaal: die
+       laatste is het tarief bij vier weken, en op een kaart die naar de
+       boeking leidt werd dat een bedrag dat onderweg steeg. */
+    day: (key ? prijsPerDag(key) : null) ?? product.day,
     // Drie in plaats van twee: de kachels dragen hun maximumtemperatuur als
     // derde spec, en dat is naast het vermogen het cijfer waarop iemand kiest.
     // Bij de drogers levert het de stroomopname op, bij de ventilatoren het

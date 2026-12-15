@@ -39,6 +39,7 @@ import {
 } from "@/lib/droogtijden";
 import type { Regio } from "@/data/regios";
 import { productImageAlt, PRODUCTS, toestelPad } from "@/data/verhuur";
+import { prijsPerDag } from "@/lib/afhalen";
 import { productInTaal } from "@/data/verhuur.fr";
 import { euroInt } from "@/lib/verhuur";
 import { toestelLabelIn } from "@/data/navigation";
@@ -370,8 +371,10 @@ const RegioSjabloon = ({ regio, dans }: Props) => {
     bouwdrogers tellen mee; `type` is een label uit het portaal, vandaar de
     match op het woord.
   */
-  const drogers = Object.values(PRODUCTS).filter((p) => /ontvochtiger|droger/i.test(p.type));
-  const goedkoopst = Math.min(...drogers.map((p) => p.day));
+  const drogers = Object.entries(PRODUCTS).filter(([, p]) => /ontvochtiger|droger/i.test(p.type));
+  /* `prijsPerDag` en niet `p.day`: de portaaldagprijs is het tarief bij vier
+     weken, dus als vanafprijs steeg hij bij het boeken van één week. */
+  const goedkoopst = Math.min(...drogers.map(([sleutel, p]) => prijsPerDag(sleutel) ?? p.day));
   const goedkoopsteDag = nl ? euroInt(goedkoopst) : formatEuro(goedkoopst, taal, 0);
   /*
     De werffoto van deze provincie hangt aan "Wat we hier drogen". Op

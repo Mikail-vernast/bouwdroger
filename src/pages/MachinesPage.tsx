@@ -21,6 +21,7 @@ import {
   WindIcon,
 } from "@/components/content/icons";
 import { breadcrumbSchema, faqSchema, itemListSchema } from "@/lib/schema";
+import { prijsPerDag } from "@/lib/afhalen";
 import { useSeo } from "@/data/seo";
 import { PRODUCT_ADDONS, PRODUCT_ORDER, productImageAlt, PRODUCTS, PUMP, toestelPad } from "@/data/verhuur";
 import { toestelLabelIn } from "@/data/navigation";
@@ -194,7 +195,9 @@ const Toestelkaart = ({ sleutel, index }: { sleutel: string; index: number }) =>
   // Logica op het Nederlandse product (badge, type), tekst uit de vertaalde.
   const nl = PRODUCTS[sleutel];
   const p = productInTaal(sleutel, taal);
-  const dag = bedrag(p.day);
+  /* De dagprijs van de kortste huur (`prijsPerDag`), niet de portaaldagprijs:
+     die laatste geldt pas vanaf vier weken. Zie `AFHAAL_WEEKPRIJZEN`. */
+  const dag = bedrag(prijsPerDag(sleutel) ?? p.day);
   return (
     <Reveal
       as={Link}

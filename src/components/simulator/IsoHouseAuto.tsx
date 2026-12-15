@@ -39,9 +39,9 @@ const INVLOEI = 450;
  * De bestandsnamen dragen een hash (startbeeld.gen.ts): de foto's vallen onder de cache van
  * een jaar, en ze moeten altijd samen met hun schaalgetallen in de CSS wisselen.
  */
-function StartBeeld({ label }: { label: string }) {
+export function StartBeeld({ label }: { label?: string }) {
   return (
-    <div className="ds-iso ds-startbeeld" role="img" aria-label={label}>
+    <div className="ds-iso ds-startbeeld" {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}>
       <div className="ds-startbeeld-waas" />
       <picture>
         <source media="(max-width: 899px)" srcSet={START_BEELD.smal.avif} type="image/avif" />
