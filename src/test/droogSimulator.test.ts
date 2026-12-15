@@ -206,11 +206,10 @@ describe("kamersVoor", () => {
             // en overloop komen erbij en tellen niet mee.
             // Wat niet past (minimale breedte per ruimte) valt weg; maxKamers zegt hoeveel dat is.
             expect(laag.filter((k) => k.soort === "kamer").length, `${woning} ${b} ${dak} laag ${v}`).toBe(Math.min(n, maxKamers(woning, v, lagen, dak, b)));
-            // Een open zolder is één ruimte met de trap erin: daar is geen overloop.
-            const openZolder = laag.length === 1 && laag[0].naam === "Zolder";
-            // One room on a single storey is a studio: the front door opens into it.
-            const studio = lagen === 1 && laag.length === 1;
-            expect(openZolder || studio || laag.some((k) => k.soort === "circulatie")).toBe(true);
+            // Eén ruimte op een bouwlaag is die hele bouwlaag, met de trap erin
+            // (zoals een open zolder): daar is geen gang en geen overloop.
+            const eenRuimte = laag.length === 1;
+            expect(eenRuimte || laag.some((k) => k.soort === "circulatie")).toBe(true);
             const som = laag.reduce((s, k) => s + k.w * k.l, 0);
             expect(som, `${woning} ${b} ${dak} ${lagen} laag ${v}`).toBeCloseTo(w * l, 6);
             expect(w).toBeCloseTo(b, 6);

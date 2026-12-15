@@ -162,6 +162,8 @@ export interface SimCopy {
   verdiepen: string;
   gelijkvloers: string;
   kamersPerVerdieping: string;
+  /** De tegel zelf: "1 verdiep", "2 verdiepen" — zonder plus, zie VerhuurSimulatorPage. */
+  tegelVerdiep: (n: number) => string;
   inTotaal: (n: number) => string;
   toonInTekening: (naam: string) => string;
   /** Knop naast de getallenrij: zelf een aantal typen. */
@@ -216,7 +218,8 @@ export interface SimCopy {
     stapWarm: string;
     stapStroom: string;
     bouwKop: string;
-    bouw: Record<"renovatie" | "nieuwbouw", [titel: string, uitleg: string]>;
+    bouwSub: string;
+    bouw: Record<"bestaand" | "renovatie" | "nieuwbouw", [titel: string, uitleg: string]>;
     stapBouw: string;
   };
   ja: string;
@@ -364,7 +367,7 @@ export const COPY: Copy<SimCopy> = {
     volgende: "Volgende →",
     toonPlan: "Droogplan →",
     kiesDikte: "Kies een dikte, of zeg dat u het nog niet weet.",
-    pasKamersAan: "Stel eerst het aantal kamers in.",
+    pasKamersAan: "Stel eerst het aantal ruimtes in.",
     kiesWarm: "Kies of er verwarming is.",
     kiesStroom: "Kies hoe de stroom geregeld is.",
     dikteUitleg: (titel) => `Meer uitleg over ${titel.toLowerCase()}`,
@@ -445,7 +448,7 @@ export const COPY: Copy<SimCopy> = {
     pcOpMaat: "Voor deze postcode maken wij een prijs op maat.",
     s1Sub: "Zo weten we hoe de ruimtes liggen en waar de toestellen komen.",
     typeWoning: "Type woning",
-    s2Kop: "Selecteer uw vloeroppervlakte",
+    s2Kop: "Hoeveel m² vloeroppervlakte?",
     s2RuimtesKop: "Hoeveel ruimtes per verdieping?",
     s2DakKop: "Welk dak heeft uw woning?",
     nogOpp: "Zet eerst uw vloeroppervlakte",
@@ -470,14 +473,15 @@ export const COPY: Copy<SimCopy> = {
     zelfInvullen: "Zelf invullen",
     meerRuimtes: "Meer ruimtes? Kies een grotere oppervlakte.",
     openZolder: "Open ruimte",
-    kamers: (n) => `${n} kamers`,
+    kamers: (n) => `${n} ruimtes`,
     dak: "Dak",
     dakAppartement: " · bij een appartement altijd plat",
     daktype: "Daktype",
-    verdiepen: "Selecteer uw aantal verdiepingen",
+    verdiepen: "Hoeveel verdiepingen heeft uw woning?",
     gelijkvloers: "Gelijkvloers",
-    kamersPerVerdieping: "Selecteer het aantal kamers",
-    inTotaal: (n) => `samen ${n} ${n === 1 ? "kamer" : "kamers"}`,
+    kamersPerVerdieping: "Hoeveel ruimtes?",
+    tegelVerdiep: (n) => `${n} ${n === 1 ? "verdiep" : "verdiepen"}`,
+    inTotaal: (n) => `samen ${n} ${n === 1 ? "ruimte" : "ruimtes"}`,
     toonInTekening: (naam) => `Toon ${naam.toLowerCase()} in de tekening`,
     minderKamers: (naam) => `Eén ruimte minder: ${naam.toLowerCase()}`,
     meerKamers: (naam) => `Eén ruimte meer: ${naam.toLowerCase()}`,
@@ -532,12 +536,14 @@ export const COPY: Copy<SimCopy> = {
       stapAfw: "Vloerafwerking",
       stapWarm: "Verwarming",
       stapStroom: "Stroom",
-      bouwKop: "Selecteer het type werk",
+      bouwKop: "Bestaande woning, renovatie of nieuwbouw?",
+      bouwSub: "Zo weten we hoeveel bouwvocht er in de woning zit.",
       bouw: {
-        renovatie: ["Renovatie", "Een bestaande woning die verbouwd wordt"],
-        nieuwbouw: ["Nieuwbouw", "Een nieuwe woning in opbouw"],
+        bestaand: ["Bestaande woning", "Afgewerkt en bewoond, geen werken bezig"],
+        renovatie: ["Renovatie", "Nieuwe chape of pleister in een bestaand huis"],
+        nieuwbouw: ["Nieuwbouw", "Ruwbouw: de hele woning moet nog drogen"],
       },
-      stapBouw: "Renovatie of nieuwbouw",
+      stapBouw: "Bestaand of nieuw",
     },
     ja: "Ja",
     nee: "Nee",
@@ -751,7 +757,7 @@ export const COPY: Copy<SimCopy> = {
     pcOpMaat: "Pour ce code postal, nous établissons un prix sur mesure.",
     s1Sub: "Nous savons ainsi comment les pièces sont disposées et où placer les appareils.",
     typeWoning: "Type de logement",
-    s2Kop: "Sélectionnez votre surface au sol",
+    s2Kop: "Quelle surface au sol ?",
     s2RuimtesKop: "Combien de pièces par étage ?",
     s2DakKop: "Quel toit a votre logement ?",
     nogOpp: "Indiquez d'abord votre surface au sol",
@@ -780,9 +786,10 @@ export const COPY: Copy<SimCopy> = {
     dak: "Toit",
     dakAppartement: " · toujours plat pour un appartement",
     daktype: "Type de toit",
-    verdiepen: "Sélectionnez le nombre d'étages",
+    verdiepen: "Combien d'étages a votre logement ?",
     gelijkvloers: "Rez-de-chaussée",
-    kamersPerVerdieping: "Sélectionnez le nombre de pièces",
+    kamersPerVerdieping: "Combien de pièces ?",
+    tegelVerdiep: (n) => `${n} étage${n === 1 ? "" : "s"}`,
     inTotaal: (n) => `${n} ${n === 1 ? "pièce" : "pièces"} au total`,
     toonInTekening: (naam) => `Afficher ${naam.toLowerCase()} dans le dessin`,
     minderKamers: (naam) => `Une pièce de moins : ${naam.toLowerCase()}`,
@@ -838,12 +845,14 @@ export const COPY: Copy<SimCopy> = {
       stapAfw: "Revêtement",
       stapWarm: "Chauffage",
       stapStroom: "Électricité",
-      bouwKop: "Sélectionnez le type de travaux",
+      bouwKop: "Logement existant, rénovation ou construction neuve ?",
+      bouwSub: "Nous saurons ainsi quelle quantité d'humidité de construction se trouve dans le logement.",
       bouw: {
-        renovatie: ["Rénovation", "Un logement existant en travaux"],
-        nieuwbouw: ["Construction neuve", "Un nouveau logement en construction"],
+        bestaand: ["Logement existant", "Fini et habité, aucun chantier en cours"],
+        renovatie: ["Rénovation", "Nouvelle chape ou nouvel enduit dans un logement existant"],
+        nieuwbouw: ["Construction neuve", "Gros œuvre : tout le logement doit encore sécher"],
       },
-      stapBouw: "Rénovation ou neuf",
+      stapBouw: "Existant ou neuf",
     },
     ja: "Oui",
     nee: "Non",
@@ -1056,7 +1065,7 @@ export const COPY: Copy<SimCopy> = {
     pcOpMaat: "For this postcode we draw up a tailored price.",
     s1Sub: "That tells us how the rooms are laid out and where the units will go.",
     typeWoning: "Type of property",
-    s2Kop: "Select your floor area",
+    s2Kop: "How much floor area?",
     s2RuimtesKop: "How many rooms per floor?",
     s2DakKop: "What roof does your home have?",
     nogOpp: "First set your floor area",
@@ -1085,9 +1094,10 @@ export const COPY: Copy<SimCopy> = {
     dak: "Roof",
     dakAppartement: " · always flat for an apartment",
     daktype: "Roof type",
-    verdiepen: "Select the number of floors",
+    verdiepen: "How many floors does your home have?",
     gelijkvloers: "Ground floor",
-    kamersPerVerdieping: "Select the number of rooms",
+    kamersPerVerdieping: "How many rooms?",
+    tegelVerdiep: (n) => `${n} floor${n === 1 ? "" : "s"}`,
     inTotaal: (n) => `${n} ${n === 1 ? "room" : "rooms"} in total`,
     toonInTekening: (naam) => `Show ${naam.toLowerCase()} in the drawing`,
     minderKamers: (naam) => `One room fewer: ${naam.toLowerCase()}`,
@@ -1143,12 +1153,14 @@ export const COPY: Copy<SimCopy> = {
       stapAfw: "Floor finish",
       stapWarm: "Heating",
       stapStroom: "Power",
-      bouwKop: "Select the type of work",
+      bouwKop: "Existing home, renovation or new build?",
+      bouwSub: "That tells us how much building moisture is in the home.",
       bouw: {
-        renovatie: ["Renovation", "An existing home being renovated"],
-        nieuwbouw: ["New build", "A new home under construction"],
+        bestaand: ["Existing home", "Finished and lived in, no works under way"],
+        renovatie: ["Renovation", "New screed or new plaster in a home that already stands"],
+        nieuwbouw: ["New build", "Shell: the whole home still has to dry"],
       },
-      stapBouw: "Renovation or new build",
+      stapBouw: "Existing or new",
     },
     ja: "Yes",
     nee: "No",

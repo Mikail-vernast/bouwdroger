@@ -523,7 +523,7 @@ const COPY = {
         pakket, alleen zo kunnen wij onze droog-garantie waarmaken.
       </>
     ),
-    huren: "Product huren",
+    huren: "Product info",
     vanaf: "vanaf",
     perDag: "/dag",
     pkbAlt: "Zorgeloos drogen met Vernast",
@@ -548,7 +548,7 @@ const COPY = {
         installons uniquement par pack{"\u202f"}: c'est la seule façon de tenir notre garantie de séchage.
       </>
     ),
-    huren: "Louer cet appareil",
+    huren: "Infos produit",
     vanaf: "dès",
     perDag: "/jour",
     pkbAlt: "Sécher sans souci avec Vernast",
@@ -573,7 +573,7 @@ const COPY = {
         as that is the only way we can honour our drying guarantee.
       </>
     ),
-    huren: "Hire this unit",
+    huren: "Product info",
     vanaf: "from",
     perDag: "/day",
     pkbAlt: "Worry-free drying with Vernast",

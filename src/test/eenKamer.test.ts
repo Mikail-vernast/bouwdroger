@@ -10,6 +10,16 @@ describe("one room on a single storey", () => {
       expect(p.openingen.filter((o) => o.soort === "voordeur")).toHaveLength(1);
     });
   }
+  it("one room upstairs is the whole storey, with the stairwell inside it", () => {
+    // De overloop was er 8 × 5,5 m naast een slaapkamer van 8 × 4,5 m: wie één
+    // ruimte koos, zag er twee (Brent, 15-12-2026).
+    const p = planVoor("halfopen", 2, "plat", [programmaVan("gelijkvloers", 3, 2), programmaVan("boven", 1, 2)]);
+    const boven = p.kamers.filter((k) => k.verdieping === 1);
+    expect(boven).toHaveLength(1);
+    expect(boven[0]).toMatchObject({ soort: "kamer", x: 0, z: 0, w: WONING.halfopen.w, l: WONING.halfopen.l });
+    expect(p.trappen.some((t) => t.verdieping === 1)).toBe(true);
+  });
+
   it("two rooms keep their hall", () => {
     const p = planVoor("rijwoning", 1, "plat", [programmaVan("gelijkvloers", 2, 1)]);
     expect(p.kamers.filter((k) => k.soort === "kamer")).toHaveLength(2);

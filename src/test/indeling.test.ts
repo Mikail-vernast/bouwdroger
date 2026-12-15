@@ -103,9 +103,10 @@ function overtredingen({ woning, b: w, lagen, v, dak, plan }: Geval): string[] {
   const circ = laag.filter((k) => k.soort === "circulatie");
   const circV = circ.map(vak);
   const kamers = laag.filter((k) => k.soort === "kamer");
-  // A single storey with one room is a studio: the front door opens straight into it, no hall.
-  const studio = v === 0 && laag.length === 1 && laag[0].soort === "kamer" && plan.trappen.length === 0;
-  const open = studio || (laag.length === 1 && laag[0].naam === "Zolder");
+  // Eén ruimte op een bouwlaag is de hele bouwlaag: geen hal, geen overloop. De trap
+  // komt erin uit zoals bij een open zolder; beneden gaat de voordeur er rechtstreeks in.
+  const open = laag.length === 1 && laag[0].soort === "kamer";
+  const studio = open && v === 0;
   const openingen = plan.openingen.filter((o) => o.verdieping === v);
   const trappen = plan.trappen.filter((t) => t.verdieping === v);
   const trapV = trappen.map((t) => ({ x0: t.x, x1: t.x + t.w, z0: t.z, z1: t.z + t.l }));
@@ -138,9 +139,10 @@ function overtredingen({ woning, b: w, lagen, v, dak, plan }: Geval): string[] {
     ? { x0: t.x + t.w, x1: t.x + t.w + 0.8, z0: t.z, z1: t.z + t.l } : { x0: t.x - 0.8, x1: t.x, z0: t.z, z1: t.z + t.l });
   for (const t of op) {
     const r = { x0: t.x, x1: t.x + t.w, z0: t.z, z1: t.z + t.l };
-    if (!binnen(r, circV)) fout.push("trap staat niet in hal, gang of overloop");
+    // `vrijeLoop`, niet `circV`: op een bouwlaag van één ruimte staat de trap in die ruimte zelf.
+    if (!binnen(r, vrijeLoop)) fout.push("trap staat niet in hal, gang of overloop");
     const a = voorTrede(t);
-    if (!binnen(a, circV) || trapV.some((x) => snijdt(a, x))) fout.push("geen 80 cm vrije vloer voor de eerste trede");
+    if (!binnen(a, vrijeLoop) || trapV.some((x) => snijdt(a, x))) fout.push("geen 80 cm vrije vloer voor de eerste trede");
     const boven = plan.trappen.find((u) => u.verdieping === v + 1 && !u.op);
     if (!boven || boven.richting !== t.richting || [boven.x - t.x, boven.z - t.z, boven.w - t.w, boven.l - t.l].some((d) => Math.abs(d) > E)) fout.push("trapgat ligt niet recht boven de trap");
   }

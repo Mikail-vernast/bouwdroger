@@ -112,7 +112,15 @@
 .ds-next{margin-left:auto;background:#141414;color:#fff!important;border:0;border-radius:99px;padding:14px 26px;font-weight:800;font-size:15px;cursor:pointer;
   box-shadow:0 10px 26px -14px rgba(0,0,0,.7);
   transition:transform .15s,box-shadow .2s,opacity .15s}
+/*
+  Groen zodra élk blok op dit scherm beantwoord is (Brent, 15-12-2026): dezelfde
+  taal als de gekozen kaart, die ook groen wordt. Zwart stond er even zwaar bij
+  of de vraag nu beantwoord was of niet. Niet `:not(:disabled)` — de knop is
+  nooit uitgeschakeld, hij zet de lege blokken in het rood (`.ds-next--mist`).
+*/
+.ds-next:not(.ds-next--mist):not(:disabled){background:var(--ok);box-shadow:0 10px 26px -14px rgba(19,143,85,.9)}
 .ds-next:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 16px 34px -14px rgba(0,0,0,.8)}
+.ds-next:not(.ds-next--mist):hover:not(:disabled){box-shadow:0 16px 34px -14px rgba(19,143,85,.95)}
 .ds-next:active:not(:disabled){transform:translateY(0)}
 /* Uitgeschakeld: geen wit vlak — anders leest hij als klaar om te klikken. */
 .ds-next:disabled{background:var(--p-goot);color:rgba(20,20,20,.38)!important;box-shadow:none;cursor:not-allowed;transform:none}
@@ -4161,6 +4169,21 @@
    bijgezet uitzien. Alleen wat er echt nieuw is staat hier: de uitlegzin onder
    de kop, de noot bij vloerverwarming, en de controlemelding in het plan. */
 .ds-v3-sub{margin:-4px 0 2px;font-size:12.5px;line-height:1.35;color:var(--mid)}
+
+/*
+  ───── Bestaand / renovatie / nieuwbouw: dezelfde grote blokken als de
+  woningkeuze ervoor ─────
+  De kaarten dragen `ds-card`, dus ze erven alles van dat scherm. Alleen het
+  aantal verschilt: `.ds-cards` staat op vier rijen voor de vier woningtypes.
+*/
+.ds-sim[data-bouw] .ds-kaart.ds-stroom{flex:1;min-height:0;margin-top:0}
+.ds-sim[data-bouw] .ds-cards{grid-template-rows:repeat(3,minmax(0,1fr))}
+@media (max-width:899px){
+  /* Gsm zet de vier woningtypes als 2×2; met drie kaarten bleef er een leeg vak
+     over. Hier dus onder elkaar, drie stroken over de volle hoogte. */
+  .ds-sim[data-bouw] .ds-cards{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,minmax(0,1fr))}
+}
+
 /* Onder elkaar, net als de stroomvraag (11-12-2026, op vraag): twee kolommen
    braken de labels in drie regels en leken op een andere vraag. */
 .ds-v3-noot{margin:0;padding:8px 11px;border-radius:11px;background:#fff4e5;color:#6b3a00;font-size:12px;line-height:1.35}

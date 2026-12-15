@@ -38,7 +38,9 @@ export interface ToestelKaartProps {
   cta?: string;
 }
 
-const COPY = { nl: { cta: "Product huren" }, fr: { cta: "Louer cet appareil" }, en: { cta: "Hire this unit" } };
+/* De kaart gaat naar de toestelpagina, niet naar een boeking: "Product huren"
+   beloofde een stap die er niet volgt (Brent, 15-12-2026). */
+const COPY = { nl: { cta: "Product info" }, fr: { cta: "Infos produit" }, en: { cta: "Product info" } };
 
 const Inhoud = ({
   tag,

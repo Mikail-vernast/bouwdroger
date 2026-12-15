@@ -185,10 +185,17 @@ const TOEGANG_FOTO: Record<Access, string> = {
   geen: "/vernast/toegang-vernast-v3.webp",
 };
 
-type Bouw = "renovatie" | "nieuwbouw";
-const BOUWEN: Bouw[] = ["renovatie", "nieuwbouw"];
+type Bouw = "bestaand" | "renovatie" | "nieuwbouw";
+const BOUWEN: Bouw[] = ["bestaand", "renovatie", "nieuwbouw"];
+/*
+  Drie foto's die samen één reeks zijn: dezelfde kamer, afgewerkt → in renovatie
+  → ruwbouw. `bouw-renovatie.webp` stond bij Renovatie, maar toont een bewoonde
+  woonkamer: dat is "bestaand" (Brent, 15-12-2026). Renovatie krijgt de verse
+  pleister, met de kuip en de truweel erin.
+*/
 const BOUW_FOTO: Record<Bouw, string> = {
-  renovatie: "/simulator/bouw-renovatie.webp",
+  bestaand: "/simulator/bouw-renovatie.webp",
+  renovatie: "/simulator/fase-pleister.webp",
   nieuwbouw: "/simulator/bouw-nieuwbouw.webp",
 };
 /*
@@ -902,7 +909,6 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   const toonVerd = stap === 4 && filmSeg ? filmSeg.v : verd;
   const maxLagen = maxBouwlagen(woning);
   const maatwerk = isMaatwerk(antwoorden);
-  const totaalKamers = aantallen.reduce((a, b) => a + b, 0);
   // Staat een bouwlaag op haar maximum door de oppervlakte (niet door de gevel), dan zeggen we hoe het meer wordt.
   const volDoorOpp = !maatwerk && aantallen.some((n, v) => n >= maxPer[v] && maxPer[v] < gevelMax[v]);
   /** De ruimtes van een bouwlaag, kort: "Leefruimte, keuken, toilet" of "3× slaapkamer, badkamer". */
@@ -1371,15 +1377,22 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
               {stap === 0 && bouwScherm && (
                 <div className="ds-kaart ds-stroom ds-v3">
                   <div className="ds-dikte-kop" id="ds-bouw-kop">{t.v3.bouwKop}</div>
-                  <div className="ds-stroomset" role="radiogroup" aria-labelledby="ds-bouw-kop">
+                  <p className="ds-v3-sub">{t.v3.bouwSub}</p>
+                  {/*
+                    Dezelfde kaarten als de woningkeuze ervoor (`ds-cards`/`ds-card`):
+                    op desktop brede fotostroken die het paneel vullen, op gsm dezelfde
+                    compacte stroken als daar. Eerst stond hier een eigen rijtje met een
+                    foto van 74 px; naast de blokken van het scherm ervoor viel die weg
+                    (Brent, 15-12-2026).
+                  */}
+                  <div className="ds-cards" role="radiogroup" aria-labelledby="ds-bouw-kop">
                     {BOUWEN.map((b) => (
                       <button key={b} type="button" role="radio" aria-checked={s.bouw === b}
-                        className={`ds-stroomk${s.bouw === b ? " on" : ""}`} onClick={() => kiesBouw(b)}>
-                        <span className="ds-stroom-beeld" aria-hidden="true">
-                          <img src={BOUW_FOTO[b]} alt="" width={148} height={116} loading="lazy" decoding="async" />
+                        className={`ds-card${s.bouw === b ? " sel" : ""}`} onClick={() => kiesBouw(b)}>
+                        <span className="ds-art ds-art--foto">
+                          <img className="ds-foto" src={BOUW_FOTO[b]} alt="" loading="lazy" decoding="async" />
                         </span>
-                        <span className="ds-stroom-t"><b>{t.v3.bouw[b][0]}</b><small>{t.v3.bouw[b][1]}</small></span>
-                        <i className="ds-stroom-v" aria-hidden="true"><Vink grootte={13} /></i>
+                        <span className="ds-t"><b>{t.v3.bouw[b][0]}</b><small>{t.v3.bouw[b][1]}</small></span>
                       </button>
                     ))}
                   </div>
@@ -1475,8 +1488,15 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                       {Array.from({ length: MAX_VERDIEPINGEN }, (_, i) => i + 1).map((n) => (
                         <button key={n} type="button" role="radio" aria-checked={lagenGezet && lagen === n} aria-label={woningLagen(n, dak, t)} disabled={n > maxLagen} className={`ds-laagtegel${lagenGezet && lagen === n ? " on" : ""}${n === 1 ? " ds-laagtegel--gv" : ""}`} onClick={() => zetLagen(n)}>
                           <TrapIcoon lagen={n} />
-                          {/* Alleen het getal: "+1 verdiep" naast "+2 verdiepen" las als vier verschillende vragen. */}
-                          <b>{n === 1 ? t.gelijkvloers : `+${n - 1}`}</b>
+                          {/*
+                            "+1" naast "+2": de plus las als een ordinaal — wie "+1"
+                            zag dacht aan het eerste verdiep, niet aan één verdiep
+                            boven het gelijkvloers (Brent, 15-12-2026). Nu het aantal
+                            voluit, zonder plus. Lang genoeg om te kloppen, kort genoeg
+                            voor de tegel: "+1 verdiep" naast "+2 verdiepen" las eerder
+                            als vier verschillende vragen.
+                          */}
+                          <b>{n === 1 ? t.gelijkvloers : t.tegelVerdiep(n - 1)}</b>
                         </button>
                       ))}
                     </div>
@@ -1489,9 +1509,11 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                   {(!gsm || deel === 1) && (
                   <div className={`ds-kaart ds-ruimtes${rood("kamers") ? " ds-kaart--mist" : ""}`}>
                     {mistLabel("kamers")}
+                    {/* Zonder "samen 4 ruimtes" (Brent, 15-12-2026): het totaal
+                        stond er als een tweede antwoord op dezelfde vraag, terwijl
+                        de bezoeker per verdieping telt. */}
                     <div className="ds-kaart-kop ds-kaart-kop--rij">
                       <span>{t.kamersPerVerdieping}</span>
-                      <span>{t.inTotaal(totaalKamers)}</span>
                     </div>
                     {/* Bovenste verdieping bovenaan, zoals in het huis. Een tik op een rij toont die verdieping in de tekening. */}
                     <ul className="ds-laagrijen">
@@ -2296,6 +2318,18 @@ const Vink = ({ grootte = 10 }: { grootte?: number }) => (
 );
 
 /**
+ * De foto die het dichtst bij `cm` ligt zonder dikker te zijn; is er geen
+ * dunnere, dan de dunste die er is. Zo klopt de volgorde op het scherm ook voor
+ * een maat waarvoor nog geen foto gerenderd is.
+ */
+function dichtsteFoto(fotos: Record<number, string>, cm: number): string | undefined {
+  const maten = Object.keys(fotos).map(Number).sort((a, b) => a - b);
+  const onder = maten.filter((m) => m <= cm);
+  const m = onder.length ? onder[onder.length - 1] : maten[0];
+  return m === undefined ? undefined : fotos[m];
+}
+
+/**
  * Eén laag (pleisterwerk of chape): foto, de gekozen dikte op ware grootte, en
  * de keuzes Geen / de catalogusmaten / weet niet. "Geen" is een antwoord, geen
  * uitgeschakelde kaart: de laag is droog en telt niet mee.
@@ -2310,7 +2344,13 @@ function LaagKaart({ laag, gekozen, onKies, solo = false, gezet = false, mist = 
   const max = Math.max(...L.waarden.map(Number), laag === "cd" ? Number(ACHT) : 0);
   // 8 cm staat op de lat op haar eigen plek, maar rekent met de zwaarste maat.
   const cm = droog ? 0 : gekozen === ACHT ? Number(ACHT) : Number(onbekend ? L.standaard : gekozen);
-  const foto = L.fotos[cm] ?? L.fotoStandaard;
+  /*
+    8 cm chape heeft geen eigen foto en viel terug op `fotoStandaard` — die van
+    6 cm. Op het scherm werd 8 cm daardoor dúnner dan 7 cm (Brent, 15-12-2026).
+    Nu zakt een onbekende maat naar de dikste foto die er wél is, zodat dikker
+    kiezen nooit een dunnere laag toont.
+  */
+  const foto = L.fotos[cm] ?? dichtsteFoto(L.fotos, cm) ?? L.fotoStandaard;
   const fotoKlein = foto.replace(/\.webp$/, "-360.webp");
   /*
     Geen "niet nat"-knop meer: wát er nat is, zegt de bezoeker een stap eerder.
