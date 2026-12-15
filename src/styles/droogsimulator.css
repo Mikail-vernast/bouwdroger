@@ -4143,3 +4143,9 @@
 @media (prefers-reduced-motion:reduce){
   .ds-vocht[data-klaar] img{animation:none}
 }
+/* De overgang naar de eerste vraag (startOvergang.ts): de kaart ligt los terwijl ze wegschuift, en
+   het toneel knipt met clip-path in plaats van overflow, zodat het ook buiten zijn nieuwe vak mag. */
+.ds-sim .ds-panel.ds-start[data-weg]{position:fixed;z-index:3;margin:0;animation:none;pointer-events:none;will-change:transform}
+.ds-sim .ds-stage[data-schuift],.ds-stage[data-schuift] .ds-canvas{overflow:visible}
+.ds-stage[data-schuift] .ds-canvas{will-change:transform}
+.ds-canvas > .ds-startbeeld{overflow:visible}
