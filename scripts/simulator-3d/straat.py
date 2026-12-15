@@ -83,9 +83,9 @@ PERIODE = os.environ.get("PERIODE", "")
 assert PERIODE in ("", "voor1950", "na1990"), PERIODE
 # Een appartement bestaat in 1950–1990 (baksteen) en na 1990 (het moderne blok, MODERN).
 assert not (WONING == "appartement" and PERIODE == "voor1950"), "appartement: geen voor1950"
-# SNEDE=1|2: the same street with every neighbour's house cut flat at the ceiling of the open
-# storey of the live house (1 = ground floor, 2 = first floor), like an architect's section of
-# the whole row. The simulator blends to it while the live house opens (straat.tsx): before,
+# SNEDE=1|2: the same street with the neighbour on the camera side cut flat at the height of the
+# live house's own cut walls (1 = ground floor, 2 = first floor), like an architect's section
+# (doorsnijden). The simulator blends to it while the live house opens (straat.tsx): before,
 # the neighbours stood at full height beside the opened house and their roofs hid its rooms
 # (Brent 04-12-2026). Trees, cars and hedges stay as they are.
 SNEDE = int(os.environ.get("SNEDE", "0") or 0)
@@ -2176,15 +2176,12 @@ def doorsnijden():
     stand between it and the opened house. The one on the left, those further along and across
     the street stay whole (Brent 04-12-2026: cutting them all made the street look cheap).
 
-    What goes is exactly what stands in front of the opened house. Sawn off level at the ceiling,
-    with a grey lid over its whole plan, the house stood as a low block with the next one's full
-    roof right beside it, and still hid a strip of the open room (Brent 10-12-2026). The cut is
-    now the live house's open top (its walls stand to yf + HC, maten.ts) drawn out along the view
-    (KIJK 1,1,1) towards the camera: what is in it hides the room, what is out of it does not.
-    Its faces run along the view, so they are not seen; on the picture the neighbour loses just
-    the part over the opened house, and the rest of the row, its roof and the ridge to the next
-    house, stays. One plane rising from 1.4 m to the next ridge could not: the ridge needs 1.37 m
-    a metre and the view climbs 1, so it stood in front of the room again from 0.65 m.
+    It is cut level at the height of the live house's own cut walls (yf + HC, maten.ts), so the
+    two read as one floor plan and the next house's full roof starts a house further on. Two
+    earlier cuts failed. Level at the *ceiling*, under a grey lid, it still hid a strip of the open
+    room (Brent 10-12-2026). Only the part in the line of sight, with faces along the view, hid
+    nothing, but those faces cannot be seen either: the rest of its roof seemed to run on behind
+    and under the live house, which looked as if it floated (Brent 15-12-2026).
 
     What is cut is shown as on a drawing, the walls at their real thickness in the section colour
     and the floor light. The house is a hollow shell (brick and tiles have no thickness), so for
@@ -2203,10 +2200,8 @@ def doorsnijden():
     assert gesneden, "geen buur aan de camerakant: SNEDE is alleen voor een rijwoning"
     x0, x1, z0, z1, kant, naam = gesneden[0]
     h = LAGEN * FH
-    # The open top, the walls' cut included, swept along (1,1,1): p = b + t·(1,1,1), t >= 0, b on
-    # the top. In three.js coordinates, as half-spaces (normal, offset): n·p >= offset.
-    xa, xb, za, zb = -T, W + T, -T, L + T
-    halve = [((0, 1, 0), y0), ((1, -1, 0), xa - y0), ((-1, 1, 0), y0 - xb), ((0, -1, 1), za - y0), ((0, 1, -1), y0 - zb)]
+    # What goes, in three.js coordinates, as half-spaces (normal, offset): n·p >= offset.
+    halve = [((0, 1, 0), y0)]
 
     def binnen(p3, marge=1e-5):
         return all(Vector(n_).dot(p3) >= o_ - marge for n_, o_ in halve)
@@ -2316,11 +2311,10 @@ def doorsnijden():
     sc.collection.objects.link(massa)
     link(massa)
 
-    # 3. The cutter: the swept top, in the section colour, which the boolean carries onto the
+    # 3. The cutter: a box over the whole house from the cut up, in the section colour, which the boolean carries onto the
     # faces it cuts.
-    reik = 40.0
-    hoek = [(xa, za), (xb, za), (xb, zb), (xa, zb)]
-    vs = [to_b(Vector((x, y0, z))) for x, z in hoek] + [to_b(Vector((x + reik, y0 + reik, z + reik))) for x, z in hoek]
+    hoek = [(x0 - 1, z0 - 1), (x1 + 1, z0 - 1), (x1 + 1, z1 + 1), (x0 - 1, z1 + 1)]
+    vs = [to_b(Vector((x, y, z))) for y in (y0, h + NOK + 2) for x, z in hoek]
     snij = bpy.data.meshes.new("snij")
     snij.from_pydata([tuple(v) for v in vs], [], [(0, 1, 2, 3), (4, 7, 6, 5), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)])
     bm = bmesh.new(); bm.from_mesh(snij); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(snij); bm.free()

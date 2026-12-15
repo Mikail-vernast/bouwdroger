@@ -55,7 +55,7 @@ interface Props {
   vloer?: number;
   /**
    * The cut street for the open storey (1 = ground floor, 2 = first floor, 0 = none): the
-   * neighbours cut flat at its ceiling, blended in as the house opens. Loaded once the house
+   * neighbour on the camera side cut level with the house's own walls, blended in as it opens. Loaded once the house
    * opens (`doorsnedeNodig`); without the picture the whole street stays.
    */
   doorsnede?: number;
@@ -122,6 +122,7 @@ function grondMetBeeld(gaten: Vak[], w: number, l: number, vlak: Matrix4): Buffe
 }
 
 const HEEL = { current: 1 };
+const GEEN_BUUR: [number, number] = [0, 0];
 
 /** Must match T in maten.ts: the outer walls stand outside 0..w and 0..l. */
 const MUUR = 0.24;
@@ -382,6 +383,11 @@ function StraatBeeld({ woning, w, l, lagen, periode, doel, open, snede = 0, plaf
     uVaag: { value: 0 }, uSnede: { value: 0 }, uPlafond: { value: 0 }, uVloer: { value: 0 }, uSnedeAan: { value: 1 }, uHuis: { value: [0, 0, 0, 0] }, uBuur: { value: [0, 0] }, uKijk: { value: KIJK.clone() },
   }), []);
   const voorCompile = useMemo(() => voorShader(voorU), [voorU]);
+  // The cut street shares them all but the neighbour test: its neighbour stands no higher than the
+  // live house's own cut walls, so it hides nothing, and that test faded the metre of its floor
+  // along the shared wall. Only over the opened cellar, below that floor, does it stay on.
+  const cutU = useMemo<VoorUniforms>(() => ({ ...voorU, uBuur: { value: [0, 0] } }), [voorU]);
+  const cutCompile = useMemo(() => voorShader(cutU), [cutU]);
   useEffect(() => {
     voorU.uSnede.value = snede;
     voorU.uPlafond.value = plafond;
@@ -411,6 +417,7 @@ function StraatBeeld({ woning, w, l, lagen, periode, doel, open, snede = 0, plaf
     // they fade only what rises above the ground floor's ceiling, or a neighbour in the way.
     voorU.uVaag.value = 0.92 * open.current;
     voorU.uSnedeAan.value = gaten?.length ? 0 : 1;
+    cutU.uBuur.value = gaten?.length ? voorU.uBuur.value : GEEN_BUUR;
     const a = achterRef.current?.material as MeshBasicMaterial | undefined;
     if (a) a.opacity = zicht.current;
     // Only while the picture stands in full: half faded, the ground would show as a plate.
@@ -451,7 +458,7 @@ function StraatBeeld({ woning, w, l, lagen, periode, doel, open, snede = 0, plaf
       {cut && (
         <mesh ref={(o) => { cutRef.current.voor = o; }} position={pv} quaternion={voor.stand} scale={[voor.gespiegeld ? -1 : 1, 1, 1]} renderOrder={9 + orde} visible={false}>
           <planeGeometry args={[BREED, HOOG]} />
-          <meshBasicMaterial map={cut.tex[1]} transparent opacity={0} depthTest={false} depthWrite={false} toneMapped={false} side={DoubleSide} onBeforeCompile={voorCompile} />
+          <meshBasicMaterial map={cut.tex[1]} transparent opacity={0} depthTest={false} depthWrite={false} toneMapped={false} side={DoubleSide} onBeforeCompile={cutCompile} />
         </mesh>
       )}
       </group>
