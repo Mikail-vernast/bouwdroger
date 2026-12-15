@@ -13,6 +13,7 @@ import { useSeo } from "@/data/seo";
 import { getRealisatie, type Realisatie } from "@/data/realisaties";
 import { euro } from "@/data/tarieflijst";
 import { PRODUCTS, toestelPad } from "@/data/verhuur";
+import { prijsPerDag } from "@/lib/afhalen";
 import { toestelLabelIn } from "@/data/navigation";
 import { productInTaal } from "@/data/verhuur.fr";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
@@ -90,10 +91,13 @@ export default function LuchtkussenDrogenPage() {
   /* Nederlands toont de dagprijs excl. btw, zoals de rest van de NL-site; Frans
      en Engels volgen de keuze particulier/bedrijf uit de keuzepopup. */
   const droger = PRODUCTS[DROGER_KEY] ? productInTaal(DROGER_KEY, taal) : undefined;
+  /* De dagprijs bij de kortste huur; de portaaldagprijs geldt pas vanaf vier
+     weken (zie `AFHAAL_WEEKPRIJZEN`). */
+  const dagNet = droger ? (prijsPerDag(DROGER_KEY) ?? droger.day) : 0;
   const dagprijs = droger
     ? taal === "nl"
-      ? { tekst: euro(droger.day), label: "excl. btw" }
-      : toon(droger.day)
+      ? { tekst: euro(dagNet), label: "excl. btw" }
+      : toon(dagNet)
     : null;
 
   const verderLezen: LeesGroep[] = t.verderLezen.map((g, gi) => ({

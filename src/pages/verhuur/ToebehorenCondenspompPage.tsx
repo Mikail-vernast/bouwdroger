@@ -10,6 +10,7 @@ import ToestelKaart from "@/components/ToestelKaart";
 import { CONDENSPOMP, toebehorenPad } from "@/data/toebehoren";
 import { toebehorenInTaal } from "@/data/toebehoren.fr";
 import { productImageAlt, PRODUCTS, toestelPad } from "@/data/verhuur";
+import { prijsPerDag } from "@/lib/afhalen";
 import { productInTaal, toestelChipsInTaal } from "@/data/verhuur.fr";
 import { toestelLabelIn } from "@/data/navigation";
 import { useSeo } from "@/data/seo";
@@ -332,8 +333,8 @@ const ToebehorenCondenspompPage = () => {
                   name={toestelLabelIn(key, taal)}
                   blurb={droger.sum}
                   chips={toestelChipsInTaal(key, taal)}
-                  price={toon(droger.day).tekst}
-                  priceNote={`${t.perDag} ${toon(droger.day).label}`}
+                  price={toon(prijsPerDag(key) ?? droger.day).tekst}
+                  priceNote={`${t.perDag} ${toon(prijsPerDag(key) ?? droger.day).label}`}
                   cta={t.bekijken}
                 />
               );

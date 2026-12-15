@@ -15,6 +15,7 @@
  * Alle bedragen zijn exclusief btw, net als in de boekingsmodule.
  */
 import { PRODUCTS } from "./verhuur.js";
+import { prijsPerDag, weekprijs } from "../lib/afhalen.js";
 import { toestelPad } from "./verhuur";
 import { productInTaal } from "./verhuur.fr.js";
 import type { Taal } from "../i18n/taal.js";
@@ -53,8 +54,19 @@ export interface Tarief {
   summary: string;
   /** Kort label uit het gamma, bijvoorbeeld "Meest gehuurd". */
   badge: string;
-  /** Huurprijs per dag in euro, exclusief btw. */
+  /**
+   * Huurprijs per dag in euro, exclusief btw, bij de kortste huurperiode.
+   *
+   * Dat is de weekprijs gedeeld door zeven en niet de dagprijs uit het
+   * portaal: sinds de weekprijzen (#186) betaalt wie één week huurt meer per
+   * dag dan wie er vier huurt, en het portaalbedrag is de ondergrens van die
+   * staffel. Met dat laagste bedrag op een publieke pagina werd dit een
+   * "vanaf"-prijs die bij het afrekenen hoger uitviel -- precies wat deze
+   * lijst belooft niet te doen.
+   */
   perDay: number;
+  /** De laagste dagprijs uit de staffel: wat vier weken huren per dag kost. */
+  perDayLong: number;
   /** Vochtafvoer in liter per 24 u; 0 voor ventilator en kachel. */
   litersPerDay: number;
   /** Aanbevolen ruimtevolume in m³; 0 wanneer niet van toepassing. */
@@ -73,7 +85,8 @@ function toTarief(key: string): Tarief {
     type: p.type,
     summary: p.sum,
     badge: p.badge,
-    perDay: p.day,
+    perDay: prijsPerDag(key) ?? p.day,
+    perDayLong: p.day,
     litersPerDay: Number(spec("Vochtafvoer").replace(/\s/g, "")),
     volume: Number(spec("Bereik").replace(/\s/g, "")),
     path: toestelPad(key),
@@ -88,12 +101,15 @@ export const DROGERS: Tarief[] = DRYER_KEYS.map(toTarief);
 /**
  * Huurprijs voor een aantal weken.
  *
- * Losse toestellen rekenen per dag, zonder staffel — precies zoals
- * `VerhuurToestelPage` het berekent (`day × dagen`). Er wordt hier dus niets
- * bijgeteld of afgetrokken; het is dezelfde som, alleen vooraf getoond.
+ * Komt uit `weekprijs`, dezelfde functie waarmee de winkelwagen, de
+ * boekingspagina en Stripe rekenen. Stond hier als `perDay * weeks * 7`, en
+ * dat was sinds de weekprijzen (#186) een ander bedrag dan de klant betaalde:
+ * /prijzen beloofde een week Boost voor 63 euro terwijl de checkout er 84
+ * vroeg. Een toestel zonder weekprijs (nieuw in het portaal) valt terug op
+ * dagprijs x dagen, zoals de rekenmotor dat ook doet.
  */
 export function priceForWeeks(t: Tarief, weeks: number): number {
-  return t.perDay * weeks * 7;
+  return weekprijs(t.key, weeks * 7) ?? t.perDayLong * weeks * 7;
 }
 
 /** "€ 126" — Belgische notatie, zonder cijfers na de komma. */

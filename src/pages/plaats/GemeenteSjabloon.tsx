@@ -46,6 +46,7 @@ import {
 import { getRealisatie, type Realisatie } from "@/data/realisaties";
 import { realisatieSlugsIn } from "@/data/realisatie-regio";
 import { productImageAlt, PRODUCTS, toestelPad } from "@/data/verhuur";
+import { prijsPerDag } from "@/lib/afhalen";
 import { productInTaal } from "@/data/verhuur.fr";
 import { euroInt } from "@/lib/verhuur";
 import { toestelLabelIn } from "@/data/navigation";
@@ -493,8 +494,10 @@ const GemeenteSjabloon = ({ gemeente, beeld }: Props) => {
     bouwdrogers tellen mee -- een ventilator is goedkoper, maar wie "vanaf"
     leest denkt aan de droger.
   */
-  const drogers = Object.values(PRODUCTS).filter((p) => /ontvochtiger|droger/i.test(p.type));
-  const goedkoopst = Math.min(...drogers.map((p) => p.day));
+  const drogers = Object.entries(PRODUCTS).filter(([, p]) => /ontvochtiger|droger/i.test(p.type));
+  /* `prijsPerDag` en niet `p.day`: de portaaldagprijs is het tarief bij vier
+     weken, dus als vanafprijs steeg hij bij het boeken van één week. */
+  const goedkoopst = Math.min(...drogers.map(([sleutel, p]) => prijsPerDag(sleutel) ?? p.day));
   const goedkoopsteDag = nl ? euroInt(goedkoopst) : formatEuro(goedkoopst, taal, 0);
   const chape = droogtermijnen("chape");
   const pleister = droogtermijnen("pleister");

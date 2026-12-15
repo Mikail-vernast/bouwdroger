@@ -9,6 +9,7 @@ import { REALISATIES } from "./realisaties.js";
 import { TARIEVEN } from "./tarieven.js";
 import { PRODUCTS } from "./verhuur.js";
 import { CONTACT, HEADQUARTERS } from "../lib/site.js";
+import { prijsPerDag } from "../lib/afhalen.js";
 
 export interface RegioFaq {
   q: string;
@@ -74,7 +75,13 @@ const LADDER = TARIEVEN.pricing.ladder_fee;
 const POMP = TARIEVEN.pricing.pump_price_per_day;
 
 const euro = (n: number) => `€ ${n.toLocaleString("nl-BE")}`;
-const dag = (key: string) => euro(PRODUCTS[key].day);
+/*
+  De dagprijs bij de kortste huurperiode, niet de dagprijs uit het portaal:
+  sinds de weekprijzen (#186) is die laatste het tarief bij vier weken. Met dat
+  bedrag las "vanaf € 9 per dag" als een prijs die bij het boeken van één week
+  steeg naar € 12 -- precies de vanaf-prijs die /prijzen belooft niet te doen.
+*/
+const dag = (key: string) => euro(prijsPerDag(key) ?? PRODUCTS[key].day);
 /*
   De goedkoopste bouwdroger, op dezelfde manier geteld als de prijssectie van
   het regiosjabloon: alleen drogers, geen ventilator -- wie "vanaf" leest denkt
@@ -82,9 +89,9 @@ const dag = (key: string) => euro(PRODUCTS[key].day);
 */
 const vanafDag = euro(
   Math.min(
-    ...Object.values(PRODUCTS)
-      .filter((p) => /ontvochtiger|droger/i.test(p.type))
-      .map((p) => p.day),
+    ...Object.entries(PRODUCTS)
+      .filter(([, p]) => /ontvochtiger|droger/i.test(p.type))
+      .map(([sleutel, p]) => prijsPerDag(sleutel) ?? p.day),
   ),
 );
 

@@ -194,9 +194,9 @@ describe("afhalen of leveren", () => {
     toon("/verhuur/machines");
     const p = PICKUP_PRODUCTS.find((x) => x.max > 0)!;
     // De shop toont de dagprijs: de weekprijs gedeeld door zeven (15-12-2026).
-    expect(screen.getAllByText(euro(prijsPerDag(p))).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(euro(prijsPerDag(p.key)!)).length).toBeGreaterThan(0);
     fireEvent.click(screen.getByRole("button", { name: /incl\. btw/i }));
-    expect(screen.getAllByText(euro(inclBtw(prijsPerDag(p)))).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(euro(inclBtw(prijsPerDag(p.key)!))).length).toBeGreaterThan(0);
   });
 });
 

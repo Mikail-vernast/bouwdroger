@@ -78,7 +78,7 @@ const nl = {
         question: "Wat kost een bouwdroger huren per week?",
         answer: `Per week kost een bouwdroger bij Vernast ${f.drogers
           .map((t) => `${f.weekprijs(t)} voor de ${t.short}`)
-          .join(", ")}, ${btw}. Dat is telkens de dagprijs maal zeven dagen. Een volledig droogpakket met ventilator rekent u uit in de Calculator.`,
+          .join(", ")}, ${btw}. Hoe langer u huurt, hoe lager het dagtarief: de ${f.midden.short} kost ${f.prijs(f.midden.perDay)} per dag bij één week en ${f.prijs(f.midden.perDayLong)} per dag vanaf vier weken. Een volledig droogpakket met ventilator rekent u uit in de Calculator.`,
       },
       {
         question: "Hoeveel stroom verbruikt een bouwdroger?",
@@ -88,8 +88,7 @@ const nl = {
       },
       {
         question: "Wordt het goedkoper als ik langer huur?",
-        answer:
-          "De dagprijs blijft dezelfde, hoe lang u ook huurt; er komt geen toeslag bij voor een korte periode. Wat u wint bij langer huren, is de levering: vanaf vier weken zijn levering en ophaling gratis.",
+        answer: `Ja. Het dagtarief zakt met elke week die u langer huurt: de ${f.midden.short} kost ${f.prijs(f.midden.perDay)} per dag bij één week en ${f.prijs(f.midden.perDayLong)} per dag bij vier weken. Daar komt de levering bovenop: vanaf vier weken zijn levering en ophaling gratis.`,
       },
       {
         question: "Kan ik verlengen als de werf uitloopt?",
@@ -165,9 +164,9 @@ const nl = {
   pakketprijsP:
     "Een pakket combineert droger, ventilator en eventueel kachels voor een bepaalde oppervlakte, werksoort en dikte. De prijs is de dagprijs van het pakket maal de dagen van de huurtermijn, en die termijn volgt uit de dikte van de chape of het pleisterwerk.",
   inbegrepenZin: (lijst: string) => ` Inbegrepen: ${lijst}.`,
-  losprijsH3: "Losse toestellen: dagprijs × dagen",
+  losprijsH3: "Losse toestellen: per week, hoe langer hoe goedkoper",
   losprijsP: (naam: string, dag: string, tweeWeken: string) =>
-    `Elk toestel heeft een dagprijs. De huurprijs is die dagprijs maal het aantal dagen, zonder toeslag voor een korte periode. Een ${naam} aan ${dag} per dag kost dus ${tweeWeken} voor twee weken.`,
+    `Elk toestel heeft een weekprijs, en per dag ligt die lager naarmate u langer huurt. Een ${naam} kost ${dag} per dag in de eerste week en ${tweeWeken} voor twee weken. Losse dagen na een volle week tellen aan het tarief van de week erna, en nooit meer dan die volle week.`,
   onlineH3: (pct: number) => `${pct} % korting bij online betalen`,
   onlineP: (pct: number, voorschot: string) =>
     `Betaalt u de volledige huur online bij het reserveren, dan krijgt u ${pct} % korting op het hele bedrag. U kunt ook enkel een vaste orderbevestiging van ${voorschot} incl. btw betalen en het saldo bij de installatie of de afhaling.`,
@@ -200,11 +199,11 @@ const nl = {
   losKick: "Losse toestellen",
   losTabelH2: "Wat kost een bouwdroger per dag en per week?",
   losTabelLede:
-    "De weekbedragen zijn simpelweg de dagprijs maal het aantal dagen. Er komt geen toeslag bij voor een korte huurperiode, en er is geen staffel die u pas bij het afrekenen ziet.",
+    "Hoe langer u huurt, hoe lager de prijs per dag. De weekbedragen hieronder zijn wat de checkout aanrekent: er komt niets bij dat u pas bij het afrekenen ziet.",
   losCaption: (incl: boolean) =>
     `Huurprijzen per bouwdroger en per huurperiode, ${incl ? "inclusief" : "exclusief"} btw`,
   thDroger: "Bouwdroger",
-  thPerDag: "Per dag",
+  thPerDag: "Per dag (1 week)",
   weken: (w: number) => `${w} ${w === 1 ? "week" : "weken"}`,
   drogerSub: (liter: number, m3: number) => `${liter} L/dag · tot ${m3} m³`,
   losNote: (incl: boolean, pct: number) =>
@@ -341,7 +340,7 @@ const fr: typeof nl = {
         question: "Combien coûte la location d'un déshumidificateur de chantier par semaine ?",
         answer: `Par semaine, un déshumidificateur de chantier coûte chez Vernast ${f.drogers
           .map((t) => `${f.weekprijs(t)} pour ${le(t.short)}`)
-          .join(", ")}, ${btw}. C'est chaque fois le prix journalier multiplié par sept jours. Vous calculez un pack de séchage complet avec ventilateur dans le calculateur.`,
+          .join(", ")}, ${btw}. Plus vous louez longtemps, plus le tarif journalier baisse : ${le(f.midden.short)} coûte ${f.prijs(f.midden.perDay)} par jour pour une semaine et ${f.prijs(f.midden.perDayLong)} par jour à partir de quatre semaines. Vous calculez un pack de séchage complet avec ventilateur dans le calculateur.`,
       },
       {
         question: "Combien d'électricité consomme un déshumidificateur de chantier ?",
@@ -351,8 +350,7 @@ const fr: typeof nl = {
       },
       {
         question: "Est-ce moins cher si je loue plus longtemps ?",
-        answer:
-          "Le prix journalier reste le même, quelle que soit la durée de location ; aucun supplément ne s'ajoute pour une courte période. Ce que vous gagnez en louant plus longtemps, c'est la livraison : à partir de quatre semaines, la livraison et la reprise sont gratuites.",
+        answer: `Oui. Le tarif journalier baisse chaque semaine supplémentaire : ${le(f.midden.short)} coûte ${f.prijs(f.midden.perDay)} par jour pour une semaine et ${f.prijs(f.midden.perDayLong)} par jour pour quatre semaines. S'y ajoute la livraison : à partir de quatre semaines, la livraison et la reprise sont gratuites.`,
       },
       {
         question: "Puis-je prolonger si le chantier prend du retard ?",
@@ -429,9 +427,9 @@ const fr: typeof nl = {
   pakketprijsP:
     "Un pack combine déshumidificateur, ventilateur et éventuellement chauffages pour une surface, un type de travaux et une épaisseur donnés. Le prix est le prix journalier du pack multiplié par les jours de la période de location, et cette période découle de l'épaisseur de la chape ou du plafonnage.",
   inbegrepenZin: (lijst: string) => ` Compris : ${lijst}.`,
-  losprijsH3: "Appareils seuls : prix journalier × jours",
+  losprijsH3: "Appareils seuls : au tarif hebdomadaire, dégressif",
   losprijsP: (naam: string, dag: string, tweeWeken: string) =>
-    `Chaque appareil a un prix journalier. Le prix de location est ce prix journalier multiplié par le nombre de jours, sans supplément pour une courte période. Un ${naam} à ${dag} par jour coûte donc ${tweeWeken} pour deux semaines.`,
+    `Chaque appareil a un prix hebdomadaire, et ce prix est plus bas par jour à mesure que la location s'allonge. Un ${naam} coûte ${dag} par jour la première semaine et ${tweeWeken} pour deux semaines. Les jours isolés après une semaine entière sont comptés au tarif de la semaine suivante, et jamais plus que cette semaine entière.`,
   onlineH3: (pct: number) => `${pct} % de réduction en cas de paiement en ligne`,
   onlineP: (pct: number, voorschot: string) =>
     `Si vous payez la location complète en ligne lors de la réservation, vous bénéficiez de ${pct} % de réduction sur le montant total. Vous pouvez aussi ne payer qu'une confirmation de commande fixe de ${voorschot} TVAC et régler le solde à l'installation ou à l'enlèvement.`,
@@ -464,11 +462,11 @@ const fr: typeof nl = {
   losKick: "Appareils seuls",
   losTabelH2: "Combien coûte un déshumidificateur de chantier par jour et par semaine ?",
   losTabelLede:
-    "Les montants hebdomadaires sont simplement le prix journalier multiplié par le nombre de jours. Aucun supplément pour une courte période de location, et pas de barème que vous ne découvririez qu'au moment de payer.",
+    "Plus la location est longue, plus le prix par jour est bas. Les montants hebdomadaires ci-dessous sont ceux que le checkout facture : rien ne s'y ajoute au moment de payer.",
   losCaption: (incl: boolean) =>
     `Prix de location par déshumidificateur et par période de location, ${incl ? "TVA comprise" : "hors TVA"}`,
   thDroger: "Déshumidificateur",
-  thPerDag: "Par jour",
+  thPerDag: "Par jour (1 semaine)",
   weken: (w: number) => `${w} ${w === 1 ? "semaine" : "semaines"}`,
   drogerSub: (liter: number, m3: number) => `${liter} L/jour · jusqu'à ${m3} m³`,
   losNote: (incl: boolean, pct: number) =>
@@ -605,7 +603,7 @@ const en: typeof nl = {
         question: "How much does it cost to hire a construction dehumidifier per week?",
         answer: `Per week, a construction dehumidifier from Vernast costs ${f.drogers
           .map((t) => `${f.weekprijs(t)} for the ${t.short}`)
-          .join(", ")}, ${btw}. That is the daily rate times seven days in each case. You can work out a complete drying package with a fan in the Calculator.`,
+          .join(", ")}, ${btw}. The longer you hire, the lower the daily rate: the ${f.midden.short} costs ${f.prijs(f.midden.perDay)} per day for one week and ${f.prijs(f.midden.perDayLong)} per day from four weeks. You can work out a complete drying package with a fan in the Calculator.`,
       },
       {
         question: "How much electricity does a construction dehumidifier use?",
@@ -615,8 +613,7 @@ const en: typeof nl = {
       },
       {
         question: "Does it get cheaper if I hire for longer?",
-        answer:
-          "The daily rate stays the same however long you hire; there is no surcharge for a short period. What you gain by hiring for longer is the delivery: from four weeks, delivery and collection are free.",
+        answer: `Yes. The daily rate drops with every extra week: the ${f.midden.short} costs ${f.prijs(f.midden.perDay)} per day for one week and ${f.prijs(f.midden.perDayLong)} per day for four weeks. On top of that comes the delivery: from four weeks, delivery and collection are free.`,
       },
       {
         question: "Can I extend if the work runs over?",
@@ -692,9 +689,9 @@ const en: typeof nl = {
   pakketprijsP:
     "A package combines a dehumidifier, a fan and, if needed, heaters for a given floor area, type of work and thickness. The price is the package's daily rate times the days of the hire period, and that period follows from the thickness of the screed or plaster.",
   inbegrepenZin: (lijst: string) => ` Included: ${lijst}.`,
-  losprijsH3: "Individual machines: daily rate × days",
+  losprijsH3: "Individual machines: by the week, cheaper the longer you hire",
   losprijsP: (naam: string, dag: string, tweeWeken: string) =>
-    `Every machine has a daily rate. The hire price is that daily rate times the number of days, with no surcharge for a short period. A ${naam} at ${dag} per day therefore costs ${tweeWeken} for two weeks.`,
+    `Every machine has a weekly price, and per day it is lower the longer you hire. A ${naam} costs ${dag} per day in the first week and ${tweeWeken} for two weeks. Single days after a full week count at the following week's rate, and never more than that full week.`,
   onlineH3: (pct: number) => `${pct} % discount for paying online`,
   onlineP: (pct: number, voorschot: string) =>
     `If you pay the full hire online when you book, you get ${pct} % off the whole amount. You can also pay just a fixed order confirmation of ${voorschot} incl. VAT and settle the balance at installation or collection.`,
@@ -727,11 +724,11 @@ const en: typeof nl = {
   losKick: "Individual machines",
   losTabelH2: "How much does a construction dehumidifier cost per day and per week?",
   losTabelLede:
-    "The weekly amounts are simply the daily rate times the number of days. There is no surcharge for a short hire period, and no sliding scale that you only discover at checkout.",
+    "The longer you hire, the lower the price per day. The weekly amounts below are what the checkout charges: nothing is added when you pay.",
   losCaption: (incl: boolean) =>
     `Hire prices per construction dehumidifier and per hire period, ${incl ? "including" : "excluding"} VAT`,
   thDroger: "Dehumidifier",
-  thPerDag: "Per day",
+  thPerDag: "Per day (1 week)",
   weken: (w: number) => `${w} ${w === 1 ? "week" : "weeks"}`,
   drogerSub: (liter: number, m3: number) => `${liter} L/day · up to ${m3} m³`,
   losNote: (incl: boolean, pct: number) =>

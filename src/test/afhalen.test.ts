@@ -332,9 +332,9 @@ describe("weekprijzen bij afhalen", () => {
     staan.
   */
   test("de dagprijs van de catalogus is een zevende van de weekprijs", () => {
-    expect(prijsPerDag(PICKUP_BY_KEY.ttk170)).toBe(12);
-    expect(prijsPerDag(PICKUP_BY_KEY.ttk350)).toBe(15);
-    expect(prijsPerDag(PICKUP_BY_KEY.ttk170) * 7).toBe(prijsPerWeek(PICKUP_BY_KEY.ttk170));
+    expect(prijsPerDag("ttk170")).toBe(12);
+    expect(prijsPerDag("ttk350")).toBe(15);
+    expect(prijsPerDag("ttk170")! * 7).toBe(prijsPerWeek(PICKUP_BY_KEY.ttk170));
   });
 
   test("op een weekprijs gaat geen langhuurkorting meer af: die zit er al in", () => {

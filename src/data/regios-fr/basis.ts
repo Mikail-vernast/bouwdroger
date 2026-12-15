@@ -10,6 +10,7 @@ import { REGIO_ROUTES, type RegioRoute } from "../regio-slugs.js";
 import { plaatsFr } from "../gemeente-slugs.js";
 import { TARIEVEN } from "../tarieven.js";
 import { PRODUCTS } from "../verhuur.js";
+import { prijsPerDag } from "../../lib/afhalen.js";
 import type { Regio } from "../regios.js";
 
 /**
@@ -37,8 +38,8 @@ export function routeFr(slug: string): RegioRoute {
 /** `29 €`, de Belgisch-Franse notatie. Geen centen: het zijn vanafprijzen. */
 export const euroFr = (n: number) => `${n.toLocaleString("fr-BE")} €`;
 
-/** De dagprijs van een toestel uit `PRODUCTS`, nooit overgetypt. */
-export const dagFr = (key: string) => euroFr(PRODUCTS[key].day);
+/** De dagprijs bij de kortste huur; zie `dag` in `regios.ts`. */
+export const dagFr = (key: string) => euroFr(prijsPerDag(key) ?? PRODUCTS[key].day);
 
 export const LADDER_FR = euroFr(TARIEVEN.pricing.ladder_fee);
 export const POMP_FR = euroFr(TARIEVEN.pricing.pump_price_per_day);

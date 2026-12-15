@@ -404,9 +404,10 @@ export function configWeeks(c: PackageConfig): number {
  * De pakketprijs voor deze configuratie, inclusief wat er bovenop het vaste
  * pakket gezet is.
  *
- * Het vaste pakket draagt zijn eigen totaal — dagprijs × dagen, zoals de shop
- * het aanrekent. Alles wat de klant daarbovenop kiest (kachels, een extra
- * droger) wordt per toestel bijgerekend aan het tarief uit de toestelcatalogus.
+ * Het vaste pakket draagt zijn eigen totaal — dagprijs × dagen. Dat geldt voor
+ * een pakket; losse toestellen rekenen sinds #186 met de weekstaffel uit
+ * `AFHAAL_WEEKPRIJZEN`. Alles wat de klant daarbovenop kiest (kachels, een
+ * extra droger) wordt per toestel bijgerekend aan het tarief uit de catalogus.
  * Zonder vast pakket rekent de oude weg door.
  */
 export function configPrice(c: PackageConfig, items: PackageItem[]): number {

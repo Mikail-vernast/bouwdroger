@@ -131,7 +131,7 @@ const VerhuurAfhalenPage = () => {
               name: product.name,
               description: product.sub,
               path: "/verhuur/machines",
-              pricePerDay: prijsPerDag(product),
+              pricePerDay: prijsPerDag(product.key) ?? product.day,
             })),
           ),
           breadcrumbSchema([
@@ -206,7 +206,7 @@ const VerhuurAfhalenPage = () => {
                     {/* De dagprijs: de langere periodes (week, twee weken,
                         vier weken) staan in de productinfo (`ProductInfo`). */}
                     <p className="dagprijs">
-                      <b>{euro(prijs(prijsPerDag(product)))}</b>
+                      <b>{euro(prijs(prijsPerDag(product.key) ?? product.day))}</b>
                       <span>
                         /dag · {excl ? "excl." : "incl."} btw
                       </span>
@@ -273,7 +273,7 @@ const VerhuurAfhalenPage = () => {
                       <img src={line.product.image} alt="" loading="lazy" />
                       <span>
                         <b>{line.product.short}</b>
-                        <small>{euro(prijs(prijsPerDag(line.product)))} / dag</small>
+                        <small>{euro(prijs(prijsPerDag(line.product.key) ?? line.product.day))} / dag</small>
                       </span>
                       <span>{line.qty}×</span>
                     </li>
