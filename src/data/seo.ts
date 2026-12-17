@@ -244,6 +244,15 @@ export const SEO = {
     description:
       "Kies uw woning, bouwlagen, chape of pleisterwerk en de bouwfase. Zie meteen welke bouwdrogers in welke kamer komen te staan en wat het droogpakket kost.",
   },
+  verhuurDroogplan: {
+    title: "Droogplan: hoe lang moet uw werf drogen | Vernast",
+    description:
+      "Berekent de droogduur, de bouwdrogers per bouwlaag en de huurprijs uit het water dat werkelijk in uw chape en pleisterwerk zit.",
+    // Staat naast /verhuur/pakket, dat dezelfde zoekintentie bedient. Twee
+    // pagina's op één intentie kannibaliseren elkaar; deze is er om te
+    // vergelijken, niet om gevonden te worden.
+    noindex: true,
+  },
   verhuurWaterschadeSimulator: {
     title: "Waterschade droogsimulator: toon waar het nat is | Vernast",
     description:

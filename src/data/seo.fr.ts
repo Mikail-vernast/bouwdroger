@@ -187,6 +187,12 @@ export const SEO_FR: Record<SeoSleutel, SeoEntry> = {
     description:
       "Choisissez votre logement, les niveaux, chape ou plafonnage et la phase du chantier. Voyez quel appareil va dans quelle pièce et le prix du pack de séchage.",
   },
+  verhuurDroogplan: {
+    title: "Plan de séchage : combien de temps pour votre chantier | Vernast",
+    description:
+      "Calcule la durée de séchage, les déshumidificateurs par niveau et le prix de location à partir de l'eau réellement présente dans la chape et l'enduit.",
+    noindex: true,
+  },
   verhuurWaterschadeSimulator: {
     title: "Simulateur dégâts des eaux : où est-ce mouillé ? | Vernast",
     description:

@@ -291,6 +291,12 @@ const NL_ROUTES: RouteRecord[] = [
         }),
       },
       {
+        path: "verhuur/droogplan",
+        lazy: async () => ({
+          Component: (await import("./pages/verhuur/VerhuurDroogplanPage")).default,
+        }),
+      },
+      {
         path: "verhuur/waterschade-simulator",
         lazy: async () => ({
           Component: (await import("./pages/verhuur/VerhuurWaterschadeSimulatorPage")).default,

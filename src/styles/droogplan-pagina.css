@@ -1,0 +1,214 @@
+/*
+  Opmaak van /verhuur/droogplan.
+
+  Scope met `.v3c.dp-page`, niet `.dp-page` alleen: de regels uit
+  `v3-content.css` staan later in de bundel en winnen anders van deze.
+*/
+.v3c.dp-page .dp-kop {
+  background: var(--red, #c8102e);
+  color: #fff;
+  padding: 56px 0 48px;
+}
+.v3c.dp-page .dp-chip {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.16);
+  padding: 6px 12px;
+  border-radius: 999px;
+  margin: 0 0 16px;
+}
+.v3c.dp-page .dp-kop h1 {
+  margin: 0 0 14px;
+  max-width: 18ch;
+}
+.v3c.dp-page .dp-lede {
+  margin: 0;
+  max-width: 58ch;
+  opacity: 0.92;
+}
+
+.v3c.dp-page .dp-body {
+  padding: 40px 0 72px;
+  background: #f6f7f9;
+}
+.v3c.dp-page .dp-kolommen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .v3c.dp-page .dp-kolommen {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.v3c.dp-page .dp-kaart {
+  background: #fff;
+  border: 1px solid #e3e7ec;
+  border-radius: 12px;
+  padding: 24px;
+}
+.v3c.dp-page .dp-kaart + .dp-kaart {
+  margin-top: 24px;
+}
+.v3c.dp-page .dp-kaart h2 {
+  margin: 0 0 20px;
+  font-size: 20px;
+}
+.v3c.dp-page .dp-kaart h3 {
+  margin: 24px 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b7784;
+}
+
+.v3c.dp-page .dp-raster {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (max-width: 560px) {
+  .v3c.dp-page .dp-raster {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.v3c.dp-page .dp-veld {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.v3c.dp-page .dp-breed {
+  grid-column: 1 / -1;
+}
+.v3c.dp-page .dp-veld label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #3b4652;
+}
+.v3c.dp-page .dp-veld select {
+  font: inherit;
+  font-size: 15px;
+  padding: 10px 12px;
+  border: 1px solid #d7dde4;
+  border-radius: 8px;
+  background: #fbfcfd;
+  color: inherit;
+  width: 100%;
+}
+.v3c.dp-page .dp-veld input[type="range"] {
+  width: 100%;
+  accent-color: var(--red, #c8102e);
+}
+.v3c.dp-page .dp-veld select:focus-visible,
+.v3c.dp-page .dp-veld input:focus-visible {
+  outline: 2px solid var(--red, #c8102e);
+  outline-offset: 2px;
+}
+.v3c.dp-page .dp-hint {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #78838f;
+}
+
+.v3c.dp-page .dp-pil {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 7px 13px;
+  border-radius: 999px;
+  margin: 0 0 20px;
+}
+.v3c.dp-page .dp-pil-ok {
+  background: #e4f2ea;
+  color: #1b7a47;
+}
+.v3c.dp-page .dp-pil-let {
+  background: #fbf0dc;
+  color: #8a5a00;
+}
+.v3c.dp-page .dp-pil-open {
+  background: #fbe7e8;
+  color: #a51b20;
+}
+
+.v3c.dp-page .dp-cijfers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  border-top: 1px solid #eceff3;
+  border-bottom: 1px solid #eceff3;
+  padding: 18px 0;
+}
+@media (max-width: 560px) {
+  .v3c.dp-page .dp-cijfers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.v3c.dp-page .dp-cijfers .dp-k {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #78838f;
+  margin-bottom: 6px;
+}
+.v3c.dp-page .dp-cijfers b {
+  font-size: 30px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.v3c.dp-page .dp-cijfers small {
+  font-size: 13px;
+  color: #78838f;
+  margin-left: 5px;
+}
+.v3c.dp-page .dp-prijs b {
+  color: var(--red, #c8102e);
+}
+
+.v3c.dp-page .dp-lijst {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.v3c.dp-page .dp-lijst li {
+  padding: 9px 0;
+  font-size: 15px;
+  border-bottom: 1px dashed #eceff3;
+}
+.v3c.dp-page .dp-lijst li:last-child {
+  border-bottom: 0;
+}
+.v3c.dp-page .dp-lijst .dp-sub {
+  display: block;
+  font-size: 12.5px;
+  color: #78838f;
+  margin-top: 3px;
+}
+
+.v3c.dp-page .dp-note {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #58636f;
+  background: #f6f7f9;
+  border-left: 3px solid #d7dde4;
+  padding: 12px 14px;
+  margin: 18px 0 0;
+}
+.v3c.dp-page .dp-vrijgave {
+  border-left-color: var(--red, #c8102e);
+}
+.v3c.dp-page .dp-leeg p {
+  margin: 0 0 12px;
+}

@@ -187,6 +187,12 @@ export const SEO_EN: Record<SeoSleutel, SeoEntry> = {
     description:
       "Choose your home, floors, screed or plaster and the building stage. See straight away which dehumidifiers go in which room and what the drying package costs.",
   },
+  verhuurDroogplan: {
+    title: "Drying plan: how long does your site need | Vernast",
+    description:
+      "Calculates the drying time, the dehumidifiers per storey and the rental price from the water actually present in your screed and plaster.",
+    noindex: true,
+  },
   verhuurWaterschadeSimulator: {
     title: "Water damage simulator: show us where it is wet | Vernast",
     description:

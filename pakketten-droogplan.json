@@ -1,0 +1,2429 @@
+{
+  "aannames": {
+    "height": 2.6,
+    "wallGoal": "verf",
+    "floorGoal": "tegel",
+    "under": "nee",
+    "heat": "ja",
+    "net": "two",
+    "feedStatus": "free",
+    "powerType": "stop",
+    "jobType": "new",
+    "surface": "both"
+  },
+  "gegenereerd": "npm run pakketten",
+  "pakketten": [
+    {
+      "id": "chape-40-5",
+      "soort": "chape",
+      "sqm": 40,
+      "dikte": 5,
+      "oud": {
+        "dagen": 14,
+        "prijs": 126,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 23,
+        "droogdagen": 23,
+        "weken": 3.29,
+        "prijs": 368,
+        "dagprijs": 16,
+        "toestellen": [
+          {
+            "name": "Performance",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "rij / 1 lagen",
+        "standaard": true
+      },
+      "waarom": ""
+    },
+    {
+      "id": "chape-40-6",
+      "soort": "chape",
+      "sqm": 40,
+      "dikte": 6,
+      "oud": {
+        "dagen": 21,
+        "prijs": 189,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 36,
+        "droogdagen": 36,
+        "weken": 5.14,
+        "prijs": 468,
+        "dagprijs": 13,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "rij / 1 lagen",
+        "standaard": true
+      },
+      "waarom": ""
+    },
+    {
+      "id": "chape-40-7",
+      "soort": "chape",
+      "sqm": 40,
+      "dikte": 7,
+      "oud": {
+        "dagen": 28,
+        "prijs": 252,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 49,
+        "droogdagen": 47,
+        "weken": 7,
+        "prijs": 637,
+        "dagprijs": 13,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "rij / 1 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    },
+    {
+      "id": "pleister-40-1",
+      "soort": "pleister",
+      "sqm": 40,
+      "dikte": 1,
+      "oud": {
+        "dagen": 14,
+        "prijs": 126,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 21,
+        "droogdagen": 21,
+        "weken": 3,
+        "prijs": 420,
+        "dagprijs": 20,
+        "toestellen": [
+          {
+            "name": "Performance",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 2
+          }
+        ],
+        "maatgevend": "rij / 2 lagen",
+        "standaard": true
+      },
+      "waarom": ""
+    },
+    {
+      "id": "pleister-40-2",
+      "soort": "pleister",
+      "sqm": 40,
+      "dikte": 2,
+      "oud": {
+        "dagen": 21,
+        "prijs": 189,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 38,
+        "droogdagen": 38,
+        "weken": 5.43,
+        "prijs": 608,
+        "dagprijs": 16,
+        "toestellen": [
+          {
+            "name": "Performance",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "rij / 1 lagen",
+        "standaard": true
+      },
+      "waarom": ""
+    },
+    {
+      "id": "pleister-40-3",
+      "soort": "pleister",
+      "sqm": 40,
+      "dikte": 3,
+      "oud": {
+        "dagen": 28,
+        "prijs": 252,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 52,
+        "droogdagen": 52,
+        "weken": 7.43,
+        "prijs": 1248,
+        "dagprijs": 24,
+        "toestellen": [
+          {
+            "name": "Ultimate",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 2
+          }
+        ],
+        "maatgevend": "rij / 2 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    },
+    {
+      "id": "beide-40",
+      "soort": "beide",
+      "sqm": 40,
+      "dikte": null,
+      "oud": {
+        "dagen": 28,
+        "prijs": 252,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 56,
+        "droogdagen": 53,
+        "weken": 8,
+        "prijs": 1344,
+        "dagprijs": 24,
+        "toestellen": [
+          {
+            "name": "Ultimate",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 2
+          }
+        ],
+        "maatgevend": "rij / 2 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    },
+    {
+      "id": "chape-60-5",
+      "soort": "chape",
+      "sqm": 60,
+      "dikte": 5,
+      "oud": {
+        "dagen": 14,
+        "prijs": 126,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 2
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 30,
+        "droogdagen": 30,
+        "weken": 4.29,
+        "prijs": 390,
+        "dagprijs": 13,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "rij / 1 lagen",
+        "standaard": true
+      },
+      "waarom": ""
+    },
+    {
+      "id": "chape-60-6",
+      "soort": "chape",
+      "sqm": 60,
+      "dikte": 6,
+      "oud": {
+        "dagen": 21,
+        "prijs": 189,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 2
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 35,
+        "droogdagen": 34,
+        "weken": 5,
+        "prijs": 560,
+        "dagprijs": 16,
+        "toestellen": [
+          {
+            "name": "Performance",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "rij / 1 lagen",
+        "standaard": true
+      },
+      "waarom": ""
+    },
+    {
+      "id": "chape-60-7",
+      "soort": "chape",
+      "sqm": 60,
+      "dikte": 7,
+      "oud": {
+        "dagen": 28,
+        "prijs": 338.8,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 2
+          },
+          {
+            "name": "Highflow",
+            "count": 2
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 45,
+        "droogdagen": 45,
+        "weken": 6.43,
+        "prijs": 720,
+        "dagprijs": 16,
+        "toestellen": [
+          {
+            "name": "Performance",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "rij / 1 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    },
+    {
+      "id": "pleister-60-1",
+      "soort": "pleister",
+      "sqm": 60,
+      "dikte": 1,
+      "oud": {
+        "dagen": 14,
+        "prijs": 126,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 2
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 23,
+        "droogdagen": 23,
+        "weken": 3.29,
+        "prijs": 368,
+        "dagprijs": 16,
+        "toestellen": [
+          {
+            "name": "Performance",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "rij / 1 lagen",
+        "standaard": true
+      },
+      "waarom": ""
+    },
+    {
+      "id": "pleister-60-2",
+      "soort": "pleister",
+      "sqm": 60,
+      "dikte": 2,
+      "oud": {
+        "dagen": 21,
+        "prijs": 189,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 2
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 42,
+        "droogdagen": 42,
+        "weken": 6,
+        "prijs": 1008,
+        "dagprijs": 24,
+        "toestellen": [
+          {
+            "name": "Ultimate",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 2
+          }
+        ],
+        "maatgevend": "half / 2 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    },
+    {
+      "id": "pleister-60-3",
+      "soort": "pleister",
+      "sqm": 60,
+      "dikte": 3,
+      "oud": {
+        "dagen": 28,
+        "prijs": 338.8,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 2
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 56,
+        "droogdagen": 55,
+        "weken": 8,
+        "prijs": 1120,
+        "dagprijs": 20,
+        "toestellen": [
+          {
+            "name": "Ultimate",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "rij / 1 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    },
+    {
+      "id": "beide-60",
+      "soort": "beide",
+      "sqm": 60,
+      "dikte": null,
+      "oud": {
+        "dagen": 28,
+        "prijs": 338.8,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 2
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 63,
+        "droogdagen": 61,
+        "weken": 9,
+        "prijs": 1512,
+        "dagprijs": 24,
+        "toestellen": [
+          {
+            "name": "Ultimate",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 2
+          }
+        ],
+        "maatgevend": "half / 2 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    },
+    {
+      "id": "chape-100-5",
+      "soort": "chape",
+      "sqm": 100,
+      "dikte": 5,
+      "oud": {
+        "dagen": 14,
+        "prijs": 170.8,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 3
+          },
+          {
+            "name": "Performance",
+            "count": 1
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 30,
+        "droogdagen": 30,
+        "weken": 4.29,
+        "prijs": 480,
+        "dagprijs": 16,
+        "toestellen": [
+          {
+            "name": "Performance",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "rij / 1 lagen",
+        "standaard": true
+      },
+      "waarom": ""
+    },
+    {
+      "id": "chape-100-6",
+      "soort": "chape",
+      "sqm": 100,
+      "dikte": 6,
+      "oud": {
+        "dagen": 21,
+        "prijs": 256.2,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 3
+          },
+          {
+            "name": "Performance",
+            "count": 1
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 36,
+        "droogdagen": 36,
+        "weken": 5.14,
+        "prijs": 720,
+        "dagprijs": 20,
+        "toestellen": [
+          {
+            "name": "Ultimate",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "rij / 1 lagen",
+        "standaard": true
+      },
+      "waarom": ""
+    },
+    {
+      "id": "chape-100-7",
+      "soort": "chape",
+      "sqm": 100,
+      "dikte": 7,
+      "oud": {
+        "dagen": 28,
+        "prijs": 341.6,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 3
+          },
+          {
+            "name": "Performance",
+            "count": 1
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 51,
+        "droogdagen": 51,
+        "weken": 7.29,
+        "prijs": 816,
+        "dagprijs": 16,
+        "toestellen": [
+          {
+            "name": "Performance",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "rij / 1 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    },
+    {
+      "id": "pleister-100-1",
+      "soort": "pleister",
+      "sqm": 100,
+      "dikte": 1,
+      "oud": {
+        "dagen": 14,
+        "prijs": 170.8,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 3
+          },
+          {
+            "name": "Performance",
+            "count": 1
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 24,
+        "droogdagen": 24,
+        "weken": 3.43,
+        "prijs": 480,
+        "dagprijs": 20,
+        "toestellen": [
+          {
+            "name": "Ultimate",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "half / 1 lagen",
+        "standaard": true
+      },
+      "waarom": ""
+    },
+    {
+      "id": "pleister-100-2",
+      "soort": "pleister",
+      "sqm": 100,
+      "dikte": 2,
+      "oud": {
+        "dagen": 21,
+        "prijs": 256.2,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 3
+          },
+          {
+            "name": "Performance",
+            "count": 1
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 49,
+        "droogdagen": 46,
+        "weken": 7,
+        "prijs": 980,
+        "dagprijs": 20,
+        "toestellen": [
+          {
+            "name": "Ultimate",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "app / 1 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    },
+    {
+      "id": "pleister-100-3",
+      "soort": "pleister",
+      "sqm": 100,
+      "dikte": 3,
+      "oud": {
+        "dagen": 28,
+        "prijs": 341.6,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 3
+          },
+          {
+            "name": "Performance",
+            "count": 1
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 71,
+        "droogdagen": 71,
+        "weken": 10.14,
+        "prijs": 1420,
+        "dagprijs": 20,
+        "toestellen": [
+          {
+            "name": "Ultimate",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "half / 1 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    },
+    {
+      "id": "beide-100",
+      "soort": "beide",
+      "sqm": 100,
+      "dikte": null,
+      "oud": {
+        "dagen": 28,
+        "prijs": 341.6,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 3
+          },
+          {
+            "name": "Performance",
+            "count": 1
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 70,
+        "droogdagen": 67,
+        "weken": 10,
+        "prijs": 1400,
+        "dagprijs": 20,
+        "toestellen": [
+          {
+            "name": "Ultimate",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "rij / 1 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    },
+    {
+      "id": "chape-140-5",
+      "soort": "chape",
+      "sqm": 140,
+      "dikte": 5,
+      "oud": {
+        "dagen": 14,
+        "prijs": 170.8,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 3
+          },
+          {
+            "name": "Performance",
+            "count": 1
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 30,
+        "droogdagen": 30,
+        "weken": 4.29,
+        "prijs": 600,
+        "dagprijs": 20,
+        "toestellen": [
+          {
+            "name": "Ultimate",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "rij / 1 lagen",
+        "standaard": true
+      },
+      "waarom": ""
+    },
+    {
+      "id": "chape-140-6",
+      "soort": "chape",
+      "sqm": 140,
+      "dikte": 6,
+      "oud": {
+        "dagen": 21,
+        "prijs": 362.25,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 2
+          },
+          {
+            "name": "Highflow",
+            "count": 3
+          },
+          {
+            "name": "Performance",
+            "count": 1
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 45,
+        "droogdagen": 45,
+        "weken": 6.43,
+        "prijs": 720,
+        "dagprijs": 16,
+        "toestellen": [
+          {
+            "name": "Performance",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "rij / 1 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    },
+    {
+      "id": "chape-140-7",
+      "soort": "chape",
+      "sqm": 140,
+      "dikte": 7,
+      "oud": {
+        "dagen": 28,
+        "prijs": 483,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 2
+          },
+          {
+            "name": "Highflow",
+            "count": 3
+          },
+          {
+            "name": "Performance",
+            "count": 1
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 57,
+        "droogdagen": 57,
+        "weken": 8.14,
+        "prijs": 912,
+        "dagprijs": 16,
+        "toestellen": [
+          {
+            "name": "Performance",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "rij / 1 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    },
+    {
+      "id": "pleister-140-1",
+      "soort": "pleister",
+      "sqm": 140,
+      "dikte": 1,
+      "oud": {
+        "dagen": 14,
+        "prijs": 170.8,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 3
+          },
+          {
+            "name": "Performance",
+            "count": 1
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 22,
+        "droogdagen": 22,
+        "weken": 3.14,
+        "prijs": 616,
+        "dagprijs": 28,
+        "toestellen": [
+          {
+            "name": "Performance",
+            "count": 2
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "half / 1 lagen",
+        "standaard": true
+      },
+      "waarom": ""
+    },
+    {
+      "id": "pleister-140-2",
+      "soort": "pleister",
+      "sqm": 140,
+      "dikte": 2,
+      "oud": {
+        "dagen": 21,
+        "prijs": 362.25,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 2
+          },
+          {
+            "name": "Highflow",
+            "count": 3
+          },
+          {
+            "name": "Performance",
+            "count": 1
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 44,
+        "droogdagen": 44,
+        "weken": 6.29,
+        "prijs": 1232,
+        "dagprijs": 28,
+        "toestellen": [
+          {
+            "name": "Performance",
+            "count": 2
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "half / 1 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    },
+    {
+      "id": "pleister-140-3",
+      "soort": "pleister",
+      "sqm": 140,
+      "dikte": 3,
+      "oud": {
+        "dagen": 28,
+        "prijs": 483,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 2
+          },
+          {
+            "name": "Highflow",
+            "count": 3
+          },
+          {
+            "name": "Performance",
+            "count": 1
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 79,
+        "droogdagen": 79,
+        "weken": 11.29,
+        "prijs": 1580,
+        "dagprijs": 20,
+        "toestellen": [
+          {
+            "name": "Ultimate",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "rij / 1 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    },
+    {
+      "id": "beide-140",
+      "soort": "beide",
+      "sqm": 140,
+      "dikte": null,
+      "oud": {
+        "dagen": 28,
+        "prijs": 483,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 2
+          },
+          {
+            "name": "Highflow",
+            "count": 3
+          },
+          {
+            "name": "Performance",
+            "count": 1
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 79,
+        "droogdagen": 79,
+        "weken": 11.29,
+        "prijs": 1580,
+        "dagprijs": 20,
+        "toestellen": [
+          {
+            "name": "Ultimate",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "rij / 1 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    },
+    {
+      "id": "chape-180-5",
+      "soort": "chape",
+      "sqm": 180,
+      "dikte": 5,
+      "oud": {
+        "dagen": 14,
+        "prijs": 213.5,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 2
+          },
+          {
+            "name": "Highflow",
+            "count": 4
+          },
+          {
+            "name": "Performance",
+            "count": 2
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 35,
+        "droogdagen": 33,
+        "weken": 5,
+        "prijs": 700,
+        "dagprijs": 20,
+        "toestellen": [
+          {
+            "name": "Ultimate",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "rij / 1 lagen",
+        "standaard": true
+      },
+      "waarom": ""
+    },
+    {
+      "id": "chape-180-6",
+      "soort": "chape",
+      "sqm": 180,
+      "dikte": 6,
+      "oud": {
+        "dagen": 21,
+        "prijs": 462,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 2
+          },
+          {
+            "name": "Highflow",
+            "count": 4
+          },
+          {
+            "name": "Performance",
+            "count": 2
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 44,
+        "droogdagen": 44,
+        "weken": 6.29,
+        "prijs": 880,
+        "dagprijs": 20,
+        "toestellen": [
+          {
+            "name": "Ultimate",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "rij / 1 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    },
+    {
+      "id": "chape-180-7",
+      "soort": "chape",
+      "sqm": 180,
+      "dikte": 7,
+      "oud": {
+        "dagen": 28,
+        "prijs": 870.8,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 2
+          },
+          {
+            "name": "Highflow",
+            "count": 4
+          },
+          {
+            "name": "Performance",
+            "count": 3
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 56,
+        "droogdagen": 56,
+        "weken": 8,
+        "prijs": 1120,
+        "dagprijs": 20,
+        "toestellen": [
+          {
+            "name": "Ultimate",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "rij / 1 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    },
+    {
+      "id": "pleister-180-1",
+      "soort": "pleister",
+      "sqm": 180,
+      "dikte": 1,
+      "oud": {
+        "dagen": 14,
+        "prijs": 213.5,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 2
+          },
+          {
+            "name": "Highflow",
+            "count": 4
+          },
+          {
+            "name": "Performance",
+            "count": 2
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 23,
+        "droogdagen": 23,
+        "weken": 3.29,
+        "prijs": 644,
+        "dagprijs": 28,
+        "toestellen": [
+          {
+            "name": "Performance",
+            "count": 2
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "rij / 1 lagen",
+        "standaard": true
+      },
+      "waarom": ""
+    },
+    {
+      "id": "pleister-180-2",
+      "soort": "pleister",
+      "sqm": 180,
+      "dikte": 2,
+      "oud": {
+        "dagen": 21,
+        "prijs": 462,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 2
+          },
+          {
+            "name": "Highflow",
+            "count": 4
+          },
+          {
+            "name": "Performance",
+            "count": 2
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 45,
+        "droogdagen": 45,
+        "weken": 6.43,
+        "prijs": 2340,
+        "dagprijs": 52,
+        "toestellen": [
+          {
+            "name": "Performance",
+            "count": 3
+          },
+          {
+            "name": "Highflow",
+            "count": 4
+          }
+        ],
+        "maatgevend": "half / 4 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    },
+    {
+      "id": "pleister-180-3",
+      "soort": "pleister",
+      "sqm": 180,
+      "dikte": 3,
+      "oud": {
+        "dagen": 28,
+        "prijs": 870.8,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 2
+          },
+          {
+            "name": "Highflow",
+            "count": 4
+          },
+          {
+            "name": "Performance",
+            "count": 2
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 70,
+        "droogdagen": 69,
+        "weken": 10,
+        "prijs": 1960,
+        "dagprijs": 28,
+        "toestellen": [
+          {
+            "name": "Performance",
+            "count": 2
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "rij / 1 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    },
+    {
+      "id": "beide-180",
+      "soort": "beide",
+      "sqm": 180,
+      "dikte": null,
+      "oud": {
+        "dagen": 28,
+        "prijs": 870.8,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 2
+          },
+          {
+            "name": "Highflow",
+            "count": 4
+          },
+          {
+            "name": "Performance",
+            "count": 2
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 72,
+        "droogdagen": 72,
+        "weken": 10.29,
+        "prijs": 2016,
+        "dagprijs": 28,
+        "toestellen": [
+          {
+            "name": "Performance",
+            "count": 2
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "open / 1 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    },
+    {
+      "id": "chape-220-5",
+      "soort": "chape",
+      "sqm": 220,
+      "dikte": 5,
+      "oud": {
+        "dagen": 14,
+        "prijs": 308,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 2
+          },
+          {
+            "name": "Highflow",
+            "count": 4
+          },
+          {
+            "name": "Performance",
+            "count": 3
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 36,
+        "droogdagen": 36,
+        "weken": 5.14,
+        "prijs": 720,
+        "dagprijs": 20,
+        "toestellen": [
+          {
+            "name": "Ultimate",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "rij / 1 lagen",
+        "standaard": true
+      },
+      "waarom": ""
+    },
+    {
+      "id": "chape-220-6",
+      "soort": "chape",
+      "sqm": 220,
+      "dikte": 6,
+      "oud": {
+        "dagen": 21,
+        "prijs": 462,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 2
+          },
+          {
+            "name": "Highflow",
+            "count": 4
+          },
+          {
+            "name": "Performance",
+            "count": 3
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 49,
+        "droogdagen": 47,
+        "weken": 7,
+        "prijs": 980,
+        "dagprijs": 20,
+        "toestellen": [
+          {
+            "name": "Ultimate",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "rij / 1 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    },
+    {
+      "id": "chape-220-7",
+      "soort": "chape",
+      "sqm": 220,
+      "dikte": 7,
+      "oud": {
+        "dagen": 28,
+        "prijs": 870.8,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 2
+          },
+          {
+            "name": "Highflow",
+            "count": 4
+          },
+          {
+            "name": "Performance",
+            "count": 3
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 63,
+        "droogdagen": 60,
+        "weken": 9,
+        "prijs": 1260,
+        "dagprijs": 20,
+        "toestellen": [
+          {
+            "name": "Ultimate",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "rij / 1 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    },
+    {
+      "id": "pleister-220-1",
+      "soort": "pleister",
+      "sqm": 220,
+      "dikte": 1,
+      "oud": {
+        "dagen": 14,
+        "prijs": 308,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 2
+          },
+          {
+            "name": "Highflow",
+            "count": 4
+          },
+          {
+            "name": "Performance",
+            "count": 2
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 24,
+        "droogdagen": 24,
+        "weken": 3.43,
+        "prijs": 1056,
+        "dagprijs": 44,
+        "toestellen": [
+          {
+            "name": "Ultimate",
+            "count": 2
+          },
+          {
+            "name": "Highflow",
+            "count": 3
+          }
+        ],
+        "maatgevend": "half / 3 lagen",
+        "standaard": true
+      },
+      "waarom": ""
+    },
+    {
+      "id": "pleister-220-2",
+      "soort": "pleister",
+      "sqm": 220,
+      "dikte": 2,
+      "oud": {
+        "dagen": 21,
+        "prijs": 462,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 2
+          },
+          {
+            "name": "Highflow",
+            "count": 4
+          },
+          {
+            "name": "Performance",
+            "count": 2
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 49,
+        "droogdagen": 49,
+        "weken": 7,
+        "prijs": 2352,
+        "dagprijs": 48,
+        "toestellen": [
+          {
+            "name": "Ultimate",
+            "count": 2
+          },
+          {
+            "name": "Highflow",
+            "count": 4
+          }
+        ],
+        "maatgevend": "rij / 4 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    },
+    {
+      "id": "pleister-220-3",
+      "soort": "pleister",
+      "sqm": 220,
+      "dikte": 3,
+      "oud": {
+        "dagen": 28,
+        "prijs": 870.8,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 2
+          },
+          {
+            "name": "Highflow",
+            "count": 4
+          },
+          {
+            "name": "Performance",
+            "count": 2
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 78,
+        "droogdagen": 78,
+        "weken": 11.14,
+        "prijs": 3744,
+        "dagprijs": 48,
+        "toestellen": [
+          {
+            "name": "Ultimate",
+            "count": 2
+          },
+          {
+            "name": "Highflow",
+            "count": 4
+          }
+        ],
+        "maatgevend": "half / 4 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    },
+    {
+      "id": "beide-220",
+      "soort": "beide",
+      "sqm": 220,
+      "dikte": null,
+      "oud": {
+        "dagen": 28,
+        "prijs": 870.8,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 2
+          },
+          {
+            "name": "Highflow",
+            "count": 4
+          },
+          {
+            "name": "Performance",
+            "count": 3
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 106,
+        "droogdagen": 106,
+        "weken": 15.14,
+        "prijs": 2120,
+        "dagprijs": 20,
+        "toestellen": [
+          {
+            "name": "Ultimate",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "half / 1 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    },
+    {
+      "id": "chape-260-5",
+      "soort": "chape",
+      "sqm": 260,
+      "dikte": 5,
+      "oud": {
+        "dagen": 14,
+        "prijs": 435.4,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 3
+          },
+          {
+            "name": "Highflow",
+            "count": 4
+          },
+          {
+            "name": "Performance",
+            "count": 3
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 42,
+        "droogdagen": 39,
+        "weken": 6,
+        "prijs": 840,
+        "dagprijs": 20,
+        "toestellen": [
+          {
+            "name": "Ultimate",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "rij / 1 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    },
+    {
+      "id": "chape-260-6",
+      "soort": "chape",
+      "sqm": 260,
+      "dikte": 6,
+      "oud": {
+        "dagen": 21,
+        "prijs": 653.1,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 3
+          },
+          {
+            "name": "Highflow",
+            "count": 4
+          },
+          {
+            "name": "Performance",
+            "count": 3
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 51,
+        "droogdagen": 51,
+        "weken": 7.29,
+        "prijs": 1020,
+        "dagprijs": 20,
+        "toestellen": [
+          {
+            "name": "Ultimate",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "rij / 1 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    },
+    {
+      "id": "chape-260-7",
+      "soort": "chape",
+      "sqm": 260,
+      "dikte": 7,
+      "oud": {
+        "dagen": 28,
+        "prijs": 1047.2,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 3
+          },
+          {
+            "name": "Highflow",
+            "count": 4
+          },
+          {
+            "name": "Performance",
+            "count": 3
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 64,
+        "droogdagen": 64,
+        "weken": 9.14,
+        "prijs": 1280,
+        "dagprijs": 20,
+        "toestellen": [
+          {
+            "name": "Ultimate",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "rij / 1 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    },
+    {
+      "id": "pleister-260-1",
+      "soort": "pleister",
+      "sqm": 260,
+      "dikte": 1,
+      "oud": {
+        "dagen": 14,
+        "prijs": 435.4,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 2
+          },
+          {
+            "name": "Highflow",
+            "count": 4
+          },
+          {
+            "name": "Performance",
+            "count": 3
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 28,
+        "droogdagen": 27,
+        "weken": 4,
+        "prijs": 1344,
+        "dagprijs": 48,
+        "toestellen": [
+          {
+            "name": "Ultimate",
+            "count": 2
+          },
+          {
+            "name": "Highflow",
+            "count": 4
+          }
+        ],
+        "maatgevend": "rij / 4 lagen",
+        "standaard": true
+      },
+      "waarom": ""
+    },
+    {
+      "id": "pleister-260-2",
+      "soort": "pleister",
+      "sqm": 260,
+      "dikte": 2,
+      "oud": {
+        "dagen": 21,
+        "prijs": 653.1,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 2
+          },
+          {
+            "name": "Highflow",
+            "count": 4
+          },
+          {
+            "name": "Performance",
+            "count": 3
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 57,
+        "droogdagen": 57,
+        "weken": 8.14,
+        "prijs": 2736,
+        "dagprijs": 48,
+        "toestellen": [
+          {
+            "name": "Ultimate",
+            "count": 2
+          },
+          {
+            "name": "Highflow",
+            "count": 4
+          }
+        ],
+        "maatgevend": "half / 4 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    },
+    {
+      "id": "pleister-260-3",
+      "soort": "pleister",
+      "sqm": 260,
+      "dikte": 3,
+      "oud": {
+        "dagen": 28,
+        "prijs": 1047.2,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 3
+          },
+          {
+            "name": "Highflow",
+            "count": 4
+          },
+          {
+            "name": "Performance",
+            "count": 3
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 80,
+        "droogdagen": 80,
+        "weken": 11.43,
+        "prijs": 4160,
+        "dagprijs": 52,
+        "toestellen": [
+          {
+            "name": "Performance",
+            "count": 3
+          },
+          {
+            "name": "Highflow",
+            "count": 4
+          }
+        ],
+        "maatgevend": "half / 4 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    },
+    {
+      "id": "beide-260",
+      "soort": "beide",
+      "sqm": 260,
+      "dikte": null,
+      "oud": {
+        "dagen": 28,
+        "prijs": 1047.2,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 3
+          },
+          {
+            "name": "Highflow",
+            "count": 4
+          },
+          {
+            "name": "Performance",
+            "count": 3
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 78,
+        "droogdagen": 78,
+        "weken": 11.14,
+        "prijs": 3744,
+        "dagprijs": 48,
+        "toestellen": [
+          {
+            "name": "Ultimate",
+            "count": 2
+          },
+          {
+            "name": "Highflow",
+            "count": 4
+          }
+        ],
+        "maatgevend": "rij / 4 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    },
+    {
+      "id": "chape-300-5",
+      "soort": "chape",
+      "sqm": 300,
+      "dikte": 5,
+      "oud": {
+        "dagen": 14,
+        "prijs": 404.6,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 3
+          },
+          {
+            "name": "Highflow",
+            "count": 5
+          },
+          {
+            "name": "Performance",
+            "count": 3
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 35,
+        "droogdagen": 35,
+        "weken": 5,
+        "prijs": 980,
+        "dagprijs": 28,
+        "toestellen": [
+          {
+            "name": "Performance",
+            "count": 2
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "rij / 1 lagen",
+        "standaard": true
+      },
+      "waarom": ""
+    },
+    {
+      "id": "chape-300-6",
+      "soort": "chape",
+      "sqm": 300,
+      "dikte": 6,
+      "oud": {
+        "dagen": 21,
+        "prijs": 739.2,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 3
+          },
+          {
+            "name": "Highflow",
+            "count": 5
+          },
+          {
+            "name": "Performance",
+            "count": 3
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 43,
+        "droogdagen": 43,
+        "weken": 6.14,
+        "prijs": 1376,
+        "dagprijs": 32,
+        "toestellen": [
+          {
+            "name": "Performance",
+            "count": 1
+          },
+          {
+            "name": "Ultimate",
+            "count": 1
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "rij / 1 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    },
+    {
+      "id": "chape-300-7",
+      "soort": "chape",
+      "sqm": 300,
+      "dikte": 7,
+      "oud": {
+        "dagen": 28,
+        "prijs": 985.6,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 3
+          },
+          {
+            "name": "Highflow",
+            "count": 5
+          },
+          {
+            "name": "Performance",
+            "count": 3
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 59,
+        "droogdagen": 59,
+        "weken": 8.43,
+        "prijs": 1652,
+        "dagprijs": 28,
+        "toestellen": [
+          {
+            "name": "Performance",
+            "count": 2
+          },
+          {
+            "name": "Highflow",
+            "count": 1
+          }
+        ],
+        "maatgevend": "rij / 1 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    },
+    {
+      "id": "pleister-300-1",
+      "soort": "pleister",
+      "sqm": 300,
+      "dikte": 1,
+      "oud": {
+        "dagen": 14,
+        "prijs": 404.6,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 3
+          },
+          {
+            "name": "Highflow",
+            "count": 5
+          },
+          {
+            "name": "Performance",
+            "count": 3
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 29,
+        "droogdagen": 29,
+        "weken": 4.14,
+        "prijs": 1508,
+        "dagprijs": 52,
+        "toestellen": [
+          {
+            "name": "Performance",
+            "count": 3
+          },
+          {
+            "name": "Highflow",
+            "count": 4
+          }
+        ],
+        "maatgevend": "half / 4 lagen",
+        "standaard": true
+      },
+      "waarom": ""
+    },
+    {
+      "id": "pleister-300-2",
+      "soort": "pleister",
+      "sqm": 300,
+      "dikte": 2,
+      "oud": {
+        "dagen": 21,
+        "prijs": 739.2,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 3
+          },
+          {
+            "name": "Highflow",
+            "count": 5
+          },
+          {
+            "name": "Performance",
+            "count": 3
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 58,
+        "droogdagen": 58,
+        "weken": 8.29,
+        "prijs": 3016,
+        "dagprijs": 52,
+        "toestellen": [
+          {
+            "name": "Performance",
+            "count": 3
+          },
+          {
+            "name": "Highflow",
+            "count": 4
+          }
+        ],
+        "maatgevend": "half / 4 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    },
+    {
+      "id": "pleister-300-3",
+      "soort": "pleister",
+      "sqm": 300,
+      "dikte": 3,
+      "oud": {
+        "dagen": 28,
+        "prijs": 985.6,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 3
+          },
+          {
+            "name": "Highflow",
+            "count": 5
+          },
+          {
+            "name": "Performance",
+            "count": 3
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 87,
+        "droogdagen": 87,
+        "weken": 12.43,
+        "prijs": 4524,
+        "dagprijs": 52,
+        "toestellen": [
+          {
+            "name": "Performance",
+            "count": 3
+          },
+          {
+            "name": "Highflow",
+            "count": 4
+          }
+        ],
+        "maatgevend": "half / 4 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    },
+    {
+      "id": "beide-300",
+      "soort": "beide",
+      "sqm": 300,
+      "dikte": null,
+      "oud": {
+        "dagen": 28,
+        "prijs": 985.6,
+        "toestellen": [
+          {
+            "name": "Boost",
+            "count": 3
+          },
+          {
+            "name": "Highflow",
+            "count": 5
+          },
+          {
+            "name": "Performance",
+            "count": 3
+          }
+        ]
+      },
+      "nieuw": {
+        "dagen": 84,
+        "droogdagen": 84,
+        "weken": 12,
+        "prijs": 4368,
+        "dagprijs": 52,
+        "toestellen": [
+          {
+            "name": "Performance",
+            "count": 3
+          },
+          {
+            "name": "Highflow",
+            "count": 4
+          }
+        ],
+        "maatgevend": "half / 4 lagen",
+        "standaard": false
+      },
+      "waarom": ""
+    }
+  ]
+}
