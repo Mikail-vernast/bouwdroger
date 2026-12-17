@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { reportBookingEvent } from "@/lib/reportBookingEvent";
+import { isPickupDay } from "@/lib/afhalen";
 
 /**
  * Welke afhaaldatums zitten vol voor deze selectie?
@@ -101,14 +102,21 @@ export function usePickupAvailability(selection: string, days: number): PickupAv
 /**
  * De eerstvolgende datum die wél kan, vanaf `from`. Geeft `null` wanneer de
  * hele horizon vol zit — dan is er niets te suggereren en moet de bezoeker bellen.
+ *
+ * Weekenddagen tellen niet mee (17-12-2026): de agenda zet ze uit omdat het
+ * magazijn dan dicht is, en toch stelde deze functie "zo 20 dec" voor — een
+ * dag die de klant daarna niet kon aanklikken. Sinds de winkelwagen de datum
+ * zelf opschuift in plaats van een melding te tonen, zou hij er zelfs op
+ * starten.
  */
 export function firstFreeDate(from: string, blocked: string[], horizonDays: number): string | null {
-  if (!blocked.includes(from)) return from;
+  const kan = (iso: string) => !blocked.includes(iso) && isPickupDay(new Date(`${iso}T00:00:00`));
+  if (kan(from)) return from;
 
   const start = new Date(`${from}T00:00:00`);
   for (let i = 1; i <= horizonDays; i++) {
     const candidate = new Date(start.getTime() + i * 86_400_000).toISOString().slice(0, 10);
-    if (!blocked.includes(candidate)) return candidate;
+    if (kan(candidate)) return candidate;
   }
   return null;
 }

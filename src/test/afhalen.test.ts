@@ -301,8 +301,10 @@ describe("eerstvolgende vrije afhaaldatum", () => {
     expect(firstFreeDate("2026-08-20", bezet, 60)).toBe("2026-08-20");
   });
 
-  test("springt naar de eerste dag na de bezette reeks", () => {
-    expect(firstFreeDate("2026-08-12", bezet, 60)).toBe("2026-08-15");
+  /* 15 augustus 2026 is een zaterdag: het magazijn is dicht, dus de eerste dag
+     die de klant ook écht kan aanklikken is maandag de 17e. */
+  test("springt naar de eerste werkdag na de bezette reeks", () => {
+    expect(firstFreeDate("2026-08-12", bezet, 60)).toBe("2026-08-17");
   });
 
   test("geeft niets terug wanneer de hele horizon vol zit", () => {

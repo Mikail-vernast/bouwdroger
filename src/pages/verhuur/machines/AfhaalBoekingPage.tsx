@@ -447,7 +447,13 @@ const AfhaalBoekingPage = () => {
             labels={["Afhalen of leveren", "Gegevens", leveren ? "Bezorgadres" : "Afhaalmoment", "Extra's", "Betaling"]}
           />
 
-          <div className="two">
+          {/*
+            Zonder besteloverzicht (alles behalve de betaalstap) staat de kaart
+            gecentreerd onder de stappenbalk, zoals in de pakketboeking
+            (`.mgrid.zonder-sum`). Met een vaste 380px-kolom ernaast die leeg
+            bleef, hing de kaart links van een balk die wel het midden hield.
+          */}
+          <div className={`two${stap === "betaling" ? "" : " zonder-ovz"}`}>
             <div>
               {stap === "wijze" && (
                 <section className="blk">
