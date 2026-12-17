@@ -150,6 +150,70 @@ const STRAAT_HOEKEN: ReadonlySet<string> = new Set([
   "halfopen-b80-na1990-vl",
 ]);
 
+/**
+ * A sharp crop round the house (24 x 20 m at 125 px/m, against 50 px/m for the whole picture), laid over it on a
+ * large screen: with the house open the picture is enlarged two to three times, and it blurred
+ * (Brent, 17-12-2026). Same names with -hd; a fixed list, so one that is not rendered is never asked for.
+ */
+export const HD_BREED = 24;
+export const HD_HOOG = 20;
+/** The crop's centre above the picture's, along the up axis: the opened house stands there. */
+export const HD_OMHOOG = 3;
+const STRAAT_HD: ReadonlySet<string> = new Set([
+  // STRAAT_HD_LIJST
+  "appartement-b90-l1",
+  "appartement-b90-l1-na1990",
+  "appartement-b90-l2",
+  "appartement-b90-l2-na1990",
+  "halfopen-b80",
+  "halfopen-b80-al",
+  "halfopen-b80-ar",
+  "halfopen-b80-na1990",
+  "halfopen-b80-na1990-al",
+  "halfopen-b80-na1990-ar",
+  "halfopen-b80-na1990-vl",
+  "halfopen-b80-vl",
+  "open-b100",
+  "open-b100-al",
+  "open-b100-ar",
+  "open-b100-na1990",
+  "open-b100-na1990-al",
+  "open-b100-na1990-ar",
+  "open-b100-na1990-vl",
+  "open-b100-vl",
+  "rijwoning-b75",
+  "rijwoning-b75-al",
+  "rijwoning-b75-ar",
+  "rijwoning-b75-na1990",
+  "rijwoning-b75-na1990-al",
+  "rijwoning-b75-na1990-ar",
+  "rijwoning-b75-na1990-snede1",
+  "rijwoning-b75-na1990-snede1-al",
+  "rijwoning-b75-na1990-snede1-ar",
+  "rijwoning-b75-na1990-snede1-vl",
+  "rijwoning-b75-na1990-snede2",
+  "rijwoning-b75-na1990-snede2-al",
+  "rijwoning-b75-na1990-snede2-ar",
+  "rijwoning-b75-na1990-snede2-vl",
+  "rijwoning-b75-na1990-vl",
+  "rijwoning-b75-snede1",
+  "rijwoning-b75-snede1-al",
+  "rijwoning-b75-snede1-ar",
+  "rijwoning-b75-snede1-vl",
+  "rijwoning-b75-snede2",
+  "rijwoning-b75-snede2-al",
+  "rijwoning-b75-snede2-ar",
+  "rijwoning-b75-snede2-vl",
+  "rijwoning-b75-vl",
+]);
+
+/** The sharp crop [back, front] for a street, or null when there is none. */
+export function straatHd(woning: StraatWoning, breedte: number, lagen = 1, periode: Periode = "1950-1990", doorsnede = 0, hoek?: Hoek): [string, string] | null {
+  const [achter] = straatBeelden(woning, breedte, "groot", lagen, periode, doorsnede, hoek);
+  const naam = achter.slice(achter.lastIndexOf("/") + 1).replace("-achter.avif", "");
+  return STRAAT_HD.has(naam) ? [`/simulator/straat/${naam}-hd-achter.avif`, `/simulator/straat/${naam}-hd-voor.avif`] : null;
+}
+
 /** A corner as a key, for comparing two of them: front right when there is none. */
 export const hoekSleutel = (h: Hoek | undefined) => `${h?.kant ?? "voor"}-${h?.zij ?? "rechts"}`;
 
@@ -261,4 +325,24 @@ export function voorlaad(urls: readonly string[], als: "image" | "fetch" = "fetc
     l.setAttribute("fetchpriority", "low");
     document.head.appendChild(l);
   }
+}
+
+/** Size of the street picture in metres. Must match SCHAAL and RESX/RESY in straat.py. */
+export const STRAAT_BREED = 56;
+export const STRAAT_HOOG = (STRAAT_BREED * 2500) / 3500;
+/** The picture is centred this far in front of the middle of the house. */
+export const STRAAT_VOOR = 3;
+
+/**
+ * Keeps the view inside the street picture from top to bottom. In a tall, narrow panel the frame
+ * round the house was higher than the picture, and a strip of bare paper showed above the street
+ * (Brent, 17-12-2026). It moves the centre first and zooms in only when the view is taller than
+ * the picture. `midden` is the picture's centre on the same axis as `cy`; `hoogte` is in pixels.
+ */
+export function binnenStraat(cy: number, zoom: number, hoogte: number, midden: number): { cy: number; zoom: number } {
+  // A hair inside the edge, so rounding never shows a line of paper.
+  const halfBeeld = STRAAT_HOOG / 2 - 0.1;
+  const z = Math.max(zoom, hoogte / (2 * halfBeeld));
+  const speling = Math.max(0, halfBeeld - hoogte / (2 * z));
+  return { cy: Math.min(midden + speling, Math.max(midden - speling, cy)), zoom: z };
 }

@@ -36,6 +36,15 @@ export interface IsoHouseProps {
   woning: Woning;
   /** Facade width in metres (a step from BREEDTES); without it the type's default. */
   breedte?: number;
+  /**
+   * The width this type usually has here, when an area slider changes `breedte`: the street pictures
+   * are made for this one, every other width stands in the live street (straatLive.tsx).
+   */
+  basisBreedte?: number;
+  /** Widths the slider can reach from here: their live streets are fetched ahead. */
+  breedteVooraf?: readonly number[];
+  /** Storeys of the apartment block around the unit (1 or 2, default 1): as many as the unit, or it sticks out above its neighbours. */
+  straatLagen?: number;
   /** Building period: roof pitch, facade, joinery, front windows and the street (periode.ts). */
   periode?: Periode;
   /**
@@ -64,6 +73,8 @@ export interface IsoHouseProps {
   materiaal?: Materiaal;
   /** Small variant for the choice cards: no labels, no animation. */
   mini?: boolean;
+  /** The room names over the plan (KEUKEN, WASPLAATS). Off in the damp simulator (Brent, 15-12-2026). */
+  kamerLabels?: boolean;
   /** Length of one drying cycle in seconds, for the damp haze. */
   cyclus?: number;
   /** Which segment of the drying film this floor plays (placing or drying, and how far). */
@@ -73,6 +84,8 @@ export interface IsoHouseProps {
   className?: string;
   /** The corner the camera looks from; left out = the front right, as in the drying simulator. */
   hoek?: Hoek;
+  /** How far a finger has turned the house off `hoek` (radians), read per frame; pass `altijd` while it does. */
+  sleep?: { readonly current: number };
   /** Keep drawing every frame (a film on top of the house); otherwise only on change. */
   altijd?: boolean;
   /** Extra 3D on top of the house, in the house's own coordinates (HuisContext tells where things are). */

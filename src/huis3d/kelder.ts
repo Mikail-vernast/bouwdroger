@@ -1,6 +1,6 @@
 import { H, T } from "./maten";
 import type { Hoek } from "./types";
-import type { Kamer, Raam, Trap, Vak } from "./woning";
+import type { Kamer, Opening, Raam, Trap, Vak } from "./woning";
 
 /*
   The cellar under the house: one room over the whole footprint, a storey below the ground
@@ -15,6 +15,44 @@ export const KELDER = -1;
 /** The cellar as a room: the whole footprint, inside the outer walls. */
 export function kelderKamer(w: number, l: number): Kamer {
   return { id: "kelder", naam: "Kelder", verdieping: KELDER, x: 0, z: 0, w, l };
+}
+
+/** The smallest cellar that is still drawn: room for the stair and the window beside it, and per row of rooms. */
+const MIN_W = 4.8, MIN_L = 2.8, MIN_L_TWEE = 4.8;
+
+export interface KelderPlan { w: number; l: number; kamers: Kamer[]; openingen: Opening[] }
+
+/**
+ * A cellar under part of the house: `deel` (0..1) of its floor area, in 1 to 3 rooms. It keeps the
+ * house's back left corner, where the stair comes up, and grows towards the street and the right.
+ * Two rooms lie one behind the other, the third splits the front one; each opens onto the back
+ * room, the one with the stair.
+ */
+export function kelderPlan(w: number, l: number, deel: number, aantal: 1 | 2 | 3): KelderPlan {
+  const klem = (x: number, a: number, b: number) => Math.min(b, Math.max(Math.min(a, b), x));
+  const opp = w * l * klem(deel, 0, 1);
+  const minL = aantal === 1 ? MIN_L : MIN_L_TWEE;
+  // The house's own proportions, and where one side meets its limit the other takes the rest.
+  let kl = klem(l * Math.sqrt(opp / (w * l)), minL, l);
+  const kw = klem(opp / kl, MIN_W, w);
+  kl = klem(opp / kw, minL, l);
+  const kamer = (id: string, x: number, z: number, b: number, d: number): Kamer => ({ id, naam: "Kelder", verdieping: KELDER, x, z, w: b, l: d });
+  if (aantal === 1) return { w: kw, l: kl, kamers: [kamer("kelder", 0, 0, kw, kl)], openingen: [] };
+  const z = kl * 0.5;
+  const gat = (mid: number): Opening => ({ verdieping: KELDER, as: "x", vast: z, van: mid - 0.45, tot: mid + 0.45, soort: "open", kant: 1 });
+  if (aantal === 2) return { w: kw, l: kl, kamers: [kamer("kelder", 0, 0, kw, z), kamer("kelder-2", 0, z, kw, kl - z)], openingen: [gat(kw * 0.62)] };
+  const x = kw / 2;
+  return {
+    w: kw, l: kl,
+    kamers: [kamer("kelder", 0, 0, kw, z), kamer("kelder-2", 0, z, x, kl - z), kamer("kelder-3", x, z, kw - x, kl - z)],
+    openingen: [gat(x * 0.6), gat(x + x * 0.4)],
+  };
+}
+
+/** The footprint the cellar's rooms cover; the whole house when there are none. */
+export function kelderMaat(kamers: readonly Kamer[], w: number, l: number): { w: number; l: number } {
+  const k = kamers.filter((x) => x.verdieping === KELDER);
+  return k.length ? { w: Math.max(...k.map((x) => x.x + x.w)), l: Math.max(...k.map((x) => x.z + x.l)) } : { w, l };
 }
 
 /** Run of the cellar stair along its length, when the house has no stair to put it under. */
