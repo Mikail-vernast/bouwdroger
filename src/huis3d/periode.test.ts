@@ -57,7 +57,7 @@ describe("building period of the drawn house", () => {
     expect(straatPeriodeVan("halfopen", "voor1950")).toBe("voor1950");
   });
 
-  it("takes a corner's own street only when it is in STRAAT_HOEKEN, and never for the cut street", () => {
+  it("takes a corner's own street only when it is in STRAAT_HOEKEN, also for the cut street", () => {
     const vl = { kant: "voor", zij: "links" } as const, ar = { kant: "achter", zij: "rechts" } as const;
     expect(straatBeelden("halfopen", 8, "klein", 1, "na1990", 0, vl)[0]).toBe("/simulator/straat/halfopen-b80-na1990-vl-achter-klein.avif");
     expect(straatHoekEcht("halfopen", 8, "na1990", vl)).toBe(true);
@@ -65,6 +65,6 @@ describe("building period of the drawn house", () => {
     expect(straatBeelden("halfopen", 8.5, "mini", 1, "na1990", 0, vl)[0]).toBe("/simulator/straat/halfopen-b85-na1990-achter-mini.webp");
     expect(straatHoekEcht("halfopen", 8.5, "na1990", vl)).toBe(false);
     expect(straatHoekEcht("appartement", 9, "1950-1990", ar)).toBe(false);
-    expect(straatBeelden("halfopen", 8, "klein", 1, "na1990", 1, vl)[1]).toBe("/simulator/straat/halfopen-b80-na1990-snede1-voor-klein.avif");
+    expect(straatBeelden("halfopen", 8, "klein", 1, "na1990", 1, vl)[1]).toBe("/simulator/straat/halfopen-b80-na1990-snede1-vl-voor-klein.avif");
   });
 });

@@ -20,7 +20,6 @@ import {
   type Texture,
   TextureLoader,
   Vector3,
-  MathUtils,
   Color,
 } from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
@@ -36,14 +35,15 @@ import type { Vak } from "../woning";
 import { Druppels3D, FilmStart, FilmWacht, Luchtstroom3D, Toestel3D, ToestelVangnet, type Geplaatst } from "./onderdelen";
 import { GEEN_PLAN, aankomst, aanVoortgang, droogStand, type Film } from "../film";
 import { FH, H, HC, SLAB, T, TI, VENSTER_OP, dakVoet, muurHoogte, nokHoogte, zolderHoogte } from "../maten";
-import { KELDER, kelderGaten, kelderKamer } from "../kelder";
+import { KELDER, kelderGaten, kelderKamer, kelderMaat } from "../kelder";
 import Kelder3D from "./Kelder3D";
 import { bouwOmgeving } from "./omgeving";
 import { PERIODE_STIJL, periodeVan, type Periode } from "../periode";
 import { useReducedMotion } from "../useReducedMotion";
 import { useTaal } from "../taal";
-import { TEXTUUR, budget3D, heeftStraat, hoekSleutel, meld, naRust, straatBeelden, straatMaat, straatPeriodeVan, voorlaad, warm, type StraatWoning, GRAS_TEXTUUR } from "./bestanden";
+import { STRAAT_VOOR, TEXTUUR, binnenStraat, budget3D, heeftStraat, hoekSleutel, straatHoekEcht, meld, naRust, straatBeelden, straatMaat, straatPeriodeVan, voorlaad, warm, type StraatWoning, GRAS_TEXTUUR } from "./bestanden";
 import Straat3D, { StraatVangnet } from "./straat";
+import StraatLive, { liveNaam, warmLive } from "./straatLive";
 
 /*
   De droogsimulator-woning in echte 3D.
@@ -79,6 +79,8 @@ const STARTBEELD_RUIM = typeof window === "undefined" ? 1 : Math.min(3, Math.max
  * showed the live street (omgeving.ts), which looks much plainer.
  */
 const STRAAT_DRAAI = Math.PI / 12;
+/** The same with the live 3D street standing ready: it looks like the picture, so the swap is quick and nothing has time to slip. */
+const STRAAT_DRAAI_LIVE = Math.PI / 26;
 
 /**
  * Hoe lang de 3D, zodra er een straat staat (de kleine), nog op de scherpe wacht voor ze zich
@@ -94,6 +96,24 @@ const STRAAT_WACHT_MAX = 4000;
 const REV = 0.09; // hoe diep het schrijnwerk in de muur staat
 const OV = 0.35; // dakoversteek
 const DUUR = 900; // ms, zoals de SVG
+/** A quarter turn of the camera to the next corner (ms). */
+const DRAAI_DUUR = 1900;
+/** Opening the house, and from storey to storey, camera included (ms): soft at both ends, so longer than DUUR. */
+const OPEN_DUUR = 1250;
+/** How far the camera steps back halfway a turn (share of the frame): the corners swing past without touching the edge. */
+const DRAAI_AFSTAND = 0.07;
+
+/**
+ * One step of a critically damped spring (Unity's SmoothDamp) from `x` to `doel`: it leaves at rest,
+ * arrives at rest, and a new target halfway bends the movement instead of restarting it. `s[i]`
+ * keeps its speed.
+ */
+function veer(x: number, doel: number, s: number[], i: number, tijd: number, dt: number): number {
+  const om = 2 / tijd, k = om * dt, demp = 1 / (1 + k + 0.48 * k * k + 0.235 * k * k * k);
+  const af = x - doel, t = (s[i] + om * af) * dt;
+  s[i] = (s[i] - om * t) * demp;
+  return doel + (af + t) * demp;
+}
 /** Blend of the street, and of the house's colours, when the type or the period changes (ms). */
 const STRAAT_WISSEL = 450;
 
@@ -226,10 +246,10 @@ function herstart(tw: Tween, direct: boolean) {
   tw.naar = 1;
   tw.start = -1;
 }
-function stap(tw: Tween, duur = DUUR) {
+function stap(tw: Tween, duur = DUUR, zacht = false) {
   if (tw.start < 0) tw.start = performance.now();
   const k = Math.min(1, (performance.now() - tw.start) / duur);
-  const e = 1 - Math.pow(1 - k, 3);
+  const e = zacht ? k * k * k * (10 - 15 * k + 6 * k * k) : 1 - Math.pow(1 - k, 3);
   tw.nu = tw.van + (tw.naar - tw.van) * e;
   return tw.nu;
 }
@@ -379,6 +399,12 @@ function bouw(p: Woningplan) {
     gevels(b, v, yb + SLAB);
   };
 
+  /** The corner square at the end of a far facade where the near, cut facade meets it, along the facade. */
+  const nabijEinde = (g: Gevel): [number, number] => {
+    if (g === "voor" || g === "achter") return hoek.zij === "rechts" ? [w, w + T] : [-T, 0];
+    return hoek.kant === "voor" ? [l, l + T] : [-T, 0];
+  };
+
   /* ── de opengewerkte, actieve bouwlaag ── */
   const actieveLaag = (v: number) => {
     const yb = v * FH, yf = yb + SLAB;
@@ -401,6 +427,23 @@ function bouw(p: Woningplan) {
     // from inside: per room one window in the middle of its stretch of wall.
     for (const g of ver) {
       const gaten = gevelGaten(g, v, yf);
+      // Its end at the cut-open near wall. That corner can belong to the near wall (gevelSpan), and
+      // above the cut the far wall then stopped 24 cm short: a strip of brick on its end, beside a
+      // neighbour whose wall runs on (Brent, 17-12-2026). It runs to the outside, plastered inside.
+      const [e0, e1] = nabijEinde(g);
+      if (mh > sh) {
+        const [s0, s1] = gevelSpan(g, w, l);
+        if (e0 < s0 - 1e-6 || e1 > s1 + 1e-6) gblok(B.vast, "baksteen", g, e0, e1, -T, 0, yf + sh, yf + mh, { boven: "snede" });
+        gblok(B.vast, "pleister", g, e0, e1, -T - 0.002, -T, yf + sh, yf + mh);
+        // Against a neighbour that end is inside the shared wall: plaster, or slivers of brick showed
+        // along the joint with the neighbour's wall in the street picture.
+        if ((g === "voor" || g === "achter") && (e0 < 0 ? buren >= 1 : buren === 2)) {
+          const x = e0 < 0 ? e0 - 0.002 : e1;
+          // Below the cut the two walls' heads meet: dark, as the cut itself.
+          gblok(B.vast, "snede", g, x, x + 0.002, -T, 0, yf, yf + sh + 0.12);
+          gblok(B.vast, "pleister", g, x, x + 0.002, -T, 0, yf + sh + 0.12, yf + mh);
+        }
+      }
       // Appartement: de voordeur in de linkerwand, naar de overloop van de trappenhal.
       const zijDeur = g === "links" ? laagOpeningen.find((o) => o.soort === "voordeur" && o.as === "z" && Math.abs(o.vast) < 1e-6) : undefined;
       const deurGat = zijDeur ? { a0: zijDeur.van, a1: zijDeur.tot, b0: yf, b1: yf + 2.15, kalf: 0, stijl: false } : undefined;
@@ -447,6 +490,10 @@ function bouw(p: Woningplan) {
       // De snede bovenop het onderste deel: donker, zoals op een bouwplan. Waar een
       // opening door de snijhoogte loopt, is er geen muur om door te snijden.
       const doorSnede = gaten.filter((gt) => gt.b0 < yf + sh && gt.b1 > yf + sh).map((gt) => ({ a0: gt.a0, a1: gt.a1, b0: 0, b1: 1 }));
+      // In the corner with a far wall that wall stands on (nabijEinde): its cut stuck out there as a point.
+      if (mh > sh) doorSnede.push(g === "voor" || g === "achter"
+        ? (hoek.zij === "rechts" ? { a0: -T, a1: 0, b0: 0, b1: 1 } : { a0: w, a1: w + T, b0: 0, b1: 1 })
+        : (hoek.kant === "voor" ? { a0: -T, a1: 0, b0: 0, b1: 1 } : { a0: l, a1: l + T, b0: 0, b1: 1 }));
       for (const r of muurMinGaten(a0, a1, 0, 1, doorSnede)) gblok(B.vast, "snede", g, r.a0, r.a1, -T, 0, yf + sh - 0.004, yf + sh);
       // Voordeur, trede en dorpel: onder de snede, dus vast; de trede op de vaste laag.
       for (const gt of gaten.filter((x) => x.soort === "deur")) deur(B.gevel, B.vast, g, gt);
@@ -771,10 +818,11 @@ function kader(w: number, l: number, y0: number, y1: number, pad: number, voor =
  * in world space, so it stays on its spot while the camera turns. Returns whether it moves.
  */
 function volgFocus(f: Focus, bp: Brandpunt | null, k: Kader, assen: Assen, dt: number): boolean {
-  const d = Math.min(dt, 0.1);
+  // At most one 30 fps frame: a long frame (a rebuilt house) slows the move for a moment, it never jumps.
+  const d = Math.min(dt, 1 / 30);
   if (!bp || bp.pts.length === 0) {
-    f.t = MathUtils.damp(f.t, 0, FOCUS_SNELHEID, d);
-    if (f.t < 0.002) f.t = 0;
+    f.t = veer(f.t, 0, f.v, 0, FOCUS_TIJD, d);
+    if (f.t < 0.001 && Math.abs(f.v[0]) < 0.01) { f.t = 0; f.v.fill(0); }
     return f.t > 0;
   }
   let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
@@ -792,13 +840,13 @@ function volgFocus(f: Focus, bp: Brandpunt | null, k: Kader, assen: Assen, dt: n
   }
   // From the whole storey, start the spring on the spot itself: only the zoom moves, not a pan from elsewhere.
   if (f.t === 0) { f.c.copy(mid); f.ex = ex; f.ey = ey; }
-  f.c.set(MathUtils.damp(f.c.x, mid.x, FOCUS_SNELHEID, d), MathUtils.damp(f.c.y, mid.y, FOCUS_SNELHEID, d), MathUtils.damp(f.c.z, mid.z, FOCUS_SNELHEID, d));
-  f.ex = MathUtils.damp(f.ex, ex, FOCUS_SNELHEID, d);
-  f.ey = MathUtils.damp(f.ey, ey, FOCUS_SNELHEID, d);
-  f.t = MathUtils.damp(f.t, 1, FOCUS_SNELHEID, d);
-  if (f.t > 0.998) f.t = 1;
+  f.c.set(veer(f.c.x, mid.x, f.v, 1, FOCUS_TIJD, d), veer(f.c.y, mid.y, f.v, 2, FOCUS_TIJD, d), veer(f.c.z, mid.z, f.v, 3, FOCUS_TIJD, d));
+  f.ex = veer(f.ex, ex, f.v, 4, FOCUS_TIJD, d);
+  f.ey = veer(f.ey, ey, f.v, 5, FOCUS_TIJD, d);
+  f.t = veer(f.t, 1, f.v, 0, FOCUS_TIJD, d);
+  if (f.t > 0.999 && Math.abs(f.v[0]) < 0.01) { f.t = 1; f.v[0] = 0; }
   const rust = f.c.distanceTo(mid) < 0.003 && Math.abs(f.ex - ex) < 0.003 && Math.abs(f.ey - ey) < 0.003 && f.t === 1;
-  if (rust) { f.c.copy(mid); f.ex = ex; f.ey = ey; }
+  if (rust) { f.c.copy(mid); f.ex = ex; f.ey = ey; f.v.fill(0); }
   return !rust;
 }
 
@@ -808,7 +856,7 @@ function mengFocus(k: Kader, f: Focus, assen: Assen): Kader {
   const ex = Math.min(k.ex, f.ex), ey = Math.min(k.ey, f.ey);
   const klem = (x: number, m: number, e: number, h: number) => Math.min(m + e - h, Math.max(m - e + h, x));
   const cx = klem(f.c.dot(assen.rechts), k.cx, k.ex, ex), cy = klem(f.c.dot(assen.op), k.cy, k.ey, ey);
-  const t = f.t * f.t * (3 - 2 * f.t);
+  const t = Math.min(1, Math.max(0, f.t));
   return { cx: k.cx + (cx - k.cx) * t, cy: k.cy + (cy - k.cy) * t, ex: k.ex + (ex - k.ex) * t, ey: k.ey + (ey - k.ey) * t };
 }
 
@@ -847,8 +895,9 @@ export const HuisContext = createContext<HuisInfo | null>(null);
 export interface Brandpunt { pts: Vector3[]; schaal: number; passend?: boolean }
 
 /** The camera's spring towards a spot: its world centre and half sizes, and how far in (0..1). */
-interface Focus { t: number; c: Vector3; ex: number; ey: number }
-const FOCUS_SNELHEID = 3.2;
+interface Focus { t: number; c: Vector3; ex: number; ey: number; /** Speeds of t, c.x, c.y, c.z, ex, ey. */ v: number[] }
+/** The spring's time (s): about 1,3 s from storey to spot. */
+const FOCUS_TIJD = 0.42;
 export function useHuis(): HuisInfo {
   const h = useContext(HuisContext);
   if (!h) throw new Error("useHuis: only inside the 3D house");
@@ -858,20 +907,30 @@ export function useHuis(): HuisInfo {
 interface SceneProps extends IsoHouseProps {
   anim: MutableRefObject<Anim>; labels: MutableRefObject<(HTMLDivElement | null)[]>; reduced: boolean; onKlaar?: () => void;
   /** Het gekozen type en zijn breedte: de straat volgt die meteen, de woning pas na onStraat (zie useTypeNaStraat). */
-  straatWoning?: Woning; straatBreedte?: number; onStraat?: (woning: string, periode: Periode) => void;
+  straatWoning?: Woning; straatBreedte?: number; /** basisBreedte of the chosen type. */ straatBasis?: number; onStraat?: (woning: string, periode: Periode) => void;
   /** The chosen period: like the type, the street follows it at once and the house after onStraat. */
   straatPeriodeKeuze?: Periode;
 }
 
+const LEEG: never[] = [];
+/** The same array as last time while its items are the same: a filter makes a new one every render. */
+function useZelfde<A>(nu: A[]): A[] {
+  const vorig = useRef(nu);
+  if (nu !== vorig.current && (nu.length !== vorig.current.length || nu.some((x, i) => x !== vorig.current[i]))) vorig.current = nu;
+  return vorig.current;
+}
+
 function Scene(props: SceneProps) {
-  const { woning, verdiepingen, dak, kamers, openingen = [], trappen = [], ramen = [], open, actief, plaatsingen = [], werkend = false, filmPlan = GEEN_PLAN, filmRonde = 0, anim, labels, reduced, children } = props;
+  const { woning, verdiepingen, dak, kamers: alleKamers, openingen: alleOpeningen = LEEG, trappen = LEEG, ramen: alleRamen = LEEG, open, actief, plaatsingen = [], werkend = false, filmPlan = GEEN_PLAN, filmRonde = 0, anim, labels, reduced, children } = props;
   // The corner the camera turns to, and the one the walls are built for: the house is
   // rebuilt for the new corner halfway through the turn, never before it, or a full wall
   // would flash up in front of the camera (damp simulator, camera rule 3).
   const doelHoek = props.hoek ?? VOOR_RECHTS;
   const doelSleutel = `${doelHoek.kant}-${doelHoek.zij}`;
   const [hoek, setHoek] = useState<Hoek>(doelHoek);
-  const draai = useRef({ az: hoekAz(doelHoek), van: hoekAz(doelHoek), naar: hoekAz(doelHoek), start: 0, doel: doelHoek, gewisseld: true });
+  const draai = useRef({ az: hoekAz(doelHoek), van: hoekAz(doelHoek), naar: hoekAz(doelHoek), t: 1, duur: DRAAI_DUUR, doel: doelHoek, gewisseld: true,
+    /** Speed now and at the start of this turn (rad/s); the finger's own turn on top, with its speed; the total. */
+    v: 0, v0: 0, sleep: 0, sv: [0], tot: hoekAz(doelHoek) });
   const assen = useMemo(() => nieuweAssen(hoekAz(doelHoek)), []); // eslint-disable-line react-hooks/exhaustive-deps
   const straatHoek = useRef(1);
   /** How far the camera has turned off the corner of the street picture (radians), and which corner's picture is in. */
@@ -882,6 +941,14 @@ function Scene(props: SceneProps) {
   const materiaal = props.materiaal ?? STANDAARD_MATERIAAL;
   const { l, buren } = WONING[woning];
   const w = props.breedte ?? WONING[woning].w;
+  // The cellar apart from the house: another cellar size (the area slider) must not rebuild the house.
+  const inHuis = (x: { verdieping: number }) => x.verdieping !== KELDER;
+  const inKelder = (x: { verdieping: number }) => x.verdieping === KELDER;
+  const huisKamers = useZelfde(alleKamers.filter(inHuis)), kelderKamers = useZelfde(alleKamers.filter(inKelder));
+  const openingen = useZelfde(alleOpeningen.filter(inHuis)), kelderOpeningen = useZelfde(alleOpeningen.filter(inKelder));
+  const ramen = useZelfde(alleRamen.filter(inHuis));
+  const kamers = useMemo(() => [...huisKamers, ...kelderKamers], [huisKamers, kelderKamers]);
+  const kelder = useMemo(() => kelderMaat(kelderKamers, w, l), [kelderKamers, w, l]);
   const lagen = Math.max(1, verdiepingen);
   const act = Math.max(props.kelder ? KELDER : 0, Math.min(actief, lagen - 1));
   const yfAct = act * FH + SLAB;
@@ -1041,11 +1108,11 @@ function Scene(props: SceneProps) {
   }, [gl, scene]);
 
   const geo = useMemo(() => {
-    const B = bouw({ woning, w, lagen, act, dak, kamers, openingen, trappen, ramen, hoek, periode });
+    const B = bouw({ woning, w, lagen, act, dak, kamers: huisKamers, openingen, trappen, ramen, hoek, periode });
     return {
       vast: B.vast.bouw(), boven: B.boven.bouw(), dak: B.dak.bouw(), gevel: B.gevel.bouw(), binnen: B.binnen.bouw(), bladen: B.bladen.bouw(),
     };
-  }, [woning, w, lagen, act, dak, kamers, openingen, trappen, ramen, hoek, periode]);
+  }, [woning, w, lagen, act, dak, huisKamers, openingen, trappen, ramen, hoek, periode]);
   useEffect(() => () => {
     for (const m of Object.values(geo)) for (const g of m.values()) g.dispose();
   }, [geo]);
@@ -1058,7 +1125,7 @@ function Scene(props: SceneProps) {
   }, [omgeving]);
   const omgevingRef = useRef<Group>(null);
   // The opened cellar's pit in the street's ground (straat.tsx: gaten).
-  const gaten = useMemo(() => (props.kelder && act === KELDER ? kelderGaten(trappen, w, l, hoek) : null), [props.kelder, act, trappen, w, l, hoek]);
+  const gaten = useMemo(() => (props.kelder && act === KELDER ? kelderGaten(trappen, kelder.w, kelder.l, hoek) : null), [props.kelder, act, trappen, kelder, hoek]);
   // Only a house that turns (the damp simulator passes `hoek`) ever shows the live street: its
   // grass loads in the background, never in the drying simulator, which looks from one corner.
   const draaitOoit = props.hoek !== undefined;
@@ -1079,6 +1146,15 @@ function Scene(props: SceneProps) {
   }, [draaitOoit, omgeving, sets, tekenOmgeving]);
   /** How much of the street picture stands (0 while turning or loading): the live street fills the rest. */
   const straatVol = useRef(0);
+  /** How much real ground there is, the picture's or the live street's: the cellar's plain grass fills the rest. */
+  const grondVol = useRef(0);
+  const zonAz = useRef(NaN);
+  const liveKlaar = useRef(false);
+  const zetLiveKlaar = useCallback((k: boolean) => { liveKlaar.current = k; }, []);
+  const liveTik = useRef<(() => void) | null>(null);
+  const liveZicht = useRef(0);
+  /** The picture's two layers while the live street takes over: the back one stays under it until it stands, or the page would shine through both. */
+  const beeldVoor = useRef(1), beeldAchter = useRef(1);
 
   // Vaste inrichting van de actieve laag (keuken, badkamer, toilet, wasplaats).
   const inrichting = useMemo(() => {
@@ -1124,6 +1200,12 @@ function Scene(props: SceneProps) {
     d.shadow.normalBias = 0.02;
     return d;
   }, []);
+  const zetZon = useCallback((az: number) => {
+    const rot = az - Math.PI / 4, cr = Math.cos(rot), sn = Math.sin(rot);
+    zon.position.set(w / 2 + 11 * cr + 6 * sn, 24, l / 2 - 11 * sn + 6 * cr);
+    zon.target.position.set(w / 2, 0, l / 2);
+    zon.target.updateMatrixWorld();
+  }, [zon, w, l]);
   useLayoutEffect(() => {
     const r = Math.max(w, l) + 9;
     const c = zon.shadow.camera;
@@ -1131,22 +1213,26 @@ function Scene(props: SceneProps) {
     c.updateProjectionMatrix();
     // Zon rechtsvoor en hoog: de binnenmuren die je in een opengewerkte laag ziet
     // (achter en links) staan in het licht, en de slagschaduw valt achter de woning.
-    // Rotated with the corner, so the far walls are always the lit ones.
-    const rot = hoekAz(hoek) - Math.PI / 4, cr = Math.cos(rot), sn = Math.sin(rot);
-    zon.position.set(w / 2 + 11 * cr + 6 * sn, 24, l / 2 - 11 * sn + 6 * cr);
-    zon.target.position.set(w / 2, 0, l / 2);
-    zon.target.updateMatrixWorld();
-  }, [zon, w, l, hoek]);
+    // It turns with the camera (the frame loop), so the far walls are always the lit ones: set
+    // per corner, the light and every shadow jumped a quarter halfway through the turn.
+    zetZon(draai.current.tot);
+  }, [zon, w, l, zetZon]);
 
   useEffect(() => {
     const d = draai.current;
+    // From where the finger left the house, at the speed it left it.
+    d.az += d.sleep;
+    d.v += d.sv[0];
+    d.sleep = d.sv[0] = 0;
     const naar = naarAz(d.az, hoekAz(doelHoek));
     if (reduced) {
-      Object.assign(d, { az: naar, van: naar, naar, start: 0, doel: doelHoek, gewisseld: true });
+      Object.assign(d, { az: naar, van: naar, naar, t: 1, doel: doelHoek, gewisseld: true });
       setHoek(doelHoek);
       return;
     }
-    Object.assign(d, { van: d.az, naar, start: -1, doel: doelHoek, gewisseld: false });
+    // A longer way round takes longer, but less than in proportion: half a turn at a quarter's pace drags.
+    const duur = DRAAI_DUUR * Math.sqrt(Math.max(0.5, Math.abs(naar - d.az) / (Math.PI / 2)));
+    Object.assign(d, { van: d.az, naar, t: 0, duur, doel: doelHoek, gewisseld: false, v0: d.v });
   }, [doelSleutel, reduced]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Animatiedoelen.
@@ -1232,13 +1318,23 @@ function Scene(props: SceneProps) {
     return () => window.clearTimeout(t);
   }, [sWoning, gekozenW, rustW, reduced]);
   const sL = WONING[sWoning].l;
-  const straatLagen = 1;
+  const straatLagen = props.straatLagen ?? 1;
+  // A width without sharp pictures stands in the live street, at rest too: the picture layer then
+  // keeps the type's usual width, unseen (`zonderFoto`, the frame loop).
+  const straatBasis = props.straatBasis;
+  const fotoW = straatBasis !== undefined && sW !== straatBasis && heeftStraat(sWoning) && liveNaam(sWoning, sW, straatLagen, periodeVan(props.straatPeriodeKeuze ?? periode)) ? straatBasis : sW;
+  // The street in real 3D for while the camera turns (straatLive.tsx); null where it was never exported.
+  const liveW = sWoning === woning ? sW : w;
+  const live = draaitOoit && heeftStraat(woning) ? liveNaam(woning, liveW, straatLagen, periode) : null;
+  const liveSnede = open && woning === "rijwoning" ? (act <= 0 ? 1 : act === 1 && act < lagen ? 2 : 0) : 0;
+  /** How wide the house stands right now, for the live street beside it. */
+  const breedNu = useRef(w);
   // Another period has its own street (neighbours of that time): it cross-fades like another width.
   // An apartment has a brick block and a modern one (na1990); before 1950 it keeps the brick one.
   const straatPeriode: Periode = straatPeriodeVan(sWoning, periodeVan(props.straatPeriodeKeuze ?? periode));
-  const straatSleutel = `${sWoning}-${sW}-${straatLagen}-${straatPeriode}`;
+  const straatSleutel = `${sWoning}-${fotoW}-${straatLagen}-${straatPeriode}`;
   const [straten, setStraten] = useState<StraatLaag[]>(() =>
-    heeftStraat(sWoning) ? [{ sleutel: straatSleutel, woning: sWoning, w: sW, l: sL, lagen: straatLagen, periode: straatPeriode, zicht: { current: 1 }, weg: -1, geladen: false }] : [],
+    heeftStraat(sWoning) ? [{ sleutel: straatSleutel, woning: sWoning, w: fotoW, l: sL, lagen: straatLagen, periode: straatPeriode, zicht: { current: 1 }, weg: -1, geladen: false }] : [],
   );
   useEffect(() => {
     setStraten((oud) => {
@@ -1257,7 +1353,7 @@ function Scene(props: SceneProps) {
         return [...rest, { ...terug, weg: -1 }];
       }
       if (terug) terug.zicht.current = 1;
-      const nieuw: StraatLaag = terug ? { ...terug, weg: -1 } : { sleutel: straatSleutel, woning: sWoning, w: sW, l: sL, lagen: straatLagen, periode: straatPeriode, zicht: { current: 1 }, weg: -1, geladen: false };
+      const nieuw: StraatLaag = terug ? { ...terug, weg: -1 } : { sleutel: straatSleutel, woning: sWoning, w: fotoW, l: sL, lagen: straatLagen, periode: straatPeriode, zicht: { current: 1 }, weg: -1, geladen: false };
       if (reduced || oud.some((s) => s.lagen !== straatLagen)) return [nieuw];
       // Blijven staan: wat al aan het wegvloeien is, en het laatste beeld dat er
       // echt staat. Sleep je snel over de schuif, dan vallen de tussenstanden die
@@ -1266,17 +1362,26 @@ function Scene(props: SceneProps) {
       const rest = oud.filter((s) => s.sleutel !== straatSleutel);
       return [...rest.filter((s) => s.weg >= 0), ...rest.filter((s) => s.weg < 0 && s.geladen).slice(-1), nieuw];
     });
-  }, [straatSleutel, sWoning, sW, sL, straatLagen, straatPeriode, reduced]);
+  }, [straatSleutel, sWoning, fotoW, sL, straatLagen, straatPeriode, reduced]);
   // De mini's van de buurbreedtes, voor de oppervlakteschuif: alleen de twee naast de
   // huidige, en pas als de straat die je ziet er staat. Eerst kwamen alle negen breedtes
   // meteen mee (~650 kB op een gsm), vóór en naast de 3D en de straat zelf.
   const straatStaat = straten.some((s) => s.sleutel === straatSleutel && s.geladen);
   useEffect(() => {
-    if (!straatStaat || !heeftStraat(sWoning) || budget3D() === "zuinig") return;
+    if (!straatStaat || !heeftStraat(sWoning) || budget3D() === "zuinig" || props.basisBreedte !== undefined) return;
     const rij = BREEDTES[sWoning], i = rij.indexOf(sW);
     const buren = [rij[i - 1], rij[i + 1]].filter((b): b is number => b !== undefined);
     voorlaad(buren.flatMap((b) => straatBeelden(sWoning, b, "mini", straatLagen, straatPeriode)), "image");
-  }, [straatStaat, sWoning, sW, straatLagen, straatPeriode]);
+  }, [straatStaat, sWoning, sW, straatLagen, straatPeriode, props.basisBreedte]);
+  // The next widths on the area slider, once the house stands at another width than usual or the
+  // slider is on screen (`breedteVooraf`): their live streets wait in memory.
+  const breedteVooraf = props.breedteVooraf;
+  useEffect(() => {
+    if (!live || !breedteVooraf || !heeftStraat(woning)) return;
+    return naRust(() => {
+      for (const b of breedteVooraf) { const n = liveNaam(woning, b, straatLagen, periode); if (n) warmLive(n, liveSnede, hoek.zij); }
+    }, 400);
+  }, [live, breedteVooraf, woning, straatLagen, periode, liveSnede, hoek.zij]);
   const straatTeken = useThree((st) => st.invalidate);
   const straatKlaar = useCallback((sleutel: string) => {
     setStraten((oud) => {
@@ -1327,8 +1432,8 @@ function Scene(props: SceneProps) {
     const t = window.setTimeout(() => {
       const periodes: Periode[] = props.periodesVooraf === false ? [] : (sWoning === "appartement" ? (["1950-1990", "na1990"] as const) : (["voor1950", "1950-1990", "na1990"] as const)).filter((p) => p !== straatPeriode);
       const urls = [
-        ...periodes.flatMap((p) => [...straatBeelden(sWoning, sW, "mini", straatLagen, p), ...straatBeelden(sWoning, sW, doelMaat, straatLagen, p)]),
-        ...(straatVooraf ?? []).filter((s) => heeftStraat(s.woning) && !(s.woning === sWoning && s.breedte === sW)).flatMap((s) => [
+        ...periodes.flatMap((p) => [...straatBeelden(sWoning, fotoW, "mini", straatLagen, p), ...straatBeelden(sWoning, fotoW, doelMaat, straatLagen, p)]),
+        ...(straatVooraf ?? []).filter((s) => heeftStraat(s.woning) && !(s.woning === sWoning && s.breedte === fotoW)).flatMap((s) => [
           ...straatBeelden(s.woning, s.breedte, "mini", straatLagen, straatPeriodeVan(s.woning, straatPeriode)),
           ...straatBeelden(s.woning, s.breedte, doelMaat, straatLagen, straatPeriodeVan(s.woning, straatPeriode)),
         ]),
@@ -1336,12 +1441,12 @@ function Scene(props: SceneProps) {
       // A house that turns: the other corners' pictures of this street, so a turn finds its
       // picture in the cache (the ones without a render of their own are this same picture).
       if (draaitOoit) {
-        for (const h of HOEKEN) urls.push(...straatBeelden(sWoning, sW, "mini", straatLagen, straatPeriode, 0, h), ...straatBeelden(sWoning, sW, doelMaat, straatLagen, straatPeriode, 0, h));
+        for (const h of HOEKEN) urls.push(...straatBeelden(sWoning, fotoW, "mini", straatLagen, straatPeriode, 0, h), ...straatBeelden(sWoning, fotoW, doelMaat, straatLagen, straatPeriode, 0, h));
       }
       warm(urls);
     }, 600);
     return () => window.clearTimeout(t);
-  }, [scherpe, straatSleutel, doelMaat, reduced, sWoning, sW, straatLagen, straatPeriode, straatVooraf, draaitOoit, props.periodesVooraf]);
+  }, [scherpe, straatSleutel, doelMaat, reduced, sWoning, fotoW, straatLagen, straatPeriode, straatVooraf, draaitOoit, props.periodesVooraf]);
 
   // Staat de nieuwste straat er, dan mag de woning van type wisselen (useTypeNaStraat).
   const onStraat = props.onStraat;
@@ -1375,10 +1480,10 @@ function Scene(props: SceneProps) {
   const openStand = useMemo(() => ({ get current() { return anim.current.o.nu; } }), [anim]);
   const brandpunt = useRef<Brandpunt | null>(null);
   const splijt = useRef<number | null>(null);
-  const focus = useRef<Focus>({ t: 0, c: new Vector3(), ex: 1, ey: 1 });
+  const focus = useRef<Focus>({ t: 0, c: new Vector3(), ex: 1, ey: 1, v: [0, 0, 0, 0, 0, 0] });
   const muurH = muurHoogte(act, lagen, dak);
-  const huisInfo = useMemo<HuisInfo>(() => ({ woning, w, l, lagen, act, yf: yfAct, muurH, hoek, open: openStand, brandpunt, splijt, assen, kamers, openingen, ramen, trappen, meubels }),
-    [woning, w, l, lagen, act, yfAct, muurH, hoek, openStand, assen, kamers, openingen, ramen, trappen, meubels]);
+  const huisInfo = useMemo<HuisInfo>(() => ({ woning, w, l, lagen, act, yf: yfAct, muurH, hoek, open: openStand, brandpunt, splijt, assen, kamers, openingen: alleOpeningen, ramen: alleRamen, trappen, meubels }),
+    [woning, w, l, lagen, act, yfAct, muurH, hoek, openStand, assen, kamers, alleOpeningen, alleRamen, trappen, meubels]);
   const v = useMemo(() => new Vector3(), []);
 
   // Bouw-animaties. Een ander dak of meer/minder bouwlagen: de lagen erboven
@@ -1450,7 +1555,7 @@ function Scene(props: SceneProps) {
     if (frames.current < 3 && ++frames.current === 2) setGetekend(true);
     if (import.meta.env.DEV) (window as unknown as { __sim3d?: unknown }).__sim3d = { scene, camera, info: gl.info };
     const A = anim.current;
-    const o = stap(A.o), camT = stap(A.cam), camA = stap(A.act);
+    const o = stap(A.o, OPEN_DUUR, true), camT = stap(A.cam, OPEN_DUUR, true), camA = stap(A.act, OPEN_DUUR, true);
     const zicht = 1 - o;
     zichtRef.current = zicht;
     const G = groei.current;
@@ -1469,47 +1574,80 @@ function Scene(props: SceneProps) {
       G.wNu = w + (af + t) * demp;
       if (Math.abs(G.wNu - w) < 0.002 && Math.abs(G.vW) < 0.02) { G.wNu = w; G.vW = 0; }
     }
-    const wNu = G.wNu;
+    const wNu = breedNu.current = G.wNu;
     if (breedRef.current) breedRef.current.scale.x = wNu / w;
 
     // Camera: van de hele woning naar de actieve laag, zoals de viewBox in de SVG.
     // Tijdens een bouw-animatie glijdt het kader van de oude naar de nieuwe woning.
-    // The turn to another corner: an eased azimuth (cubic in-out), rebuilt halfway.
+    // The turn to another corner: an eased azimuth (a sine in and out, whose top speed is half the
+    // old cubic's), rebuilt halfway. On a clock of its own: the rebuild costs a long frame, and on
+    // the wall clock the house jumped ahead by that much right in the middle of the turn
+    // (Brent, 17-12-2026).
     const d = draai.current;
-    if (d.start < 0) d.start = performance.now();
     let draait = false;
     if (d.az !== d.naar) {
-      const t = Math.min(1, (performance.now() - d.start) / (DUUR * 1.4));
-      const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      d.az = t >= 1 ? d.naar : d.van + (d.naar - d.van) * e;
+      const t = d.t = Math.min(1, d.t + Math.min(delta, 1 / 30) * 1000 / d.duur), s = d.duur / 1000;
+      // Minimum jerk (a quintic): no sudden start or stop. A turn that begins while another runs
+      // takes over its speed (the second term) instead of stopping dead first.
+      const e = t * t * t * (10 - 15 * t + 6 * t * t), u = t - t * t * t * (6 - 8 * t + 3 * t * t);
+      const de = 30 * t * t * (1 - t) * (1 - t), du = 1 - t * t * (18 - 32 * t + 15 * t * t);
+      d.az = t >= 1 ? d.naar : d.van + (d.naar - d.van) * e + d.v0 * s * u;
+      d.v = t >= 1 ? 0 : ((d.naar - d.van) * de) / s + d.v0 * du;
       if (t >= 0.5 && !d.gewisseld) { d.gewisseld = true; setHoek(d.doel); }
       draait = d.az !== d.naar;
     }
-    zetAssen(assen, d.az);
+    // The finger turns the house along with it; let go, it springs back or goes on into the turn.
+    const sleepDoel = reduced ? 0 : props.sleep?.current ?? 0;
+    if (d.sleep !== sleepDoel) {
+      d.sleep = veer(d.sleep, sleepDoel, d.sv, 0, sleepDoel === 0 ? 0.3 : 0.07, Math.min(delta, 1 / 30));
+      if (Math.abs(d.sleep - sleepDoel) < 2e-4 && Math.abs(d.sv[0]) < 2e-3) { d.sleep = sleepDoel; d.sv[0] = 0; }
+      else draait = true;
+    }
+    d.tot = d.az + d.sleep;
+    if (zonAz.current !== d.tot) { zonAz.current = d.tot; zetZon(d.tot); }
+    zetAssen(assen, d.tot);
     // The street is a picture for one corner: it turns along a little and fades out as the camera
     // leaves that corner, and the next corner's picture (swapped with the house, halfway) fades
     // in over the last stretch of the turn, once it is loaded.
     const azBeeld = hoekAz(hoek);
-    straatDraai.current = naarAz(azBeeld, d.az) - azBeeld;
-    const straatDoel = straatHoekStaat.current === hoekSleutel(hoek) ? Math.max(0, 1 - Math.abs(straatDraai.current) / STRAAT_DRAAI) : 0;
+    straatDraai.current = naarAz(azBeeld, d.tot) - azBeeld;
+    // A corner without a picture of its own shows the front right one mirrored, with the rest of an
+    // apartment block on the wrong side: there the live street stays, or the block jumps across.
+    const gespiegeld = live !== null && liveKlaar.current && !(hoek.kant === "voor" && hoek.zij === "rechts") && !straatHoekEcht(woning, w, periode, hoek);
+    // No picture at this width (the area slider): there the live street stays too.
+    const zonderFoto = live !== null && liveKlaar.current && sWoning === woning && fotoW !== w;
+    const straatDoel = !gespiegeld && !zonderFoto && straatHoekStaat.current === hoekSleutel(hoek) ? Math.max(0, 1 - Math.abs(straatDraai.current) / (liveKlaar.current && live ? STRAAT_DRAAI_LIVE : STRAAT_DRAAI)) : 0;
     straatHoek.current += (straatDoel - straatHoek.current) * Math.min(1, delta * (draait ? 12 : 4));
     if (Math.abs(straatHoek.current - straatDoel) < 0.004) straatHoek.current = straatDoel;
     straatVol.current = straten.some((st) => st.geladen) ? straatHoek.current : 0;
-    // In the opened cellar the live ground would lie over it: there the picture alone.
-    const omg = act === KELDER ? 0 : 1 - straatVol.current;
+    const metLive = live !== null && liveKlaar.current;
+    grondVol.current = metLive ? 1 : straatVol.current;
+    const uit = 1 - straatVol.current, lk = Math.min(1, uit / 0.7);
+    liveZicht.current = metLive ? lk * lk * (3 - 2 * lk) : 0;
+    beeldVoor.current = metLive ? 1 - liveZicht.current : straatHoek.current;
+    beeldAchter.current = metLive ? (straatVol.current > 0 ? Math.min(1, (1 - uit) / 0.25) : 0) : straatHoek.current;
+    liveTik.current?.();
+    // In the opened cellar the plain ground would lie over it: there the picture alone.
+    const omg = act === KELDER || metLive ? 0 : uit;
     if (omgevingRef.current) omgevingRef.current.visible = omg > 0.01;
     for (const m of sets.omgeving.values()) { m.opacity = omg; m.depthWrite = omg > 0.5; }
-    const doelKader = d.az === Math.PI / 4 ? dicht : dichtVoor(Math.max(w, ...BREEDTES[woning]), assen);
+    const doelKader = d.tot === Math.PI / 4 ? dicht : dichtVoor(Math.max(w, ...BREEDTES[woning]), assen);
     const d0 = G.vanKader;
     const dk = b < 1 ? { cx: d0.cx + (doelKader.cx - d0.cx) * b, cy: d0.cy + (doelKader.cy - d0.cy) * b, ex: d0.ex + (doelKader.ex - d0.ex) * b, ey: d0.ey + (doelKader.ey - d0.ey) * b } : doelKader;
     G.kaderNu = dk;
     // In the cellar the frame reaches down to the soil under its floor.
-    const opn = kader(wNu, l, Math.min(0, camA * (FH + 0.6)), camA * FH + SLAB + H + 0.4, 1.3, 0, 0, assen);
+    // With a usual width given, the frame follows the house only in part: following it whole, the house
+    // filled the same box at every width and the area slider seemed to do nothing.
+    const kw = props.basisBreedte === undefined ? wNu : props.basisBreedte + (wNu - props.basisBreedte) * 0.3;
+    const opn = kader(kw, l, Math.min(0, camA * (FH + 0.6)), camA * FH + SLAB + H + 0.4, 1.3, 0, 0, assen);
     // A split house keeps its roof standing: the frame stays on the whole house.
     const camO = splijt.current === null ? camT : 0;
     const k0 = { cx: dk.cx + (opn.cx - dk.cx) * camO, cy: dk.cy + (opn.cy - dk.cy) * camO, ex: dk.ex + (opn.ex - dk.ex) * camO, ey: dk.ey + (opn.ey - dk.ey) * camO };
     const focusBeweegt = volgFocus(focus.current, brandpunt.current, k0, assen, delta);
-    const k = mengFocus(k0, focus.current, assen);
+    const k1 = mengFocus(k0, focus.current, assen);
+    // A small step back while it turns.
+    const terug = d.t < 1 ? 1 + DRAAI_AFSTAND * Math.sin(Math.PI * d.t) ** 2 * Math.min(1, Math.abs(d.naar - d.van) / (Math.PI / 2)) : 1;
+    const k = terug === 1 ? k1 : { ...k1, ex: k1.ex * terug, ey: k1.ey * terug };
 
     // Walls and floor dry from the devices outward, on the film clock: a device
     // starts drying once it has landed, and at the end the patches cover all.
@@ -1530,11 +1668,15 @@ function Scene(props: SceneProps) {
     nat.muur.value = droogt && materiaal.muurNat ? sterkte : 0;
     nat.vloer.value = droogt && materiaal.vloerNat ? sterkte : 0;
     const cam = camera as OrthographicCamera;
-    const doel = v.copy(assen.rechts).multiplyScalar(k.cx).addScaledVector(assen.op, k.cy);
+    const past = Math.min(size.width / (2 * k.ex), size.height / (2 * k.ey)) / STARTBEELD_RUIM;
+    // The picture's centre on the up axis: the same for every corner, its front is always at the camera's side.
+    const beeldY = (w / 2) * assen.op.x + (l / 2) * assen.op.z - STRAAT_VOOR / Math.sqrt(6);
+    const beeld = heeftStraat(woning) && STARTBEELD_RUIM === 1 ? binnenStraat(k.cy, past, size.height, beeldY) : { cy: k.cy, zoom: past };
+    const doel = v.copy(assen.rechts).multiplyScalar(k.cx).addScaledVector(assen.op, beeld.cy);
     cam.position.copy(doel).addScaledVector(assen.kijk, 60);
     cam.up.set(0, 1, 0);
     cam.lookAt(doel);
-    cam.zoom = Math.min(size.width / (2 * k.ex), size.height / (2 * k.ey)) / STARTBEELD_RUIM;
+    cam.zoom = beeld.zoom;
     cam.updateProjectionMatrix();
     if (STARTBEELD_RUIM !== 1) (window as unknown as { __startKader?: unknown }).__startKader = { ex: k.ex, ey: k.ey, zoom: cam.zoom, w: size.width, h: size.height };
 
@@ -1671,12 +1813,18 @@ function Scene(props: SceneProps) {
           <Suspense fallback={null}>
             <Straat3D
               woning={st.woning} w={st.w} l={st.l} lagen={st.lagen} periode={st.periode} doel={straatMaat(budget3D(), GSM)}
-              open={openStand} snede={yfAct + HC} plafond={Math.max(yfAct, SLAB) + H} vloer={yfAct} doorsnede={st.woning !== "rijwoning" ? 0 : act <= 0 ? 1 : act === 1 && act < lagen ? 2 : 0} doorsnedeNodig={open} zicht={{ get current() { return st.zicht.current * straatHoek.current; } }} orde={straten.length - 1 - i} onKlaar={() => straatKlaar(st.sleutel)} onScherp={() => setScherpe(st.sleutel)} hoek={hoek} draai={straatDraai} hoekStaat={straatHoekStaat} gaten={gaten}
+              open={openStand} snede={yfAct + HC} plafond={Math.max(yfAct, SLAB) + H} vloer={yfAct} doorsnede={st.woning !== "rijwoning" ? 0 : act <= 0 ? 1 : act === 1 && act < lagen ? 2 : 0} doorsnedeNodig={open} zicht={{ get current() { return st.zicht.current * beeldVoor.current; } }} zichtAchter={{ get current() { return st.zicht.current * beeldAchter.current; } }} orde={straten.length - 1 - i} onKlaar={() => straatKlaar(st.sleutel)} onScherp={() => setScherpe(st.sleutel)} hoek={hoek} draai={straatDraai} hoekStaat={straatHoekStaat} gaten={gaten}
             />
           </Suspense>
         </StraatVangnet>
       ))}
 
+      {live !== null && heeftStraat(woning) && bovenste?.geladen && (
+        <StraatLive
+          naam={live} woning={woning} w={liveW} breedNu={breedNu} l={l} snede={liveSnede} zij={hoek.zij}
+          zicht={liveZicht} open={openStand} vloer={yfAct} snijhoogte={yfAct + HC} plafond={Math.max(yfAct, SLAB) + H} nok={daktop + nok} gaten={gaten} tik={liveTik} assen={assen} zon={zon} onKlaar={zetLiveKlaar}
+        />
+      )}
       {omgeving && (
         <group ref={omgevingRef} visible={false}>
           <Meshes geos={omgeving.grond} mats={sets.omgeving} schaduw={false} />
@@ -1696,7 +1844,7 @@ function Scene(props: SceneProps) {
       <HuisContext.Provider value={huisInfo}>{children}</HuisContext.Provider>
       {props.kelder && act === KELDER && (
         <Suspense fallback={null}>
-          <Kelder3D w={w} l={l} hoek={hoek} trappen={trappen} straat={straatVol} />
+          <Kelder3D w={kelder.w} l={kelder.l} huisW={w} huisL={l} hoek={hoek} trappen={trappen} kamers={kelderKamers} openingen={kelderOpeningen} straat={grondVol} />
         </Suspense>
       )}
       <Meshes geos={geo.vast} mats={sets.vast} />
@@ -1865,11 +2013,11 @@ export default function IsoHouse3D(alleProps: IsoHouse3DProps) {
         aria-hidden="true"
       >
         <Suspense fallback={null}>
-          <Scene {...props} kamers={kamers} straatWoning={alleProps.woning} straatBreedte={alleProps.breedte} straatPeriodeKeuze={alleProps.periode} straatVooraf={alleProps.straatVooraf} periodesVooraf={alleProps.periodesVooraf} onStraat={onStraat} anim={anim} labels={labels} reduced={reduced} onKlaar={onKlaar} />
+          <Scene {...props} kamers={kamers} straatWoning={alleProps.woning} straatBreedte={alleProps.breedte} straatBasis={alleProps.basisBreedte} straatPeriodeKeuze={alleProps.periode} straatVooraf={alleProps.straatVooraf} periodesVooraf={alleProps.periodesVooraf} onStraat={onStraat} anim={anim} labels={labels} reduced={reduced} onKlaar={onKlaar} />
         </Suspense>
       </Canvas>
       <div className="ds-labels3d" aria-hidden="true">
-        {actKamers.map((k, i) => (
+        {(alleProps.kamerLabels ?? true) && actKamers.map((k, i) => (
           <div
             key={k.id}
             ref={(el) => { labels.current[i] = el; }}

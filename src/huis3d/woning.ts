@@ -995,6 +995,17 @@ export function wandHeeftOpening(k: Kamer, wand: Wand, openingen: Opening[]): bo
   return openingen.some((o) => o.verdieping === k.verdieping && o.as === as && Math.abs(o.vast - vast) < EPS && o.tot > a0 + EPS && o.van < a1 - EPS);
 }
 
+/**
+ * The ground-floor room with the glass door to the garden: the living room, or the kitchen when
+ * the living room is on the street side. Without it such a house had no way into its garden
+ * (Brent, 17-12-2026). An apartment has its terrace at the front instead.
+ */
+function tuinKamer(laag: Kamer[], woning: Woning): Kamer | undefined {
+  if (woning === "appartement") return undefined;
+  const achter = laag.filter((k) => k.verdieping === 0 && k.z < EPS);
+  return achter.find((k) => k.naam === "Leefruimte") ?? achter.find((k) => k.naam === "Keuken");
+}
+
 const WANDEN: Wand[] = ["achter", "links", "rechts", "voor"];
 const wandLengte = (k: Kamer, wand: Wand) => (wand === "achter" || wand === "voor" ? k.w : k.l);
 
@@ -1002,9 +1013,10 @@ const wandLengte = (k: Kamer, wand: Wand) => (wand === "achter" || wand === "voo
  * De muur voor de vaste inrichting: zonder deur of doorgang, lang genoeg, en
  * liefst een muur die in de opengewerkte laag op volle hoogte blijft (de
  * achter- en linkergevel), zodat er ook bovenkasten aan kunnen. Een keuken of
- * badkamer houdt haar enige vrije buitengevel voor het raam.
+ * badkamer houdt haar enige vrije buitengevel voor het raam. `tuin`: this room has the
+ * garden door, so its back wall stays free.
  */
-function kiesInrichting(k: Kamer, openingen: Opening[], w: number, l: number, vrij: Record<Gevel, boolean>): Wand | undefined {
+function kiesInrichting(k: Kamer, openingen: Opening[], w: number, l: number, vrij: Record<Gevel, boolean>, tuin: boolean): Wand | undefined {
   const vrijeWanden = WANDEN.filter((wand) => {
     const g = gevelVan(k, wand, w, l);
     return g !== null && vrij[g];
@@ -1012,7 +1024,7 @@ function kiesInrichting(k: Kamer, openingen: Opening[], w: number, l: number, vr
   let best: Wand | undefined;
   let bestScore = -Infinity;
   for (const wand of WANDEN) {
-    if (wandHeeftOpening(k, wand, openingen)) continue;
+    if (wandHeeftOpening(k, wand, openingen) || (tuin && wand === "achter")) continue;
     const g = gevelVan(k, wand, w, l);
     let s = wandLengte(k, wand);
     if (wand === "achter" ? k.z < EPS : wand === "links" ? k.x < EPS : false) s += 4;
@@ -1111,6 +1123,7 @@ function ramenVan(laag: Kamer[], openingen: Opening[], woning: Woning, v: number
     voeg(k, "voor", mid, b, ...voorRaam(k), hoog(k) ? 2.3 : maat.boven);
   }
 
+  const tuin = tuinKamer(laag, woning);
   // Achter-, linker- en zijgevel: één raam per kamer.
   for (const k of laag) {
     for (const wand of ["achter", "links", "rechts"] as Wand[]) {
@@ -1124,7 +1137,7 @@ function ramenVan(laag: Kamer[], openingen: Opening[], woning: Woning, v: number
         continue;
       }
       if (hoog(k)) voeg(k, g, mid, Math.min(0.7, lang * 0.4), "hoog", 1.6, 2.25);
-      else if (g === "achter" && v === 0 && k.naam === "Leefruimte") voeg(k, g, mid, Math.min(2.4, lang * 0.55), "raamdeur", 0.02, 2.3);
+      else if (g === "achter" && k === tuin) voeg(k, g, mid, Math.min(2.4, lang * 0.55), "raamdeur", 0.02, 2.3);
       else voeg(k, g, mid, Math.min(1.4, lang * 0.5), "raam", 0.9, 2.3);
     }
   }
@@ -1152,8 +1165,9 @@ export function planVoor(woning: Woning, verdiepingen: number, dak: Dak, program
   for (let v = 0; v < lagen; v++) {
     const p = programmas[v] ?? standaardProgramma(woning, v, lagen, dak, breedte);
     const laag = laagPlan(woning, v, lagen, dak, p, breedte);
+    const tuin = tuinKamer(laag.kamers, woning);
     for (const k of laag.kamers) {
-      if (k.soort !== "circulatie" && INGERICHT.has(k.naam)) k.inrichting = kiesInrichting(k, laag.openingen, breedte, l, vrij);
+      if (k.soort !== "circulatie" && INGERICHT.has(k.naam)) k.inrichting = kiesInrichting(k, laag.openingen, breedte, l, vrij, k === tuin);
     }
     uit.kamers.push(...laag.kamers);
     uit.openingen.push(...laag.openingen);

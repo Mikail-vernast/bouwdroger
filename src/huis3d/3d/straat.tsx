@@ -1,8 +1,8 @@
 import { Component, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
-import { BufferGeometry, DoubleSide, Float32BufferAttribute, type Group, type Mesh, type MeshBasicMaterial, Matrix4, Quaternion, SRGBColorSpace, Texture, TextureLoader, Vector3 } from "three";
+import { Box2, BufferGeometry, DoubleSide, Float32BufferAttribute, type Group, type Mesh, type MeshBasicMaterial, Matrix4, Quaternion, SRGBColorSpace, Texture, TextureLoader, Vector2, Vector3, type WebGLRenderer } from "three";
 import type { Periode } from "../periode";
-import { hoekSleutel, meld, straatBeelden, straatHoekEcht, type StraatMaat, type StraatWoning } from "./bestanden";
+import { HD_BREED, HD_HOOG, HD_OMHOOG, hoekSleutel, meld, straatBeelden, straatHd, straatHoekEcht, STRAAT_BREED, STRAAT_HOOG, STRAAT_VOOR, type StraatMaat, type StraatWoning } from "./bestanden";
 import type { Hoek } from "../types";
 import { WONING, type Vak } from "../woning";
 import { muurMinGaten } from "./geo";
@@ -32,9 +32,8 @@ const RECHTS = new Vector3(1, 0, -1).normalize();
 const OP = new Vector3(-1, 2, -1).normalize();
 const KIJK = new Vector3(1, 1, 1).normalize();
 
-/** Must match SCHAAL and RESX/RESY in straat.py. */
-const BREED = 56;
-const HOOG = (BREED * 2500) / 3500;
+const BREED = STRAAT_BREED;
+const HOOG = STRAAT_HOOG;
 
 interface Props {
   woning: StraatWoning;
@@ -55,13 +54,15 @@ interface Props {
   vloer?: number;
   /**
    * The cut street for the open storey (1 = ground floor, 2 = first floor, 0 = none): the
-   * neighbours cut flat at its ceiling, blended in as the house opens. Loaded once the house
-   * opens (`doorsnedeNodig`); without the picture the whole street stays.
+   * two neighbours on the camera side cut level with the house's own walls, blended in as it
+   * opens. Loaded once the house opens (`doorsnedeNodig`); without the picture the whole street stays.
    */
   doorsnede?: number;
   doorsnedeNodig?: boolean;
   /** 1 .. 0 while an older street picture fades out over its successor (another width). */
   zicht?: { current: number };
+  /** The same for the layer behind the house, when it must stay longer: under the live street as that fades in. */
+  zichtAchter?: { readonly current: number };
   /** 0 = the newest street; an older one is drawn over it while it fades. */
   orde?: number;
   /** The mini pictures are on screen: an older street may start to fade. */
@@ -121,7 +122,58 @@ function grondMetBeeld(gaten: Vak[], w: number, l: number, vlak: Matrix4): Buffe
   return g;
 }
 
+/** The sharp crop (bestanden.ts: straatHd) of one street, mixed into its two layers in the shader. */
+interface HdUniforms {
+  uHdAchter: { value: Texture | null };
+  uHdVoor: { value: Texture | null };
+  /** 0 until the crop is in, then 1 over a few frames. */
+  uHd: { value: number };
+}
+const hdUniforms = (): HdUniforms => ({ uHdAchter: { value: LEEG_TEX }, uHdVoor: { value: LEEG_TEX }, uHd: { value: 0 } });
+const LEEG_TEX = new Texture();
+
+/*
+  The crop replaces the picture where its mask (the alpha of its back layer) stands: full round the
+  house, soft at its edges, and none on the cars, which stay the full picture's. The front layer has an
+  alpha of its own, so the two are mixed premultiplied. No sRGB step here: the textures decode
+  themselves (SRGBColorSpace). The slopes are taken outside the test: inside it they are undefined on
+  its edge, and the smallest mip showed there as a thin line. The crop is a bitmap, so upside down, as laadScherp explains.
+*/
+const HD_GLSL = `
+{
+  vec2 hp = (vHdUv - 0.5) * vec2(${STRAAT_BREED.toFixed(1)}, ${STRAAT_HOOG.toFixed(1)}) - vec2(0.0, ${HD_OMHOOG.toFixed(1)});
+  vec2 hu = hp / vec2(${HD_BREED.toFixed(1)}, ${HD_HOOG.toFixed(1)}) + 0.5;
+  vec2 hb = vec2(hu.x, 1.0 - hu.y);
+  vec2 hdx = dFdx(hb), hdy = dFdy(hb);
+  if (uHd > 0.0 && hu.x > 0.0 && hu.x < 1.0 && hu.y > 0.0 && hu.y < 1.0) {
+    vec4 ha = textureGrad(uHdAchter, hb, hdx, hdy);
+    float hm = ha.a * uHd;
+    #ifdef HD_VOOR
+      vec4 hv = textureGrad(uHdVoor, hb, hdx, hdy);
+    #else
+      vec4 hv = vec4(ha.rgb, 1.0);
+    #endif
+    float al = mix(sampledDiffuseColor.a, hv.a, hm);
+    vec3 kl = mix(sampledDiffuseColor.rgb * sampledDiffuseColor.a, hv.rgb * hv.a, hm) / max(al, 1e-4);
+    diffuseColor = vec4(diffuse * kl, opacity * al);
+  }
+}`;
+
+type Shader = { uniforms: Record<string, unknown>; vertexShader: string; fragmentShader: string };
+/** Adds the crop to a street material's shader, right after its own picture. */
+function metHd(shader: Shader, u: HdUniforms, voor: boolean) {
+  Object.assign(shader.uniforms, u);
+  // `uv`, not vMapUv: that one is already turned over for a bitmap.
+  shader.vertexShader = shader.vertexShader
+    .replace("#include <common>", "#include <common>\nvarying vec2 vHdUv;")
+    .replace("#include <uv_vertex>", "#include <uv_vertex>\nvHdUv = uv;");
+  shader.fragmentShader = shader.fragmentShader
+    .replace("#include <common>", `#include <common>\n${voor ? "#define HD_VOOR" : ""}\nvarying vec2 vHdUv;\nuniform sampler2D uHdAchter;\nuniform sampler2D uHdVoor;\nuniform float uHd;`)
+    .replace("#include <map_fragment>", `#include <map_fragment>${HD_GLSL}`);
+}
+
 const HEEL = { current: 1 };
+const GEEN_BUUR: [number, number] = [0, 0];
 
 /** Must match T in maten.ts: the outer walls stand outside 0..w and 0..l. */
 const MUUR = 0.24;
@@ -148,8 +200,9 @@ interface VoorUniforms {
   uKijk: { value: Vector3 };
 }
 
-function voorShader(u: VoorUniforms) {
-  return (shader: { uniforms: Record<string, unknown>; vertexShader: string; fragmentShader: string }) => {
+function voorShader(u: VoorUniforms, hd: HdUniforms) {
+  return (shader: Shader) => {
+    metHd(shader, hd, true);
     Object.assign(shader.uniforms, u);
     shader.vertexShader = shader.vertexShader
       .replace("#include <common>", "#include <common>\nvarying vec3 vWereld;")
@@ -165,7 +218,7 @@ uniform float uSnedeAan;
 uniform vec4 uHuis;
 uniform vec2 uBuur;
 uniform vec3 uKijk;`)
-      .replace("#include <map_fragment>", `#include <map_fragment>
+      .replace(HD_GLSL, `${HD_GLSL}
 {
   vec3 p = vWereld - uKijk * ((vWereld.y - uSnede) / uKijk.y);
   float binnen = step(uHuis.x, p.x) * step(p.x, uHuis.y) * step(uHuis.z, p.z) * step(p.z, uHuis.w);
@@ -205,7 +258,8 @@ async function laadScherp(url: string): Promise<Texture> {
   if (typeof createImageBitmap === "undefined") return new TextureLoader().loadAsync(url);
   const r = await fetch(url);
   if (!r.ok) throw new Error(`${r.status} ${url}`);
-  const bmp = await createImageBitmap(await r.blob());
+  // Straight alpha, as the shaders expect: premultiplied, the soft edge of the sharp crop showed as a dark band (17-12-2026).
+  const bmp = await createImageBitmap(await r.blob(), { premultiplyAlpha: "none" });
   const t = new Texture(bmp);
   t.flipY = false;
   t.repeat.set(1, -1);
@@ -218,6 +272,46 @@ function zetKleur(t: Texture) {
   t.colorSpace = SRGBColorSpace;
   t.anisotropy = 4;
   t.needsUpdate = true;
+}
+
+/** Pixels to the GPU per frame: about 4 ms on a laptop. */
+const STROOK_PX = 350_000;
+/** One picture at a time, whoever asks: two uploads side by side would be two strips a frame. */
+let rij: Promise<unknown> = Promise.resolve();
+const frame = () => new Promise<void>((ok) => requestAnimationFrame(() => ok()));
+
+/**
+ * Textures to the GPU in strips, one per frame. A 2800 x 2000 picture in one go is a 60 ms frame, and
+ * a corner's picture comes in right in the fastest part of the turn: that was the jerk halfway
+ * (Brent, 17-12-2026). `weg` stops it; resolves to whether everything is in.
+ */
+function naarGpuInStroken(gl: WebGLRenderer, texs: Texture[], weg: () => boolean): Promise<boolean> {
+  const werk = async () => {
+    for (const t of texs) {
+      await frame();
+      if (weg()) return false;
+      const { width: b, height: h } = t.image as { width: number; height: number };
+      const strook = Math.max(16, Math.floor(STROOK_PX / b));
+      if (typeof ImageBitmap === "undefined" || !(t.image instanceof ImageBitmap) || strook >= h) { gl.initTexture(t); continue; }
+      // Room only, no pixels yet. The bitmap stays its source: after a lost context three uploads it whole.
+      t.source.dataReady = false;
+      gl.initTexture(t);
+      t.source.dataReady = true;
+      const bron = new Texture(t.image);
+      for (let y = 0; y < h; y += strook) {
+        await frame();
+        if (weg()) return false;
+        const eind = Math.min(h, y + strook);
+        // The small sizes once, from the whole picture.
+        t.generateMipmaps = eind === h;
+        gl.copyTextureToTexture(bron, t, new Box2(new Vector2(0, y), new Vector2(b, eind)), new Vector2(0, y));
+      }
+    }
+    return !weg();
+  };
+  const klaar = rij.then(werk);
+  rij = klaar.catch(() => undefined);
+  return klaar;
 }
 
 /*
@@ -242,6 +336,47 @@ function spiegel(p: Vector3, hoek: Hoek | undefined, w: number, l: number, echt 
   const rechts = m(RECHTS).multiplyScalar(sx * sz);
   const stand = new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(rechts, m(OP), m(KIJK)));
   return { pos, stand, gespiegeld };
+}
+
+const SLEUTEL_ACHTER = () => "straat-achter";
+
+/**
+ * The sharp crop for `urls`, loaded once the street itself is sharp: its textures and how far it
+ * has blended in, as uniforms the materials share. null frees it.
+ */
+function useHd(urls: [string, string] | null): HdUniforms {
+  const u = useMemo(hdUniforms, []);
+  const gl = useThree((s) => s.gl);
+  const invalidate = useThree((s) => s.invalidate);
+  const sleutel = urls?.join("|") ?? "";
+  useEffect(() => {
+    if (!sleutel) return undefined;
+    let weg = false, tex: Texture[] = [];
+    Promise.allSettled(sleutel.split("|").map(laadScherp)).then((r) => {
+      const t = r.flatMap((x) => (x.status === "fulfilled" ? [x.value] : []));
+      if (weg || t.length < 2) return t.forEach((x) => x.dispose());
+      tex = t;
+      t.forEach(zetKleur);
+      void naarGpuInStroken(gl, t, () => weg).then((in_) => {
+        if (!in_ || weg) return;
+        u.uHdAchter.value = t[0];
+        u.uHdVoor.value = t[1];
+        invalidate();
+      });
+    });
+    return () => {
+      weg = true;
+      u.uHd.value = 0;
+      u.uHdAchter.value = u.uHdVoor.value = LEEG_TEX;
+      tex.forEach((t) => t.dispose());
+    };
+  }, [sleutel, u, gl, invalidate]);
+  useFrame((_, delta) => {
+    if (u.uHdAchter.value === LEEG_TEX || u.uHd.value >= 1) return;
+    u.uHd.value = Math.min(1, u.uHd.value + Math.min(delta, 1 / 30) / 0.35);
+    invalidate();
+  });
+  return u;
 }
 
 /**
@@ -275,11 +410,11 @@ export default function Straat3D(props: Props) {
   return <StraatBeeld {...props} mini={mini.tex} />;
 }
 
-function StraatBeeld({ woning, w, l, lagen, periode, doel, open, snede = 0, plafond = snede + 1.5, vloer = snede - 1.1, zicht = HEEL, orde = 0, onKlaar, onScherp, hoek, draai, hoekStaat, gaten, mini, doorsnede: doorsnedeVraag = 0, doorsnedeNodig = false }: Props & { mini: [Texture, Texture] }) {
+function StraatBeeld({ woning, w, l, lagen, periode, doel, open, snede = 0, plafond = snede + 1.5, vloer = snede - 1.1, zicht = HEEL, zichtAchter = zicht, orde = 0, onKlaar, onScherp, hoek, draai, hoekStaat, gaten, mini, doorsnede: doorsnedeVraag = 0, doorsnedeNodig = false }: Props & { mini: [Texture, Texture] }) {
   const echt = straatHoekEcht(woning, w, periode, hoek);
-  // The cut street is rendered from front right only: mirrored over a corner's own render, its
-  // neighbours would jump sides as the house opens. There the whole street stays.
-  const doorsnede = echt ? 0 : doorsnedeVraag;
+  // A corner with a render of its own has its own cut street too (straatBeelden): the camera turns
+  // to front left for damp on the right party wall, and there the left neighbour is in front.
+  const doorsnede = doorsnedeVraag;
   const [scherp, setScherp] = useState<[Texture, Texture] | null>(null);
   const klaar = useRef(onKlaar);
   klaar.current = onKlaar;
@@ -306,15 +441,10 @@ function StraatBeeld({ woning, w, l, lagen, periode, doel, open, snede = 0, plaf
         return void scherpKlaar.current?.();
       }
       t.forEach(zetKleur);
-      // One picture to the GPU per frame, before the street swaps to them: both in the frame they
-      // first showed cost ~50 ms in one go, in the middle of the blend of a type switch.
-      const naarGpu = (i: number) => {
-        if (weg) return;
-        if (i === t.length) return setScherp([t[0], t[1]]);
-        gl.initTexture(t[i]);
-        requestAnimationFrame(() => naarGpu(i + 1));
-      };
-      requestAnimationFrame(() => naarGpu(0));
+      void naarGpuInStroken(gl, t, () => weg).then((in_) => {
+        if (in_ && !weg) setScherp([t[0], t[1]]);
+        else t.forEach((x) => x.dispose());
+      });
       meld("straat", doel);
     });
     return () => {
@@ -345,22 +475,24 @@ function StraatBeeld({ woning, w, l, lagen, periode, doel, open, snede = 0, plaf
     if (!cutWil || cut?.n === doorsnede) return;
     let weg = false;
     const maat = doel === "mini" ? "klein" : doel;
-    Promise.all(straatBeelden(woning, w, maat, lagen, periode, doorsnede).map(laadScherp)).then(
+    Promise.all(straatBeelden(woning, w, maat, lagen, periode, doorsnede, hoek).map(laadScherp)).then(
       (t) => {
         if (weg) return t.forEach((x) => x.dispose());
         t.forEach(zetKleur);
-        t.forEach((x) => gl.initTexture(x));
-        setCut({ n: doorsnede, tex: [t[0], t[1]] });
+        void naarGpuInStroken(gl, t, () => weg).then((in_) => {
+          if (in_ && !weg) setCut({ n: doorsnede, tex: [t[0], t[1]] });
+          else t.forEach((x) => x.dispose());
+        });
       },
       () => meld("straat", `doorsnede ${doorsnede} ontbreekt`),
     );
     return () => { weg = true; };
-  }, [cutWil, cut, doorsnede, woning, w, lagen, periode, doel, gl]);
+  }, [cutWil, cut, doorsnede, woning, w, lagen, periode, doel, gl]); // eslint-disable-line react-hooks/exhaustive-deps -- hoek: a corner that changes the picture remounts this (Straat3D)
   useEffect(() => () => cut?.tex.forEach((t) => t.dispose()), [cut]);
   const cutRef = useRef<{ achter: Mesh | null; voor: Mesh | null }>({ achter: null, voor: null });
 
   // The render is centred on this ground point (straat.py: DOEL).
-  const midden = useMemo(() => new Vector3(w / 2, 0, l / 2 + 3), [w, l]);
+  const midden = useMemo(() => new Vector3(w / 2, 0, l / 2 + STRAAT_VOOR), [w, l]);
   const achter = useMemo(() => spiegel(midden.clone().addScaledVector(KIJK, -40), hoek, w, l, echt), [midden, hoek, w, l, echt]);
   const voor = useMemo(() => spiegel(midden.clone().addScaledVector(KIJK, 40), hoek, w, l, echt), [midden, hoek, w, l, echt]);
   // The pivot for `draai`: the house's vertical axis, the one the camera turns round. Everything
@@ -381,7 +513,18 @@ function StraatBeeld({ woning, w, l, lagen, periode, doel, open, snede = 0, plaf
   const voorU = useMemo<VoorUniforms>(() => ({
     uVaag: { value: 0 }, uSnede: { value: 0 }, uPlafond: { value: 0 }, uVloer: { value: 0 }, uSnedeAan: { value: 1 }, uHuis: { value: [0, 0, 0, 0] }, uBuur: { value: [0, 0] }, uKijk: { value: KIJK.clone() },
   }), []);
-  const voorCompile = useMemo(() => voorShader(voorU), [voorU]);
+  // The sharp crops: one for the whole street, one for the cut one. Only on a large screen with a
+  // fast line (`doel` groot), and only the one that shows: each pair is ~80 MB on the GPU.
+  const hdHeel = useHd(doel === "groot" && scherp !== null && !(cut && cut.n === doorsnede && doorsnedeNodig) ? straatHd(woning, w, lagen, periode, 0, hoek) : null);
+  const hdCut = useHd(doel === "groot" && cut !== null && cut.n === doorsnede && doorsnedeNodig ? straatHd(woning, w, lagen, periode, doorsnede, hoek) : null);
+  const voorCompile = useMemo(() => voorShader(voorU, hdHeel), [voorU, hdHeel]);
+  const achterCompile = useMemo(() => (s: Shader) => metHd(s, hdHeel, false), [hdHeel]);
+  const cutAchterCompile = useMemo(() => (s: Shader) => metHd(s, hdCut, false), [hdCut]);
+  // The cut street shares them all but the neighbour test: its neighbour stands no higher than the
+  // live house's own cut walls, so it hides nothing, and that test faded the metre of its floor
+  // along the shared wall. Only over the opened cellar, below that floor, does it stay on.
+  const cutU = useMemo<VoorUniforms>(() => ({ ...voorU, uBuur: { value: [0, 0] }, uHuis: { value: [0, 0, 0, 0] } }), [voorU]);
+  const cutCompile = useMemo(() => voorShader(cutU, hdCut), [cutU, hdCut]);
   useEffect(() => {
     voorU.uSnede.value = snede;
     voorU.uPlafond.value = plafond;
@@ -390,9 +533,12 @@ function StraatBeeld({ woning, w, l, lagen, periode, doel, open, snede = 0, plaf
     // The house's own neighbours: against its left side wall (one), or both (two).
     const n = WONING[woning]?.buren ?? 0;
     voorU.uBuur.value = [n >= 1 ? 1 : 0, n === 2 ? 1 : 0];
+    // The cut neighbour stays up to the shared wall's inside: faded over that wall too, the house's
+    // own end of it showed as a sliver in the joint (Brent, 17-12-2026).
+    cutU.uHuis.value = [n >= 1 ? 0 : -MUUR, n === 2 ? w : w + MUUR, -MUUR, l + MUUR];
     voorU.uKijk.value.set(hoek?.zij === "links" ? -1 : 1, 1, hoek?.kant === "achter" ? -1 : 1).normalize();
     invalidate();
-  }, [voorU, snede, plafond, vloer, woning, w, l, hoek, invalidate]);
+  }, [voorU, cutU, snede, plafond, vloer, woning, w, l, hoek, invalidate]);
 
   useFrame(() => {
     for (const g of [draaiRef.current, draaiVoorRef.current]) if (g) g.rotation.y = draai?.current ?? 0;
@@ -402,7 +548,7 @@ function StraatBeeld({ woning, w, l, lagen, periode, doel, open, snede = 0, plaf
     const m = voorRef.current?.material as MeshBasicMaterial | undefined;
     if (m) m.opacity = zicht.current * (1 - k);
     const ca = cutRef.current.achter, cv = cutRef.current.voor;
-    if (ca) { (ca.material as MeshBasicMaterial).opacity = zicht.current * k; ca.visible = k > 0.002; }
+    if (ca) { (ca.material as MeshBasicMaterial).opacity = zichtAchter.current * k; ca.visible = k > 0.002; }
     if (cv) { (cv.material as MeshBasicMaterial).opacity = zicht.current * k; cv.visible = k > 0.002; }
     const gm = grondRef.current?.material as MeshBasicMaterial | undefined;
     if (gm) { const t = k > 0.5 && cut ? cut.tex[0] : achterTex; if (gm.map !== t) { gm.map = t; gm.needsUpdate = true; } }
@@ -411,8 +557,9 @@ function StraatBeeld({ woning, w, l, lagen, periode, doel, open, snede = 0, plaf
     // they fade only what rises above the ground floor's ceiling, or a neighbour in the way.
     voorU.uVaag.value = 0.92 * open.current;
     voorU.uSnedeAan.value = gaten?.length ? 0 : 1;
+    cutU.uBuur.value = gaten?.length ? voorU.uBuur.value : GEEN_BUUR;
     const a = achterRef.current?.material as MeshBasicMaterial | undefined;
-    if (a) a.opacity = zicht.current;
+    if (a) a.opacity = zichtAchter.current;
     // Only while the picture stands in full: half faded, the ground would show as a plate.
     if (grondRef.current) grondRef.current.visible = zicht.current > 0.99;
   });
@@ -427,12 +574,12 @@ function StraatBeeld({ woning, w, l, lagen, periode, doel, open, snede = 0, plaf
       {/* Behind everything along the view axis: the house always covers it. */}
       <mesh ref={achterRef} position={pa} quaternion={achter.stand} scale={[achter.gespiegeld ? -1 : 1, 1, 1]} renderOrder={-12 + orde}>
         <planeGeometry args={[BREED, HOOG]} />
-        <meshBasicMaterial map={achterTex} transparent depthWrite={false} toneMapped={false} side={DoubleSide} />
+        <meshBasicMaterial map={achterTex} transparent depthWrite={false} toneMapped={false} side={DoubleSide} onBeforeCompile={achterCompile} customProgramCacheKey={SLEUTEL_ACHTER} />
       </mesh>
       {cut && (
         <mesh ref={(o) => { cutRef.current.achter = o; }} position={pa} quaternion={achter.stand} scale={[achter.gespiegeld ? -1 : 1, 1, 1]} renderOrder={-11 + orde} visible={false}>
           <planeGeometry args={[BREED, HOOG]} />
-          <meshBasicMaterial map={cut.tex[0]} transparent opacity={0} depthWrite={false} toneMapped={false} side={DoubleSide} />
+          <meshBasicMaterial map={cut.tex[0]} transparent opacity={0} depthWrite={false} toneMapped={false} side={DoubleSide} onBeforeCompile={cutAchterCompile} customProgramCacheKey={SLEUTEL_ACHTER} />
         </mesh>
       )}
       </group>
@@ -451,7 +598,7 @@ function StraatBeeld({ woning, w, l, lagen, periode, doel, open, snede = 0, plaf
       {cut && (
         <mesh ref={(o) => { cutRef.current.voor = o; }} position={pv} quaternion={voor.stand} scale={[voor.gespiegeld ? -1 : 1, 1, 1]} renderOrder={9 + orde} visible={false}>
           <planeGeometry args={[BREED, HOOG]} />
-          <meshBasicMaterial map={cut.tex[1]} transparent opacity={0} depthTest={false} depthWrite={false} toneMapped={false} side={DoubleSide} onBeforeCompile={voorCompile} />
+          <meshBasicMaterial map={cut.tex[1]} transparent opacity={0} depthTest={false} depthWrite={false} toneMapped={false} side={DoubleSide} onBeforeCompile={cutCompile} />
         </mesh>
       )}
       </group>

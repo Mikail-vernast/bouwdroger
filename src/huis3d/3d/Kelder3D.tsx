@@ -1,10 +1,10 @@
-import { useEffect, useMemo } from "react";
-import { useFrame, useLoader } from "@react-three/fiber";
-import { MeshStandardMaterial, RepeatWrapping, SRGBColorSpace, type Texture, TextureLoader } from "three";
-import { FH, SLAB, T } from "../maten";
+import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import { useFrame, useLoader, useThree } from "@react-three/fiber";
+import { type Group, MeshStandardMaterial, RepeatWrapping, SRGBColorSpace, type Texture, TextureLoader } from "three";
+import { FH, H, HC, SLAB, T, TI } from "../maten";
 import { KELDER, KOKER, kelderRaam, kelderTrap } from "../kelder";
 import type { Hoek } from "../types";
-import type { Raam, Trap } from "../woning";
+import type { Kamer, Opening, Raam, Trap } from "../woning";
 import { KELDER_TEXTUUR, TEXTUUR } from "./bestanden";
 import { Bouwer, muurMinGaten } from "./geo";
 
@@ -38,7 +38,42 @@ function tegel(t: Texture, pw: number, ph: number): Texture {
   return c;
 }
 
-function bouwKelder(w: number, l: number, hoek: Hoek, trap: Trap, raam: Raam) {
+/** An inner wall between two cellar rooms: the line it stands on and its stretch, with the openings in it. */
+interface Wand { as: "x" | "z"; vast: number; a0: number; a1: number; gaten: { a0: number; a1: number }[] }
+
+/** The walls between the cellar's rooms: along the front and right edge of each that is not an outer wall. */
+function tussenwanden(kamers: readonly Kamer[], openingen: readonly Opening[], w: number, l: number): Wand[] {
+  const uit: Wand[] = [];
+  const wand = (as: "x" | "z", vast: number, a0: number, a1: number) => uit.push({
+    as, vast, a0, a1,
+    gaten: openingen.filter((o) => o.as === as && Math.abs(o.vast - vast) < 1e-6 && o.tot > a0 && o.van < a1).map((o) => ({ a0: o.van, a1: o.tot })),
+  });
+  for (const k of kamers) {
+    if (k.z + k.l < l - 1e-6) wand("x", k.z + k.l, k.x, k.x + k.w);
+    if (k.x + k.w < w - 1e-6) wand("z", k.x + k.w, k.z, k.z + k.l);
+  }
+  return uit;
+}
+
+/**
+ * The house's ground floor where the cellar is smaller than the house: a concrete slab on the soil,
+ * with the first bricks of the facades on it, so the cellar's share of the house reads at a glance.
+ */
+function bouwPlaat(w: number, l: number, huisW: number, huisL: number) {
+  const B = new Bouwer();
+  const put = { a0: -T, a1: w + T, b0: -T, b1: l + T }, y = 0.05, hoog = 0.3;
+  for (const r of muurMinGaten(-T, huisW + T, -T, huisL + T, [put])) B.blok("beton", r.a0, r.a1, -0.2, y, r.b0, r.b1, { boven: "vloer" });
+  const rand = (x0: number, x1: number, z0: number, z1: number) => {
+    for (const r of muurMinGaten(x0, x1, z0, z1, [put])) B.blok("baksteen", r.a0, r.a1, y, hoog, r.b0, r.b1, { boven: "snede" });
+  };
+  rand(-T, huisW + T, huisL, huisL + T);
+  rand(-T, huisW + T, -T, 0);
+  rand(-T, 0, 0, huisL);
+  rand(huisW, huisW + T, 0, huisL);
+  return B.bouw();
+}
+
+function bouwKelder(w: number, l: number, hoek: Hoek, trap: Trap, raam: Raam, wanden: readonly Wand[]) {
   const B = new Bouwer();
   const yb = KELDER * FH, yf = yb + SLAB;
   const voorNabij = hoek.kant === "voor", rechtsNabij = hoek.zij === "rechts";
@@ -154,8 +189,23 @@ function bouwKelder(w: number, l: number, hoek: Hoek, trap: Trap, raam: Raam) {
     const d = aan + (dWEind - aan) * f, y = neusY(d) + lh - 0.02;
     B.blok("leuning", xOp(d) - 0.012, xOp(d) + 0.012, y - 0.03, y, Math.min(zW, tz0 + 0.001), Math.max(zW, tz0 + 0.001));
   }
-  inrichten(B, w, l, hoek, trap, raam, yf);
+  // The walls between the rooms, cut at the height of every other inner wall (HC), so each room's floor shows.
+  for (const v of wanden) {
+    for (const r of muurMinGaten(v.a0, v.a1, 0, HC, v.gaten.map((g) => ({ ...g, b0: 0, b1: H })))) {
+      if (v.as === "x") B.blok("baksteen", r.a0, r.a1, yf, yf + HC, v.vast - TI / 2, v.vast + TI / 2, { boven: "snede" });
+      else B.blok("baksteen", v.vast - TI / 2, v.vast + TI / 2, yf, yf + HC, r.a0, r.a1, { boven: "snede" });
+    }
+  }
+
+  inrichten(B, w, l, hoek, trap, raam, yf, wanden);
   return B.bouw();
+}
+
+/** One step of a critically damped spring (0,18 s) from `x` to `doel` with speed `v`: the new place and speed. */
+function veer(x: number, doel: number, v: number, dt: number): [number, number] {
+  const om = 2 / 0.18, k = om * dt, demp = 1 / (1 + k + 0.48 * k * k + 0.235 * k * k * k);
+  const af = x - doel, t = (v + om * af) * dt, v1 = (v - om * t) * demp, x1 = doel + (af + t) * demp;
+  return Math.abs(x1 - doel) < 0.002 && Math.abs(v1) < 0.02 ? [doel, 0] : [x1, v1];
 }
 
 /** A tiny deterministic random, so the boxes stand the same way every time. */
@@ -254,7 +304,7 @@ const STUKKEN = [REK, WERKBANK, KETEL, DIEPVRIES, WIJNREK, DOZEN];
  * the cut would slice them), clear of the stair and its foot, and out of the far corners,
  * where the mould shows. Each piece takes the free spot nearest the middle of its wall.
  */
-function plaatsStukken(w: number, l: number, hoek: Hoek, trap: Trap, raam: Raam) {
+function plaatsStukken(w: number, l: number, hoek: Hoek, trap: Trap, raam: Raam, wanden: readonly Wand[] = []) {
   const voorNabij = hoek.kant === "voor", rechtsNabij = hoek.zij === "rechts";
   const muren: Muur[] = [
     { as: "x", vast: 0, binnen: 1, lengte: w, ver: voorNabij },
@@ -273,6 +323,12 @@ function plaatsStukken(w: number, l: number, hoek: Hoek, trap: Trap, raam: Raam)
   const bezet: Rechthoek[] = [{ x0: trap.x - 0.25, x1: trap.x + trap.w + 0.25, z0: trap.z - 0.25, z1: trap.z + trap.l + 0.25 }, voet,
     // The window stays free: nothing tall in front of it, and the flood pours in there.
     { x0: raam.van - 0.25, x1: raam.tot + 0.25, z0: -1, z1: 0.9 }];
+  for (const v of wanden) {
+    const d = TI / 2 + 0.06;
+    bezet.push(v.as === "x" ? { x0: v.a0, x1: v.a1, z0: v.vast - d, z1: v.vast + d } : { x0: v.vast - d, x1: v.vast + d, z0: v.a0, z1: v.a1 });
+    // And a step free on either side of each opening.
+    for (const g of v.gaten) bezet.push(v.as === "x" ? { x0: g.a0, x1: g.a1, z0: v.vast - 0.8, z1: v.vast + 0.8 } : { x0: v.vast - 0.8, x1: v.vast + 0.8, z0: g.a0, z1: g.a1 });
+  }
   const gekozen: { stuk: (typeof STUKKEN)[number]; m: Muur; u: number; vak: Rechthoek }[] = [];
   for (const stuk of STUKKEN) {
     let keus: { m: Muur; u: number } | null = null;
@@ -305,8 +361,8 @@ export function kelderBezet(w: number, l: number, hoek: Hoek, trappen: readonly 
   return plaatsStukken(w, l, hoek, trap, kelderRaam(trappen, w)).gekozen.map((g) => ({ vak: g.vak }));
 }
 
-function inrichten(B: Bouwer, w: number, l: number, hoek: Hoek, trap: Trap, raam: Raam, yf: number) {
-  const { gekozen, plek, vak } = plaatsStukken(w, l, hoek, trap, raam);
+function inrichten(B: Bouwer, w: number, l: number, hoek: Hoek, trap: Trap, raam: Raam, yf: number, wanden: readonly Wand[]) {
+  const { gekozen, plek, vak } = plaatsStukken(w, l, hoek, trap, raam, wanden);
   const rnd = toeval(7);
   for (const { stuk, m, u } of gekozen) {
     const blok = (mat: string, u0: number, u1: number, n0: number, n1: number, y0: number, y1: number) => {
@@ -322,16 +378,23 @@ function inrichten(B: Bouwer, w: number, l: number, hoek: Hoek, trap: Trap, raam
 }
 
 interface Props {
+  /** The cellar's own size, and the house's over it. */
   w: number;
   l: number;
+  huisW?: number;
+  huisL?: number;
   hoek: Hoek;
+  kamers?: readonly Kamer[];
+  openingen?: readonly Opening[];
   /** The house's stairs: the cellar stair goes under the ground floor's. */
   trappen: readonly Trap[];
   /** How much of the street picture stands: its garden replaces the grass on the soil. */
   straat?: { readonly current: number };
 }
 
-export default function Kelder3D({ w, l, hoek, trappen, straat }: Props) {
+const GEEN: never[] = [];
+
+export default function Kelder3D({ w, l, huisW = w, huisL = l, hoek, trappen, kamers = GEEN, openingen = GEEN, straat }: Props) {
   const [grondTex, betonTex, steenTex] = useLoader(TextureLoader, [KELDER_TEXTUUR.grond, KELDER_TEXTUUR.beton, TEXTUUR.baksteen]);
   const mats = useMemo(() => {
     const grond = tegel(grondTex, 1, 3.4), beton = tegel(betonTex, 1, 1), steen = tegel(steenTex, 16 * 0.202, 32 * 0.062);
@@ -365,6 +428,7 @@ export default function Kelder3D({ w, l, hoek, trappen, straat }: Props) {
       ["zwart", s("#26272a", { roughness: 0.6 })],
       ["koper", s("#b87333", { metalness: 0.8, roughness: 0.3 })],
       ["rood", s("#b83a2e", { roughness: 0.45 })],
+      ["snede", s("#33241d", { roughness: 1 })],
       ["fles", s("#25402a", { roughness: 0.15, metalness: 0.2 })],
     ]);
   }, [grondTex, betonTex, steenTex]);
@@ -384,14 +448,39 @@ export default function Kelder3D({ w, l, hoek, trappen, straat }: Props) {
 
   const trap = useMemo<Trap>(() => kelderTrap(trappen, w), [trappen, w]);
   const raam = useMemo(() => kelderRaam(trappen, w), [trappen, w]);
-  const geos = useMemo(() => bouwKelder(w, l, hoek, trap, raam), [w, l, hoek, trap, raam]);
+  const wanden = useMemo(() => tussenwanden(kamers, openingen, w, l), [kamers, openingen, w, l]);
+  const geos = useMemo(() => bouwKelder(w, l, hoek, trap, raam, wanden), [w, l, hoek, trap, raam, wanden]);
+  const plaat = useMemo(() => (w < huisW - 0.02 || l < huisL - 0.02 ? bouwPlaat(w, l, huisW, huisL) : null), [w, l, huisW, huisL]);
+  useEffect(() => () => { for (const g of plaat?.values() ?? []) g.dispose(); }, [plaat]);
+
+  // Another size grows or shrinks from the old one, on the same critically damped spring as the
+  // house's width (IsoHouse3D): dragging the slider moves the walls instead of jumping them.
+  const groep = useRef<Group>(null);
+  const nu = useRef({ w, l, vw: 0, vl: 0 });
+  const invalidate = useThree((s) => s.invalidate);
+  useLayoutEffect(() => {
+    groep.current?.scale.set(nu.current.w / w, 1, nu.current.l / l);
+    invalidate();
+  }, [w, l, invalidate]);
+  useFrame((_, delta) => {
+    const n = nu.current;
+    if (n.w === w && n.l === l) return;
+    const dt = Math.min(0.05, delta);
+    [n.w, n.vw] = veer(n.w, w, n.vw, dt);
+    [n.l, n.vl] = veer(n.l, l, n.vl, dt);
+    groep.current?.scale.set(n.w / w, 1, n.l / l);
+    invalidate();
+  });
   useEffect(() => () => { for (const g of geos.values()) g.dispose(); }, [geos]);
 
   return (
-    <group>
-      {[...geos].map(([k, g]) => (
-        <mesh key={k} geometry={g} material={mats.get(k)} castShadow={!ZONDER_SCHADUW.has(k)} receiveShadow />
-      ))}
-    </group>
+    <>
+      <group ref={groep}>
+        {[...geos].map(([k, g]) => (
+          <mesh key={k} geometry={g} material={mats.get(k)} castShadow={!ZONDER_SCHADUW.has(k)} receiveShadow />
+        ))}
+      </group>
+      {plaat && [...plaat].map(([k, g]) => <mesh key={k} geometry={g} material={mats.get(k)} castShadow receiveShadow />)}
+    </>
   );
 }

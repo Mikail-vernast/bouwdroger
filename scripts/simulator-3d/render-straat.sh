@@ -6,7 +6,7 @@
 #   scripts/simulator-3d/render-straat.sh rijwoning 7.5            # 1950–1990
 #   scripts/simulator-3d/render-straat.sh rijwoning 7.5 voor1950   # with neighbours of that period
 #   scripts/simulator-3d/render-straat.sh alles                    # every type, width and period
-#   scripts/simulator-3d/render-straat.sh rijwoning 7.5 na1990 1   # neighbours cut at the ground floor's ceiling
+#   scripts/simulator-3d/render-straat.sh rijwoning 7.5 na1990 1   # the two neighbours on the camera side cut open at the ground floor
 #   scripts/simulator-3d/render-straat.sh appartementen            # the 18 apartment streets
 #   scripts/simulator-3d/render-straat.sh appartementen-na1990     # the modern apartment block (2)
 #   scripts/simulator-3d/render-straat.sh doorsnede                # every cut street the simulators use
@@ -42,7 +42,7 @@ render() { # woning breedte [periode] [snede]; HOEK uit de omgeving (vr als ze l
   done
   # A corner of its own: into the fixed list the simulator reads (bestanden.ts), only now that
   # its files are there, so it never asks for one that is not.
-  if [[ -n $hoek ]]; then
+  if [[ -n $hoek && -z $snede ]]; then
     python3 - $REPO/src/huis3d/3d/bestanden.ts $naam <<'PY'
 import sys
 p, naam = sys.argv[1], sys.argv[2]
@@ -77,11 +77,23 @@ elif [[ ${1:-} == appartementen-na1990 ]]; then
   echo "APPARTEMENTEN NA1990 KLAAR"
 elif [[ ${1:-} == doorsnede ]]; then
   # The cut streets (SNEDE in straat.py) the simulator blends to while the house opens: per
-  # storey (1 = ground floor, 2 = first floor) and period. Only a row house has a neighbour on
-  # the camera side; at the widths the damp simulator draws. Without one, the simulator keeps
-  # the whole street (fallback), so a batch can come in parts.
+  # storey (1 = ground floor, 2 = first floor), period and corner. Only a row house has a
+  # neighbour on the camera side; at the widths the damp simulator draws, the corners at 7.5 as in
+  # `hoeken`: 30 renders, the ones seen most first. Without one, the simulator keeps the whole
+  # street (fallback), so a batch can come in parts. COMMIT=1 commits and pushes every finished
+  # render; VANAF=<file> skips those already newer than that file, to go on after a stop.
   for s in 1 2; do
-    for p in "" voor1950 na1990; do render rijwoning 7.5 "$p" $s; render rijwoning 6 "$p" $s; done
+    for hb in "vr 7.5" "vl 7.5" "vr 6" "ar 7.5" "al 7.5"; do
+      h=${hb% *} b=${hb#* }
+      for p in voor1950 "" na1990; do
+        nm=rijwoning-b$(python3 -c "print(round($b*10))")${p:+-$p}-snede$s; [[ $h != vr ]] && nm=$nm-$h
+        if [[ -n ${VANAF:-} && $WEBP/$nm-voor-mini.webp -nt $VANAF ]]; then echo "AL ER $nm"; continue; fi
+        HOEK=$h render rijwoning $b "$p" $s || continue
+        if [[ -n ${COMMIT:-} ]]; then
+          git -C $REPO add $WEBP/$nm-achter* $WEBP/$nm-voor* && git -C $REPO commit -qm "feat(straat): render $nm" && git -C $REPO push -q
+        fi
+      done
+    done
   done
   echo "DOORSNEDE KLAAR"
 elif [[ ${1:-} == hoeken ]]; then
