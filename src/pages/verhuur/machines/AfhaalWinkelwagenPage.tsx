@@ -87,6 +87,19 @@ const AfhaalWinkelwagenPage = () => {
   const startVol = Boolean(start) && blocked.includes(start);
   const voorstel = startVol ? firstFreeDate(start, blocked, horizonDays) : null;
 
+  /*
+    Valt de voorgevulde dag binnen de wachttijd, dan schuift de startdatum
+    vanzelf op naar de eerstvolgende vrije dag (17-12-2026, op vraag).
+    Hiervoor stond daar een waarschuwing en bleef "Verder boeken" grijs: de
+    klant kwam binnen op een dode knop met een melding over een dag die hij
+    zelf niet gekozen had. De volle dagen blijven uitgeschakeld in de agenda,
+    dus niemand kan er alsnog een kiezen -- hij begint er alleen niet meer op.
+  */
+  useEffect(() => {
+    if (voorstel) zet({ date: voorstel });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [voorstel]);
+
   return (
     <div className="v3c as">
       <PageMeta {...SEO.verhuurAfhalenWinkelwagen} />
@@ -114,20 +127,14 @@ const AfhaalWinkelwagenPage = () => {
                   onDays={(dagen) => zet({ days: dagen })}
                 />
                 {checkingDates && <p className="hint">Beschikbaarheid nakijken…</p>}
-                {startVol && (
+                {/*
+                  Alleen nog de uitzondering waar niets te schuiven valt. Een
+                  stille pagina met een dode knop laat de klant raden; een
+                  melding over een dag die vanzelf opschuift is ruis.
+                */}
+                {startVol && !voorstel && (
                   <div className="warn" role="status">
-                    <b>Op deze dag is uw selectie niet voor de hele periode vrij.</b>{" "}
-                    {voorstel ? (
-                      <>
-                        De eerstvolgende vrije dag is{" "}
-                        <button type="button" onClick={() => zet({ date: voorstel })}>
-                          {datumLang(voorstel)}
-                        </button>
-                        .
-                      </>
-                    ) : (
-                      <>De komende weken is er niets vrij. Bel ons op 03 689 90 65.</>
-                    )}
+                    <b>De komende weken is er niets vrij.</b> Bel ons op 03 689 90 65.
                   </div>
                 )}
               </section>
