@@ -26,7 +26,7 @@ import {
   TextureLoader,
   Vector3,
 } from "three";
-import type { Kamer, Opening, Raam, Trap, Wand } from "../../woning";
+import type { Kamer, Opening, Raam, Trap, Wand, Vak } from "../../woning";
 import type { Meubel, Wijk } from "../../types";
 import { Bouwer, muurMinGaten, type UvFn, type V3 } from "../geo";
 import { FH, H, HC, SLAB, T, TI, VENSTER_OP } from "../../maten";
@@ -230,7 +230,7 @@ function blokOp(B: Bouwer, mat: string, z: Zijde, n0: number, n1: number, a0: nu
 }
 
 function bouwAfwerking(laag: Kamer[], openingen: Opening[], ramen: Raam[], trappen: Trap[], w: number, l: number, yf: number,
-  afw: Map<string, Afwerking>, ins: LaagInrichting, groepVan: ReadonlyMap<Stuk, string> = new Map(), gevelH = H): Afwerkingen {
+  afw: Map<string, Afwerking>, ins: LaagInrichting, groepVan: ReadonlyMap<Stuk, string> = new Map(), gevelH = H, luik: Vak | null = null): Afwerkingen {
   const vast = new Bouwer(), binnen = new Bouwer(), gevel = new Bouwer(), schaduw = new Bouwer();
   const gat = trappen.find((t) => !t.op);
   for (const k of laag) {
@@ -239,6 +239,7 @@ function bouwAfwerking(laag: Kamer[], openingen: Opening[], ramen: Raam[], trapp
     // Vloer, met het trapgat eruit.
     vast.kleur = lin(a.vloerTint);
     const gaten = gat ? [{ a0: gat.x, a1: gat.x + gat.w, b0: gat.z, b1: gat.z + gat.l }] : [];
+    if (luik) gaten.push({ a0: luik.x0, a1: luik.x1, b0: luik.z0, b1: luik.z1 });
     for (const r of muurMinGaten(k.x, k.x + k.w, k.z, k.z + k.l, gaten)) {
       vast.quad(`afw-${a.vloer}`, [r.a0, yf + 0.005, r.b0], [r.a1, yf + 0.005, r.b0], [r.a1, yf + 0.005, r.b1], [r.a0, yf + 0.005, r.b1], [0, 100, 0], a.vloer === "visgraat" ? VISGRAAT_UV : undefined);
     }
@@ -368,6 +369,8 @@ interface Props {
   gevelHoogte?: number;
   /** On an attic: the free height under the roof at depth z (maten.zolderHoogte). */
   dakHoogte?: (z: number) => number;
+  /** The hatch to the cellar in this floor (kelder.ts): cut out of the finish, and kept clear. */
+  luik?: Vak | null;
 }
 
 export type { Meubel };
@@ -416,7 +419,7 @@ function meubel<M extends Material>(m: M): M {
 }
 
 export default function Interieur(props: Props) {
-  const { laag, kamers, openingen, ramen, trappen, w, l, act, binnenRef, inrichtingRef, snij, zicht, nat, onVakken, onMeubels, wijk, gevelHoogte = H, dakHoogte } = props;
+  const { laag, kamers, openingen, ramen, trappen, w, l, act, binnenRef, inrichtingRef, snij, zicht, nat, onVakken, onMeubels, wijk, gevelHoogte = H, dakHoogte, luik = null } = props;
   const gltf = useLoader(GlbLoader, INTERIEUR.glb);
   const kit = useLoader(FileLoader, INTERIEUR.manifest, (ld) => ld.setResponseType("json")) as unknown as Manifest;
   const tex = useLoader(TextureLoader, TEX_NAMEN.map((n) => INTERIEUR.tex[n]));
@@ -424,8 +427,8 @@ export default function Interieur(props: Props) {
 
   const afw = useMemo(() => afwerkingVoor(kamers), [kamers]);
   const ins = useMemo(
-    () => richLaagIn({ laag, openingen, ramen, trappen, w, l, kit, palet: (k) => afw.get(k.id)!.palet, dakHoogte }),
-    [laag, openingen, ramen, trappen, w, l, kit, afw, dakHoogte],
+    () => richLaagIn({ laag, openingen, ramen, trappen, w, l, kit, palet: (k) => afw.get(k.id)!.palet, dakHoogte, luik }),
+    [laag, openingen, ramen, trappen, w, l, kit, afw, dakHoogte, luik],
   );
   useEffect(() => onVakken?.(ins.vakken), [ins, onVakken]);
   useEffect(() => onMeubels?.(meubelsVan(ins.stukken, kit)), [ins, kit, onMeubels]);
@@ -468,9 +471,9 @@ export default function Interieur(props: Props) {
       wijkLaatste: new Map([...wijkVal].map(([g, v]) => [g, v.size ? Math.max(...v.values()) : -1])),
       wijkNieuw: new Set([...groepen].filter(([, st]) => st.some((x) => val.has(x))).map(([g]) => g)),
       deuren: voegSamen(ins.stukken.filter((s) => s.wand), prims, kit, 0),
-      afw: bouwAfwerking(laag, openingen, ramen, trappen, w, l, yf, afw, ins, groepVan, gevelHoogte),
+      afw: bouwAfwerking(laag, openingen, ramen, trappen, w, l, yf, afw, ins, groepVan, gevelHoogte, luik),
     };
-  }, [gltf, kit, ins, laag, openingen, ramen, trappen, w, l, yf, afw, wijkGroep, gevelHoogte, reduced]);
+  }, [gltf, kit, ins, laag, openingen, ramen, trappen, w, l, yf, afw, wijkGroep, gevelHoogte, reduced, luik]);
   useEffect(() => () => {
     for (const m of [geo.meubels, geo.deuren, geo.afw.vast, geo.afw.binnen, geo.afw.gevel, ...geo.wijkend.values()]) for (const g of m.values()) g.dispose();
     geo.afw.schaduw.dispose();
