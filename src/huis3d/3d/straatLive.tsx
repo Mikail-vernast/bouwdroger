@@ -22,7 +22,7 @@ import { straatPeriodeVan, warm, type StraatWoning } from "./bestanden";
   from everywhere.
 */
 
-interface Data {
+export interface Data {
   mat: string[];
   verf: [number, number, number][];
   /** Material, then x0 x1 y0 y1 z0 z1 in mm. */
@@ -112,6 +112,49 @@ function uvVoor(n: number[], s: Soort): (q: number[]) => [number, number] {
 }
 
 const HAAG_KLEUR = [66, 88, 20] as const;
+
+/**
+ * The street's scripts cut the two neighbours beside the house open and leave the rest of the row whole.
+ * In the picture those stand out of frame, but as the camera turns the next roof swung in over the open
+ * rooms and out again (Brent, 18-12-2026). So the rest of the row on that side opens as well: each
+ * further pair of houses becomes a copy of the cut pair, fitted to the width of the houses it replaces.
+ */
+export function openRij(d: Data, zij: "links" | "rechts", w: number, l: number): Data {
+  const k = zij === "rechts" ? 1 : -1, huis = k > 0 ? w * 1000 : 0, diep = l * 1000;
+  const uiterst = (v: number[], as: number, blok: boolean): [number, number] => {
+    if (blok) return [v[1 + as * 2], v[2 + as * 2]];
+    let a = Infinity, b = -Infinity;
+    for (let i = 1 + as; i < v.length; i += 3) { a = Math.min(a, v[i]); b = Math.max(b, v[i]); }
+    return [a, b];
+  };
+  /** In the row itself, so not across the street nor in the gardens. */
+  const inRij = (v: number[], blok: boolean) => { const [a, b] = uiterst(v, 2, blok), m = (a + b) / 2; return m > -800 && m < diep + 800; };
+  // Measured away from the house: where each whole roof in the row begins and ends.
+  const daken = new Map<number, number>();
+  for (const v of d.vlak) {
+    if (d.mat[v[0]] !== "pannen" || !inRij(v, false)) continue;
+    const [a, b] = uiterst(v, 0, false).map((x) => (x - huis) * k).sort((p, q) => p - q);
+    if (a > 0) daken.set(a, Math.max(b, daken.get(a) ?? 0));
+  }
+  const rij = [...daken].sort((p, q) => p[0] - q[0]);
+  // The cut pair fills the space up to the first whole roof; without one there is nothing to open.
+  const van = 240, tot = rij[0]?.[0] ?? 0;
+  if (tot - van < 4000) return d;
+  const plek = (v: number[], blok: boolean) => { const [a, b] = uiterst(v, 0, blok); return ((a + b) / 2 - huis) * k; };
+  const uit: Pick<Data, "blok" | "vlak"> = { blok: [], vlak: [] };
+  for (const soort of ["blok", "vlak"] as const) {
+    const blok = soort === "blok";
+    const paar = d[soort].filter((v) => { const x = plek(v, blok); return x > van && x < tot && inRij(v, blok); });
+    uit[soort] = d[soort].filter((v) => plek(v, blok) < tot || !inRij(v, blok));
+    for (let i = 0; i < rij.length; i += 2) {
+      // An odd last house gets a whole pair: what runs on past it is out of sight.
+      const begin = rij[i][0], s = rij[i + 1] ? (rij[i + 1][1] - begin) / (tot - van) : 1;
+      const x = (q: number) => Math.round(huis + k * (begin + ((q - huis) * k - van) * s));
+      for (const v of paar) uit[soort].push(v.map((q, j) => (j > 0 && (blok ? j < 3 : j % 3 === 1) ? x(q) : q)));
+    }
+  }
+  return { ...d, ...uit };
+}
 
 function bouwStraat(d: Data, modern: boolean, y0: number): { soorten: Map<Soort, BufferGeometry>; schaduw: BufferGeometry } {
   const bakken = new Map<Soort, Bak>();
@@ -464,7 +507,7 @@ export default function StraatLive({ naam, woning, w, breedNu, l, snede, zij, zi
     const c = cache.current;
     let b = c.get(data.naam);
     if (b) c.delete(data.naam);
-    else b = maak(data.d, gedeeld, grond.tex, modern, y0, w, l, u, rt.texture, soort);
+    else b = maak(data.naam === naam ? data.d : openRij(data.d, data.naam.endsWith("-r") ? "rechts" : "links", w, l), gedeeld, grond.tex, modern, y0, w, l, u, rt.texture, soort);
     c.set(data.naam, b);
     // The oldest go: a few widths are enough to slide back and forth.
     for (const [k, x] of c) { if (c.size <= STRATEN_BEWAARD) break; if (x !== b && x !== vorig.current) { x.weg(); c.delete(k); } }
