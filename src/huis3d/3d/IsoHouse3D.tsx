@@ -42,7 +42,7 @@ import { bouwOmgeving } from "./omgeving";
 import { PERIODE_STIJL, periodeVan, type Periode } from "../periode";
 import { useReducedMotion } from "../useReducedMotion";
 import { useTaal } from "../taal";
-import { STRAAT_VOOR, TEXTUUR, binnenStraat, budget3D, heeftStraat, hoekSleutel, straatHoekEcht, meld, naRust, straatBeelden, straatMaat, straatPeriodeVan, voorlaad, warm, type StraatWoning, GRAS_TEXTUUR } from "./bestanden";
+import { STRAAT_VOOR, TEXTUUR, binnenStraat, budget3D, buurSnede, heeftStraat, hoekSleutel, straatHoekEcht, meld, naRust, straatBeelden, straatMaat, straatPeriodeVan, voorlaad, warm, type StraatWoning, GRAS_TEXTUUR } from "./bestanden";
 import Straat3D, { StraatVangnet } from "./straat";
 import StraatLive, { liveNaam, warmLive } from "./straatLive";
 
@@ -1330,7 +1330,7 @@ function Scene(props: SceneProps) {
   // The street in real 3D for while the camera turns (straatLive.tsx); null where it was never exported.
   const liveW = sWoning === woning ? sW : w;
   const live = draaitOoit && heeftStraat(woning) ? liveNaam(woning, liveW, straatLagen, periode) : null;
-  const liveSnede = open && woning === "rijwoning" ? (act <= 0 ? 1 : act === 1 && act < lagen ? 2 : 0) : 0;
+  const liveSnede = open ? buurSnede(woning, hoek.zij, act, lagen) : 0;
   /** How wide the house stands right now, for the live street beside it. */
   const breedNu = useRef(w);
   // Another period has its own street (neighbours of that time): it cross-fades like another width.
@@ -1817,7 +1817,7 @@ function Scene(props: SceneProps) {
           <Suspense fallback={null}>
             <Straat3D
               woning={st.woning} w={st.w} l={st.l} lagen={st.lagen} periode={st.periode} doel={straatMaat(budget3D(), GSM)}
-              open={openStand} snede={yfAct + HC} plafond={Math.max(yfAct, SLAB) + H} vloer={yfAct} doorsnede={st.woning !== "rijwoning" ? 0 : act <= 0 ? 1 : act === 1 && act < lagen ? 2 : 0} doorsnedeNodig={open} zicht={{ get current() { return st.zicht.current * beeldVoor.current; } }} zichtAchter={{ get current() { return st.zicht.current * beeldAchter.current; } }} orde={straten.length - 1 - i} onKlaar={() => straatKlaar(st.sleutel)} onScherp={() => setScherpe(st.sleutel)} hoek={hoek} draai={straatDraai} hoekStaat={straatHoekStaat} gaten={gaten}
+              open={openStand} snede={yfAct + HC} plafond={Math.max(yfAct, SLAB) + H} vloer={yfAct} doorsnede={st.woning === "rijwoning" || straatHoekEcht(st.woning, st.w, st.periode, hoek) ? buurSnede(st.woning, hoek.zij, act, lagen) : 0} doorsnedeNodig={open} zicht={{ get current() { return st.zicht.current * beeldVoor.current; } }} zichtAchter={{ get current() { return st.zicht.current * beeldAchter.current; } }} orde={straten.length - 1 - i} onKlaar={() => straatKlaar(st.sleutel)} onScherp={() => setScherpe(st.sleutel)} hoek={hoek} draai={straatDraai} hoekStaat={straatHoekStaat} gaten={gaten}
             />
           </Suspense>
         </StraatVangnet>
