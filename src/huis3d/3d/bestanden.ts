@@ -161,6 +161,14 @@ export const HD_HOOG = 20;
 export const HD_OMHOOG = 3;
 const STRAAT_HD: ReadonlySet<string> = new Set([
   // STRAAT_HD_LIJST
+  "halfopen-b80-snede1-al",
+  "halfopen-b80-snede1-vl",
+  "halfopen-b80-snede2-al",
+  "halfopen-b80-snede2-vl",
+  "halfopen-b80-na1990-snede1-al",
+  "halfopen-b80-na1990-snede1-vl",
+  "halfopen-b80-na1990-snede2-al",
+  "halfopen-b80-na1990-snede2-vl",
   "appartement-b90-l1",
   "appartement-b90-l1-na1990",
   "appartement-b90-l2",
@@ -226,6 +234,17 @@ export function straatHoekEcht(woning: StraatWoning, breedte: number, periode: P
   if (c === "vr") return false;
   const p = periode === "1950-1990" ? "" : `-${periode}`;
   return STRAAT_HOEKEN.has(`${woning}-b${Math.round(breedte * 10)}${p}-${c}`);
+}
+
+/**
+ * The storey at which the neighbours in front of the opened house stand cut open with it (1 ground
+ * floor, 2 first floor), or 0: whole. A terraced house has them at both sides, a semi-detached one
+ * only its attached half, on the left; from there its roof hid the rooms and the party wall stuck
+ * through it (Brent, 18-12-2026).
+ */
+export function buurSnede(woning: string, zij: Hoek["zij"], act: number, lagen: number): 0 | 1 | 2 {
+  if (woning !== "rijwoning" && !(woning === "halfopen" && zij === "links")) return 0;
+  return act <= 0 ? 1 : act === 1 && act < lagen ? 2 : 0;
 }
 
 type Verbinding = { saveData?: boolean; effectiveType?: string };

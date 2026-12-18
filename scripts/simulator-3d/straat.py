@@ -100,7 +100,9 @@ SX = -1 if HOEK[1] == "l" else 1  # the camera's side along x: +1 right of the h
 SZ = -1 if HOEK[0] == "a" else 1  # along z: +1 in front (the street), -1 behind (the gardens)
 # The apartment is laid out for front right only: it keeps the camera side empty.
 assert HOEK == "vr" or WONING != "appartement", "HOEK alleen voor rijwoning, halfopen en open"
-assert not SNEDE or WONING == "rijwoning", "SNEDE alleen voor rijwoning"
+# A semi-detached house has its one attached neighbour on the left: only from a left corner does
+# it stand in front (Brent 18-12-2026).
+assert not SNEDE or WONING == "rijwoning" or (WONING == "halfopen" and SX < 0), "SNEDE alleen voor rijwoning, en halfopen vanaf links"
 NAAM = f"{WONING}-b{round(W * 10)}" + (f"-l{BOUWLAGEN}" if APP else "") + (f"-{PERIODE}" if PERIODE else "") + (f"-snede{SNEDE}" if SNEDE else "") + (f"-{HOEK}" if HOEK != "vr" else "")
 T, FH = 0.24, 2.9
 # Vloer van de live unit boven de straat: twee bouwlagen eronder (IsoHouse3D: het spook-blok).
@@ -2194,7 +2196,9 @@ def doorsnijden():
     eigen_rij = [h for h in BUURHUIZEN if h[2] < L and h[3] > 0]
     naast = [h for h in eigen_rij if (h[0] >= W - 0.01 if SX > 0 else h[1] <= 0.01)]
     naast.sort(key=lambda h: h[0] * SX)
-    assert len(naast) >= 2, "geen twee buren aan de camerakant"
+    # A semi-detached pair: only the attached half. The next pair stands a drive further on, clear of it.
+    hoeveel = 2 if BUREN == 2 else 1
+    assert len(naast) >= hoeveel, "geen buren aan de camerakant"
     M["snede"] = kleur("snede", srgb("#2a2422"), 0.95)  # IsoHouse3D "snede"
     M["binnen"] = kleur("binnen", srgb("#efe3d1"), 0.9)  # plaster, palet.ts "wit"
     M["achterwand"] = kleur("achterwand", srgb("#221f1d"), 0.95)  # seen through the windows: dark, as before
@@ -2212,7 +2216,7 @@ def doorsnijden():
         M[f"vloer-{v}"] = tegel(f"vloer-{v}", f"{REPO}/public/simulator/3d/interieur/{v}.webp", 0.6, reliëf=0.15)
     M["accent0"] = kleur("accent0", srgb("#dba98a"), 0.9)  # warm, like the live living room
     M["accent1"] = kleur("accent1", srgb("#b3bea0"), 0.9)  # palet.ts "salie"
-    for nr, h in enumerate(naast[:2]):
+    for nr, h in enumerate(naast[:hoeveel]):
         snijd_huis(nr, *h)
 
 
@@ -2250,7 +2254,10 @@ def snijd_huis(nr, x0, x1, z0, z1, kant, naam, deur_rechts):
         pts = [to3(o.matrix_world @ Vector(c)) for c in o.bound_box]
         cx, cz = sum(p.x for p in pts) / 8, sum(p.z for p in pts) / 8
         # Tight along the row: the next house's door frame stands 0.6 m from the shared wall.
-        if not (x0 - 0.05 <= cx <= x1 + 0.05 and z0 - 0.7 <= cz <= z1 + 0.7):
+        # Its own parts a little wider: the barge board of a free gable hangs past it, and stayed in
+        # the air. Only near by: every pair down the street has a house of this name.
+        over = 0.9 if o.name.startswith(f"{naam}-") else 0.05
+        if not (x0 - over <= cx <= x1 + over and z0 - 0.7 <= cz <= z1 + 0.7):
             continue
         # A part named after another house stays, even on the shared wall: the next house's
         # gable stands on the cut one's boundary, and cutting it left a hole through which the
@@ -2426,7 +2433,7 @@ def snijd_huis(nr, x0, x1, z0, z1, kant, naam, deur_rechts):
     # Over the gap between two houses' walls on the shared boundary.
     for xr_ in (x0, x1):
         blok(f"{naam}-snedenaad", xr_ - 0.02, xr_ + 0.02, y0 - 0.02, y0 + 0.002 + 0.001 * nr, zi0, zi1, M["snede"])
-    if nr == 0:  # and up the far wall, between the two houses
+    if nr == 0 and BUREN == 2:  # and up the far wall, between the two houses
         xr_ = x1 if SX > 0 else x0
         blok(f"{naam}-muurnaad", xr_ - 0.02, xr_ + 0.02, y0 + 0.004, y1 - 0.01, zin - SZ * 0.05, zin + SZ * 0.002, M["binnen"])
         blok(f"{naam}-snedenaad", xr_ - 0.02, xr_ + 0.02, y1 - 0.01, y1 + 0.002, sza if SZ > 0 else zi1, zi0 if SZ > 0 else szb, M["snede"])

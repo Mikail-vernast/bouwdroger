@@ -475,9 +475,10 @@ export default function StraatLive({ naam, woning, w, breedNu, l, snede, zij, zi
   useEffect(() => {
     let weg = false;
     haal<Data>(`${MAP}/${sleutel}.json`).then((d) => { if (!weg) setData({ naam: sleutel, d }); }, (e) => console.warn("[simulator] live street not loaded:", e));
-    if (snede) for (const k of ["r", "l"]) haal(`${MAP}/${naam}-snede${snede}-${k}.json`).catch(() => undefined);
+    // A semi-detached house has a cut neighbour on the left only.
+    if (snede) for (const k of woning === "rijwoning" ? ["r", "l"] : []) haal(`${MAP}/${naam}-snede${snede}-${k}.json`).catch(() => undefined);
     return () => { weg = true; };
-  }, [sleutel, naam, snede]);
+  }, [sleutel, naam, snede, woning]);
 
   const u = useMemo(() => ({
     uZon: { value: new Vector3(0.4, 0.88, 0.22) }, uKijk: { value: new Vector3(1, 1, 1).normalize() }, uRechts: { value: new Vector3(1, 0, 0) }, uOp: { value: new Vector3(0, 1, 0) },
@@ -507,13 +508,13 @@ export default function StraatLive({ naam, woning, w, breedNu, l, snede, zij, zi
     const c = cache.current;
     let b = c.get(data.naam);
     if (b) c.delete(data.naam);
-    else b = maak(data.naam === naam ? data.d : openRij(data.d, data.naam.endsWith("-r") ? "rechts" : "links", w, l), gedeeld, grond.tex, modern, y0, w, l, u, rt.texture, soort);
+    else b = maak(data.naam === naam || woning !== "rijwoning" ? data.d : openRij(data.d, data.naam.endsWith("-r") ? "rechts" : "links", w, l), gedeeld, grond.tex, modern, y0, w, l, u, rt.texture, soort);
     c.set(data.naam, b);
     // The oldest go: a few widths are enough to slide back and forth.
     for (const [k, x] of c) { if (c.size <= STRATEN_BEWAARD) break; if (x !== b && x !== vorig.current) { x.weg(); c.delete(k); } }
     vorig.current = b;
     return b;
-  }, [gedeeld, data, grond, grondUrl, naam, soort, modern, y0, w, l, u, rt]);
+  }, [gedeeld, data, grond, grondUrl, naam, woning, soort, modern, y0, w, l, u, rt]);
   useEffect(() => { onKlaar(bouwsel !== null); invalidate(); }, [bouwsel, onKlaar, invalidate]);
 
   const groep = useRef<Group>(null);
