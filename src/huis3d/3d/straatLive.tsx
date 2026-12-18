@@ -47,7 +47,7 @@ const MAP = "/simulator/straat-live";
 const GROND_M = 72;
 /**
  * The widths exported per type, in decimetres: the first is the one with sharp pictures, the others
- * are the house grown or shrunk by the area slider (an apartment there only as two storeys).
+ * are the house grown or shrunk by the area slider.
  */
 const LIVE_BREEDTES: Record<StraatWoning, readonly number[]> = {
   rijwoning: [75, 65, 70, 80, 85, 90], halfopen: [80, 70, 75, 85, 90, 95], open: [100, 95, 105, 110, 115, 120], appartement: [90, 75, 80, 85, 95, 100, 105],
@@ -57,7 +57,7 @@ const LIVE_BREEDTES: Record<StraatWoning, readonly number[]> = {
 export function liveNaam(woning: StraatWoning, w: number, lagen: number, periode: Periode): string | null {
   const p = straatPeriodeVan(woning, periode);
   const b = Math.round(w * 10), i = LIVE_BREEDTES[woning].indexOf(b), n = Math.min(2, Math.max(1, Math.round(lagen)));
-  if (i < 0 || p === "voor1950" || (woning === "appartement" && i > 0 && n === 1)) return null;
+  if (i < 0 || p === "voor1950") return null;
   return `${woning}-b${b}${woning === "appartement" ? `-l${n}` : ""}${p === "1950-1990" ? "" : `-${p}`}`;
 }
 
