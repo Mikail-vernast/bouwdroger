@@ -35,7 +35,8 @@ import type { Vak } from "../woning";
 import { Druppels3D, FilmStart, FilmWacht, Luchtstroom3D, Toestel3D, ToestelVangnet, type Geplaatst } from "./onderdelen";
 import { GEEN_PLAN, aankomst, aanVoortgang, droogStand, type Film } from "../film";
 import { FH, H, HC, SLAB, T, TI, VENSTER_OP, dakVoet, muurHoogte, nokHoogte, zolderHoogte } from "../maten";
-import { KELDER, kelderGaten, kelderKamer, kelderMaat } from "../kelder";
+import { KELDER, kelderGaten, kelderKamer, kelderLuik, kelderMaat } from "../kelder";
+import KelderLuik from "./KelderLuik";
 import Kelder3D from "./Kelder3D";
 import { bouwOmgeving } from "./omgeving";
 import { PERIODE_STIJL, periodeVan, type Periode } from "../periode";
@@ -80,7 +81,7 @@ const STARTBEELD_RUIM = typeof window === "undefined" ? 1 : Math.min(3, Math.max
  */
 const STRAAT_DRAAI = Math.PI / 12;
 /** The same with the live 3D street standing ready: it looks like the picture, so the swap is quick and nothing has time to slip. */
-const STRAAT_DRAAI_LIVE = Math.PI / 26;
+const STRAAT_DRAAI_LIVE = Math.PI / 52;
 
 /**
  * Hoe lang de 3D, zodra er een straat staat (de kleine), nog op de scherpe wacht voor ze zich
@@ -279,6 +280,8 @@ interface Woningplan {
   woning: Woning; w: number; lagen: number; act: number; dak: Dak;
   kamers: Kamer[]; openingen: Opening[]; trappen: Trap[]; ramen: Raam[];
   hoek: Hoek; periode: Periode;
+  /** The hatch to the cellar in the ground floor, if the house has one. */
+  luik: Vak | null;
 }
 
 export type { Hoek };
@@ -301,7 +304,7 @@ function gevelSpan(g: Gevel, w: number, l: number): [number, number] {
 }
 
 function bouw(p: Woningplan) {
-  const { woning, w, lagen, act, dak, kamers, openingen, trappen, ramen, hoek, periode } = p;
+  const { woning, w, lagen, act, dak, kamers, openingen, trappen, ramen, hoek, periode, luik } = p;
   const nabij = nabijeGevels(hoek);
   const ver = ALLE_GEVELS.filter((g) => !nabij.includes(g));
   const { l, buren } = WONING[woning];
@@ -387,10 +390,9 @@ function bouw(p: Woningplan) {
   };
 
   /** De vloerplaat van bouwlaag v: arduin plint op het gelijkvloers, baksteen erboven. */
-  const plaat = (b: Bouwer, v: number, yb: number, gat?: Gat) => {
+  const plaat = (b: Bouwer, v: number, yb: number, gaten: Gat[] = []) => {
     const mat = v === 0 ? "arduin" : "baksteen";
-    const stukken = gat ? muurMinGaten(-T, w + T, -T, l + T, [gat]) : [{ a0: -T, a1: w + T, b0: -T, b1: l + T }];
-    for (const r of stukken) b.blok(mat, r.a0, r.a1, yb, yb + SLAB, r.b0, r.b1, { boven: "plaat" });
+    for (const r of muurMinGaten(-T, w + T, -T, l + T, gaten)) b.blok(mat, r.a0, r.a1, yb, yb + SLAB, r.b0, r.b1, { boven: "plaat" });
   };
 
   const geslotenLaag = (b: Bouwer, v: number) => {
@@ -414,12 +416,13 @@ function bouw(p: Woningplan) {
     const laagOpeningen = openingen.filter((o) => o.verdieping === v);
     const laagTrappen = trappen.filter((t) => t.verdieping === v);
     const trapgat = laagTrappen.find((t) => !t.op);
-    const gat: Gat | undefined = trapgat ? { a0: trapgat.x, a1: trapgat.x + trapgat.w, b0: trapgat.z, b1: trapgat.z + trapgat.l } : undefined;
+    const gaten: Gat[] = trapgat ? [{ a0: trapgat.x, a1: trapgat.x + trapgat.w, b0: trapgat.z, b1: trapgat.z + trapgat.l }] : [];
+    if (luik && v === 0) gaten.push({ a0: luik.x0, a1: luik.x1, b0: luik.z0, b1: luik.z1 });
 
-    plaat(B.vast, v, yb, gat);
+    plaat(B.vast, v, yb, gaten);
     // Vloeren per kamer, met het trapgat eruit.
     for (const k of laagKamers) {
-      for (const r of muurMinGaten(k.x, k.x + k.w, k.z, k.z + k.l, gat ? [gat] : [])) {
+      for (const r of muurMinGaten(k.x, k.x + k.w, k.z, k.z + k.l, gaten)) {
         B.vast.quad("vloer", [r.a0, yf + 0.003, r.b0], [r.a1, yf + 0.003, r.b0], [r.a1, yf + 0.003, r.b1], [r.a0, yf + 0.003, r.b1], [0, 100, 0]);
       }
     }
@@ -951,6 +954,7 @@ function Scene(props: SceneProps) {
   const kelder = useMemo(() => kelderMaat(kelderKamers, w, l), [kelderKamers, w, l]);
   const lagen = Math.max(1, verdiepingen);
   const act = Math.max(props.kelder ? KELDER : 0, Math.min(actief, lagen - 1));
+  const luik = useMemo(() => (props.kelder && props.kelderLuik ? kelderLuik(huisKamers) : null), [props.kelder, props.kelderLuik, huisKamers]);
   const yfAct = act * FH + SLAB;
   const daktop = dakVoet(lagen, dak);
   const periode = periodeVan(props.periode);
@@ -1108,11 +1112,11 @@ function Scene(props: SceneProps) {
   }, [gl, scene]);
 
   const geo = useMemo(() => {
-    const B = bouw({ woning, w, lagen, act, dak, kamers: huisKamers, openingen, trappen, ramen, hoek, periode });
+    const B = bouw({ woning, w, lagen, act, dak, kamers: huisKamers, openingen, trappen, ramen, hoek, periode, luik });
     return {
       vast: B.vast.bouw(), boven: B.boven.bouw(), dak: B.dak.bouw(), gevel: B.gevel.bouw(), binnen: B.binnen.bouw(), bladen: B.bladen.bouw(),
     };
-  }, [woning, w, lagen, act, dak, huisKamers, openingen, trappen, ramen, hoek, periode]);
+  }, [woning, w, lagen, act, dak, huisKamers, openingen, trappen, ramen, hoek, periode, luik]);
   useEffect(() => () => {
     for (const m of Object.values(geo)) for (const g of m.values()) g.dispose();
   }, [geo]);
@@ -1844,9 +1848,10 @@ function Scene(props: SceneProps) {
       <HuisContext.Provider value={huisInfo}>{children}</HuisContext.Provider>
       {props.kelder && act === KELDER && (
         <Suspense fallback={null}>
-          <Kelder3D w={kelder.w} l={kelder.l} huisW={w} huisL={l} hoek={hoek} trappen={trappen} kamers={kelderKamers} openingen={kelderOpeningen} straat={grondVol} />
+          <Kelder3D w={kelder.w} l={kelder.l} huisW={w} huisL={l} hoek={hoek} trappen={trappen} kamers={kelderKamers} openingen={kelderOpeningen} straat={grondVol} luik={luik} />
         </Suspense>
       )}
+      {luik && act === 0 && <KelderLuik luik={luik} yf={yfAct} zicht={props.wijk?.zicht} />}
       <Meshes geos={geo.vast} mats={sets.vast} />
       {/* voor- en zijgevel staan aan de zonkant: hun schaduw valt alleen naar binnen, als een band over de vloer */}
       <Meshes geos={geo.gevel} mats={sets.onder} schaduw={false} />
@@ -1883,7 +1888,7 @@ function Scene(props: SceneProps) {
                 laag={actKamers} kamers={kamers} openingen={laagOpeningen} ramen={laagRamen} trappen={laagTrappen}
                 w={w} l={l} act={act} binnenRef={binnenRef} inrichtingRef={inrichtingRef}
                 snij={snij} zicht={zichtRef} nat={nat} onVakken={setMeubelVakken} onMeubels={setMeubels} wijk={props.wijk}
-                gevelHoogte={muurHoogte(act, lagen, dak)} dakHoogte={dakHoogteAct}
+                gevelHoogte={muurHoogte(act, lagen, dak)} dakHoogte={dakHoogteAct} luik={act === 0 ? luik : null}
               />
             </Suspense>
           )}

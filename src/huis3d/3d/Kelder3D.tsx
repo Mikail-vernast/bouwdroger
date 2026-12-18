@@ -2,11 +2,12 @@ import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { useFrame, useLoader, useThree } from "@react-three/fiber";
 import { type Group, MeshStandardMaterial, RepeatWrapping, SRGBColorSpace, type Texture, TextureLoader } from "three";
 import { FH, H, HC, SLAB, T, TI } from "../maten";
-import { KELDER, KOKER, kelderRaam, kelderTrap } from "../kelder";
+import { KELDER, KOKER, kelderLadder, kelderRaam, kelderTrap } from "../kelder";
 import type { Hoek } from "../types";
-import type { Kamer, Opening, Raam, Trap } from "../woning";
+import type { Kamer, Opening, Raam, Trap, Vak } from "../woning";
 import { KELDER_TEXTUUR, TEXTUUR } from "./bestanden";
 import { Bouwer, muurMinGaten } from "./geo";
+import { bouwLadder } from "./ladder";
 
 /*
   The cellar, open at the top: the house above it lifted away, all four walls up to the ground
@@ -73,7 +74,7 @@ function bouwPlaat(w: number, l: number, huisW: number, huisL: number) {
   return B.bouw();
 }
 
-function bouwKelder(w: number, l: number, hoek: Hoek, trap: Trap, raam: Raam, wanden: readonly Wand[]) {
+function bouwKelder(w: number, l: number, hoek: Hoek, trap: Trap, raam: Raam, wanden: readonly Wand[], ladder: boolean) {
   const B = new Bouwer();
   const yb = KELDER * FH, yf = yb + SLAB;
   const voorNabij = hoek.kant === "voor", rechtsNabij = hoek.zij === "rechts";
@@ -135,6 +136,22 @@ function bouwKelder(w: number, l: number, hoek: Hoek, trap: Trap, raam: Raam, wa
     B.blok("baksteen", xa, xb, yf, top(ver), za, zb, kop(ver));
   }
 
+  if (ladder) bouwLadder(B, trap, yf);
+  else betonTrap(B, trap, yf, l);
+  // The walls between the rooms, cut at the height of every other inner wall (HC), so each room's floor shows.
+  for (const v of wanden) {
+    for (const r of muurMinGaten(v.a0, v.a1, 0, HC, v.gaten.map((g) => ({ ...g, b0: 0, b1: H })))) {
+      if (v.as === "x") B.blok("baksteen", r.a0, r.a1, yf, yf + HC, v.vast - TI / 2, v.vast + TI / 2, { boven: "snede" });
+      else B.blok("baksteen", v.vast - TI / 2, v.vast + TI / 2, yf, yf + HC, r.a0, r.a1, { boven: "snede" });
+    }
+  }
+
+  inrichten(B, w, l, hoek, trap, raam, yf, wanden);
+  return B.bouw();
+}
+
+/** The concrete cellar stair, in a house without a hatch. */
+function betonTrap(B: Bouwer, trap: Trap, yf: number, l: number) {
   // The stair: concrete steps on a sloping slab (open underneath, as a cast stair is), against
   // the back wall and climbing to the side wall, its top tread level with the ground. Lighter
   // treads with a dark steel nosing make each step read; a steel rail on the open side, a
@@ -189,16 +206,6 @@ function bouwKelder(w: number, l: number, hoek: Hoek, trap: Trap, raam: Raam, wa
     const d = aan + (dWEind - aan) * f, y = neusY(d) + lh - 0.02;
     B.blok("leuning", xOp(d) - 0.012, xOp(d) + 0.012, y - 0.03, y, Math.min(zW, tz0 + 0.001), Math.max(zW, tz0 + 0.001));
   }
-  // The walls between the rooms, cut at the height of every other inner wall (HC), so each room's floor shows.
-  for (const v of wanden) {
-    for (const r of muurMinGaten(v.a0, v.a1, 0, HC, v.gaten.map((g) => ({ ...g, b0: 0, b1: H })))) {
-      if (v.as === "x") B.blok("baksteen", r.a0, r.a1, yf, yf + HC, v.vast - TI / 2, v.vast + TI / 2, { boven: "snede" });
-      else B.blok("baksteen", v.vast - TI / 2, v.vast + TI / 2, yf, yf + HC, r.a0, r.a1, { boven: "snede" });
-    }
-  }
-
-  inrichten(B, w, l, hoek, trap, raam, yf, wanden);
-  return B.bouw();
 }
 
 /** One step of a critically damped spring (0,18 s) from `x` to `doel` with speed `v`: the new place and speed. */
@@ -390,11 +397,13 @@ interface Props {
   trappen: readonly Trap[];
   /** How much of the street picture stands: its garden replaces the grass on the soil. */
   straat?: { readonly current: number };
+  /** The hatch in the ground floor: a ladder comes up in it instead of the concrete stair. */
+  luik?: Vak | null;
 }
 
 const GEEN: never[] = [];
 
-export default function Kelder3D({ w, l, huisW = w, huisL = l, hoek, trappen, kamers = GEEN, openingen = GEEN, straat }: Props) {
+export default function Kelder3D({ w, l, huisW = w, huisL = l, hoek, trappen, kamers = GEEN, openingen = GEEN, straat, luik = null }: Props) {
   const [grondTex, betonTex, steenTex] = useLoader(TextureLoader, [KELDER_TEXTUUR.grond, KELDER_TEXTUUR.beton, TEXTUUR.baksteen]);
   const mats = useMemo(() => {
     const grond = tegel(grondTex, 1, 3.4), beton = tegel(betonTex, 1, 1), steen = tegel(steenTex, 16 * 0.202, 32 * 0.062);
@@ -428,6 +437,9 @@ export default function Kelder3D({ w, l, huisW = w, huisL = l, hoek, trappen, ka
       ["zwart", s("#26272a", { roughness: 0.6 })],
       ["koper", s("#b87333", { metalness: 0.8, roughness: 0.3 })],
       ["rood", s("#b83a2e", { roughness: 0.45 })],
+      ["ladder", s("#b98a5a", { roughness: 0.7 })],
+      ["ladderTrede", s("#d3ab78", { roughness: 0.65 })],
+      ["ladderStaal", s("#3b3e42", { metalness: 0.6, roughness: 0.4 })],
       ["snede", s("#33241d", { roughness: 1 })],
       ["fles", s("#25402a", { roughness: 0.15, metalness: 0.2 })],
     ]);
@@ -446,10 +458,10 @@ export default function Kelder3D({ w, l, huisW = w, huisL = l, hoek, trappen, ka
     if (Math.abs(g.opacity - o) > 0.001) { g.opacity = o; g.depthWrite = o > 0.5; }
   });
 
-  const trap = useMemo<Trap>(() => kelderTrap(trappen, w), [trappen, w]);
+  const trap = useMemo<Trap>(() => (luik ? kelderLadder(luik) : kelderTrap(trappen, w)), [luik, trappen, w]);
   const raam = useMemo(() => kelderRaam(trappen, w), [trappen, w]);
   const wanden = useMemo(() => tussenwanden(kamers, openingen, w, l), [kamers, openingen, w, l]);
-  const geos = useMemo(() => bouwKelder(w, l, hoek, trap, raam, wanden), [w, l, hoek, trap, raam, wanden]);
+  const geos = useMemo(() => bouwKelder(w, l, hoek, trap, raam, wanden, luik !== null), [w, l, hoek, trap, raam, wanden, luik]);
   const plaat = useMemo(() => (w < huisW - 0.02 || l < huisL - 0.02 ? bouwPlaat(w, l, huisW, huisL) : null), [w, l, huisW, huisL]);
   useEffect(() => () => { for (const g of plaat?.values() ?? []) g.dispose(); }, [plaat]);
 
