@@ -2196,14 +2196,21 @@ def doorsnijden():
     naast.sort(key=lambda h: h[0] * SX)
     assert len(naast) >= 2, "geen twee buren aan de camerakant"
     M["snede"] = kleur("snede", srgb("#2a2422"), 0.95)  # IsoHouse3D "snede"
-    M["binnen"] = kleur("binnen", srgb("#f2eee7"), 0.9)  # plaster, palet.ts "wit"
+    M["binnen"] = kleur("binnen", srgb("#efe3d1"), 0.9)  # plaster, palet.ts "wit"
     M["achterwand"] = kleur("achterwand", srgb("#221f1d"), 0.95)  # seen through the windows: dark, as before
     M["trede"] = kleur("trede", srgb("#c4a684"), 0.55)  # IsoHouse3D "trede"
     M["trapzij"] = kleur("trapzij", srgb("#7d6352"), 0.65)  # IsoHouse3D "trapzij"
     M["leuning"] = kleur("leuning", srgb("#2a2422"), 0.5)  # IsoHouse3D "leuning"
+    M["plint"] = kleur("plint", srgb("#f7f3ec"), 0.6)  # skirting, door frames and doors
+    # In the stairwell no light comes in through the closed storey below: its own materials, lit a little.
+    for n_, hex_ in (("gat-trede", "#c4a684"), ("gat-trapzij", "#7d6352"), ("gat-wand", "#d9cbb6")):
+        M[n_] = kleur(n_, srgb(hex_), 0.7)
+        pb = M[n_].node_tree.nodes["Principled BSDF"]
+        pb.inputs["Emission Color"].default_value = (*srgb(hex_), 1)
+        pb.inputs["Emission Strength"].default_value = 0.45
     for v in ("planken", "visgraat", "tegelwarm"):
         M[f"vloer-{v}"] = tegel(f"vloer-{v}", f"{REPO}/public/simulator/3d/interieur/{v}.webp", 0.6, reliëf=0.15)
-    M["accent0"] = kleur("accent0", srgb("#a8b7c6"), 0.9)  # palet.ts "mistblauw"
+    M["accent0"] = kleur("accent0", srgb("#dba98a"), 0.9)  # warm, like the live living room
     M["accent1"] = kleur("accent1", srgb("#b3bea0"), 0.9)  # palet.ts "salie"
     for nr, h in enumerate(naast[:2]):
         snijd_huis(nr, *h)
@@ -2307,7 +2314,6 @@ def snijd_huis(nr, x0, x1, z0, z1, kant, naam, deur_rechts):
     ux = (lambda u: xi1 - u) if deur_rechts else (lambda u: xi0 + u)
     dz = lambda d: zvoor - kant * d
     breed, diep = xi1 - xi0, abs(zvoor - zachter)
-    dm = abs(zvoor - zm) - TIN / 2  # the cross wall, from the street
 
     def gaten_langs(a, b, gaten):
         """The stretches of [a, b] between the openings (door holes in a wall)."""
@@ -2323,8 +2329,10 @@ def snijd_huis(nr, x0, x1, z0, z1, kant, naam, deur_rechts):
     # Front and back wall, the full width, and the two party walls between them. The street wall
     # leaves the front door open: run on behind the door it showed a dark slab in the doorway
     # with the section colour over it (Brent 18-12-2026).
+    # Only where the street wall is the near one, cut low: as the far wall it stands full height,
+    # and the gap showed the brick around the door; there the door is drawn on it (below).
     deuren = []
-    if SNEDE == 1:
+    if SNEDE == 1 and (kant > 0) == (SZ > 0):
         for as_, vast, u0, u1, b0, b1, soort in OPENINGEN:
             if soort == "deur" and as_ == "z" and x0 < (u0 + u1) / 2 < x1 and abs(vast - (z1 if kant > 0 else z0)) < 0.01:
                 deuren.append((u0 - 0.06, u1 + 0.06))
@@ -2339,42 +2347,67 @@ def snijd_huis(nr, x0, x1, z0, z1, kant, naam, deur_rechts):
     kist(sa, xi0, f0, y0, zi0, zi1)
     kist(xi1, sb, f0, y0, zi0, zi1)
 
-    # The plan, from the front door's side (u) and from the street (d), as a Flemish row house is
-    # built: a hall along the party wall on the door's side with the stairs against that wall,
-    # the living room beside it, the kitchen across the back. Upstairs a landing, a bedroom at
-    # the front and one at the back, and the bathroom over the front of the hall. Before, the
-    # stairs stood loose in an open space beside a stub of wall (Brent 18-12-2026).
-    hal = 1.9 if breed >= 6 else 1.6
-    tb = 0.9  # the stairs' width, against the party wall
-    t0, aan, op = 1.3, 0.25, FH / 13  # where they start, the going, the rise (13 like IsoHouse3D)
-    tw = 0.1  # a light partition (the wc, the bathroom)
+    # A plan of its own, not the live house's: Brent wants the neighbours logical and complete, but
+    # not a copy of the visitor's house, and with the stairs across the house in both the ground
+    # floors looked the same (18-12-2026). Here the stairs run from the street to the garden.
+    #   Down: a short hall with the toilet behind it, the living room beside them and on to the
+    #     garden, a kitchen on the garden with the stairs along its wall.
+    #   Up: two bedrooms on the street, a landing, a bedroom and the bathroom on the garden.
+    # s = metres from the shared wall with the live house. The stairs stand at least their own
+    # height from that wall, so nothing of the live house disappears behind them.
+    deel = xi0 if SX > 0 else xi1
+    su = lambda s_: s_ if abs(ux(0) - deel) < 0.01 else breed - s_  # s to u, and back
+    srij = lambda s0, s1: tuple(sorted((su(s0), su(s1))))
+    h_ = TIN / 2
+    tb, tl = 0.84, 3.0  # the flight: its width and its length (TRAP_MATEN)
 
-    def wand_u(u, d0, d1, gaten=(), dik=TIN):
-        """A wall across the plan at u (along d), with door holes in d."""
-        for a_, b_ in gaten_langs(d0, d1, gaten):
-            kist(ux(u - dik / 2), ux(u + dik / 2), fl, y0, dz(a_), dz(b_))
+    def vrij(doel, lo, hi, vlak, nul):
+        """The place nearest to `doel` (from x = `nul`) where a wall meets the facade z = `vlak` clear of its windows."""
+        bezet = [sorted((abs(u0 - nul), abs(u1 - nul))) for as_, vast, u0, u1, b0, b1, soort in OPENINGEN
+                 if as_ == "z" and abs(vast - vlak) < 0.01 and x0 < (u0 + u1) / 2 < x1 and b1 > fl and b0 < fl + 2.6]
+        kan = [lo + i * 0.05 for i in range(int((hi - lo) / 0.05) + 1)]
+        kan = [u for u in kan if all(u < g0 - 0.1 or u > g1 + 0.1 for g0, g1 in bezet)]
+        return min(kan, key=lambda u: abs(u - doel)) if kan else doel
 
-    def wand_d(d, u0, u1, gaten=(), dik=TIN):
-        """A wall along the street at depth d, with door holes in u."""
-        for a_, b_ in gaten_langs(u0, u1, gaten):
-            kist(ux(a_), ux(b_), fl, y0, dz(d), dz(d + dik))
+    zstraat, ztuin = (z1, z0) if kant > 0 else (z0, z1)
+    hal = vrij(1.6, 1.45, 2.4, zstraat, ux(0))
+    k = vrij(3.9, 3.85, 4.3, ztuin, deel)  # the kitchen's wall, upstairs the back bedroom's
+    midden = vrij(breed * 0.45, 2.3, breed - 2.3, zstraat, deel)
+    dk, dv = 4.15, 3.2  # in depth: the kitchen's front wall; the front bedrooms' back wall
+    bad = min(dk + h_ + 0.05 + tl + 0.9, diep - 1.4)  # the bathroom's front wall
 
-    leef = (hal + 0.9, min(hal + 2.7, breed - 0.3))  # the wide opening living room → kitchen
-    wand_u(hal, 0, dm, [(0.45, 1.35)] if SNEDE == 1 else [(dm - 1.0, dm - 0.2)])
+    # The walls: ("d", depth, u0, u1, holes) along the street, ("u", u, d0, d1, holes) across it.
+    # The doors: (direction, the wall's place, hole, the side it opens to, hinge at its start?).
     if SNEDE == 1:
-        wand_d(dm, 0, breed, [(1.0, 1.8), leef])
-        # The wc in the back corner of the hall's side, its door onto the kitchen.
-        wc = dm + TIN + 1.25
-        wand_u(0.95 + tw / 2, dm + TIN, wc, [(dm + TIN + 0.25, dm + TIN + 1.0)], tw)
-        wand_d(wc, 0, 0.95 + tw, (), tw)
+        keuken = srij(2.2, 3.4)
+        wanden = [("u", hal, 0, 3.2 + h_, [(0.75, 1.6)]), ("d", 2.0, 0, hal - h_, [(0.35, 1.1)]), ("d", 3.2, 0, hal - h_, []),
+                  ("d", dk, *srij(0, k + h_), [keuken]), ("u", su(k), dk + h_, diep, [(dk + tl + 0.35, dk + tl + 1.35)])]
+        deuren_ = [("u", hal, (0.75, 1.6), 1, False), ("d", 2.0, (0.35, 1.1), 1, True)]
     else:
-        wand_d(dm, 0, breed, [(tb + 0.05, hal - 0.05)])
-        # The bathroom over the front of the hall, its door onto the landing.
-        wand_d(t0 - tw - 0.02, 0, hal - TIN / 2, [(tb + 0.05, hal - TIN / 2 - 0.05)], tw)
+        voor1, voor2, kamer, badk = srij(0.15, 0.95), srij(breed - 1.0, breed - 0.15), srij(k - 1.05, k - 0.2), srij(breed - 0.95, breed - 0.2)
+        wanden = [("d", dv, 0, breed, [voor1, voor2]), ("u", su(midden), 0, dv - h_, []),
+                  ("d", dk, *srij(0, k + h_), [kamer]), ("u", su(k), dk + h_, diep, []), ("d", bad, *srij(k + h_, breed), [badk])]
+        deuren_ = [("d", dv, g, -1, g[0] < breed / 2) for g in (voor1, voor2)] + [("d", dk, kamer, 1, kamer[0] > su(k)), ("d", bad, badk, 1, badk[0] < breed / 2)]
+    for as_, v_, a0, a1, gaten in wanden:
+        for p0, p1 in gaten_langs(a0, a1, gaten):
+            if as_ == "d":
+                kist(ux(p0), ux(p1), fl, y0, dz(v_ - h_), dz(v_ + h_))
+            else:
+                kist(ux(v_ - h_), ux(v_ + h_), fl, y0, dz(p0), dz(p1))
+
+    # The stairs: t along the flight (0 = its foot, to the garden), c across it, from the shared wall.
+    # ta is the open side, tz the side against the kitchen's wall, tr points from ta to tz.
+    tz = k + h_ + 0.02
+    ta, tr = tz + tb, -1
+    tx = lambda c: deel + SX * c
+    tt = lambda t: dz(dk + h_ + 0.05 + t)
+
+    def tblok(deel_, t0, t1, b0, b1, c0, c1, mat):
+        blok(f"{naam}-{deel_}", tx(c0), tx(c1), b0, b1, tt(t0), tt(t1), mat)
 
     # The floor of the storey that was cut; the one under it stays hidden. Upstairs it has the
     # stairwell in it.
-    gat = (ux(0), ux(tb), dz(t0), dz(t0 + 13 * aan)) if SNEDE == 2 else None
+    gat = (tx(ta), tx(tz), tt(0), tt(tl)) if SNEDE == 2 else None
     if gat:
         ga, gb = sorted(gat[:2])
         gc, gd = sorted(gat[2:])
@@ -2400,10 +2433,10 @@ def snijd_huis(nr, x0, x1, z0, z1, kant, naam, deur_rechts):
 
     # 3. The finish: floors per room, one tinted wall, the stairs, and the far wall's windows and
     # doors seen from inside.
-    def vloer(soort, ua, ub, da, db):
+    def vloer(soort, ua, ub, da, db, op_=0.004):
         xa, xb = sorted((ux(ua), ux(ub)))
         za, zb_ = sorted((dz(da), dz(db)))
-        (pu, pv), y = VLOERMAAT[soort], fl + 0.004
+        (pu, pv), y = VLOERMAAT[soort], fl + op_
         if gat:  # never over the stairwell
             ga, gb = sorted(gat[:2])
             gc, gd = sorted(gat[2:])
@@ -2419,68 +2452,90 @@ def snijd_huis(nr, x0, x1, z0, z1, kant, naam, deur_rechts):
         mesh(f"{naam}-vloer", [V(xa, y, zb_), V(xb, y, zb_), V(xb, y, za), V(xa, y, za)], [(0, 1, 2, 3)], M[f"vloer-{soort}"],
              uvs=[(xa / pu, -zb_ / pv), (xb / pu, -zb_ / pv), (xb / pu, -za / pv), (xa / pu, -za / pv)])
 
-    hout = "visgraat" if nr else "planken"
+    vloer("visgraat" if nr else "planken", 0, breed, 0, diep)
     if SNEDE == 1:
-        vloer("tegelwarm", 0, hal, 0, dm)  # hall
-        vloer(hout, hal, breed, 0, dm)  # living room
-        vloer("tegelwarm", 0, breed, dm, diep)  # kitchen and wc
-        blok(f"{naam}-accent", ux(hal + TIN / 2), ux(breed), fl, y0 - 0.005, dz(dm), dz(dm - 0.004), M[f"accent{nr}"])
+        vloer("tegelwarm", 0, hal, 0, 3.2, 0.007)  # hall and toilet
+        vloer("tegelwarm", *srij(0, k), dk, diep, 0.007)  # kitchen
     else:
-        vloer("tegelwarm", 0, hal, 0, t0 - 0.02)  # bathroom
-        vloer("planken", 0, hal, t0 - 0.02, dm)  # landing
-        vloer(hout, hal, breed, 0, dm)  # front bedroom
-        vloer("planken", 0, breed, dm, diep)  # back bedroom
-        blok(f"{naam}-accent", ux(hal + TIN / 2), ux(breed), fl, y0 - 0.005, dz(dm), dz(dm - 0.004), M[f"accent{nr}"])
+        vloer("tegelwarm", *srij(k, breed), bad, diep, 0.007)  # bathroom
+    # One painted wall: in the living room the one to the kitchen, upstairs a front bedroom's.
+    v_, (ua, ub), g_ = (dk, srij(0, k + h_), [keuken]) if SNEDE == 1 else (dv, srij(midden + h_, breed), [voor2])
+    for p0, p1 in gaten_langs(ua, ub, g_):
+        blok(f"{naam}-accent", ux(p0), ux(p1), fl, y0 - 0.005, dz(v_ - h_), dz(v_ - h_ - 0.004), M[f"accent{1 - nr if SNEDE == 1 else nr}"])
 
-    # The stairs as in the live house (IsoHouse3D echteTrap): loose treads with a nose, thin dark
-    # risers and a string on the open side, never a solid wedge. They climb to the back against
-    # the party wall. Downstairs they stop where the house is cut; upstairs the top of the same
-    # flight shows in the stairwell, behind a balustrade.
-    def trede(i, basis, tot):
-        top = basis + op * (i + 1)
-        if top > tot + 1e-3:
-            return False
-        d_ = t0 + i * aan
-        blok(f"{naam}-trede", ux(0.02), ux(tb), top - 0.035, top, dz(d_ - 0.025), dz(d_ + aan), M["trede"])
-        blok(f"{naam}-trapzij", ux(0.02), ux(tb), top - op, top - 0.035, dz(d_), dz(d_ + 0.018), M["trapzij"])
-        return True
+    # Skirting along every wall, and the doors: open at a right angle on their hinge.
+    for as_, v_, a0, a1, gaten in wanden + [("u", -h_, 0, diep, []), ("u", breed + h_, 0, diep, [])]:
+        for p0, p1 in gaten_langs(a0, a1, gaten):
+            for z_ in (-1, 1):
+                v0, v1 = v_ + z_ * h_, v_ + z_ * (h_ + 0.018)
+                if as_ == "d":
+                    blok(f"{naam}-plint", ux(p0), ux(p1), fl, fl + 0.09, dz(v0), dz(v1), M["plint"])
+                elif 0 <= v1 <= breed:
+                    blok(f"{naam}-plint", ux(v0), ux(v1), fl, fl + 0.09, dz(p0), dz(p1), M["plint"])
 
-    def trapboom(u, basis, i0, i1, tot):
-        """A string along the flight from tread i0 to i1, cut level at `tot`: the treads rest on it,
-        so they never seem to float (Brent 18-12-2026)."""
-        lijn = lambda d: basis + op * ((d - t0) / aan + 1)  # the nosings
-        da, db = t0 + i0 * aan - 0.025, t0 + (i1 + 1) * aan
-        punten = [(da, max(basis, lijn(da) - 0.3), min(lijn(da), tot)), (db, max(basis, lijn(db) - 0.3), min(lijn(db), tot))]
-        xa, xb = ux(u), ux(u + 0.04)
-        vs = [V(x_, y_, dz(d_)) for x_ in (xa, xb) for d_, yb_, yt_ in punten for y_ in (yb_, yt_)]
-        # 0..3 at xa (d0 bottom, d0 top, d1 bottom, d1 top), 4..7 the same at xb.
-        mesh(f"{naam}-trapboom", vs, [(0, 2, 3, 1), (4, 5, 7, 6), (0, 1, 5, 4), (2, 6, 7, 3), (1, 3, 7, 5), (0, 4, 6, 2)], M["trapzij"])
+    def deurblok(deel_, as_, l0, l1, b0, b1, v0, v1, mat):
+        """A block given along its wall (l) and across it (v)."""
+        if as_ == "d":
+            blok(f"{naam}-{deel_}", ux(l0), ux(l1), b0, b1, dz(v0), dz(v1), mat)
+        else:
+            blok(f"{naam}-{deel_}", ux(v0), ux(v1), b0, b1, dz(l0), dz(l1), mat)
+
+    for as_, v_, (g0, g1), z_, begin in deuren_:
+        for l_ in (g0, g1 - 0.03):
+            deurblok("kozijn", as_, l_, l_ + 0.03, fl, y0 - 0.004, v_ - h_ - 0.012, v_ + h_ + 0.012, M["plint"])
+        l_, lang = (g0 + 0.03 if begin else g1 - 0.07), min(0.82, g1 - g0 - 0.06)
+        deurblok("deurblad", as_, l_, l_ + 0.04, fl + 0.01, y0 - 0.004, v_ + z_ * h_, v_ + z_ * (h_ + lang), M["plint"])
+        for kl in (l_ - 0.03, l_ + 0.04):
+            deurblok("klink", as_, kl, kl + 0.03, y0 - 0.1, y0 - 0.07, v_ + z_ * (h_ + lang - 0.2), v_ + z_ * (h_ + lang - 0.06), M["leuning"])
+
+    # The staircase of the live house (IsoHouse3D echteTrap): 13 loose treads with a nose, thin
+    # risers, a string on both sides and a sloping handrail, all the way to the next floor.
+    def trap(basis, leuning):
+        n, bd = 13, 0.05
+        voor_ = set(bpy.data.objects)
+        mt, mz = (M["trede"], M["trapzij"]) if leuning else (M["gat-trede"], M["gat-trapzij"])
+        aan, op = tl / n, FH / n
+        for i in range(n):
+            top = basis + op * (i + 1)
+            tblok("trede", aan * i - 0.025, aan * (i + 1), top - 0.035, top, ta + tr * bd, tz - tr * bd, mt)
+            tblok("trapzij", aan * i, aan * i + 0.018, top - op, top - 0.035, ta + tr * bd, tz - tr * bd, mz)
+
+        def schuin(deel_, onder, boven, d0, d1, mat):
+            vs = [V(tx(d_), basis + t_ / tl * FH + h__, tt(t_)) for d_ in (d0, d1) for t_, h__ in ((0, onder), (tl, onder), (tl, boven), (0, boven))]
+            o = mesh(f"{naam}-{deel_}", vs, [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], mat)
+            o.data.validate()
+
+        schuin("trapboom", -0.24, 0.06, ta, ta + tr * bd, mz)
+        schuin("trapboom", -0.24, 0.06, tz - tr * bd, tz, mz)
+        if leuning:
+            schuin("leuning", 0.9, 0.95, ta + tr * 0.005, ta + tr * 0.045, M["leuning"])
+            for i in range(0, n, 2):
+                t_ = aan * (i + 0.5)
+                tblok("leuning", t_ - 0.015, t_ + 0.015, basis + op * (i + 1), basis + t_ / tl * FH + 0.9, ta + tr * 0.01, ta + tr * 0.04, M["leuning"])
+
+        # No shadow, like the live one (ZONDER_SCHADUW): its treads drew a grid on the floor.
+        for o in set(bpy.data.objects) - voor_:
+            o.visible_shadow = False
 
     if SNEDE == 1:
-        n_ = 0
-        while n_ < 13 and trede(n_, fl, y0):
-            n_ += 1
-        for u in (0.02, tb - 0.04):
-            trapboom(u, fl, 0, n_ - 1, y0)
+        trap(fl, True)
     else:
-        onder = fl - FH
-        zicht = [i for i in range(13) if onder + op * (i + 1) > fl - 1.3]
-        for i in zicht:
-            trede(i, onder, fl - 0.02)
-        for u in (0.02, tb - 0.04):
-            trapboom(u, onder, zicht[0], zicht[-1], fl - 0.02)
-        ga, gb = sorted(gat[:2])
-        gc, gd = sorted(gat[2:])
-        blok(f"{naam}-trapgat", ga, gb, fl - 1.35, fl - 1.33, gc, gd, M["achterwand"])
-        # The balustrade along the open side of the stairwell and across its front.
-        lh = 0.9
-        blok(f"{naam}-leuning", ux(tb), ux(tb + 0.04), fl + lh - 0.04, fl + lh, dz(t0), dz(t0 + 13 * aan), M["leuning"])
-        blok(f"{naam}-leuning", ux(0.02), ux(tb + 0.04), fl + lh - 0.04, fl + lh, dz(t0), dz(t0 + 0.04), M["leuning"])
-        k_ = 0
-        while t0 + k_ * 0.24 <= t0 + 13 * aan:
-            d_ = t0 + k_ * 0.24
-            blok(f"{naam}-leuning", ux(tb), ux(tb + 0.03), fl, fl + lh, dz(d_), dz(d_ + 0.03), M["leuning"])
-            k_ += 1
+        trap(fl - FH, False)
+        # The stairwell's own walls and bottom, so it is a stair going down and not a black hole.
+        o_ = fl - FH
+        tblok("trapgat", -0.02, tl + 0.02, o_ - 0.02, o_, ta - tr * 0.02, tz + tr * 0.02, M["gat-wand"])
+        tblok("trapgat", -0.02, tl + 0.02, o_, f0, tz, tz + tr * 0.02, M["gat-wand"])
+        tblok("trapgat", -0.02, tl + 0.02, o_, f0, ta - tr * 0.02, ta, M["gat-wand"])
+        for t_ in (-0.02, tl):
+            tblok("trapgat", t_, t_ + 0.02, o_, f0, ta, tz, M["gat-wand"])
+        # The balustrade along the walkway and at the low end; the high end is where you arrive.
+        tblok("leuning", 0, tl, fl + 0.86, fl + 0.92, ta - tr * 0.05, ta, M["leuning"])
+        for i in range(7):
+            t_ = min(tl * i / 6, tl - 0.04)
+            tblok("leuning", t_, t_ + 0.04, fl, fl + 0.86, ta - tr * 0.05, ta, M["leuning"])
+        tblok("leuning", 0, 0.05, fl + 0.86, fl + 0.92, ta, tz, M["leuning"])
+        for d_ in (ta + tr * 0.27, ta + tr * 0.55, tz - tr * 0.06):
+            tblok("leuning", 0, 0.04, fl, fl + 0.86, d_, d_ + 0.04, M["leuning"])
 
     zb = lambda d: zin + SZ * d
     gaten = 0
