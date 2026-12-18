@@ -36,6 +36,7 @@ import {
   totalAirflow,
   totalCapacity,
 } from "@/lib/verhuur";
+import { droogplan, invoerUitPakketconfig } from "@/lib/droogplan";
 import { breadcrumbSchema } from "@/lib/schema";
 import { FUNNEL_STEP_PAKKET, pakketDetail } from "@/lib/funnel";
 import { useFunnelMeting } from "@/hooks/useFunnelMeting";
@@ -698,7 +699,29 @@ const VerhuurPakketPage = () => {
 
   const cap = totalCapacity(items);
   const air = totalAirflow(items);
+  /*
+    Twee verschillende dingen, die hier jarenlang één getal waren.
+
+    `dryingDays()` geeft de huurtermijn van het pakket: die komt uit een
+    diktetabel (5 cm → 2 weken, 6 → 3, 7 → 4) en beweegt niet mee met de
+    oppervlakte, waardoor 100 en 300 m² allebei 21 dagen kregen. Dat getal stond
+    onder het label "Droogtijd" — en dat is het niet. Tegen de eigen bronnen van
+    het droogplan is het ook niet vol te houden: de CFA-richtlijn geeft 50 dagen
+    bij 5 cm waar Vernast er 27 rekent.
+
+    De droogtijd komt nu uit `src/lib/droogplan`, dat rekent met het water dat
+    werkelijk in de laag zit. De huurtermijn blijft wat de shop verkoopt; loopt
+    de droging langer, dan verlengt de klant online — dat stond er al.
+
+    Waterschade kent de kern niet (daar ligt geen verse laag maar opgenomen
+    water), dus daar blijft de catalogustermijn staan.
+  */
   const days = dryingDays(config);
+  const berekend = useMemo(() => {
+    const invoer = invoerUitPakketconfig(config);
+    return invoer ? droogplan(invoer) : null;
+  }, [config]);
+  const droogdagen = berekend?.voorstel?.droogdagen ?? days;
   /*
     De huurtermijn komt uit het pakket, niet uit de querystring: de shop verkoopt
     elk pakket voor één termijn en leidt die af uit de materiaaldikte. Stond hier
@@ -920,7 +943,7 @@ const VerhuurPakketPage = () => {
               <div className="pk-tegels">
                 <div>
                   <svg className="pk-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5" /><path d="M3 9.5h18M8 2.5v4M16 2.5v4" /></svg>
-                  <b>{t.dagen(days)}</b>
+                  <b>{t.dagen(droogdagen)}</b>
                   <small>{t.droogtijd}</small>
                 </div>
                 <div>
@@ -1184,7 +1207,7 @@ const VerhuurPakketPage = () => {
                     <div className="l">{t.spxToestellen}</div>
                   </div>
                   <div className="s">
-                    <div className="n">{days}</div>
+                    <div className="n">{droogdagen}</div>
                     <div className="l">{t.spxDagen}</div>
                   </div>
                 </div>
