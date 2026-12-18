@@ -81,7 +81,7 @@ const STARTBEELD_RUIM = typeof window === "undefined" ? 1 : Math.min(3, Math.max
  */
 const STRAAT_DRAAI = Math.PI / 12;
 /** The same with the live 3D street standing ready: it looks like the picture, so the swap is quick and nothing has time to slip. */
-const STRAAT_DRAAI_LIVE = Math.PI / 26;
+const STRAAT_DRAAI_LIVE = Math.PI / 52;
 
 /**
  * Hoe lang de 3D, zodra er een straat staat (de kleine), nog op de scherpe wacht voor ze zich

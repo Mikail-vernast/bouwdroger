@@ -452,11 +452,6 @@ function StraatBeeld({ woning, w, l, lagen, periode, doel, open, snede = 0, plaf
     };
   }, [mini, woning, w, lagen, periode, doel, invalidate, gl]); // eslint-disable-line react-hooks/exhaustive-deps -- hoek: a corner that changes the picture remounts this (Straat3D)
 
-  useEffect(() => {
-    if (hoekStaat) hoekStaat.current = hoekSleutel(hoek);
-    invalidate();
-  }, [hoekStaat, hoek, invalidate]);
-
   // Free the sharp pair when the width changes or the street unmounts.
   useEffect(() => () => scherp?.forEach((t) => t.dispose()), [scherp]);
   useEffect(() => {
@@ -470,6 +465,8 @@ function StraatBeeld({ woning, w, l, lagen, periode, doel, open, snede = 0, plaf
   // The cut street (see `doorsnede`): fetched the first time the house opens on that storey, kept
   // while the street stays. A missing picture (not rendered yet for this street) just leaves it out.
   const [cut, setCut] = useState<{ n: number; tex: [Texture, Texture] } | null>(null);
+  /** The storey whose cut street could not be fetched: then the whole one will have to do. */
+  const [cutMist, setCutMist] = useState(0);
   const cutWil = doorsnede > 0 && doorsnedeNodig && woning !== "appartement";
   useEffect(() => {
     if (!cutWil || cut?.n === doorsnede) return;
@@ -484,11 +481,19 @@ function StraatBeeld({ woning, w, l, lagen, periode, doel, open, snede = 0, plaf
           else t.forEach((x) => x.dispose());
         });
       },
-      () => meld("straat", `doorsnede ${doorsnede} ontbreekt`),
+      () => { if (!weg) setCutMist(doorsnede); meld("straat", `doorsnede ${doorsnede} ontbreekt`); },
     );
     return () => { weg = true; };
   }, [cutWil, cut, doorsnede, woning, w, lagen, periode, doel, gl]); // eslint-disable-line react-hooks/exhaustive-deps -- hoek: a corner that changes the picture remounts this (Straat3D)
   useEffect(() => () => cut?.tex.forEach((t) => t.dispose()), [cut]);
+  // After a turn this picture may show only once its cut street is in as well: the whole one came
+  // first, and the neighbour had its roof back for a moment (Brent, 18-12-2026). Until then the
+  // live street stands there, cut open already (IsoHouse3D: straatHoekStaat).
+  const cutWacht = cutWil && cut?.n !== doorsnede && cutMist !== doorsnede;
+  useEffect(() => {
+    if (hoekStaat && !cutWacht) hoekStaat.current = hoekSleutel(hoek);
+    invalidate();
+  }, [hoekStaat, hoek, cutWacht, invalidate]);
   const cutRef = useRef<{ achter: Mesh | null; voor: Mesh | null }>({ achter: null, voor: null });
 
   // The render is centred on this ground point (straat.py: DOEL).
@@ -559,7 +564,9 @@ function StraatBeeld({ woning, w, l, lagen, periode, doel, open, snede = 0, plaf
     voorU.uSnedeAan.value = gaten?.length ? 0 : 1;
     cutU.uBuur.value = gaten?.length ? voorU.uBuur.value : GEEN_BUUR;
     const a = achterRef.current?.material as MeshBasicMaterial | undefined;
-    if (a) a.opacity = zichtAchter.current;
+    // Fully cut open, the cut street covers this one: gone then, or the neighbours' roofs shimmer
+    // through it whenever the picture fades (every turn).
+    if (a) { a.opacity = k > 0.998 ? 0 : zichtAchter.current; achterRef.current!.visible = a.opacity > 0; }
     // Only while the picture stands in full: half faded, the ground would show as a plate.
     if (grondRef.current) grondRef.current.visible = zicht.current > 0.99;
   });
