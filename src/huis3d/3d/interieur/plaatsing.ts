@@ -18,6 +18,7 @@
     - wat niet past, komt er niet: liever een lege hoek dan een kast door een deur.
 */
 import type { Kamer, Opening, Raam, Trap, Wand } from "../../woning";
+import { luikVak } from "../../kelder";
 import { aanloopVak, bordesVak, doorgangVak, overlapt, trapVak, type Vak, voorDeurVak, zwaaiVak } from "../../woning";
 
 /* ───────────── het manifest ───────────── */
@@ -166,6 +167,8 @@ export interface LaagContext {
   palet: (k: Kamer) => KamerPalet;
   /** On an attic: the free height under the roof at depth z (maten.zolderHoogte). Nothing stands taller. */
   dakHoogte?: (z: number) => number;
+  /** The hatch to the cellar in this floor (kelder.ts): nothing stands on it or where its lid leans. */
+  luik?: Vak | null;
 }
 
 /** Kleuren van één kamer (palet.ts). */
@@ -201,6 +204,7 @@ function kaartVoor(k: Kamer, ctx: LaagContext): Kaart {
     }
   }
   for (const t of ctx.trappen) for (const v of [trapVak(t), aanloopVak(t), bordesVak(t)]) if (overlapt(v, rand)) kaart.hard.push({ vak: v, max: 0 });
+  if (ctx.luik && overlapt(luikVak(ctx.luik), rand)) kaart.hard.push({ vak: luikVak(ctx.luik), max: 0 });
   for (const r of ctx.ramen) {
     if (r.kamer !== k.id) continue;
     const diep = r.soort === "raamdeur" ? 1.0 : 0.4;
@@ -288,10 +292,16 @@ function plekken(m: Muur, b: number): number[] {
 }
 
 /** Probeert een muurobject op de muren in volgorde, op de eerste plek die past. */
-function langsMuren(P: Plaatser, muren: Muur[], naam: string, opt: Parameters<typeof tegenMuur>[4] = {}): { stuk: Stuk; m: Muur; u: number } | null {
+function langsMuren(P: Plaatser, muren: Muur[], naam: string, opt: Parameters<typeof tegenMuur>[4] = {}, bij?: Vak): { stuk: Stuk; m: Muur; u: number } | null {
   const o = P.obj(naam);
   for (const m of muren) {
-    for (const u of plekken(m, o.b * (opt.sx ?? 1))) {
+    const us = plekken(m, o.b * (opt.sx ?? 1));
+    if (bij) {
+      // From this spot outwards instead of from the middle of the wall.
+      const ver = (u: number) => { const [x, z] = m.p(u, 0); return Math.hypot(x - (bij.x0 + bij.x1) / 2, z - (bij.z0 + bij.z1) / 2); };
+      us.sort((a, b) => ver(a) - ver(b));
+    }
+    for (const u of us) {
       const s = tegenMuur(P, m, naam, u, opt);
       if (s) return { stuk: s, m, u };
     }
@@ -599,16 +609,21 @@ function toilet(P: Plaatser, k: Kamer, ctx: LaagContext) {
 /** Wasplaats en berging: wasmachine en droogkast naast elkaar, een rek met dozen, een wasmand. */
 function wasplaats(P: Plaatser, k: Kamer, ctx: LaagContext) {
   const muren = eersteVrijeMuur(k, ctx);
+  // With a hatch in the corner the row starts right beside it: from the middle of the wall there
+  // was no room left for the rack.
+  const bij = ctx.luik && overlapt(ctx.luik, { x0: k.x, x1: k.x + k.w, z0: k.z, z1: k.z + k.l }) ? ctx.luik : undefined;
   if (k.naam === "Wasplaats") {
-    const was = langsMuren(P, muren, "wasplaats_wasmachine");
+    const was = langsMuren(P, muren, "wasplaats_wasmachine", {}, bij);
     if (was) {
       const naast = tegenMuur(P, was.m, "wasplaats_droogkast", was.u + 0.62, { zonderVrij: true }) ?? tegenMuur(P, was.m, "wasplaats_droogkast", was.u - 0.62, { zonderVrij: true });
       void naast;
     }
   }
-  langsMuren(P, muren.filter((m) => m.hoog), "wasplaats_rek_100");
+  langsMuren(P, muren.filter((m) => m.hoog), "wasplaats_rek_100", {}, bij);
   if (k.naam === "Berging") langsMuren(P, muren.filter((m) => m.hoog), "wasplaats_rek_100");
-  for (const [fx, fz] of [[0.3, 0.3], [0.7, 0.3], [0.3, 0.7], [0.7, 0.7]]) {
+  // Away from a hatch: in front of it the basket hid the ladder.
+  const mand = [[0.3, 0.3], [0.7, 0.3], [0.3, 0.7], [0.7, 0.7]];
+  for (const [fx, fz] of bij ? mand.reverse() : mand) {
     if (vrijStaand(P, "wasplaats_wasmand", k.x + k.w * fx, k.z + k.l * fz, 0)) break;
   }
 }

@@ -1,4 +1,4 @@
-import { H, T } from "./maten";
+import { FH, H, T } from "./maten";
 import type { Hoek } from "./types";
 import type { Kamer, Opening, Raam, Trap, Vak } from "./woning";
 
@@ -70,6 +70,36 @@ export function kelderTrap(trappen: readonly Trap[], w: number): Trap {
   const boven = trappen.find((t) => t.verdieping === 0 && t.op);
   const run = Math.max(2.6, Math.min(Math.max(boven?.w ?? LOS_RUN, LOS_RUN), 3.9, w - 2.2));
   return { verdieping: KELDER, x: 0, z: 0, w: run, l: 0.95, op: true, richting: -1 };
+}
+
+/**
+ * The hatch to the cellar in the ground floor (optional, `kelderLuik` on IsoHouse3D): in the back
+ * left corner, the corner every cellar keeps whatever its size (kelderPlan), so in the laundry
+ * where there is one. Close to the left wall, so the
+ * cut wall on the right hides none of it, and far enough from the back
+ * wall for the open lid to lean against it.
+ */
+const LUIK: Vak = { x0: 0.42, x1: 1.52, z0: 0.3, z1: 1 };
+
+/** The hatch in this plan, or null: only in a room that has the space for it beside its door. */
+export function kelderLuik(kamers: readonly Kamer[]): Vak | null {
+  const k = kamers.find((x) => x.verdieping === 0 && x.x < 1e-6 && x.z < 1e-6);
+  return k && k.soort !== "circulatie" && k.w >= LUIK.x1 + 0.6 && k.l >= LUIK.z1 + 1.8 ? LUIK : null;
+}
+
+/** The floor the hatch needs: the opening, the lid against the wall, the corner behind it and a step in front. */
+export const luikVak = (luik: Vak): Vak => ({ x0: 0, x1: luik.x1 + 0.45, z0: 0, z1: luik.z1 + 0.03 });
+
+/** Steep as a ship's ladder: 72 degrees, so the whole flight fits under the hatch. */
+const LADDER_HELLING = Math.tan((72 * Math.PI) / 180);
+
+/**
+ * The ladder under the hatch, from the cellar floor up to the ground floor. Like kelderTrap it
+ * climbs towards the left wall, so its treads face the camera from the front right, both in the
+ * cellar and through the open hatch. The one place both storeys take it from.
+ */
+export function kelderLadder(luik: Vak): Trap {
+  return { verdieping: KELDER, x: luik.x0 + 0.08, z: luik.z0 + 0.1, w: FH / LADDER_HELLING, l: luik.z1 - luik.z0 - 0.2, op: true, richting: -1 };
 }
 
 /** The cellar window: 80 cm wide, just under the ground, in the back wall (the garden side). */

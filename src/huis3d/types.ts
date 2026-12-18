@@ -97,4 +97,9 @@ export interface IsoHouseProps {
    * and never loads its textures (the drying simulator).
    */
   kelder?: boolean;
+  /**
+   * With `kelder`: a hatch in the ground floor (kelder.ts kelderLuik) with a ladder down to the
+   * cellar, in place of the cellar's concrete stair. `wijk` group "luik" closes it (0).
+   */
+  kelderLuik?: boolean;
 }
