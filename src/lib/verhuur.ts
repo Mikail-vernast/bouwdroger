@@ -575,7 +575,8 @@ export function packageGalleryAlts(c: PackageConfig, items: PackageItem[], galle
 
 /** Huurperiode die standaard bij de droogtijd van dit pakket past. */
 export function suggestedWeeks(c: PackageConfig): number {
-  return Math.min(4, Math.max(1, Math.ceil(dryingDays(c) / 7)));
+  // MAX_WEEKS, niet 4: bij een pakket van zes weken stelde dit anders vier weken voor.
+  return Math.min(MAX_WEEKS, Math.max(1, Math.ceil(dryingDays(c) / 7)));
 }
 
 export function isoDate(d: Date): string {
