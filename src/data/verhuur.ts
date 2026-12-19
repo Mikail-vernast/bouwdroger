@@ -43,13 +43,41 @@ export interface ImageRule {
 
 export const WET_IMG = "/verhuur/pkg-9.jpg";
 
-/** Langer huren is goedkoper per week. */
-export const WEEKS: Record<number, number> = {
-  1: Number(TARIEVEN.pricing.weeks_multiplier_1),
-  2: Number(TARIEVEN.pricing.weeks_multiplier_2),
-  3: Number(TARIEVEN.pricing.weeks_multiplier_3),
-  4: Number(TARIEVEN.pricing.weeks_multiplier_4),
-};
+/**
+ * Langer huren is goedkoper per week.
+ *
+ * Elke `weeks_multiplier_N` die het portaal publiceert telt mee, niet alleen 1 tot 4.
+ * De lijst stond hier uitgeschreven tot vier weken omdat geen pakket langer liep; sinds
+ * de termijnen uit het droogplan komen (chape 6 cm: vijf weken, pleister 3 cm: negen)
+ * zou een vijfde sleutel uit het portaal anders stil genegeerd worden.
+ */
+export const WEEKS: Record<number, number> = Object.fromEntries(
+  Object.entries(TARIEVEN.pricing as Record<string, unknown>)
+    .map(([sleutel, waarde]) => [/^weeks_multiplier_(\d+)$/.exec(sleutel)?.[1], Number(waarde)] as const)
+    .filter(([weken, factor]) => weken !== undefined && Number.isFinite(factor) && factor > 0)
+    .map(([weken, factor]) => [Number(weken), factor]),
+);
+
+/** De langste huurtermijn die een pakket kan dragen: pleister 3 cm droogt negen weken. */
+export const MAX_WEEKS = 9;
+
+/**
+ * Vermenigvuldigers voor termijnen die het portaal (nog) niet publiceert. 5 tot 8 zijn
+ * de waarden die `droogTempo` al gebruikte; 9 zet dezelfde afvlakking voort. Een
+ * gepubliceerde `weeks_multiplier_N` gaat altijd voor.
+ */
+const WEEKS_VOORGESTELD: Record<number, number> = { 5: 1.85, 6: 2.05, 7: 2.22, 8: 2.37, 9: 2.5 };
+
+/**
+ * De weekstaffel voor een termijn, ook boven vier weken.
+ *
+ * Bestaat omdat `WEEKS[weken] ?? 1` op drie plaatsen stond. Bij een pakket van zes
+ * weken viel dat terug op 1: de kachels bovenop het pakket werden dan aan het tarief
+ * van twee weken gerekend, voor zes weken huur.
+ */
+export function weekFactor(weken: number): number {
+  return WEEKS[weken] ?? WEEKS_VOORGESTELD[weken] ?? weken / 2;
+}
 
 /*
   Boost en Performance, niet Small en Medium.

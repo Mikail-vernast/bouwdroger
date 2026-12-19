@@ -23,12 +23,11 @@
  * vermenigvuldigers die de catalogus voorstelt.
  */
 // Relative, like everything in src/lib: api/ runs outside the Vite alias.
-import { CAT, WEEKS, type DeviceKey } from "../data/verhuur.js";
+import { CAT, weekFactor, type DeviceKey } from "../data/verhuur.js";
 
-/** Week multiplier: tariff list for 1–4 weeks, catalogue proposal for 5–8. */
-const VOORGESTELD: Record<number, number> = { 5: 1.85, 6: 2.05, 7: 2.22, 8: 2.37 };
+/** Week multiplier: the shared one, so the film and the checkout cannot drift apart. */
 export function staffel(weken: number): number {
-  return WEEKS[weken] ?? VOORGESTELD[weken] ?? weken / 2;
+  return weekFactor(weken);
 }
 
 const TOESTEL = {

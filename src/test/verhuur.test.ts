@@ -93,8 +93,9 @@ describe("parseConfig", () => {
     expect(parseConfig(new URLSearchParams("size=999")).size).toBe("180");
   });
 
-  it("begrenst de huurperiode tot 1–4 weken", () => {
-    expect(parseConfig(new URLSearchParams("weeks=9")).weeks).toBe(4);
+  it("begrenst de huurperiode tot 1–9 weken", () => {
+    // 9, niet 4: pleister van 3 cm droogt volgens het droogplan negen weken.
+    expect(parseConfig(new URLSearchParams("weeks=40")).weeks).toBe(9);
     expect(parseConfig(new URLSearchParams("weeks=0")).weeks).toBe(2);
   });
 
@@ -265,7 +266,7 @@ describe("parseConfig", () => {
   });
 
   it("begrenst het aantal weken", () => {
-    expect(parse("weeks=99").weeks).toBe(4);
+    expect(parse("weeks=99").weeks).toBe(9);
     expect(parse("weeks=-3").weeks).toBe(1);
   });
 });

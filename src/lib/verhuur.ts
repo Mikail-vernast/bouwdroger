@@ -7,8 +7,9 @@
 import {
   CAT,
   FIXED_WEEKS,
+  MAX_WEEKS,
   PRODUCTS,
-  WEEKS,
+  weekFactor,
   WET_IMG,
   MAX_FLOORS,
   type DeviceKey,
@@ -115,7 +116,8 @@ export function euroInt(n: number): string {
 export function clampWeeks(raw: string | number | null | undefined): number {
   const n = typeof raw === "number" ? raw : parseInt(String(raw ?? ""), 10);
   if (!n || Number.isNaN(n)) return 2;
-  return Math.min(4, Math.max(1, n));
+  // Tot MAX_WEEKS, niet tot 4: een pakketlink met weeks=6 kwam anders als vier weken binnen.
+  return Math.min(MAX_WEEKS, Math.max(1, n));
 }
 
 /**
@@ -385,7 +387,7 @@ export function totalAirflow(items: PackageItem[]): number {
 /** Huurprijs van het pakket voor het gekozen aantal weken. */
 export function packagePrice(items: PackageItem[], weeks: number): number {
   const perTwoWeeks = items.reduce((a, it) => a + CAT[it.k].w2 * it.q, 0);
-  return Math.round(perTwoWeeks * (WEEKS[weeks] ?? 1));
+  return Math.round(perTwoWeeks * weekFactor(weeks));
 }
 
 /**
@@ -420,7 +422,7 @@ export function configPrice(c: PackageConfig, items: PackageItem[]): number {
   const weeks = packageWeeks(vast);
   const meerprijs = items.reduce((som, it) => {
     const extra = Math.max(0, it.q - (inbegrepen.get(it.k) ?? 0));
-    return som + CAT[it.k].w2 * extra * (WEEKS[weeks] ?? 1);
+    return som + CAT[it.k].w2 * extra * weekFactor(weeks);
   }, 0);
 
   return Math.round((packageTotal(vast) + meerprijs) * 100) / 100;
