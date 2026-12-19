@@ -19,7 +19,7 @@
  */
 import { getPackageById } from "../data/packages.js";
 import { products } from "../data/products.js";
-import { CAT, WEEKS } from "../data/verhuur.js";
+import { CAT, weekFactor } from "../data/verhuur.js";
 import { packageTotal, packageWeeks } from "./vastPakket.js";
 import {
   earliestPickupDate,
@@ -143,7 +143,7 @@ export function bookingPrice(row: Row): number | null {
   if (tier) {
     const pkg = getPackageById(tier);
     if (pkg) {
-      const factor = WEEKS[packageWeeks(pkg)] ?? 1;
+      const factor = weekFactor(packageWeeks(pkg));
       const extra = (type: keyof typeof EXTRA_DEVICE, field: string) =>
         Math.max(0, toInt(row[field]) - baseCount(tier, type)) * CAT[EXTRA_DEVICE[type]].w2 * factor;
       const total =

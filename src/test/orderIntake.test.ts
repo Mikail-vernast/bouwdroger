@@ -3,7 +3,7 @@ import { bookingPrice, bookingRow, reserveringRow } from "@/lib/orderIntake";
 import { getAllPackages } from "@/data/packages";
 import { products } from "@/data/products";
 import { rateLimit } from "@/lib/rateLimit";
-import { CAT, WEEKS } from "@/data/verhuur";
+import { CAT, weekFactor } from "@/data/verhuur";
 import { packageTotal, packageWeeks } from "@/lib/vastPakket";
 import { baseItems, configPrice } from "@/lib/verhuur";
 
@@ -63,11 +63,18 @@ describe("bookingPrice, de prijs komt van de server", () => {
   });
 
   /*
-    De regressie die deze route had: chape-100-6 loopt 21 dagen voor € 256,20,
+    De regressie die deze route had: chape-100-6 liep 21 dagen voor € 256,20,
     maar ging voor € 161,80 (14 dagen, 5 % duurkorting) als order binnen.
+
+    Geen bedrag in de test: termijn en dagprijs komen uit het portaal en volgen
+    sinds 12-2026 het droogplan. Wat hier vastligt is de regel: het pakket kost
+    zijn eigen totaal, wat de bezoeker ook als aantal dagen meestuurt.
   */
-  test("chape-100-6 kost € 256,20, ook als de bezoeker 14 dagen koos", () => {
-    expect(bookingPrice({ package_tier: "chape-100-6", duration_days: 14 })).toBe(256.2);
+  test("chape-100-6 kost zijn pakkettotaal, ook als de bezoeker 14 dagen koos", () => {
+    const pakket = getAllPackages().find((p) => p.id === "chape-100-6");
+    expect(pakket).toBeDefined();
+    expect(bookingPrice({ package_tier: "chape-100-6", duration_days: 14 })).toBe(packageTotal(pakket!));
+    expect(bookingPrice({ package_tier: "chape-100-6", duration_days: 7 })).toBe(packageTotal(pakket!));
   });
 
   test("rekent op dezelfde manier als de boekingsflow, voor elk pakket", () => {
@@ -85,7 +92,7 @@ describe("bookingPrice, de prijs komt van de server", () => {
   });
 
   test("rekent extra toestellen boven het pakket door aan het tarief per 2 weken", () => {
-    const factor = WEEKS[packageWeeks(pkg)] ?? 1;
+    const factor = weekFactor(packageWeeks(pkg));
     const price = bookingPrice({
       package_tier: pkg.id,
       equipment_drogers: base("bouwdroger") + 2,
@@ -95,7 +102,7 @@ describe("bookingPrice, de prijs komt van de server", () => {
   });
 
   test("optionele kachels zijn niet gratis: wie ze vraagt, betaalt ze", () => {
-    const factor = WEEKS[packageWeeks(pkg)] ?? 1;
+    const factor = weekFactor(packageWeeks(pkg));
     const price = bookingPrice({ package_tier: pkg.id, equipment_verwarming: 1 });
 
     expect(price).toBe(Math.round((packageTotal(pkg) + CAT.kachel.w2 * factor) * 100) / 100);

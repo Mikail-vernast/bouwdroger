@@ -27,7 +27,7 @@ import {
   packageTotal,
   packageWeeks,
 } from "@/lib/vastPakket";
-import { CAT, WEEKS } from "@/data/verhuur";
+import { CAT, weekFactor } from "@/data/verhuur";
 import type { Package } from "@/data/packages";
 import { isReference, newReference } from "@/lib/booking";
 import { QUESTIONS } from "@/data/verhuur-calculator";
@@ -93,8 +93,9 @@ describe("parseConfig", () => {
     expect(parseConfig(new URLSearchParams("size=999")).size).toBe("180");
   });
 
-  it("begrenst de huurperiode tot 1–4 weken", () => {
-    expect(parseConfig(new URLSearchParams("weeks=9")).weeks).toBe(4);
+  it("begrenst de huurperiode tot 1–9 weken", () => {
+    // 9, niet 4: pleister van 3 cm droogt volgens het droogplan negen weken.
+    expect(parseConfig(new URLSearchParams("weeks=40")).weeks).toBe(9);
     expect(parseConfig(new URLSearchParams("weeks=0")).weeks).toBe(2);
   });
 
@@ -186,30 +187,35 @@ describe("prijs volgens de catalogus", () => {
     const pakket = packageFor(REFERENCE) as Package;
     const kachels = packageOptionalItems(pakket).reduce((n, it) => n + CAT[it.k].w2 * it.q, 0);
     const weken = packageWeeks(pakket);
-    const verwacht = packageTotal(pakket) + kachels * (WEEKS[weken] ?? 1);
+    const verwacht = packageTotal(pakket) + kachels * weekFactor(weken);
     expect(configPrice(REFERENCE, baseItems(REFERENCE))).toBeCloseTo(verwacht, 2);
   });
 });
 
 
 describe("droogtijd volgens de catalogus", () => {
-  it("is de huurtermijn die de shop aan het pakket hangt", () => {
-    // beide-180 en waterschade-180 lopen allebei vier weken.
-    expect(dryingDays(REFERENCE)).toBe(28);
-    expect(dryingDays({ ...REFERENCE, size: "140" })).toBe(28);
-    expect(dryingDays({ ...REFERENCE, wat: "waterschade" })).toBe(28);
+  // Geen weken als getal in deze tests: de termijnen komen uit het portaal en volgen
+  // sinds 12-2026 het droogplan in plaats van de oude shop (2/3/4 weken). Wat vastligt
+  // is de regel: de site toont de termijn van het pakket, en dikker droogt niet korter.
+  const termijn = (c: PackageConfig) => packageWeeks(packageFor(c) as Package);
+
+  it("is de huurtermijn die de catalogus aan het pakket hangt", () => {
+    for (const c of [REFERENCE, { ...REFERENCE, size: "140" }, { ...REFERENCE, wat: "waterschade" }]) {
+      expect(dryingDays(c)).toBe(termijn(c) * 7);
+    }
   });
 
   it("volgt de materiaaldikte bij chape", () => {
-    // 5 cm → 2 weken, 6 cm → 3 weken, 7 cm → 4 weken.
-    expect(dryingDays({ ...REFERENCE, wat: "chape", cd: "5" })).toBe(14);
-    expect(dryingDays({ ...REFERENCE, wat: "chape", cd: "6" })).toBe(21);
-    expect(dryingDays({ ...REFERENCE, wat: "chape", cd: "7" })).toBe(28);
+    const dagen = ["5", "6", "7"].map((cd) => dryingDays({ ...REFERENCE, wat: "chape", cd }));
+    expect(dagen[1]).toBeGreaterThanOrEqual(dagen[0]);
+    expect(dagen[2]).toBeGreaterThanOrEqual(dagen[1]);
+    expect(dagen[2]).toBeGreaterThan(dagen[0]);
   });
 
   it("stelt de huurperiode voor die de droogtijd dekt", () => {
-    expect(suggestedWeeks(REFERENCE)).toBe(4);
-    expect(suggestedWeeks({ ...REFERENCE, wat: "chape", cd: "5" })).toBe(2);
+    expect(suggestedWeeks(REFERENCE)).toBe(termijn(REFERENCE));
+    const chape5 = { ...REFERENCE, wat: "chape", cd: "5" };
+    expect(suggestedWeeks(chape5)).toBe(termijn(chape5));
   });
 });
 
@@ -265,7 +271,7 @@ describe("parseConfig", () => {
   });
 
   it("begrenst het aantal weken", () => {
-    expect(parse("weeks=99").weeks).toBe(4);
+    expect(parse("weeks=99").weeks).toBe(9);
     expect(parse("weeks=-3").weeks).toBe(1);
   });
 });
