@@ -95,7 +95,14 @@ export const SEO = {
       "Bekijk alle toestellen die u bij ons huurt: condensontvochtigers van 50 tot 90 l per dag, axiaal- en radiaalventilatoren en elektrische bouwkachels.",
   },
   prijzen: {
-    title: "Bouwdroger huren: prijzen en Drooggarantie | Vernast",
+    /*
+      Stond op "Bouwdroger huren: prijzen en Drooggarantie", met dezelfde kop
+      als de homepage ("Bouwdroger huren in Vlaanderen"). Twee pagina's op één
+      zoekterm laten Google kiezen, en dan haalt geen van beide pagina 1
+      (14-12-2026). "bouwdroger huren" is voor de homepage, deze pagina is
+      voor wie de prijs zoekt.
+    */
+    title: "Bouwdroger huren prijs per dag en per week | Vernast",
     description:
       "Bekijk de prijs van een bouwdroger per dag, week of droogpakket. Geen waarborg en 100% Drooggarantie op berekende pakketten met plaatsing.",
   },

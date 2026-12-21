@@ -1452,6 +1452,36 @@ registreerPaden(
   ),
 );
 
+/**
+ * De gemeentepagina's die Google mag indexeren: de dertien Vlaamse
+ * centrumsteden plus Brussel-stad, en alleen in het Nederlands.
+ *
+ * Op 14-12-2026 stonden er 688 gemeentepagina's in de sitemap, in drie talen:
+ * 2.047 URL's op een domein van een paar maanden oud, voor zo'n zestig echte
+ * inhoudspagina's. Search Console liet 139 pagina's "gevonden, niet
+ * geïndexeerd" zien en 22 "gecrawld, niet geïndexeerd". Google verdeelde zijn
+ * crawltijd over honderden bijna gelijke pagina's (Mechelen had tegenover Gent
+ * maar 16% eigen tekst) en liet de rest liggen. Dat is het patroon waarvoor de
+ * pilot van 12-11-2026 hierboven al waarschuwde.
+ *
+ * De andere pagina's blijven bestaan, want de provinciepagina's, de
+ * homepage-kaart en /sitemap linken ernaar en een klant uit Lier heeft er nog
+ * steeds iets aan. Ze krijgen alleen `noindex, follow` en verdwijnen daardoor
+ * vanzelf uit sitemap.xml (zie `scripts/generate-seo-files.mjs`). Komt er een
+ * gemeente bij met echt eigen werk, zoals realisaties of een eigen werfverhaal,
+ * dan hoort ze hier.
+ */
+export const GEMEENTEN_IN_INDEX: ReadonlySet<string> = new Set([
+  "antwerpen-stad", "gent", "brugge", "leuven", "mechelen", "hasselt", "genk",
+  "kortrijk", "oostende", "aalst", "sint-niklaas", "roeselare", "turnhout",
+  "brussel-stad",
+]);
+
+/** Of deze gemeentepagina in deze taal geïndexeerd mag worden. */
+export function gemeenteInIndex(route: GemeenteRoute, taal: Taal): boolean {
+  return taal === "nl" && GEMEENTEN_IN_INDEX.has(route.slug);
+}
+
 export const GEMEENTE_BY_PATH: Record<string, GemeenteRoute> = Object.fromEntries(
   GEMEENTE_ROUTES.map((g) => [g.path, g])
 );

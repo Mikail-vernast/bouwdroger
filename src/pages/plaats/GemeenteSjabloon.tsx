@@ -25,6 +25,7 @@ import {
   GEMEENTE_BY_PATH,
   GEMEENTE_ROUTES,
   gemeentenInRegio,
+  gemeenteInIndex,
   gemeenteNaamIn,
   gemeenteVanPlaats,
   kruimelIn,
@@ -1109,6 +1110,8 @@ const GemeenteSjabloon = ({ gemeente, beeld }: Props) => {
         title={gemeente.title}
         description={gemeente.description}
         path={pad}
+        noindex={!gemeenteInIndex(route, taal)}
+        vertalingen={false}
         jsonLd={[
           organizationSchema(),
           serviceSchema({

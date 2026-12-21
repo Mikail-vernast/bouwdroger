@@ -37,6 +37,8 @@ const ICONS = [
 type HeroCopy = {
   notes: { title: string; sub: string }[];
   reviews: string;
+  /** De zoekterm, als eerste regel van de H1; zie het commentaar bij <h1>. */
+  zoekterm: string;
   h1: string;
   intro: string;
   /** Kortere versie voor gsm: daar duwt de lange intro de knop onder de vouw. */
@@ -54,6 +56,7 @@ const COPY = {
       { title: "100% droog-garantie*", sub: "Of kosteloos verlengen" },
     ],
     reviews: "Google reviews",
+    zoekterm: "Bouwdroger huren",
     h1: "100% droog. Anders huurt u gratis verder.*",
     intro:
       "Bouwdroger huren als compleet pakket op maat van uw woning. Eén vaste prijs, levering en installatie inbegrepen. Het risico ligt bij ons, niet bij u.",
@@ -69,6 +72,7 @@ const COPY = {
       { title: "Garantie de séchage 100 %*", sub: "Ou prolongation sans frais" },
     ],
     reviews: "avis Google",
+    zoekterm: "Location de déshumidificateur",
     h1: "100 % sec. Sinon, la suite de la location est gratuite.*",
     intro:
       "Location de déshumidificateur de chantier en pack complet, sur mesure pour votre habitation. Un prix fixe, livraison et installation comprises. Le risque est pour nous, pas pour vous.",
@@ -84,6 +88,7 @@ const COPY = {
       { title: "100% drying guarantee*", sub: "Or extended at no cost" },
     ],
     reviews: "Google reviews",
+    zoekterm: "Dehumidifier hire",
     h1: "100% dry. Or keep hiring for free.*",
     intro:
       "Construction dehumidifier hire as a complete package tailored to your home. One fixed price, delivery and installation included. The risk is ours, not yours.",
@@ -129,11 +134,17 @@ const V3Hero = () => {
             </span>
           </div>
         )}
-        {/* De H1 draagt de belofte; "Bouwdroger huren" — de zoekvraag waarop deze
-            pagina moet landen (Search Console, sep 2026: pos. 45-68) — staat
-            daarom vooraan in de intro, in beide versies. Beide versies staan in
-            de HTML; de CSS kiest per schermbreedte (.intro-lang/.intro-kort). */}
-        <h1>{t.h1}</h1>
+        {/* "Bouwdroger huren" is de zoekvraag waarop deze pagina moet landen
+            (Search Console, sep 2026: pos. 45-68). Tot 04-12-2026 stond ze in
+            de H1; #138 maakte er de belofte van en schoof de zoekterm naar de
+            intro, en daarmee zei de sterkste kop van de site niets meer over
+            bouwdrogers. Ze staat nu weer vooraan in de H1, als kleine regel
+            boven de belofte, zodat het beeld van #138 blijft (14-12-2026).
+            De intro noemt ze ook, in beide versies; de CSS kiest per
+            schermbreedte (.intro-lang/.intro-kort). */}
+        <h1>
+          <span className="h1-zoekterm">{t.zoekterm}</span> {t.h1}
+        </h1>
         <p>
           <span className="intro-lang">{t.intro}</span>
           <span className="intro-kort">{t.introKort}</span>
