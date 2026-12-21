@@ -36,6 +36,7 @@ import {
 import { breadcrumbSchema, productSchema } from "@/lib/schema";
 import { altVoorBeeld } from "@/lib/altTekst";
 import { packageTotal, packageWeeks } from "@/lib/vastPakket";
+import { pakketKorting } from "@/lib/pakketKorting";
 import { configToQuery } from "@/lib/verhuur";
 
 const equipmentImages: Record<string, string> = {
@@ -82,6 +83,7 @@ type Tekst = {
   badges: [string, string, string];
   termijn: (w: number, d: number) => string;
   pakketprijs: string;
+  pakketKorting: (los: string, korting: string, procent: number) => string;
   kachelsOptioneel: string;
   volgendeStap: string;
   boekDirect: string;
@@ -106,6 +108,7 @@ const COPY = {
     badges: ["Inclusief vochtmeting", "Bouwnorm proof", "Altijd inbegrepen"],
     termijn: (w, d) => `Vaste huurtermijn: ${w} ${w === 1 ? "week" : "weken"} (${d} dagen)`,
     pakketprijs: "Pakketprijs voor de volledige termijn",
+    pakketKorting: (los, k, p) => `Inclusief ${k} pakketkorting (${p}%): dezelfde toestellen los kosten ${los}`,
     kachelsOptioneel: "Verwarmt u zelf niet? Kachels voegt u toe in de volgende stap.",
     volgendeStap: "In de volgende stap kiest u de leverdatum, de plaatsing en eventueel extra toestellen.",
     boekDirect: "Boek dit pakket",
@@ -130,6 +133,7 @@ const COPY = {
     badges: ["Mesure d'humidité comprise", "Conforme aux normes de construction", "Toujours inclus"],
     termijn: (w, d) => `Durée de location fixe : ${w} ${w === 1 ? "semaine" : "semaines"} (${d} jours)`,
     pakketprijs: "Prix du pack pour toute la durée",
+    pakketKorting: (los, k, p) => `Remise pack de ${k} (${p} %) incluse : les mêmes appareils loués séparément coûtent ${los}`,
     kachelsOptioneel: "Vous ne chauffez pas vous-même ? Ajoutez des chauffages à l'étape suivante.",
     volgendeStap: "À l'étape suivante, vous choisissez la date de livraison, l'installation et d'éventuels appareils supplémentaires.",
     boekDirect: "Réserver ce pack",
@@ -154,6 +158,7 @@ const COPY = {
     badges: ["Moisture reading included", "Meets building standards", "Always included"],
     termijn: (w, d) => `Fixed rental period: ${w} ${w === 1 ? "week" : "weeks"} (${d} days)`,
     pakketprijs: "Package price for the full period",
+    pakketKorting: (los, k, p) => `Includes a ${k} package discount (${p}%): the same machines rented separately cost ${los}`,
     kachelsOptioneel: "Not heating the site yourself? Add heaters in the next step.",
     volgendeStap: "In the next step you choose the delivery date, the placement and any extra equipment.",
     boekDirect: "Book this package",
@@ -233,6 +238,7 @@ const PackageDetailPage = () => {
   const weeks = packageWeeks(pkg);
   const days = weeks * 7;
   const totalPrice = packageTotal(pkg);
+  const korting = pakketKorting(pkg);
   const included = pkg.equipment.filter((item) => !item.optional);
   const hasOptionalHeaters = pkg.equipment.some((item) => item.optional);
   const boekPad = `${lp("/verhuur/pakket")}?${configToQuery({
@@ -397,6 +403,11 @@ const PackageDetailPage = () => {
                     <span className="text-muted-foreground text-sm">{toon(totalPrice).label}</span>
                   </div>
                   <p className="text-sm text-muted-foreground">{t.pakketprijs}</p>
+                  {korting && (
+                    <p className="text-sm font-semibold text-green-700 mt-1">
+                      {t.pakketKorting(toon(korting.los).tekst, toon(korting.korting).tekst, korting.procent)}
+                    </p>
+                  )}
                 </div>
 
                 {/* CTA: booking happens in the booking flow */}

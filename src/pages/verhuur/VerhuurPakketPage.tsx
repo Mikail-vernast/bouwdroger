@@ -16,6 +16,8 @@ import {
 } from "@/components/verhuur/icons";
 import { catInTaal, productInTaal, packageGalleryAltsInTaal, roleInTaal, specsInTaal } from "@/data/verhuur.fr";
 import { formatEuro, useCopy, useKlant, useLokaalPad, useTaal, useToonBedrag, type Copy } from "@/i18n/useTaal";
+import { packageFor } from "@/lib/vastPakket";
+import { pakketKorting } from "@/lib/pakketKorting";
 import { DEPOSIT_GROSS, extraNaarQuery, extraUitQuery, onlineKorting, toegangNaarQuery, toegangUitQuery } from "@/lib/booking";
 import { droogdoelNaarQuery, droogdoelUitQuery } from "@/lib/droogdoel";
 import {
@@ -88,6 +90,7 @@ interface PakketCopy {
   soort: { drogers: (n: number) => string; ventilatoren: (n: number) => string; kachels: (n: number) => string };
   inbegrepenLijst: string[];
   voordeelOnline: (bedrag: string) => string;
+  pakketKorting: (bedrag: string, procent: number) => string;
   mailLink: string;
   mailPlaceholder: string;
   mailVerstuur: string;
@@ -200,6 +203,7 @@ const COPY = {
       "Professionele begeleiding",
     ],
     voordeelOnline: (b) => `${b} voordeel bij volledige online betaling`,
+    pakketKorting: (b, p) => `Inclusief ${b} pakketkorting (${p}%) tegenover losse huur`,
     mailLink: "Ontvang mijn pakket per e-mail",
     mailPlaceholder: "Uw e-mailadres",
     mailVerstuur: "Versturen",
@@ -353,6 +357,7 @@ const COPY = {
       "Accompagnement professionnel",
     ],
     voordeelOnline: (b) => `${b} d'avantage en payant entièrement en ligne`,
+    pakketKorting: (b, p) => `Remise pack de ${b} (${p} %) incluse par rapport à la location séparée`,
     mailLink: "Recevoir mon pack par e-mail",
     mailPlaceholder: "Votre adresse e-mail",
     mailVerstuur: "Envoyer",
@@ -500,6 +505,7 @@ const COPY = {
       "Professional guidance",
     ],
     voordeelOnline: (b) => `${b} saving when paying in full online`,
+    pakketKorting: (b, p) => `Includes a ${b} package discount (${p}%) compared with renting separately`,
     mailLink: "Email me my package",
     mailPlaceholder: "Your email address",
     mailVerstuur: "Send",
@@ -785,6 +791,9 @@ const VerhuurPakketPage = () => {
     }
   };
   const gekozenPrijs = volPrijs;
+  // De pakketkorting van het vaste pakket zelf; extra toestellen vallen erbuiten.
+  const vastPakket = packageFor(config);
+  const korting = vastPakket ? pakketKorting(vastPakket) : null;
 
   return (
     <div className="vh-pkg">
@@ -970,6 +979,12 @@ const VerhuurPakketPage = () => {
                 </span>
                 {/* De twee betaalwijzen als twee rustige regels, niet als groene koptekst. */}
                 <ul className="pk-betaal">
+                  {korting && (
+                    <li className="groen">
+                      <CheckIcon size={13} />
+                      {t.pakketKorting(rond(toon(korting.korting).bedrag), korting.procent)}
+                    </li>
+                  )}
                   {besparing > 0 && (
                     <li className="groen">
                       <CheckIcon size={13} />
