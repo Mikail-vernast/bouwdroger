@@ -1,4 +1,5 @@
 import { PICKUP_PRODUCTS, type PickupProduct } from "@/data/afhalen";
+import { toestelLabel } from "@/data/navigation";
 import { prijsPerWeek, type PickupLine } from "@/lib/afhalen";
 import { euro, inclBtw } from "./afhaal";
 
@@ -52,12 +53,12 @@ export default function SamenGehuurd({
         {lijst.map((p) => (
           <li key={p.key}>
             <img src={p.image} alt="" loading="lazy" />
-            <b>{p.name}</b>
+            <b>{toestelLabel(p.key)}</b>
             <div className="ft">
               <small>
                 <strong>{euro(inclBtw(prijsPerWeek(p)))}</strong> / week
               </small>
-              <button type="button" className="btn add" onClick={() => onAdd(p.key)} aria-label={`${p.name} toevoegen`}>
+              <button type="button" className="btn add" onClick={() => onAdd(p.key)} aria-label={`${toestelLabel(p.key)} toevoegen`}>
                 +
               </button>
             </div>

@@ -9,6 +9,7 @@ import { Stappen } from "@/components/afhalen/delen";
 import { WijzeKeuze } from "@/components/afhalen/WijzeKeuze";
 import { AFHAAL, BETAAL_KEY as STORAGE_KEY, euro, inclBtw, wagenTransport, wijzeTekst } from "@/components/afhalen/afhaal";
 import { PICKUP_PERIODS, PICKUP_SLOTS } from "@/data/afhalen";
+import { toestelLabel } from "@/data/navigation";
 import { SEO } from "@/data/seo";
 import {
   earliestPickupDate,
@@ -954,8 +955,8 @@ const AfhaalBoekingPage = () => {
               {summary.lines.length > 0 && (
                 <div className="thumbs">
                   {summary.lines.map((line) => (
-                    <span key={line.product.key} title={line.product.name}>
-                      <img src={line.product.image} alt={line.product.name} loading="lazy" />
+                    <span key={line.product.key} title={toestelLabel(line.product.key)}>
+                      <img src={line.product.image} alt={toestelLabel(line.product.key)} loading="lazy" />
                       {line.qty > 1 && <i>{line.qty}×</i>}
                     </span>
                   ))}

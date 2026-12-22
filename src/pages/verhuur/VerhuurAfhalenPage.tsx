@@ -9,6 +9,7 @@ import { AFHAAL, euro, inclBtw, pompVraag } from "@/components/afhalen/afhaal";
 import BtwSchakelaar from "@/components/BtwSchakelaar";
 import SpecChips from "@/components/SpecChips";
 import { toestelPad } from "@/data/verhuur";
+import { toestelLabel } from "@/data/navigation";
 import { PICKUP_GROUPS, PICKUP_PRODUCTS } from "@/data/afhalen";
 import { SEO } from "@/data/seo";
 import { normalizeDays, normalizeSlot, parseSelection, pickupSummary, prijsPerDag } from "@/lib/afhalen";
@@ -128,7 +129,7 @@ const VerhuurAfhalenPage = () => {
           offerCatalogSchema(
             "Huurprijzen losse machines, afhalen of leveren",
             PICKUP_PRODUCTS.map((product) => ({
-              name: product.name,
+              name: toestelLabel(product.key),
               description: product.sub,
               path: "/verhuur/machines",
               pricePerDay: prijsPerDag(product.key) ?? product.day,
@@ -191,7 +192,7 @@ const VerhuurAfhalenPage = () => {
                     aria-label={`Meer over ${product.short}`}
                     onClick={() => setInfo(product.key)}
                   >
-                    <img src={product.image} alt={product.name} loading="lazy" decoding="async" />
+                    <img src={product.image} alt={toestelLabel(product.key)} loading="lazy" decoding="async" />
                     {product.badge && <span className="tag">{product.badge}</span>}
                   </button>
                   <div className="bd">

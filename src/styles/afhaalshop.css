@@ -285,7 +285,7 @@
 .as .mini li b { display: block; font-weight: 700; }
 .as .mini li small { color: var(--txt-mid); }
 .as .mini .tot { border-top: 1px solid var(--line); padding-top: 14px; display: flex; justify-content: space-between; align-items: baseline; }
-.as .mini .tot b { font-size: 20px; font-weight: 800; }
+.as .mini .tot b { font-size: 20px; font-weight: 800; white-space: nowrap; }
 .as .mini .tot small { display: block; color: var(--txt-mid); font-size: 12px; }
 
 /* ---------- winkelwagenbalk onderaan (mobiel) ---------- */
@@ -443,7 +443,9 @@
    als een onderdeel van het bedrag. */
 .as .ovz .tot + .btn.full { margin-top: 18px; }
 .as .ovz .tot span { font-weight: 700; }
-.as .ovz .tot b { font-size: 24px; font-weight: 800; }
+/* Het bedrag breekt niet: in de smalle kolom stond het euroteken alleen op de
+   eerste regel en "3.024,00" eronder. */
+.as .ovz .tot b { font-size: 24px; font-weight: 800; white-space: nowrap; }
 .as .save {
   margin: 14px 0; background: rgba(18, 165, 88, 0.09); color: var(--ok); border-radius: 14px; padding: 12px 14px;
   font-size: 14px; display: flex; justify-content: space-between; gap: 12px; font-weight: 600;

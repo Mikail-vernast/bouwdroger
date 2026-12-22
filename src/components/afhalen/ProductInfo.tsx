@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import type { PickupProduct } from "@/data/afhalen";
+import { toestelLabel } from "@/data/navigation";
 import { TOESTEL_SLUG, toestelPad } from "@/data/verhuur";
 import { pickupSummary } from "@/lib/afhalen";
 import { euro } from "./afhaal";
@@ -59,12 +60,12 @@ export function ProductInfo({
           ×
         </button>
         <div className="pi-foto">
-          <img src={product.image} alt={product.name} />
+          <img src={product.image} alt={toestelLabel(product.key)} />
           {product.badge && <span className="tag">{product.badge}</span>}
         </div>
         <div className="pi-tekst">
           <span className="grp">{product.group}</span>
-          <h2 id="piTitel">{product.name}</h2>
+          <h2 id="piTitel">{toestelLabel(product.key)}</h2>
           <p className="pi-sub">{product.sub}</p>
           <ul className="pi-specs">
             {product.specs.map((spec) => (

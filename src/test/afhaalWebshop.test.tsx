@@ -8,6 +8,7 @@ import AfhaalWinkelwagenPage from "@/pages/verhuur/machines/AfhaalWinkelwagenPag
 import AfhaalBoekingPage from "@/pages/verhuur/machines/AfhaalBoekingPage";
 import { _resetAfhaalWagen } from "@/hooks/useAfhaalWagen";
 import { PICKUP_PRODUCTS } from "@/data/afhalen";
+import { toestelLabel } from "@/data/navigation";
 import { LOSSE_LEVERING_BASIS, parseSelection, pickupSummary, pickupTotals } from "@/lib/afhalen";
 import { euro, inclBtw } from "@/components/afhalen/afhaal";
 
@@ -204,13 +205,15 @@ describe("productinformatie", () => {
   it("opent de info van een product bij een klik op de kaart", () => {
     toon("/verhuur/machines");
     const p = PICKUP_PRODUCTS[0];
+    // De merknaam, niet de typecode uit het portaal: zie `toestelLabel`.
+    const naam = toestelLabel(p.key);
     fireEvent.click(screen.getByRole("button", { name: `Meer over ${p.short}` }));
-    const venster = screen.getByRole("dialog", { name: p.name });
+    const venster = screen.getByRole("dialog", { name: naam });
     expect(venster.textContent).toContain(p.sub);
     fireEvent.click(screen.getByRole("button", { name: /toevoegen aan winkelwagen/i }));
     expect(wagen().qty?.[p.key]).toBe(1);
     fireEvent.keyDown(document, { key: "Escape" });
-    expect(screen.queryByRole("dialog", { name: p.name })).toBeNull();
+    expect(screen.queryByRole("dialog", { name: naam })).toBeNull();
   });
 });
 

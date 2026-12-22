@@ -8,6 +8,7 @@ import AfhaalAgenda from "@/components/afhalen/AfhaalAgenda";
 import SamenGehuurd from "@/components/afhalen/SamenGehuurd";
 import { AFHAAL, euro, inclBtw } from "@/components/afhalen/afhaal";
 import { PICKUP_PERIODS } from "@/data/afhalen";
+import { toestelLabel } from "@/data/navigation";
 import { SEO } from "@/data/seo";
 import { earliestPickupDate, langhuurVoor, parseSelection, pickupSummary, pickupTotals } from "@/lib/afhalen";
 import { isValidEmail, maskEmail } from "@/lib/inputMask";
@@ -155,7 +156,15 @@ const AfhaalWinkelwagenPage = () => {
                       <li key={line.product.key}>
                         <img src={line.product.image} alt="" loading="lazy" />
                         <div>
-                          <b>{line.product.name}</b>
+                          {/*
+                            `toestelLabel` en niet `product.name`: dat laatste is
+                            de typecode uit het portaal ("Ontvochtiger TTK 650 S"),
+                            terwijl de catalogus waar de klant net vandaan komt
+                            "Ultimate" zegt. Twee namen voor dezelfde machine in
+                            twee opeenvolgende stappen. Zie `toestelLabel` in
+                            navigation.ts.
+                          */}
+                          <b>{toestelLabel(line.product.key)}</b>
                           <div className="ctl">
                             <span className="qty light">
                               <button
