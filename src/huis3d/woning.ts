@@ -458,6 +458,8 @@ const BORDES = 1.15;
 const AANLOOP = 0.85;
 const HAL = 1.2;
 const MIN_BREEDTE = 1.5;
+/** Zoveel vrije breedte (m) wil de tuinkant beneden minstens over hebben boven de minimale breedtes. */
+const KRAP_ACHTER = 1.5;
 const MIN_DIEPTE = 2.6;
 /** Een toilet: 1 m breed, 1,5 m diep — genoeg voor een deur die naar binnen draait. */
 const TOILET_B = 1;
@@ -769,15 +771,29 @@ function probeer(P: Poging): Omit<Plan, "ramen"> | Mislukt {
   // Eerst de ruimtes met een vaste kant (badkamer boven de keuken, toilet bij
   // de voordeur), daarna vullen de vrije ruimtes aan waar plaats is.
   const opVolgorde = [...P.ruimtes.filter((r) => r.kant !== "vrij"), ...P.ruimtes.filter((r) => r.kant === "vrij")];
+  // Staan beneden aan de tuinkant zoveel ruimtes dat ze er bijna allemaal op hun
+  // minimum staan (leefruimte, keuken, berging en wasplaats: repen van 1,4 m), dan
+  // schuift er één naar de straatkant: eerst de leefruimte, anders de berging.
+  const minB = (r: Stuk) => r.minB ?? MIN_BREEDTE;
+  const minKant = (k: RuimteOptie["kant"]) => P.ruimtes.filter((r) => r.kant === k).reduce((t, r) => t + minB(r), 0);
+  // Alleen als alles er wél past (anders valt een ruimte weg en kiest de breedte een
+  // bredere woning), en niet in een appartement: dat heeft geen hal aan de straatkant.
+  const krap = voorHal && minKant("achter") <= ruimte.achter + 1e-9 && minKant("achter") > ruimte.achter - KRAP_ACHTER;
+  const naarVoor = (naam: string) => {
+    const r = P.ruimtes.find((x) => x.naam === naam && x.kant === "achter");
+    return !!r && minKant("voor") + minB(r) <= ruimte.voor + 1e-9 && (naam !== "Leefruimte" || l - zf >= minB(r) - 1e-9);
+  };
+  const straatkant = !krap ? null : naarVoor("Leefruimte") ? "Leefruimte" : naarVoor("Berging") ? "Berging" : null;
   for (const r of opVolgorde) {
     let b: Ruimte[] = r.kant === "achter" ? achter : r.kant === "voor" ? voor : som(achter) <= som(voor) ? achter : voor;
+    if (r.naam === straatkant) b = voor;
     const ander = b === achter ? voor : achter;
     if (!past(b, r) || (r.kant === "vrij" && som(b) > som(ander) + 2.5 * r.gewicht && past(ander, r))) b = ander;
     // Kreeg deze ruimte de vorige keer geen deur: de andere kant van de gang.
     if (P.naarAnder.has(r.i)) b = b === achter ? voor : achter;
     if (!past(b, r)) continue;
     // Berging en wasplaats beneden horen bij de keuken en de tuindeur.
-    if (metHal && b === voor && (r.naam === "Berging" || r.naam === "Wasplaats")) continue;
+    if (metHal && b === voor && (r.naam === "Berging" || r.naam === "Wasplaats") && r.naam !== straatkant) continue;
     // Een toilet boven tussen de kamers is een reep van 1 m op 5 m diep: alleen als hokje in de gang (zie onder).
     if (!metHal && r.naam === "Toilet" && !P.gangToilet) continue;
     b.push(r);
