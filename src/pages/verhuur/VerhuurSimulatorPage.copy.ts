@@ -143,7 +143,6 @@ export interface SimCopy {
   keuze: Record<"werf" | "water", { label: string; sub: string }>;
   wsStage: { eyebrow: string; keuzeEyebrow: string; leeg: string; nat: (waar: string) => string; plek: Record<"kelder" | "gelijkvloers" | "verdieping" | "zolder", string> };
   funnel: {
-    lieverBellen: string;
     /** de drie beloftes onder de keuze werf/waterschade */
     beloftes: string[];
   };
@@ -463,7 +462,6 @@ export const COPY: Copy<SimCopy> = {
     },
     wsStage: { eyebrow: "Waterschade", keuzeEyebrow: "Droogsimulator", leeg: "Waar is het nat?", nat: (waar) => `Nat: ${waar}`, plek: { kelder: "kelder", gelijkvloers: "gelijkvloers", verdieping: "verdieping", zolder: "zolder" } },
     funnel: {
-      lieverBellen: "Liever bellen?",
       beloftes: ["Levering binnen 24 uur", "Gratis advies", "Geen spam"],
     },
     s2DakSub: "Kies het dak dat het meest op het uwe lijkt.",
@@ -772,7 +770,6 @@ export const COPY: Copy<SimCopy> = {
     },
     wsStage: { eyebrow: "Dégât des eaux", keuzeEyebrow: "Simulateur de séchage", leeg: "Où est-ce humide ?", nat: (waar) => `Humide : ${waar}`, plek: { kelder: "cave", gelijkvloers: "rez-de-chaussée", verdieping: "étage", zolder: "grenier" } },
     funnel: {
-      lieverBellen: "Vous préférez appeler ?",
       beloftes: ["Livraison dans les 24 h", "Conseil gratuit", "Pas de spam"],
     },
     s2DakSub: "Choisissez le toit qui ressemble le plus au vôtre.",
@@ -1080,7 +1077,6 @@ export const COPY: Copy<SimCopy> = {
     },
     wsStage: { eyebrow: "Water damage", keuzeEyebrow: "Drying simulator", leeg: "Where is it wet?", nat: (waar) => `Wet: ${waar}`, plek: { kelder: "basement", gelijkvloers: "ground floor", verdieping: "upper floor", zolder: "attic" } },
     funnel: {
-      lieverBellen: "Rather call?",
       beloftes: ["Delivery within 24 h", "Free advice", "No spam"],
     },
     s2DakSub: "Pick the roof that looks most like yours.",
