@@ -100,9 +100,45 @@ export function packageWeeks(pkg: Package): number {
 }
 
 /**
+ * Tijdelijke actiekorting op elk vast pakket, boven op de prijs die het
+ * portaal publiceert (22-12-2026).
+ *
+ * De aanleiding is een termijn, geen prijs. Het portaal rekent voor
+ * pleisterwerk 21 dagen per centimeter, waardoor 260 m² met 2 cm pleisterwerk
+ * op zes weken staat en € 2.469,60 kost. De oude shop verkocht datzelfde
+ * pakket als "3 weken volgens ≤ 2 cm", en de rekenkern van Droogplan komt op
+ * 10 dagen per centimeter — twintig dagen dus. Tegen die twee bronnen is de
+ * gepubliceerde termijn dubbel zo lang, en de prijs dus ook.
+ *
+ * De nette oplossing is `rentalWeeks` in het portaal rechtzetten. Zolang dat
+ * niet gebeurd is, zou elke bezoeker het dubbele betalen; deze korting vangt
+ * dat op. Ze hoort te verdwijnen zodra de termijnen kloppen — anders staat er
+ * straks een halve prijs op een halve termijn.
+ *
+ * Als één getal op één plaats, zodat het scherm, de boeking en Stripe
+ * hetzelfde bedrag zien: alles rekent via `packageTotal` hieronder.
+ */
+export const PAKKET_ACTIE = 0.3;
+
+/**
+ * De dagprijs die we aanrekenen: de gepubliceerde dagprijs min `PAKKET_ACTIE`.
+ *
+ * Lees een pakketdagprijs hierlangs en niet via `pkg.pricePerDay`, anders
+ * toont een pagina het bedrag van vóór de actie naast een totaal van erna.
+ *
+ * Bewust niet op centen afgerond: dat doet `packageTotal` op het eindbedrag.
+ * Rondde dit af, dan kostte een pakket van € 38,25 per dag over zes weken
+ * € 1.124,76 in plaats van de € 1.124,55 die 30 % korting op het totaal is —
+ * een afrondingsfout die met de termijn meegroeit.
+ */
+export function packageDayPrice(pkg: Package): number {
+  return pkg.pricePerDay * (1 - PAKKET_ACTIE);
+}
+
+/**
  * Wat het pakket kost: dagprijs × dagen, zonder staffelkorting — zo rekent de
  * shop het ook. De kortingsstaffel geldt daar alleen bij losse toestelhuur.
  */
 export function packageTotal(pkg: Package): number {
-  return Math.round(pkg.pricePerDay * packageWeeks(pkg) * 7 * 100) / 100;
+  return Math.round(packageDayPrice(pkg) * packageWeeks(pkg) * 7 * 100) / 100;
 }

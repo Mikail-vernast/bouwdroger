@@ -35,7 +35,7 @@ import {
 } from "@/data/packages.fr";
 import { breadcrumbSchema, productSchema } from "@/lib/schema";
 import { altVoorBeeld } from "@/lib/altTekst";
-import { packageTotal, packageWeeks } from "@/lib/vastPakket";
+import { packageDayPrice, packageTotal, packageWeeks } from "@/lib/vastPakket";
 import { pakketKorting } from "@/lib/pakketKorting";
 import { configToQuery } from "@/lib/verhuur";
 
@@ -265,7 +265,7 @@ const PackageDetailPage = () => {
         description={t.metaBeschrijving(
           tp.shortTitle,
           taal === "nl" ? equipmentSummary(pkg) : taal === "en" ? equipmentSummaryEn(tp) : equipmentSummaryFr(tp),
-          bedrag(pkg.pricePerTwoWeeks),
+          bedrag(packageDayPrice(pkg) * 14),
         )}
         path={pad}
         ogType="product"
@@ -286,7 +286,7 @@ const PackageDetailPage = () => {
             description: tp.description,
             image: gallery[0],
             path: pad,
-            pricePerDay: pkg.pricePerDay,
+            pricePerDay: packageDayPrice(pkg),
             category: tp.category,
           }),
           breadcrumbSchema([

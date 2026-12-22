@@ -67,7 +67,7 @@ vi.mock("@/data/packages", async (origineel) => {
 
 const MET_KACHELOPTIE = PLEISTER_100_2;
 
-const { packageFor, packageItems, packageOptionalItems, packageTotal, packageWeeks, deviceKeyFor } =
+const { PAKKET_ACTIE, packageDayPrice, packageFor, packageItems, packageOptionalItems, packageTotal, packageWeeks, deviceKeyFor } =
   await import("@/lib/vastPakket");
 const { baseItems, configPrice, packageImage, packageGallery } = await import("@/lib/verhuur");
 const { CAT, WEEKS } = await import("@/data/verhuur");
@@ -96,8 +96,13 @@ describe("packageFor", () => {
 
 describe("packageTotal", () => {
   it("rekent dagprijs × dagen, zonder staffelkorting", () => {
-    // 27,20 × 21 = 571,20 — exact het bedrag dat de webshop aanrekent.
-    expect(packageTotal(CHAPE_100_6)).toBe(571.2);
+    // 27,20 × 21 = 571,20, min de actiekorting — exact wat de webshop aanrekent.
+    expect(packageTotal(CHAPE_100_6)).toBeCloseTo(571.2 * (1 - PAKKET_ACTIE), 2);
+  });
+
+  it("trekt de actiekorting van de gepubliceerde dagprijs af", () => {
+    expect(packageDayPrice(CHAPE_100_6)).toBe(27.2 * (1 - PAKKET_ACTIE));
+    expect(packageTotal(CHAPE_100_6)).toBeCloseTo(packageDayPrice(CHAPE_100_6) * 21, 2);
   });
 
   it("neemt de huurtermijn uit het pakket, niet uit de configuratie", () => {

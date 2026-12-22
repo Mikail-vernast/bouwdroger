@@ -10,7 +10,7 @@
 import { describe, expect, it } from "vitest";
 import { CAT, MAX_WEEKS, WEEKS, weekFactor } from "@/data/verhuur";
 import { clampWeeks, packagePrice } from "@/lib/verhuur";
-import { packageTotal, packageWeeks } from "@/lib/vastPakket";
+import { PAKKET_ACTIE, packageTotal, packageWeeks } from "@/lib/vastPakket";
 import { staffel } from "@/lib/droogTempo";
 import type { Package } from "@/data/packages";
 
@@ -49,11 +49,12 @@ describe("weekstaffel boven vier weken", () => {
 describe("pakket met een termijn uit het droogplan", () => {
   it("rekent dagprijs maal alle huurdagen, ook bij zes weken", () => {
     expect(packageWeeks(pakket(6, 38.25))).toBe(6);
-    expect(packageTotal(pakket(6, 38.25))).toBe(1606.5);
+    expect(packageTotal(pakket(6, 38.25))).toBeCloseTo(1606.5 * (1 - PAKKET_ACTIE), 2);
   });
 
   it("rekent negen weken voor pleister van 3 cm", () => {
-    expect(packageTotal(pakket(9, 23.75))).toBe(1496.25);
+    // Op een cent na: de actiekorting valt hier op een halve cent uit.
+    expect(packageTotal(pakket(9, 23.75))).toBeCloseTo(1496.25 * (1 - PAKKET_ACTIE), 1);
   });
 });
 

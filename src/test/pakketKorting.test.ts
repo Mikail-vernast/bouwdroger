@@ -9,6 +9,7 @@
 import { describe, expect, it } from "vitest";
 import type { Package } from "@/data/packages";
 import { pakketKorting } from "@/lib/pakketKorting";
+import { PAKKET_ACTIE, packageTotal } from "@/lib/vastPakket";
 
 const toestel = (name: string, type: string, count: number, capaciteit: string, optional = false) =>
   ({ name, type, count, specs: { Capaciteit: capaciteit }, ...(optional ? { optional } : {}) });
@@ -27,8 +28,15 @@ const chape220 = pakket(5, 38.25, [
 
 describe("pakketkorting", () => {
   it("zet het pakket af tegen dezelfde toestellen los gehuurd", () => {
-    // Los: 3 × € 315 + € 420 + 3 × € 140 = € 1.785; pakket 38,25 × 35 = € 1.338,75.
-    expect(pakketKorting(chape220)).toEqual({ los: 1785, korting: 446.25, procent: 25 });
+    // Los: 3 × € 315 + € 420 + 3 × € 140 = € 1.785; pakket 38,25 × 35 = € 1.338,75,
+    // en daar gaat de tijdelijke actiekorting nog af.
+    const prijs = packageTotal(chape220);
+    expect(prijs).toBeCloseTo(1338.75 * (1 - PAKKET_ACTIE), 1);
+    expect(pakketKorting(chape220)).toEqual({
+      los: 1785,
+      korting: Math.round((1785 - prijs) * 100) / 100,
+      procent: Math.round(((1785 - prijs) / 1785) * 100),
+    });
   });
 
   it("laat de optionele kachels buiten de losse prijs", () => {
@@ -37,8 +45,11 @@ describe("pakketkorting", () => {
   });
 
   it("toont geen korting als het pakket niet goedkoper is dan losse huur", () => {
-    // 1 Boost + 1 Highflow voor 4 weken kost los € 252 + € 112 = € 364 = 13 × 28.
-    const zonderKorting = pakket(4, 13, [toestel("Boost", "bouwdroger", 1, "50L/dag"), toestel("Highflow", "ventilator", 1, "")]);
+    // 1 Boost + 1 Highflow voor 4 weken kost los € 252 + € 112 = € 364. Een pakket
+    // dat daar na de actiekorting nog op uitkomt, heeft niets uit te leggen.
+    const dag = 13 / (1 - PAKKET_ACTIE);
+    const zonderKorting = pakket(4, dag, [toestel("Boost", "bouwdroger", 1, "50L/dag"), toestel("Highflow", "ventilator", 1, "")]);
+    expect(packageTotal(zonderKorting)).toBe(364);
     expect(pakketKorting(zonderKorting)).toBeNull();
   });
 });
