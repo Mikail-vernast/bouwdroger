@@ -67,7 +67,9 @@ export interface WaterschadeCopy {
   oorzaken: Record<Keuze["oorzaak"], string>;
   oorzaakSub: Record<Keuze["oorzaak"], string>;
   waterStaatVraag: string;
-  waterStaatTip: string;
+  /** Step 3 (design A2): the full answer on each button, under a photo of that answer. */
+  waterAntwoord: Record<Keuze["jaNee"], string>;
+  hersteldAntwoord: Record<HerstelOorzaak, Record<"ja" | "nee", string>>;
   /** One line under Ja/Nee on the standing-water cards. */
   /** Only for a cause that can be repaired: a flood or a fire has nothing to fix. */
   hersteldVraag: Record<HerstelOorzaak, string>;
@@ -82,6 +84,10 @@ export interface WaterschadeCopy {
   waarKop: string;
   waarHint: string;
   plekSub: Record<Keuze["plek"], string>;
+  /** Step 2a: the dashed line between the ground floor and the cellar, and the line under the rows. */
+  grond: string;
+  natSamen: string;
+  natNiets: string;
   /** A line under "whole floor" and "three or more", and the m² under each size. */
   omvangSub: Partial<Record<Keuze["omvang"], string>>;
   grootteM2: Record<Keuze["grootte"], string>;
@@ -190,7 +196,8 @@ export const COPY: Copy<WaterschadeCopy> = {
     oorzaken: { lek: "Lek of leiding", overstroming: "Overstroming", dak: "Dak of regen", bluswater: "Bluswater", anders: "Iets anders" },
     oorzaakSub: { lek: "Badkamer, buis, boiler", overstroming: "Kelder of grondwater", dak: "Via dak of gevel", bluswater: "Na een brand", anders: "Vertel het ons straks" },
     waterStaatVraag: "Staat er nog water?",
-    waterStaatTip: "Dan brengen we ook een waterzuiger of pomp mee: eerst het water weg, dan drogen.",
+    waterAntwoord: { ja: "Ja, nog water", nee: "Nee, het is weg" },
+    hersteldAntwoord: { lek: { ja: "Ja, hersteld", nee: "Nee, lekt nog" }, dak: { ja: "Ja, hersteld", nee: "Nee, lekt nog" }, anders: { ja: "Ja, hersteld", nee: "Nee, nog niet" } },
     hersteldVraag: { lek: "Is het lek hersteld?", dak: "Is het dak al hersteld?", anders: "Is de oorzaak hersteld?" },
     hersteldTip: "Drogen heeft pas zin als het water niet meer bijkomt. We helpen u graag met wie u daarvoor belt.",
     jaNee: { ja: "Ja", nee: "Nee" },
@@ -201,6 +208,9 @@ export const COPY: Copy<WaterschadeCopy> = {
     waarKop: "Op welke verdieping is het nat?",
     waarHint: "Vink alles aan wat nat is.",
     plekSub: { kelder: "onder de grond", gelijkvloers: "waar u binnenkomt", verdieping: "waar u slaapt", zolder: "onder het dak" },
+    grond: "grond",
+    natSamen: "Nat:",
+    natNiets: "Nog niets aangevinkt.",
     omvangSub: { verdieping: "elke kamer is nat", meer: "maar niet alles" },
     grootteM2: { klein: "tot 10 m²", middel: "10–20 m²", groot: "20+ m²" },
     en: "en",
@@ -295,7 +305,8 @@ export const COPY: Copy<WaterschadeCopy> = {
     oorzaken: { lek: "Fuite ou conduite", overstroming: "Inondation", dak: "Toit ou pluie", bluswater: "Eau d'extinction", anders: "Autre chose" },
     oorzaakSub: { lek: "Salle de bain, tuyau, boiler", overstroming: "Cave ou nappe phréatique", dak: "Par le toit ou la façade", bluswater: "Après un incendie", anders: "Expliquez-le-nous ensuite" },
     waterStaatVraag: "Y a-t-il encore de l'eau ?",
-    waterStaatTip: "Nous apportons alors aussi un aspirateur à eau ou une pompe : d'abord évacuer l'eau, ensuite sécher.",
+    waterAntwoord: { ja: "Oui, encore de l'eau", nee: "Non, elle est partie" },
+    hersteldAntwoord: { lek: { ja: "Oui, réparée", nee: "Non, ça fuit encore" }, dak: { ja: "Oui, réparé", nee: "Non, ça fuit encore" }, anders: { ja: "Oui, réparée", nee: "Non, pas encore" } },
     hersteldVraag: { lek: "La fuite est-elle réparée ?", dak: "Le toit est-il déjà réparé ?", anders: "La cause est-elle réparée ?" },
     hersteldTip: "Sécher n'a de sens que si l'eau n'arrive plus. Nous vous aidons volontiers à trouver qui appeler.",
     jaNee: { ja: "Oui", nee: "Non" },
@@ -306,6 +317,9 @@ export const COPY: Copy<WaterschadeCopy> = {
     waarKop: "À quel niveau est-ce mouillé ?",
     waarHint: "Cochez tout ce qui est mouillé.",
     plekSub: { kelder: "sous le sol", gelijkvloers: "là où vous entrez", verdieping: "là où vous dormez", zolder: "sous le toit" },
+    grond: "sol",
+    natSamen: "Mouillé :",
+    natNiets: "Rien de coché pour l'instant.",
     omvangSub: { verdieping: "chaque pièce est mouillée", meer: "mais pas tout" },
     grootteM2: { klein: "jusqu'à 10 m²", middel: "10–20 m²", groot: "20+ m²" },
     en: "et",
@@ -400,7 +414,8 @@ export const COPY: Copy<WaterschadeCopy> = {
     oorzaken: { lek: "Leak or pipe", overstroming: "Flooding", dak: "Roof or rain", bluswater: "Firefighting water", anders: "Something else" },
     oorzaakSub: { lek: "Bathroom, pipe, boiler", overstroming: "Basement or groundwater", dak: "Through roof or wall", bluswater: "After a fire", anders: "Tell us later on" },
     waterStaatVraag: "Is there still standing water?",
-    waterStaatTip: "Then we also bring a water vacuum or pump: first the water out, then drying.",
+    waterAntwoord: { ja: "Yes, still water", nee: "No, it's gone" },
+    hersteldAntwoord: { lek: { ja: "Yes, fixed", nee: "No, still leaking" }, dak: { ja: "Yes, repaired", nee: "No, still leaking" }, anders: { ja: "Yes, fixed", nee: "No, not yet" } },
     hersteldVraag: { lek: "Has the leak been fixed?", dak: "Has the roof been repaired?", anders: "Has the cause been fixed?" },
     hersteldTip: "Drying only makes sense once no more water comes in. We're happy to tell you who to call.",
     jaNee: { ja: "Yes", nee: "No" },
@@ -411,6 +426,9 @@ export const COPY: Copy<WaterschadeCopy> = {
     waarKop: "Which floor is wet?",
     waarHint: "Tick everything that is wet.",
     plekSub: { kelder: "below ground", gelijkvloers: "where you come in", verdieping: "where you sleep", zolder: "under the roof" },
+    grond: "ground",
+    natSamen: "Wet:",
+    natNiets: "Nothing ticked yet.",
     omvangSub: { verdieping: "every room is wet", meer: "but not all" },
     grootteM2: { klein: "up to 10 m²", middel: "10–20 m²", groot: "20+ m²" },
     en: "and",
