@@ -73,8 +73,27 @@ function findKey() {
   return key === basename(file, '.txt') ? key : null;
 }
 
+/*
+  `sitemap.xml` is sinds 22-12-2026 een index die naar deelsitemaps wijst, niet
+  meer één lijst met pagina's. Zonder deze stap pingde IndexNow de zeven
+  sitemapbestanden in plaats van de gewijzigde pagina's -- de build slaagt, de
+  ping slaagt, en er wordt niets nuttigs doorgegeven.
+*/
 function readSitemap(path) {
   const xml = readFileSync(path, 'utf8');
+
+  if (xml.includes('<sitemapindex')) {
+    const entries = [];
+    for (const block of xml.matchAll(/<sitemap>([\s\S]*?)<\/sitemap>/g)) {
+      const loc = block[1].match(/<loc>([^<]+)<\/loc>/)?.[1];
+      if (!loc) continue;
+      // De deelsitemaps staan naast de index in dezelfde map.
+      const deel = join(dirname(path), new URL(loc).pathname.replace(/^\//, ''));
+      if (existsSync(deel)) entries.push(...readSitemap(deel));
+    }
+    return entries;
+  }
+
   const entries = [];
   for (const block of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
     const loc = block[1].match(/<loc>([^<]+)<\/loc>/)?.[1];

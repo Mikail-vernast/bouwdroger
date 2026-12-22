@@ -266,8 +266,7 @@ const alternateRegels = (route) =>
     })
     .map((a) => `    <xhtml:link rel="alternate" hreflang="${escapeXml(a.hreflang)}" href="${escapeXml(a.href)}"/>`);
 
-const urls = routes
-  .map((route) => {
+const urlBlok = (route) => {
     const rule = PRIORITY.find((r) => r.test(nlRoute(route)));
     return [
       "  <url>",
@@ -278,18 +277,87 @@ const urls = routes
       `    <priority>${rule?.priority ?? "0.5"}</priority>`,
       "  </url>",
     ].join("\n");
-  })
-  .join("\n");
+};
 
-const sitemap = [
+/*
+  Eén sitemap of een index met deelsitemaps maakt voor de vindbaarheid niets
+  uit -- Google behandelt 2050 URL's in één bestand precies zoals vijf keer
+  410. Het verschil zit in Search Console: daar is de indexering **per
+  sitemap** af te lezen. Met één hoop van 2050 is niet te zien of de gidsen
+  opgenomen zijn terwijl de gemeentepagina's blijven liggen, en precies dat
+  onderscheid bepaalt of er gesnoeid of doorgebouwd moet worden.
+
+  De opdeling volgt daarom de vraag die we willen beantwoorden, niet de
+  mappenstructuur: per taal apart (de Engelse set is de twijfelgevallen), en
+  de inhoudspagina's los van de locatielaag.
+*/
+const DEELSITEMAPS = [
+  ["gemeenten-nl", (r) => /^\/bouwdroger-huren-/.test(r)],
+  ["gemeenten-fr", (r) => /^\/fr\/location-deshumidificateur-/.test(r)],
+  ["gemeenten-en", (r) => /^\/en\/dehumidifier-hire-/.test(r)],
+  ["gidsen", (r) => /^\/(gids|fr\/guide|en\/guide)\//.test(r)],
+  ["realisaties", (r) => /^\/(realisaties|fr\/realisations|en\/projects)\//.test(r)],
+  /*
+    De toestelpagina's staan per soort in het pad (`TOESTEL_SOORT`):
+    /verhuur/bouwdroger/50-liter, /verhuur/kachel/30-kw, en de vertaalde
+    varianten daarvan. Niet onder /verhuur/toestel/ -- dat was de vorm van
+    vóór 12-2026 en die leeft alleen nog in de redirects.
+  */
+  [
+    "toestellen",
+    (r) =>
+      /^\/verhuur\/(bouwdroger|ventilator|kachel)\//.test(r) ||
+      /^\/fr\/location\/(deshumidificateur|ventilateur|chauffage)\//.test(r) ||
+      /^\/en\/rental\/(dehumidifier|fan|heater)\//.test(r),
+  ],
+  /* Alles wat hierboven niet gevangen is: de inhoudspagina's en de funnel. */
+  ["paginas", () => true],
+];
+
+const xmlVan = (lijst) =>
+  [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    lijst.join("\n"),
+    "</urlset>",
+    "",
+  ].join("\n");
+
+/* Per route één deelsitemap: de eerste regel die past, wint. */
+const perDeel = new Map(DEELSITEMAPS.map(([naam]) => [naam, []]));
+for (const route of routes) {
+  const [naam] = DEELSITEMAPS.find(([, test]) => test(route)) ?? ["paginas"];
+  perDeel.get(naam).push(urlBlok(route));
+}
+
+const geschreven = [];
+for (const [naam, lijst] of perDeel) {
+  if (!lijst.length) continue;
+  writeFileSync(join(DIST, `sitemap-${naam}.xml`), xmlVan(lijst));
+  geschreven.push([naam, lijst.length]);
+}
+
+/*
+  `sitemap.xml` blijft het adres dat in robots.txt en bij Search Console staat,
+  maar is nu een index. Zo hoeft er aan de ingediende sitemap niets te
+  veranderen en verschijnen de delen er vanzelf onder.
+*/
+const index = [
   '<?xml version="1.0" encoding="UTF-8"?>',
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
-  urls,
-  "</urlset>",
+  '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...geschreven.map(([naam]) =>
+    [
+      "  <sitemap>",
+      `    <loc>${SITE_URL}/sitemap-${naam}.xml</loc>`,
+      `    <lastmod>${today}</lastmod>`,
+      "  </sitemap>",
+    ].join("\n"),
+  ),
+  "</sitemapindex>",
   "",
 ].join("\n");
 
-writeFileSync(join(DIST, "sitemap.xml"), sitemap);
+writeFileSync(join(DIST, "sitemap.xml"), index);
 
 /**
  * `dateModified` per pagina, uit dezelfde git-datum als de `lastmod` hierboven.
