@@ -219,8 +219,20 @@ export const LANGHUUR_STAFFEL: [dagen: number, fractie: number][] = [
  * weken. Wie langer huurt, betaalt per extra week een kwart van de prijs
  * voor vier weken (zie `weekprijs` in `lib/afhalen.ts`).
  *
- * Een weekprijs vervangt dagprijs × dagen én de langhuurstaffel: de daling
- * per week zit al in de bedragen (Boost 12 → 11 → 10 → 9 euro per dag).
+ * Een weekprijs vervangt dagprijs × dagen én de langhuurstaffel. Tot
+ * 22-12-2026 zat er een daling per week in de bedragen (Boost 12 → 11 → 10 → 9
+ * euro per dag), zodat week 1 een derde duurder was dan week 4. Daarmee toonde
+ * de catalogus € 12 per dag voor een Boost terwijl dezelfde machine bij
+ * bouwdrogerservice.be voor € 9 per dag staat -- ons eigen tarief, op onze
+ * eigen prijslijst, maar pas vanaf vier weken. Wie vergeleek, vergeleek ons
+ * weektarief met hun dagtarief en zag ons een derde duurder.
+ *
+ * Daarom nu één dagprijs voor elke huurduur: elke rij is dagprijs × 7 per week
+ * (Boost 9, Performance 12, Ultimate 16, Revolution 25, Highflow 4,
+ * Turboflow 5). De tabel blijft bestaan omdat ze de langhuurkorting uitschakelt
+ * -- die mag er niet nog eens bovenop, anders zakken we onder onze eigen
+ * prijslijst -- en omdat een staffel later weer in deze bedragen past.
+ *
  * Een toestel dat hier niet staat (een nieuw toestel uit het portaal)
  * rekent zoals voorheen met zijn dagprijs en de staffel hierboven.
  *
@@ -229,23 +241,23 @@ export const LANGHUUR_STAFFEL: [dagen: number, fractie: number][] = [
  * tabel uit `tarieven.ts` te komen in plaats van hier.
  */
 export const AFHAAL_WEEKPRIJZEN: Record<string, readonly [number, number, number, number]> = {
-  ttk170: [84, 154, 210, 252],
-  ttk350: [105, 196, 273, 336],
-  ttk650: [133, 252, 357, 448],
-  revolution: [196, 378, 546, 700],
-  ttv4500: [42, 70, 94.5, 112],
-  radiaal2250: [49, 84, 115.5, 140],
+  ttk170: [63, 126, 189, 252],
+  ttk350: [84, 168, 252, 336],
+  ttk650: [112, 224, 336, 448],
+  revolution: [175, 350, 525, 700],
+  ttv4500: [28, 56, 84, 112],
+  radiaal2250: [35, 70, 105, 140],
   /*
     De twee kachels stonden op de rij van de ventilator: 42 euro voor een week
     30 kW (15-12-2026 rechtgezet). Het commentaar erboven verraadde waarom --
     "in de prijslijst elektrische kachel 3,30 kW en 2,50 kW" -- maar deze
     toestellen zijn de TEddH 30 T en 20 T van 30 en 20 kW op 400 V, met een
-    dagprijs van 12 en 9 euro in het portaal. Ze volgen nu dezelfde regel als
-    elk ander toestel hierboven: dagprijs + 3 euro in week 1, en per week een
-    euro minder tot de dagprijs bij vier weken.
+    dagprijs van 12 en 9 euro in het portaal. Die van 3,30 kW en 2,50 kW staan
+    bij bouwdrogerservice.be op 4 en 3 euro per dag; dat zijn andere, veel
+    kleinere toestellen en dus niet de prijs voor deze twee.
   */
-  teddh30: [105, 196, 273, 336],
-  teddh20: [84, 154, 210, 252],
+  teddh30: [84, 168, 252, 336],
+  teddh20: [63, 126, 189, 252],
 };
 
 /** De eerste trede: vanaf hier staat er überhaupt korting op. */

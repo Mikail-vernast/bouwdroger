@@ -234,7 +234,7 @@ describe("pickupSummary", () => {
   test("rekent dagprijs × aantal × dagen, met btw erbovenop", () => {
     const lines = parseSelection("ttk170:2,ttv4500:1");
     const summary = pickupSummary(lines, 7);
-    const net = 84 * 2 + 42;
+    const net = 63 * 2 + 28;
 
     expect(summary.units).toBe(3);
     expect(summary.net).toBe(net);
@@ -315,10 +315,23 @@ describe("eerstvolgende vrije afhaaldatum", () => {
 
 describe("weekprijzen bij afhalen", () => {
   test("de Boost kost de weekprijs uit de tabel, excl. btw", () => {
-    expect(weekprijs("ttk170", 7)).toBe(84);
-    expect(weekprijs("ttk170", 14)).toBe(154);
-    expect(weekprijs("ttk170", 21)).toBe(210);
+    expect(weekprijs("ttk170", 7)).toBe(63);
+    expect(weekprijs("ttk170", 14)).toBe(126);
+    expect(weekprijs("ttk170", 21)).toBe(189);
     expect(weekprijs("ttk170", 28)).toBe(252);
+  });
+
+  /*
+    Sinds 22-12-2026 is elke week dezelfde dagprijs: de catalogus toonde anders
+    het weektarief van week 1 (Boost 12) naast het dagtarief van 9 euro waarmee
+    bouwdrogerservice.be adverteert.
+  */
+  test("elke huurduur rekent dezelfde dagprijs", () => {
+    for (const [key, dag] of Object.entries({ ttk170: 9, ttk350: 12, ttk650: 16, revolution: 25, ttv4500: 4, radiaal2250: 5 })) {
+      for (const dagen of [7, 14, 21, 28, 56]) {
+        expect(weekprijs(key, dagen)).toBe(dag * dagen);
+      }
+    }
   });
 
   test("na vier weken komt er per week een kwart van de vierwekenprijs bij", () => {
@@ -334,8 +347,8 @@ describe("weekprijzen bij afhalen", () => {
     staan.
   */
   test("de dagprijs van de catalogus is een zevende van de weekprijs", () => {
-    expect(prijsPerDag("ttk170")).toBe(12);
-    expect(prijsPerDag("ttk350")).toBe(15);
+    expect(prijsPerDag("ttk170")).toBe(9);
+    expect(prijsPerDag("ttk350")).toBe(12);
     expect(prijsPerDag("ttk170")! * 7).toBe(prijsPerWeek(PICKUP_BY_KEY.ttk170));
   });
 
@@ -358,13 +371,13 @@ describe("weekprijzen bij afhalen", () => {
   });
 
   test("losse dagen na volle weken tellen aan het dagtarief van de volgende week", () => {
-    // 15 dagen: 2 weken (154) + 1 dag aan 210 / 21 = 10.
-    expect(weekprijs("ttk170", 15)).toBe(164);
-    expect(weekprijs("ttk350", 15)).toBe(196 + 13);
+    // 15 dagen: 2 weken (126) + 1 dag aan 189 / 21 = 9.
+    expect(weekprijs("ttk170", 15)).toBe(135);
+    expect(weekprijs("ttk350", 15)).toBe(168 + 12);
   });
 
   test("losse dagen kosten nooit meer dan de volgende volle week", () => {
-    expect(weekprijs("ttk170", 20)).toBe(210);
+    expect(weekprijs("ttk170", 20)).toBe(180);
     for (const key of Object.keys(AFHAAL_WEEKPRIJZEN)) {
       for (let d = 8; d <= 56; d++) {
         expect(weekprijs(key, d)!).toBeLessThanOrEqual(weekprijs(key, Math.ceil(d / 7) * 7)!);
@@ -374,7 +387,7 @@ describe("weekprijzen bij afhalen", () => {
   });
 
   test("korter dan een week kost een week", () => {
-    expect(weekprijs("ttk170", 3)).toBe(84);
+    expect(weekprijs("ttk170", 3)).toBe(63);
   });
 
   test("een onbekend toestel heeft geen weekprijs", () => {
@@ -409,7 +422,7 @@ describe("afhaalOrder, de server bepaalt het bedrag", () => {
   test("negeert een totaal dat de bezoeker meestuurt", () => {
     const order = afhaalOrder({ ...base, total_price: 1, prijs: 0 });
 
-    expect(order.summary.net).toBe(84 * 2);
+    expect(order.summary.net).toBe(63 * 2);
     expect(order).not.toHaveProperty("total_price");
   });
 
