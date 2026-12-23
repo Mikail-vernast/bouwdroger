@@ -1375,7 +1375,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                 onTerug={() => navigate(lp("/waterschade"))}
                 onOpnieuw={() => { setWs(null); setWsRonde((r) => r + 1); }}
                 onScherm={setWsScherm}
-                droogplan={wsScherm >= 5 ? wsPlan : null}
+                droogplan={wsScherm >= 6 ? wsPlan : null}
                 onFilmOpnieuw={() => setWsFilm((r) => r + 1)}
                 onWijzig={(a) => setWs({ plekken: a.plekken, nat: a.nat, oorzaak: a.oorzaak, hersteld: a.hersteld, waterStaat: a.waterStaat, omvang: a.omvang, grootte: a.grootte, kamers: a.kamers, m2: a.m2, m2Gezet: a.m2Gezet, zolder: a.zolder, zolderKamers: a.zolderKamers, schimmel: a.schimmel, sinds: a.sinds })}
               />
@@ -2082,7 +2082,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
               >
                 {(metEffect || (soort === "water" && (ws?.nat.length ?? 0) > 0)) && (
                   <Suspense fallback={null}>
-                    <OorzaakEffect oorzaak={wsOorzaak} hersteld={ws?.hersteld === "ja"} droog={ws?.waterStaat === "nee"} dak={dak} nat={ws?.nat ?? []} omvang={ws?.omvang ?? null} grootte={ws?.grootte ?? null} kamers={ws?.kamers ?? null} m2={ws?.m2 ?? null} water={ws?.waterStaat !== "nee"} droogfilm={soort === "water" && wsScherm >= 5 ? wsFilm : 0} onDroogplan={setWsPlan} schimmel={ws?.schimmel ?? false} sinds={ws?.sinds ?? null} heelOpen={ws?.zolder === "ingericht"} />
+                    <OorzaakEffect oorzaak={wsOorzaak} hersteld={ws?.hersteld === "ja"} droog={ws?.waterStaat === "nee"} dak={dak} nat={ws?.nat ?? []} omvang={ws?.omvang ?? null} grootte={ws?.grootte ?? null} kamers={ws?.kamers ?? null} m2={ws?.m2 ?? null} water={ws?.waterStaat !== "nee"} droogfilm={soort === "water" && wsScherm >= 6 ? wsFilm : 0} onDroogplan={setWsPlan} schimmel={ws?.schimmel ?? false} sinds={ws?.sinds ?? null} heelOpen={ws?.zolder === "ingericht"} />
                   </Suspense>
                 )}
               </IsoHouseAuto>
