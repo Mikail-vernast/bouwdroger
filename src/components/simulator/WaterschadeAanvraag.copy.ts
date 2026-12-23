@@ -64,6 +64,7 @@ export interface Antwoorden {
 
 export interface WaterschadeCopy {
   s0Kop: string;
+  s0Sub: string;
   oorzaken: Record<Keuze["oorzaak"], string>;
   oorzaakSub: Record<Keuze["oorzaak"], string>;
   waterStaatVraag: string;
@@ -145,6 +146,8 @@ export interface WaterschadeCopy {
   natWaar: string;
   meerdere: string;
   sindsVraag: string;
+  natWaarLead: string;
+  sindsLead: string;
   sindsOpties: Record<Keuze["sinds"], string>;
   /** What the time does: under each "since when" tile. */
   sindsSub: Record<Keuze["sinds"], string>;
@@ -193,6 +196,7 @@ export interface WaterschadeCopy {
 export const COPY: Copy<WaterschadeCopy> = {
   nl: {
     s0Kop: "Wat is er gebeurd?",
+    s0Sub: "Kies wat het best past. Daarna vragen we waar het nat is.",
     oorzaken: { lek: "Lek of leiding", overstroming: "Overstroming", dak: "Dak of regen", bluswater: "Bluswater", anders: "Iets anders" },
     oorzaakSub: { lek: "Badkamer, buis, boiler", overstroming: "Kelder of grondwater", dak: "Via dak of gevel", bluswater: "Na een brand", anders: "Vertel het ons straks" },
     waterStaatVraag: "Staat er nog water?",
@@ -257,6 +261,8 @@ export const COPY: Copy<WaterschadeCopy> = {
     natWaar: "Waar ziet u vocht?",
     meerdere: "meerdere mogelijk",
     sindsVraag: "Sinds wanneer is het nat?",
+    natWaarLead: "Duid alles aan wat nat is.",
+    sindsLead: "Hoe langer het nat is, hoe dieper het vocht zit.",
     sindsOpties: { "48u": "< 2 dagen", week: "2–7 dagen", langer: "Langer" },
     sindsSub: { "48u": "nog vers", week: "trekt in", langer: "schimmelkans" },
     schimmel: "Ik zie al schimmel",
@@ -302,6 +308,7 @@ export const COPY: Copy<WaterschadeCopy> = {
   },
   fr: {
     s0Kop: "Que s'est-il passé ?",
+    s0Sub: "Choisissez ce qui correspond le mieux. Ensuite, nous vous demandons où c'est mouillé.",
     oorzaken: { lek: "Fuite ou conduite", overstroming: "Inondation", dak: "Toit ou pluie", bluswater: "Eau d'extinction", anders: "Autre chose" },
     oorzaakSub: { lek: "Salle de bain, tuyau, boiler", overstroming: "Cave ou nappe phréatique", dak: "Par le toit ou la façade", bluswater: "Après un incendie", anders: "Expliquez-le-nous ensuite" },
     waterStaatVraag: "Y a-t-il encore de l'eau ?",
@@ -366,6 +373,8 @@ export const COPY: Copy<WaterschadeCopy> = {
     natWaar: "Où voyez-vous de l'humidité ?",
     meerdere: "plusieurs choix possibles",
     sindsVraag: "Depuis quand est-ce mouillé ?",
+    natWaarLead: "Indiquez tout ce qui est mouillé.",
+    sindsLead: "Plus c'est mouillé longtemps, plus l'humidité pénètre.",
     sindsOpties: { "48u": "< 2 jours", week: "2–7 jours", langer: "Plus longtemps" },
     sindsSub: { "48u": "encore frais", week: "pénètre", langer: "risque de moisissure" },
     schimmel: "Je vois déjà de la moisissure",
@@ -411,6 +420,7 @@ export const COPY: Copy<WaterschadeCopy> = {
   },
   en: {
     s0Kop: "What happened?",
+    s0Sub: "Pick what fits best. Next, we ask where it is wet.",
     oorzaken: { lek: "Leak or pipe", overstroming: "Flooding", dak: "Roof or rain", bluswater: "Firefighting water", anders: "Something else" },
     oorzaakSub: { lek: "Bathroom, pipe, boiler", overstroming: "Basement or groundwater", dak: "Through roof or wall", bluswater: "After a fire", anders: "Tell us later on" },
     waterStaatVraag: "Is there still standing water?",
@@ -475,6 +485,8 @@ export const COPY: Copy<WaterschadeCopy> = {
     natWaar: "Where do you see damp?",
     meerdere: "choose all that apply",
     sindsVraag: "How long has it been wet?",
+    natWaarLead: "Tick everything that is wet.",
+    sindsLead: "The longer it is wet, the deeper the damp goes.",
     sindsOpties: { "48u": "< 2 days", week: "2–7 days", langer: "Longer" },
     sindsSub: { "48u": "still fresh", week: "soaking in", langer: "mould risk" },
     schimmel: "I can already see mould",

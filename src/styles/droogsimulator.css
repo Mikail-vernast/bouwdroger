@@ -2527,90 +2527,27 @@
 .ds-wst button.on .ds-ws-vlek{fill:rgba(138,106,67,.32)}
 .ds-wst button.on .ds-ws-schimmel{opacity:1}
 /* "I see mould" as a switch row. */
-/* ═════ Wat is er nat? — twee vraagkaarten (ontwerp v2·3, Brent 22-12-2026) ═════
-   Kaart 1: vier fototegels (meerdere mogelijk, rond bolletje dat groen wordt). Kaart 2 is een
-   vraagkaart zoals bij "Hoe staat het er nu voor?": een foto van dezelfde muur op het gekozen
-   moment, de schuifknop met drie keuzes, de tip als blauw briefje en de schimmelschakelaar.
-   Beantwoord = groene rand, het nummer wordt rood. */
-.ds-wsvn{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;margin-top:4px}
-.ds-wsvn-kaart{flex:none;display:flex;flex-direction:column;border-radius:22px;background:#fff;
-  box-shadow:0 0 0 1px var(--wl),0 12px 26px -20px rgba(60,0,10,.6);transition:box-shadow .2s}
-.ds-wsvn-kaart.on{box-shadow:0 0 0 2.5px var(--ok),0 12px 24px -14px rgba(19,143,85,.5)}
-.ds-wsvn-kop{display:flex;align-items:center;gap:9px;margin:12px 14px 9px;font-size:15px;letter-spacing:-.01em}
-.ds-wsvn-kop b{font-weight:800}
-.ds-wsvn-kop span{margin-left:auto;font-size:12px;font-weight:600;color:var(--mid)}
-.ds-wsvn-kop i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#f1efef;color:var(--mid);font-size:10.5px;font-style:normal;font-weight:800;transition:background .2s,color .2s}
-.ds-wsvn-kaart.on .ds-wsvn-kop i{background:var(--red);color:#fff}
-.ds-wsvn-tegels{margin:0 10px 10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(78px,10.5vh,104px);gap:8px}
-.ds-sim .ds-wsvn-tegel{position:relative;overflow:hidden;isolation:isolate;min-width:0;border:0;border-radius:16px;padding:0;background:#2a1a17;color:#fff;text-align:left;cursor:pointer;
-  box-shadow:0 10px 22px -16px rgba(40,0,8,.7);transition:box-shadow .18s}
-.ds-wsvn-tegel img{position:absolute;inset:0;z-index:-2;display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.ds-wsvn-tegel::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(0deg,rgba(18,8,6,.82) 0%,rgba(18,8,6,.35) 48%,rgba(18,8,6,0) 72%)}
-.ds-sim .ds-wsvn-tegel.on{box-shadow:0 0 0 3px var(--ok),0 12px 24px -12px rgba(19,143,85,.6)}
-.ds-sim .ds-wsvn-tegel:focus-visible{outline:2px solid var(--ok);outline-offset:3px}
-.ds-wsvn-t{position:absolute;left:12px;right:12px;bottom:10px;display:flex;flex-direction:column;gap:1px;text-shadow:0 1px 10px rgba(0,0,0,.5)}
-.ds-wsvn-t b{font-size:16px;font-weight:800;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ds-wsvn-t small{font-size:11.5px;color:rgba(255,255,255,.88);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ds-wsvn-bol{position:absolute;right:10px;top:10px;width:26px;height:26px;border-radius:50%;border:2.5px solid rgba(255,255,255,.92);background:rgba(255,255,255,.1);box-shadow:0 2px 10px rgba(0,0,0,.25);transition:background .18s,border-color .18s}
-.ds-wsvn-tegel.on .ds-wsvn-bol{border-color:#fff;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5'/%3E%3C/svg%3E") center/12px no-repeat}
-.ds-wsvr.ds-wsvn-tijd{flex:1 1 0;max-height:none}
-.ds-wsvn-tijd .ds-wsvr-beeld img{object-position:50% 78%}
-.ds-wsvn-schuif{position:relative;flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 10px 0;padding:4px;border-radius:16px;background:#f1efef}
-.ds-wsvn-duim{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px) / 3);border-radius:12px;background:#fff;opacity:0;
-  box-shadow:0 0 0 2px var(--ok),0 6px 14px -8px rgba(19,143,85,.6);transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .2s}
-.ds-wsvn-duim.aan{opacity:1}
-.ds-sim .ds-wsvn-schuif button{position:relative;z-index:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 4px;border:0;border-radius:12px;background:none;color:var(--ink);cursor:pointer}
-.ds-sim .ds-wsvn-schuif button:focus-visible{outline:2px solid var(--ok);outline-offset:-2px}
-.ds-wsvn-schuif b{font-size:14.5px;font-weight:800;white-space:nowrap}
-.ds-wsvn-schuif small{font-size:11.5px;color:var(--mid);white-space:nowrap}
-.ds-wsvn-schuif button.on b{color:#17663b}
-.ds-wsvn-binnen{flex:none;padding:0 10px 10px}
-.ds-wsvr-tip.ds-wsvn-tip{margin:8px 0 0}
-.ds-sim .ds-ws-schakel.ds-wsvn-schimmel{margin-top:8px;padding:6px 14px 6px 6px;border-radius:14px;background:#f6f4f4;box-shadow:none}
-.ds-sim .ds-ws-schakel.ds-wsvn-schimmel.on{background:#fff;box-shadow:0 0 0 2px var(--ok)}
-.ds-wsvn-schimmel img{flex:none;width:52px;height:40px;border-radius:10px;object-fit:cover}
-.ds-wsvn-schimmel .ds-wst-t b{font-size:14.5px}
-.ds-wsvn-schimmel .ds-wst-t small{font-size:12px;font-weight:500}
-@media (hover:hover){
-  .ds-sim .ds-wsvn-tegel:hover img{transform:scale(1.04)}
-  .ds-sim .ds-wsvn-schuif button:not(.on):hover b{color:#17663b}
-}
+/* ═════ Waar ziet u vocht? en Sinds wanneer? — twee schermen (ontwerp B, Brent 23-12-2026) ═════
+   Eerst stonden beide vragen op één scherm, met een grote foto die de plekken krap zette. Nu is
+   elke vraag een eigen scherm met de fotokaarten van "Wat is er gebeurd?" (.ds-wsfotos): de
+   plekken (meerdere mogelijk) en de drie tijden (dezelfde muur na uren, dagen en weken).
+   Onder de tijden de tip als blauw briefje en de schimmelschakelaar. */
+.ds-wsfotos--tijd .ds-wsfoto img{object-position:50% 70%}
+.ds-wsvr-tip.ds-wsnat-tip{flex:none;margin:0}
+.ds-sim .ds-ws-schakel.ds-wsnat-schimmel{flex:none;padding:8px 16px 8px 8px;border-radius:16px;background:#f6f4f4;box-shadow:none}
+.ds-sim .ds-ws-schakel.ds-wsnat-schimmel.on{background:#fff;box-shadow:0 0 0 2px var(--ok)}
+.ds-wsnat-schimmel img{flex:none;width:60px;height:46px;border-radius:10px;object-fit:cover}
+.ds-wsnat-schimmel .ds-wst-t b{font-size:15px}
+.ds-wsnat-schimmel .ds-wst-t small{font-size:12px;font-weight:500}
 @media (max-width:899px){
-  /* Gsm: vaste hoogtes; het paneel = kop + twee kaarten (+ tip) + voet. */
-  .ds-main:has(.ds-wsvn){--vn-basis:512px;--vn-tip:0px}
-  .ds-main:has(.ds-wsvn-tip){--vn-tip:62px}
-  .ds-main:has(.ds-wsvn),.ds-sim[data-stap] .ds-main:has(.ds-wsvn){
-    grid-template-rows:minmax(0,1fr) calc(var(--vn-basis) + var(--vn-tip))}
-  .ds-wsvn{flex:none;gap:9px;margin-top:2px}
-  .ds-wsvn-kaart{flex:none;border-radius:18px}
-  .ds-wsvr.ds-wsvn-tijd{flex:none}
-  .ds-wsvn-kop{margin:9px 10px 7px;font-size:14.5px}
-  .ds-wsvn-kop i{width:20px;height:20px;font-size:10px}
-  .ds-wsvn-tegels{flex:none;min-height:0;margin:0 8px 8px;grid-auto-rows:64px;gap:6px}
-  .ds-sim .ds-wsvn-tegel{border-radius:12px}
-  .ds-wsvn-t{left:9px;right:30px;bottom:6px}
-  .ds-wsvn-t b{font-size:14px}
-  .ds-wsvn-t small{display:none}
-  .ds-wsvn-bol{right:7px;top:7px;width:20px;height:20px;border-width:2px}
-  .ds-wsvn-tegel.on .ds-wsvn-bol{background-size:10px}
-  .ds-wsvn-tijd .ds-wsvr-beeld{height:58px}
-  .ds-wsvn-schuif{margin:7px 7px 0}
-  .ds-sim .ds-wsvn-schuif button{padding:7px 2px}
-  .ds-wsvn-schuif b{font-size:13px}
-  .ds-wsvn-schuif small{font-size:10.5px}
-  .ds-wsvn-binnen{padding:0 7px 7px}
-  .ds-wsvr-tip.ds-wsvn-tip{margin:7px 0 0}
-  .ds-sim .ds-ws-schakel.ds-wsvn-schimmel{margin-top:7px;padding:5px 12px 5px 5px;border-radius:12px}
-  .ds-wsvn-schimmel img{width:40px;height:32px;border-radius:8px}
-  .ds-wsvn-schimmel .ds-wst-t b{font-size:13.5px}
-  .ds-wsvn-schimmel .ds-wst-t small{display:none}
+  /* Gsm: de drie tijden naast elkaar in één rij; de tip valt weg, de schakelaar wordt lager. */
+  .ds-wsfotos.ds-wsfotos--tijd{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(calc(1.6 * var(--ws-kaart)),1fr)}
+  .ds-wsvr-tip.ds-wsnat-tip{display:none}
+  .ds-sim .ds-ws-schakel.ds-wsnat-schimmel{padding:5px 12px 5px 5px;border-radius:12px}
+  .ds-wsnat-schimmel img{width:40px;height:32px;border-radius:8px}
+  .ds-wsnat-schimmel .ds-wst-t b{font-size:13.5px}
+  .ds-wsnat-schimmel .ds-wst-t small{display:none}
 }
-@media (max-width:899px) and (max-height:720px){
-  /* Kleine gsm: lagere tegels, zodat er boven het paneel nog huis te zien is. */
-  .ds-main:has(.ds-wsvn){--vn-basis:488px}
-  .ds-wsvn-tegels{grid-auto-rows:52px}
-}
-@media (prefers-reduced-motion:reduce){.ds-wsvn-tegel img,.ds-wsvn-duim{transition:none}}
 /* ═════ Hoe staat het er nu voor? — vraagkaarten met foto (ontwerp A2, 22-12-2026) ═════
    Elke vraag is een witte kaart: bovenaan een foto van het antwoord met de vraag in wit
    erop, eronder de antwoorden als knoppen met pictogram en het volledige antwoord. De foto
@@ -3749,6 +3686,25 @@
   .ds-wsfoto.on .ds-wsfoto-bol{background-size:12px}
 }
 @media (prefers-reduced-motion:reduce){.ds-wsfoto img,.ds-wsfoto-bol{transition:none}.ds-wsfoto:hover img{transform:none}}
+/* Desktop (23-12-2026): zoals de plekkaarten van de vochtsimulator. Brede stroken (±2,2 : 1),
+   de waas van onder, de naam kleiner onderaan en het bolletje rechtsboven.
+   De vochtsimulator heeft vijf kaarten, wij vier: om het paneel toch te vullen zonder wit
+   onderaan, wordt het paneel bij deze stap breder (Brent koos optie A). De breedte volgt de
+   hoogte: kaarthoogte = (100dvh - ±275px kop, voet en tussenruimtes) / 4, breedte = 2,2 x
+   die hoogte + 52px zijpadding, dus 55dvh - 99px. Nooit smaller dan 380px en nooit meer dan
+   45% van het scherm, zodat het huis de hoofdrol houdt. */
+@media (min-width:900px){
+  .ds-sim.ds-sim[data-soort="water"]:not([data-start]) .ds-main:has(.ds-wsfotos:not(.ds-wsfotos--nat)){
+    grid-template-columns:clamp(380px,calc(55dvh - 99px),45vw) minmax(0,1fr)}
+  .ds-sim .ds-wsfoto{border-radius:16px}
+  .ds-wsfoto::before{background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.6) 100%)}
+  .ds-wsfoto-t{left:16px;right:48px;bottom:12px;gap:2px;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+  .ds-wsfoto-t b{font-size:18px;font-weight:700;line-height:1.2;letter-spacing:0}
+  .ds-wsfoto-t small{font-size:12.5px;line-height:1.25;color:rgba(255,255,255,.85)}
+  .ds-wsfoto-bol{top:12px;right:12px;bottom:auto;width:24px;height:24px;border:2px solid rgba(255,255,255,.9);background-color:rgba(255,255,255,.9);box-shadow:none}
+  .ds-wsfoto:hover .ds-wsfoto-bol{background-color:#fff}
+  .ds-wsfoto.on .ds-wsfoto-bol{transform:none;background-size:12px}
+}
 
 /* ═════ Waar is het nat? — rijen met een pictogram (ontwerp B1, 01-12-2026) ═════
    Eén vraag per scherm. Elke keuze is een witte rij zoals de woningkaart: een pictogram
