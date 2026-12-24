@@ -214,7 +214,9 @@ type Bouw = (blok: (mat: string, u0: number, u1: number, n0: number, n1: number,
  * A piece: its length along the wall, its depth into the room, and how tall it stands; `onder`
  * is where its body starts, for a piece hung on the wall (nothing under it hides the wall).
  */
-interface Stuk { L: number; D: number; hoog: number; onder?: number; ver: boolean; bouw: Bouw }
+interface Stuk { L: number; D: number; hoog: number; onder?: number; ver: boolean; bouw: Bouw;
+  /** Room kept free on either side along the wall (the boiler's pipes run down beside it). */
+  ruimte?: number }
 
 /** A steel rack with four shelves of storage: boxes taped shut, paint tins, a blue crate. */
 const REK: Stuk = { L: 1.6, D: 0.45, hoog: 1.9, ver: true, bouw: (blok, cil, rnd) => {
@@ -307,7 +309,7 @@ const WERKBANK: Stuk = { L: 1.6, D: 0.62, hoog: 1.75, ver: true, bouw: (blok, ci
  * A wall-hung condensing boiler: a white casing with its display, the pipes out of the bottom
  * with their taps, the grey condensate drain, the flue on top and the red expansion vessel.
  */
-const KETEL: Stuk = { L: 0.75, D: 0.4, hoog: 2.05, onder: 1.3, ver: true, bouw: (blok, cil) => {
+const KETEL: Stuk = { L: 0.75, D: 0.4, hoog: 2.05, onder: 1.3, ver: true, ruimte: 0.5, bouw: (blok, cil) => {
   blok("kast", 0.08, 0.52, 0.02, 0.37, 1.32, 2.0);
   blok("kast", 0.09, 0.51, 0.03, 0.36, 1.3, 1.32);
   blok("voeg", 0.08, 0.52, 0.37, 0.372, 1.5, 1.505);
@@ -463,7 +465,8 @@ function plaatsStukken(w: number, l: number, hoek: Hoek, trap: KelderTrap, raam:
     }
     if (!keus) continue;
     const { m, u } = keus;
-    bezet.push(vak(m, u - 0.12, u + stuk.L + 0.12, 0, stuk.D + 0.1));
+    const r = stuk.ruimte ?? 0.12;
+    bezet.push(vak(m, u - r, u + stuk.L + r, 0, stuk.D + 0.1));
     gekozen.push({ stuk, m, u, vak: vak(m, u, u + stuk.L, 0, stuk.D) });
   }
   return { gekozen, plek, vak };
