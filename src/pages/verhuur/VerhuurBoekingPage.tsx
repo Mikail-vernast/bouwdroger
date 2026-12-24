@@ -15,6 +15,7 @@ import OptieInfo from "@/components/verhuur/OptieInfo";
 import { STRIPE_APPEARANCE, STRIPE_FONTS } from "@/lib/stripeAppearance";
 import { isValidEmail, isValidPhone, maskBedrijf, maskBtw, maskEmail, maskName, maskPhone, maskStreet } from "@/lib/inputMask";
 import { controleerEmail, nepEmail, type MailOordeel } from "@/lib/emailControle";
+import { leesVoorstelKlant, vulLegeVelden, VOORSTEL_KLANT_EVENT } from "@/lib/voorstelKlant";
 import {
   ArrowRightIcon,
   BoltIcon,
@@ -505,11 +506,19 @@ const VerhuurBoekingPage = () => {
   );
   const [customer, setCustomer] = useState<Customer>(() => ({
     ...EMPTY_CUSTOMER,
+    // De klant uit een pakketvoorstel van Vernast (zie voorstelKlant.ts); de rest wint.
+    ...(typeof window !== "undefined" ? leesVoorstelKlant() : {}),
     ...(uitQuery ? { post: uitQuery.postcode, land: uitQuery.land } : {}),
     // Wat de bezoeker op het startscherm van de simulator al gaf (zie contactVooraf.ts).
     ...(typeof window !== "undefined" ? leesContact() : {}),
     ...stored?.customer,
   }));
+  // Kwam het voorstel pas binnen na het openen van deze pagina: lege velden aanvullen.
+  useEffect(() => {
+    const vul = () => setCustomer((c) => vulLegeVelden(c, leesVoorstelKlant()));
+    window.addEventListener(VOORSTEL_KLANT_EVENT, vul);
+    return () => window.removeEventListener(VOORSTEL_KLANT_EVENT, vul);
+  }, []);
   /*
     Terug naar het pakket mét de werf (09-12-2026): zonder postcode en toegang
     in de adresbalk vroeg de pakketpagina — en daarna de boeking — de postcode
