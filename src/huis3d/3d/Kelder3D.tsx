@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { useFrame, useLoader, useThree } from "@react-three/fiber";
-import { type Group, MeshStandardMaterial, RepeatWrapping, SRGBColorSpace, type Texture, TextureLoader } from "three";
+import { Color, type Group, MeshStandardMaterial, RepeatWrapping, SRGBColorSpace, type Texture, TextureLoader } from "three";
 import { FH, H, HC, SLAB, T, TI } from "../maten";
 import { KELDER, KOKER, kelderLadder, kelderRaam, kelderTrap } from "../kelder";
 import type { Hoek } from "../types";
@@ -227,64 +227,141 @@ type Rnd = () => number;
 /** Builds a piece against wall `m`, from `u0` along it, `n` metres into the room. */
 type Bouw = (blok: (mat: string, u0: number, u1: number, n0: number, n1: number, y0: number, y1: number) => void,
   cil: (mat: string, u: number, n: number, y0: number, y1: number, r: number) => void, rnd: Rnd) => void;
-interface Stuk { L: number; D: number; ver: boolean; bouw: Bouw }
+interface Stuk { L: number; D: number; hoog: number; onder?: number; ver: boolean; bouw: Bouw;
+  /** Room kept free on either side along the wall (the boiler's pipes run down beside it). */
+  ruimte?: number }
 
-/** A steel rack with four shelves of boxes, each box a little different. */
-const REK: Stuk = { L: 1.6, D: 0.45, ver: true, bouw: (blok, _cil, rnd) => {
+/** A steel rack with four shelves of storage: boxes taped shut, paint tins, a blue crate. */
+const REK: Stuk = { L: 1.6, D: 0.45, hoog: 1.9, ver: true, bouw: (blok, cil, rnd) => {
   const { L, D } = REK;
   for (const u of [0, L - 0.03]) for (const n of [0.02, D - 0.03]) blok("rek", u, u + 0.03, n, n + 0.03, 0, 1.85);
+  // Cross braces at the back, as a bolted rack has.
+  for (const y of [0.4, 1.3]) blok("rek", 0.03, L - 0.03, 0.02, 0.03, y, y + 0.02);
   for (const [i, h] of [0.12, 0.6, 1.08, 1.56].entries()) {
     blok("plank", 0, L, 0.02, D, h, h + 0.025);
+    blok("rek", 0, L, D - 0.02, D, h - 0.03, h + 0.025);
     if (i === 3 && rnd() < 0.4) continue;
     let u = 0.05;
     while (u < L - 0.3) {
+      const soort = rnd();
+      if (soort < 0.18 && i > 0) {
+        // Two or three paint tins, white with a grey lid.
+        const n = 2 + Math.floor(rnd() * 2);
+        for (let k = 0; k < n && u + 0.2 < L - 0.04; k++) {
+          cil("verf", u + 0.09, D - 0.14, h + 0.025, h + 0.21, 0.08);
+          cil("metaal", u + 0.09, D - 0.14, h + 0.21, h + 0.22, 0.082);
+          u += 0.19;
+        }
+        u += 0.04;
+        continue;
+      }
+      if (soort < 0.3) {
+        // A blue plastic crate with a darker rim.
+        const bu = 0.42;
+        if (u + bu > L - 0.04) break;
+        blok("bak", u, u + bu, 0.05, D - 0.04, h + 0.025, h + 0.25);
+        blok("bakrand", u - 0.01, u + bu + 0.01, 0.04, D - 0.03, h + 0.25, h + 0.27);
+        u += bu + 0.06;
+        continue;
+      }
       const bu = 0.26 + rnd() * 0.22, bh = 0.18 + rnd() * 0.2, bd = 0.28 + rnd() * 0.12;
       if (u + bu > L - 0.04) break;
-      const n0 = 0.04 + rnd() * (D - bd - 0.06);
-      blok(rnd() < 0.5 ? "doos" : "doos2", u, u + bu, n0, n0 + bd, h + 0.025, h + 0.025 + bh);
+      const n0 = 0.04 + rnd() * (D - bd - 0.06), top = h + 0.025 + bh;
+      blok(rnd() < 0.5 ? "doos" : "doos2", u, u + bu, n0, n0 + bd, h + 0.025, top);
+      // The tape over the top and down the front, and now and then a label.
+      blok("tape", u + bu / 2 - 0.025, u + bu / 2 + 0.025, n0, n0 + bd + 0.002, top, top + 0.003);
+      blok("tape", u + bu / 2 - 0.025, u + bu / 2 + 0.025, n0 + bd, n0 + bd + 0.003, top - 0.06, top);
+      if (rnd() < 0.5) blok("etiket", u + 0.04, u + 0.04 + Math.min(0.14, bu * 0.4), n0 + bd, n0 + bd + 0.003, h + 0.06, h + 0.12);
       u += bu + 0.04 + rnd() * 0.1;
     }
   }
 } };
 
-/** A workbench with a pegboard of tools above it and a vice. */
-const WERKBANK: Stuk = { L: 1.6, D: 0.62, ver: true, bouw: (blok, cil) => {
+/** A workbench: drawers, a shelf under it with a toolbox, a pegboard of tools and a vice. */
+const WERKBANK: Stuk = { L: 1.6, D: 0.62, hoog: 1.75, ver: true, bouw: (blok, cil) => {
   const { L, D } = WERKBANK;
   for (const u of [0.04, L - 0.09]) for (const n of [0.06, D - 0.1]) blok("rek", u, u + 0.05, n, n + 0.05, 0, 0.86);
   blok("hout", 0, L, 0.02, D, 0.86, 0.92);
+  blok("donker", 0, L, D - 0.005, D + 0.005, 0.86, 0.92);
   blok("hout", 0.04, L - 0.04, 0.06, D - 0.06, 0.18, 0.21);
+  // A drawer block under the top on the right, two drawers with their handles.
+  blok("hout", L - 0.55, L - 0.1, 0.06, D - 0.04, 0.56, 0.86);
+  for (const y of [0.6, 0.73]) {
+    blok("voeg", L - 0.54, L - 0.11, D - 0.04, D - 0.035, y + 0.11, y + 0.115);
+    blok("metaal", L - 0.38, L - 0.27, D - 0.04, D - 0.02, y + 0.05, y + 0.07);
+  }
+  // A red toolbox on the shelf below, and a box of screws.
+  blok("rood", 0.18, 0.62, 0.12, 0.42, 0.21, 0.42);
+  blok("zwart", 0.33, 0.47, 0.25, 0.29, 0.42, 0.47);
+  blok("doos2", 0.8, 1.1, 0.12, 0.4, 0.21, 0.33);
   blok("paneel", 0.05, L - 0.05, 0, 0.02, 1.0, 1.75);
-  // Tools on the pegboard: a saw, hammers, a square, spanners.
-  blok("metaal", 0.15, 0.62, 0.02, 0.03, 1.35, 1.52);
-  blok("zwart", 0.7, 0.74, 0.02, 0.05, 1.2, 1.6);
-  blok("zwart", 0.82, 0.86, 0.02, 0.05, 1.25, 1.6);
-  blok("metaal", 0.98, 1.3, 0.02, 0.03, 1.58, 1.62);
-  blok("metaal", 0.98, 1.02, 0.02, 0.03, 1.3, 1.62);
-  for (const [i, u] of [1.12, 1.2, 1.28, 1.36].entries()) blok("metaal", u, u + 0.025, 0.02, 0.035, 1.12 + i * 0.03, 1.32);
-  blok("donker", L - 0.35, L - 0.15, D - 0.2, D - 0.02, 0.92, 1.02);
-  cil("rood", 0.35, D - 0.2, 0.92, 1.12, 0.09);
+  // Tools on the pegboard: a saw, two hammers, a square, spanners, screwdrivers.
+  blok("metaal", 0.15, 0.55, 0.02, 0.03, 1.38, 1.52);
+  blok("hout", 0.55, 0.66, 0.02, 0.045, 1.37, 1.53);
+  for (const u of [0.74, 0.86]) {
+    blok("hout", u, u + 0.03, 0.02, 0.05, 1.2, 1.52);
+    blok("donker", u - 0.04, u + 0.07, 0.02, 0.06, 1.52, 1.57);
+  }
+  blok("metaal", 0.98, 1.3, 0.02, 0.03, 1.6, 1.63);
+  blok("metaal", 0.98, 1.01, 0.02, 0.03, 1.32, 1.63);
+  for (const [i, u] of [1.1, 1.17, 1.24, 1.31].entries()) blok("metaal", u, u + 0.025, 0.02, 0.035, 1.12 + i * 0.03, 1.32);
+  for (const [i, u] of [1.4, 1.45, 1.5].entries()) {
+    blok(i === 1 ? "blauw" : "rood", u, u + 0.03, 0.02, 0.05, 1.42, 1.5);
+    blok("metaal", u + 0.01, u + 0.02, 0.03, 0.04, 1.3, 1.42);
+  }
+  // The vice at the front corner, and a clamp lamp above the bench.
+  blok("donker", L - 0.35, L - 0.15, D - 0.2, D - 0.02, 0.92, 1.0);
+  blok("donker", L - 0.31, L - 0.19, D - 0.02, D + 0.04, 0.95, 0.99);
+  blok("metaal", L - 0.27, L - 0.24, D + 0.04, D + 0.12, 0.96, 0.98);
+  cil("rood", 0.35, D - 0.2, 0.92, 1.1, 0.07);
+  blok("zwart", 0.05, 0.1, 0.02, 0.3, 1.7, 1.73);
+  cil("lamp", 0.08, 0.3, 1.6, 1.7, 0.06);
 } };
 
-/** A wall-hung central heating boiler with its pipes and a red expansion vessel. */
-const KETEL: Stuk = { L: 0.75, D: 0.4, ver: true, bouw: (blok, cil) => {
-  blok("kast", 0.08, 0.52, 0.02, 0.37, 1.3, 2.05);
-  blok("zwart", 0.22, 0.38, 0.37, 0.375, 1.5, 1.58);
-  for (const u of [0.16, 0.26, 0.36, 0.46]) cil("koper", u, 0.12, 0.35, 1.3, 0.012);
+/**
+ * A wall-hung condensing boiler: a white casing with its display, the pipes out of the bottom
+ * with their taps, the grey condensate drain, the flue on top and the red expansion vessel.
+ */
+const KETEL: Stuk = { L: 0.75, D: 0.4, hoog: 2.05, onder: 1.3, ver: true, ruimte: 0.5, bouw: (blok, cil) => {
+  blok("kast", 0.08, 0.52, 0.02, 0.37, 1.32, 2.0);
+  blok("kast", 0.09, 0.51, 0.03, 0.36, 1.3, 1.32);
+  blok("voeg", 0.08, 0.52, 0.37, 0.372, 1.5, 1.505);
+  // The control panel: a screen, two buttons and the pressure gauge.
+  blok("zwart", 0.2, 0.4, 0.37, 0.376, 1.36, 1.46);
+  blok("scherm", 0.23, 0.31, 0.376, 0.378, 1.4, 1.44);
+  for (const u of [0.34, 0.37]) blok("metaal", u, u + 0.02, 0.376, 0.382, 1.41, 1.43);
+  cil("kast", 0.45, 0.3, 1.38, 1.42, 0.035);
+  blok("zwart", 0.44, 0.46, 0.33, 0.34, 1.385, 1.415);
+  // The flue up out of the top.
+  cil("pvc", 0.3, 0.2, 2.0, 2.12, 0.05);
+  // Gas, flow, return, cold and hot down out of the bottom, each with its tap.
+  for (const [i, u] of [0.14, 0.22, 0.3, 0.38, 0.46].entries()) {
+    cil("koper", u, 0.12, 0.35, 1.3, 0.011);
+    blok(i === 0 ? "geel" : i < 3 ? "rood" : "blauw", u - 0.02, u + 0.02, 0.12, 0.16, 1.12, 1.15);
+  }
+  cil("pvc", 0.5, 0.18, 0.05, 1.3, 0.014);
+  // The expansion vessel on its bracket.
+  blok("metaal", 0.56, 0.6, 0.02, 0.1, 1.62, 1.65);
   cil("rood", 0.64, 0.14, 1.45, 1.85, 0.1);
+  cil("metaal", 0.64, 0.14, 1.85, 1.88, 0.03);
 } };
 
-/** A chest freezer: white, a lid with a seam and a handle. */
-const DIEPVRIES: Stuk = { L: 1.1, D: 0.66, ver: false, bouw: (blok) => {
+/** A chest freezer: white, a lid with a seam and a handle, a vent and a green light. */
+const DIEPVRIES: Stuk = { L: 1.1, D: 0.66, hoog: 0.86, ver: false, bouw: (blok) => {
   const { L, D } = DIEPVRIES;
   blok("kast", 0, L, 0.02, D, 0.04, 0.82);
   blok("voeg", 0.01, L - 0.01, 0.03, D - 0.01, 0.72, 0.725);
   blok("kast", 0, L, 0.02, D, 0.82, 0.86);
   blok("metaal", L / 2 - 0.15, L / 2 + 0.15, D, D + 0.03, 0.76, 0.79);
-  blok("zwart", 0.02, L - 0.02, 0.04, D - 0.02, 0, 0.04);
+  // The vent low on the front, the light and the thermostat knob.
+  for (let i = 0; i < 6; i++) blok("donker", L - 0.32 + i * 0.045, L - 0.3 + i * 0.045, D, D + 0.004, 0.1, 0.22);
+  blok("led", 0.08, 0.1, D, D + 0.004, 0.66, 0.68);
+  blok("metaal", 0.13, 0.17, D, D + 0.01, 0.65, 0.69);
+  for (const u of [0.03, L - 0.07]) for (const n of [0.05, D - 0.07]) blok("zwart", u, u + 0.04, n, n + 0.04, 0, 0.04);
 } };
 
-/** A wooden wine rack with the bottles lying in it, necks out. */
-const WIJNREK: Stuk = { L: 0.84, D: 0.32, ver: false, bouw: (blok, cil) => {
+/** A wooden wine rack with the bottles lying in it, necks out, a cork at each. */
+const WIJNREK: Stuk = { L: 0.84, D: 0.32, hoog: 1.0, ver: false, bouw: (blok) => {
   const { L, D } = WIJNREK;
   for (const u of [0, L - 0.03]) blok("hout", u, u + 0.03, 0.02, D, 0, 1.0);
   const rijen = 5, kolommen = 6;
@@ -292,16 +369,24 @@ const WIJNREK: Stuk = { L: 0.84, D: 0.32, ver: false, bouw: (blok, cil) => {
   for (let r = 0; r < rijen; r++) for (let k = 0; k < kolommen; k++) {
     if ((r * 7 + k * 3) % 5 === 0) continue;
     const u = 0.08 + k * ((L - 0.16) / (kolommen - 1)), y = r * 0.19 + 0.1;
-    // A bottle on its side, pointing into the room: drawn as a short dark cylinder end.
-    blok("fles", u - 0.035, u + 0.035, D - 0.12, D + 0.02, y - 0.035, y + 0.035);
+    // A bottle on its side, pointing into the room: its body, the neck and the cork.
+    blok("fles", u - 0.035, u + 0.035, D - 0.2, D - 0.04, y - 0.035, y + 0.035);
+    blok("fles", u - 0.014, u + 0.014, D - 0.04, D + 0.03, y - 0.014, y + 0.014);
+    blok((r + k) % 3 ? "kurk" : "rood", u - 0.016, u + 0.016, D + 0.03, D + 0.045, y - 0.016, y + 0.016);
   }
 } };
 
-/** Two stacked boxes and a blue bucket on the floor. */
-const DOZEN: Stuk = { L: 1.0, D: 0.55, ver: false, bouw: (blok, cil) => {
+/** Two stacked boxes, taped and labelled, and a blue bucket with its handle. */
+const DOZEN: Stuk = { L: 1.0, D: 0.55, hoog: 0.66, ver: false, bouw: (blok, cil) => {
   blok("doos", 0, 0.5, 0.04, 0.48, 0, 0.38);
+  blok("tape", 0.22, 0.28, 0.04, 0.483, 0.38, 0.383);
+  blok("tape", 0.22, 0.28, 0.48, 0.483, 0.3, 0.38);
+  blok("etiket", 0.06, 0.2, 0.48, 0.483, 0.12, 0.2);
   blok("doos2", 0.04, 0.42, 0.08, 0.44, 0.38, 0.66);
+  blok("tape", 0.2, 0.26, 0.08, 0.443, 0.66, 0.663);
   cil("emmer", 0.75, 0.25, 0, 0.3, 0.15);
+  cil("emmerbinnen", 0.75, 0.25, 0.29, 0.301, 0.13);
+  blok("metaal", 0.6, 0.9, 0.245, 0.255, 0.33, 0.34);
 } };
 
 const STUKKEN = [REK, WERKBANK, KETEL, DIEPVRIES, WIJNREK, DOZEN];
@@ -309,7 +394,8 @@ const STUKKEN = [REK, WERKBANK, KETEL, DIEPVRIES, WIJNREK, DOZEN];
 /**
  * The cellar's contents, along its walls: the tall pieces on the far walls (on a near wall
  * the cut would slice them), clear of the stair and its foot, and out of the far corners,
- * where the mould shows. Each piece takes the free spot nearest the middle of its wall.
+ * where the mould shows. Each piece takes the first free spot from its wall's far end, so it
+ * stays put when the cellar changes size.
  */
 function plaatsStukken(w: number, l: number, hoek: Hoek, trap: Trap, raam: Raam, wanden: readonly Wand[] = []) {
   const voorNabij = hoek.kant === "voor", rechtsNabij = hoek.zij === "rechts";
@@ -347,13 +433,17 @@ function plaatsStukken(w: number, l: number, hoek: Hoek, trap: Trap, raam: Raam,
         if (!bezet.some((b) => raakt(b, vak(m, u, u + stuk.L, 0, stuk.D)))) vrij.push(u);
       }
       if (!vrij.length) continue;
-      const mid = (m.lengte - stuk.L) / 2;
-      keus = { m, u: vrij.reduce((a, b) => (Math.abs(b - mid) < Math.abs(a - mid) ? b : a)) };
+      // Each wall fills from its far end (the end at the far corner), so what stands there keeps
+      // its spot when the cellar grows or shrinks; nearest the middle, every piece moved with
+      // each size (Brent 24-12-2026).
+      const vanaf0 = m.as === "x" ? rechtsNabij : voorNabij;
+      keus = { m, u: vanaf0 ? vrij[0] : vrij[vrij.length - 1] };
       break;
     }
     if (!keus) continue;
     const { m, u } = keus;
-    bezet.push(vak(m, u - 0.12, u + stuk.L + 0.12, 0, stuk.D + 0.1));
+    const r = stuk.ruimte ?? 0.12;
+    bezet.push(vak(m, u - r, u + stuk.L + r, 0, stuk.D + 0.1));
     gekozen.push({ stuk, m, u, vak: vak(m, u, u + stuk.L, 0, stuk.D) });
   }
   return { gekozen, plek, vak };
@@ -442,6 +532,19 @@ export default function Kelder3D({ w, l, huisW = w, huisL = l, hoek, trappen, ka
       ["ladderStaal", s("#3b3e42", { metalness: 0.6, roughness: 0.4 })],
       ["snede", s("#33241d", { roughness: 1 })],
       ["fles", s("#25402a", { roughness: 0.15, metalness: 0.2 })],
+      ["tape", s("#d8c08e", { roughness: 0.5 })],
+      ["etiket", s("#f2efe7", { roughness: 0.8 })],
+      ["verf", s("#e9e6df", { roughness: 0.5, metalness: 0.2 })],
+      ["bak", s("#3b6f93", { roughness: 0.55 })],
+      ["bakrand", s("#2c5876", { roughness: 0.55 })],
+      ["blauw", s("#2f5fa8", { roughness: 0.45 })],
+      ["geel", s("#e0b429", { roughness: 0.45 })],
+      ["pvc", s("#c8cbcd", { roughness: 0.5 })],
+      ["kurk", s("#b48a5e", { roughness: 0.9 })],
+      ["emmerbinnen", s("#24578e", { roughness: 0.5 })],
+      ["lamp", s("#2f3236", { roughness: 0.4, metalness: 0.4 })],
+      ["scherm", s("#7fe3d0", { emissive: new Color("#3fc7ad"), emissiveIntensity: 0.6, roughness: 0.3 })],
+      ["led", s("#5ee36a", { emissive: new Color("#3fd14d"), emissiveIntensity: 0.9 })],
     ]);
   }, [grondTex, betonTex, steenTex]);
   useEffect(() => () => {
