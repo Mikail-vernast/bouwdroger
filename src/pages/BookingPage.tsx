@@ -8,7 +8,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import {
   Select,
   SelectContent,
@@ -16,9 +15,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Droplets, Wind, Flame, ArrowLeft, Building2, User, Check } from "lucide-react";
+import { ArrowLeft, Building2, User, Check } from "lucide-react";
 import { products } from "@/data/products";
-import type { PackageResult } from "@/lib/pricing";
 import { useToast } from "@/hooks/use-toast";
 import { Toaster } from "@/components/ui/toaster";
 import PageMeta from "@/components/PageMeta";
@@ -56,16 +54,6 @@ const COPY = {
     bezig: "Bezig met verzenden...",
     versturen: "Boeking aanvragen",
     selectie: "Uw selectie",
-    pakket: (label: string) => `${label} pakket`,
-    oppervlakte: "Oppervlakte",
-    type: "Type",
-    duur: "Duur",
-    dagen: (n: number) => `${n} dagen`,
-    droger: "Bouwdroger",
-    ventilator: "Ventilator",
-    verwarming: "Verwarming",
-    totaal: "Totaal",
-    bespaart: (bedrag: string) => `U bespaart ${bedrag} dankzij duurkorting`,
     perDag: "/dag",
     geenPakket: "Geen pakket geselecteerd. U kunt ook een vrijblijvende offerte aanvragen.",
     voordelen: ["Gratis vochtmeting bij levering", "Gratis levering vanaf 2 weken", "Binnen 24u antwoord"],
@@ -98,16 +86,6 @@ const COPY = {
     bezig: "Envoi en cours...",
     versturen: "Demander une réservation",
     selectie: "Votre sélection",
-    pakket: (label: string) => `Pack ${label}`,
-    oppervlakte: "Surface",
-    type: "Type",
-    duur: "Durée",
-    dagen: (n: number) => `${n} jours`,
-    droger: "Déshumidificateur de chantier",
-    ventilator: "Ventilateur",
-    verwarming: "Chauffage",
-    totaal: "Total",
-    bespaart: (bedrag: string) => `Vous économisez ${bedrag} grâce à la remise de durée`,
     perDag: "/jour",
     geenPakket: "Aucun pack sélectionné. Vous pouvez aussi demander un devis sans engagement.",
     voordelen: [
@@ -144,16 +122,6 @@ const COPY = {
     bezig: "Sending...",
     versturen: "Request a booking",
     selectie: "Your selection",
-    pakket: (label: string) => `${label} package`,
-    oppervlakte: "Floor area",
-    type: "Type",
-    duur: "Duration",
-    dagen: (n: number) => `${n} days`,
-    droger: "Construction dehumidifier",
-    ventilator: "Fan",
-    verwarming: "Heating",
-    totaal: "Total",
-    bespaart: (bedrag: string) => `You save ${bedrag} with the duration discount`,
     perDag: "/day",
     geenPakket: "No package selected. You can also request a no-obligation quote.",
     voordelen: ["Free moisture reading on delivery", "Free delivery from 2 weeks", "Reply within 24h"],
@@ -186,32 +154,12 @@ const COPY = {
   bezig: string;
   versturen: string;
   selectie: string;
-  pakket: (label: string) => string;
-  oppervlakte: string;
-  type: string;
-  duur: string;
-  dagen: (n: number) => string;
-  droger: string;
-  ventilator: string;
-  verwarming: string;
-  totaal: string;
-  bespaart: (bedrag: string) => string;
   perDag: string;
   geenPakket: string;
   voordelen: string[];
 }>;
 
 type CustomerType = "particulier" | "zakelijk";
-
-interface BookingSelection {
-  sqm: number;
-  roomType: string;
-  roomTypeLabel: string;
-  startDate: string;
-  endDate: string;
-  durationDays: number;
-  package: PackageResult;
-}
 
 const BookingPage = () => {
   const navigate = useNavigate();
@@ -222,7 +170,6 @@ const BookingPage = () => {
   const taal = useTaal();
   const toon = useToonBedrag();
 
-  const [selection, setSelection] = useState<BookingSelection | null>(null);
   const [productId, setProductId] = useState<string | null>(null);
   const [customerType, setCustomerType] = useState<CustomerType>("particulier");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -241,18 +188,7 @@ const BookingPage = () => {
   const [vatNumber, setVatNumber] = useState("");
 
   useEffect(() => {
-    // Check for package selection from configurator
-    const stored = localStorage.getItem("vernast_booking_selection");
-    if (stored) {
-      try {
-        setSelection(JSON.parse(stored));
-      } catch {
-        // Onleesbare selectie uit een oudere versie: weggooien en opnieuw laten kiezen.
-        localStorage.removeItem("vernast_booking_selection");
-      }
-    }
-
-    // Check for direct product booking
+    // Rechtstreeks een toestel boeken
     const state = location.state as { productId?: string } | null;
     if (state?.productId) {
       setProductId(state.productId);
@@ -293,18 +229,18 @@ const BookingPage = () => {
         vat_number: customerType === "zakelijk" ? vatNumber : null,
         notes: notes || null,
         status: "pending" as const,
-        // Package info
-        sqm: selection?.sqm || null,
-        room_type: selection?.roomType || null,
-        package_tier: selection?.package?.tier || null,
-        duration_days: selection?.durationDays || null,
-        rental_start_date: selection?.startDate ? selection.startDate.split("T")[0] : null,
-        rental_end_date: selection?.endDate ? selection.endDate.split("T")[0] : null,
-        total_price: selection?.package?.totalPrice || selectedProduct?.pricePerDay || null,
+        // Pakketvelden blijven leeg: de configurator die ze vulde bestaat niet meer.
+        sqm: null,
+        room_type: null,
+        package_tier: null,
+        duration_days: null,
+        rental_start_date: null,
+        rental_end_date: null,
+        total_price: selectedProduct?.pricePerDay || null,
         product_id: productId || null,
-        equipment_drogers: selection?.package?.equipment?.drogers || null,
-        equipment_ventilatoren: selection?.package?.equipment?.ventilatoren || null,
-        equipment_verwarming: selection?.package?.equipment?.verwarming || null,
+        equipment_drogers: null,
+        equipment_ventilatoren: null,
+        equipment_verwarming: null,
       };
 
       // Loopt via /api/order zodat de boeking meteen ook in het bouwdrogers-
@@ -323,16 +259,12 @@ const BookingPage = () => {
         return;
       }
 
-      // Clear selection
-      localStorage.removeItem("vernast_booking_selection");
-
       // Navigate to success
       navigate(lp("/booking/success"), {
         state: {
           bookingNumber,
           firstName,
           email,
-          package: selection?.package,
         },
       });
     } catch (err) {
@@ -488,57 +420,7 @@ const BookingPage = () => {
                 <CardTitle className="text-lg">{t.selectie}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                {selection ? (
-                  <>
-                    <Badge className="bg-primary text-primary-foreground">
-                      {t.pakket(selection.package.label)}
-                    </Badge>
-                    <div className="space-y-2 text-sm">
-                      <div className="flex justify-between">
-                        <span className="text-muted-foreground">{t.oppervlakte}</span>
-                        <span className="font-semibold">{selection.sqm} m²</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-muted-foreground">{t.type}</span>
-                        <span className="font-semibold">{selection.roomTypeLabel}</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-muted-foreground">{t.duur}</span>
-                        <span className="font-semibold">{t.dagen(selection.durationDays)}</span>
-                      </div>
-                    </div>
-
-                    <div className="border-t border-border pt-3 space-y-2 text-sm">
-                      <div className="flex items-center gap-2">
-                        <Droplets className="h-4 w-4 text-primary" />
-                        <span>{selection.package.equipment.drogers}x {t.droger}</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Wind className="h-4 w-4 text-primary" />
-                        <span>{selection.package.equipment.ventilatoren}x {t.ventilator}</span>
-                      </div>
-                      {selection.package.equipment.verwarming > 0 && (
-                        <div className="flex items-center gap-2">
-                          <Flame className="h-4 w-4 text-primary" />
-                          <span>{selection.package.equipment.verwarming}x {t.verwarming}</span>
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="border-t border-border pt-3">
-                      <div className="flex justify-between text-lg font-black">
-                        <span>{t.totaal}</span>
-                        <span className="text-primary">{toon(selection.package.totalPrice).tekst}</span>
-                      </div>
-                      <p className="text-xs text-muted-foreground">{toon(selection.package.totalPrice).label}</p>
-                      {selection.package.discount > 0 && (
-                        <p className="text-xs text-primary mt-1">
-                          {t.bespaart(toon(selection.package.discount).tekst)}
-                        </p>
-                      )}
-                    </div>
-                  </>
-                ) : selectedProduct ? (
+                {selectedProduct ? (
                   <>
                     <div className="bg-secondary rounded-lg p-4 flex items-center justify-center">
                       <img src={selectedProduct.image} alt={selectedProduct.imageAlt} className="h-24 object-contain" loading="lazy" decoding="async" />

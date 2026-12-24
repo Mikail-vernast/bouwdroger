@@ -3,6 +3,7 @@ import Layout from "./Layout";
 import ErrorPage from "./pages/ErrorPage";
 import { REGIO_ROUTES } from "./data/regio-slugs";
 import { GEMEENTE_ROUTES } from "./data/gemeente-slugs";
+import { LAAD_GEMEENTEN } from "./data/gemeenten-nl/laders";
 import { ACTIEVE_TALEN, type Taal } from "./i18n/taal";
 import { MAPPEN, TOESTEL_MATEN, vertaalPad } from "./i18n/paden";
 
@@ -28,8 +29,8 @@ import { MAPPEN, TOESTEL_MATEN, vertaalPad } from "./i18n/paden";
  * `perTaal`: een eigen `lazy` per taal, in plaats van dezelfde component op
  * een vertaald pad. Nodig waar de tekst als data in een groot bestand staat
  * (de provincie- en gemeentepagina's): de Nederlandse pagina importeert
- * `gemeenten.ts`, en die megabytes Nederlands horen niet in de chunk van een
- * Franstalige. De Franse route laadt daarom een eigen pagina met alleen de
+ * `regios.ts` en de teksten uit `gemeenten-nl/`, en dat Nederlands hoort niet
+ * in de chunk van een Franstalige. De Franse route laadt daarom een eigen pagina met alleen de
  * Franse tekst van haar provincie.
  */
 type LazyRoute = NonNullable<RouteRecord["lazy"]>;
@@ -258,13 +259,25 @@ const NL_ROUTES: RouteRecord[] = [
         De gemeentepagina's, op dezelfde manier: vaste routes in plaats van een
         parameter, want `bouwdroger-huren-:gemeente` kan React Router niet —
         een parameter moet een heel segment zijn. `gemeente-slugs.ts` is net als
-        `regio-slugs.ts` een paar regels zonder proza; de teksten (`gemeenten.ts`)
+        `regio-slugs.ts` een paar regels zonder proza; de teksten (`gemeenten-nl/<provincie>`)
         laadt de pagina pas als iemand ze opent.
       */
       ...GEMEENTE_ROUTES.map(
         (gemeente): RouteRecord => ({
           path: gemeente.path.slice(1),
-          lazy: async () => ({ Component: (await import("./pages/GemeentePage")).default }),
+          /*
+            De teksten laden hier, niet in GemeentePage: vite-react-ssg zet elke
+            dynamische import van een paginachunk als modulepreload in de HTML,
+            ook die van de andere dertien provincies. Vanuit de entry volgt hij
+            ze niet, en pagina en tekst komen zo tegelijk binnen.
+          */
+          lazy: async () => {
+            const [pagina, teksten] = await Promise.all([
+              import("./pages/GemeentePage"),
+              LAAD_GEMEENTEN[gemeente.regio](),
+            ]);
+            return { Component: pagina.gemeentePagina(gemeente.slug, teksten) };
+          },
           /* Idem: de Franse en Engelse pagina laden de teksten van hun eigen provincie. */
           handle: {
             perTaal: {

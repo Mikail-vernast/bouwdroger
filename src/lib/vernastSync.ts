@@ -128,9 +128,9 @@ export interface SyncResult {
 
 /**
  * Verstuurt de order en geeft altijd netjes terug of het lukte — deze functie
- * gooit niet. De aanroeper moet de bezoeker succes kunnen tonen ook als Vernast
- * plat ligt: de order staat dan al in ons eigen Supabase, en een mislukte push
- * is een probleem van later, niet van de klant die staat af te rekenen.
+ * gooit niet. De aanroeper beslist zelf wat een mislukte push betekent. Deze
+ * repo heeft geen eigen database meer: wat hier niet aankomt, staat nergens,
+ * dus de aanroeper moet een mislukking loggen of melden, niet inslikken.
  */
 export function pushOrderToVernast(payload: VernastOrderPayload): Promise<SyncResult> {
   const url = process.env.VERNAST_WEBHOOK_URL;
