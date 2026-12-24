@@ -44,19 +44,38 @@ export function leesVoorstelKlant(): VoorstelKlant {
   }
 }
 
+/**
+ * De code geeft 60 dagen lang de gegevens van de klant: niet laten staan in een link
+ * die de klant kopieert of deelt. Enkel de adresbalk; de router leest hem niet.
+ */
+function wisCodeUitAdresbalk(): void {
+  try {
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has("v")) return;
+    url.searchParams.delete("v");
+    window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+  } catch {
+    // Geen history: dan blijft de code gewoon staan.
+  }
+}
+
 /** Bij binnenkomst (main.tsx): staat er een voorstelcode in de link, haal de klant op. */
 export async function haalVoorstelKlant(search: string = window.location.search): Promise<void> {
   const code = new URLSearchParams(search).get("v")?.trim() ?? "";
   if (!UUID.test(code)) return;
+  wisCodeUitAdresbalk();
   try {
     const res = await fetch(FUNCTIE, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ token: code }),
     });
-    if (!res.ok) return;
-    const klant = schoonVoorstelKlant(await res.json());
-    if (!Object.keys(klant).length) return;
+    const klant = res.ok ? schoonVoorstelKlant(await res.json()) : {};
+    if (!Object.keys(klant).length) {
+      // Besteld, afgesloten of verlopen: ook geen oud voorstel meer laten invullen.
+      sessionStorage.removeItem(SLEUTEL);
+      return;
+    }
     sessionStorage.setItem(SLEUTEL, JSON.stringify(klant));
     window.dispatchEvent(new CustomEvent(VOORSTEL_KLANT_EVENT));
   } catch {
@@ -64,11 +83,28 @@ export async function haalVoorstelKlant(search: string = window.location.search)
   }
 }
 
-/** Vult enkel lege velden: wat de klant zelf al typte, blijft staan. */
+/**
+ * Vult enkel lege velden: wat de klant zelf al typte of koos, blijft staan.
+ *
+ * Het werfadres (straat, postcode, gemeente) gaat als één blok: enkel als er nog
+ * geen postcode is, of dezelfde als in het voorstel, en de werf in België ligt
+ * (Vernast geeft geen land mee). Anders zou "Kerkstraat 1, Gent" naast een andere
+ * postcode belanden die de klant in de simulator koos, en rekenden we transport
+ * voor de ene plek terwijl we naar de andere leveren.
+ */
 export function vulLegeVelden<T extends object>(huidig: T, klant: VoorstelKlant): T {
   const uit = { ...huidig } as Record<string, unknown>;
-  for (const k of VELDEN) {
-    if (klant[k] && k in uit && !String(uit[k] ?? "").trim()) uit[k] = klant[k];
+  const leeg = (k: string) => k in uit && !String(uit[k] ?? "").trim();
+  for (const k of ["name", "mail", "tel"] as const) {
+    if (klant[k] && leeg(k)) uit[k] = klant[k];
+  }
+  const post = String(uit.post ?? "").trim();
+  const land = String(uit.land ?? "BE");
+  const zelfdeWerf = !!klant.post && land === "BE" && (!post || post === klant.post);
+  if (zelfdeWerf) {
+    for (const k of ["post", "addr", "city"] as const) {
+      if (klant[k] && leeg(k)) uit[k] = klant[k];
+    }
   }
   return uit as T;
 }
