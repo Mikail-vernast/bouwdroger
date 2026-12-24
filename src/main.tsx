@@ -1,6 +1,7 @@
 import { ViteReactSSG } from "vite-react-ssg";
 import { routes } from "./App";
 import { captureEntry } from "./lib/herkomstBrowser";
+import { haalVoorstelKlant } from "./lib/voorstelKlant";
 import "./index.css";
 
 /**
@@ -14,5 +15,9 @@ import "./index.css";
  * die van de binnenkomst zijn. Zie `src/lib/herkomstBrowser.ts`.
  */
 export const createRoot = ViteReactSSG({ routes }, ({ isClient }) => {
-  if (isClient) captureEntry();
+  if (isClient) {
+    captureEntry();
+    // Knop in een pakketvoorstel van Vernast: gegevens van de klant ophalen (?v=).
+    void haalVoorstelKlant();
+  }
 });
