@@ -143,6 +143,9 @@ const today = new Date().toISOString().slice(0, 10);
  *
  * De datum komt van de laatste commit die het bronbestand van de route raakte.
  * Onbekend of buiten git? Dan valt hij terug op vandaag.
+ *
+ * Een waarde is één pad of een lijst: de gidsen hebben hun tekst in een
+ * `.copy.tsx` ernaast, en een wijziging daar is een wijziging aan de pagina.
  */
 const ROUTE_SOURCES = {
   "/waterschade-luchtkussen-techniek": "src/pages/LuchtkussenDrogenPage.tsx",
@@ -171,10 +174,14 @@ const ROUTE_SOURCES = {
   "/chape-drogen": "src/pages/ChapeDrogenPage.tsx",
   "/pleisterwerk-drogen": "src/pages/PleisterwerkDrogenPage.tsx",
   "/gids": "src/pages/gids/GidsIndexPage.tsx",
-  "/gids/hoe-lang-moet-pleisterwerk-drogen": "src/pages/gids/PleisterwerkDroogtijdPage.tsx",
-  "/gids/hoe-lang-moet-chape-drogen": "src/pages/gids/ChapeDroogtijdPage.tsx",
+  "/gids/hoe-lang-moet-pleisterwerk-drogen": ["src/pages/gids/PleisterwerkDroogtijdPage.tsx", "src/pages/gids/PleisterwerkDroogtijdPage.copy.tsx"],
+  "/gids/hoe-lang-moet-chape-drogen": ["src/pages/gids/ChapeDroogtijdPage.tsx", "src/pages/gids/ChapeDroogtijdPage.copy.tsx"],
   "/gids/condensdroger-of-adsorptiedroger": "src/pages/gids/CondensAdsorptiePage.tsx",
-  "/gids/stroomverbruik-bouwdroger": "src/pages/gids/StroomverbruikPage.tsx",
+  "/gids/natuurlijk-drogen-of-bouwdroger": [
+    "src/pages/gids/NatuurlijkDrogenPage.tsx",
+    "src/pages/gids/NatuurlijkDrogenPage.copy.tsx",
+  ],
+  "/gids/stroomverbruik-bouwdroger": ["src/pages/gids/StroomverbruikPage.tsx", "src/pages/gids/StroomverbruikPage.copy.tsx"],
 };
 
 /** Toestelpagina's komen alle vijf uit hetzelfde sjabloon en dezelfde data. */
@@ -197,10 +204,10 @@ const REGIO_SOURCES = ["src/pages/RegioPage.tsx", "src/data/regios.ts"];
  * Beide liggen onder `/bouwdroger-huren-…`, dus zonder dit onderscheid kreeg
  * een gemeentepagina de datum van `regios.ts` — en claimde ze een wijziging
  * telkens als er aan een provincietekst gesleuteld werd, terwijl een echte
- * wijziging aan `gemeenten.ts` juist onzichtbaar bleef. Dat is precies de fout
+ * wijziging aan de gemeenteteksten juist onzichtbaar bleef. Dat is precies de fout
  * waartegen `unmappedRoutes` hieronder bestaat.
  */
-const GEMEENTE_SOURCES = ["src/pages/GemeentePage.tsx", "src/data/gemeenten.ts"];
+const GEMEENTE_SOURCES = ["src/pages/GemeentePage.tsx", "src/data/gemeenten.ts", "src/data/gemeenten-nl"];
 /**
  * De zichtbare sitemap verandert mee met de navigatie waaruit hij opgebouwd
  * wordt, niet alleen met zijn eigen sjabloon. Zou hier enkel de pagina staan,
@@ -244,7 +251,7 @@ function lastmodFor(vertaaldeRoute) {
   if (REGIO_SLUGS.includes(route)) return lastCommitDate(REGIO_SOURCES);
   if (route.startsWith("/bouwdroger-huren-")) return lastCommitDate(GEMEENTE_SOURCES);
   const source = ROUTE_SOURCES[route];
-  if (source) return lastCommitDate([source]);
+  if (source) return lastCommitDate([source].flat());
   unmappedRoutes.add(route);
   return today;
 }

@@ -1,9 +1,21 @@
-import { describe, expect, it } from "vitest";
+import type { ComponentType } from "react";
+import { beforeAll, describe, expect, it } from "vitest";
 import { render } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, useLocation } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
-import GemeentePage from "@/pages/GemeentePage";
+import { gemeentePagina } from "@/pages/GemeentePage";
+import { LAAD_GEMEENTEN } from "@/data/gemeenten-nl/laders";
 import { GEMEENTE_ROUTES } from "@/data/gemeente-slugs";
+
+/* De pagina is een lader per gemeente; vooraf laden, dan blijft renderen synchroon. */
+const PAGINAS = new Map<string, ComponentType>();
+beforeAll(async () => {
+  for (const r of GEMEENTE_ROUTES) PAGINAS.set(r.path, gemeentePagina(r.slug, await LAAD_GEMEENTEN[r.regio]()));
+});
+const GemeentePage = () => {
+  const Pagina = PAGINAS.get(useLocation().pathname)!;
+  return <Pagina />;
+};
 
 /**
  * Dezelfde regel als op de provinciepagina's: wit en rood wisselen strikt af,

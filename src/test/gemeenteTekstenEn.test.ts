@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { GEMEENTE_EN_BY_SLUG, GEMEENTE_EN_PER_REGIO } from "@/data/gemeenten-en";
 import { MET_EN_PER_REGIO } from "@/data/gemeenten-en/aan";
 import { GEMEENTE_ROUTES, gemeentePadEn } from "@/data/gemeente-slugs";
-import { GEMEENTE_BY_SLUG } from "@/data/gemeenten";
+import { GEMEENTE_BY_SLUG } from "@/data/gemeenten-nl";
 import { PRODUCTS } from "@/data/verhuur";
 
 /**

@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { GEMEENTE_BY_SLUG } from "@/data/gemeenten";
+import { GEMEENTE_BY_SLUG, GEMEENTE_PER_REGIO } from "@/data/gemeenten-nl";
+import { LAAD_GEMEENTEN } from "@/data/gemeenten-nl/laders";
 import { GEMEENTE_ROUTES } from "@/data/gemeente-slugs";
 import { PRODUCTS } from "@/data/verhuur";
 
 /**
- * De gemeenteteksten staan met de hand in `gemeenten.ts`, en dat bestand is
- * met 194 pagina's te groot om nog met het oog te overzien. Deze test bewaakt
+ * De gemeenteteksten staan met de hand in `gemeenten-nl/`, en dat is
+ * met honderden pagina's te groot om nog met het oog te overzien. Deze test bewaakt
  * wat er bij het schrijven in bulk echt fout ging.
  *
  * Twee fouten zaten er al in voordat deze test bestond. Acht pagina's stelden
@@ -27,6 +28,14 @@ describe("de teksten van de gemeentepagina's", () => {
   it("heeft voor elke route een tekst, en geen tekst zonder route", () => {
     const routes = GEMEENTE_ROUTES.map((r) => r.slug).sort();
     expect(Object.keys(GEMEENTE_BY_SLUG).sort()).toEqual(routes);
+  });
+
+  // De pagina laadt alleen het bestand van haar eigen provincie.
+  it("vindt elke tekst in het provinciebestand van zijn route", () => {
+    for (const route of GEMEENTE_ROUTES) {
+      expect(LAAD_GEMEENTEN[route.regio], route.regio).toBeTypeOf("function");
+      expect(GEMEENTE_PER_REGIO[route.regio]?.[route.slug], route.slug).toBeDefined();
+    }
   });
 
   it.each(paginas)("$slug: stelt geen vraag twee keer", ({ tekst }) => {
