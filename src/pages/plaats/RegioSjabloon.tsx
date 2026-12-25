@@ -21,7 +21,7 @@ import {
 } from "@/components/home-v3/icons";
 import { breadcrumbSchema, faqSchema, organizationSchema, serviceSchema } from "@/lib/schema";
 import { CONTACT } from "@/lib/site";
-import { REGIO_ROUTES, kaartVoor, regioNaamIn } from "@/data/regio-slugs";
+import { REGIO_ROUTES, kaartVoor, regioInIndex, regioNaamIn } from "@/data/regio-slugs";
 import { gemeenteNaamIn, gemeentenInRegio, gemeenteVanPlaats, plaatsEn, plaatsFr, plaatsIn } from "@/data/gemeente-slugs";
 import {
   STREKEN_PER_REGIO,
@@ -976,6 +976,7 @@ const RegioSjabloon = ({ regio, dans }: Props) => {
         title={regio.title}
         description={regio.description}
         path={pad}
+        noindex={!regioInIndex(regio.slug, taal)}
         jsonLd={[
           /*
             De Organization hoort hier: de Service verwijst er met een @id naar,

@@ -88,3 +88,20 @@ export function toestelTitel({ short, type, day, spec }: ToestelTitelInput): str
   }
   return bouw([]);
 }
+
+/**
+ * De zoekterm die vooraan in de <h1> van een toestelpagina hoort, of `null`.
+ *
+ * Alleen voor de adsorptiedroger. "adsorptiedroger huren" had in Search Console
+ * (sep–dec 2026) 716 vertoningen op positie 30 en geen enkele klik, plus nog eens
+ * ruim 500 op "adsorptiedroger(s)". Elke concurrent boven ons zette "Adsorptiedroger
+ * huren" letterlijk in zijn kop; wij "Revolution adsorptiedroger", een productnaam
+ * die niemand zoekt (vergelijking van 21-12-2026). Bouwdrogers krijgen dit om
+ * dezelfde reden als in `toestelTitel` niet: vier koppen "Bouwdroger huren" zouden
+ * met de homepage concurreren. Ventilator en kachel hebben elk twee pagina's, die
+ * dan met elkaar zouden concurreren.
+ */
+export function toestelZoekterm(type: string): string | null {
+  const soort = SOORT.find(([prefix]) => type.startsWith(prefix))?.[1];
+  return soort === "Adsorptiedroger" ? `${soort} huren` : null;
+}

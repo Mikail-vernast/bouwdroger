@@ -401,6 +401,24 @@ registreerPaden(
   ),
 );
 
+/**
+ * De provinciepagina's die Google in het Nederlands mag indexeren: de vijf
+ * Vlaamse provincies en Brussel, het werkgebied waar de klikken vandaan komen.
+ *
+ * Dezelfde ingreep als `GEMEENTEN_IN_INDEX` in `gemeente-slugs.ts` (14-12-2026).
+ * Een Nederlandstalige pagina over Henegouwen of Zeeland trekt geen zoeker en
+ * telt wel mee in de crawltijd. De Franse en Engelse provinciepagina's blijven
+ * zoals ze zijn: daar is "location déshumidificateur Liège" wél de zoekopdracht.
+ */
+export const REGIOS_IN_INDEX: ReadonlySet<string> = new Set([
+  "antwerpen", "oost-vlaanderen", "vlaams-brabant", "west-vlaanderen", "limburg", "brussel",
+]);
+
+/** Of deze provinciepagina in deze taal geïndexeerd mag worden. */
+export function regioInIndex(slug: string, taal: Taal): boolean {
+  return taal !== "nl" || REGIOS_IN_INDEX.has(slug);
+}
+
 export const REGIO_BY_PATH: Record<string, RegioRoute> = Object.fromEntries(
   REGIO_ROUTES.map((r) => [r.path, r])
 );

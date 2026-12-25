@@ -22,6 +22,13 @@ interface PageMetaProps {
   image?: string;
   /** Voor pagina's zonder zoekwaarde: bevestigingen, checkout-stappen, 404. */
   noindex?: boolean;
+  /**
+   * Zet op `false` wanneer alle andere taalversies van deze pagina op noindex
+   * staan, zoals bij de gemeentepagina's (zie `GEMEENTEN_IN_INDEX`). Een
+   * hreflang-cluster waarvan alleen deze pagina in de index mag, zegt Google
+   * niets, en de Franse en Engelse URL's horen dan ook niet in de head.
+   */
+  vertalingen?: boolean;
   /** Eén of meer JSON-LD-objecten (schema.org). */
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   /** `article` voor redactionele pagina's, anders `website`. */
@@ -39,6 +46,7 @@ const PageMeta = ({
   path,
   image = DEFAULT_OG_IMAGE,
   noindex = false,
+  vertalingen = true,
   jsonLd,
   ogType = "website",
 }: PageMetaProps) => {
@@ -54,7 +62,7 @@ const PageMeta = ({
     Een pagina op noindex krijgt ze niet — die hoort in geen enkele taal in
     de index.
   */
-  const alt = noindex ? {} : alternatieven(location.pathname);
+  const alt = noindex || !vertalingen ? {} : alternatieven(location.pathname);
   const altLinks = Object.entries(alt) as [keyof typeof HTML_LANG, string][];
 
   return (

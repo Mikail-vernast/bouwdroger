@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { toestelTitel } from "@/lib/toestelTitel";
+import { toestelTitel, toestelZoekterm } from "@/lib/toestelTitel";
 import { PRODUCTS, PRODUCT_ORDER } from "@/data/verhuur";
 
 describe("toestelTitel", () => {
@@ -30,5 +30,17 @@ describe("toestelTitel", () => {
     const p = PRODUCTS[key];
     const titel = toestelTitel({ short: p.short, type: p.type, day: p.day, spec: p.key[0] });
     expect(titel.length).toBeLessThanOrEqual(60);
+  });
+});
+
+describe("toestelZoekterm", () => {
+  it("zet 'Adsorptiedroger huren' vooraan in de kop van de adsorptiedroger", () => {
+    expect(toestelZoekterm("Adsorptiedroger")).toBe("Adsorptiedroger huren");
+  });
+
+  it("laat bouwdrogers, ventilatoren en kachels met rust, zodat ze niet met elkaar of de homepage concurreren", () => {
+    expect(toestelZoekterm("Condensontvochtiger")).toBeNull();
+    expect(toestelZoekterm("Bouwventilator axiaal")).toBeNull();
+    expect(toestelZoekterm("Elektrische bouwkachel")).toBeNull();
   });
 });

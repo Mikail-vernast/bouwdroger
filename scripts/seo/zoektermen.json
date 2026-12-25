@@ -1,0 +1,36 @@
+{
+  "_uitleg": "De zoektermen waarop de SEO-agent ons naar plaats 1 wil krijgen, met per term onze pagina en de concurrenten die erboven staan. De agent vult de concurrenten aan wanneer hij er een nieuwe vindt (zie .claude/skills/seo-agent/SKILL.md). Eerste versie: vergelijking van 21-12-2026.",
+  "termen": [
+    {
+      "zoekterm": "bouwdroger huren",
+      "onze_pagina": "/",
+      "concurrenten": [
+        "https://www.bouwdroger-verhuur.be/",
+        "https://bouwdroger.com/catalogus/bouwdroger-huren/",
+        "https://www.buildingdryer.be/huren/bouwdroger-huren/",
+        "https://totalfix.be/verhuur-bouwdrogers",
+        "https://www.boels.com/nl-be/huren/klimaatbeheersing/droging/c/j17zxysb"
+      ]
+    },
+    {
+      "zoekterm": "adsorptiedroger huren",
+      "onze_pagina": "/verhuur/bouwdroger/adsorptie",
+      "concurrenten": [
+        "https://www.adsorptiedroger.com/",
+        "https://csrental.eu/adsorptiedroger-huren/",
+        "https://www.andrewssykes.nl/bouwdroger-huren/adsorptiedrogers/",
+        "https://droogspecialist.nl/diensten/drogen/bouw/adsorptiedroger-huren"
+      ]
+    },
+    {
+      "zoekterm": "bouwdroger huren gent",
+      "onze_pagina": "/bouwdroger-huren-gent",
+      "concurrenten": ["https://www.bouwdroger-verhuur.be/info-advies/werkgebied/"]
+    },
+    {
+      "zoekterm": "bouwdroger huren hasselt",
+      "onze_pagina": "/bouwdroger-huren-hasselt",
+      "concurrenten": ["https://www.bouwdroger-verhuur.be/info-advies/werkgebied/"]
+    }
+  ]
+}

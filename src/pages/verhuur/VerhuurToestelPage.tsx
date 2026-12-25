@@ -37,7 +37,7 @@ import { useAfhaalWagen } from "@/hooks/useAfhaalWagen";
 import { AFHAAL } from "@/components/afhalen/afhaal";
 import { firstFreeDate, usePickupAvailability } from "@/hooks/usePickupAvailability";
 import { euroInt } from "@/lib/verhuur";
-import { toestelTitel } from "@/lib/toestelTitel";
+import { toestelTitel, toestelZoekterm } from "@/lib/toestelTitel";
 import { breadcrumbSchema, faqSchema, productSchema } from "@/lib/schema";
 import "@/styles/verhuur.css";
 import "@/styles/verhuur-fixes.css";
@@ -131,6 +131,7 @@ const VerhuurToestelPage = () => {
   */
   const dagNet = prijsPerDag(key) ?? nl.day;
   const naam = toestelLabelIn(key, taal);
+  const zoekterm = taal === "nl" ? toestelZoekterm(nl.type) : null;
   const pageTitle =
     taal === "nl"
       ? toestelTitel({ short: nl.short, type: nl.type, day: dagNet, spec: nl.key[0] })
@@ -396,8 +397,14 @@ const VerhuurToestelPage = () => {
             </div>
 
             <div className="pinfo" id="boeken">
-              <div className="ptype">{prod.type}</div>
-              <h1>{naam}</h1>
+              {/* Met een zoekterm in de kop zou het soortwoord er drie keer boven elkaar staan. */}
+              {!zoekterm && <div className="ptype">{prod.type}</div>}
+              {/* De zoekterm als kleine eerste regel van de kop; zie toestelZoekterm.
+                  Alleen in het Nederlands: daar komen de vertoningen vandaan. */}
+              <h1>
+                {zoekterm && <><span className="h1-zoekterm">{zoekterm}</span> </>}
+                {naam}
+              </h1>
               <p className="psum">{prod.sum}</p>
 
               {vol && (
