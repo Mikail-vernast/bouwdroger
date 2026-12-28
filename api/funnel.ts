@@ -1,9 +1,8 @@
 /**
  * Trechterevents van de huurflow doorgeven aan Vernast.
  *
- * Bestaat zodat de browser alleen met deze site praat: de CSP laat geen
- * Supabase-verbinding toe, en het secret dat Vernast vraagt hoort niet in de
- * bundel. De conversie-ID wordt in `funnelArgs` gezet in plaats van uit de
+ * Bestaat zodat de browser alleen met deze site praat: het secret dat Vernast
+ * vraagt hoort niet in de bundel. De conversie-ID wordt in `funnelArgs` gezet in plaats van uit de
  * aanvraag overgenomen — zo kan deze route geen events op andere conversies
  * schrijven. Zie `src/lib/funnel.ts`.
  *

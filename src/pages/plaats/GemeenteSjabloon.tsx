@@ -67,7 +67,7 @@ import "@/styles/v3-content.css";
  * Eén sjabloon voor de gemeentepagina's, in elke taal.
  *
  * De tekst komt als prop binnen: `pages/GemeentePage.tsx` geeft de
- * Nederlandse uit `gemeenten.ts`, `pages/GemeentePageFr.tsx` de Franse uit
+ * Nederlandse uit `gemeenten-nl/`, `pages/GemeentePageFr.tsx` de Franse uit
  * `gemeenten-fr/`, `pages/GemeentePageEn.tsx` de Engelse uit `gemeenten-en/`.
  * Zo laadt dit sjabloon zelf geen van de drie, en krijgt een
  * Franstalige geen 3 MB Nederlandse tekst mee (en omgekeerd). De vaste teksten

@@ -4,7 +4,7 @@
  * Zelfde opzet en zelfde reden als `regio-slugs.ts`: dit bestandje wordt door
  * de router (`App.tsx`) en door `V3Regio` op de homepage gelezen, en die zitten
  * in de entry-chunk die élke bezoeker op élke pagina laadt. De teksten staan
- * daarom apart in `gemeenten.ts`, dat alleen de gemeentepagina zelf importeert.
+ * daarom apart in `gemeenten-nl/`, dat alleen de gemeentepagina zelf laadt.
  *
  * De slugs volgen de zoekopdracht ("bouwdroger huren mechelen"), niet de
  * bestuurlijke naam.
@@ -22,7 +22,7 @@
  * eigen titel, eigen description, geen vraag twee keer, geen em-dash.
  *
  * Een gemeente toevoegen raakt drie bestanden: hier een entry, de tekst in
- * `gemeenten.ts`, en niets meer — de route, de sitemap, de chips op de
+ * `gemeenten-nl/<provincie>.ts`, en niets meer — de route, de sitemap, de chips op de
  * homepage en de lijst op de provinciepagina leiden zich hieruit af.
  */
 import { registreerPaden } from "../i18n/paden.js";
