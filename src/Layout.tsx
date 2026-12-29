@@ -3,6 +3,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import ScrollToTop from "@/components/ScrollToTop";
 import { captureClickIds } from "@/hooks/useFunnelMeting";
+import { meldPagina, volgContactKliks, volgToestemming } from "@/lib/gtm";
 import { useVoorkeur } from "@/i18n/useTaal";
 
 /*
@@ -79,6 +80,34 @@ const Layout = () => {
   useEffect(() => setGemount(true), []);
   // Klik-ID van een advertentie vastleggen op de pagina waar het bezoek binnenkomt.
   useEffect(() => captureClickIds(), []);
+
+  /*
+    Elke route een `pagina_bekeken` in de dataLayer, ook de eerste.
+
+    De router wisselt van pagina zonder dat de browser iets herlaadt, dus
+    `gtm.js` in de schil vuurt maar één keer: zonder dit telde Google Ads van
+    een bezoeker die van /machines naar /verhuur/boeking klikt één pagina.
+    GTM heeft daar een eigen trigger voor ("Geschiedeniswijziging"), maar die
+    gaat ook af op de `replace`-navigaties waarmee de boeking haar eigen
+    querystring opruimt (`session_id`, `betaling`, `bc`, `?d=`) — en dan staat
+    er een tweede paginaweergave op dezelfde pagina. Dit event vuurt op het
+    pad, niet op de querystring.
+
+    `document.title` staat op dat moment al goed: PageMeta rendert met de
+    pagina mee, en de titel van de geprerenderde HTML klopt sowieso al.
+  */
+  useEffect(() => {
+    meldPagina(location.pathname, document.title);
+  }, [location.pathname]);
+
+  /* Elke wijziging van de cookiekeuze meteen naar Google. Zie `src/lib/gtm.ts`. */
+  useEffect(() => volgToestemming(), []);
+
+  /*
+    Bellen, mailen en WhatsApp: één luisteraar hier in plaats van een handler
+    op elke link. Zie `volgContactKliks` voor waarom.
+  */
+  useEffect(() => volgContactKliks(), []);
   /*
     `?taalkeuze` in de URL toont de popup opnieuw, ook als er al een keuze
     bewaard is — om hem na te kijken, of voor een klant die zijn keuze wil

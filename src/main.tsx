@@ -1,6 +1,7 @@
 import { ViteReactSSG } from "vite-react-ssg";
 import { routes } from "./App";
 import { captureEntry } from "./lib/herkomstBrowser";
+import { meldToestemming } from "./lib/gtm";
 import { haalVoorstelKlant } from "./lib/voorstelKlant";
 import "./index.css";
 
@@ -17,6 +18,12 @@ import "./index.css";
 export const createRoot = ViteReactSSG({ routes }, ({ isClient }) => {
   if (isClient) {
     captureEntry();
+    /*
+      De toestemming voor Google Tag Manager, zo vroeg mogelijk: `index.html`
+      zet Consent Mode op geweigerd met `wait_for_update`, dus hoe eerder de
+      echte keuze aankomt, hoe minder tags op die klok wachten.
+    */
+    meldToestemming();
     // Knop in een pakketvoorstel van Vernast: gegevens van de klant ophalen (?v=).
     void haalVoorstelKlant();
   }

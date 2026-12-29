@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { useTaal } from "@/i18n/useTaal";
+import { EVENTS, meldConversie } from "@/lib/gtm";
 import type { Taal } from "@/i18n/taal";
 
 /**
@@ -131,6 +132,18 @@ export function useAanvraag({ source, messageField, mailSubject }: Options) {
         return;
       }
 
+      /*
+        Een lead voor Google Ads, en pas hier: niet bij het klikken op
+        versturen, maar nadat de server de aanvraag aanvaardde. Een formulier
+        dat op een honeypot of een ongeldig adres sneuvelt is geen conversie —
+        anders bied je op bots. `bron` scheidt de contact-, klantenservice- en
+        leveringspagina, zodat in Ads te zien is welk formulier werkt.
+      */
+      meldConversie(
+        EVENTS.vraag,
+        { bron: source, wat: fields.onderwerp || null },
+        { email: fields.email, telefoon: fields.telefoon, naam: `${fields.voornaam} ${fields.achternaam}`.trim() },
+      );
       setStatus("done");
     } catch {
       fail(NETWORK_ERROR);

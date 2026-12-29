@@ -13,6 +13,7 @@ import {
   maskStreet,
 } from "@/lib/inputMask";
 import { CONTACT } from "@/lib/site";
+import { EVENTS, meldConversie } from "@/lib/gtm";
 import { useCopy, useLokaalPad, useTaal } from "@/i18n/useTaal";
 import type { Adres } from "@/lib/adresZoeker";
 import { COPY, SUBJECTS, type Subject } from "./V3Cta.copy";
@@ -162,6 +163,12 @@ const V3Cta = () => {
         setError((taal === "nl" ? data.error : undefined) ?? t.fout);
         return;
       }
+      /* Lead voor Google Ads, pas nadat de server de vraag aanvaardde. */
+      meldConversie(
+        EVENTS.vraag,
+        { bron: "homepage", wat: subject },
+        { email: fields.mail, telefoon: fields.tel, naam: fields.naam, postcode: fields.post, land: "BE" },
+      );
       setSent(true);
     } catch {
       setError(t.foutVerbinding);

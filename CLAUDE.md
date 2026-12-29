@@ -127,6 +127,27 @@ Incl./excl. btw volgt de sitebrede klantkeuze (`useKlant`), niet een eigen inste
 De webshop is alleen Nederlands: FR/EN krijgen via `handle.perTaal` nog de vorige
 afhaalpagina (`VerhuurAfhalenVertaaldPage`) op hun bestaande adressen.
 
+### Google Ads hangt aan één container, niet aan de code
+
+De site draagt één Google-tag: de GTM-container in `index.html`. Conversielabels
+staan in de container en niet hier, zodat een nieuwe conversie geen deploy kost.
+Wat de site stuurt staat in `src/lib/gtm.ts` (`EVENTS`), wat er in de container
+tegenover hoort te staan in `docs/google-ads.md`.
+
+Drie dingen om te onthouden. De **toestemming** heeft één bron,
+`src/lib/toestemming.ts`: `index.html` zet Consent Mode v2 op geweigerd en
+`meldToestemming()` werkt dat bij — zet daar dus nooit een tweede kopie van die
+logica neer. De **CSP in `vercel.json`** moet elke nieuwe host toelaten, anders
+laadt de tag gewoon niet (en dat is precies waarom de snippet van Google Ads het
+hier niet deed). En een **paginaweergave** komt van `pagina_bekeken` uit de
+Layout, niet van "Alle pagina's": de router herlaadt niets, en de ingebouwde
+trigger "Geschiedeniswijziging" telt ook de `replace`-navigaties waarmee de
+boeking haar querystring opruimt.
+
+Alleen een betaalde bestelling draagt een `waarde`, altijd excl. btw. Een
+aanvraag stuurt haar bedrag als `bedrag_aanvraag` — anders staat er omzet in Ads
+die nooit binnenkwam.
+
 ### SEO-metadata staat op één plek
 
 Titel en beschrijving van elke route staan in `src/data/seo.ts`, niet in de pagina zelf —

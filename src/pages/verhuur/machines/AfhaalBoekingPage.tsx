@@ -25,6 +25,7 @@ import {
 import { EXTRAS, PUMP } from "@/data/verhuur";
 import { useKlant } from "@/i18n/useTaal";
 import { bookingFingerprint, DEPOSIT_GROSS, ONLINE_DISCOUNT } from "@/lib/booking";
+import { EVENTS, meldConversie, push as pushDataLaag } from "@/lib/gtm";
 import { isValidEmail, isValidPhone, maskEmail, maskPhone } from "@/lib/inputMask";
 import { STRIPE_APPEARANCE } from "@/lib/stripeAppearance";
 import { herkomstVoorCheckout } from "@/lib/herkomstBrowser";
@@ -360,6 +361,17 @@ const AfhaalBoekingPage = () => {
           );
           return;
         }
+        /*
+          Een gratis reservatie (€ 0, dus geen Stripe-sessie) is wél een
+          reservatie, maar geen omzet: ze gaat als `boeking_aangevraagd` en niet
+          als `machines_betaald`, zodat ze de conversiewaarde van een campagne
+          op omzet niet met nullen verdunt.
+        */
+        meldConversie(
+          EVENTS.boekingAangevraagd,
+          { bron: "machines-gratis", transactie_id: result.reference ?? null, wijze: wagen.wijze || null },
+          { email: mail, telefoon: phone, naam: name, postcode: wagen.postcode, land: wagen.land },
+        );
         navigate(`${AFHAAL.bevestiging}?ref=${encodeURIComponent(result.reference ?? "")}&gratis=1`);
         return;
       } finally {
@@ -416,6 +428,12 @@ const AfhaalBoekingPage = () => {
       setStripeJs(loadStripe(result.publishableKey));
       setSession({ id: result.sessionId, clientSecret: result.clientSecret, fingerprint });
       writeStored({ sessionId: result.sessionId, email: mail });
+      /*
+        Het betaalformulier staat op het scherm: vanaf hier kan Google Ads zien
+        hoeveel van de bezoekers die zo ver komen ook effectief betalen. Geen
+        conversie, dus geen bedrag.
+      */
+      pushDataLaag(EVENTS.afrekenen, { bron: "machines", wijze: wagen.wijze || undefined });
       setPayOpen(true);
     } catch {
       setError("Uw reservatie kon niet verstuurd worden. Controleer uw verbinding of bel ons op 03 689 90 65.");
