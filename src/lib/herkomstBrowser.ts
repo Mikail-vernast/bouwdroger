@@ -18,6 +18,7 @@ import {
   isFunnelSessionId,
   parseHerkomst,
 } from "./herkomst";
+import { magMeten, naAntwoord } from "./toestemming.js";
 
 function storage(): Storage | null {
   try {
@@ -31,6 +32,9 @@ function storage(): Storage | null {
  * Legt de herkomst vast bij een volledige paginalading. Wanneer er een nieuwe
  * herkomst komt en wanneer de oude blijft staan, beslist `decideEntry`: een
  * nieuwe externe binnenkomst vervangt, interne navigatie niet.
+ *
+ * Bepaald bij het laden, maar pas bewaard met toestemming voor meting: waar
+ * iemand vandaan komt is niet nodig om te kunnen bestellen.
  */
 export function captureEntry(): void {
   const store = storage();
@@ -39,7 +43,14 @@ export function captureEntry(): void {
     const existing = Boolean(store.getItem(ENTRY_KEY));
     const entry = decideEntry(window.location.href, document.referrer, existing);
     if (!entry) return;
-    store.setItem(ENTRY_KEY, JSON.stringify(entry));
+    naAntwoord(() => {
+      if (!magMeten()) return;
+      try {
+        store.setItem(ENTRY_KEY, JSON.stringify(entry));
+      } catch {
+        // Volle storage: dan zonder herkomst.
+      }
+    });
   } catch {
     // Geblokkeerde of volle storage: dan zonder herkomst.
   }

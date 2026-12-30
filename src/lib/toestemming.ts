@@ -25,8 +25,8 @@
  *
  * Sinds 29-12-2026 staat er wél een tag van derden op de site: de
  * GTM-container GTM-KW3D468Q. Deze module blijft de enige bron van de keuze —
- * `src/lib/gtm.ts` vertaalt ze naar de vier signalen van Consent Mode v2, en
- * `index.html` zet die op geweigerd tot die vertaling binnen is. Een derde
+ * `src/lib/gtm.ts` vertaalt ze naar de vier signalen van Consent Mode v2 en
+ * laadt de container pas na een ja op marketing; `index.html` zet alles op geweigerd. Een derde
  * categorie erbij betekent dus: hier een veld, daar een signaal, en
  * `TOESTEMMING_VERSIE` omhoog.
  *
@@ -42,7 +42,7 @@
 const SLEUTEL = "vernast-toestemming";
 
 /*
-  De poort staat uit tot ze bewust aangezet wordt (15-12-2026).
+  De poort staat aan sinds 30-12-2026, samen met de cookiebanner.
 
   Eén schakelaar voor het geheel, en niet twee, omdat de twee helften elkaar
   nodig hebben: de banner verbergen terwijl de poort dicht blijft, legt de hele
@@ -50,11 +50,10 @@ const SLEUTEL = "vernast-toestemming";
   `actief = false` beide tegelijk terug op hoe het was — geen banner, en
   `magMeten()`/`magMarketing()` die gewoon ja zeggen.
 
-  Aanzetten is deze ene regel op `true`. Vanaf dat moment meet de site alleen
-  nog na een antwoord; reken op fors minder gemeten sessies in Vernast ›
-  Marketing › Conversies, want wie weigert telt nergens meer mee.
+  De site meet alleen nog na een antwoord; reken op fors minder gemeten sessies
+  in Vernast › Marketing › Conversies, want wie weigert telt nergens meer mee.
 */
-let actief = false;
+let actief = true;
 
 /** Of de toestemmingspoort meedoet. Zie de opmerking bij `actief`. */
 export function toestemmingActief(): boolean {
@@ -63,8 +62,8 @@ export function toestemmingActief(): boolean {
 
 /**
  * Alleen voor de tests: de poort aan- of uitzetten zonder dit bestand te
- * wijzigen, zodat beide toestanden bewaakt blijven — die van vandaag (uit) en
- * die van na het aanzetten.
+ * wijzigen, zodat beide toestanden bewaakt blijven. `src/test/setup.ts` zet ze
+ * standaard uit, zodat een test over iets anders geen banner tegenkomt.
  */
 export function _zetActief(waarde: boolean): void {
   actief = waarde;
@@ -151,10 +150,29 @@ export function bewaarToestemming(keuze: ToestemmingKeuze): void {
   */
   if (!keuze.marketing) vergeetMarketing();
   for (const fn of luisteraars) fn();
+  // Pas na de luisteraars: die geven de keuze eerst aan Google door.
+  for (const fn of wachtrij.splice(0)) fn();
+}
+
+/*
+  Wat er gebeurde vóór de bezoeker antwoordde. Alleen in het geheugen van deze
+  pagina: er wordt niets bewaard of verstuurd, en na een weigering doet elke
+  functie hierin zelf niets meer omdat ze `magMeten()`/`magMarketing()` vraagt.
+*/
+const wachtrij: Luisteraar[] = [];
+
+/**
+ * Voert `fn` uit zodra er een antwoord is — meteen als dat er al staat. Zonder
+ * dit verdween de eerste paginaweergave (en een betaling op een pagina met open
+ * banner) ook bij wie daarna aanvaardde.
+ */
+export function naAntwoord(fn: Luisteraar): void {
+  if (isBeantwoord()) fn();
+  else wachtrij.push(fn);
 }
 
 /** De sleutels die alleen met toestemming mogen bestaan. Zie `useFunnelMeting`. */
-const MARKETING_SLEUTELS = ["vernast_click_ids"] as const;
+const MARKETING_SLEUTELS = ["vernast_click_ids", "_gcl_ls"] as const;
 const METING_SLEUTELS = ["vernast_funnel_session:bouwdroger-huren", "vernast_funnel_flow:bouwdroger-huren"] as const;
 
 function vergeetMarketing(): void {
@@ -163,6 +181,20 @@ function vergeetMarketing(): void {
     for (const sleutel of METING_SLEUTELS) window.sessionStorage.removeItem(sleutel);
   } catch {
     /* niets te wissen zonder opslag */
+  }
+  wisGoogleCookies();
+}
+
+/** De advertentiecookies die de Google-tag zette (`_gcl_au`, `_gcl_aw`, …), op elk domeinniveau. */
+function wisGoogleCookies(): void {
+  if (typeof document === "undefined") return;
+  const delen = window.location.hostname.split(".");
+  const domeinen = delen.map((_, i) => `;domain=.${delen.slice(i).join(".")}`);
+  for (const naam of document.cookie.split(";").map((c) => c.split("=")[0].trim())) {
+    if (!naam.startsWith("_gcl")) continue;
+    for (const domein of ["", ...domeinen]) {
+      document.cookie = `${naam}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/${domein}`;
+    }
   }
 }
 
@@ -192,4 +224,5 @@ export function abonneer(fn: Luisteraar): () => void {
 /** Alleen voor de tests: het geheugen leegmaken tussen twee gevallen. */
 export function vergeetCache(): void {
   cache = undefined;
+  wachtrij.length = 0;
 }

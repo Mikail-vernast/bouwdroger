@@ -129,15 +129,14 @@ afhaalpagina (`VerhuurAfhalenVertaaldPage`) op hun bestaande adressen.
 
 ### Google Ads hangt aan één container, niet aan de code
 
-De site draagt één Google-tag: de GTM-container in `index.html`. Conversielabels
+De site draagt één Google-tag: een GTM-container, geladen door `src/lib/gtm.ts`. Conversielabels
 staan in de container en niet hier, zodat een nieuwe conversie geen deploy kost.
 Wat de site stuurt staat in `src/lib/gtm.ts` (`EVENTS`), wat er in de container
 tegenover hoort te staan in `docs/google-ads.md`.
 
 Drie dingen om te onthouden. De **toestemming** heeft één bron,
-`src/lib/toestemming.ts`: `index.html` zet Consent Mode v2 op geweigerd en
-`meldToestemming()` werkt dat bij — zet daar dus nooit een tweede kopie van die
-logica neer. De **CSP in `vercel.json`** moet elke nieuwe host toelaten, anders
+`src/lib/toestemming.ts`, en de container laadt pas na een ja op marketing — zet
+de snippet dus nooit terug in `index.html`. De **CSP in `vercel.json`** moet elke nieuwe host toelaten, anders
 laadt de tag gewoon niet (en dat is precies waarom de snippet van Google Ads het
 hier niet deed). En een **paginaweergave** komt van `pagina_bekeken` uit de
 Layout, niet van "Alle pagina's": de router herlaadt niets, en de ingebouwde

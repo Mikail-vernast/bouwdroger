@@ -3,6 +3,7 @@ import { navigatie, regioNaam } from "@/data/navigation";
 import { REGIO_ROUTES, kaartVoor } from "@/data/regio-slugs";
 import { CONTACT, HEADQUARTERS, MAPS_URL, SITE_NAME } from "@/lib/site";
 import { useCopy, useLokaalPad, useTaal, type Copy } from "@/i18n/useTaal";
+import { HEROPEN_EVENT, toestemmingActief } from "@/lib/toestemming";
 import "@/styles/site-footer.css";
 
 const COPY = {
@@ -28,6 +29,7 @@ const COPY = {
     credit: "Ontwerp en realisatie door",
     voorwaarden: "Algemene voorwaarden",
     privacy: "Privacy",
+    cookies: "Cookie-instellingen",
   },
   fr: {
     say: "Nous séchons aujourd'hui.",
@@ -45,6 +47,7 @@ const COPY = {
     credit: "Conception et réalisation par",
     voorwaarden: "Conditions générales",
     privacy: "Confidentialité",
+    cookies: "Paramètres des cookies",
   },
   en: {
     say: "We dry today.",
@@ -62,6 +65,7 @@ const COPY = {
     credit: "Design and build by",
     voorwaarden: "Terms and conditions",
     privacy: "Privacy",
+    cookies: "Cookie settings",
   },
 } satisfies Copy<Record<string, string>>;
 
@@ -293,6 +297,16 @@ const V3Footer = () => {
         <div className="ft-legal">
           <Link to={lp("/algemene-voorwaarden")}>{t.voorwaarden}</Link>
           <Link to={lp("/privacy")}>{t.privacy}</Link>
+          {/* Een knop en geen link: er is geen pagina achter, de banner in de Layout komt terug. */}
+          {toestemmingActief() && (
+            <button
+              type="button"
+              className="ft-cookies"
+              onClick={() => window.dispatchEvent(new Event(HEROPEN_EVENT))}
+            >
+              {t.cookies}
+            </button>
+          )}
           {/*
             De zichtbare sitemap (/sitemap), niet sitemap.xml. Dat XML-bestand
             is voor crawlers; wie hier klikt is een mens en kreeg een scherm

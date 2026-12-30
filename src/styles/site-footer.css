@@ -250,7 +250,24 @@ footer.site .fb a{color:rgba(255,255,255,.58)}
   Controleer bij een nieuwe klasse hier eerst:
   `grep -rn "\.naam[ ,{:.>]" src/styles/*.css | grep -v site-footer`
 */
-footer.site .fb .ft-legal{display:flex;gap:24px;flex-wrap:wrap}
+footer.site .fb .ft-legal{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+/* Een <button> erft letter noch kleur van de footer; hier gelijk aan de links ernaast. */
+footer.site .fb .ft-cookies{
+  font:inherit;
+  font-size:13px;
+  line-height:inherit;
+  color:rgba(255,255,255,.58);
+  background:none;
+  border:0;
+  padding:0;
+  cursor:pointer;
+}
+footer.site .fb .ft-cookies:hover{color:#fff}
+footer.site .fb .ft-cookies:focus-visible{
+  outline:2px solid rgba(255,255,255,.85);
+  outline-offset:3px;
+  border-radius:2px;
+}
 /*
   De onderbalk staat op `space-between` met nu drie kinderen; zonder deze regel
   duwt de credit de juridische links naar het midden en gaat de rechterkant van
