@@ -73,10 +73,10 @@ async function laadGlb(url, gz, opVoortgang) {
   return lader.loadAsync(url, opVoortgang);
 }
 
-export async function laadStraat({ renderer, scene, camera, basis = './', begin = 'straat', gz = false, toestelBasis = '/simulator/3d/', opVoortgang } = {}) {
+export async function laadStraat({ renderer, scene, camera, basis = './', bestand = 'straat.glb', begin = 'straat', gz = false, toestelBasis = '/simulator/3d/', opVoortgang } = {}) {
   const tex = new THREE.TextureLoader();
   const [gltf, lucht, omgeving] = await Promise.all([
-    laadGlb(basis + 'straat.glb', gz, e => opVoortgang?.(e.loaded, e.total)),
+    laadGlb(basis + bestand, gz, e => opVoortgang?.(e.loaded, e.total)),
     tex.loadAsync(basis + 'sky.jpg'), tex.loadAsync(basis + 'env.jpg'),
   ]);
   for (const t of [lucht, omgeving]) { t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace; }
@@ -145,9 +145,11 @@ export async function laadStraat({ renderer, scene, camera, basis = './', begin 
     for (const m of binnen) m.lightMapIntensity = BEREIK * (0.45 + 0.55 * til);   // dicht huis is binnen donkerder
   }
   function kader() {
-    // Smalle schermen: beeldhoek verruimen zodat het onderwerp in beeld blijft.
+    // Smalle schermen: beeldhoek verruimen zodat het onderwerp in beeld blijft. Een breed vak
+    // rekent als een vierkant: zo blijft er ruimte boven en onder het huis, zoals in het
+    // proefbeeld (Brent 30-12-2026: "meer onder en boven het huis").
     const h = THREE.MathUtils.degToRad(st.hoek), a = camera.aspect, basisV = 2 * Math.atan(Math.tan(h / 2) / (16 / 9));
-    const nodig = 2 * Math.atan(Math.tan(h / 2) * 0.82 / a);
+    const nodig = 2 * Math.atan(Math.tan(h / 2) * 0.82 / Math.min(a, 1));
     camera.fov = klem(THREE.MathUtils.radToDeg(Math.max(basisV, nodig)), 10, 82); camera.updateProjectionMatrix();
   }
   const api = {

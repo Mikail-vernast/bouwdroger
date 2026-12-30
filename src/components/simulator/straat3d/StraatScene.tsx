@@ -18,6 +18,8 @@ interface Props {
   stand: StraatStand;
   /** Map met straat.glb, sky.jpg en env.jpg, onder public/. */
   basis?: string;
+  /** De lichte straat (straat-licht.glb): kleinere texturen en minder punten, voor gsm en tragere lijnen. */
+  licht?: boolean;
   /** Toestellen op de vrije plekken van het gelijkvloers (hoogstens acht). */
   toestellen?: DeviceKey[];
   /** Niet tekenen zolang een ander beeld eroverheen ligt. */
@@ -30,7 +32,7 @@ interface Props {
 const GEEN: DeviceKey[] = [];
 
 /** Vult zijn ouder. Laad dit component lazy: three.js en het model horen niet in de eerste bundel. */
-export default function StraatScene({ stand, basis = "/simulator/straat-3d/", toestellen = GEEN, pauze = false, onKlaar, onFout, className }: Props) {
+export default function StraatScene({ stand, basis = "/simulator/straat-3d/", licht = false, toestellen = GEEN, pauze = false, onKlaar, onFout, className }: Props) {
   const vak = useRef<HTMLDivElement>(null);
   const straat = useRef<Straat | null>(null);
   const doel = useRef(stand);
@@ -63,8 +65,9 @@ export default function StraatScene({ stand, basis = "/simulator/straat-3d/", to
     if (!el) return;
     let weg = false;
     const rustig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    // Licht: geen antialias en hoogstens 1,5 keer de pixels, anders loopt een gsm warm en traag.
+    const renderer = new THREE.WebGLRenderer({ antialias: !licht, powerPreference: licht ? "default" : "high-performance" });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, licht ? 1.5 : 2));
     zetToon(renderer);
     const c = renderer.domElement;
     c.style.cssText = "display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab";
@@ -86,7 +89,7 @@ export default function StraatScene({ stand, basis = "/simulator/straat-3d/", to
     // op "huis" tegen dat het model binnen is, en dan zou niemand de straat zien.
     const begin: StraatStand = doel.current === "huis" && !rustig ? "straat" : doel.current;
     let vlieg = 0;
-    laadStraat({ renderer, scene, camera, basis, begin, gz: true })
+    laadStraat({ renderer, scene, camera, basis, bestand: licht ? "straat-licht.glb" : "straat.glb", begin, gz: true })
       .then((s: Straat) => {
         if (weg) return;
         straat.current = s;
@@ -136,7 +139,7 @@ export default function StraatScene({ stand, basis = "/simulator/straat-3d/", to
       renderer.dispose();
       c.remove();
     };
-  }, [basis]);
+  }, [basis, licht]);
 
   return <div ref={vak} className={className} style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden" }} aria-label="3D-beeld van de straat en de woning" role="img" />;
 }

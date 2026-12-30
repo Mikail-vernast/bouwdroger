@@ -8,6 +8,10 @@ const basis: StraatVraag = {
 const met = (v: Partial<StraatVraag>) => straatStand({ ...basis, ...v });
 
 describe("wanneer de 3D-straat in beeld komt", () => {
+  it("toont de straat als eerste beeld, nog voor de woningkeuze", () => {
+    expect(met({ gekozen: false, woning: "open", lagen: 1, dak: "plat" })).toBe("straat");
+    expect(met({ gekozen: false, soort: "water" })).toBeNull();
+  });
   it("gaat van de straat naar het huis en dan naar binnen", () => {
     expect(met({})).toBe("straat");
     expect(met({ bouwScherm: true })).toBe("huis");
@@ -16,7 +20,7 @@ describe("wanneer de 3D-straat in beeld komt", () => {
     expect(met({ stap: 4, fase: "chape" })).toBe("binnen");
   });
   it("laat het bestaande huis staan waar de vaste woning niet klopt", () => {
-    expect(met({ gekozen: false })).toBeNull();
+    expect(met({ gekozen: false, stap: 1 })).toBeNull();
     expect(met({ soort: "water" })).toBeNull();
     expect(met({ woning: "open" })).toBeNull();
     expect(met({ nieuwbouw: true })).toBeNull();

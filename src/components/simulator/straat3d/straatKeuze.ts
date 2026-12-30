@@ -28,7 +28,10 @@ export interface StraatVraag {
 
 /** De camerastand, of null = het bestaande huis. */
 export function straatStand(v: StraatVraag): StraatStand | null {
-  if (v.soort !== "werf" || !v.gekozen || v.woning !== "rijwoning") return null;
+  if (v.soort !== "werf") return null;
+  // Het eerste beeld is de straat (Brent 30-12-2026), ook op het startscherm, tot er een woning gekozen is.
+  if (!v.gekozen) return v.stap === 0 ? "straat" : null;
+  if (v.woning !== "rijwoning") return null;
   if (v.nieuwbouw || v.lagen !== 2 || v.dak !== "zadeldak") return null;
   if (v.stap === 0) return v.bouwScherm ? "huis" : "straat";
   if (v.stap === 1) return v.toonPlan ? null : "huis";
