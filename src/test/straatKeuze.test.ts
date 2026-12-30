@@ -33,7 +33,7 @@ describe("wanneer de 3D-straat in beeld komt", () => {
     expect(met({ stap: 2, fase: "ruwbouw" })).toBeNull();
     expect(met({ stap: 2, fase: "afgewerkt" })).toBe("binnen");
     expect(met({ stap: 4, plattegrond: true })).toBeNull();
-    expect(met({ stap: 4, fase: "chape" })).toBeNull();
-    expect(met({ stap: 4, fase: "ruwbouw" })).toBeNull();
+    expect(met({ stap: 4, fase: "chape" })).toBe("binnen");
+    expect(met({ stap: 4, fase: "gepleisterd" })).toBe("binnen");
   });
 });

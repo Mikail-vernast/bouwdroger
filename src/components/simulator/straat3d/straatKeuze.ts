@@ -37,7 +37,12 @@ export function straatStand(v: StraatVraag): StraatStand | null {
   if (v.stap === 1) return v.toonPlan ? null : "huis";
   // Een werf in ruwbouw heeft geen zetel: zodra er een andere fase gekozen is, het bestaande huis.
   if (v.stap === 2 || v.stap === 3) return v.fase === null || v.fase === "afgewerkt" ? "binnen" : null;
-  // Het droogplan volgt dezelfde regel: een ingericht huis past niet bij ruwbouw of chape.
-  if (v.stap === 4) return v.plattegrond || (v.fase !== null && v.fase !== "afgewerkt") ? null : "binnen";
+  /*
+    Het droogplan toont de straat wel, ook bij chape of pleister: de fase volgt sinds de
+    materiaalvraag altijd uit "wat drogen" (nooit null of "afgewerkt"), dus met de regel van
+    stap 2 en 3 zou niemand de toestellen in de woning zien. De droogfilm per verdieping,
+    met de natte lagen, staat achter de knop.
+  */
+  if (v.stap === 4) return v.plattegrond ? null : "binnen";
   return null;
 }
