@@ -180,7 +180,7 @@ const GidsIndexPage = () => {
       kick={t.kick}
       h1={t.h1}
       intro={<p>{t.intro}</p>}
-      heroImg={{ src: "/vernast/team-tools.webp", alt: t.heroAlt }}
+      heroImg={{ src: "/vernast/team-tools.webp", afmetingen: [1400, 859], alt: t.heroAlt }}
       jsonLd={[
         itemListSchema(
           t.lijst,

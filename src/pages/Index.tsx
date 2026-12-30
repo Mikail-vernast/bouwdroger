@@ -78,7 +78,7 @@ const Index = () => {
         <V3Pay />
         <V3Pickup />
         <V3Reviews />
-        <V3Faq />
+        <V3Faq vragen={vragen} />
         <V3Cta />
       </main>
       <V3Footer />

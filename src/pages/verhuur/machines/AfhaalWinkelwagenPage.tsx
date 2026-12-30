@@ -10,6 +10,7 @@ import { AFHAAL, euro, inclBtw } from "@/components/afhalen/afhaal";
 import { PICKUP_PERIODS } from "@/data/afhalen";
 import { SEO } from "@/data/seo";
 import { earliestPickupDate, langhuurVoor, parseSelection, pickupSummary, pickupTotals } from "@/lib/afhalen";
+import { EVENTS, meldConversie } from "@/lib/gtm";
 import { isValidEmail, maskEmail } from "@/lib/inputMask";
 import { useAfhaalWagen, wagenSelectie } from "@/hooks/useAfhaalWagen";
 import { useKlant } from "@/i18n/useTaal";
@@ -117,7 +118,7 @@ const AfhaalWinkelwagenPage = () => {
             <div>
               <section className="blk" aria-labelledby="periode-titel">
                 <h2 id="periode-titel">Wanneer wilt u huren?</h2>
-                <p className="bs">Kies zelf van wanneer tot wanneer; hoe langer u huurt, hoe lager de prijs per week.</p>
+                <p className="bs">Kies uw huurperiode. U ziet meteen de totale huurprijs voor uw toestellen.</p>
                 <AfhaalAgenda
                   start={start}
                   days={wagen.days}
@@ -292,6 +293,18 @@ function Bewaren({ selectie, days }: { selectie: string; days: number }) {
         }),
       });
       setStaat(response.ok ? "ok" : "fout");
+      /*
+        Een bewaarde wagen is een lead: we hebben een e-mailadres en een
+        concrete selectie. Pas na een `ok` van de server — een mislukte mail
+        levert niets op om op te volgen.
+      */
+      if (response.ok) {
+        meldConversie(
+          EVENTS.vraag,
+          { bron: "winkelwagen-bewaren", wat: selectie, dagen: days },
+          { email: mail },
+        );
+      }
     } catch {
       setStaat("fout");
     }

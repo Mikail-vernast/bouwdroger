@@ -6,6 +6,7 @@ import type { Copy } from "@/i18n/useTaal";
 import type { Taal } from "@/i18n/taal";
 import type { LeesGroep } from "@/components/VerderLezen";
 import type { Tarief } from "@/data/tarieflijst";
+import { GRATIS_TOT_KM } from "@/lib/levering";
 import { vertaalPortaal } from "@/data/verhuur.fr";
 
 /**
@@ -56,7 +57,7 @@ const nl = {
     return [
       {
         question: "Wat kost een bouwdroger huren per dag?",
-        answer: `Een bouwdroger huren kost bij Vernast tussen ${f.prijs(eerste.perDay)} en ${f.prijs(laatste.perDay)} per dag, ${btw}. De prijs hangt af van de capaciteit: de ${eerste.short} voert ${eerste.litersPerDay} liter vocht per 24 uur af, de ${laatste.short} tot ${laatste.litersPerDay} liter. Dit zijn de huurprijzen van losse toestellen. Bij een berekend droogpakket zijn ook levering, installatie, vochtmetingen en ophaling inbegrepen.`,
+        answer: `Een bouwdroger huren kost bij Vernast tussen ${f.prijs(eerste.perDay)} en ${f.prijs(laatste.perDay)} per dag, ${btw}. De prijs hangt af van de capaciteit: de ${eerste.short} voert ${eerste.litersPerDay} liter vocht per 24 uur af, de ${laatste.short} tot ${laatste.litersPerDay} liter. Dit zijn de huurprijzen van losse toestellen. Bij een berekend droogpakket zijn plaatsing en vochtmetingen inbegrepen. De postcode bepaalt de transportkosten.`,
       },
       {
         question: "Moet ik een waarborg betalen?",
@@ -66,7 +67,7 @@ const nl = {
       {
         question: "Zijn levering en ophaling inbegrepen?",
         answer:
-          "Levering en ophaling zijn gratis vanaf een huurperiode van vier weken. Bij kortere periodes rekenen wij een leveringskost aan; wie zelf afhaalt in ons magazijn in Aartselaar krijgt € 25 korting op de huurprijs.",
+          `Bij een droogpakket zijn standaardlevering en ophaling inbegrepen tot ${GRATIS_TOT_KM} km van Aartselaar. Verder weg bepaalt de postcode de toeslag. Voor losse toestellen betaalt u het vervoer apart of haalt u ze zelf af in Aartselaar.`,
       },
       {
         question: "Zijn de prijzen inclusief btw?",
@@ -78,7 +79,7 @@ const nl = {
         question: "Wat kost een bouwdroger huren per week?",
         answer: `Per week kost een bouwdroger bij Vernast ${f.drogers
           .map((t) => `${f.weekprijs(t)} voor de ${t.short}`)
-          .join(", ")}, ${btw}. Hoe langer u huurt, hoe lager het dagtarief: de ${f.midden.short} kost ${f.prijs(f.midden.perDay)} per dag bij één week en ${f.prijs(f.midden.perDayLong)} per dag vanaf vier weken. Een volledig droogpakket met ventilator rekent u uit in de Calculator.`,
+          .join(", ")}, ${btw}. Voor een pakket met plaatsing en vochtmetingen kunt u de droogcalculator gebruiken.`,
       },
       {
         question: "Hoeveel stroom verbruikt een bouwdroger?",
@@ -88,7 +89,9 @@ const nl = {
       },
       {
         question: "Wordt het goedkoper als ik langer huur?",
-        answer: `Ja. Het dagtarief zakt met elke week die u langer huurt: de ${f.midden.short} kost ${f.prijs(f.midden.perDay)} per dag bij één week en ${f.prijs(f.midden.perDayLong)} per dag bij vier weken. Daar komt de levering bovenop: vanaf vier weken zijn levering en ophaling gratis.`,
+        answer: f.midden.perDay === f.midden.perDayLong
+          ? `Voor de ${f.midden.short} blijft het dagtarief ${f.prijs(f.midden.perDay)} ${btw}, zowel bij één als bij vier weken huur. U huurt een los toestel voor minstens één week.`
+          : `De ${f.midden.short} kost ${f.prijs(f.midden.perDay)} per dag bij één week en ${f.prijs(f.midden.perDayLong)} per dag bij vier weken, ${btw}.`,
       },
       {
         question: "Kan ik verlengen als de werf uitloopt?",
@@ -104,9 +107,9 @@ const nl = {
   },
 
   heroKick: "Tarieven",
-  heroH1: "Bouwdroger huren: prijzen mét Drooggarantie.",
-  heroP:
-    "Bekijk de huurprijs per dag of per week, of bereken een compleet droogpakket voor uw werf. Geen waarborg en geen verborgen kosten. Kiest u voor een pakket dat wij berekenen, leveren en installeren? Dan is onze 100 % Drooggarantie inbegrepen.",
+  heroH1: "Wat kost een bouwdroger huren?",
+  heroP: (naam: string, week: string, dag: string, incl: boolean) =>
+    `De ${naam} kost ${week} voor één week bij afhaling in Aartselaar. Dat is ${dag} per dag, ${incl ? "incl." : "excl."} btw. Bij levering betaalt u ook transport. De drooggarantie geldt voor berekende pakketten met plaatsing.`,
   berekenPrijs: "Bereken uw prijs",
   heroAlt: "Zorgeloos huren bij Vernast: één prijs, geen waarborg",
   heroBadge: "100 % Drooggarantie",
@@ -125,7 +128,7 @@ const nl = {
     <ul>
       <li><CheckIcon size={14} strokeWidth={3} /> <span><b>100 % drooggarantie:</b> niet droog binnen de berekende periode? U huurt kosteloos verder.*</span></li>
       <li><CheckIcon size={14} strokeWidth={3} /> Vochtmeting bij start én oplevering, zwart op wit</li>
-      <li><CheckIcon size={14} strokeWidth={3} /> Levering, plaatsing en ophaling inbegrepen</li>
+      <li><CheckIcon size={14} strokeWidth={3} /> Plaatsing inbegrepen, transport volgens postcode</li>
       <li><CheckIcon size={14} strokeWidth={3} /> Defect toestel binnen 24 uur vervangen</li>
       <li><CheckIcon size={14} strokeWidth={3} /> {pct} % korting bij volledig online betalen</li>
     </ul>
@@ -138,7 +141,7 @@ const nl = {
   losLijst: (
     <ul>
       <li><CheckIcon size={14} strokeWidth={3} /> Eén vaste dagprijs, geen waarborg</li>
-      <li><CheckIcon size={14} strokeWidth={3} /> Afhaalkorting in ons magazijn in Aartselaar</li>
+      <li><CheckIcon size={14} strokeWidth={3} /> Geen transportkosten bij afhaling in Aartselaar</li>
       <li><CheckIcon size={14} strokeWidth={3} /> Ook bij te boeken naast een pakket</li>
       <li className="niet"><XIcon size={14} /> Geen drooggarantie: wij plaatsen en meten niet</li>
       <li className="niet"><XIcon size={14} /> U volgt zelf op of het droog is</li>
@@ -158,18 +161,17 @@ const nl = {
 
   opbouwKick: "Prijsopbouw",
   opbouwH2: "Zo komt uw bedrag tot stand.",
-  opbouwLede:
-    "Vier dingen bepalen wat u betaalt: wat u huurt, hoe lang, hoe u betaalt, en welke opties u zelf aanvinkt. Alle bedragen hieronder komen uit dezelfde prijslijst waarmee de checkout rekent.",
+  opbouwLede: "De prijs hangt af van uw toestellen, huurperiode, transport, betaalwijze en extra opties. We rekenen met dezelfde tarieven als bij uw boeking.",
   pakketprijsH3: "Droogpakket: vaste prijs per situatie",
   pakketprijsP:
     "Een pakket combineert droger, ventilator en eventueel kachels voor een bepaalde oppervlakte, werksoort en dikte. De prijs is de dagprijs van het pakket maal de dagen van de huurtermijn, en die termijn volgt uit de dikte van de chape of het pleisterwerk.",
   inbegrepenZin: (lijst: string) => ` Inbegrepen: ${lijst}.`,
-  losprijsH3: "Losse toestellen: per week, hoe langer hoe goedkoper",
+  losprijsH3: "Huurprijs van een los toestel",
   losprijsP: (naam: string, dag: string, tweeWeken: string) =>
-    `Elk toestel heeft een weekprijs, en per dag ligt die lager naarmate u langer huurt. Een ${naam} kost ${dag} per dag in de eerste week en ${tweeWeken} voor twee weken. Losse dagen na een volle week tellen aan het tarief van de week erna, en nooit meer dan die volle week.`,
+    `U huurt een los toestel voor minstens één week. De ${naam} kost ${dag} per dag bij één week huur. Voor twee weken betaalt u ${tweeWeken} in totaal.`,
   onlineH3: (pct: number) => `${pct} % korting bij online betalen`,
   onlineP: (pct: number, voorschot: string) =>
-    `Betaalt u de volledige huur online bij het reserveren, dan krijgt u ${pct} % korting op het hele bedrag. U kunt ook enkel een vaste orderbevestiging van ${voorschot} incl. btw betalen en het saldo bij de installatie of de afhaling.`,
+    `Betaalt u de volledige huur online bij het reserveren, dan krijgt u ${pct} % korting op de huur. De korting geldt niet voor transport. U kunt ook enkel een vaste orderbevestiging van ${voorschot} incl. btw betalen en het saldo bij de installatie of de afhaling.`,
   optiesH3: "Opties die u zelf kiest",
   dekking: (naam: string, prijs: string) => `Dekking "${naam}": ${prijs}`,
   pomp: (lp: Lp, prijs: string): ReactNode => (
@@ -199,7 +201,7 @@ const nl = {
   losKick: "Losse toestellen",
   losTabelH2: "Wat kost een bouwdroger per dag en per week?",
   losTabelLede:
-    "Hoe langer u huurt, hoe lager de prijs per dag. De weekbedragen hieronder zijn wat de checkout aanrekent: er komt niets bij dat u pas bij het afrekenen ziet.",
+    "Vergelijk de dagprijs en de totale huurprijs per toestel voor één, twee of vier weken bij afhaling. Kiest u voor levering, dan komt het transport erbij.",
   losCaption: (incl: boolean) =>
     `Huurprijzen per bouwdroger en per huurperiode, ${incl ? "inclusief" : "exclusief"} btw`,
   thDroger: "Bouwdroger",
@@ -207,7 +209,7 @@ const nl = {
   weken: (w: number) => `${w} ${w === 1 ? "week" : "weken"}`,
   drogerSub: (liter: number, m3: number) => `${liter} L/dag · tot ${m3} m³`,
   losNote: (incl: boolean, pct: number) =>
-    `Prijzen ${incl ? "incl." : "excl."} btw, ${pct} % btw van toepassing. Levering en ophaling zijn gratis vanaf een huurperiode van vier weken.`,
+    `Prijzen ${incl ? "incl." : "excl."} btw, ${pct} % btw van toepassing. Deze tarieven gelden bij afhaling in Aartselaar. Bij levering komt het transport erbij.`,
   extraKick: "Ventilator en kachel",
   extraH3: "Sneller droog, apart te huren.",
   extraLede:
@@ -220,8 +222,7 @@ const nl = {
     "De pakketprijs omvat de volledige begeleiding van start tot oplevering. Deze diensten staan niet als losse opties in de checkout en verschijnen niet onverwacht op de factuur.",
   inbegrepenLijst: [
     "100 % Drooggarantie op berekende droogpakketten",
-    "Levering aan huis door een technieker",
-    "Ophaling na gebruik",
+    "Installatie door een technieker",
     "Gratis verlengsnoer 10 m, 2,5 mm²",
     "Uitleg bij de plaatsing",
     "Vochtmeting bij start en oplevering",
@@ -251,7 +252,7 @@ const nl = {
 
   faqTitel: "Veelgestelde vragen over de prijs.",
   slotKick: "Klaar om te reserveren",
-  slotH3: "Geen waarborg, geen verborgen kosten, levering binnen 24 uur.",
+  slotH3: "Bereken uw prijs en kies een leverdatum.",
   slotP: (pct: number) =>
     `De Calculator geeft u in een paar klikken de volledige prijs voor uw oppervlakte, inclusief Drooggarantie op een berekend pakket. U krijgt ${pct} % korting als u meteen online betaalt.`,
   slotAlt: "Vernast technicus met de betaalterminal",
@@ -269,6 +270,7 @@ const nl = {
     {
       kop: "Kiezen en berekenen",
       links: [
+        { to: "/", label: "Bouwdroger huren met afhaling of levering" },
         { to: "/verhuur/simulator", label: "Bereken de prijs van uw droogpakket" },
         { to: "/machines", label: "Welk toestel heeft u nodig? Vergelijk het gamma" },
         { to: "/gids/stroomverbruik-bouwdroger", label: "Gids: wat kost een bouwdroger aan stroom?" },
@@ -318,7 +320,7 @@ const fr: typeof nl = {
     return [
       {
         question: "Combien coûte la location d'un déshumidificateur de chantier par jour ?",
-        answer: `Chez Vernast, louer un déshumidificateur de chantier coûte entre ${f.prijs(eerste.perDay)} et ${f.prijs(laatste.perDay)} par jour, ${btw}. Le prix dépend de la capacité : ${le(eerste.short)} évacue ${eerste.litersPerDay} litres d'humidité par 24 heures, ${le(laatste.short)} jusqu'à ${laatste.litersPerDay} litres. Ce sont les prix de location des appareils seuls. Avec un pack de séchage calculé, la livraison, l'installation, les mesures d'humidité et la reprise sont également comprises.`,
+        answer: `Chez Vernast, louer un déshumidificateur de chantier coûte entre ${f.prijs(eerste.perDay)} et ${f.prijs(laatste.perDay)} par jour, ${btw}. Le prix dépend de la capacité : ${le(eerste.short)} évacue ${eerste.litersPerDay} litres d'humidité par 24 heures, ${le(laatste.short)} jusqu'à ${laatste.litersPerDay} litres. Ce sont les prix de location des appareils seuls. Un pack calculé comprend l’installation et les mesures d’humidité. Les frais de transport dépendent du code postal.`,
       },
       {
         question: "Dois-je payer une caution ?",
@@ -328,7 +330,7 @@ const fr: typeof nl = {
       {
         question: "La livraison et la reprise sont-elles comprises ?",
         answer:
-          "La livraison et la reprise sont gratuites à partir d'une période de location de quatre semaines. Pour des périodes plus courtes, nous facturons des frais de livraison ; si vous venez chercher l'appareil dans notre entrepôt d'Aartselaar, vous bénéficiez de 25 € de réduction sur le prix de location.",
+          `Les packs comprennent la livraison standard et la reprise jusqu’à ${GRATIS_TOT_KM} km d’Aartselaar. Au-delà, le supplément dépend du code postal. Pour un appareil seul, le transport est facturé séparément. Vous pouvez aussi le retirer à Aartselaar.`,
       },
       {
         question: "Les prix sont-ils TVA comprise ?",
@@ -340,7 +342,7 @@ const fr: typeof nl = {
         question: "Combien coûte la location d'un déshumidificateur de chantier par semaine ?",
         answer: `Par semaine, un déshumidificateur de chantier coûte chez Vernast ${f.drogers
           .map((t) => `${f.weekprijs(t)} pour ${le(t.short)}`)
-          .join(", ")}, ${btw}. Plus vous louez longtemps, plus le tarif journalier baisse : ${le(f.midden.short)} coûte ${f.prijs(f.midden.perDay)} par jour pour une semaine et ${f.prijs(f.midden.perDayLong)} par jour à partir de quatre semaines. Vous calculez un pack de séchage complet avec ventilateur dans le calculateur.`,
+          .join(", ")}, ${btw}. Pour un pack avec installation et mesures d’humidité, utilisez le calculateur.`,
       },
       {
         question: "Combien d'électricité consomme un déshumidificateur de chantier ?",
@@ -350,7 +352,9 @@ const fr: typeof nl = {
       },
       {
         question: "Est-ce moins cher si je loue plus longtemps ?",
-        answer: `Oui. Le tarif journalier baisse chaque semaine supplémentaire : ${le(f.midden.short)} coûte ${f.prijs(f.midden.perDay)} par jour pour une semaine et ${f.prijs(f.midden.perDayLong)} par jour pour quatre semaines. S'y ajoute la livraison : à partir de quatre semaines, la livraison et la reprise sont gratuites.`,
+        answer: f.midden.perDay === f.midden.perDayLong
+          ? `Pour ${le(f.midden.short)}, le tarif journalier reste de ${f.prijs(f.midden.perDay)} ${btw} pour une ou quatre semaines. La durée minimale est d’une semaine.`
+          : `${Le(f.midden.short)} coûte ${f.prijs(f.midden.perDay)} par jour pour une semaine et ${f.prijs(f.midden.perDayLong)} par jour pour quatre semaines, ${btw}.`,
       },
       {
         question: "Puis-je prolonger si le chantier prend du retard ?",
@@ -366,9 +370,9 @@ const fr: typeof nl = {
   },
 
   heroKick: "Tarifs",
-  heroH1: "Louer un déshumidificateur de chantier : des prix avec garantie de séchage.",
-  heroP:
-    "Consultez le prix de location par jour ou par semaine, ou calculez un pack de séchage complet pour votre chantier. Pas de caution ni de frais cachés. Vous choisissez un pack que nous calculons, livrons et installons ? Notre garantie de séchage à 100 % est alors comprise.",
+  heroH1: "Combien coûte la location d’un déshumidificateur de chantier ?",
+  heroP: (naam, week, dag, incl) =>
+    `La location du modèle ${naam} coûte ${week} pour une semaine avec retrait à Aartselaar, soit ${dag} par jour ${incl ? "TVAC" : "HTVA"}. La livraison est facturée séparément. La garantie de séchage s’applique aux packs calculés avec installation.`,
   berekenPrijs: "Calculez votre prix",
   heroAlt: "Louer sans souci chez Vernast : un seul prix, pas de caution",
   heroBadge: "Garantie de séchage 100 %",
@@ -387,7 +391,7 @@ const fr: typeof nl = {
     <ul>
       <li><CheckIcon size={14} strokeWidth={3} /> <span><b>Garantie de séchage 100 % :</b> pas sec dans la période calculée ? Vous continuez à louer gratuitement.*</span></li>
       <li><CheckIcon size={14} strokeWidth={3} /> Mesure d'humidité au début et à la fin, noir sur blanc</li>
-      <li><CheckIcon size={14} strokeWidth={3} /> Livraison, installation et reprise comprises</li>
+      <li><CheckIcon size={14} strokeWidth={3} /> Installation comprise, transport selon le code postal</li>
       <li><CheckIcon size={14} strokeWidth={3} /> Appareil défectueux remplacé sous 24 heures</li>
       <li><CheckIcon size={14} strokeWidth={3} /> {pct} % de réduction en cas de paiement intégral en ligne</li>
     </ul>
@@ -400,7 +404,7 @@ const fr: typeof nl = {
   losLijst: (
     <ul>
       <li><CheckIcon size={14} strokeWidth={3} /> Un prix journalier fixe, pas de caution</li>
-      <li><CheckIcon size={14} strokeWidth={3} /> Réduction à l'enlèvement dans notre entrepôt d'Aartselaar</li>
+      <li><CheckIcon size={14} strokeWidth={3} /> Aucun frais de transport pour un retrait à Aartselaar</li>
       <li><CheckIcon size={14} strokeWidth={3} /> Peut aussi s'ajouter à un pack</li>
       <li className="niet"><XIcon size={14} /> Pas de garantie de séchage : nous ne plaçons ni ne mesurons</li>
       <li className="niet"><XIcon size={14} /> Vous vérifiez vous-même si c'est sec</li>
@@ -421,18 +425,17 @@ const fr: typeof nl = {
 
   opbouwKick: "Composition du prix",
   opbouwH2: "Voici comment votre montant est établi.",
-  opbouwLede:
-    "Quatre éléments déterminent ce que vous payez : ce que vous louez, pour combien de temps, comment vous payez, et quelles options vous cochez vous-même. Tous les montants ci-dessous proviennent de la même liste de prix que celle utilisée par le paiement en ligne.",
+  opbouwLede: "Le prix dépend des appareils, de la durée, du transport, du mode de paiement et des options. Les tarifs sont ceux de la réservation.",
   pakketprijsH3: "Pack de séchage : un prix fixe par situation",
   pakketprijsP:
     "Un pack combine déshumidificateur, ventilateur et éventuellement chauffages pour une surface, un type de travaux et une épaisseur donnés. Le prix est le prix journalier du pack multiplié par les jours de la période de location, et cette période découle de l'épaisseur de la chape ou du plafonnage.",
   inbegrepenZin: (lijst: string) => ` Compris : ${lijst}.`,
-  losprijsH3: "Appareils seuls : au tarif hebdomadaire, dégressif",
+  losprijsH3: "Prix de location d’un appareil seul",
   losprijsP: (naam: string, dag: string, tweeWeken: string) =>
-    `Chaque appareil a un prix hebdomadaire, et ce prix est plus bas par jour à mesure que la location s'allonge. Un ${naam} coûte ${dag} par jour la première semaine et ${tweeWeken} pour deux semaines. Les jours isolés après une semaine entière sont comptés au tarif de la semaine suivante, et jamais plus que cette semaine entière.`,
+    `Vous louez un appareil pour une semaine au minimum. Pour ${le(naam)}, comptez ${dag} par jour pour une semaine et ${tweeWeken} au total pour deux semaines.`,
   onlineH3: (pct: number) => `${pct} % de réduction en cas de paiement en ligne`,
   onlineP: (pct: number, voorschot: string) =>
-    `Si vous payez la location complète en ligne lors de la réservation, vous bénéficiez de ${pct} % de réduction sur le montant total. Vous pouvez aussi ne payer qu'une confirmation de commande fixe de ${voorschot} TVAC et régler le solde à l'installation ou à l'enlèvement.`,
+    `Si vous payez la location complète en ligne lors de la réservation, vous bénéficiez de ${pct} % de réduction sur la location, hors transport. Vous pouvez aussi ne payer qu'une confirmation de commande fixe de ${voorschot} TVAC et régler le solde à l'installation ou à l'enlèvement.`,
   optiesH3: "Options que vous choisissez vous-même",
   dekking: (naam: string, prijs: string) => `Couverture « ${naam} » : ${prijs}`,
   pomp: (lp: Lp, prijs: string): ReactNode => (
@@ -462,7 +465,7 @@ const fr: typeof nl = {
   losKick: "Appareils seuls",
   losTabelH2: "Combien coûte un déshumidificateur de chantier par jour et par semaine ?",
   losTabelLede:
-    "Plus la location est longue, plus le prix par jour est bas. Les montants hebdomadaires ci-dessous sont ceux que le checkout facture : rien ne s'y ajoute au moment de payer.",
+    "Comparez le prix journalier et le total pour une, deux ou quatre semaines avec retrait. Les frais de livraison sont facturés séparément.",
   losCaption: (incl: boolean) =>
     `Prix de location par déshumidificateur et par période de location, ${incl ? "TVA comprise" : "hors TVA"}`,
   thDroger: "Déshumidificateur",
@@ -470,7 +473,7 @@ const fr: typeof nl = {
   weken: (w: number) => `${w} ${w === 1 ? "semaine" : "semaines"}`,
   drogerSub: (liter: number, m3: number) => `${liter} L/jour · jusqu'à ${m3} m³`,
   losNote: (incl: boolean, pct: number) =>
-    `Prix ${incl ? "TVAC" : "HTVA"}, ${pct} % de TVA d'application. La livraison et la reprise sont gratuites à partir d'une période de location de quatre semaines.`,
+    `Prix ${incl ? "TVAC" : "HTVA"}, ${pct} % de TVA d'application. Ces tarifs sont valables pour un retrait à Aartselaar. Le transport est facturé séparément.`,
   extraKick: "Ventilateur et chauffage",
   extraH3: "Sécher plus vite, en location séparée.",
   extraLede:
@@ -483,8 +486,7 @@ const fr: typeof nl = {
     "Le prix du pack comprend l'accompagnement complet du début à la fin. Ces services ne figurent pas comme options séparées au paiement et n'apparaissent pas à l'improviste sur la facture.",
   inbegrepenLijst: [
     "Garantie de séchage 100 % sur les packs calculés",
-    "Livraison à domicile par un technicien",
-    "Reprise après utilisation",
+    "Installation par un technicien",
     "Rallonge gratuite de 10 m, 2,5 mm²",
     "Explications lors de l'installation",
     "Mesure d'humidité au début et à la fin",
@@ -514,7 +516,7 @@ const fr: typeof nl = {
 
   faqTitel: "Questions fréquentes sur le prix.",
   slotKick: "Prêt à réserver",
-  slotH3: "Pas de caution, pas de frais cachés, livraison sous 24 heures.",
+  slotH3: "Calculez le prix et choisissez une date de livraison.",
   slotP: (pct: number) =>
     `Le calculateur vous donne en quelques clics le prix complet pour votre surface, garantie de séchage comprise sur un pack calculé. Vous bénéficiez de ${pct} % de réduction si vous payez directement en ligne.`,
   slotAlt: "Technicien Vernast avec le terminal de paiement",
@@ -581,7 +583,7 @@ const en: typeof nl = {
     return [
       {
         question: "How much does it cost to hire a construction dehumidifier per day?",
-        answer: `Hiring a construction dehumidifier from Vernast costs between ${f.prijs(eerste.perDay)} and ${f.prijs(laatste.perDay)} per day, ${btw}. The price depends on the capacity: the ${eerste.short} removes ${eerste.litersPerDay} litres of moisture per 24 hours, the ${laatste.short} up to ${laatste.litersPerDay} litres. These are the hire prices for individual machines. With a calculated drying package, delivery, installation, moisture readings and collection are also included.`,
+        answer: `Hiring a construction dehumidifier from Vernast costs between ${f.prijs(eerste.perDay)} and ${f.prijs(laatste.perDay)} per day, ${btw}. The price depends on the capacity: the ${eerste.short} removes ${eerste.litersPerDay} litres of moisture per 24 hours, the ${laatste.short} up to ${laatste.litersPerDay} litres. These are the hire prices for individual machines. A calculated drying package includes installation and moisture readings. Transport fees depend on the site postcode.`,
       },
       {
         question: "Do I have to pay a deposit?",
@@ -591,7 +593,7 @@ const en: typeof nl = {
       {
         question: "Are delivery and collection included?",
         answer:
-          "Delivery and collection are free from a hire period of four weeks. For shorter periods we charge a delivery fee; if you collect from our warehouse in Aartselaar yourself, you get €25 off the hire price.",
+          `Packages include standard delivery and collection up to ${GRATIS_TOT_KM} km from Aartselaar. Further away, the surcharge depends on the site postcode. For individual units, pay for transport separately or collect in Aartselaar.`,
       },
       {
         question: "Do the prices include VAT?",
@@ -603,7 +605,7 @@ const en: typeof nl = {
         question: "How much does it cost to hire a construction dehumidifier per week?",
         answer: `Per week, a construction dehumidifier from Vernast costs ${f.drogers
           .map((t) => `${f.weekprijs(t)} for the ${t.short}`)
-          .join(", ")}, ${btw}. The longer you hire, the lower the daily rate: the ${f.midden.short} costs ${f.prijs(f.midden.perDay)} per day for one week and ${f.prijs(f.midden.perDayLong)} per day from four weeks. You can work out a complete drying package with a fan in the Calculator.`,
+          .join(", ")}, ${btw}. Use the calculator for a package with installation and moisture readings.`,
       },
       {
         question: "How much electricity does a construction dehumidifier use?",
@@ -613,7 +615,9 @@ const en: typeof nl = {
       },
       {
         question: "Does it get cheaper if I hire for longer?",
-        answer: `Yes. The daily rate drops with every extra week: the ${f.midden.short} costs ${f.prijs(f.midden.perDay)} per day for one week and ${f.prijs(f.midden.perDayLong)} per day for four weeks. On top of that comes the delivery: from four weeks, delivery and collection are free.`,
+        answer: f.midden.perDay === f.midden.perDayLong
+          ? `The ${f.midden.short} costs ${f.prijs(f.midden.perDay)} per day ${btw} for both one and four weeks. The minimum hire period is one week.`
+          : `The ${f.midden.short} costs ${f.prijs(f.midden.perDay)} per day for one week and ${f.prijs(f.midden.perDayLong)} per day for four weeks, ${btw}.`,
       },
       {
         question: "Can I extend if the work runs over?",
@@ -629,9 +633,9 @@ const en: typeof nl = {
   },
 
   heroKick: "Rates",
-  heroH1: "Construction dehumidifier hire: prices with a drying guarantee.",
-  heroP:
-    "See the hire price per day or per week, or calculate a complete drying package for your site. No deposit and no hidden costs. Choose a package that we calculate, deliver and install, and our 100 % drying guarantee is included.",
+  heroH1: "How much does it cost to hire a construction dehumidifier?",
+  heroP: (naam, week, dag, incl) =>
+    `Hire the ${naam} for ${week} for one week with collection in Aartselaar. That works out at ${dag} per day ${incl ? "incl." : "excl."} VAT. Delivery costs extra. The drying guarantee applies to packages we calculate and install.`,
   berekenPrijs: "Calculate your price",
   heroAlt: "Worry-free hire with Vernast: one price, no deposit",
   heroBadge: "100 % drying guarantee",
@@ -650,7 +654,7 @@ const en: typeof nl = {
     <ul>
       <li><CheckIcon size={14} strokeWidth={3} /> <span><b>100 % drying guarantee:</b> not dry within the calculated period? You continue hiring free of charge.*</span></li>
       <li><CheckIcon size={14} strokeWidth={3} /> Moisture reading at the start and at handover, in black and white</li>
-      <li><CheckIcon size={14} strokeWidth={3} /> Delivery, installation and collection included</li>
+      <li><CheckIcon size={14} strokeWidth={3} /> Installation included, transport based on postcode</li>
       <li><CheckIcon size={14} strokeWidth={3} /> Faulty machine replaced within 24 hours</li>
       <li><CheckIcon size={14} strokeWidth={3} /> {pct} % discount when you pay in full online</li>
     </ul>
@@ -663,7 +667,7 @@ const en: typeof nl = {
   losLijst: (
     <ul>
       <li><CheckIcon size={14} strokeWidth={3} /> One fixed daily rate, no deposit</li>
-      <li><CheckIcon size={14} strokeWidth={3} /> Collection discount at our warehouse in Aartselaar</li>
+      <li><CheckIcon size={14} strokeWidth={3} /> No transport fees for collection in Aartselaar</li>
       <li><CheckIcon size={14} strokeWidth={3} /> Can also be added alongside a package</li>
       <li className="niet"><XIcon size={14} /> No drying guarantee: we do not install or measure</li>
       <li className="niet"><XIcon size={14} /> You check yourself whether it is dry</li>
@@ -683,18 +687,17 @@ const en: typeof nl = {
 
   opbouwKick: "How the price is built up",
   opbouwH2: "This is how your amount is arrived at.",
-  opbouwLede:
-    "Four things determine what you pay: what you hire, for how long, how you pay, and which options you tick yourself. All the amounts below come from the same price list the checkout calculates with.",
+  opbouwLede: "Your price depends on the equipment, hire period, transport, payment method and extras. The rates below match those used when you book.",
   pakketprijsH3: "Drying package: a fixed price per situation",
   pakketprijsP:
     "A package combines a dehumidifier, a fan and, if needed, heaters for a given floor area, type of work and thickness. The price is the package's daily rate times the days of the hire period, and that period follows from the thickness of the screed or plaster.",
   inbegrepenZin: (lijst: string) => ` Included: ${lijst}.`,
-  losprijsH3: "Individual machines: by the week, cheaper the longer you hire",
+  losprijsH3: "Cost of hiring a single machine",
   losprijsP: (naam: string, dag: string, tweeWeken: string) =>
-    `Every machine has a weekly price, and per day it is lower the longer you hire. A ${naam} costs ${dag} per day in the first week and ${tweeWeken} for two weeks. Single days after a full week count at the following week's rate, and never more than that full week.`,
+    `The minimum hire period is one week. The ${naam} costs ${dag} a day for a one-week hire. Two weeks cost ${tweeWeken} in total.`,
   onlineH3: (pct: number) => `${pct} % discount for paying online`,
   onlineP: (pct: number, voorschot: string) =>
-    `If you pay the full hire online when you book, you get ${pct} % off the whole amount. You can also pay just a fixed order confirmation of ${voorschot} incl. VAT and settle the balance at installation or collection.`,
+    `If you pay the full hire online when you book, you get ${pct} % off the hire charge, excluding transport. You can also pay just a fixed order confirmation of ${voorschot} incl. VAT and settle the balance at installation or collection.`,
   optiesH3: "Options you choose yourself",
   dekking: (naam: string, prijs: string) => `${naam} cover: ${prijs}`,
   pomp: (lp: Lp, prijs: string): ReactNode => (
@@ -724,7 +727,7 @@ const en: typeof nl = {
   losKick: "Individual machines",
   losTabelH2: "How much does a construction dehumidifier cost per day and per week?",
   losTabelLede:
-    "The longer you hire, the lower the price per day. The weekly amounts below are what the checkout charges: nothing is added when you pay.",
+    "Compare the daily rate and the total cost per machine for one, two or four weeks when you collect. Delivery costs extra.",
   losCaption: (incl: boolean) =>
     `Hire prices per construction dehumidifier and per hire period, ${incl ? "including" : "excluding"} VAT`,
   thDroger: "Dehumidifier",
@@ -732,7 +735,7 @@ const en: typeof nl = {
   weken: (w: number) => `${w} ${w === 1 ? "week" : "weeks"}`,
   drogerSub: (liter: number, m3: number) => `${liter} L/day · up to ${m3} m³`,
   losNote: (incl: boolean, pct: number) =>
-    `Prices ${incl ? "incl." : "excl."} VAT, ${pct} % VAT applies. Delivery and collection are free from a hire period of four weeks.`,
+    `Prices ${incl ? "incl." : "excl."} VAT, ${pct} % VAT applies. These rates apply when you collect in Aartselaar. Transport costs extra.`,
   extraKick: "Fan and heater",
   extraH3: "Dry faster, hired separately.",
   extraLede:
@@ -745,8 +748,7 @@ const en: typeof nl = {
     "The package price covers full support from start to handover. These services are not listed as separate options at checkout and do not turn up unexpectedly on the invoice.",
   inbegrepenLijst: [
     "100 % drying guarantee on calculated drying packages",
-    "Delivery to your door by a technician",
-    "Collection after use",
+    "Installation by a technician",
     "Free 10 m extension lead, 2.5 mm²",
     "Explanation during installation",
     "Moisture reading at the start and at handover",
@@ -776,7 +778,7 @@ const en: typeof nl = {
 
   faqTitel: "Frequently asked questions about the price.",
   slotKick: "Ready to book",
-  slotH3: "No deposit, no hidden costs, delivery within 24 hours.",
+  slotH3: "Calculate your price and choose a delivery date.",
   slotP: (pct: number) =>
     `The Calculator gives you the full price for your floor area in a few clicks, including the drying guarantee on a calculated package. You get ${pct} % off if you pay online straight away.`,
   slotAlt: "Vernast technician with the payment terminal",

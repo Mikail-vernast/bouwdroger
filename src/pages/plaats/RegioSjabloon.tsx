@@ -1,5 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 import { Link } from "react-router-dom";
+import steden from "@/data/steden.json";
 import PageMeta from "@/components/PageMeta";
 import V3Header from "@/components/home-v3/V3Header";
 import V3Footer from "@/components/home-v3/V3Footer";
@@ -41,14 +42,14 @@ import type { Regio } from "@/data/regios";
 import { productImageAlt, PRODUCTS, toestelPad } from "@/data/verhuur";
 import { prijsPerDag } from "@/lib/afhalen";
 import { productInTaal } from "@/data/verhuur.fr";
-import { euroInt } from "@/lib/verhuur";
 import { toestelLabelIn } from "@/data/navigation";
 import { eersteReviews } from "@/data/reviews";
 import { getRealisatie, type Realisatie } from "@/data/realisaties";
 import { realisatieSlugsIn } from "@/data/realisatie-regio";
+import { Transportkosten } from "./Transportkosten";
 import { regioLevering } from "@/lib/levering";
 import { vertaalPad } from "@/i18n/paden";
-import { formatEuro, kies, useLokaalPad, useTaal, type Copy } from "@/i18n/useTaal";
+import { useToonBedrag, kies, useLokaalPad, useTaal, type Copy } from "@/i18n/useTaal";
 import { GEDEELD } from "./plaats.copy";
 import "@/styles/v3-content.css";
 
@@ -138,10 +139,10 @@ const COPY = {
       <>
         <b>U hoeft zelf geen toestellen te combineren.</b> Wij berekenen uw droogpakket op basis
         van de oppervlakte, het materiaal en de laagdikte. U ziet <b>vooraf de pakketprijs</b>,
-        inclusief levering in {naam}, installatie, voor- en nameting en ophaling.
+        met de transportkosten voor uw werf in {naam}.
       </>
     ),
-    prijsBeeldAlt: (waar: string) => `Bouwdroger huren in ${waar}: één prijs vooraf, levering en ophaling inbegrepen, geen waarborg`,
+    prijsBeeldAlt: (waar: string) => `Bouwdroger huren in ${waar}: plaatsing op de werf en vochtmeting`,
     kaartAlt: (naam: string) => `Werkgebied van Vernast, met ${naam} aangeduid`,
     heroFactsAria: "Inbegrepen bij uw droogpakket",
     badgeAfspraak: "Levering op afspraak",
@@ -210,11 +211,10 @@ const COPY = {
       <>
         <b>Vous n'avez pas à combiner vous-même les appareils.</b> Nous calculons votre pack de
         séchage selon la surface, le matériau et l'épaisseur de la couche. Vous voyez{" "}
-        <b>le prix du pack à l'avance</b>, livraison {dans}, installation, mesures avant et après
-        et reprise comprises.
+        <b>le prix du pack à l'avance</b>, avec les frais de transport pour votre chantier {dans}.
       </>
     ),
-    prijsBeeldAlt: (waar: string) => `Location de déshumidificateur en ${waar} : un prix connu à l'avance, livraison et reprise comprises, sans caution`,
+    prijsBeeldAlt: (waar: string) => `Location de déshumidificateur en ${waar} : installation et mesure d’humidité`,
     kaartAlt: (naam: string) => `Zone d'activité de Vernast, avec ${naam} mis en évidence`,
     heroFactsAria: "Compris dans votre pack de séchage",
     badgeAfspraak: "Livraison sur rendez-vous",
@@ -282,11 +282,10 @@ const COPY = {
       <>
         <b>You don't need to combine units yourself.</b> We calculate your drying package based on
         the floor area, the material and the layer thickness. You see{" "}
-        <b>the package price in advance</b>, including delivery {waar}, installation, readings
-        before and after, and collection.
+        <b>the package price in advance</b>, with transport fees for your site {waar}.
       </>
     ),
-    prijsBeeldAlt: (waar: string) => `Dehumidifier hire in ${waar}: one price up front, delivery and collection included, no deposit`,
+    prijsBeeldAlt: (waar: string) => `Dehumidifier hire in ${waar}: installation and moisture readings`,
     kaartAlt: (naam: string) => `Vernast's service area, with ${naam} highlighted`,
     heroFactsAria: "Included in your drying package",
     badgeAfspraak: "Delivery by appointment",
@@ -357,6 +356,7 @@ const RegioSjabloon = ({ regio, dans }: Props) => {
   /* In het Frans en het Engels alleen de provincies met een pagina in die taal. */
   const andere = REGIO_ROUTES.filter((r) => r.slug !== regio.slug && !!padIn(r.path));
   const gemeenten = gemeentenInRegio(regio.slug).filter((x) => !!padIn(x.path));
+  const stedenInRegio = nl ? gemeenten.filter((x) => steden.includes(x.slug)) : [];
   const streken = STREKEN_PER_REGIO[regio.slug] ?? [];
   /*
     De droogtermijnen komen uit de pakketcatalogus (`src/lib/droogtijden.ts`),
@@ -375,7 +375,9 @@ const RegioSjabloon = ({ regio, dans }: Props) => {
   /* `prijsPerDag` en niet `p.day`: de portaaldagprijs is het tarief bij vier
      weken, dus als vanafprijs steeg hij bij het boeken van één week. */
   const goedkoopst = Math.min(...drogers.map(([sleutel, p]) => prijsPerDag(sleutel) ?? p.day));
-  const goedkoopsteDag = nl ? euroInt(goedkoopst) : formatEuro(goedkoopst, taal, 0);
+  const toon = useToonBedrag();
+  const dag = toon(goedkoopst);
+  const goedkoopsteDag = dag.tekst + " " + dag.label;
   /*
     De werffoto van deze provincie hangt aan "Wat we hier drogen". Op
     West-Vlaanderen draagt de prijssectie ze; elders staat daar de
@@ -704,6 +706,8 @@ const RegioSjabloon = ({ regio, dans }: Props) => {
                 <ul className="strk-lijst">
                   {streek.gemeenten.map((naam) => {
                     const eigen = gemeenteVanPlaats(naam);
+                    // De stad zelf staat al bij de prijs. Deelgemeenten behouden hun eigen label.
+                    if (eigen && eigen.name === naam && stedenInRegio.includes(eigen)) return null;
                     const doel = eigen ? padIn(eigen.path) : null;
                     const label = plaatsIn(naam, taal);
                     return (
@@ -760,7 +764,7 @@ const RegioSjabloon = ({ regio, dans }: Props) => {
           {gemeenten.length > 0 && streken.length === 0 && (
             <nav className="rg-links" aria-label={t.perGemeenteAria(regio.name)}>
               <span>{t.perGemeente}</span>
-              {gemeenten.map((x) => (
+              {gemeenten.filter((x) => !stedenInRegio.includes(x)).map((x) => (
                 <Link key={x.slug} to={padIn(x.path)!}>
                   {gemeenteNaamIn(x, taal)}
                 </Link>
@@ -847,6 +851,14 @@ const RegioSjabloon = ({ regio, dans }: Props) => {
             <h2 className="sec">{t.prijsH2(nl ? regio.name : waar)}</h2>
             <p className="lede">{t.prijsLede1(regio.towns.slice(0, 4).join(", "), CONTACT.city)}</p>
             <p className="lede">{g.prijs.lede2}</p>
+            {stedenInRegio.length > 0 && (
+              <nav className="rg-links" aria-label="Huurprijzen per stad">
+                <span>Prijs en levering in</span>
+                {stedenInRegio.map((stad) => (
+                  <Link key={stad.slug} to={stad.path}>{stad.name}</Link>
+                ))}
+              </nav>
+            )}
             {/* De bedragen komen uit `PRODUCTS` (het portaal), niet uit deze JSX. */}
             <dl className="feiten">
               {g.prijs.feiten.map(({ dt, dd }) => (
@@ -867,28 +879,34 @@ const RegioSjabloon = ({ regio, dans }: Props) => {
               </Link>
             </div>
           </div>
-          <Reveal from="up" className="split-vis">
-            <img
-              className={prijsBeeld.uitsnede ? "cut vervaagd" : undefined}
-              src={prijsBeeld.src}
-              alt={prijsBeeld.alt}
-              width={800}
-              height={600}
-              loading="lazy"
-              decoding="async"
-              style={prijsBeeld.uitsnede ? { width: "min(84%,380px)" } : undefined}
-            />
-            {/* Linksonder: sinds het beeld links staat, lag "rechts" over de man. */}
-            <div className="fbadge" style={{ bottom: "-16px", left: "0" }}>
-              <span className="ic">
-                <CheckIcon size={15} strokeWidth={3} />
-              </span>
-              <div>
-                {g.prijs.badge}
-                <small>{g.prijs.badgeKlein}</small>
+          {regio.slug === "oost-vlaanderen" ? (
+            <Transportkosten routes={["gent", "aalst", "sint-niklaas", "dendermonde", "lokeren"].flatMap(
+              (slug) => gemeenten.filter((g) => g.slug === slug)
+            )} />
+          ) : (
+            <Reveal from="up" className="split-vis">
+              <img
+                className={prijsBeeld.uitsnede ? "cut vervaagd" : undefined}
+                src={prijsBeeld.src}
+                alt={prijsBeeld.alt}
+                width={800}
+                height={600}
+                loading="lazy"
+                decoding="async"
+                style={prijsBeeld.uitsnede ? { width: "min(84%,380px)" } : undefined}
+              />
+              {/* Linksonder: sinds het beeld links staat, lag "rechts" over de man. */}
+              <div className="fbadge" style={{ bottom: "-16px", left: "0" }}>
+                <span className="ic">
+                  <CheckIcon size={15} strokeWidth={3} />
+                </span>
+                <div>
+                  {g.prijs.badge}
+                  <small>{g.prijs.badgeKlein}</small>
+                </div>
               </div>
-            </div>
-          </Reveal>
+            </Reveal>
+          )}
         </div>
       </section>
     </>

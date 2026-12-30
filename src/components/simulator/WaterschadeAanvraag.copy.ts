@@ -64,6 +64,7 @@ export interface Antwoorden {
 
 export interface WaterschadeCopy {
   s0Kop: string;
+  s0Uitleg: string;
   oorzaken: Record<Keuze["oorzaak"], string>;
   oorzaakSub: Record<Keuze["oorzaak"], string>;
   waterStaatVraag: string;
@@ -187,6 +188,7 @@ export interface WaterschadeCopy {
 export const COPY: Copy<WaterschadeCopy> = {
   nl: {
     s0Kop: "Wat is er gebeurd?",
+    s0Uitleg: "Kies de oorzaak van de waterschade. Daarna duidt u aan welke kamers, muren en vloeren nat zijn.",
     oorzaken: { lek: "Lek of leiding", overstroming: "Overstroming", dak: "Dak of regen", bluswater: "Bluswater", anders: "Iets anders" },
     oorzaakSub: { lek: "Badkamer, buis, boiler", overstroming: "Kelder of grondwater", dak: "Via dak of gevel", bluswater: "Na een brand", anders: "Vertel het ons straks" },
     waterStaatVraag: "Staat er nog water?",
@@ -292,6 +294,7 @@ export const COPY: Copy<WaterschadeCopy> = {
   },
   fr: {
     s0Kop: "Que s'est-il passé ?",
+    s0Uitleg: "Choisissez la cause du dégât des eaux, puis indiquez les pièces, murs et sols touchés.",
     oorzaken: { lek: "Fuite ou conduite", overstroming: "Inondation", dak: "Toit ou pluie", bluswater: "Eau d'extinction", anders: "Autre chose" },
     oorzaakSub: { lek: "Salle de bain, tuyau, boiler", overstroming: "Cave ou nappe phréatique", dak: "Par le toit ou la façade", bluswater: "Après un incendie", anders: "Expliquez-le-nous ensuite" },
     waterStaatVraag: "Y a-t-il encore de l'eau ?",
@@ -397,6 +400,7 @@ export const COPY: Copy<WaterschadeCopy> = {
   },
   en: {
     s0Kop: "What happened?",
+    s0Uitleg: "Select the cause of the water damage. Next, tell us which rooms, walls and floors are wet.",
     oorzaken: { lek: "Leak or pipe", overstroming: "Flooding", dak: "Roof or rain", bluswater: "Firefighting water", anders: "Something else" },
     oorzaakSub: { lek: "Bathroom, pipe, boiler", overstroming: "Basement or groundwater", dak: "Through roof or wall", bluswater: "After a fire", anders: "Tell us later on" },
     waterStaatVraag: "Is there still standing water?",

@@ -8,6 +8,7 @@ import { AfhaalHero } from "@/components/afhalen/delen";
 import { AFHAAL, BETAAL_KEY, euro } from "@/components/afhalen/afhaal";
 import { SEO } from "@/data/seo";
 import { useAfhaalWagen } from "@/hooks/useAfhaalWagen";
+import { EVENTS, meldConversie } from "@/lib/gtm";
 import "@/styles/v3-content.css";
 import "@/styles/afhaalshop.css";
 
@@ -44,6 +45,18 @@ const AfhaalBevestigingPage = () => {
         if (result.paid && result.reference) {
           setReference(result.reference);
           setBalanceDue(Number(result.order?.balance) || 0);
+          /*
+            De conversie voor Google Ads, met de referentie als transactie-ID:
+            deze pagina is een herlaadbare URL (`?session_id=`), en daarop
+            ontdubbelt Google. `wijze` scheidt een afhaling van een losse
+            levering, want in Ads zijn dat twee verschillende klanten.
+            De waarde is excl. btw, zoals overal. Zie `src/lib/gtm.ts`.
+          */
+          meldConversie(EVENTS.machinesBetaald, {
+            waarde: result.order?.totalExcl ?? null,
+            transactie_id: result.reference,
+            wijze: leveren ? "leveren" : "afhalen",
+          });
           // Betaald: de wagen is besteld, en de hold hoeft niet meer vrij.
           leeg();
           try {
@@ -64,7 +77,7 @@ const AfhaalBevestigingPage = () => {
     return () => {
       cancelled = true;
     };
-  }, [sessionId, leeg]);
+  }, [sessionId, leeg, leveren]);
 
   return (
     <div className="v3c as">

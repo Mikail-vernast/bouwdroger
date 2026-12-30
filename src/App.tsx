@@ -3,7 +3,7 @@ import Layout from "./Layout";
 import ErrorPage from "./pages/ErrorPage";
 import { REGIO_ROUTES } from "./data/regio-slugs";
 import { GEMEENTE_ROUTES } from "./data/gemeente-slugs";
-import { ACTIEVE_TALEN, type Taal } from "./i18n/taal";
+import { ACTIEVE_TALEN, taalUitPad, type Taal } from "./i18n/taal";
 import { MAPPEN, TOESTEL_MATEN, vertaalPad } from "./i18n/paden";
 
 /**
@@ -26,11 +26,8 @@ import { MAPPEN, TOESTEL_MATEN, vertaalPad } from "./i18n/paden";
  * Wat een Nederlandse route aan haar vertalingen meegeeft.
  *
  * `perTaal`: een eigen `lazy` per taal, in plaats van dezelfde component op
- * een vertaald pad. Nodig waar de tekst als data in een groot bestand staat
- * (de provincie- en gemeentepagina's): de Nederlandse pagina importeert
- * `gemeenten.ts`, en die megabytes Nederlands horen niet in de chunk van een
- * Franstalige. De Franse route laadt daarom een eigen pagina met alleen de
- * Franse tekst van haar provincie.
+ * een vertaald pad. De gemeentepagina's gebruiken in elke taal hetzelfde
+ * component en krijgen hun tekst uit de routeloader.
  */
 type LazyRoute = NonNullable<RouteRecord["lazy"]>;
 interface RouteHandle {
@@ -265,21 +262,15 @@ const NL_ROUTES: RouteRecord[] = [
         (gemeente): RouteRecord => ({
           path: gemeente.path.slice(1),
           lazy: async () => ({ Component: (await import("./pages/GemeentePage")).default }),
-          /* Idem: de Franse en Engelse pagina laden de teksten van hun eigen provincie. */
-          handle: {
-            perTaal: {
-              fr: async () => ({
-                Component: await (await import("./pages/GemeentePageFr")).laadGemeentePaginaFr(
-                  gemeente.slug,
-                ),
-              }),
-              en: async () => ({
-                Component: await (await import("./pages/GemeentePageEn")).laadGemeentePaginaEn(
-                  gemeente.slug,
-                ),
-              }),
-            },
-          } satisfies RouteHandle,
+          // vite-react-ssg voert deze loader uit bij de build en vervangt hem
+          // in de browser door de data van één URL. Ook bij navigatie tussen
+          // talen hoeft de browser dus geen volledige provincie te laden.
+          loader: async ({ request }) => {
+            // Laat Vite de bronteksten ook uit de modulepreloads weglaten.
+            if (import.meta.env.SSG_CLIENT) return null;
+            const { gemeenteData } = await import("./pages/plaats/gemeenteData");
+            return gemeenteData(gemeente, taalUitPad(new URL(request.url).pathname));
+          },
         })
       ),
 

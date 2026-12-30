@@ -339,3 +339,15 @@
     transform: none;
   }
 }
+
+/* --- Herstel na een deploy: de tussenstand terwijl de pagina herlaadt ---
+   Geen foutmelding en geen knoppen: binnen een fractie van een seconde staat
+   de echte pagina er. Alleen de papierkleur van de schil eromheen, zodat het
+   niet als een witte flits leest. Zie src/lib/versieSkew.ts. */
+.err-wacht {
+  margin: auto;
+  padding: 0 24px;
+  font-size: 15px;
+  color: var(--err-mid);
+  text-align: center;
+}

@@ -139,6 +139,7 @@ const PrijzenPage = () => {
   const lp = useLokaalPad();
   const { fmt, incl } = useBedrag();
   const drogers = DROGERS.map((d) => tariefInTaal(d, taal));
+  const voorbeeld = drogers[0];
   const midden = tariefInTaal(MIDDEN, taal);
   const faq = t.faq({
     drogers,
@@ -201,7 +202,7 @@ const PrijzenPage = () => {
           <div className="hero-copy">
             <span className="kick">{t.heroKick}</span>
             <h1>{t.heroH1}</h1>
-            <p>{t.heroP}</p>
+            <p>{t.heroP(voorbeeld.short, fmt(priceForWeeks(voorbeeld, 1)), fmt(voorbeeld.perDay), incl)}</p>
             <div className="hcta">
               <Link className="btn btn-white" to={lp("/verhuur/simulator")}>
                 {t.berekenPrijs}
@@ -218,7 +219,7 @@ const PrijzenPage = () => {
               alt={t.heroAlt}
               width={700}
               height={760}
-              loading="lazy"
+              loading="eager"
               decoding="async"
               style={{ width: "min(84%,380px)", position: "relative", zIndex: 2 }}
             />

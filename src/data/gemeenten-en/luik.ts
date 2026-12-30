@@ -603,7 +603,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     afhalen: {
       kop: "Collecting yourself: two hours' driving for one unit",
       alinea:
-        "Our collection point in Aartselaar is **about an hour** from Hannut, so there and back takes up half a morning. For a farmhouse or a whole home you are better off with delivery: **delivery and set-up are included in the package price**, and you do not have to lift heavy units.",
+        "Our collection point in Aartselaar is **about an hour** from Hannut, so there and back takes up half a morning. For a farmhouse or a whole home you are better off with delivery: **our technician sets up the equipment**, and you do not have to lift heavy units.",
     },
     buren: ["lijsem", "wasseiges", "braives", "geer"],
     faq: [
@@ -2305,7 +2305,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "How many units do I need for a farmhouse with three homes?",
-        a: "Allow one dehumidifier per home, with a heater in the parts that have no heating yet. The right number depends on the volume and on the thickness of the screed and plaster. In the Calculator you can see the package price in advance, with delivery and two readings included.",
+        a: "Allow one dehumidifier per home, with a heater in the parts that have no heating yet. The right number depends on the volume and on the thickness of the screed and plaster. In the Calculator you can see the package price in advance, with two readings and the transport fee.",
       },
     ],
     realisaties: [],
@@ -2623,7 +2623,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     afhalen: {
       kop: "Collecting in Aartselaar: just over an hour each way",
       alinea:
-        "Our collection point is just over an hour's drive from Huy, and you make that trip twice: when collecting and when returning. **Delivery is included in the price of a drying package**, and the technician also collects the units again afterwards.",
+        "Our collection point is just over an hour's drive from Huy, and you make that trip twice: when collecting and when returning. **The quote shows the transport fee**, and the technician also collects the units again afterwards.",
     },
     buren: ["amay", "wanze", "villers-le-bouillet", "marchin"],
     faq: [
@@ -2739,7 +2739,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     afhalen: {
       kop: "Collecting from Marchin costs you almost half a day",
       alinea:
-        "Aartselaar is about an hour and a half's drive from Marchin. There and back you sit **in the car for three hours** for one unit, and again when returning it. Delivery is included in the price of the drying package and saves you those trips.",
+        "Aartselaar is about an hour and a half's drive from Marchin. There and back you sit **in the car for three hours** for one unit, and again when returning it. Delivery saves you both journeys.",
     },
     buren: ["hoei", "modave"],
     faq: [

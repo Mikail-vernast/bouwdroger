@@ -10,7 +10,7 @@ export const REGIO: RegioFr = {
   h1: "Location de déshumidificateur en province de Namur",
   kicker: "Province de Namur · 38 communes · de la Hesbaye à la Semois",
   intro: [
-    "Vous cherchez un déshumidificateur de chantier à louer en province de Namur, pour une ferme en rénovation, une nouvelle chape ou une cave inondée lors d'une crue ? Vernast apporte les appareils jusque sur votre chantier, d'Éghezée à Couvin et de Gembloux à Vresse-sur-Semois. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Quant à la distance, nous préférons être francs : **Gembloux et Éghezée sont à environ une heure par l'E411**, la ville de Namur un peu plus, Dinant et Philippeville à une heure et demie ou davantage, et Couvin et Vresse-sur-Semois font partie de nos trajets les plus longs. Cette page couvre toute la province ; la ville de Namur elle-même, avec Jambes et les quartiers au bord de l'eau, a sa propre page.",
+    "Vous cherchez un déshumidificateur de chantier à louer en province de Namur, pour une ferme en rénovation, une nouvelle chape ou une cave inondée lors d'une crue ? Vernast apporte les appareils jusque sur votre chantier, d'Éghezée à Couvin et de Gembloux à Vresse-sur-Semois. **Les frais de transport dépendent du code postal du chantier.** Quant à la distance, nous préférons être francs : **Gembloux et Éghezée sont à environ une heure par l'E411**, la ville de Namur un peu plus, Dinant et Philippeville à une heure et demie ou davantage, et Couvin et Vresse-sur-Semois font partie de nos trajets les plus longs. Cette page couvre toute la province ; la ville de Namur elle-même, avec Jambes et les quartiers au bord de l'eau, a sa propre page.",
   ],
   bouw: {
     kop: "Pourquoi loue-t-on un déshumidificateur en province de Namur ?",
@@ -50,10 +50,10 @@ export const REGIO: RegioFr = {
     kop: "Livraison en province de Namur : par l'E411, à une heure convenue",
     alineas: [
       "Depuis Aartselaar, nous prenons le ring de Bruxelles puis l'E411 vers le sud-est. **Gembloux, Éghezée et Sombreffe sont à environ une heure, la ville de Namur à une heure et quart.** Pour la vallée de la Meuse vers Dinant et pour le sud autour de Philippeville et Florennes, comptez une heure et demie ou plus. Couvin, Viroinval, Gedinne et Vresse-sur-Semois sont à environ deux heures ou un peu plus, et là, nous fixons l'heure de livraison avec vous.",
-      `À son arrivée, le technicien mesure l'humidité des murs et du sol, place les appareils là où se trouve l'humidité et dirige l'évacuation vers un avaloir, un évier ou l'extérieur. **La montée par l'escalier est comprise** ; si l'escalier n'est pas encore posé, nous comptons ${LADDER_FR} par étage via l'échelle. Nous ne facturons pas les kilomètres : un chantier à Vresse-sur-Semois coûte le même pack de séchage qu'un chantier à Gembloux.`,
+      `À son arrivée, le technicien mesure l'humidité des murs et du sol, place les appareils là où se trouve l'humidité et dirige l'évacuation vers un avaloir, un évier ou l'extérieur. **La montée par l'escalier est comprise** ; si l'escalier n'est pas encore posé, nous comptons ${LADDER_FR} par étage via l'échelle. Les frais de transport dépendent du code postal du chantier.`,
     ],
     feiten: [
-      { label: "Livraison et installation", waarde: "Comprises dans le pack de séchage, sans frais kilométriques" },
+      { label: "Livraison et installation", waarde: "Transport selon le code postal" },
       { label: "Délai de livraison", waarde: "Sur rendez-vous, nous convenons ensemble du jour de livraison" },
       { label: "Trajet depuis notre entrepôt", waarde: "Environ une heure (Gembloux, Éghezée) à plus de deux heures (Vresse-sur-Semois)" },
       { label: "Étage via l'échelle", waarde: `${LADDER_FR} par étage, à signaler à l'avance` },
@@ -63,13 +63,13 @@ export const REGIO: RegioFr = {
   afhalen: {
     kop: "Enlèvement depuis la province de Namur : rarement une bonne idée",
     alineas: [
-      "Notre point d'enlèvement se trouve à Aartselaar, le long de l'A12, juste au sud d'Anvers. Depuis Gembloux, c'est une heure de route, depuis Dinant ou Ciney facilement le double, et ce trajet, vous le faites deux fois. **Avec un pack de séchage complet, vous n'y gagnez rien, car la livraison est déjà comprise dans le prix.** Si vous n'avez besoin que d'un déshumidificateur ou d'un ventilateur pour une longue période et que vous passez de toute façon près d'Anvers, réservez un créneau d'enlèvement fixe un jour ouvrable, entre 7 h 30 et 17 h.",
+      "Notre point d'enlèvement se trouve à Aartselaar, le long de l'A12, juste au sud d'Anvers. Depuis Gembloux, c'est une heure de route, depuis Dinant ou Ciney facilement le double, et ce trajet, vous le faites deux fois. **Les frais de transport dépendent du code postal du chantier.** Si vous n'avez besoin que d'un déshumidificateur ou d'un ventilateur pour une longue période et que vous passez de toute façon près d'Anvers, réservez un créneau d'enlèvement fixe un jour ouvrable, entre 7 h 30 et 17 h.",
     ],
     feiten: [
       { label: "Trajet jusqu'à notre point d'enlèvement", waarde: "Une heure (Gembloux) à plus de deux heures (le sud)" },
       { label: "Caution", waarde: "Aucune" },
       { label: "Transport", waarde: "Debout ; transporté couché, laisser reposer 24 heures" },
-      { label: "Vous préférez la livraison ?", waarde: "Le trajet est déjà compris dans chaque prix de pack" },
+      { label: "Vous préférez la livraison ?", waarde: "Transport selon le code postal" },
     ],
   },
   faq: [
@@ -79,7 +79,7 @@ export const REGIO: RegioFr = {
     },
     {
       q: "Venez-vous aussi jusqu'à Couvin ou Vresse-sur-Semois ?",
-      a: "Oui, même si, avec plus de deux heures de route depuis Aartselaar, c'est l'un de nos trajets les plus longs. C'est pourquoi nous convenons avec vous de l'heure de livraison, au lieu de vous donner une plage d'une demi-journée. Le prix reste le même : livraison, installation et reprise sont comprises dans le pack de séchage, sans supplément pour les kilomètres.",
+      a: "Oui, même si, avec plus de deux heures de route depuis Aartselaar, c'est l'un de nos trajets les plus longs. C'est pourquoi nous convenons avec vous de l'heure de livraison, au lieu de vous donner une plage d'une demi-journée. Les frais de transport dépendent du code postal du chantier.",
     },
     {
       q: "Je cherche Namur ou Dinant. Suis-je sur la bonne page ?",

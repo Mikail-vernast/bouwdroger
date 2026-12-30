@@ -44,10 +44,10 @@ export function StartBeeld({ label }: { label?: string }) {
     <div className="ds-iso ds-startbeeld" {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}>
       <div className="ds-startbeeld-waas" />
       <picture>
-        <source media="(max-width: 899px)" srcSet={START_BEELD.smal.avif} type="image/avif" />
-        <source media="(max-width: 899px)" srcSet={START_BEELD.smal.webp} type="image/webp" />
+        <source media="(max-width: 899px)" width={1000} height={1093} srcSet={START_BEELD.smal.avif} type="image/avif" />
+        <source media="(max-width: 899px)" width={1000} height={1093} srcSet={START_BEELD.smal.webp} type="image/webp" />
         <source srcSet={START_BEELD.breed.avif} type="image/avif" />
-        <img src={START_BEELD.breed.webp} alt="" fetchPriority="high" decoding="async" />
+        <img src={START_BEELD.breed.webp} width={1600} height={1439} alt="" fetchPriority="high" decoding="async" />
       </picture>
     </div>
   );

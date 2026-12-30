@@ -130,7 +130,7 @@ const WaaromBouwdrogingPage = () => {
             <h3>{t.schH3}</h3>
             <p>{t.schP}</p>
           </div>
-          <img className="mb-man" src="/vernast/man-schimmelpak.webp" alt={t.schAlt} style={{ width: "min(24%,240px)" }} />
+          <img className="mb-man" src="/vernast/man-schimmelpak.webp" width={1440} height={961} loading="lazy" alt={t.schAlt} style={{ width: "min(24%,240px)" }} />
         </div>
       </div>
     </section>
@@ -154,7 +154,7 @@ const WaaromBouwdrogingPage = () => {
             <h3>{t.papH3}</h3>
             <p>{t.papP}</p>
           </div>
-          <img className="mb-man" src="/vernast/man-klembord.webp" alt={t.papAlt} style={{ width: "min(24%,250px)" }} />
+          <img className="mb-man" src="/vernast/man-klembord.webp" width={1440} height={961} loading="lazy" alt={t.papAlt} style={{ width: "min(24%,250px)" }} />
         </div>
       </div>
     </section>
@@ -198,7 +198,7 @@ const WaaromBouwdrogingPage = () => {
             <p>{t.belP}</p>
             <Link className="btn btn-white mb-cta" to={lp("/verhuur/simulator")}>{t.belCta}<Arrow /></Link>
           </div>
-          <img className="mb-man" src="/vernast/man-zen-crop.webp" alt={t.belAlt} style={{ width: "min(26%,260px)" }} />
+          <img className="mb-man" src="/vernast/man-zen-crop.webp" width={1225} height={1440} alt={t.belAlt} style={{ width: "min(26%,260px)" }} />
         </div>
       </div>
     </section>

@@ -15,6 +15,7 @@ import OptieInfo from "@/components/verhuur/OptieInfo";
 import { STRIPE_APPEARANCE, STRIPE_FONTS } from "@/lib/stripeAppearance";
 import { isValidEmail, isValidPhone, maskBedrijf, maskBtw, maskEmail, maskName, maskPhone, maskStreet } from "@/lib/inputMask";
 import { controleerEmail, nepEmail, type MailOordeel } from "@/lib/emailControle";
+import { EVENTS, meldConversie } from "@/lib/gtm";
 import {
   ArrowRightIcon,
   BoltIcon,
@@ -290,6 +291,8 @@ interface OrderSummary {
   rentalEnd: string;
   rentalDays: number | null;
   total: number | null;
+  /** Hetzelfde totaal excl. btw: de conversiewaarde voor Google Ads. */
+  totalExcl: number | null;
   paid: number | null;
   balance: number | null;
 }
@@ -541,6 +544,42 @@ const VerhuurBoekingPage = () => {
         : { ...c, post: "" },
     );
   }, []);
+  /*
+    De betaalde boeking naar Google Tag Manager, naast de `submit` die naar
+    Vernast gaat. Eén functie voor de drie wegen die hier op "betaald"
+    uitkomen — Stripe, Bancontact Pro en de QR op het scherm — zodat de
+    conversie niet aan één betaalmethode hangt; dat is precies hoe de meting
+    eerder scheef kon staan.
+
+    `transactie_id` is de referentie van de order: deze pagina is herlaadbaar
+    (de bezoeker komt met `?session_id=` terug van Stripe en kan verversen), en
+    daarop ontdubbelt Google. De gegevens van de klant gaan mee voor verbeterde
+    conversies, en `meldConversie` laat ze vallen zonder toestemming voor
+    marketing.
+  */
+  const meldBetaaldeBoeking = useCallback(
+    (referentie: string, order: OrderSummary | null) => {
+      meldConversie(
+        EVENTS.boekingBetaald,
+        {
+          waarde: order?.totalExcl ?? null,
+          transactie_id: referentie,
+          wat: order?.package ?? null,
+          huurdagen: order?.rentalDays ?? undefined,
+          nu_betaald: order?.paid ?? undefined,
+          saldo: order?.balance ?? undefined,
+        },
+        {
+          email: customer.mail,
+          telefoon: customer.tel,
+          naam: customer.name,
+          postcode: customer.post,
+          land: customer.land,
+        },
+      );
+    },
+    [customer.mail, customer.tel, customer.name, customer.post, customer.land],
+  );
   /*
     Gemeente uit de postcode (07-12-2026, op vraag): de simulator geeft alleen
     de postcode door, dus het veld stond leeg terwijl we de plaats al kennen.
@@ -1193,6 +1232,7 @@ const VerhuurBoekingPage = () => {
             setStep(STEP_DONE);
             setBcPaneel(null);
             trackSubmit();
+            meldBetaaldeBoeking(data.reference, data.order ?? null);
             sessionStorage.removeItem(STORAGE_KEY);
             sessionStorage.removeItem(BC_STORAGE_KEY);
             setSearchParams((prev) => {
@@ -1258,6 +1298,7 @@ const VerhuurBoekingPage = () => {
             setReference(data.reference);
             setOrdered(data.order ?? null);
             trackSubmit();
+            meldBetaaldeBoeking(data.reference, data.order ?? null);
             sessionStorage.removeItem(STORAGE_KEY);
             window.setTimeout(() => setStep(STEP_DONE), 900);
             return;
@@ -1322,6 +1363,7 @@ const VerhuurBoekingPage = () => {
           // Betaald: dit is de conversie. Bij een herladen bevestiging telt de
           // database hem niet dubbel (één submit per sessie).
           trackSubmit();
+          meldBetaaldeBoeking(data.reference, data.order ?? null);
           sessionStorage.removeItem(STORAGE_KEY);
         } else {
           /*
@@ -1387,6 +1429,16 @@ const VerhuurBoekingPage = () => {
         setPayError(data.error ?? "Verzenden lukte niet. Probeer het opnieuw of bel 03 689 90 65.");
         return;
       }
+      /*
+        Een transportofferte is een lead: de werf ligt buiten de zones, wij
+        rekenen de rit door en bellen terug. Geen bedrag — dat bestaat op dit
+        moment nog niet.
+      */
+      meldConversie(
+        EVENTS.offerte,
+        { bron: "transport", wat: customer.post || null },
+        { email: customer.mail, telefoon: customer.tel, naam: customer.name, postcode: customer.post, land: customer.land },
+      );
       setOfferteVerstuurd(true);
       // De bevestiging staat op de vroegere gegevensstap, die verder niets meer toont.
       goTo(STEP_DETAILS);

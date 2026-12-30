@@ -143,7 +143,7 @@ const NatuurlijkDrogenPage = () => {
     h1={t.h1}
     intro={<p>{t.intro}</p>}
     heroImg={{
-      src: "/vernast/case-nieuwbouw.webp",
+      src: "/vernast/case-nieuwbouw.webp", afmetingen: [800, 800],
       alt: t.heroAlt,
       rond: true,
     }}
@@ -534,6 +534,7 @@ const NatuurlijkDrogenPage = () => {
           <img
             className="mb-man"
             src="/vernast/man-vochtmeter.webp"
+            width={1400} height={933} loading="lazy"
             alt={t.mbAlt}
             style={{ width: "min(30%,320px)" }}
           />

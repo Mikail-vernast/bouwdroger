@@ -129,7 +129,7 @@ const ToebehorenCondenspompPage = () => {
                     aria-label={t.bekijk(alt)}
                     aria-pressed={i === shot}
                   >
-                    <img src={src} alt={alt} loading="lazy" decoding="async" />
+                    <img src={src} width={100} height={100} alt={alt} loading="lazy" decoding="async" />
                   </button>
                 ))}
               </div>
@@ -388,7 +388,7 @@ const ToebehorenCondenspompPage = () => {
               </a>
             </div>
           </div>
-          <img className="cta-man" src="/vernast/man-klembord.webp" alt={t.expertAlt} loading="lazy" decoding="async" />
+          <img className="cta-man" src="/vernast/man-klembord.webp" width={1440} height={961} alt={t.expertAlt} loading="lazy" decoding="async" />
         </div>
       </section>
 

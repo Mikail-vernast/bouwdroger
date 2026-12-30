@@ -1891,7 +1891,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     afhalen: {
       kop: "Un enlèvement depuis Chiny vous coûte une journée entière",
       alinea:
-        "L'aller-retour jusqu'à notre point d'enlèvement à Aartselaar représente **plus de quatre heures de route**, et autant pour le retour des appareils. Pour une maison de vacances que vous faites rénover à distance, c'est rarement faisable. Avec un pack de séchage, **la livraison, l'installation et la reprise sont comprises**.",
+        "L'aller-retour jusqu'à notre point d'enlèvement à Aartselaar représente **plus de quatre heures de route**, et autant pour le retour des appareils. Pour une maison de vacances que vous faites rénover à distance, c'est rarement faisable. Avec un pack de séchage, **nous assurons la livraison, l'installation et la reprise**.",
     },
     buren: ["florenville", "tintigny", "herbeumont", "neufchateau", "leglise"],
     faq: [
@@ -1947,7 +1947,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     afhalen: {
       kop: "Enlèvement à Aartselaar : de la Semois à l'A12",
       alinea:
-        "Enlever un appareil seul signifie **plus de quatre heures de route aller-retour**, et autant pour le retour. Depuis Florenville, cela en vaut rarement la peine. Si vous choisissez un pack de séchage, **la livraison, l'installation et la reprise sont comprises**.",
+        "Enlever un appareil seul signifie **plus de quatre heures de route aller-retour**, et autant pour le retour. Depuis Florenville, cela en vaut rarement la peine. Si vous choisissez un pack de séchage, **nous assurons la livraison, l'installation et la reprise**.",
     },
     buren: ["chiny", "herbeumont", "bouillon", "meix-devant-virton"],
     faq: [
@@ -1965,7 +1965,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "À quelle distance de votre entrepôt se trouve Florenville ?",
-        a: "Environ 220 km, soit un peu plus de deux heures de route en dehors des heures de pointe. C'est l'un de nos trajets les plus longs. Avec un pack de séchage, la livraison et la reprise sont comprises, et vous choisissez vous-même la date de livraison.",
+        a: "Environ 220 km, soit un peu plus de deux heures de route en dehors des heures de pointe. C'est l'un de nos trajets les plus longs. Avec un pack de séchage, nous assurons la livraison et la reprise, et vous choisissez vous-même la date de livraison.",
       },
     ],
     realisaties: [],
@@ -2059,7 +2059,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     afhalen: {
       kop: "Enlever vous-même ? Depuis la Gaume, une longue journée",
       alinea:
-        "L'aller-retour jusqu'à Aartselaar représente **près de six heures de route**, et autant pour le retour des appareils. Pour un grand déshumidificateur, il vous faut en outre une camionnette. Avec un pack de séchage, **la livraison, l'installation et la reprise sont comprises**, et les appareils sont tout de suite au bon endroit.",
+        "L'aller-retour jusqu'à Aartselaar représente **près de six heures de route**, et autant pour le retour des appareils. Pour un grand déshumidificateur, il vous faut en outre une camionnette. Avec un pack de séchage, **nous assurons la livraison, l'installation et la reprise**, et les appareils sont tout de suite au bon endroit.",
     },
     buren: ["virton", "florenville", "chiny"],
     faq: [
@@ -2115,7 +2115,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     afhalen: {
       kop: "Enlèvement depuis Musson : près de six heures de route",
       alinea:
-        "L'aller-retour jusqu'à notre point d'enlèvement à Aartselaar vous coûte **une journée de travail entière**, et autant pour le retour des appareils. Cela compense rarement un pack de séchage, dans lequel **la livraison, l'installation et la reprise sont comprises**.",
+        "L'aller-retour jusqu'à notre point d'enlèvement à Aartselaar vous coûte **une journée de travail entière**, et autant pour le retour des appareils. Cela compense rarement un pack de séchage, dans lequel **nous assurons la livraison, l'installation et la reprise**.",
     },
     buren: ["virton", "saint-leger", "aubange"],
     faq: [
@@ -2171,7 +2171,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     afhalen: {
       kop: "Enlèvement à Aartselaar : déconseillé depuis Torgny",
       alinea:
-        "Enlever un appareil seul signifie **près de six heures de route** aller-retour, et cela deux fois. Un déshumidificateur de chantier doit en outre voyager debout. Avec un pack de séchage, **la livraison, l'installation et la reprise sont comprises**.",
+        "Enlever un appareil seul signifie **près de six heures de route** aller-retour, et cela deux fois. Un déshumidificateur de chantier doit en outre voyager debout. Avec un pack de séchage, **nous assurons la livraison, l'installation et la reprise**.",
     },
     buren: ["virton", "meix-devant-virton"],
     faq: [
@@ -2227,7 +2227,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     afhalen: {
       kop: "Enlèvement à Aartselaar : cinq heures aller-retour",
       alinea:
-        "Enlever un appareil seul depuis Saint-Léger signifie **environ cinq heures en voiture**, et à nouveau pour le retour. Pour plusieurs appareils, il vous faut en outre une camionnette. Avec un pack de séchage, **la livraison, l'installation et la reprise sont comprises**.",
+        "Enlever un appareil seul depuis Saint-Léger signifie **environ cinq heures en voiture**, et à nouveau pour le retour. Pour plusieurs appareils, il vous faut en outre une camionnette. Avec un pack de séchage, **nous assurons la livraison, l'installation et la reprise**.",
     },
     buren: ["virton", "musson", "etalle", "aarlen"],
     faq: [
@@ -2283,7 +2283,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     afhalen: {
       kop: "Enlèvement depuis Tintigny : comptez une journée entière",
       alinea:
-        "L'aller-retour jusqu'à Aartselaar vous prend **plus de quatre heures**, et autant pour le retour des appareils. Pour un chauffage de chantier ou plusieurs déshumidificateurs, il vous faut en outre une camionnette. Avec un pack de séchage, **la livraison, l'installation et la reprise sont comprises**.",
+        "L'aller-retour jusqu'à Aartselaar vous prend **plus de quatre heures**, et autant pour le retour des appareils. Pour un chauffage de chantier ou plusieurs déshumidificateurs, il vous faut en outre une camionnette. Avec un pack de séchage, **nous assurons la livraison, l'installation et la reprise**.",
     },
     buren: ["chiny", "leglise", "habay", "etalle"],
     faq: [
@@ -2301,7 +2301,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "Tintigny n'est-il pas trop loin pour une location de déshumidificateurs depuis Aartselaar ?",
-        a: "C'est loin, environ 225 km et un peu plus de deux heures de route, mais Tintigny se trouve dans notre zone de livraison. Avec un pack de séchage, la livraison et la reprise sont comprises. Nous convenons de l'heure à l'avance, pour que le technicien ne trouve pas porte close.",
+        a: "C'est loin, environ 225 km et un peu plus de deux heures de route, mais Tintigny se trouve dans notre zone de livraison. Avec un pack de séchage, nous assurons la livraison et la reprise. Nous convenons de l'heure à l'avance, pour que le technicien ne trouve pas porte close.",
       },
     ],
     realisaties: [],
@@ -2339,7 +2339,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     afhalen: {
       kop: "Enlèvement à Aartselaar : rarement utile depuis Virton",
       alinea:
-        "Enlever un appareil seul est possible, mais depuis Virton, vous êtes **environ cinq heures sur la route**, aller-retour. Pour le retour des appareils, vous refaites ce trajet. Un déshumidificateur de chantier doit en outre être transporté debout. Avec un pack de séchage, **la livraison, l'installation et la reprise sont comprises**.",
+        "Enlever un appareil seul est possible, mais depuis Virton, vous êtes **environ cinq heures sur la route**, aller-retour. Pour le retour des appareils, vous refaites ce trajet. Un déshumidificateur de chantier doit en outre être transporté debout. Avec un pack de séchage, **nous assurons la livraison, l'installation et la reprise**.",
     },
     buren: ["meix-devant-virton", "rouvroy", "musson", "saint-leger"],
     faq: [

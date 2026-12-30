@@ -1,3 +1,4 @@
+import { GRATIS_TOT_KM } from "@/lib/levering";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -32,7 +33,7 @@ const INCLUDED_NL: { icon: ReactNode; title: string; body: string }[] = [
   {
     icon: <TruckIcon />,
     title: "Levering & ophaling",
-    body: "Geleverd op uw gekozen datum en opgehaald wanneer u klaar bent. Gratis in onze regio.",
+    body: `Bij een droogpakket inbegrepen tot ${GRATIS_TOT_KM} km van Aartselaar. Verder weg bepaalt de postcode de toeslag.`,
   },
   {
     icon: <ChecklistIcon />,
@@ -42,7 +43,7 @@ const INCLUDED_NL: { icon: ReactNode; title: string; body: string }[] = [
   {
     icon: <RefreshIcon />,
     title: "Flexibele looptijd",
-    body: "Verleng online met één klik of stop vroeger. U betaalt uitsluitend de dagen die u gebruikt.",
+    body: "U kiest uw huurperiode bij het boeken. Wijzigt uw planning? Neem contact op om de huur of de ophaling aan te passen.",
   },
   {
     icon: <SupportIcon />,
@@ -79,7 +80,7 @@ const OPTIONS_NL: Option[] = [
     */
     label: "Inbegrepen",
     title: "Verlenggarantie",
-    body: "Nog niet droog binnen de voorziene periode? Een verlengoptie geeft extra gemoedsrust.",
+    body: "Voor berekende pakketten met levering en installatie geldt de 100% drooggarantie onder de afgesproken voorwaarden.",
   },
   {
     icon: <SpoedIcon />,
@@ -107,7 +108,7 @@ const INCLUDED_FR: typeof INCLUDED_NL = INCLUDED_NL.map((item, i) => ({
   ...[
     {
       title: "Livraison et enlèvement",
-      body: "Livré à la date de votre choix et repris quand vous avez terminé. Gratuit dans notre région.",
+      body: `Compris dans le pack jusqu’à ${GRATIS_TOT_KM} km d’Aartselaar. Au-delà, le supplément dépend du code postal.`,
     },
     {
       title: "Installation au rez-de-chaussée",
@@ -115,7 +116,7 @@ const INCLUDED_FR: typeof INCLUDED_NL = INCLUDED_NL.map((item, i) => ({
     },
     {
       title: "Durée flexible",
-      body: "Prolongez en ligne en un clic ou arrêtez plus tôt. Vous payez uniquement les jours que vous utilisez.",
+      body: "Choisissez la durée lors de la réservation. Contactez-nous si votre planning ou la date d’enlèvement change.",
     },
     {
       title: "Accessoires et assistance",
@@ -130,7 +131,7 @@ const OPTIONS_FR: Option[] = OPTIONS_NL.map((option, i) => ({
     {
       label: "Inclus",
       title: "Garantie de prolongation",
-      body: "Pas encore sec dans la période prévue ? Une option de prolongation vous apporte une tranquillité d'esprit supplémentaire.",
+      body: "La garantie de séchage à 100 % couvre les packs calculés, livrés et installés selon les conditions convenues.",
     },
     {
       title: "Livraison express",
@@ -153,7 +154,7 @@ const INCLUDED_EN: typeof INCLUDED_NL = INCLUDED_NL.map((item, i) => ({
   ...[
     {
       title: "Delivery & collection",
-      body: "Delivered on the date you choose and collected when you are done. Free in our region.",
+      body: `Included in a package up to ${GRATIS_TOT_KM} km from Aartselaar. Beyond that, the fee depends on your site postcode.`,
     },
     {
       title: "Ground-floor installation",
@@ -161,7 +162,7 @@ const INCLUDED_EN: typeof INCLUDED_NL = INCLUDED_NL.map((item, i) => ({
     },
     {
       title: "Flexible duration",
-      body: "Extend online with one click or stop sooner. You only pay for the days you use.",
+      body: "Choose the hire period when you book. Contact us if your schedule or collection date changes.",
     },
     {
       title: "Accessories & support",
@@ -176,7 +177,7 @@ const OPTIONS_EN: Option[] = OPTIONS_NL.map((option, i) => ({
     {
       label: "Included",
       title: "Extension guarantee",
-      body: "Not dry yet within the expected period? An extension option gives extra peace of mind.",
+      body: "The 100% drying guarantee covers calculated packages with delivery and installation, subject to the agreed terms.",
     },
     {
       title: "Express delivery",
@@ -204,7 +205,7 @@ const COPY = {
     lede: "Bouwdroging moet duidelijk zijn. Daarom werken wij met transparante huurvoorwaarden en een serviceformule die u ontzorgt. U ziet de prijs bij het berekenen en boekt tegen exact dat tarief.",
     obAlt: "Vernast technicus met klembord",
     obH3: "Bij levering volledig ontzorgd. En 100% droog, gegarandeerd.*",
-    obP: "Wij berekenen, leveren, installeren en volgen op. U hoeft niets te sjouwen of in te stellen. Niet droog binnen de berekende periode? Dan verlengt u maximaal kosteloos.",
+    obP: "Wij plaatsen het berekende droogpakket en meten het vocht bij de start en de ophaling. Nog niet droog bij de eindmeting? Dan huurt u onder de voorwaarden kosteloos verder.",
     obBtn: "Start uw droging",
     obNote: "* Garantie geldt wanneer de externe omstandigheden aan onze richtlijnen voldoen.",
   },
@@ -217,7 +218,7 @@ const COPY = {
     lede: "Le séchage de chantier doit être clair. C'est pourquoi nous travaillons avec des conditions de location transparentes et une formule de service qui vous décharge de tout. Vous voyez le prix au moment du calcul et réservez exactement à ce tarif.",
     obAlt: "Technicien Vernast avec un porte-bloc",
     obH3: "Entièrement pris en charge dès la livraison. Et sec à 100 %, garanti.*",
-    obP: "Nous calculons, livrons, installons et assurons le suivi. Vous n'avez rien à porter ni à régler. Pas sec dans la période calculée ? Vous prolongez alors au maximum sans frais.",
+    obP: "Nous installons le pack calculé et mesurons l’humidité au début et à la fin de la location. Si la valeur cible n’est pas atteinte, la location se poursuit sans frais selon les conditions de garantie.",
     obBtn: "Lancez votre séchage",
     obNote: "* La garantie s'applique lorsque les conditions extérieures respectent nos directives.",
   },
@@ -230,7 +231,7 @@ const COPY = {
     lede: "Building drying should be clear. That is why we work with transparent hire terms and a service formula that takes the work off your hands. You see the price when you calculate and book at exactly that rate.",
     obAlt: "Vernast technician with a clipboard",
     obH3: "Fully taken care of on delivery. And 100% dry, guaranteed.*",
-    obP: "We calculate, deliver, install and follow up. You do not have to carry or set up anything. Not dry within the calculated period? Then you extend at no extra cost, up to the maximum.",
+    obP: "We install the calculated package and take moisture readings at the start and end of the hire. If the final reading is above the target, you can continue hiring free of charge under the guarantee terms.",
     obBtn: "Start your drying",
     obNote: "* The guarantee applies when the external conditions meet our guidelines.",
   },

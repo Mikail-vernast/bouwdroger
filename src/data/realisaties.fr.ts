@@ -214,7 +214,7 @@ export const REALISATIES_FR: Realisatie[] = [
   },
   {
     slug: "badkamer-drogen-brussel",
-    titel: "Séchage d'une salle de bains après des dégâts des eaux à Bruxelles",
+    titel: "Bruxelles, séchage d’une salle de bains après un dégât des eaux",
     chip: "Séchage de chantier · Bruxelles",
     soort: "waterschade",
     locatie: "Dégâts des eaux · Bruxelles",

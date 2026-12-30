@@ -50,7 +50,7 @@ const COPY = {
     terug: "Terug naar de site",
   },
   fr: {
-    titelOk: "Paiement reçu | Vernast",
+    titelOk: "Paiement du solde reçu | Vernast",
     titelNee: "Paiement non finalisé | Vernast",
     beschrijvingOk: "Merci, votre paiement a bien été reçu.",
     beschrijvingNee: "Votre paiement n'a pas été finalisé. Rien n'a été débité.",

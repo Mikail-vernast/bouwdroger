@@ -15,7 +15,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Bruges \u00b7 delivery to your site",
     rit: { afstand: "about 95 km", tijd: "about an hour" },
     intro: [
-      "Need a construction dehumidifier in Bruges for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Bruges for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Bruges",
@@ -46,7 +46,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Bruges",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Bruges, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Bruges, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Bruges",
@@ -90,7 +90,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Ostend \u00b7 delivery to your site",
     rit: { afstand: "about 115 km", tijd: "about an hour and a quarter" },
     intro: [
-      "Need a construction dehumidifier in Ostend for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Ostend for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Ostend",
@@ -121,7 +121,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Ostend",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Ostend, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Ostend, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Ostend",
@@ -165,7 +165,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Tielt \u00b7 delivery to your site",
     rit: { afstand: "about 90 km", tijd: "about an hour" },
     intro: [
-      "Need a construction dehumidifier in Tielt for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Tielt for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Tielt",
@@ -196,7 +196,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Tielt",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Tielt, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Tielt, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Tielt",
@@ -240,7 +240,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Wingene \u00b7 delivery to your site",
     rit: { afstand: "about 90 km", tijd: "about an hour" },
     intro: [
-      "Need a construction dehumidifier in Wingene for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Wingene for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Wingene",
@@ -271,7 +271,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Wingene",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Wingene, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Wingene, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Wingene",
@@ -315,7 +315,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Pittem \u00b7 delivery to your site",
     rit: { afstand: "about 95 km", tijd: "about an hour" },
     intro: [
-      "Need a construction dehumidifier in Pittem for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Pittem for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Pittem",
@@ -346,7 +346,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Pittem",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Pittem, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Pittem, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Pittem",
@@ -390,7 +390,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Ardooie \u00b7 delivery to your site",
     rit: { afstand: "about 100 km", tijd: "about an hour and five minutes" },
     intro: [
-      "Need a construction dehumidifier in Ardooie for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Ardooie for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Ardooie",
@@ -421,7 +421,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Ardooie",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Ardooie, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Ardooie, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Ardooie",
@@ -465,7 +465,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Dentergem \u00b7 delivery to your site",
     rit: { afstand: "about 90 km", tijd: "about an hour" },
     intro: [
-      "Need a construction dehumidifier in Dentergem for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Dentergem for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Dentergem",
@@ -496,7 +496,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Dentergem",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Dentergem, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Dentergem, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Dentergem",
@@ -540,7 +540,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Oostrozebeke \u00b7 delivery to your site",
     rit: { afstand: "about 92 km", tijd: "about an hour" },
     intro: [
-      "Need a construction dehumidifier in Oostrozebeke for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Oostrozebeke for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Oostrozebeke",
@@ -571,7 +571,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Oostrozebeke",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Oostrozebeke, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Oostrozebeke, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Oostrozebeke",
@@ -615,7 +615,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Wielsbeke \u00b7 delivery to your site",
     rit: { afstand: "about 90 km", tijd: "about an hour" },
     intro: [
-      "Need a construction dehumidifier in Wielsbeke for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Wielsbeke for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Wielsbeke",
@@ -646,7 +646,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Wielsbeke",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Wielsbeke, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Wielsbeke, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Wielsbeke",
@@ -690,7 +690,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Roeselare \u00b7 delivery to your site",
     rit: { afstand: "about 105 km", tijd: "about an hour and ten minutes" },
     intro: [
-      "Need a construction dehumidifier in Roeselare for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Roeselare for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Roeselare",
@@ -721,7 +721,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Roeselare",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Roeselare, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Roeselare, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Roeselare",
@@ -765,7 +765,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Izegem \u00b7 delivery to your site",
     rit: { afstand: "about 100 km", tijd: "about an hour and five minutes" },
     intro: [
-      "Need a construction dehumidifier in Izegem for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Izegem for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Izegem",
@@ -796,7 +796,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Izegem",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Izegem, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Izegem, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Izegem",
@@ -840,7 +840,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Ingelmunster \u00b7 delivery to your site",
     rit: { afstand: "about 98 km", tijd: "about an hour and five minutes" },
     intro: [
-      "Need a construction dehumidifier in Ingelmunster for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Ingelmunster for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Ingelmunster",
@@ -871,7 +871,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Ingelmunster",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Ingelmunster, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Ingelmunster, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Ingelmunster",
@@ -915,7 +915,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Lichtervelde \u00b7 delivery to your site",
     rit: { afstand: "about 105 km", tijd: "about an hour and ten minutes" },
     intro: [
-      "Need a construction dehumidifier in Lichtervelde for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Lichtervelde for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Lichtervelde",
@@ -946,7 +946,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Lichtervelde",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Lichtervelde, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Lichtervelde, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Lichtervelde",
@@ -990,7 +990,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Hooglede \u00b7 delivery to your site",
     rit: { afstand: "about 105 km", tijd: "about an hour and ten minutes" },
     intro: [
-      "Need a construction dehumidifier in Hooglede for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Hooglede for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Hooglede",
@@ -1021,7 +1021,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Hooglede",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Hooglede, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Hooglede, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Hooglede",
@@ -1065,7 +1065,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Staden \u00b7 delivery to your site",
     rit: { afstand: "about 115 km", tijd: "about an hour and a quarter" },
     intro: [
-      "Need a construction dehumidifier in Staden for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Staden for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Staden",
@@ -1096,7 +1096,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Staden",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Staden, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Staden, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Staden",
@@ -1140,7 +1140,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Moorslede \u00b7 delivery to your site",
     rit: { afstand: "about 115 km", tijd: "about an hour and a quarter" },
     intro: [
-      "Need a construction dehumidifier in Moorslede for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Moorslede for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Moorslede",
@@ -1171,7 +1171,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Moorslede",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Moorslede, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Moorslede, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Moorslede",
@@ -1215,7 +1215,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Ledegem \u00b7 delivery to your site",
     rit: { afstand: "about 110 km", tijd: "about an hour and a quarter" },
     intro: [
-      "Need a construction dehumidifier in Ledegem for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Ledegem for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Ledegem",
@@ -1246,7 +1246,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Ledegem",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Ledegem, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Ledegem, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Ledegem",
@@ -1290,7 +1290,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Menen \u00b7 delivery to your site",
     rit: { afstand: "about 115 km", tijd: "about an hour and a quarter" },
     intro: [
-      "Need a construction dehumidifier in Menen for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Menen for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Menen",
@@ -1321,7 +1321,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Menen",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Menen, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Menen, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Menen",
@@ -1365,7 +1365,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Wervik \u00b7 delivery to your site",
     rit: { afstand: "about 120 km", tijd: "about an hour and twenty minutes" },
     intro: [
-      "Need a construction dehumidifier in Wervik for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Wervik for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Wervik",
@@ -1396,7 +1396,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Wervik",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Wervik, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Wervik, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Wervik",
@@ -1440,7 +1440,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Zwevegem \u00b7 delivery to your site",
     rit: { afstand: "about 100 km", tijd: "about an hour and five minutes" },
     intro: [
-      "Need a construction dehumidifier in Zwevegem for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Zwevegem for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Zwevegem",
@@ -1471,7 +1471,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Zwevegem",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Zwevegem, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Zwevegem, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Zwevegem",
@@ -1515,7 +1515,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Anzegem \u00b7 delivery to your site",
     rit: { afstand: "about 95 km", tijd: "about an hour" },
     intro: [
-      "Need a construction dehumidifier in Anzegem for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Anzegem for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Anzegem",
@@ -1546,7 +1546,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Anzegem",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Anzegem, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Anzegem, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Anzegem",
@@ -1590,7 +1590,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Avelgem \u00b7 delivery to your site",
     rit: { afstand: "about 95 km", tijd: "about an hour" },
     intro: [
-      "Need a construction dehumidifier in Avelgem for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Avelgem for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Avelgem",
@@ -1621,7 +1621,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Avelgem",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Avelgem, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Avelgem, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Avelgem",
@@ -1665,7 +1665,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Spiere-Helkijn \u00b7 delivery to your site",
     rit: { afstand: "about 100 km", tijd: "about an hour and five minutes" },
     intro: [
-      "Need a construction dehumidifier in Spiere-Helkijn for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Spiere-Helkijn for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Spiere-Helkijn",
@@ -1696,7 +1696,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Spiere-Helkijn",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Spiere-Helkijn, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Spiere-Helkijn, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Spiere-Helkijn",
@@ -1740,7 +1740,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Kortrijk \u00b7 delivery to your site",
     rit: { afstand: "about 105 km", tijd: "about an hour and ten minutes" },
     intro: [
-      "Need a construction dehumidifier in Kortrijk for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Kortrijk for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Kortrijk",
@@ -1771,7 +1771,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Kortrijk",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Kortrijk, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Kortrijk, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Kortrijk",
@@ -1815,7 +1815,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Harelbeke \u00b7 delivery to your site",
     rit: { afstand: "about 100 km", tijd: "about an hour and five minutes" },
     intro: [
-      "Need a construction dehumidifier in Harelbeke for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Harelbeke for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Harelbeke",
@@ -1846,7 +1846,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Harelbeke",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Harelbeke, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Harelbeke, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Harelbeke",
@@ -1890,7 +1890,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Kuurne \u00b7 delivery to your site",
     rit: { afstand: "about 100 km", tijd: "about an hour and five minutes" },
     intro: [
-      "Need a construction dehumidifier in Kuurne for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Kuurne for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Kuurne",
@@ -1921,7 +1921,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Kuurne",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Kuurne, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Kuurne, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Kuurne",
@@ -1965,7 +1965,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Deerlijk \u00b7 delivery to your site",
     rit: { afstand: "about 98 km", tijd: "about an hour and five minutes" },
     intro: [
-      "Need a construction dehumidifier in Deerlijk for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Deerlijk for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Deerlijk",
@@ -1996,7 +1996,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Deerlijk",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Deerlijk, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Deerlijk, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Deerlijk",
@@ -2040,7 +2040,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Lendelede \u00b7 delivery to your site",
     rit: { afstand: "about 100 km", tijd: "about an hour and five minutes" },
     intro: [
-      "Need a construction dehumidifier in Lendelede for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Lendelede for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Lendelede",
@@ -2071,7 +2071,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Lendelede",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Lendelede, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Lendelede, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Lendelede",
@@ -2115,7 +2115,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Waregem \u00b7 delivery to your site",
     rit: { afstand: "about 90 km", tijd: "about an hour" },
     intro: [
-      "Need a construction dehumidifier in Waregem for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Waregem for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Waregem",
@@ -2146,7 +2146,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Waregem",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Waregem, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Waregem, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Waregem",
@@ -2190,7 +2190,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Wevelgem \u00b7 delivery to your site",
     rit: { afstand: "about 110 km", tijd: "about an hour and a quarter" },
     intro: [
-      "Need a construction dehumidifier in Wevelgem for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Wevelgem for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Wevelgem",
@@ -2221,7 +2221,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Wevelgem",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Wevelgem, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Wevelgem, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Wevelgem",
@@ -2265,7 +2265,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Diksmuide \u00b7 delivery to your site",
     rit: { afstand: "about 125 km", tijd: "about an hour and twenty minutes" },
     intro: [
-      "Need a construction dehumidifier in Diksmuide for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Diksmuide for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Diksmuide",
@@ -2296,7 +2296,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Diksmuide",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Diksmuide, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Diksmuide, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Diksmuide",
@@ -2340,7 +2340,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Veurne \u00b7 delivery to your site",
     rit: { afstand: "about 130 km", tijd: "about an hour and thirty minutes" },
     intro: [
-      "Need a construction dehumidifier in Veurne for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Veurne for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Veurne",
@@ -2371,7 +2371,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Veurne",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Veurne, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Veurne, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Veurne",
@@ -2415,7 +2415,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Alveringem \u00b7 delivery to your site",
     rit: { afstand: "about 135 km", tijd: "about an hour and thirty minutes" },
     intro: [
-      "Need a construction dehumidifier in Alveringem for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Alveringem for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Alveringem",
@@ -2446,7 +2446,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Alveringem",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Alveringem, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Alveringem, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Alveringem",
@@ -2490,7 +2490,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Lo-Reninge \u00b7 delivery to your site",
     rit: { afstand: "about 130 km", tijd: "about an hour and thirty minutes" },
     intro: [
-      "Need a construction dehumidifier in Lo-Reninge for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Lo-Reninge for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Lo-Reninge",
@@ -2521,7 +2521,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Lo-Reninge",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Lo-Reninge, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Lo-Reninge, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Lo-Reninge",
@@ -2565,7 +2565,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Houthulst \u00b7 delivery to your site",
     rit: { afstand: "about 125 km", tijd: "about an hour and twenty minutes" },
     intro: [
-      "Need a construction dehumidifier in Houthulst for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Houthulst for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Houthulst",
@@ -2596,7 +2596,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Houthulst",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Houthulst, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Houthulst, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Houthulst",
@@ -2640,7 +2640,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Kortemark \u00b7 delivery to your site",
     rit: { afstand: "about 115 km", tijd: "about an hour and a quarter" },
     intro: [
-      "Need a construction dehumidifier in Kortemark for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Kortemark for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Kortemark",
@@ -2671,7 +2671,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Kortemark",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Kortemark, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Kortemark, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Kortemark",
@@ -2715,7 +2715,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Koekelare \u00b7 delivery to your site",
     rit: { afstand: "about 115 km", tijd: "about an hour and a quarter" },
     intro: [
-      "Need a construction dehumidifier in Koekelare for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Koekelare for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Koekelare",
@@ -2746,7 +2746,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Koekelare",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Koekelare, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Koekelare, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Koekelare",
@@ -2790,7 +2790,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Ypres \u00b7 delivery to your site",
     rit: { afstand: "about 135 km", tijd: "about an hour and a half" },
     intro: [
-      "Need a construction dehumidifier in Ypres for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Ypres for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Ypres",
@@ -2821,7 +2821,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Ypres",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Ypres, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Ypres, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Ypres",
@@ -2865,7 +2865,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Zonnebeke \u00b7 delivery to your site",
     rit: { afstand: "about 130 km", tijd: "about an hour and a half" },
     intro: [
-      "Need a construction dehumidifier in Zonnebeke for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Zonnebeke for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Zonnebeke",
@@ -2896,7 +2896,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Zonnebeke",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Zonnebeke, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Zonnebeke, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Zonnebeke",
@@ -2940,7 +2940,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Langemark-Poelkapelle \u00b7 delivery to your site",
     rit: { afstand: "about 130 km", tijd: "about an hour and a half" },
     intro: [
-      "Need a construction dehumidifier in Langemark-Poelkapelle for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Langemark-Poelkapelle for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Langemark-Poelkapelle",
@@ -2971,7 +2971,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Langemark-Poelkapelle",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Langemark-Poelkapelle, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Langemark-Poelkapelle, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Langemark-Poelkapelle",
@@ -3015,7 +3015,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Mesen \u00b7 delivery to your site",
     rit: { afstand: "about 145 km", tijd: "about an hour and forty minutes" },
     intro: [
-      "Need a construction dehumidifier in Mesen for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Mesen for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Mesen",
@@ -3046,7 +3046,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Mesen",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Mesen, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Mesen, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Mesen",
@@ -3090,7 +3090,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Heuvelland \u00b7 delivery to your site",
     rit: { afstand: "about 145 km", tijd: "about an hour and forty minutes" },
     intro: [
-      "Need a construction dehumidifier in Heuvelland for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Heuvelland for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Heuvelland",
@@ -3121,7 +3121,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Heuvelland",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Heuvelland, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Heuvelland, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Heuvelland",
@@ -3165,7 +3165,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Poperinge \u00b7 delivery to your site",
     rit: { afstand: "about 145 km", tijd: "about an hour and forty minutes" },
     intro: [
-      "Need a construction dehumidifier in Poperinge for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Poperinge for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Poperinge",
@@ -3196,7 +3196,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Poperinge",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Poperinge, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Poperinge, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Poperinge",
@@ -3240,7 +3240,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Vleteren \u00b7 delivery to your site",
     rit: { afstand: "about 135 km", tijd: "about an hour and thirty minutes" },
     intro: [
-      "Need a construction dehumidifier in Vleteren for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Vleteren for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Vleteren",
@@ -3271,7 +3271,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Vleteren",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Vleteren, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Vleteren, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Vleteren",
@@ -3315,7 +3315,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Jabbeke \u00b7 delivery to your site",
     rit: { afstand: "about 100 km", tijd: "about an hour and five minutes" },
     intro: [
-      "Need a construction dehumidifier in Jabbeke for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Jabbeke for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Jabbeke",
@@ -3346,7 +3346,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Jabbeke",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Jabbeke, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Jabbeke, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Jabbeke",
@@ -3390,7 +3390,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Zedelgem \u00b7 delivery to your site",
     rit: { afstand: "about 100 km", tijd: "about an hour and five minutes" },
     intro: [
-      "Need a construction dehumidifier in Zedelgem for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Zedelgem for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Zedelgem",
@@ -3421,7 +3421,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Zedelgem",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Zedelgem, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Zedelgem, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Zedelgem",
@@ -3465,7 +3465,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Oostkamp \u00b7 delivery to your site",
     rit: { afstand: "about 95 km", tijd: "about an hour" },
     intro: [
-      "Need a construction dehumidifier in Oostkamp for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Oostkamp for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Oostkamp",
@@ -3496,7 +3496,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Oostkamp",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Oostkamp, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Oostkamp, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Oostkamp",
@@ -3540,7 +3540,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Beernem \u00b7 delivery to your site",
     rit: { afstand: "about 90 km", tijd: "about an hour" },
     intro: [
-      "Need a construction dehumidifier in Beernem for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Beernem for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Beernem",
@@ -3571,7 +3571,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Beernem",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Beernem, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Beernem, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Beernem",
@@ -3615,7 +3615,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Torhout \u00b7 delivery to your site",
     rit: { afstand: "about 100 km", tijd: "about an hour and five minutes" },
     intro: [
-      "Need a construction dehumidifier in Torhout for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Torhout for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Torhout",
@@ -3646,7 +3646,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Torhout",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Torhout, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Torhout, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Torhout",
@@ -3690,7 +3690,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Damme \u00b7 delivery to your site",
     rit: { afstand: "about 95 km", tijd: "about an hour" },
     intro: [
-      "Need a construction dehumidifier in Damme for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Damme for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Damme",
@@ -3721,7 +3721,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Damme",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Damme, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Damme, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Damme",
@@ -3765,7 +3765,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Zuienkerke \u00b7 delivery to your site",
     rit: { afstand: "about 100 km", tijd: "about an hour and five minutes" },
     intro: [
-      "Need a construction dehumidifier in Zuienkerke for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Zuienkerke for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Zuienkerke",
@@ -3796,7 +3796,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Zuienkerke",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Zuienkerke, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Zuienkerke, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Zuienkerke",
@@ -3840,7 +3840,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Oudenburg \u00b7 delivery to your site",
     rit: { afstand: "about 108 km", tijd: "about an hour and ten minutes" },
     intro: [
-      "Need a construction dehumidifier in Oudenburg for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Oudenburg for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Oudenburg",
@@ -3871,7 +3871,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Oudenburg",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Oudenburg, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Oudenburg, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Oudenburg",
@@ -3915,7 +3915,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Gistel \u00b7 delivery to your site",
     rit: { afstand: "about 110 km", tijd: "about an hour and ten minutes" },
     intro: [
-      "Need a construction dehumidifier in Gistel for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Gistel for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Gistel",
@@ -3946,7 +3946,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Gistel",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Gistel, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Gistel, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Gistel",
@@ -3990,7 +3990,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Ichtegem \u00b7 delivery to your site",
     rit: { afstand: "about 105 km", tijd: "about an hour and ten minutes" },
     intro: [
-      "Need a construction dehumidifier in Ichtegem for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Ichtegem for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Ichtegem",
@@ -4021,7 +4021,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Ichtegem",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Ichtegem, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Ichtegem, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Ichtegem",
@@ -4065,7 +4065,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Knokke-Heist \u00b7 delivery to your site",
     rit: { afstand: "about 120 km", tijd: "about an hour and a quarter" },
     intro: [
-      "Need a construction dehumidifier in Knokke-Heist for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Knokke-Heist for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Knokke-Heist",
@@ -4096,7 +4096,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Knokke-Heist",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Knokke-Heist, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Knokke-Heist, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Knokke-Heist",
@@ -4140,7 +4140,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Blankenberge \u00b7 delivery to your site",
     rit: { afstand: "about 110 km", tijd: "about an hour and ten minutes" },
     intro: [
-      "Need a construction dehumidifier in Blankenberge for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Blankenberge for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Blankenberge",
@@ -4171,7 +4171,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Blankenberge",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Blankenberge, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Blankenberge, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Blankenberge",
@@ -4215,7 +4215,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "De Haan \u00b7 delivery to your site",
     rit: { afstand: "about 110 km", tijd: "about an hour and ten minutes" },
     intro: [
-      "Need a construction dehumidifier in De Haan for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in De Haan for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in De Haan",
@@ -4246,7 +4246,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in De Haan",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in De Haan, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in De Haan, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from De Haan",
@@ -4290,7 +4290,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Bredene \u00b7 delivery to your site",
     rit: { afstand: "about 115 km", tijd: "about an hour and a quarter" },
     intro: [
-      "Need a construction dehumidifier in Bredene for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Bredene for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Bredene",
@@ -4321,7 +4321,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Bredene",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Bredene, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Bredene, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Bredene",
@@ -4365,7 +4365,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Middelkerke \u00b7 delivery to your site",
     rit: { afstand: "about 120 km", tijd: "about an hour and twenty minutes" },
     intro: [
-      "Need a construction dehumidifier in Middelkerke for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Middelkerke for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Middelkerke",
@@ -4396,7 +4396,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Middelkerke",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Middelkerke, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Middelkerke, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Middelkerke",
@@ -4440,7 +4440,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Nieuwpoort \u00b7 delivery to your site",
     rit: { afstand: "about 125 km", tijd: "about an hour and twenty minutes" },
     intro: [
-      "Need a construction dehumidifier in Nieuwpoort for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Nieuwpoort for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Nieuwpoort",
@@ -4471,7 +4471,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Nieuwpoort",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Nieuwpoort, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Nieuwpoort, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Nieuwpoort",
@@ -4515,7 +4515,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Koksijde \u00b7 delivery to your site",
     rit: { afstand: "about 130 km", tijd: "about an hour and thirty minutes" },
     intro: [
-      "Need a construction dehumidifier in Koksijde for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in Koksijde for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in Koksijde",
@@ -4546,7 +4546,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Koksijde",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in Koksijde, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in Koksijde, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from Koksijde",
@@ -4590,7 +4590,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "De Panne \u00b7 delivery to your site",
     rit: { afstand: "about 135 km", tijd: "about an hour and thirty minutes" },
     intro: [
-      "Need a construction dehumidifier in De Panne for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. **Delivery, installation and collection are included in your drying package.** Calculate your hire price online or call us for help choosing the right units.",
+      "Need a construction dehumidifier in De Panne for a new build, a renovation or water damage? At Vernast you hire dehumidifiers to dry screed, plasterwork and damp rooms. Calculate your hire price online or call us for help choosing the right units.",
     ],
     bouw: {
       kop: "Construction drying for your project in De Panne",
@@ -4621,7 +4621,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in De Panne",
-      alinea: "**With your drying package, delivery, installation and collection are included.** Give us the address in De Panne, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
+      alinea: "Give us the address in De Panne, your preferred start date and the access details. Mention a floor without a fixed staircase, a narrow passage or limited parking in advance. The technician installs the units and explains how to use the set-up and check the condensate drain. The agreed delivery is shown in your booking.",
     },
     afhalen: {
       kop: "Collecting it yourself from De Panne",

@@ -1,7 +1,10 @@
-import { useCopy, type Copy } from "@/i18n/useTaal";
+import { useDagprijsBouwdroger } from "@/hooks/useDagprijsBouwdroger";
+import { Link } from "react-router-dom";
+import { GRATIS_TOT_KM } from "@/lib/levering";
+import { useCopy, useLokaalPad, type Copy } from "@/i18n/useTaal";
 import { PhoneIcon } from "./icons";
 
-type Vraag = { q: string; a: string };
+type Vraag = { q: string; a: string; link?: { pad: string; tekst: string } };
 
 /**
  * Also feeds the FAQPage JSON-LD on the homepage, so the answers a visitor
@@ -10,24 +13,32 @@ type Vraag = { q: string; a: string };
  */
 export const QUESTIONS: Vraag[] = [
   {
-    q: "Hoe weet ik welk toestel ik nodig heb?",
-    a: "Onze slimme Calculator geeft een eerste berekening op basis van volume, toepassing en situatie. Zo kiest u gerichter en sneller, en komt u meteen op de pagina met het juiste pakket en de prijs.",
+    q: "Wat kost een bouwdroger huren per dag?",
+    a: "Bij afhaling in Aartselaar betaalt u voor een los toestel minimaal zeven dagen huur. Vergelijk de weekprijs per model en reken bij levering ook het vervoer mee. Voor een droogpakket berekent de simulator de prijs op basis van uw woning en postcode.",
+    link: { pad: "/prijzen", tekst: "Vergelijk de huurprijzen" },
+  },
+  {
+    q: "Wanneer geldt de 100% drooggarantie?",
+    a: "De garantie geldt voor een berekend droogpakket dat Vernast levert en installeert. Als de eindmeting toont dat de streefwaarde nog niet bereikt is en u aan de voorwaarden voldoet, huurt u kosteloos verder. Losse toestellen en zelf afgehaalde toestellen vallen buiten de garantie.",
+    link: { pad: "/drooggarantie", tekst: "Lees de garantievoorwaarden" },
+  },
+  {
+    q: "Welke bouwdroger heb ik nodig?",
+    a: "Geef in de droogsimulator het type woning, de verdiepingen en de bouwfase aan. Kies wat u wilt drogen. U krijgt een voorstel met de toestellen, huurperiode en prijs.",
+    link: { pad: "/verhuur/simulator", tekst: "Bereken uw droogpakket" },
   },
   {
     q: "Hoelang duurt bouwdroging?",
-    a: "Dat hangt af van het volume, het materiaal, de beginsituatie, de temperatuur en de gewenste eindtoestand. Actieve droging verloopt doorgaans aanzienlijk sneller dan natuurlijke droging, de Calculator geeft u een realistische inschatting.",
+    a: "De droogtijd hangt onder meer af van het bouwvocht, de dikte van de chape en het pleisterwerk en de temperatuur in huis. De simulator schat de duur. Een vochtmeting geeft aan of de ondergrond klaar is voor afwerking.",
+    link: { pad: "/nieuwbouw-drogen", tekst: "Bekijk de droogtijden" },
   },
   {
     q: "Is levering inbegrepen?",
-    a: "Ja. Levering, ophaling en installatie op gelijkvloers zijn standaard inbegrepen binnen de voorziene servicevoorwaarden, net als standaard toebehoren zoals verlengkabels.",
+    a: `Bij een droogpakket zijn standaardlevering en ophaling inbegrepen tot ${GRATIS_TOT_KM} km van Aartselaar. Verder weg bepaalt de postcode de transportkosten. Bij losse machines betaalt u apart voor vervoer of haalt u zelf af.`,
   },
   {
     q: "Moet ik het waterreservoir zelf leegmaken?",
     a: "Niet altijd. Afhankelijk van het toestel en de situatie kan automatische waterafvoer voorzien worden, zodat het water rechtstreeks wegloopt en u niets hoeft te ledigen.",
-  },
-  {
-    q: "Kan ik verlengen als het nog niet droog is?",
-    a: "Ja, verlengen is mogelijk met één klik. Zo blijft uw planning flexibel en loopt uw project niet vast op een te krap ingeschatte huurtermijn.",
   },
   {
     q: "Kan ik ook spoedlevering aanvragen?",
@@ -53,24 +64,32 @@ export const QUESTIONS: Vraag[] = [
 
 const QUESTIONS_FR: Vraag[] = [
   {
-    q: "Comment savoir de quel appareil j'ai besoin ?",
-    a: "Notre calculateur intelligent fait un premier calcul sur la base du volume, de l'application et de la situation. Vous choisissez ainsi de manière plus ciblée et plus rapide, et arrivez directement sur la page avec le bon pack et le prix.",
+    q: "Combien coûte la location d’un déshumidificateur par jour ?",
+    a: "Pour un appareil retiré à Aartselaar, la durée minimale est de sept jours. Comparez les tarifs par modèle et ajoutez les frais de transport en cas de livraison. Le simulateur calcule le prix d’un pack selon votre logement et votre code postal.",
+    link: { pad: "/prijzen", tekst: "Comparer les prix" },
   },
   {
-    q: "Combien de temps dure un séchage de chantier ?",
-    a: "Cela dépend du volume, du matériau, de la situation de départ, de la température et de l'état final souhaité. Un séchage actif est généralement nettement plus rapide qu'un séchage naturel, le calculateur vous donne une estimation réaliste.",
+    q: "Quand la garantie de séchage à 100 % s’applique-t-elle ?",
+    a: "Elle couvre les packs calculés, livrés et installés par Vernast. Si la valeur cible n’est pas atteinte à la mesure finale et que les conditions sont remplies, la location se poursuit sans frais. Les appareils loués seuls ou retirés sur place sont exclus.",
+    link: { pad: "/drooggarantie", tekst: "Lire les conditions de garantie" },
+  },
+  {
+    q: "Quel déshumidificateur choisir ?",
+    a: "Indiquez le type de logement, les étages, l’avancement des travaux et les matériaux à sécher. Le simulateur propose les appareils, la durée et le prix.",
+    link: { pad: "/verhuur/simulator", tekst: "Calculer mon pack" },
+  },
+  {
+    q: "Combien de temps dure le séchage ?",
+    a: "La durée dépend notamment de l’humidité initiale, de l’épaisseur de la chape et du plafonnage et de la température. Le simulateur estime la durée. Une mesure de l’humidité permet de vérifier si le support est prêt pour les finitions.",
+    link: { pad: "/nieuwbouw-drogen", tekst: "Voir les délais de séchage" },
   },
   {
     q: "La livraison est-elle comprise ?",
-    a: "Oui. La livraison, l'enlèvement et l'installation au rez-de-chaussée sont inclus par défaut dans les conditions de service prévues, tout comme les accessoires standard comme les rallonges.",
+    a: `Pour un pack, la livraison standard et la reprise sont comprises dans un rayon de ${GRATIS_TOT_KM} km autour d’Aartselaar. Au-delà, les frais dépendent du code postal. Pour un appareil seul, le transport est facturé séparément. Vous pouvez aussi le retirer à Aartselaar.`,
   },
   {
     q: "Dois-je vider moi-même le réservoir d'eau ?",
     a: "Pas toujours. Selon l'appareil et la situation, une évacuation automatique de l'eau peut être prévue, de sorte que l'eau s'écoule directement et que vous n'avez rien à vider.",
-  },
-  {
-    q: "Puis-je prolonger si ce n'est pas encore sec ?",
-    a: "Oui, la prolongation est possible en un clic. Votre planning reste ainsi flexible et votre projet ne se bloque pas sur une durée de location estimée trop juste.",
   },
   {
     q: "Puis-je aussi demander une livraison express ?",
@@ -96,24 +115,32 @@ const QUESTIONS_FR: Vraag[] = [
 
 const QUESTIONS_EN: Vraag[] = [
   {
-    q: "How do I know which unit I need?",
-    a: "Our smart Calculator gives a first calculation based on volume, application and situation. That way you choose more precisely and faster, and land straight on the page with the right package and price.",
+    q: "How much does it cost to hire a dehumidifier per day?",
+    a: "The minimum hire period for a unit collected in Aartselaar is seven days. Compare the weekly rates for each model and add transport costs if you need delivery. For a drying package, the simulator calculates the price for your home and postcode.",
+    link: { pad: "/prijzen", tekst: "Compare hire prices" },
   },
   {
-    q: "How long does building drying take?",
-    a: "That depends on the volume, the material, the starting situation, the temperature and the desired end state. Active drying is generally considerably faster than natural drying, and the Calculator gives you a realistic estimate.",
+    q: "When does the 100% drying guarantee apply?",
+    a: "The guarantee covers a drying package calculated, delivered and installed by Vernast. If the final reading is above the target and you meet the guarantee terms, you can continue hiring free of charge. Individual units and self-collection are excluded.",
+    link: { pad: "/drooggarantie", tekst: "Read the guarantee terms" },
+  },
+  {
+    q: "Which dehumidifier should I hire?",
+    a: "Enter the type of home, number of floors, stage of construction and materials to dry. The simulator suggests equipment, a hire period and a price.",
+    link: { pad: "/verhuur/simulator", tekst: "Calculate my drying package" },
+  },
+  {
+    q: "How long does drying take?",
+    a: "Initial moisture, screed and plaster thickness, and room temperature all affect drying time. The simulator provides an estimate. A moisture reading tells you whether the surface is ready for finishing.",
+    link: { pad: "/nieuwbouw-drogen", tekst: "See drying times" },
   },
   {
     q: "Is delivery included?",
-    a: "Yes. Delivery, collection and ground-floor installation are included as standard within the stated service terms, as are standard accessories such as extension leads.",
+    a: `Drying packages include standard delivery and collection up to ${GRATIS_TOT_KM} km from Aartselaar. Beyond that, the fee depends on your site postcode. For individual units, pay for transport separately or collect them in Aartselaar.`,
   },
   {
     q: "Do I have to empty the water tank myself?",
     a: "Not always. Depending on the unit and the situation, automatic water drainage can be provided, so the water runs straight away and you do not have to empty anything.",
-  },
-  {
-    q: "Can I extend if it is not dry yet?",
-    a: "Yes, you can extend with one click. That keeps your schedule flexible and stops your project grinding to a halt on a hire period that was estimated too tightly.",
   },
   {
     q: "Can I request express delivery?",
@@ -141,7 +168,7 @@ const COPY = {
   nl: {
     vragen: QUESTIONS,
     kick: "Veelgestelde vragen",
-    h2: "Alles wat u wilt weten.",
+    h2: "Een bouwdroger huren bij Vernast",
     helpH3: "Staat uw vraag er niet bij?",
     helpP: "Onze droogexperts helpen u meteen verder, met advies op maat van uw situatie.",
     bel: "Bel 03 689 90 65",
@@ -150,7 +177,7 @@ const COPY = {
   fr: {
     vragen: QUESTIONS_FR,
     kick: "Questions fréquentes",
-    h2: "Tout ce que vous voulez savoir.",
+    h2: "Louer un déshumidificateur de chantier.",
     helpH3: "Votre question n'y figure pas ?",
     helpP: "Nos experts en séchage vous aident immédiatement, avec un conseil adapté à votre situation.",
     bel: "Appelez le 03 689 90 65",
@@ -159,7 +186,7 @@ const COPY = {
   en: {
     vragen: QUESTIONS_EN,
     kick: "Frequently asked questions",
-    h2: "Everything you want to know.",
+    h2: "Hiring a construction dehumidifier.",
     helpH3: "Is your question not listed?",
     helpP: "Our drying experts will help you straight away, with advice tailored to your situation.",
     bel: "Call +32 3 689 90 65",
@@ -177,11 +204,20 @@ const COPY = {
 
 /** De vragen in de taal van de pagina — ook voor de FAQPage-schema in `Index`. */
 export function useFaqVragen(): Vraag[] {
-  return useCopy(COPY).vragen;
+  const prijs = useDagprijsBouwdroger();
+  const vragen = useCopy(COPY).vragen;
+  const vanaf = useCopy({
+    nl: `U huurt een losse bouwdroger vanaf ${prijs} per dag.`,
+    fr: `La location d’un déshumidificateur seul commence à ${prijs} par jour.`,
+    en: `Hiring a dehumidifier on its own starts at ${prijs} per day.`,
+  });
+  const [huurprijs, ...rest] = vragen;
+  return [{ ...huurprijs, a: `${vanaf} ${huurprijs.a}` }, ...rest];
 }
 
-const V3Faq = () => {
+const V3Faq = ({ vragen }: { vragen: Vraag[] }) => {
   const t = useCopy(COPY);
+  const lp = useLokaalPad();
   return (
   <section className="faq" id="faq">
     <div className="wrap faq-grid">
@@ -205,13 +241,13 @@ const V3Faq = () => {
       </div>
 
       <div className="faq-list">
-        {t.vragen.map((item, i) => (
+        {vragen.map((item, i) => (
           <details className="q" key={item.q} open={i === 0}>
             <summary>
               {item.q} <span className="pl">+</span>
             </summary>
             <div className="a">
-              <p>{item.a}</p>
+              <p>{item.a}{item.link && (<>{" "}<Link to={lp(item.link.pad)} style={{ textDecoration: "underline" }}>{item.link.tekst}</Link></>)}</p>
             </div>
           </details>
         ))}

@@ -1,5 +1,8 @@
 import { Fragment, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
+import steden from "@/data/steden.json";
+import { Huurvoorbeeld } from "./Huurvoorbeeld";
+import { metStadsadvies, stadsadvies } from "./stadsadvies";
 import PageMeta from "@/components/PageMeta";
 import V3Header from "@/components/home-v3/V3Header";
 import V3Footer from "@/components/home-v3/V3Footer";
@@ -11,7 +14,6 @@ import { beurt, hoofdKnop, tweedeKnop, type Sectie } from "@/components/content/
 import {
   ArrowRightIcon,
   CartIcon,
-  CheckIcon,
   GoogleIcon,
   PhoneIcon,
   PinIcon,
@@ -48,7 +50,7 @@ import { realisatieSlugsIn } from "@/data/realisatie-regio";
 import { productImageAlt, PRODUCTS, toestelPad } from "@/data/verhuur";
 import { prijsPerDag } from "@/lib/afhalen";
 import { productInTaal } from "@/data/verhuur.fr";
-import { euroInt } from "@/lib/verhuur";
+import { Transportkosten } from "./Transportkosten";
 import { toestelLabelIn } from "@/data/navigation";
 import { eersteReviews } from "@/data/reviews";
 import {
@@ -59,27 +61,15 @@ import {
   termijnLabel,
 } from "@/lib/droogtijden";
 import { naarNl, vertaalPad } from "@/i18n/paden";
-import { formatEuro, kies, useLokaalPad, useTaal, type Copy } from "@/i18n/useTaal";
+import { useToonBedrag, kies, useLokaalPad, useTaal, type Copy } from "@/i18n/useTaal";
 import { GEDEELD, a, de } from "./plaats.copy";
 import "@/styles/v3-content.css";
 
 /**
  * Eén sjabloon voor de gemeentepagina's, in elke taal.
  *
- * De tekst komt als prop binnen: `pages/GemeentePage.tsx` geeft de
- * Nederlandse uit `gemeenten.ts`, `pages/GemeentePageFr.tsx` de Franse uit
- * `gemeenten-fr/`, `pages/GemeentePageEn.tsx` de Engelse uit `gemeenten-en/`.
- * Zo laadt dit sjabloon zelf geen van de drie, en krijgt een
- * Franstalige geen 3 MB Nederlandse tekst mee (en omgekeerd). De vaste teksten
- * eromheen staan in `plaats.copy.tsx` en hieronder in `COPY`.
- *
- * **Het verschil met de provinciepagina is bewust inhoudelijk, niet alleen
- * geografisch.** Zou deze pagina de provinciepagina zijn met een andere naam
- * erin, dan is ze een doorway page en filtert Google haar weg — samen met de
- * provinciepagina waarvan ze een kopie is. Daarom staan hier alleen secties
- * die iets zeggen dat op provincieniveau níét waar is: de rijtijd vanaf ons
- * magazijn, de bebouwing van déze gemeente, drie eigen vragen. Zie
- * `src/data/gemeenten.ts` voor de inhoudelijke lat.
+ * De routeloader in App.tsx levert de tekst en werffoto voor één plaats
+ * en taal. Het transporttarief volgt uit de hoofdpostcode op de route.
  *
  * React Router kan geen `bouwdroger-huren-:gemeente` (een parameter moet een
  * heel segment zijn), dus App.tsx registreert vaste routes die allemaal hier
@@ -102,11 +92,11 @@ interface Props {
 const COPY = {
   nl: {
     prijsH2: (plaats: string) => `Wat kost een bouwdroger huren in ${plaats}?`,
-    prijsLede1: (plaats: string): ReactNode => (
+    prijsLede1: (): ReactNode => (
       <>
         <b>De juiste prijs begint bij wat er moet drogen.</b> Voor een volledige woning, natte
         chape of pleisterwerk berekent u een compleet droogpakket; voor één ruimte kan een los
-        toestel geschikt zijn. <b>Levering in {plaats} is inbegrepen bij uw droogpakket.</b>
+        toestel geschikt zijn.
       </>
     ),
     /* Zoals de plaats na een vast "in" in `GEDEELD` staat; het Frans zet zelf "à" of "au". */
@@ -115,15 +105,14 @@ const COPY = {
       <>
         <b>U hoeft zelf geen toestellen te combineren.</b> Wij berekenen uw droogpakket op basis
         van de oppervlakte, het materiaal en de laagdikte. U ziet <b>vooraf de pakketprijs</b>,
-        inclusief levering op postcode {postcode}, installatie, voor- en nameting en ophaling.
+        met de transportkosten voor postcode {postcode}.
       </>
     ),
-    bouwKick: "De bebouwing hier",
+    bouwKick: "Op uw werf",
     leverKick: "Waar we leveren",
     feitenBouw: [
       ["Afhaalpunt", "Aartselaar, op afspraak"],
       ["Levering", "Volgens uw bevestigde reservatie"],
-      ["Transportkost", "Geen, inbegrepen in het droogpakket"],
     ] as [string, string][],
     postcode: "Postcode",
     bouwNoot: (lp: (p: string) => string, provPad: string, provNaam: string): ReactNode => (
@@ -135,7 +124,7 @@ const COPY = {
         <Link to={lp("/afhalen")}>Aartselaar</Link>.
       </>
     ),
-    toestelH2: (naam: string) => `Wat er in ${naam} het vaakst staat`,
+    toestelH2: (naam: string) => `Welke toestellen kunt u huren in ${naam}?`,
     toestelNoot: (lp: (p: string) => string): ReactNode => (
       <>
         Bekijk de mogelijkheden voor uw project en vraag advies over de juiste opstelling.{" "}
@@ -147,7 +136,6 @@ const COPY = {
     feitenLever: [
       ["Afhaalpunt", "Aartselaar, op afspraak"],
       ["Levertermijn", "Volgens uw bevestigde reservatie"],
-      ["Transport en installatie", "Inbegrepen in het droogpakket"],
     ] as [string, string][],
     wervenH2: (waar: string) => `Werven die we in ${waar} droogden`,
     omgeving: (plaats: string) => `${plaats} en omgeving`,
@@ -166,7 +154,7 @@ const COPY = {
     twijfel: "Twijfelt u over het aantal toestellen, bel ons op",
     bereken: "bereken meteen uw pakket",
     ofKort: "of",
-    streekH2: (streek: string) => `${streek}, en de rest van de provincie.`,
+    streekH2: (streek: string) => streek,
     omstreken: (plaats: string) => `In ${plaats} en omstreken.`,
     streekLede: (plaats: string, prov: string): ReactNode => (
       <>
@@ -183,18 +171,18 @@ const COPY = {
     faqTitel: (plaats: string) => `Wat klanten in ${plaats} ons vragen.`,
     kaartAlt: (naam: string, prov: string) =>
       `Werkgebied van Vernast, met ${naam} in de provincie ${prov}`,
-    badge: "Levering en plaatsing inbegrepen",
+    badge: "Plaatsing en vochtmeting",
     badgeKlein: "Bij een droogpakket met levering",
     placeholder: (naam: string) =>
       `Bv. renovatie in ${naam}, chape vorige week geplaatst, wanneer kan de vloerder starten?`,
   },
   fr: {
     prijsH2: (plaats: string) => `Quel prix pour louer un déshumidificateur ${a(plaats)} ?`,
-    prijsLede1: (plaats: string): ReactNode => (
+    prijsLede1: (): ReactNode => (
       <>
         <b>Le bon prix dépend de ce qui doit sécher.</b> Pour une habitation entière, une chape
         humide ou du plafonnage, vous calculez un pack de séchage complet ; pour une seule pièce,
-        un appareil seul peut convenir. <b>La livraison {a(plaats)} est comprise dans votre pack de séchage.</b>
+        un appareil seul peut convenir.
       </>
     ),
     in: (plaats: string) => a(plaats),
@@ -202,8 +190,7 @@ const COPY = {
       <>
         <b>Vous n'avez pas à combiner vous-même les appareils.</b> Nous calculons votre pack de
         séchage selon la surface, le matériau et l'épaisseur de la couche. Vous voyez{" "}
-        <b>le prix du pack à l'avance</b>, livraison au code postal {postcode}, installation,
-        mesures avant et après et reprise comprises.
+        <b>le prix du pack à l'avance</b>, avec les frais de transport pour le code postal {postcode}.
       </>
     ),
     bouwKick: "Le bâti ici",
@@ -211,7 +198,6 @@ const COPY = {
     feitenBouw: [
       ["Point d'enlèvement", "Aartselaar, sur rendez-vous"],
       ["Livraison", "Selon votre réservation confirmée"],
-      ["Frais de transport", "Aucun, compris dans le pack de séchage"],
     ] as [string, string][],
     postcode: "Code postal",
     bouwNoot: (lp: (p: string) => string, provPad: string, provNaam: string): ReactNode => (
@@ -224,7 +210,7 @@ const COPY = {
         <Link to={lp("/afhalen")}>Aartselaar</Link>.
       </>
     ),
-    toestelH2: (naam: string) => `Les appareils les plus utilisés ${a(naam)}`,
+    toestelH2: (naam: string) => `Quels appareils louer ${a(naam)} ?`,
     toestelNoot: (lp: (p: string) => string): ReactNode => (
       <>
         Découvrez les possibilités pour votre projet et demandez conseil sur la bonne
@@ -236,7 +222,6 @@ const COPY = {
     feitenLever: [
       ["Point d'enlèvement", "Aartselaar, sur rendez-vous"],
       ["Délai de livraison", "Selon votre réservation confirmée"],
-      ["Transport et installation", "Compris dans le pack de séchage"],
     ] as [string, string][],
     wervenH2: (waar: string) => `Des chantiers que nous avons séchés ${waar}`,
     omgeving: (plaats: string) => `${plaats} et environs`,
@@ -273,18 +258,18 @@ const COPY = {
     adviesP: "Parlons des dimensions, du matériau et de votre planning. Appelez-nous au",
     faqTitel: (plaats: string) => `Les questions de nos clients ${a(plaats)}.`,
     kaartAlt: (naam: string, prov: string) => `Zone d'activité de Vernast, avec ${naam} ${prov}`,
-    badge: "Livraison et installation comprises",
+    badge: "Installation et mesure d’humidité",
     badgeKlein: "Avec un pack de séchage livré",
     placeholder: (naam: string) =>
       `P. ex. rénovation ${a(naam)}, chape coulée la semaine dernière, quand le poseur de sol peut-il commencer ?`,
   },
   en: {
     prijsH2: (plaats: string) => `What does dehumidifier hire cost in ${plaats}?`,
-    prijsLede1: (plaats: string): ReactNode => (
+    prijsLede1: (): ReactNode => (
       <>
         <b>The right price starts with what needs to dry.</b> For a whole house, wet screed or
         plasterwork you calculate a complete drying package; for a single room, a single unit may
-        be suitable. <b>Delivery in {plaats} is included in your drying package.</b>
+        be suitable.
       </>
     ),
     in: (plaats: string) => `in ${plaats}`,
@@ -292,8 +277,7 @@ const COPY = {
       <>
         <b>You don't need to combine units yourself.</b> We calculate your drying package based on
         the floor area, the material and the layer thickness. You see{" "}
-        <b>the package price in advance</b>, including delivery to postcode {postcode},
-        installation, readings before and after, and collection.
+        <b>the package price in advance</b>, with transport charges for postcode {postcode}.
       </>
     ),
     bouwKick: "The buildings here",
@@ -301,7 +285,6 @@ const COPY = {
     feitenBouw: [
       ["Collection point", "Aartselaar, by appointment"],
       ["Delivery", "As per your confirmed booking"],
-      ["Transport cost", "None, included in the drying package"],
     ] as [string, string][],
     postcode: "Postcode",
     bouwNoot: (lp: (p: string) => string, provPad: string, prov: string): ReactNode => (
@@ -325,7 +308,6 @@ const COPY = {
     feitenLever: [
       ["Collection point", "Aartselaar, by appointment"],
       ["Delivery time", "As per your confirmed booking"],
-      ["Transport and installation", "Included in the drying package"],
     ] as [string, string][],
     wervenH2: (waar: string) => `Sites we dried ${waar}`,
     omgeving: (plaats: string) => `${plaats} and the surrounding area`,
@@ -360,7 +342,7 @@ const COPY = {
     adviesP: "Talk through the dimensions, the material and your planning. Call us on",
     faqTitel: (plaats: string) => `What customers in ${plaats} ask us.`,
     kaartAlt: (naam: string, prov: string) => `Vernast's service area, with ${naam} ${prov}`,
-    badge: "Delivery and installation included",
+    badge: "Installation and moisture readings",
     badgeKlein: "With a delivered drying package",
     placeholder: (naam: string) =>
       `E.g. renovation in ${naam}, screed laid last week, when can the floor layer start?`,
@@ -385,7 +367,7 @@ const DANS_FR: Record<string, string> = {
   luik: "en province de Liège",
 };
 
-const GemeenteSjabloon = ({ gemeente, beeld }: Props) => {
+const GemeenteSjabloon = ({ gemeente: bron, beeld }: Props) => {
   const { pathname } = useLocation();
   const taal = useTaal();
   const fr = taal === "fr";
@@ -395,6 +377,8 @@ const GemeenteSjabloon = ({ gemeente, beeld }: Props) => {
   const g = kies(GEDEELD, taal);
 
   const route = GEMEENTE_BY_PATH[naarNl(pathname) ?? pathname.replace(/\/$/, "")] ?? GEMEENTE_ROUTES[0];
+  const advies = nl && route.slug === bron.slug ? stadsadvies[route.slug] : undefined;
+  const gemeente = advies ? metStadsadvies(bron, advies) : bron;
   const provincie = REGIO_ROUTES.find((r) => r.slug === route.regio)!;
   const kaart = kaartVoor(provincie);
 
@@ -457,7 +441,7 @@ const GemeenteSjabloon = ({ gemeente, beeld }: Props) => {
   const regioWerven = realisatieSlugsIn(route.regio)
     .map(getRealisatie)
     .filter((r): r is Realisatie => !!r);
-  const eigenWerven = regioWerven.filter((r) => plaatsen.some((p) => r.locatie.includes(p)));
+  const eigenWerven = regioWerven.filter((r) => plaatsen.includes(r.locatie.split("·").pop()!.trim()));
   const werven = [
     ...eigenWerven,
     ...regioWerven.filter((r) => !eigenWerven.includes(r)),
@@ -486,8 +470,11 @@ const GemeenteSjabloon = ({ gemeente, beeld }: Props) => {
     staan. Zonder deze filter stond een buurgemeente twee keer als link op
     dezelfde pagina.
   */
+  // De provinciepagina houdt de volledige lijst. Op de gemeentepagina staan
+  // de eigen streek, buurgemeenten en de grotere steden in dezelfde provincie.
   const elders = andere.filter(
-    (x) => !(streek?.gemeenten ?? []).some((n) => gemeenteVanPlaats(n)?.slug === x.slug),
+    (x) => (!nl || (steden.includes(x.slug) && !buren.includes(x))) &&
+      !(streek?.gemeenten ?? []).some((n) => gemeenteVanPlaats(n)?.slug === x.slug),
   );
   /*
     De vanafprijs komt uit `PRODUCTS` en wordt niet overgetypt. Alleen
@@ -498,7 +485,9 @@ const GemeenteSjabloon = ({ gemeente, beeld }: Props) => {
   /* `prijsPerDag` en niet `p.day`: de portaaldagprijs is het tarief bij vier
      weken, dus als vanafprijs steeg hij bij het boeken van één week. */
   const goedkoopst = Math.min(...drogers.map(([sleutel, p]) => prijsPerDag(sleutel) ?? p.day));
-  const goedkoopsteDag = nl ? euroInt(goedkoopst) : formatEuro(goedkoopst, taal, 0);
+  const toon = useToonBedrag();
+  const dag = toon(goedkoopst);
+  const goedkoopsteDag = dag.tekst + " " + dag.label;
   const chape = droogtermijnen("chape");
   const pleister = droogtermijnen("pleister");
   const termijn = g.weken ?? termijnLabel;
@@ -533,8 +522,21 @@ const GemeenteSjabloon = ({ gemeente, beeld }: Props) => {
           <div className="sec-head" style={{ marginBottom: 0 }}>
             <span className="kick">{g.prijs.kick}</span>
             <h2 className="sec">{t.prijsH2(plaats)}</h2>
-            <p className="lede">{t.prijsLede1(plaats)}</p>
-            <p className="lede">{g.prijs.lede2}</p>
+            {nl ? (
+              <>
+                <Huurvoorbeeld route={route} />
+                <p className="lede">
+                  Wilt u ook plaatsing en vochtmetingen? Voor een berekend droogpakket dat we
+                  leveren en plaatsen geldt onze <Link to="/drooggarantie">100% drooggarantie</Link>{" "}
+                  onder voorwaarden. Losse huur valt daarbuiten.
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="lede">{t.prijsLede1()}</p>
+                <p className="lede">{g.prijs.lede2}</p>
+              </>
+            )}
             <dl className="feiten">
               {g.prijs.feiten.map(({ dt, dd }) => (
                 <div key={dt}>
@@ -554,25 +556,7 @@ const GemeenteSjabloon = ({ gemeente, beeld }: Props) => {
               </Link>
             </div>
           </div>
-          <Reveal from="up" className="split-vis">
-            <img
-              className="cut vervaagd"
-              src="/vernast/man-zen-crop.webp"
-              alt={g.prijs.beeldAlt(naam)}
-              width={800}
-              height={600}
-              loading="lazy"
-              decoding="async"
-              style={{ width: "min(84%,380px)" }}
-            />
-            <div className="fbadge" style={{ bottom: "-16px", left: "0" }}>
-              <span className="ic"><CheckIcon size={15} strokeWidth={3} /></span>
-              <div>
-                {g.prijs.badge}
-                <small>{g.prijs.badgeKlein}</small>
-              </div>
-            </div>
-          </Reveal>
+          <Transportkosten routes={[route, ...buren.slice(0, 4)]} lokaal />
         </div>
       </section>
     </>
@@ -646,6 +630,15 @@ const GemeenteSjabloon = ({ gemeente, beeld }: Props) => {
                   {nadruk(alinea)}
                 </p>
               ))}
+              {advies && (
+                <p className="lede">
+                  {advies.link.startsWith("/") ? (
+                    <Link to={advies.link}>{advies.label}</Link>
+                  ) : (
+                    <a href={advies.link}>{advies.label}</a>
+                  )}
+                </p>
+              )}
             </div>
             <Reveal from="up" className="split-vis">
               <img
@@ -1015,7 +1008,7 @@ const GemeenteSjabloon = ({ gemeente, beeld }: Props) => {
                 </ul>
               </Reveal>
             )}
-            {elders.length > 0 && (
+            {(elders.length > 0 || !streek) && (
               <Reveal from="up" delay={0.08} as="article" className="strk-blok">
                 <h3>{t.elders(nl ? provNaam : provIn)}</h3>
                 <p>{t.eldersP}</p>
@@ -1034,6 +1027,9 @@ const GemeenteSjabloon = ({ gemeente, beeld }: Props) => {
           </div>
 
           <div className="note">
+            {nl && streek && !elders.length && (
+              <><Link to={provPad}>{t.heleProv(provZin)}</Link>.{" "}</>
+            )}
             <b>{t.advies}</b> {t.adviesP}{" "}
             <a href={`tel:${CONTACT.phoneE164}`}>{CONTACT.phoneLocal}</a> {t.ofKort}{" "}
             <Link to={lp("/verhuur/simulator")}>{t.bereken}</Link>.
@@ -1193,7 +1189,7 @@ const GemeenteSjabloon = ({ gemeente, beeld }: Props) => {
                     alt={t.kaartAlt(naam, nl ? provNaam : provIn)}
                     width={kaart.width}
                     height={kaart.height}
-                    loading="lazy"
+                    loading="eager"
                     decoding="async"
                   />
                   <span

@@ -9,7 +9,7 @@ export const REGIO: RegioEn = {
   h1: "Construction dehumidifier hire in the province of Namur",
   kicker: "Province de Namur · 38 municipalities · from the Hesbaye to the Semois",
   intro: [
-    "Looking to hire a construction dehumidifier in the province of Namur, for a farmhouse under renovation, new screed or a cellar that flooded when the river was high? Vernast brings the units right to your site, from Éghezée to Couvin and from Gembloux to Vresse-sur-Semois. **Delivery, installation and collection are included in your drying package.** We would rather be honest about the distance: **we reach Gembloux and Éghezée in about an hour via the E411**, the city of Namur in a little more, Dinant and Philippeville in an hour and a half or longer, and Couvin and Vresse-sur-Semois are among the longest trips we make. This page covers the whole province; the city of Namur itself, with Jambes and the riverside districts, has a page of its own.",
+    "Looking to hire a construction dehumidifier in the province of Namur, for a farmhouse under renovation, new screed or a cellar that flooded when the river was high? Vernast brings the units right to your site, from Éghezée to Couvin and from Gembloux to Vresse-sur-Semois. **Transport fees depend on your site postcode.** We would rather be honest about the distance: **we reach Gembloux and Éghezée in about an hour via the E411**, the city of Namur in a little more, Dinant and Philippeville in an hour and a half or longer, and Couvin and Vresse-sur-Semois are among the longest trips we make. This page covers the whole province; the city of Namur itself, with Jambes and the riverside districts, has a page of its own.",
   ],
   bouw: {
     kop: "Why do people hire a construction dehumidifier in the province of Namur?",
@@ -49,10 +49,10 @@ export const REGIO: RegioEn = {
     kop: "Delivery in the province of Namur: via the E411, at an agreed time",
     alineas: [
       "From Aartselaar we take the Brussels ring road and then the E411 south-east. **Gembloux, Éghezée and Sombreffe are about an hour away, the city of Namur an hour and a quarter.** For the Meuse valley towards Dinant and for the south around Philippeville and Florennes, allow an hour and a half or more. Couvin, Viroinval, Gedinne and Vresse-sur-Semois are around two hours away or a little more, and there we fix the delivery time together with you.",
-      `When the technician arrives, he measures how wet the walls and the floor are, places the units where the moisture is and runs the drain to a floor drain, a sink or outside. **Carrying the units upstairs is included**; if the staircase is not in yet, we charge ${LADDER_EN} per floor via the ladder. We do not charge for mileage: a site in Vresse-sur-Semois costs the same drying package as a site in Gembloux.`,
+      `When the technician arrives, he measures how wet the walls and the floor are, places the units where the moisture is and runs the drain to a floor drain, a sink or outside. **Carrying the units upstairs is included**; if the staircase is not in yet, we charge ${LADDER_EN} per floor via the ladder. Transport fees depend on your site postcode.`,
     ],
     feiten: [
-      { label: "Delivery and installation", waarde: "Included in the drying package, no mileage charge" },
+      { label: "Delivery and installation", waarde: "Transport fee based on postcode" },
       { label: "Delivery time", waarde: "By appointment, we agree the delivery day together" },
       { label: "Driving time from our warehouse", waarde: "About an hour (Gembloux, Éghezée) to over two hours (Vresse-sur-Semois)" },
       { label: "Floor via ladder", waarde: `${LADDER_EN} per floor, let us know in advance` },
@@ -62,13 +62,13 @@ export const REGIO: RegioEn = {
   afhalen: {
     kop: "Collecting from the province of Namur: rarely a good idea",
     alineas: [
-      "Our collection point is in Aartselaar, on the A12 just south of Antwerp. From Gembloux that is an hour's drive, from Dinant or Ciney easily twice that, and you make the trip twice. **With a full drying package you save nothing, because delivery is already included in the price.** If you only need one dehumidifier or fan for a long period and you are near Antwerp anyway, book a fixed collection slot on a working day between 7.30 am and 5 pm.",
+      "Our collection point is in Aartselaar, on the A12 just south of Antwerp. From Gembloux that is an hour's drive, from Dinant or Ciney easily twice that, and you make the trip twice. **Transport fees depend on your site postcode.** If you only need one dehumidifier or fan for a long period and you are near Antwerp anyway, book a fixed collection slot on a working day between 7.30 am and 5 pm.",
     ],
     feiten: [
       { label: "Driving time to our collection point", waarde: "An hour (Gembloux) to over two hours (the south)" },
       { label: "Deposit", waarde: "None" },
       { label: "Transport", waarde: "Upright; if carried lying down, let it stand for 24 hours" },
-      { label: "Prefer delivery?", waarde: "The trip is already included in every package price" },
+      { label: "Prefer delivery?", waarde: "Transport fee based on postcode" },
     ],
   },
   faq: [
@@ -78,7 +78,7 @@ export const REGIO: RegioEn = {
     },
     {
       q: "Do you also come as far as Couvin or Vresse-sur-Semois?",
-      a: "Yes, although at more than two hours' drive from Aartselaar it is one of our longest trips. That is why we agree the delivery time with you, rather than giving you a half-day window. The price stays the same: delivery, installation and collection are included in the drying package, with no surcharge for the mileage.",
+      a: "Yes, although at more than two hours' drive from Aartselaar it is one of our longest trips. That is why we agree the delivery time with you, rather than giving you a half-day window. Transport fees depend on your site postcode.",
     },
     {
       q: "I searched for Namen or Dinant. Is this the same page?",

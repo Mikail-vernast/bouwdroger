@@ -2,7 +2,8 @@ import { useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { REGIO_ROUTES, kaartVoor } from "@/data/regio-slugs";
 import { KAART_BREEDTE, KAART_HOOGTE, PROVINCIE_PADEN } from "@/data/kaart-provincies";
-import { gemeenteVanPlaats } from "@/data/gemeente-slugs";
+import steden from "@/data/steden.json";
+import { GEMEENTE_BY_PATH, gemeenteVanPlaats } from "@/data/gemeente-slugs";
 import { STREKEN_PER_REGIO } from "@/data/provincie-gemeenten";
 import { useCopy, useLokaalPad, useTaal } from "@/i18n/useTaal";
 import type { Taal } from "@/i18n/taal";
@@ -334,6 +335,15 @@ const V3Regio = () => {
           omdat het geen pagina had -- en dat wekte de indruk dat we er niet
           komen. Sinds het er een heeft, is het de zesde link.
         */}
+        {taal === "nl" && (
+          <nav className="rg-links" aria-label="Bouwdroger huren per stad">
+            <span>Bouwdroger huren in</span>
+            {steden.map((slug) => {
+              const stad = GEMEENTE_BY_PATH[`/bouwdroger-huren-${slug}`];
+              return <Link key={slug} to={stad.path}>{stad.name}</Link>;
+            })}
+          </nav>
+        )}
         <nav className="rg-links" aria-label={t.werkgebied}>
           <span>{t.hurenIn}</span>
           {ALLE.map((r) => (

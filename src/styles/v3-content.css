@@ -1490,3 +1490,29 @@
 @media (max-width:900px){
   .v3c .hero{padding-top:114px}
 }
+
+/* Levering en ophaling per werfpostcode op de lokale pagina's. */
+.rg-page .transport {
+  min-width: 0;
+  padding: clamp(16px, 2.4vw, 32px);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: var(--txt);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.rg-page .transport h3 { font-size: 22px; font-weight: 800; line-height: 1.2; margin-bottom: 12px; }
+.rg-page .transport p { color: var(--txt-mid); }
+.rg-page .transport table { width: 100%; margin: 16px 0; font-size: 14px; font-variant-numeric: tabular-nums; }
+.rg-page .transport caption { text-align: right; color: var(--txt-mid); }
+.rg-page .transport :is(td, th) { padding: 10px 0; border-bottom: 1px solid var(--line); text-align: right; }
+.rg-page .transport th:first-child { text-align: left; }
+.rg-page .transport th { font-weight: 700; }
+.rg-page .transport span { font-weight: 400; color: var(--txt-mid); }
+.rg-page .transport a { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 560px) {
+  .rg-page .transport table { font-size: 12px; table-layout: fixed; overflow-wrap: anywhere; }
+  .rg-page .transport th:first-child { width: 39%; }
+  .rg-page .transport span { display: block; }
+}

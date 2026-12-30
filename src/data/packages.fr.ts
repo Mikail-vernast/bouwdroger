@@ -148,7 +148,7 @@ export function pakketInTaal(pkg: Package, taal: Taal): Package {
 
 /** Franse tegenhanger van `packageMetaTitle`. */
 export function packageMetaTitleFr(pkgFr: Package): string {
-  return `${pkgFr.shortTitle}, location d'un pack de séchage`;
+  return `${pkgFr.shortTitle}, pack de séchage à louer`;
 }
 
 /** Franse tegenhanger van `equipmentSummary`: "2× Boost, 1× Highflow". */

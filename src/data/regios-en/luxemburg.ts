@@ -13,7 +13,7 @@ export const REGIO: RegioEn = {
   h1: "Construction dehumidifier hire in the province of Luxembourg",
   kicker: "Province de Luxembourg (Belgium) · 43 municipalities · our longest trips",
   intro: [
-    "Looking to hire a construction dehumidifier in the Belgian province of Luxembourg, for a shell on the Ardennes plateau, a converted farmhouse or a holiday home that is damp after the winter? Vernast brings the units right to your site, from Durbuy to Virton and from Gouvy to Bouillon. **The drying package includes delivery, installation and collection.** This is the Belgian province, not the Grand Duchy: we do not deliver there. And we would rather tell you about the distance straight away: **Durbuy and Marche-en-Famenne are an hour and a half to two hours from our warehouse**, Bastogne and Libramont around two hours, and **Arlon and Virton two and a half to three hours. Those are the longest trips we make.**",
+    "Looking to hire a construction dehumidifier in the Belgian province of Luxembourg, for a shell on the Ardennes plateau, a converted farmhouse or a holiday home that is damp after the winter? Vernast brings the units right to your site, from Durbuy to Virton and from Gouvy to Bouillon. **Transport fees depend on your site postcode.** This is the Belgian province, not the Grand Duchy: we do not deliver there. And we would rather tell you about the distance straight away: **Durbuy and Marche-en-Famenne are an hour and a half to two hours from our warehouse**, Bastogne and Libramont around two hours, and **Arlon and Virton two and a half to three hours. Those are the longest trips we make.**",
   ],
   bouw: {
     kop: "Why do people hire a construction dehumidifier in the province of Luxembourg?",
@@ -54,10 +54,10 @@ export const REGIO: RegioEn = {
     kop: "Delivery in the province of Luxembourg: the longest trip, well planned",
     alineas: [
       "From Aartselaar we take the Brussels ring road and the E411 past Namur to the south-east. **We reach the Famenne, with Marche, Hotton and Durbuy, in an hour and a half to two hours.** Bastogne, Libramont, Neufchâteau and Saint-Hubert are around two hours away. For Arlon, Virton, Florenville and the rest of the south, allow two and a half to three hours. Because every trip is so long, we combine sites in the province where we can and agree the delivery time with you in advance.",
-      `On site the technician measures the moisture in the floor and walls, places the units where they are needed and runs the drain to a floor drain, a sink or outside. **Carrying the units upstairs is included in the price**; if they have to go up a ladder because the staircase is not in yet, the charge is ${LADDER_EN} per floor. You pay nothing extra for the mileage: a site in Virton costs the same drying package as a site in Durbuy.`,
+      `On site the technician measures the moisture in the floor and walls, places the units where they are needed and runs the drain to a floor drain, a sink or outside. **Carrying the units upstairs is included in the price**; if they have to go up a ladder because the staircase is not in yet, the charge is ${LADDER_EN} per floor. Transport fees depend on your site postcode.`,
     ],
     feiten: [
-      { label: "Delivery and installation", waarde: "Included in the drying package, no mileage charge" },
+      { label: "Delivery and installation", waarde: "Transport fee based on postcode" },
       { label: "Delivery time", waarde: "By appointment, we agree the delivery day together" },
       { label: "Driving time from our warehouse", waarde: "An hour and a half (Durbuy) to around three hours (Virton)" },
       { label: "Floor via ladder", waarde: `${LADDER_EN} per floor, let us know in advance` },
@@ -67,13 +67,13 @@ export const REGIO: RegioEn = {
   afhalen: {
     kop: "Collecting from the province of Luxembourg: do the sums first",
     alineas: [
-      "If you want to collect yourself, you drive to our warehouse in Aartselaar, on the A12 just south of Antwerp. From Marche that is about two hours' drive, from Arlon or Virton nearly three, and you do it twice: once to collect and once to return. **For a drying package that is a lost day, because delivery is already included.** Only if you have to be near Antwerp anyway and need a single dehumidifier for a long time should you book a fixed collection slot on a working day between 7.30 am and 5 pm.",
+      "If you want to collect yourself, you drive to our warehouse in Aartselaar, on the A12 just south of Antwerp. From Marche that is about two hours' drive, from Arlon or Virton nearly three, and you do it twice: once to collect and once to return. **Transport fees depend on your site postcode.** Only if you have to be near Antwerp anyway and need a single dehumidifier for a long time should you book a fixed collection slot on a working day between 7.30 am and 5 pm.",
     ],
     feiten: [
       { label: "Driving time to our collection point", waarde: "Around two hours (Marche) to nearly three hours (Arlon, Virton)" },
       { label: "Deposit", waarde: "None" },
       { label: "Transport", waarde: "Upright; if carried lying down, let it stand for 24 hours" },
-      { label: "Prefer delivery?", waarde: "The trip is already included in every package price" },
+      { label: "Prefer delivery?", waarde: "Transport fee based on postcode" },
     ],
   },
   faq: [
@@ -83,7 +83,7 @@ export const REGIO: RegioEn = {
     },
     {
       q: "Do you really come as far as Arlon or Virton?",
-      a: "Yes, although at two and a half to three hours' drive from Aartselaar it is our longest trip. That is why we bundle the sites in the south where we can and agree a fixed time rather than a half-day window. The price stays the same: delivery, installation and collection are included in the package, with no surcharge for the distance.",
+      a: "Yes, although at two and a half to three hours' drive from Aartselaar it is our longest trip. That is why we bundle the sites in the south where we can and agree a fixed time rather than a half-day window. Transport fees depend on your site postcode.",
     },
     {
       q: "I searched for Aarlen or Bastenaken. Is this the same page?",

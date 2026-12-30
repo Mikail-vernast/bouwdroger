@@ -302,7 +302,7 @@ const AfhalenPage = () => {
         <div className="af-range-grid">
           {["/vernast/eco-boost.webp", "/vernast/eco-revolution.webp", "/vernast/vent-axiaal.webp", "/vernast/kachel-30.webp"].map((src, i) => {
             const k = t.gamma.kaarten[i];
-            return <article key={src}><img src={src} alt={k.alt} loading="lazy" /><div><span>{k.span}</span><h3>{k.h3}</h3><p>{k.p}</p></div></article>;
+            return <article key={src}><img src={src} width={600} height={600} alt={k.alt} loading="lazy" /><div><span>{k.span}</span><h3>{k.h3}</h3><p>{k.p}</p></div></article>;
           })}
           {/*
             De condenspomp staat over de volle breedte en niet als vijfde kaart
@@ -310,7 +310,7 @@ const AfhalenPage = () => {
             rij. Ze is bovendien het enige toebehoren in de rij — de vier
             kaarten erboven zijn toestellen.
           */}
-          <article className="af-toebehoren"><img src="/vernast/condenspomp-product-v2.webp" alt={t.gamma.pomp.alt} loading="lazy" /><div><span>{t.gamma.pomp.span}</span><h3>{t.gamma.pomp.h3(pomp)}</h3><p>{t.gamma.pomp.p}<a className="af-text-link" href={lp("/verhuur/toebehoren/condenspomp")}>{t.gamma.pomp.link}</a></p></div></article>
+          <article className="af-toebehoren"><img src="/vernast/condenspomp-product-v2.webp" width={1254} height={1254} alt={t.gamma.pomp.alt} loading="lazy" /><div><span>{t.gamma.pomp.span}</span><h3>{t.gamma.pomp.h3(pomp)}</h3><p>{t.gamma.pomp.p}<a className="af-text-link" href={lp("/verhuur/toebehoren/condenspomp")}>{t.gamma.pomp.link}</a></p></div></article>
         </div>
         <div className="af-center"><a className="btn" href={lp("/verhuur/machines")}>{t.gamma.cta} <Arrow /></a></div>
       </div>
@@ -325,8 +325,14 @@ const AfhalenPage = () => {
         </div>
         <div className="af-map-card"><AfhaalRouteKaart /></div>
         <div className="rt-grid af-route-grid">
-          {t.locatie.route.map(([titel, tekst], i) => [String(i + 1), `/vernast/route-${i + 1}.webp`, titel, tekst]).map(([nr, foto, titel, tekst]) => (
-            <article className="rt" key={nr}><div className="im"><span className="n">{nr}</span><img src={foto} alt={t.locatie.routeAlt(titel)} loading="lazy" /></div><p><b>{titel}.</b> {tekst}</p></article>
+          {t.locatie.route.map(([titel, tekst], i) => (
+            <article className="rt" key={titel}>
+              <div className="im">
+                <span className="n">{i + 1}</span>
+                <img src={`/vernast/route-${i + 1}.webp`} width={1440} height={[871, 640, 827, 1074][i]} alt={t.locatie.routeAlt(titel)} loading="lazy" />
+              </div>
+              <p><b>{titel}.</b> {tekst}</p>
+            </article>
           ))}
         </div>
         <div className="af-location-actions">

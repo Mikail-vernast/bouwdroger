@@ -60,12 +60,12 @@ const G: Gemeente[] = [
     */
     title: "Bouwdroger huren Antwerpen stad en districten, Drooggarantie",
     description:
-      "Bouwdroger huren in Antwerpen stad en districten? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Antwerpen stad en districten? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Antwerpen stad en districten",
     kicker: "Antwerpen · levering op uw werf",
     rit: { afstand: "circa 12 km", tijd: "ongeveer twintig minuten" },
     intro: [
-      "Een bouwdroger huren in Antwerpen voor uw woning, appartement of werf? Vernast levert in de stad en de districten voor het drogen van chape, pleisterwerk en ruimtes na waterschade. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons om uw situatie te bespreken."
+      "Een bouwdroger huren in Antwerpen voor uw woning, appartement of werf? Vernast levert in de stad en de districten voor het drogen van chape, pleisterwerk en ruimtes na waterschade. Bereken uw huurprijs online of bel ons om uw situatie te bespreken."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Antwerpen",
@@ -96,7 +96,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Antwerpen",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Antwerpen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Antwerpen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Antwerpen",
@@ -137,12 +137,12 @@ const G: Gemeente[] = [
     slug: "berchem",
     title: "Bouwdroger huren Berchem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Berchem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Berchem? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Berchem",
     kicker: "Berchem · levering op uw werf",
     rit: { afstand: "circa 9 km", tijd: "ongeveer een kwartier" },
     intro: [
-      "Een bouwdroger nodig in Berchem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Berchem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Berchem",
@@ -173,7 +173,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Berchem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Berchem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Berchem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Berchem",
@@ -214,12 +214,12 @@ const G: Gemeente[] = [
     slug: "borgerhout",
     title: "Bouwdroger huren Borgerhout, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Borgerhout? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Borgerhout? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Borgerhout",
     kicker: "Borgerhout · levering op uw werf",
     rit: { afstand: "circa 11 km", tijd: "ongeveer twintig minuten" },
     intro: [
-      "Een bouwdroger nodig in Borgerhout voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Borgerhout voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Borgerhout",
@@ -250,7 +250,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Borgerhout",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Borgerhout, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Borgerhout, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Borgerhout",
@@ -291,12 +291,12 @@ const G: Gemeente[] = [
     slug: "deurne",
     title: "Bouwdroger huren Deurne, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Deurne? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Deurne? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Deurne",
     kicker: "Deurne · levering op uw werf",
     rit: { afstand: "circa 13 km", tijd: "ongeveer twintig minuten" },
     intro: [
-      "Een bouwdroger nodig in Deurne voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Deurne voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Deurne",
@@ -327,7 +327,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Deurne",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Deurne, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Deurne, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Deurne",
@@ -368,12 +368,12 @@ const G: Gemeente[] = [
     slug: "merksem",
     title: "Bouwdroger huren Merksem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Merksem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Merksem? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Merksem",
     kicker: "Merksem · levering op uw werf",
     rit: { afstand: "circa 16 km", tijd: "ongeveer vijfentwintig minuten" },
     intro: [
-      "Een bouwdroger nodig in Merksem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Merksem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Merksem",
@@ -404,7 +404,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Merksem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Merksem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Merksem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Merksem",
@@ -445,12 +445,12 @@ const G: Gemeente[] = [
     slug: "hoboken",
     title: "Bouwdroger huren Hoboken, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hoboken? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Hoboken? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Hoboken",
     kicker: "Hoboken · levering op uw werf",
     rit: { afstand: "circa 6 km", tijd: "ongeveer tien minuten" },
     intro: [
-      "Een bouwdroger nodig in Hoboken voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Hoboken voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Hoboken",
@@ -481,7 +481,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Hoboken",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Hoboken, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Hoboken, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Hoboken",
@@ -522,12 +522,12 @@ const G: Gemeente[] = [
     slug: "ekeren",
     title: "Bouwdroger huren Ekeren, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ekeren? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Ekeren? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Ekeren",
     kicker: "Ekeren · levering op uw werf",
     rit: { afstand: "circa 19 km", tijd: "ongeveer vijfentwintig minuten" },
     intro: [
-      "Een bouwdroger nodig in Ekeren voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Ekeren voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Ekeren",
@@ -558,7 +558,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Ekeren",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Ekeren, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Ekeren, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Ekeren",
@@ -599,12 +599,12 @@ const G: Gemeente[] = [
     slug: "berendrecht-zandvliet",
     title: "Bouwdroger huren Berendrecht en Zandvliet, Drooggarantie",
     description:
-      "Bouwdroger huren in Berendrecht en Zandvliet? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Berendrecht en Zandvliet? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Berendrecht en Zandvliet",
     kicker: "Berendrecht en Zandvliet · levering op uw werf",
     rit: { afstand: "circa 35 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Berendrecht en Zandvliet voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Berendrecht en Zandvliet voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Berendrecht en Zandvliet",
@@ -635,7 +635,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Berendrecht en Zandvliet",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Berendrecht en Zandvliet, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Berendrecht en Zandvliet, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Berendrecht en Zandvliet",
@@ -676,12 +676,12 @@ const G: Gemeente[] = [
     slug: "borsbeek",
     title: "Bouwdroger huren Borsbeek, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Borsbeek? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Borsbeek? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Borsbeek",
     kicker: "Borsbeek · levering op uw werf",
     rit: { afstand: "circa 14 km", tijd: "ongeveer twintig minuten" },
     intro: [
-      "Een bouwdroger nodig in Borsbeek voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Borsbeek voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Borsbeek",
@@ -712,7 +712,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Borsbeek",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Borsbeek, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Borsbeek, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Borsbeek",
@@ -753,12 +753,12 @@ const G: Gemeente[] = [
     slug: "boechout",
     title: "Bouwdroger huren Boechout, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Boechout? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Boechout? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Boechout",
     kicker: "Boechout · levering op uw werf",
     rit: { afstand: "circa 11 km", tijd: "ongeveer een kwartier" },
     intro: [
-      "Een bouwdroger nodig in Boechout voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Boechout voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Boechout",
@@ -789,7 +789,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Boechout",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Boechout, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Boechout, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Boechout",
@@ -830,12 +830,12 @@ const G: Gemeente[] = [
     slug: "hove",
     title: "Bouwdroger huren Hove, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hove? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Hove? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Hove",
     kicker: "Hove · levering op uw werf",
     rit: { afstand: "circa 12 km", tijd: "ongeveer een kwartier" },
     intro: [
-      "Een bouwdroger nodig in Hove voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Hove voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Hove",
@@ -866,7 +866,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Hove",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Hove, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Hove, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Hove",
@@ -907,12 +907,12 @@ const G: Gemeente[] = [
     slug: "lint",
     title: "Bouwdroger huren Lint, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lint? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Lint? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Lint",
     kicker: "Lint · levering op uw werf",
     rit: { afstand: "circa 13 km", tijd: "ongeveer twintig minuten" },
     intro: [
-      "Een bouwdroger nodig in Lint voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Lint voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Lint",
@@ -943,7 +943,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Lint",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Lint, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Lint, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Lint",
@@ -984,12 +984,12 @@ const G: Gemeente[] = [
     slug: "hemiksem",
     title: "Bouwdroger huren Hemiksem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hemiksem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Hemiksem? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Hemiksem",
     kicker: "Hemiksem · levering op uw werf",
     rit: { afstand: "circa 5 km", tijd: "ongeveer tien minuten" },
     intro: [
-      "Een bouwdroger nodig in Hemiksem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Hemiksem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Hemiksem",
@@ -1020,7 +1020,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Hemiksem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Hemiksem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Hemiksem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Hemiksem",
@@ -1061,12 +1061,12 @@ const G: Gemeente[] = [
     slug: "niel",
     title: "Bouwdroger huren Niel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Niel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Niel? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Niel",
     kicker: "Niel · levering op uw werf",
     rit: { afstand: "circa 7 km", tijd: "ongeveer tien minuten" },
     intro: [
-      "Een bouwdroger nodig in Niel voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Niel voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Niel",
@@ -1097,7 +1097,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Niel",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Niel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Niel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Niel",
@@ -1138,12 +1138,12 @@ const G: Gemeente[] = [
     slug: "rumst",
     title: "Bouwdroger huren Rumst, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Rumst? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Rumst? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Rumst",
     kicker: "Rumst · levering op uw werf",
     rit: { afstand: "circa 10 km", tijd: "ongeveer een kwartier" },
     intro: [
-      "Een bouwdroger nodig in Rumst voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Rumst voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Rumst",
@@ -1174,7 +1174,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Rumst",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Rumst, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Rumst, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Rumst",
@@ -1215,12 +1215,12 @@ const G: Gemeente[] = [
     slug: "schelle",
     title: "Bouwdroger huren Schelle, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Schelle? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Schelle? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Schelle",
     kicker: "Schelle · levering op uw werf",
     rit: { afstand: "circa 5 km", tijd: "ongeveer tien minuten" },
     intro: [
-      "Een bouwdroger nodig in Schelle voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Schelle voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Schelle",
@@ -1251,7 +1251,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Schelle",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Schelle, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Schelle, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Schelle",
@@ -1292,12 +1292,12 @@ const G: Gemeente[] = [
     slug: "bornem",
     title: "Bouwdroger huren Bornem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bornem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Bornem? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Bornem",
     kicker: "Bornem · levering op uw werf",
     rit: { afstand: "circa 22 km", tijd: "ongeveer vijfentwintig minuten" },
     intro: [
-      "Een bouwdroger nodig in Bornem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Bornem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Bornem",
@@ -1328,7 +1328,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Bornem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Bornem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Bornem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Bornem",
@@ -1369,12 +1369,12 @@ const G: Gemeente[] = [
     slug: "puurs-sint-amands",
     title: "Bouwdroger huren Puurs-Sint-Amands, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Puurs-Sint-Amands? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Puurs-Sint-Amands? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Puurs-Sint-Amands",
     kicker: "Puurs-Sint-Amands · levering op uw werf",
     rit: { afstand: "circa 20 km", tijd: "ongeveer vijfentwintig minuten" },
     intro: [
-      "Een bouwdroger nodig in Puurs-Sint-Amands voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Puurs-Sint-Amands voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Puurs-Sint-Amands",
@@ -1405,7 +1405,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Puurs-Sint-Amands",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Puurs-Sint-Amands, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Puurs-Sint-Amands, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Puurs-Sint-Amands",
@@ -1446,12 +1446,12 @@ const G: Gemeente[] = [
     slug: "willebroek",
     title: "Bouwdroger huren Willebroek, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Willebroek? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Willebroek? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Willebroek",
     kicker: "Willebroek · levering op uw werf",
     rit: { afstand: "circa 15 km", tijd: "ongeveer twintig minuten" },
     intro: [
-      "Een bouwdroger nodig in Willebroek voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Willebroek voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Willebroek",
@@ -1482,7 +1482,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Willebroek",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Willebroek, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Willebroek, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Willebroek",
@@ -1523,12 +1523,12 @@ const G: Gemeente[] = [
     slug: "berlaar",
     title: "Bouwdroger huren Berlaar, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Berlaar? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Berlaar? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Berlaar",
     kicker: "Berlaar · levering op uw werf",
     rit: { afstand: "circa 22 km", tijd: "ongeveer vijfentwintig minuten" },
     intro: [
-      "Een bouwdroger nodig in Berlaar voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Berlaar voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Berlaar",
@@ -1559,7 +1559,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Berlaar",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Berlaar, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Berlaar, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Berlaar",
@@ -1600,12 +1600,12 @@ const G: Gemeente[] = [
     slug: "bonheiden",
     title: "Bouwdroger huren Bonheiden, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bonheiden? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Bonheiden? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Bonheiden",
     kicker: "Bonheiden · levering op uw werf",
     rit: { afstand: "circa 24 km", tijd: "ongeveer een halfuur" },
     intro: [
-      "Een bouwdroger nodig in Bonheiden voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Bonheiden voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Bonheiden",
@@ -1636,7 +1636,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Bonheiden",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Bonheiden, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Bonheiden, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Bonheiden",
@@ -1677,12 +1677,12 @@ const G: Gemeente[] = [
     slug: "nijlen",
     title: "Bouwdroger huren Nijlen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Nijlen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Nijlen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Nijlen",
     kicker: "Nijlen · levering op uw werf",
     rit: { afstand: "circa 24 km", tijd: "ongeveer een halfuur" },
     intro: [
-      "Een bouwdroger nodig in Nijlen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Nijlen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Nijlen",
@@ -1713,7 +1713,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Nijlen",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Nijlen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Nijlen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Nijlen",
@@ -1754,12 +1754,12 @@ const G: Gemeente[] = [
     slug: "putte",
     title: "Bouwdroger huren Putte, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Putte? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Putte? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Putte",
     kicker: "Putte · levering op uw werf",
     rit: { afstand: "circa 27 km", tijd: "ongeveer een halfuur" },
     intro: [
-      "Een bouwdroger nodig in Putte voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Putte voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Putte",
@@ -1790,7 +1790,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Putte",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Putte, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Putte, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Putte",
@@ -1831,12 +1831,12 @@ const G: Gemeente[] = [
     slug: "sint-katelijne-waver",
     title: "Bouwdroger huren Sint-Katelijne-Waver, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sint-Katelijne-Waver? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Sint-Katelijne-Waver? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Sint-Katelijne-Waver",
     kicker: "Sint-Katelijne-Waver · levering op uw werf",
     rit: { afstand: "circa 19 km", tijd: "ongeveer vijfentwintig minuten" },
     intro: [
-      "Een bouwdroger nodig in Sint-Katelijne-Waver voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Sint-Katelijne-Waver voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Sint-Katelijne-Waver",
@@ -1867,7 +1867,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Sint-Katelijne-Waver",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Sint-Katelijne-Waver, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Sint-Katelijne-Waver, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Sint-Katelijne-Waver",
@@ -1908,12 +1908,12 @@ const G: Gemeente[] = [
     slug: "wommelgem",
     title: "Bouwdroger huren Wommelgem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Wommelgem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Wommelgem? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Wommelgem",
     kicker: "Wommelgem · levering op uw werf",
     rit: { afstand: "circa 16 km", tijd: "ongeveer twintig minuten" },
     intro: [
-      "Een bouwdroger nodig in Wommelgem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Wommelgem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Wommelgem",
@@ -1944,7 +1944,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Wommelgem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Wommelgem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Wommelgem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Wommelgem",
@@ -1985,12 +1985,12 @@ const G: Gemeente[] = [
     slug: "wijnegem",
     title: "Bouwdroger huren Wijnegem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Wijnegem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Wijnegem? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Wijnegem",
     kicker: "Wijnegem · levering op uw werf",
     rit: { afstand: "circa 17 km", tijd: "ongeveer twintig minuten" },
     intro: [
-      "Een bouwdroger nodig in Wijnegem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Wijnegem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Wijnegem",
@@ -2021,7 +2021,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Wijnegem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Wijnegem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Wijnegem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Wijnegem",
@@ -2062,12 +2062,12 @@ const G: Gemeente[] = [
     slug: "ranst",
     title: "Bouwdroger huren Ranst, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ranst? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Ranst? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Ranst",
     kicker: "Ranst · levering op uw werf",
     rit: { afstand: "circa 20 km", tijd: "ongeveer vijfentwintig minuten" },
     intro: [
-      "Een bouwdroger nodig in Ranst voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Ranst voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Ranst",
@@ -2098,7 +2098,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Ranst",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Ranst, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Ranst, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Ranst",
@@ -2139,12 +2139,12 @@ const G: Gemeente[] = [
     slug: "schilde",
     title: "Bouwdroger huren Schilde, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Schilde? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Schilde? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Schilde",
     kicker: "Schilde · levering op uw werf",
     rit: { afstand: "circa 19 km", tijd: "ongeveer vijfentwintig minuten" },
     intro: [
-      "Een bouwdroger nodig in Schilde voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Schilde voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Schilde",
@@ -2175,7 +2175,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Schilde",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Schilde, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Schilde, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Schilde",
@@ -2216,12 +2216,12 @@ const G: Gemeente[] = [
     slug: "zoersel",
     title: "Bouwdroger huren Zoersel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zoersel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Zoersel? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Zoersel",
     kicker: "Zoersel · levering op uw werf",
     rit: { afstand: "circa 25 km", tijd: "ongeveer een halfuur" },
     intro: [
-      "Een bouwdroger nodig in Zoersel voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Zoersel voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Zoersel",
@@ -2252,7 +2252,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Zoersel",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Zoersel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Zoersel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Zoersel",
@@ -2293,12 +2293,12 @@ const G: Gemeente[] = [
     slug: "zandhoven",
     title: "Bouwdroger huren Zandhoven, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zandhoven? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Zandhoven? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Zandhoven",
     kicker: "Zandhoven · levering op uw werf",
     rit: { afstand: "circa 26 km", tijd: "ongeveer een halfuur" },
     intro: [
-      "Een bouwdroger nodig in Zandhoven voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Zandhoven voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Zandhoven",
@@ -2329,7 +2329,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Zandhoven",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Zandhoven, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Zandhoven, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Zandhoven",
@@ -2370,12 +2370,12 @@ const G: Gemeente[] = [
     slug: "malle",
     title: "Bouwdroger huren Malle, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Malle? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Malle? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Malle",
     kicker: "Malle · levering op uw werf",
     rit: { afstand: "circa 28 km", tijd: "ongeveer een halfuur" },
     intro: [
-      "Een bouwdroger nodig in Malle voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Malle voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Malle",
@@ -2406,7 +2406,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Malle",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Malle, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Malle, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Malle",
@@ -2447,12 +2447,12 @@ const G: Gemeente[] = [
     slug: "brecht",
     title: "Bouwdroger huren Brecht, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Brecht? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Brecht? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Brecht",
     kicker: "Brecht · levering op uw werf",
     rit: { afstand: "circa 29 km", tijd: "ongeveer een halfuur" },
     intro: [
-      "Een bouwdroger nodig in Brecht voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Brecht voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Brecht",
@@ -2483,7 +2483,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Brecht",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Brecht, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Brecht, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Brecht",
@@ -2524,12 +2524,12 @@ const G: Gemeente[] = [
     slug: "kapellen",
     title: "Bouwdroger huren Kapellen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kapellen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Kapellen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Kapellen",
     kicker: "Kapellen · levering op uw werf",
     rit: { afstand: "circa 23 km", tijd: "ongeveer vijfentwintig minuten" },
     intro: [
-      "Een bouwdroger nodig in Kapellen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Kapellen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Kapellen",
@@ -2560,7 +2560,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Kapellen",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Kapellen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Kapellen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Kapellen",
@@ -2601,12 +2601,12 @@ const G: Gemeente[] = [
     slug: "stabroek",
     title: "Bouwdroger huren Stabroek, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Stabroek? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Stabroek? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Stabroek",
     kicker: "Stabroek · levering op uw werf",
     rit: { afstand: "circa 27 km", tijd: "ongeveer een halfuur" },
     intro: [
-      "Een bouwdroger nodig in Stabroek voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Stabroek voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Stabroek",
@@ -2637,7 +2637,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Stabroek",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Stabroek, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Stabroek, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Stabroek",
@@ -2678,12 +2678,12 @@ const G: Gemeente[] = [
     slug: "kalmthout",
     title: "Bouwdroger huren Kalmthout, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kalmthout? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Kalmthout? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Kalmthout",
     kicker: "Kalmthout · levering op uw werf",
     rit: { afstand: "circa 32 km", tijd: "ongeveer vijfendertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Kalmthout voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Kalmthout voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Kalmthout",
@@ -2714,7 +2714,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Kalmthout",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Kalmthout, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Kalmthout, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Kalmthout",
@@ -2755,12 +2755,12 @@ const G: Gemeente[] = [
     slug: "wuustwezel",
     title: "Bouwdroger huren Wuustwezel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Wuustwezel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Wuustwezel? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Wuustwezel",
     kicker: "Wuustwezel · levering op uw werf",
     rit: { afstand: "circa 34 km", tijd: "ongeveer vijfendertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Wuustwezel voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Wuustwezel voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Wuustwezel",
@@ -2791,7 +2791,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Wuustwezel",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Wuustwezel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Wuustwezel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Wuustwezel",
@@ -2832,12 +2832,12 @@ const G: Gemeente[] = [
     slug: "essen",
     title: "Bouwdroger huren Essen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Essen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Essen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Essen",
     kicker: "Essen · levering op uw werf",
     rit: { afstand: "circa 40 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Essen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Essen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Essen",
@@ -2868,7 +2868,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Essen",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Essen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Essen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Essen",
@@ -2909,12 +2909,12 @@ const G: Gemeente[] = [
     slug: "grobbendonk",
     title: "Bouwdroger huren Grobbendonk, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Grobbendonk? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Grobbendonk? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Grobbendonk",
     kicker: "Grobbendonk · levering op uw werf",
     rit: { afstand: "circa 27 km", tijd: "ongeveer een halfuur" },
     intro: [
-      "Een bouwdroger nodig in Grobbendonk voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Grobbendonk voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Grobbendonk",
@@ -2945,7 +2945,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Grobbendonk",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Grobbendonk, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Grobbendonk, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Grobbendonk",
@@ -2986,12 +2986,12 @@ const G: Gemeente[] = [
     slug: "herenthout",
     title: "Bouwdroger huren Herenthout, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Herenthout? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Herenthout? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Herenthout",
     kicker: "Herenthout · levering op uw werf",
     rit: { afstand: "circa 28 km", tijd: "ongeveer een halfuur" },
     intro: [
-      "Een bouwdroger nodig in Herenthout voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Herenthout voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Herenthout",
@@ -3022,7 +3022,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Herenthout",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Herenthout, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Herenthout, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Herenthout",
@@ -3063,12 +3063,12 @@ const G: Gemeente[] = [
     slug: "vorselaar",
     title: "Bouwdroger huren Vorselaar, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Vorselaar? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Vorselaar? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Vorselaar",
     kicker: "Vorselaar · levering op uw werf",
     rit: { afstand: "circa 30 km", tijd: "ongeveer een halfuur" },
     intro: [
-      "Een bouwdroger nodig in Vorselaar voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Vorselaar voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Vorselaar",
@@ -3099,7 +3099,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Vorselaar",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Vorselaar, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Vorselaar, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Vorselaar",
@@ -3140,12 +3140,12 @@ const G: Gemeente[] = [
     slug: "lille",
     title: "Bouwdroger huren Lille, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lille? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Lille? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Lille",
     kicker: "Lille · levering op uw werf",
     rit: { afstand: "circa 33 km", tijd: "ongeveer vijfendertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Lille voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Lille voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Lille",
@@ -3176,7 +3176,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Lille",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Lille, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Lille, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Lille",
@@ -3217,12 +3217,12 @@ const G: Gemeente[] = [
     slug: "vosselaar",
     title: "Bouwdroger huren Vosselaar, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Vosselaar? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Vosselaar? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Vosselaar",
     kicker: "Vosselaar · levering op uw werf",
     rit: { afstand: "circa 37 km", tijd: "ongeveer vijfendertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Vosselaar voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Vosselaar voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Vosselaar",
@@ -3253,7 +3253,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Vosselaar",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Vosselaar, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Vosselaar, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Vosselaar",
@@ -3294,12 +3294,12 @@ const G: Gemeente[] = [
     slug: "beerse",
     title: "Bouwdroger huren Beerse, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Beerse? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Beerse? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Beerse",
     kicker: "Beerse · levering op uw werf",
     rit: { afstand: "circa 36 km", tijd: "ongeveer vijfendertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Beerse voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Beerse voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Beerse",
@@ -3330,7 +3330,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Beerse",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Beerse, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Beerse, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Beerse",
@@ -3371,12 +3371,12 @@ const G: Gemeente[] = [
     slug: "rijkevorsel",
     title: "Bouwdroger huren Rijkevorsel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Rijkevorsel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Rijkevorsel? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Rijkevorsel",
     kicker: "Rijkevorsel · levering op uw werf",
     rit: { afstand: "circa 34 km", tijd: "ongeveer vijfendertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Rijkevorsel voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Rijkevorsel voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Rijkevorsel",
@@ -3407,7 +3407,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Rijkevorsel",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Rijkevorsel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Rijkevorsel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Rijkevorsel",
@@ -3448,12 +3448,12 @@ const G: Gemeente[] = [
     slug: "merksplas",
     title: "Bouwdroger huren Merksplas, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Merksplas? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Merksplas? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Merksplas",
     kicker: "Merksplas · levering op uw werf",
     rit: { afstand: "circa 40 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Merksplas voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Merksplas voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Merksplas",
@@ -3484,7 +3484,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Merksplas",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Merksplas, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Merksplas, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Merksplas",
@@ -3525,12 +3525,12 @@ const G: Gemeente[] = [
     slug: "hoogstraten",
     title: "Bouwdroger huren Hoogstraten, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hoogstraten? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Hoogstraten? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Hoogstraten",
     kicker: "Hoogstraten · levering op uw werf",
     rit: { afstand: "circa 42 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Hoogstraten voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Hoogstraten voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Hoogstraten",
@@ -3561,7 +3561,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Hoogstraten",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Hoogstraten, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Hoogstraten, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Hoogstraten",
@@ -3602,12 +3602,12 @@ const G: Gemeente[] = [
     slug: "oud-turnhout",
     title: "Bouwdroger huren Oud-Turnhout, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Oud-Turnhout? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Oud-Turnhout? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Oud-Turnhout",
     kicker: "Oud-Turnhout · levering op uw werf",
     rit: { afstand: "circa 43 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Oud-Turnhout voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Oud-Turnhout voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Oud-Turnhout",
@@ -3638,7 +3638,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Oud-Turnhout",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Oud-Turnhout, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Oud-Turnhout, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Oud-Turnhout",
@@ -3679,12 +3679,12 @@ const G: Gemeente[] = [
     slug: "arendonk",
     title: "Bouwdroger huren Arendonk, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Arendonk? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Arendonk? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Arendonk",
     kicker: "Arendonk · levering op uw werf",
     rit: { afstand: "circa 48 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Arendonk voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Arendonk voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Arendonk",
@@ -3715,7 +3715,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Arendonk",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Arendonk, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Arendonk, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Arendonk",
@@ -3756,12 +3756,12 @@ const G: Gemeente[] = [
     slug: "ravels",
     title: "Bouwdroger huren Ravels, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ravels? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Ravels? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Ravels",
     kicker: "Ravels · levering op uw werf",
     rit: { afstand: "circa 47 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Ravels voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Ravels voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Ravels",
@@ -3792,7 +3792,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Ravels",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Ravels, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Ravels, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Ravels",
@@ -3833,12 +3833,12 @@ const G: Gemeente[] = [
     slug: "baarle-hertog",
     title: "Bouwdroger huren Baarle-Hertog, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Baarle-Hertog? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Baarle-Hertog? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Baarle-Hertog",
     kicker: "Baarle-Hertog · levering op uw werf",
     rit: { afstand: "circa 46 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Baarle-Hertog voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Baarle-Hertog voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Baarle-Hertog",
@@ -3869,7 +3869,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Baarle-Hertog",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Baarle-Hertog, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Baarle-Hertog, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Baarle-Hertog",
@@ -3910,12 +3910,12 @@ const G: Gemeente[] = [
     slug: "retie",
     title: "Bouwdroger huren Retie, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Retie? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Retie? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Retie",
     kicker: "Retie · levering op uw werf",
     rit: { afstand: "circa 45 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Retie voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Retie voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Retie",
@@ -3946,7 +3946,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Retie",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Retie, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Retie, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Retie",
@@ -3987,12 +3987,12 @@ const G: Gemeente[] = [
     slug: "dessel",
     title: "Bouwdroger huren Dessel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Dessel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Dessel? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Dessel",
     kicker: "Dessel · levering op uw werf",
     rit: { afstand: "circa 48 km", tijd: "ongeveer vijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Dessel voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Dessel voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Dessel",
@@ -4023,7 +4023,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Dessel",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Dessel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Dessel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Dessel",
@@ -4064,12 +4064,12 @@ const G: Gemeente[] = [
     slug: "kasterlee",
     title: "Bouwdroger huren Kasterlee, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kasterlee? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Kasterlee? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Kasterlee",
     kicker: "Kasterlee · levering op uw werf",
     rit: { afstand: "circa 40 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Kasterlee voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Kasterlee voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Kasterlee",
@@ -4100,7 +4100,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Kasterlee",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Kasterlee, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Kasterlee, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Kasterlee",
@@ -4141,12 +4141,12 @@ const G: Gemeente[] = [
     slug: "olen",
     title: "Bouwdroger huren Olen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Olen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Olen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Olen",
     kicker: "Olen · levering op uw werf",
     rit: { afstand: "circa 33 km", tijd: "ongeveer vijfendertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Olen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Olen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Olen",
@@ -4177,7 +4177,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Olen",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Olen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Olen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Olen",
@@ -4218,12 +4218,12 @@ const G: Gemeente[] = [
     slug: "westerlo",
     title: "Bouwdroger huren Westerlo, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Westerlo? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Westerlo? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Westerlo",
     kicker: "Westerlo · levering op uw werf",
     rit: { afstand: "circa 36 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Westerlo voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Westerlo voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Westerlo",
@@ -4254,7 +4254,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Westerlo",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Westerlo, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Westerlo, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Westerlo",
@@ -4295,12 +4295,12 @@ const G: Gemeente[] = [
     slug: "herselt",
     title: "Bouwdroger huren Herselt, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Herselt? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Herselt? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Herselt",
     kicker: "Herselt · levering op uw werf",
     rit: { afstand: "circa 40 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Herselt voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Herselt voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Herselt",
@@ -4331,7 +4331,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Herselt",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Herselt, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Herselt, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Herselt",
@@ -4372,12 +4372,12 @@ const G: Gemeente[] = [
     slug: "hulshout",
     title: "Bouwdroger huren Hulshout, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hulshout? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Hulshout? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Hulshout",
     kicker: "Hulshout · levering op uw werf",
     rit: { afstand: "circa 33 km", tijd: "ongeveer vijfendertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Hulshout voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Hulshout voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Hulshout",
@@ -4408,7 +4408,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Hulshout",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Hulshout, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Hulshout, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Hulshout",
@@ -4449,12 +4449,12 @@ const G: Gemeente[] = [
     slug: "laakdal",
     title: "Bouwdroger huren Laakdal, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Laakdal? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Laakdal? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Laakdal",
     kicker: "Laakdal · levering op uw werf",
     rit: { afstand: "circa 45 km", tijd: "ongeveer vijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Laakdal voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Laakdal voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Laakdal",
@@ -4485,7 +4485,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Laakdal",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Laakdal, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Laakdal, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Laakdal",
@@ -4526,12 +4526,12 @@ const G: Gemeente[] = [
     slug: "meerhout",
     title: "Bouwdroger huren Meerhout, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Meerhout? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Meerhout? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Meerhout",
     kicker: "Meerhout · levering op uw werf",
     rit: { afstand: "circa 46 km", tijd: "ongeveer vijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Meerhout voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Meerhout voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Meerhout",
@@ -4562,7 +4562,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Meerhout",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Meerhout, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Meerhout, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Meerhout",
@@ -4603,12 +4603,12 @@ const G: Gemeente[] = [
     slug: "balen",
     title: "Bouwdroger huren Balen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Balen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Balen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Balen",
     kicker: "Balen · levering op uw werf",
     rit: { afstand: "circa 52 km", tijd: "ongeveer vijfenvijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Balen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Balen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Balen",
@@ -4639,7 +4639,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Balen",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Balen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Balen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Balen",
@@ -4680,12 +4680,12 @@ const G: Gemeente[] = [
     slug: "temse",
     title: "Bouwdroger huren Temse, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Temse? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Temse? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Temse",
     kicker: "Temse · levering op uw werf",
     rit: { afstand: "circa 22 km", tijd: "ongeveer vijfentwintig minuten" },
     intro: [
-      "Een bouwdroger nodig in Temse voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Temse voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Temse",
@@ -4716,7 +4716,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Temse",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Temse, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Temse, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Temse",
@@ -4757,12 +4757,12 @@ const G: Gemeente[] = [
     slug: "beveren-kruibeke-zwijndrecht",
     title: "Bouwdroger huren Beveren-Kruibeke-Zwijndrecht, Drooggarantie",
     description:
-      "Bouwdroger huren in Beveren-Kruibeke-Zwijndrecht? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Beveren-Kruibeke-Zwijndrecht? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Beveren-Kruibeke-Zwijndrecht",
     kicker: "Beveren-Kruibeke-Zwijndrecht · levering op uw werf",
     rit: { afstand: "circa 25 km", tijd: "ongeveer vijfentwintig minuten" },
     intro: [
-      "Een bouwdroger nodig in Beveren-Kruibeke-Zwijndrecht voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Beveren-Kruibeke-Zwijndrecht voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Beveren-Kruibeke-Zwijndrecht",
@@ -4793,7 +4793,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Beveren-Kruibeke-Zwijndrecht",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Beveren-Kruibeke-Zwijndrecht, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Beveren-Kruibeke-Zwijndrecht, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Beveren-Kruibeke-Zwijndrecht",
@@ -4834,12 +4834,12 @@ const G: Gemeente[] = [
     slug: "sint-niklaas",
     title: "Bouwdroger huren Sint-Niklaas, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sint-Niklaas? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Sint-Niklaas? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Sint-Niklaas",
     kicker: "Sint-Niklaas · levering op uw werf",
     rit: { afstand: "circa 28 km", tijd: "ongeveer een halfuur" },
     intro: [
-      "Een bouwdroger nodig in Sint-Niklaas voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Sint-Niklaas voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Sint-Niklaas",
@@ -4870,7 +4870,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Sint-Niklaas",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Sint-Niklaas, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Sint-Niklaas, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Sint-Niklaas",
@@ -4911,12 +4911,12 @@ const G: Gemeente[] = [
     slug: "waasmunster",
     title: "Bouwdroger huren Waasmunster, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Waasmunster? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Waasmunster? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Waasmunster",
     kicker: "Waasmunster · levering op uw werf",
     rit: { afstand: "circa 32 km", tijd: "ongeveer een halfuur" },
     intro: [
-      "Een bouwdroger nodig in Waasmunster voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Waasmunster voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Waasmunster",
@@ -4947,7 +4947,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Waasmunster",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Waasmunster, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Waasmunster, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Waasmunster",
@@ -4988,12 +4988,12 @@ const G: Gemeente[] = [
     slug: "lokeren",
     title: "Bouwdroger huren Lokeren, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lokeren? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Lokeren? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Lokeren",
     kicker: "Lokeren · levering op uw werf",
     rit: { afstand: "circa 38 km", tijd: "ongeveer vijfendertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Lokeren voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Lokeren voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Lokeren",
@@ -5024,7 +5024,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Lokeren",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Lokeren, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Lokeren, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Lokeren",
@@ -5065,12 +5065,12 @@ const G: Gemeente[] = [
     slug: "sint-gillis-waas",
     title: "Bouwdroger huren Sint-Gillis-Waas, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sint-Gillis-Waas? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Sint-Gillis-Waas? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Sint-Gillis-Waas",
     kicker: "Sint-Gillis-Waas · levering op uw werf",
     rit: { afstand: "circa 33 km", tijd: "ongeveer vijfendertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Sint-Gillis-Waas voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Sint-Gillis-Waas voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Sint-Gillis-Waas",
@@ -5101,7 +5101,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Sint-Gillis-Waas",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Sint-Gillis-Waas, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Sint-Gillis-Waas, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Sint-Gillis-Waas",
@@ -5142,12 +5142,12 @@ const G: Gemeente[] = [
     slug: "stekene",
     title: "Bouwdroger huren Stekene, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Stekene? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Stekene? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Stekene",
     kicker: "Stekene · levering op uw werf",
     rit: { afstand: "circa 36 km", tijd: "ongeveer vijfendertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Stekene voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Stekene voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Stekene",
@@ -5178,7 +5178,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Stekene",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Stekene, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Stekene, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Stekene",
@@ -5217,23 +5217,19 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "gent",
-    title: "Bouwdroger huren Gent, 100% Drooggarantie",
+    title: "Bouwdroger huren in Gent | Prijzen en levering per postcode",
     description:
-      "Bouwdroger huren in Gent? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger nodig in Gent? Vergelijk het transport naar Gent, Drongen en Mariakerke. Kies een losse droger of een pakket met plaatsing en vochtmeting.",
     h1: "Bouwdroger huren in Gent",
     kicker: "Gent · levering op uw werf",
     rit: { afstand: "circa 60 km", tijd: "ongeveer vijftig minuten" },
-    intro: [
-      "Een bouwdroger nodig in Gent voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
-    ],
+    intro: ["In Gent kan de prijs voor levering verschillen per deelgemeente. **Controleer de postcode van de werf**, ook als uw factuuradres in het centrum ligt. Hieronder ziet u de tarieven voor onder meer Gent, Mariakerke en Drongen."],
     bouw: {
-      kop: "Bouwdroging voor uw project in Gent",
+      kop: "Een bouwdroger laten leveren in de Gentse binnenstad",
       alineas: [
-        "Vernast levert in Gent en in omliggende plaatsen zoals Destelbergen, Merelbeke-Melle, Lochristi. Vermeld bij uw aanvraag het volledige werfadres en wie ons ter plaatse kan ontvangen. Zo kunnen we de levering en plaatsing vooraf afspreken.",
-        "Droogt u een appartement of een verdieping? Geef door of er een lift of vaste trap is en hoe breed de toegang is. De beschikbare ruimte bepaalt mee welke toestellen we kunnen plaatsen. Spreek bij een gedeeld gebouw vooraf af wie de deur opent en waar materiaal mag worden neergezet.",
-        "Nieuwe chape en pleisterwerk brengen vocht in het gebouw. Voor de keuze van een droogpakket zijn vooral het materiaal, de dikte, het volume en de temperatuur van belang. Geef ook door wanneer het materiaal is aangebracht. De droogopstelling en het startmoment moeten passen bij de voorschriften van uw aannemer of materiaalleverancier.",
-        "**De droogtijd volgt uit de omstandigheden op uw werf.** Dikte en samenstelling van het materiaal, temperatuur en luchtvochtigheid spelen allemaal mee. Een droge bovenlaag betekent niet automatisch dat de volledige vloer of muur klaar is voor afwerking. Stem de controle van het restvocht af met uw vloerlegger of schilder."
-      ]
+        "Ligt de werf in een autovrij gebied? Geef bij de reservatie de straat en de bereikbare ingang door. Spreek vooraf af wie de toegang regelt en waar de technieker kan lossen. Een voordeur aan een winkelstraat en een leveringsingang aan de achterkant kunnen een andere aanrijroute vragen.",
+        "Bij een appartement in het centrum is ook de weg van de bestelwagen tot de natte ruimte van belang. Meet de liftdeur en geef het aantal trappen door. Is er geen afvoer in de kamer, vermeld dan waar de dichtstbijzijnde afvoer zit. Zo kunnen we vooraf nagaan of er een condenspomp nodig is.",
+      ],
     },
     toestellen: [
       {
@@ -5255,7 +5251,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Gent",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Gent, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Vermeld het leveradres met de juiste postcode, bijvoorbeeld **9031 voor Drongen** of **9050 voor Gentbrugge**. Laat weten wie op de werf de deur opent en waar de toestellen mogen staan. Plan bij de ophaling opnieuw toegang tot het gebouw."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Gent",
@@ -5264,8 +5260,8 @@ const G: Gemeente[] = [
     buren: ["destelbergen", "merelbeke-melle", "lochristi", "evergem"],
     faq: [
       {
-        q: "Hoe regel ik een levering in Gent?",
-        a: "Bereken uw droogpakket online of neem contact op met uw adres in Gent, de afmetingen van de ruimte en de gewenste startdatum. Geef ook de verdieping en de beschikbare stroom door. We stemmen het levermoment en de toegang tot de werf met u af."
+        q: "Waarom kan levering in Mariakerke anders kosten dan in Gent-centrum?",
+        a: "Wij berekenen het transport vanaf ons magazijn in Aartselaar. Gent-centrum (9000) en Mariakerke (9030) vallen in verschillende transportzones. Het adres van de werf bepaalt de prijs voor levering en ophaling."
       },
       {
         q: "Hoeveel bouwdrogers heb ik nodig?",
@@ -5296,12 +5292,12 @@ const G: Gemeente[] = [
     slug: "destelbergen",
     title: "Bouwdroger huren Destelbergen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Destelbergen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Destelbergen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Destelbergen",
     kicker: "Destelbergen · levering op uw werf",
     rit: { afstand: "circa 57 km", tijd: "ongeveer vijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Destelbergen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Destelbergen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Destelbergen",
@@ -5332,7 +5328,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Destelbergen",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Destelbergen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Destelbergen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Destelbergen",
@@ -5373,12 +5369,12 @@ const G: Gemeente[] = [
     slug: "lochristi",
     title: "Bouwdroger huren Lochristi, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lochristi? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Lochristi? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Lochristi",
     kicker: "Lochristi · levering op uw werf",
     rit: { afstand: "circa 50 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Lochristi voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Lochristi voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Lochristi",
@@ -5409,7 +5405,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Lochristi",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Lochristi, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Lochristi, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Lochristi",
@@ -5450,12 +5446,12 @@ const G: Gemeente[] = [
     slug: "merelbeke-melle",
     title: "Bouwdroger huren Merelbeke-Melle, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Merelbeke-Melle? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Merelbeke-Melle? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Merelbeke-Melle",
     kicker: "Merelbeke-Melle · levering op uw werf",
     rit: { afstand: "circa 62 km", tijd: "ongeveer vijfenvijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Merelbeke-Melle voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Merelbeke-Melle voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Merelbeke-Melle",
@@ -5486,7 +5482,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Merelbeke-Melle",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Merelbeke-Melle, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Merelbeke-Melle, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Merelbeke-Melle",
@@ -5527,12 +5523,12 @@ const G: Gemeente[] = [
     slug: "oosterzele",
     title: "Bouwdroger huren Oosterzele, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Oosterzele? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Oosterzele? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Oosterzele",
     kicker: "Oosterzele · levering op uw werf",
     rit: { afstand: "circa 66 km", tijd: "ongeveer vijfenvijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Oosterzele voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Oosterzele voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Oosterzele",
@@ -5563,7 +5559,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Oosterzele",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Oosterzele, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Oosterzele, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Oosterzele",
@@ -5604,12 +5600,12 @@ const G: Gemeente[] = [
     slug: "sint-martens-latem",
     title: "Bouwdroger huren Sint-Martens-Latem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sint-Martens-Latem? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Sint-Martens-Latem? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Sint-Martens-Latem",
     kicker: "Sint-Martens-Latem · levering op uw werf",
     rit: { afstand: "circa 70 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Sint-Martens-Latem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Sint-Martens-Latem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Sint-Martens-Latem",
@@ -5640,7 +5636,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Sint-Martens-Latem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Sint-Martens-Latem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Sint-Martens-Latem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Sint-Martens-Latem",
@@ -5681,12 +5677,12 @@ const G: Gemeente[] = [
     slug: "nazareth-de-pinte",
     title: "Bouwdroger huren Nazareth-De Pinte, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Nazareth-De Pinte? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Nazareth-De Pinte? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Nazareth-De Pinte",
     kicker: "Nazareth-De Pinte · levering op uw werf",
     rit: { afstand: "circa 70 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Nazareth-De Pinte voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Nazareth-De Pinte voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Nazareth-De Pinte",
@@ -5717,7 +5713,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Nazareth-De Pinte",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Nazareth-De Pinte, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Nazareth-De Pinte, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Nazareth-De Pinte",
@@ -5758,12 +5754,12 @@ const G: Gemeente[] = [
     slug: "gavere",
     title: "Bouwdroger huren Gavere, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Gavere? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Gavere? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Gavere",
     kicker: "Gavere · levering op uw werf",
     rit: { afstand: "circa 75 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Gavere voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Gavere voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Gavere",
@@ -5794,7 +5790,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Gavere",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Gavere, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Gavere, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Gavere",
@@ -5835,12 +5831,12 @@ const G: Gemeente[] = [
     slug: "deinze",
     title: "Bouwdroger huren Deinze, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Deinze? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Deinze? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Deinze",
     kicker: "Deinze · levering op uw werf",
     rit: { afstand: "circa 77 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Deinze voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Deinze voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Deinze",
@@ -5871,7 +5867,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Deinze",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Deinze, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Deinze, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Deinze",
@@ -5912,12 +5908,12 @@ const G: Gemeente[] = [
     slug: "zulte",
     title: "Bouwdroger huren Zulte, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zulte? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Zulte? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Zulte",
     kicker: "Zulte · levering op uw werf",
     rit: { afstand: "circa 80 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Zulte voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Zulte voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Zulte",
@@ -5948,7 +5944,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Zulte",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Zulte, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Zulte, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Zulte",
@@ -5989,12 +5985,12 @@ const G: Gemeente[] = [
     slug: "dendermonde",
     title: "Bouwdroger huren Dendermonde, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Dendermonde? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Dendermonde? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Dendermonde",
     kicker: "Dendermonde · levering op uw werf",
     rit: { afstand: "circa 40 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Dendermonde voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Dendermonde voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Dendermonde",
@@ -6025,7 +6021,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Dendermonde",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Dendermonde, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Dendermonde, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Dendermonde",
@@ -6066,12 +6062,12 @@ const G: Gemeente[] = [
     slug: "hamme",
     title: "Bouwdroger huren Hamme, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hamme? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Hamme? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Hamme",
     kicker: "Hamme · levering op uw werf",
     rit: { afstand: "circa 37 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Hamme voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Hamme voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Hamme",
@@ -6102,7 +6098,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Hamme",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Hamme, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Hamme, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Hamme",
@@ -6143,12 +6139,12 @@ const G: Gemeente[] = [
     slug: "zele",
     title: "Bouwdroger huren Zele, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zele? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Zele? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Zele",
     kicker: "Zele · levering op uw werf",
     rit: { afstand: "circa 43 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Zele voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Zele voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Zele",
@@ -6179,7 +6175,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Zele",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Zele, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Zele, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Zele",
@@ -6220,12 +6216,12 @@ const G: Gemeente[] = [
     slug: "berlare",
     title: "Bouwdroger huren Berlare, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Berlare? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Berlare? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Berlare",
     kicker: "Berlare · levering op uw werf",
     rit: { afstand: "circa 47 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Berlare voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Berlare voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Berlare",
@@ -6256,7 +6252,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Berlare",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Berlare, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Berlare, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Berlare",
@@ -6297,12 +6293,12 @@ const G: Gemeente[] = [
     slug: "buggenhout",
     title: "Bouwdroger huren Buggenhout, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Buggenhout? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Buggenhout? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Buggenhout",
     kicker: "Buggenhout · levering op uw werf",
     rit: { afstand: "circa 37 km", tijd: "ongeveer vijfendertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Buggenhout voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Buggenhout voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Buggenhout",
@@ -6333,7 +6329,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Buggenhout",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Buggenhout, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Buggenhout, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Buggenhout",
@@ -6374,12 +6370,12 @@ const G: Gemeente[] = [
     slug: "lebbeke",
     title: "Bouwdroger huren Lebbeke, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lebbeke? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Lebbeke? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Lebbeke",
     kicker: "Lebbeke · levering op uw werf",
     rit: { afstand: "circa 40 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Lebbeke voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Lebbeke voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Lebbeke",
@@ -6410,7 +6406,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Lebbeke",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Lebbeke, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Lebbeke, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Lebbeke",
@@ -6451,12 +6447,12 @@ const G: Gemeente[] = [
     slug: "wichelen",
     title: "Bouwdroger huren Wichelen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Wichelen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Wichelen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Wichelen",
     kicker: "Wichelen · levering op uw werf",
     rit: { afstand: "circa 50 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Wichelen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Wichelen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Wichelen",
@@ -6487,7 +6483,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Wichelen",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Wichelen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Wichelen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Wichelen",
@@ -6528,12 +6524,12 @@ const G: Gemeente[] = [
     slug: "laarne",
     title: "Bouwdroger huren Laarne, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Laarne? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Laarne? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Laarne",
     kicker: "Laarne · levering op uw werf",
     rit: { afstand: "circa 52 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Laarne voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Laarne voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Laarne",
@@ -6564,7 +6560,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Laarne",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Laarne, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Laarne, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Laarne",
@@ -6605,12 +6601,12 @@ const G: Gemeente[] = [
     slug: "wetteren",
     title: "Bouwdroger huren Wetteren, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Wetteren? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Wetteren? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Wetteren",
     kicker: "Wetteren · levering op uw werf",
     rit: { afstand: "circa 52 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Wetteren voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Wetteren voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Wetteren",
@@ -6641,7 +6637,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Wetteren",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Wetteren, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Wetteren, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Wetteren",
@@ -6682,12 +6678,12 @@ const G: Gemeente[] = [
     slug: "aalst",
     title: "Bouwdroger huren Aalst, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Aalst? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Aalst? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Aalst",
     kicker: "Aalst · levering op uw werf",
     rit: { afstand: "circa 45 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Aalst voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Aalst voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Aalst",
@@ -6718,7 +6714,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Aalst",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Aalst, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Aalst, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Aalst",
@@ -6759,12 +6755,12 @@ const G: Gemeente[] = [
     slug: "denderleeuw",
     title: "Bouwdroger huren Denderleeuw, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Denderleeuw? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Denderleeuw? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Denderleeuw",
     kicker: "Denderleeuw · levering op uw werf",
     rit: { afstand: "circa 50 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Denderleeuw voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Denderleeuw voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Denderleeuw",
@@ -6795,7 +6791,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Denderleeuw",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Denderleeuw, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Denderleeuw, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Denderleeuw",
@@ -6836,12 +6832,12 @@ const G: Gemeente[] = [
     slug: "haaltert",
     title: "Bouwdroger huren Haaltert, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Haaltert? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Haaltert? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Haaltert",
     kicker: "Haaltert · levering op uw werf",
     rit: { afstand: "circa 52 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Haaltert voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Haaltert voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Haaltert",
@@ -6872,7 +6868,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Haaltert",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Haaltert, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Haaltert, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Haaltert",
@@ -6913,12 +6909,12 @@ const G: Gemeente[] = [
     slug: "erpe-mere",
     title: "Bouwdroger huren Erpe-Mere, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Erpe-Mere? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Erpe-Mere? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Erpe-Mere",
     kicker: "Erpe-Mere · levering op uw werf",
     rit: { afstand: "circa 50 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Erpe-Mere voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Erpe-Mere voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Erpe-Mere",
@@ -6949,7 +6945,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Erpe-Mere",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Erpe-Mere, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Erpe-Mere, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Erpe-Mere",
@@ -6990,12 +6986,12 @@ const G: Gemeente[] = [
     slug: "lede",
     title: "Bouwdroger huren Lede, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lede? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Lede? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Lede",
     kicker: "Lede · levering op uw werf",
     rit: { afstand: "circa 48 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Lede voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Lede voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Lede",
@@ -7026,7 +7022,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Lede",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Lede, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Lede, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Lede",
@@ -7067,12 +7063,12 @@ const G: Gemeente[] = [
     slug: "ninove",
     title: "Bouwdroger huren Ninove, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ninove? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Ninove? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Ninove",
     kicker: "Ninove · levering op uw werf",
     rit: { afstand: "circa 55 km", tijd: "ongeveer vijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Ninove voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Ninove voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Ninove",
@@ -7103,7 +7099,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Ninove",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Ninove, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Ninove, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Ninove",
@@ -7144,12 +7140,12 @@ const G: Gemeente[] = [
     slug: "geraardsbergen",
     title: "Bouwdroger huren Geraardsbergen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Geraardsbergen? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Geraardsbergen? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Geraardsbergen",
     kicker: "Geraardsbergen · levering op uw werf",
     rit: { afstand: "circa 65 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Geraardsbergen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Geraardsbergen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Geraardsbergen",
@@ -7180,7 +7176,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Geraardsbergen",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Geraardsbergen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Geraardsbergen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Geraardsbergen",
@@ -7221,12 +7217,12 @@ const G: Gemeente[] = [
     slug: "herzele",
     title: "Bouwdroger huren Herzele, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Herzele? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Herzele? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Herzele",
     kicker: "Herzele · levering op uw werf",
     rit: { afstand: "circa 58 km", tijd: "ongeveer vijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Herzele voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Herzele voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Herzele",
@@ -7257,7 +7253,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Herzele",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Herzele, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Herzele, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Herzele",
@@ -7298,12 +7294,12 @@ const G: Gemeente[] = [
     slug: "sint-lievens-houtem",
     title: "Bouwdroger huren Sint-Lievens-Houtem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sint-Lievens-Houtem? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Sint-Lievens-Houtem? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Sint-Lievens-Houtem",
     kicker: "Sint-Lievens-Houtem · levering op uw werf",
     rit: { afstand: "circa 57 km", tijd: "ongeveer vijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Sint-Lievens-Houtem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Sint-Lievens-Houtem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Sint-Lievens-Houtem",
@@ -7334,7 +7330,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Sint-Lievens-Houtem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Sint-Lievens-Houtem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Sint-Lievens-Houtem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Sint-Lievens-Houtem",
@@ -7375,12 +7371,12 @@ const G: Gemeente[] = [
     slug: "eeklo",
     title: "Bouwdroger huren Eeklo, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Eeklo? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Eeklo? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Eeklo",
     kicker: "Eeklo · levering op uw werf",
     rit: { afstand: "circa 65 km", tijd: "ongeveer vijfenvijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Eeklo voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Eeklo voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Eeklo",
@@ -7411,7 +7407,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Eeklo",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Eeklo, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Eeklo, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Eeklo",
@@ -7452,12 +7448,12 @@ const G: Gemeente[] = [
     slug: "maldegem",
     title: "Bouwdroger huren Maldegem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Maldegem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Maldegem? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Maldegem",
     kicker: "Maldegem · levering op uw werf",
     rit: { afstand: "circa 72 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Maldegem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Maldegem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Maldegem",
@@ -7488,7 +7484,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Maldegem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Maldegem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Maldegem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Maldegem",
@@ -7529,12 +7525,12 @@ const G: Gemeente[] = [
     slug: "aalter",
     title: "Bouwdroger huren Aalter, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Aalter? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Aalter? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Aalter",
     kicker: "Aalter · levering op uw werf",
     rit: { afstand: "circa 72 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Aalter voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Aalter voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Aalter",
@@ -7565,7 +7561,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Aalter",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Aalter, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Aalter, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Aalter",
@@ -7606,12 +7602,12 @@ const G: Gemeente[] = [
     slug: "assenede",
     title: "Bouwdroger huren Assenede, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Assenede? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Assenede? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Assenede",
     kicker: "Assenede · levering op uw werf",
     rit: { afstand: "circa 55 km", tijd: "ongeveer vijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Assenede voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Assenede voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Assenede",
@@ -7642,7 +7638,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Assenede",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Assenede, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Assenede, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Assenede",
@@ -7683,12 +7679,12 @@ const G: Gemeente[] = [
     slug: "evergem",
     title: "Bouwdroger huren Evergem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Evergem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Evergem? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Evergem",
     kicker: "Evergem · levering op uw werf",
     rit: { afstand: "circa 55 km", tijd: "ongeveer vijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Evergem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Evergem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Evergem",
@@ -7719,7 +7715,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Evergem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Evergem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Evergem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Evergem",
@@ -7760,12 +7756,12 @@ const G: Gemeente[] = [
     slug: "kaprijke",
     title: "Bouwdroger huren Kaprijke, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kaprijke? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Kaprijke? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Kaprijke",
     kicker: "Kaprijke · levering op uw werf",
     rit: { afstand: "circa 62 km", tijd: "ongeveer vijfenvijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Kaprijke voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Kaprijke voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Kaprijke",
@@ -7796,7 +7792,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Kaprijke",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Kaprijke, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Kaprijke, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Kaprijke",
@@ -7837,12 +7833,12 @@ const G: Gemeente[] = [
     slug: "sint-laureins",
     title: "Bouwdroger huren Sint-Laureins, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sint-Laureins? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Sint-Laureins? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Sint-Laureins",
     kicker: "Sint-Laureins · levering op uw werf",
     rit: { afstand: "circa 65 km", tijd: "ongeveer vijfenvijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Sint-Laureins voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Sint-Laureins voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Sint-Laureins",
@@ -7873,7 +7869,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Sint-Laureins",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Sint-Laureins, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Sint-Laureins, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Sint-Laureins",
@@ -7914,12 +7910,12 @@ const G: Gemeente[] = [
     slug: "lievegem",
     title: "Bouwdroger huren Lievegem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lievegem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Lievegem? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Lievegem",
     kicker: "Lievegem · levering op uw werf",
     rit: { afstand: "circa 63 km", tijd: "ongeveer vijfenvijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Lievegem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Lievegem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Lievegem",
@@ -7950,7 +7946,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Lievegem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Lievegem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Lievegem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Lievegem",
@@ -7991,12 +7987,12 @@ const G: Gemeente[] = [
     slug: "zelzate",
     title: "Bouwdroger huren Zelzate, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zelzate? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Zelzate? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Zelzate",
     kicker: "Zelzate · levering op uw werf",
     rit: { afstand: "circa 50 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Zelzate voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Zelzate voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Zelzate",
@@ -8027,7 +8023,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Zelzate",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Zelzate, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Zelzate, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Zelzate",
@@ -8068,12 +8064,12 @@ const G: Gemeente[] = [
     slug: "oudenaarde",
     title: "Bouwdroger huren Oudenaarde, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Oudenaarde? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Oudenaarde? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Oudenaarde",
     kicker: "Oudenaarde · levering op uw werf",
     rit: { afstand: "circa 80 km", tijd: "ongeveer een uur en tien minuten" },
     intro: [
-      "Een bouwdroger nodig in Oudenaarde voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Oudenaarde voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Oudenaarde",
@@ -8104,7 +8100,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Oudenaarde",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Oudenaarde, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Oudenaarde, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Oudenaarde",
@@ -8145,12 +8141,12 @@ const G: Gemeente[] = [
     slug: "ronse",
     title: "Bouwdroger huren Ronse, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ronse? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Ronse? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Ronse",
     kicker: "Ronse · levering op uw werf",
     rit: { afstand: "circa 90 km", tijd: "ongeveer een uur en een kwartier" },
     intro: [
-      "Een bouwdroger nodig in Ronse voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Ronse voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Ronse",
@@ -8181,7 +8177,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Ronse",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Ronse, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Ronse, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Ronse",
@@ -8222,12 +8218,12 @@ const G: Gemeente[] = [
     slug: "zottegem",
     title: "Bouwdroger huren Zottegem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zottegem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Zottegem? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Zottegem",
     kicker: "Zottegem · levering op uw werf",
     rit: { afstand: "circa 63 km", tijd: "ongeveer vijfenvijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Zottegem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Zottegem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Zottegem",
@@ -8258,7 +8254,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Zottegem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Zottegem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Zottegem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Zottegem",
@@ -8299,12 +8295,12 @@ const G: Gemeente[] = [
     slug: "brakel",
     title: "Bouwdroger huren Brakel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Brakel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Brakel? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Brakel",
     kicker: "Brakel · levering op uw werf",
     rit: { afstand: "circa 75 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Brakel voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Brakel voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Brakel",
@@ -8335,7 +8331,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Brakel",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Brakel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Brakel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Brakel",
@@ -8376,12 +8372,12 @@ const G: Gemeente[] = [
     slug: "kluisbergen",
     title: "Bouwdroger huren Kluisbergen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kluisbergen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Kluisbergen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Kluisbergen",
     kicker: "Kluisbergen · levering op uw werf",
     rit: { afstand: "circa 88 km", tijd: "ongeveer een uur en een kwartier" },
     intro: [
-      "Een bouwdroger nodig in Kluisbergen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Kluisbergen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Kluisbergen",
@@ -8412,7 +8408,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Kluisbergen",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Kluisbergen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Kluisbergen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Kluisbergen",
@@ -8453,12 +8449,12 @@ const G: Gemeente[] = [
     slug: "kruisem",
     title: "Bouwdroger huren Kruisem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kruisem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Kruisem? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Kruisem",
     kicker: "Kruisem · levering op uw werf",
     rit: { afstand: "circa 78 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Kruisem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Kruisem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Kruisem",
@@ -8489,7 +8485,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Kruisem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Kruisem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Kruisem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Kruisem",
@@ -8530,12 +8526,12 @@ const G: Gemeente[] = [
     slug: "horebeke",
     title: "Bouwdroger huren Horebeke, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Horebeke? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Horebeke? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Horebeke",
     kicker: "Horebeke · levering op uw werf",
     rit: { afstand: "circa 72 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Horebeke voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Horebeke voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Horebeke",
@@ -8566,7 +8562,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Horebeke",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Horebeke, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Horebeke, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Horebeke",
@@ -8607,12 +8603,12 @@ const G: Gemeente[] = [
     slug: "lierde",
     title: "Bouwdroger huren Lierde, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lierde? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Lierde? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Lierde",
     kicker: "Lierde · levering op uw werf",
     rit: { afstand: "circa 70 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Lierde voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Lierde voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Lierde",
@@ -8643,7 +8639,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Lierde",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Lierde, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Lierde, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Lierde",
@@ -8684,12 +8680,12 @@ const G: Gemeente[] = [
     slug: "maarkedal",
     title: "Bouwdroger huren Maarkedal, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Maarkedal? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Maarkedal? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Maarkedal",
     kicker: "Maarkedal · levering op uw werf",
     rit: { afstand: "circa 80 km", tijd: "ongeveer een uur en tien minuten" },
     intro: [
-      "Een bouwdroger nodig in Maarkedal voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Maarkedal voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Maarkedal",
@@ -8720,7 +8716,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Maarkedal",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Maarkedal, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Maarkedal, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Maarkedal",
@@ -8761,12 +8757,12 @@ const G: Gemeente[] = [
     slug: "wortegem-petegem",
     title: "Bouwdroger huren Wortegem-Petegem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Wortegem-Petegem? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Wortegem-Petegem? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Wortegem-Petegem",
     kicker: "Wortegem-Petegem · levering op uw werf",
     rit: { afstand: "circa 82 km", tijd: "ongeveer een uur en tien minuten" },
     intro: [
-      "Een bouwdroger nodig in Wortegem-Petegem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Wortegem-Petegem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Wortegem-Petegem",
@@ -8797,7 +8793,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Wortegem-Petegem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Wortegem-Petegem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Wortegem-Petegem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Wortegem-Petegem",
@@ -8838,12 +8834,12 @@ const G: Gemeente[] = [
     slug: "zwalm",
     title: "Bouwdroger huren Zwalm, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zwalm? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Zwalm? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Zwalm",
     kicker: "Zwalm · levering op uw werf",
     rit: { afstand: "circa 70 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Zwalm voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Zwalm voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Zwalm",
@@ -8874,7 +8870,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Zwalm",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Zwalm, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Zwalm, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Zwalm",
@@ -8915,12 +8911,12 @@ const G: Gemeente[] = [
     slug: "zemst",
     title: "Bouwdroger huren Zemst, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zemst? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Zemst? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Zemst",
     kicker: "Zemst · levering op uw werf",
     rit: { afstand: "circa 28 km", tijd: "ongeveer een halfuur" },
     intro: [
-      "Een bouwdroger nodig in Zemst voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Zemst voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Zemst",
@@ -8951,7 +8947,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Zemst",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Zemst, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Zemst, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Zemst",
@@ -8992,12 +8988,12 @@ const G: Gemeente[] = [
     slug: "meise",
     title: "Bouwdroger huren Meise, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Meise? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Meise? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Meise",
     kicker: "Meise · levering op uw werf",
     rit: { afstand: "circa 30 km", tijd: "ongeveer een halfuur" },
     intro: [
-      "Een bouwdroger nodig in Meise voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Meise voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Meise",
@@ -9028,7 +9024,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Meise",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Meise, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Meise, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Meise",
@@ -9069,12 +9065,12 @@ const G: Gemeente[] = [
     slug: "grimbergen",
     title: "Bouwdroger huren Grimbergen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Grimbergen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Grimbergen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Grimbergen",
     kicker: "Grimbergen · levering op uw werf",
     rit: { afstand: "circa 33 km", tijd: "ongeveer vijfendertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Grimbergen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Grimbergen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Grimbergen",
@@ -9105,7 +9101,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Grimbergen",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Grimbergen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Grimbergen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Grimbergen",
@@ -9146,12 +9142,12 @@ const G: Gemeente[] = [
     slug: "wemmel",
     title: "Bouwdroger huren Wemmel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Wemmel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Wemmel? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Wemmel",
     kicker: "Wemmel · levering op uw werf",
     rit: { afstand: "circa 33 km", tijd: "ongeveer vijfendertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Wemmel voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Wemmel voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Wemmel",
@@ -9182,7 +9178,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Wemmel",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Wemmel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Wemmel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Wemmel",
@@ -9223,12 +9219,12 @@ const G: Gemeente[] = [
     slug: "vilvoorde",
     title: "Bouwdroger huren Vilvoorde, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Vilvoorde? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Vilvoorde? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Vilvoorde",
     kicker: "Vilvoorde · levering op uw werf",
     rit: { afstand: "circa 35 km", tijd: "ongeveer vijfendertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Vilvoorde voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Vilvoorde voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Vilvoorde",
@@ -9259,7 +9255,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Vilvoorde",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Vilvoorde, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Vilvoorde, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Vilvoorde",
@@ -9300,12 +9296,12 @@ const G: Gemeente[] = [
     slug: "machelen",
     title: "Bouwdroger huren Machelen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Machelen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Machelen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Machelen",
     kicker: "Machelen · levering op uw werf",
     rit: { afstand: "circa 37 km", tijd: "ongeveer vijfendertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Machelen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Machelen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Machelen",
@@ -9336,7 +9332,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Machelen",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Machelen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Machelen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Machelen",
@@ -9377,12 +9373,12 @@ const G: Gemeente[] = [
     slug: "kampenhout",
     title: "Bouwdroger huren Kampenhout, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kampenhout? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Kampenhout? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Kampenhout",
     kicker: "Kampenhout · levering op uw werf",
     rit: { afstand: "circa 38 km", tijd: "ongeveer vijfendertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Kampenhout voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Kampenhout voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Kampenhout",
@@ -9413,7 +9409,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Kampenhout",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Kampenhout, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Kampenhout, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Kampenhout",
@@ -9454,12 +9450,12 @@ const G: Gemeente[] = [
     slug: "zaventem",
     title: "Bouwdroger huren Zaventem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zaventem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Zaventem? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Zaventem",
     kicker: "Zaventem · levering op uw werf",
     rit: { afstand: "circa 40 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Zaventem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Zaventem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Zaventem",
@@ -9490,7 +9486,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Zaventem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Zaventem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Zaventem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Zaventem",
@@ -9531,12 +9527,12 @@ const G: Gemeente[] = [
     slug: "steenokkerzeel",
     title: "Bouwdroger huren Steenokkerzeel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Steenokkerzeel? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Steenokkerzeel? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Steenokkerzeel",
     kicker: "Steenokkerzeel · levering op uw werf",
     rit: { afstand: "circa 42 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Steenokkerzeel voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Steenokkerzeel voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Steenokkerzeel",
@@ -9567,7 +9563,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Steenokkerzeel",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Steenokkerzeel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Steenokkerzeel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Steenokkerzeel",
@@ -9608,12 +9604,12 @@ const G: Gemeente[] = [
     slug: "kortenberg",
     title: "Bouwdroger huren Kortenberg, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kortenberg? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Kortenberg? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Kortenberg",
     kicker: "Kortenberg · levering op uw werf",
     rit: { afstand: "circa 45 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Kortenberg voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Kortenberg voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Kortenberg",
@@ -9644,7 +9640,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Kortenberg",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Kortenberg, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Kortenberg, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Kortenberg",
@@ -9685,12 +9681,12 @@ const G: Gemeente[] = [
     slug: "kraainem",
     title: "Bouwdroger huren Kraainem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kraainem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Kraainem? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Kraainem",
     kicker: "Kraainem · levering op uw werf",
     rit: { afstand: "circa 42 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Kraainem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Kraainem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Kraainem",
@@ -9721,7 +9717,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Kraainem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Kraainem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Kraainem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Kraainem",
@@ -9762,12 +9758,12 @@ const G: Gemeente[] = [
     slug: "wezembeek-oppem",
     title: "Bouwdroger huren Wezembeek-Oppem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Wezembeek-Oppem? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Wezembeek-Oppem? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Wezembeek-Oppem",
     kicker: "Wezembeek-Oppem · levering op uw werf",
     rit: { afstand: "circa 43 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Wezembeek-Oppem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Wezembeek-Oppem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Wezembeek-Oppem",
@@ -9798,7 +9794,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Wezembeek-Oppem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Wezembeek-Oppem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Wezembeek-Oppem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Wezembeek-Oppem",
@@ -9839,12 +9835,12 @@ const G: Gemeente[] = [
     slug: "tervuren",
     title: "Bouwdroger huren Tervuren, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Tervuren? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Tervuren? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Tervuren",
     kicker: "Tervuren · levering op uw werf",
     rit: { afstand: "circa 48 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Tervuren voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Tervuren voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Tervuren",
@@ -9875,7 +9871,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Tervuren",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Tervuren, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Tervuren, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Tervuren",
@@ -9916,12 +9912,12 @@ const G: Gemeente[] = [
     slug: "hoeilaart",
     title: "Bouwdroger huren Hoeilaart, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hoeilaart? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Hoeilaart? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Hoeilaart",
     kicker: "Hoeilaart · levering op uw werf",
     rit: { afstand: "circa 50 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Hoeilaart voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Hoeilaart voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Hoeilaart",
@@ -9952,7 +9948,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Hoeilaart",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Hoeilaart, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Hoeilaart, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Hoeilaart",
@@ -9993,12 +9989,12 @@ const G: Gemeente[] = [
     slug: "overijse",
     title: "Bouwdroger huren Overijse, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Overijse? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Overijse? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Overijse",
     kicker: "Overijse · levering op uw werf",
     rit: { afstand: "circa 52 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Overijse voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Overijse voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Overijse",
@@ -10029,7 +10025,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Overijse",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Overijse, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Overijse, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Overijse",
@@ -10070,12 +10066,12 @@ const G: Gemeente[] = [
     slug: "sint-genesius-rode",
     title: "Bouwdroger huren Sint-Genesius-Rode, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sint-Genesius-Rode? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Sint-Genesius-Rode? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Sint-Genesius-Rode",
     kicker: "Sint-Genesius-Rode · levering op uw werf",
     rit: { afstand: "circa 48 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Sint-Genesius-Rode voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Sint-Genesius-Rode voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Sint-Genesius-Rode",
@@ -10106,7 +10102,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Sint-Genesius-Rode",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Sint-Genesius-Rode, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Sint-Genesius-Rode, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Sint-Genesius-Rode",
@@ -10147,12 +10143,12 @@ const G: Gemeente[] = [
     slug: "drogenbos",
     title: "Bouwdroger huren Drogenbos, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Drogenbos? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Drogenbos? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Drogenbos",
     kicker: "Drogenbos · levering op uw werf",
     rit: { afstand: "circa 42 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Drogenbos voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Drogenbos voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Drogenbos",
@@ -10183,7 +10179,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Drogenbos",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Drogenbos, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Drogenbos, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Drogenbos",
@@ -10224,12 +10220,12 @@ const G: Gemeente[] = [
     slug: "linkebeek",
     title: "Bouwdroger huren Linkebeek, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Linkebeek? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Linkebeek? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Linkebeek",
     kicker: "Linkebeek · levering op uw werf",
     rit: { afstand: "circa 45 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Linkebeek voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Linkebeek voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Linkebeek",
@@ -10260,7 +10256,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Linkebeek",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Linkebeek, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Linkebeek, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Linkebeek",
@@ -10301,12 +10297,12 @@ const G: Gemeente[] = [
     slug: "asse",
     title: "Bouwdroger huren Asse, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Asse? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Asse? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Asse",
     kicker: "Asse · levering op uw werf",
     rit: { afstand: "circa 35 km", tijd: "ongeveer vijfendertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Asse voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Asse voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Asse",
@@ -10337,7 +10333,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Asse",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Asse, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Asse, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Asse",
@@ -10378,12 +10374,12 @@ const G: Gemeente[] = [
     slug: "ternat",
     title: "Bouwdroger huren Ternat, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ternat? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Ternat? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Ternat",
     kicker: "Ternat · levering op uw werf",
     rit: { afstand: "circa 40 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Ternat voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Ternat voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Ternat",
@@ -10414,7 +10410,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Ternat",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Ternat, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Ternat, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Ternat",
@@ -10455,12 +10451,12 @@ const G: Gemeente[] = [
     slug: "dilbeek",
     title: "Bouwdroger huren Dilbeek, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Dilbeek? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Dilbeek? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Dilbeek",
     kicker: "Dilbeek · levering op uw werf",
     rit: { afstand: "circa 42 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Dilbeek voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Dilbeek voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Dilbeek",
@@ -10491,7 +10487,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Dilbeek",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Dilbeek, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Dilbeek, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Dilbeek",
@@ -10532,12 +10528,12 @@ const G: Gemeente[] = [
     slug: "sint-pieters-leeuw",
     title: "Bouwdroger huren Sint-Pieters-Leeuw, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sint-Pieters-Leeuw? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Sint-Pieters-Leeuw? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Sint-Pieters-Leeuw",
     kicker: "Sint-Pieters-Leeuw · levering op uw werf",
     rit: { afstand: "circa 43 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Sint-Pieters-Leeuw voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Sint-Pieters-Leeuw voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Sint-Pieters-Leeuw",
@@ -10568,7 +10564,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Sint-Pieters-Leeuw",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Sint-Pieters-Leeuw, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Sint-Pieters-Leeuw, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Sint-Pieters-Leeuw",
@@ -10609,12 +10605,12 @@ const G: Gemeente[] = [
     slug: "beersel",
     title: "Bouwdroger huren Beersel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Beersel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Beersel? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Beersel",
     kicker: "Beersel · levering op uw werf",
     rit: { afstand: "circa 43 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Beersel voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Beersel voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Beersel",
@@ -10645,7 +10641,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Beersel",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Beersel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Beersel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Beersel",
@@ -10686,12 +10682,12 @@ const G: Gemeente[] = [
     slug: "liedekerke",
     title: "Bouwdroger huren Liedekerke, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Liedekerke? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Liedekerke? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Liedekerke",
     kicker: "Liedekerke · levering op uw werf",
     rit: { afstand: "circa 43 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Liedekerke voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Liedekerke voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Liedekerke",
@@ -10722,7 +10718,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Liedekerke",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Liedekerke, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Liedekerke, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Liedekerke",
@@ -10763,12 +10759,12 @@ const G: Gemeente[] = [
     slug: "lennik",
     title: "Bouwdroger huren Lennik, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lennik? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Lennik? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Lennik",
     kicker: "Lennik · levering op uw werf",
     rit: { afstand: "circa 47 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Lennik voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Lennik voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Lennik",
@@ -10799,7 +10795,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Lennik",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Lennik, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Lennik, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Lennik",
@@ -10840,12 +10836,12 @@ const G: Gemeente[] = [
     slug: "roosdaal",
     title: "Bouwdroger huren Roosdaal, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Roosdaal? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Roosdaal? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Roosdaal",
     kicker: "Roosdaal · levering op uw werf",
     rit: { afstand: "circa 47 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Roosdaal voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Roosdaal voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Roosdaal",
@@ -10876,7 +10872,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Roosdaal",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Roosdaal, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Roosdaal, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Roosdaal",
@@ -10917,12 +10913,12 @@ const G: Gemeente[] = [
     slug: "halle",
     title: "Bouwdroger huren Halle, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Halle? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Halle? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Halle",
     kicker: "Halle · levering op uw werf",
     rit: { afstand: "circa 48 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Halle voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Halle voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Halle",
@@ -10953,7 +10949,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Halle",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Halle, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Halle, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Halle",
@@ -10994,12 +10990,12 @@ const G: Gemeente[] = [
     slug: "londerzeel",
     title: "Bouwdroger huren Londerzeel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Londerzeel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Londerzeel? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Londerzeel",
     kicker: "Londerzeel · levering op uw werf",
     rit: { afstand: "circa 25 km", tijd: "ongeveer vijfentwintig minuten" },
     intro: [
-      "Een bouwdroger nodig in Londerzeel voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Londerzeel voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Londerzeel",
@@ -11030,7 +11026,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Londerzeel",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Londerzeel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Londerzeel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Londerzeel",
@@ -11071,12 +11067,12 @@ const G: Gemeente[] = [
     slug: "kapelle-op-den-bos",
     title: "Bouwdroger huren Kapelle-op-den-Bos, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kapelle-op-den-Bos? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Kapelle-op-den-Bos? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Kapelle-op-den-Bos",
     kicker: "Kapelle-op-den-Bos · levering op uw werf",
     rit: { afstand: "circa 25 km", tijd: "ongeveer vijfentwintig minuten" },
     intro: [
-      "Een bouwdroger nodig in Kapelle-op-den-Bos voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Kapelle-op-den-Bos voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Kapelle-op-den-Bos",
@@ -11107,7 +11103,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Kapelle-op-den-Bos",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Kapelle-op-den-Bos, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Kapelle-op-den-Bos, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Kapelle-op-den-Bos",
@@ -11148,12 +11144,12 @@ const G: Gemeente[] = [
     slug: "merchtem",
     title: "Bouwdroger huren Merchtem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Merchtem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Merchtem? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Merchtem",
     kicker: "Merchtem · levering op uw werf",
     rit: { afstand: "circa 32 km", tijd: "ongeveer vijfendertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Merchtem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Merchtem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Merchtem",
@@ -11184,7 +11180,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Merchtem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Merchtem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Merchtem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Merchtem",
@@ -11225,12 +11221,12 @@ const G: Gemeente[] = [
     slug: "opwijk",
     title: "Bouwdroger huren Opwijk, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Opwijk? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Opwijk? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Opwijk",
     kicker: "Opwijk · levering op uw werf",
     rit: { afstand: "circa 35 km", tijd: "ongeveer vijfendertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Opwijk voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Opwijk voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Opwijk",
@@ -11261,7 +11257,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Opwijk",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Opwijk, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Opwijk, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Opwijk",
@@ -11302,12 +11298,12 @@ const G: Gemeente[] = [
     slug: "affligem",
     title: "Bouwdroger huren Affligem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Affligem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Affligem? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Affligem",
     kicker: "Affligem · levering op uw werf",
     rit: { afstand: "circa 42 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Affligem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Affligem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Affligem",
@@ -11338,7 +11334,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Affligem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Affligem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Affligem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Affligem",
@@ -11379,12 +11375,12 @@ const G: Gemeente[] = [
     slug: "pepingen",
     title: "Bouwdroger huren Pepingen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Pepingen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Pepingen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Pepingen",
     kicker: "Pepingen · levering op uw werf",
     rit: { afstand: "circa 50 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Pepingen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Pepingen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Pepingen",
@@ -11415,7 +11411,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Pepingen",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Pepingen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Pepingen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Pepingen",
@@ -11456,12 +11452,12 @@ const G: Gemeente[] = [
     slug: "pajottegem",
     title: "Bouwdroger huren Pajottegem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Pajottegem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Pajottegem? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Pajottegem",
     kicker: "Pajottegem · levering op uw werf",
     rit: { afstand: "circa 57 km", tijd: "ongeveer vijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Pajottegem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Pajottegem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Pajottegem",
@@ -11492,7 +11488,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Pajottegem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Pajottegem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Pajottegem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Pajottegem",
@@ -11533,12 +11529,12 @@ const G: Gemeente[] = [
     slug: "bever",
     title: "Bouwdroger huren Bever, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bever? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Bever? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Bever",
     kicker: "Bever · levering op uw werf",
     rit: { afstand: "circa 60 km", tijd: "ongeveer vijfenvijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Bever voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Bever voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Bever",
@@ -11569,7 +11565,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Bever",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Bever, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Bever, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Bever",
@@ -11610,12 +11606,12 @@ const G: Gemeente[] = [
     slug: "leuven",
     title: "Bouwdroger huren Leuven, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Leuven? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Leuven? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Leuven",
     kicker: "Leuven · levering op uw werf",
     rit: { afstand: "circa 50 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Leuven voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Leuven voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Leuven",
@@ -11646,7 +11642,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Leuven",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Leuven, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Leuven, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Leuven",
@@ -11687,12 +11683,12 @@ const G: Gemeente[] = [
     slug: "herent",
     title: "Bouwdroger huren Herent, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Herent? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Herent? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Herent",
     kicker: "Herent · levering op uw werf",
     rit: { afstand: "circa 48 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Herent voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Herent voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Herent",
@@ -11723,7 +11719,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Herent",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Herent, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Herent, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Herent",
@@ -11764,12 +11760,12 @@ const G: Gemeente[] = [
     slug: "bertem",
     title: "Bouwdroger huren Bertem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bertem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Bertem? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Bertem",
     kicker: "Bertem · levering op uw werf",
     rit: { afstand: "circa 52 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Bertem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Bertem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Bertem",
@@ -11800,7 +11796,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Bertem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Bertem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Bertem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Bertem",
@@ -11841,12 +11837,12 @@ const G: Gemeente[] = [
     slug: "oud-heverlee",
     title: "Bouwdroger huren Oud-Heverlee, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Oud-Heverlee? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Oud-Heverlee? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Oud-Heverlee",
     kicker: "Oud-Heverlee · levering op uw werf",
     rit: { afstand: "circa 55 km", tijd: "ongeveer vijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Oud-Heverlee voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Oud-Heverlee voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Oud-Heverlee",
@@ -11877,7 +11873,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Oud-Heverlee",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Oud-Heverlee, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Oud-Heverlee, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Oud-Heverlee",
@@ -11918,12 +11914,12 @@ const G: Gemeente[] = [
     slug: "huldenberg",
     title: "Bouwdroger huren Huldenberg, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Huldenberg? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Huldenberg? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Huldenberg",
     kicker: "Huldenberg · levering op uw werf",
     rit: { afstand: "circa 57 km", tijd: "ongeveer vijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Huldenberg voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Huldenberg voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Huldenberg",
@@ -11954,7 +11950,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Huldenberg",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Huldenberg, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Huldenberg, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Huldenberg",
@@ -11995,12 +11991,12 @@ const G: Gemeente[] = [
     slug: "bierbeek",
     title: "Bouwdroger huren Bierbeek, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bierbeek? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Bierbeek? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Bierbeek",
     kicker: "Bierbeek · levering op uw werf",
     rit: { afstand: "circa 57 km", tijd: "ongeveer vijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Bierbeek voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Bierbeek voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Bierbeek",
@@ -12031,7 +12027,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Bierbeek",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Bierbeek, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Bierbeek, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Bierbeek",
@@ -12072,12 +12068,12 @@ const G: Gemeente[] = [
     slug: "boutersem",
     title: "Bouwdroger huren Boutersem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Boutersem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Boutersem? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Boutersem",
     kicker: "Boutersem · levering op uw werf",
     rit: { afstand: "circa 60 km", tijd: "ongeveer vijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Boutersem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Boutersem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Boutersem",
@@ -12108,7 +12104,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Boutersem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Boutersem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Boutersem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Boutersem",
@@ -12149,12 +12145,12 @@ const G: Gemeente[] = [
     slug: "lubbeek",
     title: "Bouwdroger huren Lubbeek, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lubbeek? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Lubbeek? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Lubbeek",
     kicker: "Lubbeek · levering op uw werf",
     rit: { afstand: "circa 55 km", tijd: "ongeveer vijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Lubbeek voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Lubbeek voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Lubbeek",
@@ -12185,7 +12181,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Lubbeek",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Lubbeek, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Lubbeek, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Lubbeek",
@@ -12226,12 +12222,12 @@ const G: Gemeente[] = [
     slug: "boortmeerbeek",
     title: "Bouwdroger huren Boortmeerbeek, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Boortmeerbeek? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Boortmeerbeek? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Boortmeerbeek",
     kicker: "Boortmeerbeek · levering op uw werf",
     rit: { afstand: "circa 37 km", tijd: "ongeveer vijfendertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Boortmeerbeek voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Boortmeerbeek voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Boortmeerbeek",
@@ -12262,7 +12258,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Boortmeerbeek",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Boortmeerbeek, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Boortmeerbeek, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Boortmeerbeek",
@@ -12303,12 +12299,12 @@ const G: Gemeente[] = [
     slug: "keerbergen",
     title: "Bouwdroger huren Keerbergen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Keerbergen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Keerbergen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Keerbergen",
     kicker: "Keerbergen · levering op uw werf",
     rit: { afstand: "circa 35 km", tijd: "ongeveer vijfendertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Keerbergen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Keerbergen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Keerbergen",
@@ -12339,7 +12335,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Keerbergen",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Keerbergen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Keerbergen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Keerbergen",
@@ -12380,12 +12376,12 @@ const G: Gemeente[] = [
     slug: "begijnendijk",
     title: "Bouwdroger huren Begijnendijk, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Begijnendijk? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Begijnendijk? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Begijnendijk",
     kicker: "Begijnendijk · levering op uw werf",
     rit: { afstand: "circa 35 km", tijd: "ongeveer vijfendertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Begijnendijk voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Begijnendijk voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Begijnendijk",
@@ -12416,7 +12412,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Begijnendijk",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Begijnendijk, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Begijnendijk, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Begijnendijk",
@@ -12457,12 +12453,12 @@ const G: Gemeente[] = [
     slug: "tremelo",
     title: "Bouwdroger huren Tremelo, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Tremelo? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Tremelo? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Tremelo",
     kicker: "Tremelo · levering op uw werf",
     rit: { afstand: "circa 38 km", tijd: "ongeveer vijfendertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Tremelo voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Tremelo voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Tremelo",
@@ -12493,7 +12489,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Tremelo",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Tremelo, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Tremelo, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Tremelo",
@@ -12534,12 +12530,12 @@ const G: Gemeente[] = [
     slug: "haacht",
     title: "Bouwdroger huren Haacht, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Haacht? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Haacht? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Haacht",
     kicker: "Haacht · levering op uw werf",
     rit: { afstand: "circa 40 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Haacht voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Haacht voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Haacht",
@@ -12570,7 +12566,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Haacht",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Haacht, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Haacht, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Haacht",
@@ -12611,12 +12607,12 @@ const G: Gemeente[] = [
     slug: "rotselaar",
     title: "Bouwdroger huren Rotselaar, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Rotselaar? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Rotselaar? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Rotselaar",
     kicker: "Rotselaar · levering op uw werf",
     rit: { afstand: "circa 45 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Rotselaar voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Rotselaar voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Rotselaar",
@@ -12647,7 +12643,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Rotselaar",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Rotselaar, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Rotselaar, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Rotselaar",
@@ -12688,12 +12684,12 @@ const G: Gemeente[] = [
     slug: "holsbeek",
     title: "Bouwdroger huren Holsbeek, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Holsbeek? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Holsbeek? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Holsbeek",
     kicker: "Holsbeek · levering op uw werf",
     rit: { afstand: "circa 50 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Holsbeek voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Holsbeek voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Holsbeek",
@@ -12724,7 +12720,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Holsbeek",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Holsbeek, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Holsbeek, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Holsbeek",
@@ -12765,12 +12761,12 @@ const G: Gemeente[] = [
     slug: "aarschot",
     title: "Bouwdroger huren Aarschot, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Aarschot? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Aarschot? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Aarschot",
     kicker: "Aarschot · levering op uw werf",
     rit: { afstand: "circa 45 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Aarschot voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Aarschot voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Aarschot",
@@ -12801,7 +12797,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Aarschot",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Aarschot, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Aarschot, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Aarschot",
@@ -12842,12 +12838,12 @@ const G: Gemeente[] = [
     slug: "tielt-winge",
     title: "Bouwdroger huren Tielt-Winge, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Tielt-Winge? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Tielt-Winge? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Tielt-Winge",
     kicker: "Tielt-Winge · levering op uw werf",
     rit: { afstand: "circa 52 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Tielt-Winge voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Tielt-Winge voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Tielt-Winge",
@@ -12878,7 +12874,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Tielt-Winge",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Tielt-Winge, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Tielt-Winge, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Tielt-Winge",
@@ -12919,12 +12915,12 @@ const G: Gemeente[] = [
     slug: "scherpenheuvel-zichem",
     title: "Bouwdroger huren Scherpenheuvel-Zichem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Scherpenheuvel-Zichem? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Scherpenheuvel-Zichem? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Scherpenheuvel-Zichem",
     kicker: "Scherpenheuvel-Zichem · levering op uw werf",
     rit: { afstand: "circa 52 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Scherpenheuvel-Zichem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Scherpenheuvel-Zichem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Scherpenheuvel-Zichem",
@@ -12955,7 +12951,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Scherpenheuvel-Zichem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Scherpenheuvel-Zichem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Scherpenheuvel-Zichem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Scherpenheuvel-Zichem",
@@ -12996,12 +12992,12 @@ const G: Gemeente[] = [
     slug: "bekkevoort",
     title: "Bouwdroger huren Bekkevoort, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bekkevoort? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Bekkevoort? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Bekkevoort",
     kicker: "Bekkevoort · levering op uw werf",
     rit: { afstand: "circa 55 km", tijd: "ongeveer vijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Bekkevoort voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Bekkevoort voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Bekkevoort",
@@ -13032,7 +13028,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Bekkevoort",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Bekkevoort, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Bekkevoort, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Bekkevoort",
@@ -13073,12 +13069,12 @@ const G: Gemeente[] = [
     slug: "diest",
     title: "Bouwdroger huren Diest, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Diest? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Diest? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Diest",
     kicker: "Diest · levering op uw werf",
     rit: { afstand: "circa 58 km", tijd: "ongeveer vijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Diest voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Diest voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Diest",
@@ -13109,7 +13105,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Diest",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Diest, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Diest, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Diest",
@@ -13150,12 +13146,12 @@ const G: Gemeente[] = [
     slug: "glabbeek",
     title: "Bouwdroger huren Glabbeek, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Glabbeek? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Glabbeek? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Glabbeek",
     kicker: "Glabbeek · levering op uw werf",
     rit: { afstand: "circa 58 km", tijd: "ongeveer vijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Glabbeek voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Glabbeek voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Glabbeek",
@@ -13186,7 +13182,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Glabbeek",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Glabbeek, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Glabbeek, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Glabbeek",
@@ -13227,12 +13223,12 @@ const G: Gemeente[] = [
     slug: "kortenaken",
     title: "Bouwdroger huren Kortenaken, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kortenaken? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Kortenaken? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Kortenaken",
     kicker: "Kortenaken · levering op uw werf",
     rit: { afstand: "circa 62 km", tijd: "ongeveer vijfenvijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Kortenaken voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Kortenaken voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Kortenaken",
@@ -13263,7 +13259,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Kortenaken",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Kortenaken, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Kortenaken, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Kortenaken",
@@ -13304,12 +13300,12 @@ const G: Gemeente[] = [
     slug: "geetbets",
     title: "Bouwdroger huren Geetbets, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Geetbets? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Geetbets? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Geetbets",
     kicker: "Geetbets · levering op uw werf",
     rit: { afstand: "circa 65 km", tijd: "ongeveer vijfenvijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Geetbets voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Geetbets voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Geetbets",
@@ -13340,7 +13336,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Geetbets",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Geetbets, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Geetbets, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Geetbets",
@@ -13381,12 +13377,12 @@ const G: Gemeente[] = [
     slug: "tienen",
     title: "Bouwdroger huren Tienen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Tienen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Tienen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Tienen",
     kicker: "Tienen · levering op uw werf",
     rit: { afstand: "circa 65 km", tijd: "ongeveer vijfenvijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Tienen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Tienen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Tienen",
@@ -13417,7 +13413,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Tienen",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Tienen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Tienen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Tienen",
@@ -13458,12 +13454,12 @@ const G: Gemeente[] = [
     slug: "linter",
     title: "Bouwdroger huren Linter, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Linter? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Linter? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Linter",
     kicker: "Linter · levering op uw werf",
     rit: { afstand: "circa 65 km", tijd: "ongeveer vijfenvijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Linter voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Linter voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Linter",
@@ -13494,7 +13490,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Linter",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Linter, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Linter, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Linter",
@@ -13535,12 +13531,12 @@ const G: Gemeente[] = [
     slug: "zoutleeuw",
     title: "Bouwdroger huren Zoutleeuw, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zoutleeuw? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Zoutleeuw? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Zoutleeuw",
     kicker: "Zoutleeuw · levering op uw werf",
     rit: { afstand: "circa 68 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Zoutleeuw voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Zoutleeuw voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Zoutleeuw",
@@ -13571,7 +13567,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Zoutleeuw",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Zoutleeuw, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Zoutleeuw, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Zoutleeuw",
@@ -13612,12 +13608,12 @@ const G: Gemeente[] = [
     slug: "hoegaarden",
     title: "Bouwdroger huren Hoegaarden, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hoegaarden? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Hoegaarden? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Hoegaarden",
     kicker: "Hoegaarden · levering op uw werf",
     rit: { afstand: "circa 70 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Hoegaarden voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Hoegaarden voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Hoegaarden",
@@ -13648,7 +13644,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Hoegaarden",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Hoegaarden, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Hoegaarden, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Hoegaarden",
@@ -13689,12 +13685,12 @@ const G: Gemeente[] = [
     slug: "landen",
     title: "Bouwdroger huren Landen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Landen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Landen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Landen",
     kicker: "Landen · levering op uw werf",
     rit: { afstand: "circa 78 km", tijd: "ongeveer een uur en vijf minuten" },
     intro: [
-      "Een bouwdroger nodig in Landen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Landen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Landen",
@@ -13725,7 +13721,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Landen",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Landen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Landen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Landen",
@@ -13766,12 +13762,12 @@ const G: Gemeente[] = [
     slug: "knokke-heist",
     title: "Bouwdroger huren Knokke-Heist, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Knokke-Heist? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Knokke-Heist? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Knokke-Heist",
     kicker: "Knokke-Heist · levering op uw werf",
     rit: { afstand: "circa 120 km", tijd: "ongeveer een uur en een kwartier" },
     intro: [
-      "Een bouwdroger nodig in Knokke-Heist voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Knokke-Heist voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Knokke-Heist",
@@ -13802,7 +13798,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Knokke-Heist",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Knokke-Heist, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Knokke-Heist, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Knokke-Heist",
@@ -13843,12 +13839,12 @@ const G: Gemeente[] = [
     slug: "blankenberge",
     title: "Bouwdroger huren Blankenberge, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Blankenberge? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Blankenberge? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Blankenberge",
     kicker: "Blankenberge · levering op uw werf",
     rit: { afstand: "circa 110 km", tijd: "ongeveer een uur en tien minuten" },
     intro: [
-      "Een bouwdroger nodig in Blankenberge voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Blankenberge voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Blankenberge",
@@ -13879,7 +13875,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Blankenberge",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Blankenberge, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Blankenberge, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Blankenberge",
@@ -13920,12 +13916,12 @@ const G: Gemeente[] = [
     slug: "de-haan",
     title: "Bouwdroger huren De Haan, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in De Haan? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in De Haan? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in De Haan",
     kicker: "De Haan · levering op uw werf",
     rit: { afstand: "circa 110 km", tijd: "ongeveer een uur en tien minuten" },
     intro: [
-      "Een bouwdroger nodig in De Haan voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in De Haan voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in De Haan",
@@ -13956,7 +13952,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in De Haan",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in De Haan, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in De Haan, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit De Haan",
@@ -13997,12 +13993,12 @@ const G: Gemeente[] = [
     slug: "bredene",
     title: "Bouwdroger huren Bredene, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bredene? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Bredene? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Bredene",
     kicker: "Bredene · levering op uw werf",
     rit: { afstand: "circa 115 km", tijd: "ongeveer een uur en een kwartier" },
     intro: [
-      "Een bouwdroger nodig in Bredene voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Bredene voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Bredene",
@@ -14033,7 +14029,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Bredene",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Bredene, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Bredene, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Bredene",
@@ -14074,12 +14070,12 @@ const G: Gemeente[] = [
     slug: "oostende",
     title: "Bouwdroger huren Oostende, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Oostende? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Oostende? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Oostende",
     kicker: "Oostende · levering op uw werf",
     rit: { afstand: "circa 115 km", tijd: "ongeveer een uur en een kwartier" },
     intro: [
-      "Een bouwdroger nodig in Oostende voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Oostende voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Oostende",
@@ -14110,7 +14106,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Oostende",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Oostende, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Oostende, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Oostende",
@@ -14151,12 +14147,12 @@ const G: Gemeente[] = [
     slug: "middelkerke",
     title: "Bouwdroger huren Middelkerke, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Middelkerke? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Middelkerke? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Middelkerke",
     kicker: "Middelkerke · levering op uw werf",
     rit: { afstand: "circa 120 km", tijd: "ongeveer een uur en twintig minuten" },
     intro: [
-      "Een bouwdroger nodig in Middelkerke voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Middelkerke voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Middelkerke",
@@ -14187,7 +14183,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Middelkerke",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Middelkerke, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Middelkerke, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Middelkerke",
@@ -14228,12 +14224,12 @@ const G: Gemeente[] = [
     slug: "nieuwpoort",
     title: "Bouwdroger huren Nieuwpoort, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Nieuwpoort? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Nieuwpoort? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Nieuwpoort",
     kicker: "Nieuwpoort · levering op uw werf",
     rit: { afstand: "circa 125 km", tijd: "ongeveer een uur en twintig minuten" },
     intro: [
-      "Een bouwdroger nodig in Nieuwpoort voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Nieuwpoort voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Nieuwpoort",
@@ -14264,7 +14260,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Nieuwpoort",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Nieuwpoort, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Nieuwpoort, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Nieuwpoort",
@@ -14305,12 +14301,12 @@ const G: Gemeente[] = [
     slug: "koksijde",
     title: "Bouwdroger huren Koksijde, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Koksijde? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Koksijde? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Koksijde",
     kicker: "Koksijde · levering op uw werf",
     rit: { afstand: "circa 130 km", tijd: "ongeveer een uur en dertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Koksijde voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Koksijde voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Koksijde",
@@ -14341,7 +14337,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Koksijde",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Koksijde, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Koksijde, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Koksijde",
@@ -14382,12 +14378,12 @@ const G: Gemeente[] = [
     slug: "de-panne",
     title: "Bouwdroger huren De Panne, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in De Panne? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in De Panne? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in De Panne",
     kicker: "De Panne · levering op uw werf",
     rit: { afstand: "circa 135 km", tijd: "ongeveer een uur en dertig minuten" },
     intro: [
-      "Een bouwdroger nodig in De Panne voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in De Panne voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in De Panne",
@@ -14418,7 +14414,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in De Panne",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in De Panne, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in De Panne, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit De Panne",
@@ -14459,12 +14455,12 @@ const G: Gemeente[] = [
     slug: "brugge",
     title: "Bouwdroger huren Brugge, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Brugge? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Brugge? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Brugge",
     kicker: "Brugge · levering op uw werf",
     rit: { afstand: "circa 95 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Brugge voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Brugge voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Brugge",
@@ -14495,7 +14491,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Brugge",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Brugge, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Brugge, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Brugge",
@@ -14536,12 +14532,12 @@ const G: Gemeente[] = [
     slug: "damme",
     title: "Bouwdroger huren Damme, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Damme? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Damme? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Damme",
     kicker: "Damme · levering op uw werf",
     rit: { afstand: "circa 95 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Damme voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Damme voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Damme",
@@ -14572,7 +14568,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Damme",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Damme, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Damme, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Damme",
@@ -14613,12 +14609,12 @@ const G: Gemeente[] = [
     slug: "zuienkerke",
     title: "Bouwdroger huren Zuienkerke, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zuienkerke? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Zuienkerke? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Zuienkerke",
     kicker: "Zuienkerke · levering op uw werf",
     rit: { afstand: "circa 100 km", tijd: "ongeveer een uur en vijf minuten" },
     intro: [
-      "Een bouwdroger nodig in Zuienkerke voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Zuienkerke voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Zuienkerke",
@@ -14649,7 +14645,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Zuienkerke",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Zuienkerke, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Zuienkerke, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Zuienkerke",
@@ -14690,12 +14686,12 @@ const G: Gemeente[] = [
     slug: "oudenburg",
     title: "Bouwdroger huren Oudenburg, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Oudenburg? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Oudenburg? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Oudenburg",
     kicker: "Oudenburg · levering op uw werf",
     rit: { afstand: "circa 108 km", tijd: "ongeveer een uur en tien minuten" },
     intro: [
-      "Een bouwdroger nodig in Oudenburg voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Oudenburg voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Oudenburg",
@@ -14726,7 +14722,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Oudenburg",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Oudenburg, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Oudenburg, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Oudenburg",
@@ -14767,12 +14763,12 @@ const G: Gemeente[] = [
     slug: "gistel",
     title: "Bouwdroger huren Gistel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Gistel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Gistel? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Gistel",
     kicker: "Gistel · levering op uw werf",
     rit: { afstand: "circa 110 km", tijd: "ongeveer een uur en tien minuten" },
     intro: [
-      "Een bouwdroger nodig in Gistel voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Gistel voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Gistel",
@@ -14803,7 +14799,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Gistel",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Gistel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Gistel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Gistel",
@@ -14844,12 +14840,12 @@ const G: Gemeente[] = [
     slug: "ichtegem",
     title: "Bouwdroger huren Ichtegem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ichtegem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Ichtegem? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Ichtegem",
     kicker: "Ichtegem · levering op uw werf",
     rit: { afstand: "circa 105 km", tijd: "ongeveer een uur en tien minuten" },
     intro: [
-      "Een bouwdroger nodig in Ichtegem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Ichtegem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Ichtegem",
@@ -14880,7 +14876,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Ichtegem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Ichtegem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Ichtegem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Ichtegem",
@@ -14921,12 +14917,12 @@ const G: Gemeente[] = [
     slug: "jabbeke",
     title: "Bouwdroger huren Jabbeke, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Jabbeke? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Jabbeke? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Jabbeke",
     kicker: "Jabbeke · levering op uw werf",
     rit: { afstand: "circa 100 km", tijd: "ongeveer een uur en vijf minuten" },
     intro: [
-      "Een bouwdroger nodig in Jabbeke voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Jabbeke voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Jabbeke",
@@ -14957,7 +14953,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Jabbeke",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Jabbeke, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Jabbeke, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Jabbeke",
@@ -14998,12 +14994,12 @@ const G: Gemeente[] = [
     slug: "zedelgem",
     title: "Bouwdroger huren Zedelgem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zedelgem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Zedelgem? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Zedelgem",
     kicker: "Zedelgem · levering op uw werf",
     rit: { afstand: "circa 100 km", tijd: "ongeveer een uur en vijf minuten" },
     intro: [
-      "Een bouwdroger nodig in Zedelgem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Zedelgem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Zedelgem",
@@ -15034,7 +15030,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Zedelgem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Zedelgem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Zedelgem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Zedelgem",
@@ -15075,12 +15071,12 @@ const G: Gemeente[] = [
     slug: "oostkamp",
     title: "Bouwdroger huren Oostkamp, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Oostkamp? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Oostkamp? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Oostkamp",
     kicker: "Oostkamp · levering op uw werf",
     rit: { afstand: "circa 95 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Oostkamp voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Oostkamp voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Oostkamp",
@@ -15111,7 +15107,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Oostkamp",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Oostkamp, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Oostkamp, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Oostkamp",
@@ -15152,12 +15148,12 @@ const G: Gemeente[] = [
     slug: "beernem",
     title: "Bouwdroger huren Beernem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Beernem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Beernem? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Beernem",
     kicker: "Beernem · levering op uw werf",
     rit: { afstand: "circa 90 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Beernem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Beernem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Beernem",
@@ -15188,7 +15184,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Beernem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Beernem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Beernem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Beernem",
@@ -15229,12 +15225,12 @@ const G: Gemeente[] = [
     slug: "torhout",
     title: "Bouwdroger huren Torhout, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Torhout? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Torhout? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Torhout",
     kicker: "Torhout · levering op uw werf",
     rit: { afstand: "circa 100 km", tijd: "ongeveer een uur en vijf minuten" },
     intro: [
-      "Een bouwdroger nodig in Torhout voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Torhout voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Torhout",
@@ -15265,7 +15261,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Torhout",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Torhout, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Torhout, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Torhout",
@@ -15306,12 +15302,12 @@ const G: Gemeente[] = [
     slug: "ieper",
     title: "Bouwdroger huren Ieper, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ieper? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Ieper? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Ieper",
     kicker: "Ieper · levering op uw werf",
     rit: { afstand: "circa 135 km", tijd: "ongeveer een uur en een half" },
     intro: [
-      "Een bouwdroger nodig in Ieper voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Ieper voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Ieper",
@@ -15342,7 +15338,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Ieper",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Ieper, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Ieper, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Ieper",
@@ -15383,12 +15379,12 @@ const G: Gemeente[] = [
     slug: "zonnebeke",
     title: "Bouwdroger huren Zonnebeke, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zonnebeke? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Zonnebeke? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Zonnebeke",
     kicker: "Zonnebeke · levering op uw werf",
     rit: { afstand: "circa 130 km", tijd: "ongeveer een uur en een half" },
     intro: [
-      "Een bouwdroger nodig in Zonnebeke voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Zonnebeke voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Zonnebeke",
@@ -15419,7 +15415,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Zonnebeke",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Zonnebeke, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Zonnebeke, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Zonnebeke",
@@ -15460,12 +15456,12 @@ const G: Gemeente[] = [
     slug: "langemark-poelkapelle",
     title: "Bouwdroger huren Langemark-Poelkapelle, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Langemark-Poelkapelle? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Langemark-Poelkapelle? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Langemark-Poelkapelle",
     kicker: "Langemark-Poelkapelle · levering op uw werf",
     rit: { afstand: "circa 130 km", tijd: "ongeveer een uur en een half" },
     intro: [
-      "Een bouwdroger nodig in Langemark-Poelkapelle voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Langemark-Poelkapelle voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Langemark-Poelkapelle",
@@ -15496,7 +15492,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Langemark-Poelkapelle",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Langemark-Poelkapelle, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Langemark-Poelkapelle, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Langemark-Poelkapelle",
@@ -15537,12 +15533,12 @@ const G: Gemeente[] = [
     slug: "mesen",
     title: "Bouwdroger huren Mesen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Mesen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Mesen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Mesen",
     kicker: "Mesen · levering op uw werf",
     rit: { afstand: "circa 145 km", tijd: "ongeveer een uur en veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Mesen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Mesen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Mesen",
@@ -15573,7 +15569,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Mesen",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Mesen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Mesen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Mesen",
@@ -15614,12 +15610,12 @@ const G: Gemeente[] = [
     slug: "heuvelland",
     title: "Bouwdroger huren Heuvelland, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Heuvelland? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Heuvelland? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Heuvelland",
     kicker: "Heuvelland · levering op uw werf",
     rit: { afstand: "circa 145 km", tijd: "ongeveer een uur en veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Heuvelland voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Heuvelland voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Heuvelland",
@@ -15650,7 +15646,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Heuvelland",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Heuvelland, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Heuvelland, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Heuvelland",
@@ -15691,12 +15687,12 @@ const G: Gemeente[] = [
     slug: "poperinge",
     title: "Bouwdroger huren Poperinge, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Poperinge? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Poperinge? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Poperinge",
     kicker: "Poperinge · levering op uw werf",
     rit: { afstand: "circa 145 km", tijd: "ongeveer een uur en veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Poperinge voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Poperinge voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Poperinge",
@@ -15727,7 +15723,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Poperinge",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Poperinge, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Poperinge, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Poperinge",
@@ -15768,12 +15764,12 @@ const G: Gemeente[] = [
     slug: "vleteren",
     title: "Bouwdroger huren Vleteren, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Vleteren? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Vleteren? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Vleteren",
     kicker: "Vleteren · levering op uw werf",
     rit: { afstand: "circa 135 km", tijd: "ongeveer een uur en dertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Vleteren voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Vleteren voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Vleteren",
@@ -15804,7 +15800,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Vleteren",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Vleteren, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Vleteren, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Vleteren",
@@ -15845,12 +15841,12 @@ const G: Gemeente[] = [
     slug: "diksmuide",
     title: "Bouwdroger huren Diksmuide, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Diksmuide? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Diksmuide? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Diksmuide",
     kicker: "Diksmuide · levering op uw werf",
     rit: { afstand: "circa 125 km", tijd: "ongeveer een uur en twintig minuten" },
     intro: [
-      "Een bouwdroger nodig in Diksmuide voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Diksmuide voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Diksmuide",
@@ -15881,7 +15877,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Diksmuide",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Diksmuide, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Diksmuide, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Diksmuide",
@@ -15922,12 +15918,12 @@ const G: Gemeente[] = [
     slug: "veurne",
     title: "Bouwdroger huren Veurne, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Veurne? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Veurne? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Veurne",
     kicker: "Veurne · levering op uw werf",
     rit: { afstand: "circa 130 km", tijd: "ongeveer een uur en dertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Veurne voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Veurne voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Veurne",
@@ -15958,7 +15954,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Veurne",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Veurne, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Veurne, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Veurne",
@@ -15999,12 +15995,12 @@ const G: Gemeente[] = [
     slug: "alveringem",
     title: "Bouwdroger huren Alveringem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Alveringem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Alveringem? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Alveringem",
     kicker: "Alveringem · levering op uw werf",
     rit: { afstand: "circa 135 km", tijd: "ongeveer een uur en dertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Alveringem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Alveringem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Alveringem",
@@ -16035,7 +16031,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Alveringem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Alveringem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Alveringem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Alveringem",
@@ -16076,12 +16072,12 @@ const G: Gemeente[] = [
     slug: "lo-reninge",
     title: "Bouwdroger huren Lo-Reninge, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lo-Reninge? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Lo-Reninge? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Lo-Reninge",
     kicker: "Lo-Reninge · levering op uw werf",
     rit: { afstand: "circa 130 km", tijd: "ongeveer een uur en dertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Lo-Reninge voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Lo-Reninge voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Lo-Reninge",
@@ -16112,7 +16108,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Lo-Reninge",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Lo-Reninge, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Lo-Reninge, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Lo-Reninge",
@@ -16153,12 +16149,12 @@ const G: Gemeente[] = [
     slug: "houthulst",
     title: "Bouwdroger huren Houthulst, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Houthulst? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Houthulst? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Houthulst",
     kicker: "Houthulst · levering op uw werf",
     rit: { afstand: "circa 125 km", tijd: "ongeveer een uur en twintig minuten" },
     intro: [
-      "Een bouwdroger nodig in Houthulst voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Houthulst voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Houthulst",
@@ -16189,7 +16185,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Houthulst",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Houthulst, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Houthulst, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Houthulst",
@@ -16230,12 +16226,12 @@ const G: Gemeente[] = [
     slug: "kortemark",
     title: "Bouwdroger huren Kortemark, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kortemark? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Kortemark? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Kortemark",
     kicker: "Kortemark · levering op uw werf",
     rit: { afstand: "circa 115 km", tijd: "ongeveer een uur en een kwartier" },
     intro: [
-      "Een bouwdroger nodig in Kortemark voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Kortemark voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Kortemark",
@@ -16266,7 +16262,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Kortemark",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Kortemark, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Kortemark, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Kortemark",
@@ -16307,12 +16303,12 @@ const G: Gemeente[] = [
     slug: "koekelare",
     title: "Bouwdroger huren Koekelare, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Koekelare? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Koekelare? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Koekelare",
     kicker: "Koekelare · levering op uw werf",
     rit: { afstand: "circa 115 km", tijd: "ongeveer een uur en een kwartier" },
     intro: [
-      "Een bouwdroger nodig in Koekelare voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Koekelare voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Koekelare",
@@ -16343,7 +16339,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Koekelare",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Koekelare, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Koekelare, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Koekelare",
@@ -16384,12 +16380,12 @@ const G: Gemeente[] = [
     slug: "kortrijk",
     title: "Bouwdroger huren Kortrijk, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kortrijk? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Kortrijk? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Kortrijk",
     kicker: "Kortrijk · levering op uw werf",
     rit: { afstand: "circa 105 km", tijd: "ongeveer een uur en tien minuten" },
     intro: [
-      "Een bouwdroger nodig in Kortrijk voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Kortrijk voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Kortrijk",
@@ -16420,7 +16416,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Kortrijk",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Kortrijk, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Kortrijk, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Kortrijk",
@@ -16461,12 +16457,12 @@ const G: Gemeente[] = [
     slug: "harelbeke",
     title: "Bouwdroger huren Harelbeke, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Harelbeke? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Harelbeke? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Harelbeke",
     kicker: "Harelbeke · levering op uw werf",
     rit: { afstand: "circa 100 km", tijd: "ongeveer een uur en vijf minuten" },
     intro: [
-      "Een bouwdroger nodig in Harelbeke voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Harelbeke voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Harelbeke",
@@ -16497,7 +16493,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Harelbeke",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Harelbeke, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Harelbeke, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Harelbeke",
@@ -16538,12 +16534,12 @@ const G: Gemeente[] = [
     slug: "kuurne",
     title: "Bouwdroger huren Kuurne, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kuurne? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Kuurne? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Kuurne",
     kicker: "Kuurne · levering op uw werf",
     rit: { afstand: "circa 100 km", tijd: "ongeveer een uur en vijf minuten" },
     intro: [
-      "Een bouwdroger nodig in Kuurne voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Kuurne voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Kuurne",
@@ -16574,7 +16570,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Kuurne",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Kuurne, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Kuurne, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Kuurne",
@@ -16615,12 +16611,12 @@ const G: Gemeente[] = [
     slug: "deerlijk",
     title: "Bouwdroger huren Deerlijk, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Deerlijk? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Deerlijk? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Deerlijk",
     kicker: "Deerlijk · levering op uw werf",
     rit: { afstand: "circa 98 km", tijd: "ongeveer een uur en vijf minuten" },
     intro: [
-      "Een bouwdroger nodig in Deerlijk voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Deerlijk voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Deerlijk",
@@ -16651,7 +16647,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Deerlijk",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Deerlijk, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Deerlijk, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Deerlijk",
@@ -16692,12 +16688,12 @@ const G: Gemeente[] = [
     slug: "lendelede",
     title: "Bouwdroger huren Lendelede, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lendelede? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Lendelede? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Lendelede",
     kicker: "Lendelede · levering op uw werf",
     rit: { afstand: "circa 100 km", tijd: "ongeveer een uur en vijf minuten" },
     intro: [
-      "Een bouwdroger nodig in Lendelede voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Lendelede voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Lendelede",
@@ -16728,7 +16724,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Lendelede",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Lendelede, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Lendelede, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Lendelede",
@@ -16769,12 +16765,12 @@ const G: Gemeente[] = [
     slug: "waregem",
     title: "Bouwdroger huren Waregem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Waregem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Waregem? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Waregem",
     kicker: "Waregem · levering op uw werf",
     rit: { afstand: "circa 90 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Waregem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Waregem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Waregem",
@@ -16805,7 +16801,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Waregem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Waregem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Waregem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Waregem",
@@ -16846,12 +16842,12 @@ const G: Gemeente[] = [
     slug: "wevelgem",
     title: "Bouwdroger huren Wevelgem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Wevelgem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Wevelgem? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Wevelgem",
     kicker: "Wevelgem · levering op uw werf",
     rit: { afstand: "circa 110 km", tijd: "ongeveer een uur en een kwartier" },
     intro: [
-      "Een bouwdroger nodig in Wevelgem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Wevelgem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Wevelgem",
@@ -16882,7 +16878,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Wevelgem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Wevelgem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Wevelgem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Wevelgem",
@@ -16923,12 +16919,12 @@ const G: Gemeente[] = [
     slug: "menen",
     title: "Bouwdroger huren Menen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Menen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Menen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Menen",
     kicker: "Menen · levering op uw werf",
     rit: { afstand: "circa 115 km", tijd: "ongeveer een uur en een kwartier" },
     intro: [
-      "Een bouwdroger nodig in Menen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Menen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Menen",
@@ -16959,7 +16955,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Menen",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Menen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Menen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Menen",
@@ -17000,12 +16996,12 @@ const G: Gemeente[] = [
     slug: "wervik",
     title: "Bouwdroger huren Wervik, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Wervik? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Wervik? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Wervik",
     kicker: "Wervik · levering op uw werf",
     rit: { afstand: "circa 120 km", tijd: "ongeveer een uur en twintig minuten" },
     intro: [
-      "Een bouwdroger nodig in Wervik voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Wervik voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Wervik",
@@ -17036,7 +17032,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Wervik",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Wervik, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Wervik, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Wervik",
@@ -17077,12 +17073,12 @@ const G: Gemeente[] = [
     slug: "zwevegem",
     title: "Bouwdroger huren Zwevegem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zwevegem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Zwevegem? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Zwevegem",
     kicker: "Zwevegem · levering op uw werf",
     rit: { afstand: "circa 100 km", tijd: "ongeveer een uur en vijf minuten" },
     intro: [
-      "Een bouwdroger nodig in Zwevegem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Zwevegem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Zwevegem",
@@ -17113,7 +17109,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Zwevegem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Zwevegem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Zwevegem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Zwevegem",
@@ -17154,12 +17150,12 @@ const G: Gemeente[] = [
     slug: "anzegem",
     title: "Bouwdroger huren Anzegem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Anzegem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Anzegem? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Anzegem",
     kicker: "Anzegem · levering op uw werf",
     rit: { afstand: "circa 95 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Anzegem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Anzegem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Anzegem",
@@ -17190,7 +17186,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Anzegem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Anzegem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Anzegem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Anzegem",
@@ -17231,12 +17227,12 @@ const G: Gemeente[] = [
     slug: "avelgem",
     title: "Bouwdroger huren Avelgem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Avelgem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Avelgem? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Avelgem",
     kicker: "Avelgem · levering op uw werf",
     rit: { afstand: "circa 95 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Avelgem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Avelgem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Avelgem",
@@ -17267,7 +17263,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Avelgem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Avelgem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Avelgem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Avelgem",
@@ -17308,12 +17304,12 @@ const G: Gemeente[] = [
     slug: "spiere-helkijn",
     title: "Bouwdroger huren Spiere-Helkijn, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Spiere-Helkijn? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Spiere-Helkijn? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Spiere-Helkijn",
     kicker: "Spiere-Helkijn · levering op uw werf",
     rit: { afstand: "circa 100 km", tijd: "ongeveer een uur en vijf minuten" },
     intro: [
-      "Een bouwdroger nodig in Spiere-Helkijn voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Spiere-Helkijn voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Spiere-Helkijn",
@@ -17344,7 +17340,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Spiere-Helkijn",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Spiere-Helkijn, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Spiere-Helkijn, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Spiere-Helkijn",
@@ -17385,12 +17381,12 @@ const G: Gemeente[] = [
     slug: "roeselare",
     title: "Bouwdroger huren Roeselare, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Roeselare? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Roeselare? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Roeselare",
     kicker: "Roeselare · levering op uw werf",
     rit: { afstand: "circa 105 km", tijd: "ongeveer een uur en tien minuten" },
     intro: [
-      "Een bouwdroger nodig in Roeselare voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Roeselare voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Roeselare",
@@ -17421,7 +17417,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Roeselare",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Roeselare, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Roeselare, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Roeselare",
@@ -17462,12 +17458,12 @@ const G: Gemeente[] = [
     slug: "izegem",
     title: "Bouwdroger huren Izegem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Izegem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Izegem? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Izegem",
     kicker: "Izegem · levering op uw werf",
     rit: { afstand: "circa 100 km", tijd: "ongeveer een uur en vijf minuten" },
     intro: [
-      "Een bouwdroger nodig in Izegem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Izegem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Izegem",
@@ -17498,7 +17494,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Izegem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Izegem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Izegem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Izegem",
@@ -17539,12 +17535,12 @@ const G: Gemeente[] = [
     slug: "ingelmunster",
     title: "Bouwdroger huren Ingelmunster, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ingelmunster? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Ingelmunster? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Ingelmunster",
     kicker: "Ingelmunster · levering op uw werf",
     rit: { afstand: "circa 98 km", tijd: "ongeveer een uur en vijf minuten" },
     intro: [
-      "Een bouwdroger nodig in Ingelmunster voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Ingelmunster voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Ingelmunster",
@@ -17575,7 +17571,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Ingelmunster",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Ingelmunster, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Ingelmunster, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Ingelmunster",
@@ -17616,12 +17612,12 @@ const G: Gemeente[] = [
     slug: "lichtervelde",
     title: "Bouwdroger huren Lichtervelde, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lichtervelde? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Lichtervelde? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Lichtervelde",
     kicker: "Lichtervelde · levering op uw werf",
     rit: { afstand: "circa 105 km", tijd: "ongeveer een uur en tien minuten" },
     intro: [
-      "Een bouwdroger nodig in Lichtervelde voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Lichtervelde voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Lichtervelde",
@@ -17652,7 +17648,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Lichtervelde",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Lichtervelde, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Lichtervelde, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Lichtervelde",
@@ -17693,12 +17689,12 @@ const G: Gemeente[] = [
     slug: "hooglede",
     title: "Bouwdroger huren Hooglede, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hooglede? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Hooglede? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Hooglede",
     kicker: "Hooglede · levering op uw werf",
     rit: { afstand: "circa 105 km", tijd: "ongeveer een uur en tien minuten" },
     intro: [
-      "Een bouwdroger nodig in Hooglede voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Hooglede voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Hooglede",
@@ -17729,7 +17725,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Hooglede",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Hooglede, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Hooglede, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Hooglede",
@@ -17770,12 +17766,12 @@ const G: Gemeente[] = [
     slug: "staden",
     title: "Bouwdroger huren Staden, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Staden? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Staden? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Staden",
     kicker: "Staden · levering op uw werf",
     rit: { afstand: "circa 115 km", tijd: "ongeveer een uur en een kwartier" },
     intro: [
-      "Een bouwdroger nodig in Staden voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Staden voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Staden",
@@ -17806,7 +17802,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Staden",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Staden, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Staden, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Staden",
@@ -17847,12 +17843,12 @@ const G: Gemeente[] = [
     slug: "moorslede",
     title: "Bouwdroger huren Moorslede, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Moorslede? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Moorslede? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Moorslede",
     kicker: "Moorslede · levering op uw werf",
     rit: { afstand: "circa 115 km", tijd: "ongeveer een uur en een kwartier" },
     intro: [
-      "Een bouwdroger nodig in Moorslede voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Moorslede voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Moorslede",
@@ -17883,7 +17879,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Moorslede",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Moorslede, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Moorslede, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Moorslede",
@@ -17924,12 +17920,12 @@ const G: Gemeente[] = [
     slug: "ledegem",
     title: "Bouwdroger huren Ledegem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ledegem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Ledegem? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Ledegem",
     kicker: "Ledegem · levering op uw werf",
     rit: { afstand: "circa 110 km", tijd: "ongeveer een uur en een kwartier" },
     intro: [
-      "Een bouwdroger nodig in Ledegem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Ledegem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Ledegem",
@@ -17960,7 +17956,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Ledegem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Ledegem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Ledegem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Ledegem",
@@ -18001,12 +17997,12 @@ const G: Gemeente[] = [
     slug: "tielt",
     title: "Bouwdroger huren Tielt, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Tielt? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Tielt? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Tielt",
     kicker: "Tielt · levering op uw werf",
     rit: { afstand: "circa 90 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Tielt voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Tielt voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Tielt",
@@ -18037,7 +18033,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Tielt",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Tielt, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Tielt, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Tielt",
@@ -18078,12 +18074,12 @@ const G: Gemeente[] = [
     slug: "wingene",
     title: "Bouwdroger huren Wingene, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Wingene? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Wingene? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Wingene",
     kicker: "Wingene · levering op uw werf",
     rit: { afstand: "circa 90 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Wingene voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Wingene voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Wingene",
@@ -18114,7 +18110,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Wingene",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Wingene, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Wingene, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Wingene",
@@ -18155,12 +18151,12 @@ const G: Gemeente[] = [
     slug: "pittem",
     title: "Bouwdroger huren Pittem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Pittem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Pittem? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Pittem",
     kicker: "Pittem · levering op uw werf",
     rit: { afstand: "circa 95 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Pittem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Pittem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Pittem",
@@ -18191,7 +18187,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Pittem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Pittem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Pittem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Pittem",
@@ -18232,12 +18228,12 @@ const G: Gemeente[] = [
     slug: "ardooie",
     title: "Bouwdroger huren Ardooie, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ardooie? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Ardooie? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Ardooie",
     kicker: "Ardooie · levering op uw werf",
     rit: { afstand: "circa 100 km", tijd: "ongeveer een uur en vijf minuten" },
     intro: [
-      "Een bouwdroger nodig in Ardooie voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Ardooie voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Ardooie",
@@ -18268,7 +18264,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Ardooie",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Ardooie, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Ardooie, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Ardooie",
@@ -18309,12 +18305,12 @@ const G: Gemeente[] = [
     slug: "dentergem",
     title: "Bouwdroger huren Dentergem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Dentergem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Dentergem? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Dentergem",
     kicker: "Dentergem · levering op uw werf",
     rit: { afstand: "circa 90 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Dentergem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Dentergem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Dentergem",
@@ -18345,7 +18341,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Dentergem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Dentergem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Dentergem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Dentergem",
@@ -18386,12 +18382,12 @@ const G: Gemeente[] = [
     slug: "oostrozebeke",
     title: "Bouwdroger huren Oostrozebeke, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Oostrozebeke? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Oostrozebeke? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Oostrozebeke",
     kicker: "Oostrozebeke · levering op uw werf",
     rit: { afstand: "circa 92 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Oostrozebeke voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Oostrozebeke voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Oostrozebeke",
@@ -18422,7 +18418,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Oostrozebeke",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Oostrozebeke, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Oostrozebeke, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Oostrozebeke",
@@ -18463,12 +18459,12 @@ const G: Gemeente[] = [
     slug: "wielsbeke",
     title: "Bouwdroger huren Wielsbeke, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Wielsbeke? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Wielsbeke? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Wielsbeke",
     kicker: "Wielsbeke · levering op uw werf",
     rit: { afstand: "circa 90 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Wielsbeke voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Wielsbeke voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Wielsbeke",
@@ -18499,7 +18495,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Wielsbeke",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Wielsbeke, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Wielsbeke, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Wielsbeke",
@@ -18538,23 +18534,19 @@ const G: Gemeente[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "hasselt",
-    title: "Bouwdroger huren Hasselt, 100% Drooggarantie",
+    title: "Bouwdroger huren in Hasselt | Prijs, levering en plaatsing",
     description:
-      "Bouwdroger huren in Hasselt? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Hasselt? Bekijk de leverkosten per postcode en de werffoto’s van een woning waar we chape en pleisterwerk samen droogden.",
     h1: "Bouwdroger huren in Hasselt",
     kicker: "Hasselt · levering op uw werf",
     rit: { afstand: "circa 85 km", tijd: "ongeveer een uur" },
-    intro: [
-      "Een bouwdroger nodig in Hasselt voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
-    ],
+    intro: ["Net gechapt en gepleisterd in Hasselt? **Geef de dikte van beide lagen en de oppervlakte per verdieping door.** Bekijk hieronder wat levering in uw deelgemeente kost en hoe we in een Hasseltse woning de drogers over de kamers verdeelden."],
     bouw: {
-      kop: "Bouwdroging voor uw project in Hasselt",
+      kop: "Chape en pleisterwerk in een woning in Hasselt",
       alineas: [
-        "Vernast levert in Hasselt en in omliggende plaatsen zoals Zonhoven, Diepenbeek, Alken. Vermeld bij uw aanvraag het volledige werfadres en wie ons ter plaatse kan ontvangen. Zo kunnen we de levering en plaatsing vooraf afspreken.",
-        "Droogt u een appartement of een verdieping? Geef door of er een lift of vaste trap is en hoe breed de toegang is. De beschikbare ruimte bepaalt mee welke toestellen we kunnen plaatsen. Spreek bij een gedeeld gebouw vooraf af wie de deur opent en waar materiaal mag worden neergezet.",
-        "Nieuwe chape en pleisterwerk brengen vocht in het gebouw. Voor de keuze van een droogpakket zijn vooral het materiaal, de dikte, het volume en de temperatuur van belang. Geef ook door wanneer het materiaal is aangebracht. De droogopstelling en het startmoment moeten passen bij de voorschriften van uw aannemer of materiaalleverancier.",
-        "**De droogtijd volgt uit de omstandigheden op uw werf.** Dikte en samenstelling van het materiaal, temperatuur en luchtvochtigheid spelen allemaal mee. Een droge bovenlaag betekent niet automatisch dat de volledige vloer of muur klaar is voor afwerking. Stem de controle van het restvocht af met uw vloerlegger of schilder."
-      ]
+        "In deze woning waren de chape en het pleisterwerk kort na elkaar aangebracht. Bij de trappenhal plaatsten we een bouwdroger met een ventilator. Een tweede ventilator verplaatste de lucht door de gang. Ook in de kamer onder het dak stond een condensdroger.",
+        "De lucht in de leefruimte kan al droog aanvoelen terwijl er nog vocht in de dekvloer zit. Daarom volgden we het droogproces op met vochtmetingen. Geef bij een vergelijkbare werf aan waar de vloerlegger of schilder het eerst aan de slag wil.",
+      ],
     },
     toestellen: [
       {
@@ -18576,7 +18568,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Hasselt",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Hasselt, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Ligt uw werf in **Kuringen (3511), Stevoort (3512) of Wimmertingen (3501)**? Gebruik de postcode van die werf voor de prijsberekening. Geef bij een nieuwbouw zonder zichtbaar huisnummer ook het herkenningspunt aan waar de technieker kan lossen."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Hasselt",
@@ -18585,8 +18577,8 @@ const G: Gemeente[] = [
     buren: ["zonhoven", "diepenbeek", "alken", "lummen", "herk-de-stad", "genk"],
     faq: [
       {
-        q: "Hoe regel ik een levering in Hasselt?",
-        a: "Bereken uw droogpakket online of neem contact op met uw adres in Hasselt, de afmetingen van de ruimte en de gewenste startdatum. Geef ook de verdieping en de beschikbare stroom door. We stemmen het levermoment en de toegang tot de werf met u af."
+        q: "Heb ik voor chape en pleisterwerk in Hasselt twee aparte pakketten nodig?",
+        a: "U kunt beide materialen in één droogplan opnemen. Geef de oppervlakten, laagdiktes en uitvoeringsdata apart door. In de woning op onze werffoto’s verdeelden we de toestellen over de trappenhal, de gang en de kamer onder het dak."
       },
       {
         q: "Hoeveel bouwdrogers heb ik nodig?",
@@ -18617,12 +18609,12 @@ const G: Gemeente[] = [
     slug: "genk",
     title: "Bouwdroger huren Genk, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Genk? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Genk? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Genk",
     kicker: "Genk · levering op uw werf",
     rit: { afstand: "circa 95 km", tijd: "ongeveer een uur en vijf minuten" },
     intro: [
-      "Een bouwdroger nodig in Genk voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Genk voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Genk",
@@ -18653,7 +18645,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Genk",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Genk, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Genk, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Genk",
@@ -18694,12 +18686,12 @@ const G: Gemeente[] = [
     slug: "zonhoven",
     title: "Bouwdroger huren Zonhoven, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zonhoven? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Zonhoven? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Zonhoven",
     kicker: "Zonhoven · levering op uw werf",
     rit: { afstand: "circa 85 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Zonhoven voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Zonhoven voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Zonhoven",
@@ -18730,7 +18722,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Zonhoven",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Zonhoven, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Zonhoven, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Zonhoven",
@@ -18771,12 +18763,12 @@ const G: Gemeente[] = [
     slug: "diepenbeek",
     title: "Bouwdroger huren Diepenbeek, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Diepenbeek? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Diepenbeek? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Diepenbeek",
     kicker: "Diepenbeek · levering op uw werf",
     rit: { afstand: "circa 90 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Diepenbeek voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Diepenbeek voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Diepenbeek",
@@ -18807,7 +18799,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Diepenbeek",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Diepenbeek, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Diepenbeek, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Diepenbeek",
@@ -18848,12 +18840,12 @@ const G: Gemeente[] = [
     slug: "alken",
     title: "Bouwdroger huren Alken, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Alken? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Alken? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Alken",
     kicker: "Alken · levering op uw werf",
     rit: { afstand: "circa 95 km", tijd: "ongeveer een uur en vijf minuten" },
     intro: [
-      "Een bouwdroger nodig in Alken voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Alken voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Alken",
@@ -18884,7 +18876,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Alken",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Alken, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Alken, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Alken",
@@ -18925,12 +18917,12 @@ const G: Gemeente[] = [
     slug: "zutendaal",
     title: "Bouwdroger huren Zutendaal, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zutendaal? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Zutendaal? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Zutendaal",
     kicker: "Zutendaal · levering op uw werf",
     rit: { afstand: "circa 100 km", tijd: "ongeveer een uur en tien minuten" },
     intro: [
-      "Een bouwdroger nodig in Zutendaal voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Zutendaal voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Zutendaal",
@@ -18961,7 +18953,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Zutendaal",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Zutendaal, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Zutendaal, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Zutendaal",
@@ -19002,12 +18994,12 @@ const G: Gemeente[] = [
     slug: "lummen",
     title: "Bouwdroger huren Lummen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lummen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Lummen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Lummen",
     kicker: "Lummen · levering op uw werf",
     rit: { afstand: "circa 75 km", tijd: "ongeveer vijfenvijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Lummen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Lummen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Lummen",
@@ -19038,7 +19030,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Lummen",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Lummen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Lummen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Lummen",
@@ -19079,12 +19071,12 @@ const G: Gemeente[] = [
     slug: "herk-de-stad",
     title: "Bouwdroger huren Herk-de-Stad, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Herk-de-Stad? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Herk-de-Stad? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Herk-de-Stad",
     kicker: "Herk-de-Stad · levering op uw werf",
     rit: { afstand: "circa 70 km", tijd: "ongeveer vijfenvijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Herk-de-Stad voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Herk-de-Stad voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Herk-de-Stad",
@@ -19115,7 +19107,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Herk-de-Stad",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Herk-de-Stad, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Herk-de-Stad, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Herk-de-Stad",
@@ -19156,12 +19148,12 @@ const G: Gemeente[] = [
     slug: "halen",
     title: "Bouwdroger huren Halen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Halen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Halen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Halen",
     kicker: "Halen · levering op uw werf",
     rit: { afstand: "circa 70 km", tijd: "ongeveer vijfenvijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Halen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Halen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Halen",
@@ -19192,7 +19184,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Halen",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Halen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Halen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Halen",
@@ -19233,12 +19225,12 @@ const G: Gemeente[] = [
     slug: "nieuwerkerken",
     title: "Bouwdroger huren Nieuwerkerken, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Nieuwerkerken? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Nieuwerkerken? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Nieuwerkerken",
     kicker: "Nieuwerkerken · levering op uw werf",
     rit: { afstand: "circa 80 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Nieuwerkerken voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Nieuwerkerken voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Nieuwerkerken",
@@ -19269,7 +19261,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Nieuwerkerken",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Nieuwerkerken, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Nieuwerkerken, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Nieuwerkerken",
@@ -19310,12 +19302,12 @@ const G: Gemeente[] = [
     slug: "tessenderlo-ham",
     title: "Bouwdroger huren Tessenderlo-Ham, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Tessenderlo-Ham? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Tessenderlo-Ham? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Tessenderlo-Ham",
     kicker: "Tessenderlo-Ham · levering op uw werf",
     rit: { afstand: "circa 55 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Tessenderlo-Ham voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Tessenderlo-Ham voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Tessenderlo-Ham",
@@ -19346,7 +19338,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Tessenderlo-Ham",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Tessenderlo-Ham, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Tessenderlo-Ham, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Tessenderlo-Ham",
@@ -19387,12 +19379,12 @@ const G: Gemeente[] = [
     slug: "beringen",
     title: "Bouwdroger huren Beringen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Beringen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Beringen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Beringen",
     kicker: "Beringen · levering op uw werf",
     rit: { afstand: "circa 65 km", tijd: "ongeveer vijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Beringen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Beringen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Beringen",
@@ -19423,7 +19415,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Beringen",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Beringen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Beringen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Beringen",
@@ -19464,12 +19456,12 @@ const G: Gemeente[] = [
     slug: "heusden-zolder",
     title: "Bouwdroger huren Heusden-Zolder, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Heusden-Zolder? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Heusden-Zolder? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Heusden-Zolder",
     kicker: "Heusden-Zolder · levering op uw werf",
     rit: { afstand: "circa 70 km", tijd: "ongeveer vijfenvijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Heusden-Zolder voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Heusden-Zolder voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Heusden-Zolder",
@@ -19500,7 +19492,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Heusden-Zolder",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Heusden-Zolder, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Heusden-Zolder, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Heusden-Zolder",
@@ -19541,12 +19533,12 @@ const G: Gemeente[] = [
     slug: "houthalen-helchteren",
     title: "Bouwdroger huren Houthalen-Helchteren, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Houthalen-Helchteren? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Houthalen-Helchteren? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Houthalen-Helchteren",
     kicker: "Houthalen-Helchteren · levering op uw werf",
     rit: { afstand: "circa 80 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Houthalen-Helchteren voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Houthalen-Helchteren voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Houthalen-Helchteren",
@@ -19577,7 +19569,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Houthalen-Helchteren",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Houthalen-Helchteren, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Houthalen-Helchteren, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Houthalen-Helchteren",
@@ -19618,12 +19610,12 @@ const G: Gemeente[] = [
     slug: "leopoldsburg",
     title: "Bouwdroger huren Leopoldsburg, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Leopoldsburg? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Leopoldsburg? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Leopoldsburg",
     kicker: "Leopoldsburg · levering op uw werf",
     rit: { afstand: "circa 65 km", tijd: "ongeveer vijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Leopoldsburg voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Leopoldsburg voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Leopoldsburg",
@@ -19654,7 +19646,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Leopoldsburg",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Leopoldsburg, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Leopoldsburg, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Leopoldsburg",
@@ -19695,12 +19687,12 @@ const G: Gemeente[] = [
     slug: "hechtel-eksel",
     title: "Bouwdroger huren Hechtel-Eksel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hechtel-Eksel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Hechtel-Eksel? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Hechtel-Eksel",
     kicker: "Hechtel-Eksel · levering op uw werf",
     rit: { afstand: "circa 80 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Hechtel-Eksel voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Hechtel-Eksel voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Hechtel-Eksel",
@@ -19731,7 +19723,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Hechtel-Eksel",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Hechtel-Eksel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Hechtel-Eksel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Hechtel-Eksel",
@@ -19772,12 +19764,12 @@ const G: Gemeente[] = [
     slug: "lommel",
     title: "Bouwdroger huren Lommel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lommel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Lommel? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Lommel",
     kicker: "Lommel · levering op uw werf",
     rit: { afstand: "circa 75 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Lommel voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Lommel voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Lommel",
@@ -19808,7 +19800,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Lommel",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Lommel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Lommel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Lommel",
@@ -19849,12 +19841,12 @@ const G: Gemeente[] = [
     slug: "peer",
     title: "Bouwdroger huren Peer, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Peer? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Peer? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Peer",
     kicker: "Peer · levering op uw werf",
     rit: { afstand: "circa 85 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Peer voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Peer voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Peer",
@@ -19885,7 +19877,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Peer",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Peer, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Peer, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Peer",
@@ -19926,12 +19918,12 @@ const G: Gemeente[] = [
     slug: "pelt",
     title: "Bouwdroger huren Pelt, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Pelt? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Pelt? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Pelt",
     kicker: "Pelt · levering op uw werf",
     rit: { afstand: "circa 85 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Pelt voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Pelt voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Pelt",
@@ -19962,7 +19954,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Pelt",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Pelt, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Pelt, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Pelt",
@@ -20003,12 +19995,12 @@ const G: Gemeente[] = [
     slug: "hamont-achel",
     title: "Bouwdroger huren Hamont-Achel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hamont-Achel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Hamont-Achel? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Hamont-Achel",
     kicker: "Hamont-Achel · levering op uw werf",
     rit: { afstand: "circa 90 km", tijd: "ongeveer een uur en vijf minuten" },
     intro: [
-      "Een bouwdroger nodig in Hamont-Achel voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Hamont-Achel voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Hamont-Achel",
@@ -20039,7 +20031,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Hamont-Achel",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Hamont-Achel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Hamont-Achel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Hamont-Achel",
@@ -20080,12 +20072,12 @@ const G: Gemeente[] = [
     slug: "bocholt",
     title: "Bouwdroger huren Bocholt, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bocholt? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Bocholt? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Bocholt",
     kicker: "Bocholt · levering op uw werf",
     rit: { afstand: "circa 95 km", tijd: "ongeveer een uur en tien minuten" },
     intro: [
-      "Een bouwdroger nodig in Bocholt voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Bocholt voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Bocholt",
@@ -20116,7 +20108,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Bocholt",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Bocholt, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Bocholt, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Bocholt",
@@ -20157,12 +20149,12 @@ const G: Gemeente[] = [
     slug: "bree",
     title: "Bouwdroger huren Bree, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bree? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Bree? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Bree",
     kicker: "Bree · levering op uw werf",
     rit: { afstand: "circa 95 km", tijd: "ongeveer een uur en tien minuten" },
     intro: [
-      "Een bouwdroger nodig in Bree voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Bree voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Bree",
@@ -20193,7 +20185,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Bree",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Bree, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Bree, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Bree",
@@ -20234,12 +20226,12 @@ const G: Gemeente[] = [
     slug: "oudsbergen",
     title: "Bouwdroger huren Oudsbergen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Oudsbergen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Oudsbergen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Oudsbergen",
     kicker: "Oudsbergen · levering op uw werf",
     rit: { afstand: "circa 95 km", tijd: "ongeveer een uur en tien minuten" },
     intro: [
-      "Een bouwdroger nodig in Oudsbergen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Oudsbergen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Oudsbergen",
@@ -20270,7 +20262,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Oudsbergen",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Oudsbergen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Oudsbergen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Oudsbergen",
@@ -20311,12 +20303,12 @@ const G: Gemeente[] = [
     slug: "as",
     title: "Bouwdroger huren As, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in As? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in As? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in As",
     kicker: "As · levering op uw werf",
     rit: { afstand: "circa 95 km", tijd: "ongeveer een uur en tien minuten" },
     intro: [
-      "Een bouwdroger nodig in As voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in As voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in As",
@@ -20347,7 +20339,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in As",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in As, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in As, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit As",
@@ -20388,12 +20380,12 @@ const G: Gemeente[] = [
     slug: "maaseik",
     title: "Bouwdroger huren Maaseik, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Maaseik? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Maaseik? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Maaseik",
     kicker: "Maaseik · levering op uw werf",
     rit: { afstand: "circa 105 km", tijd: "ongeveer een uur en een kwartier" },
     intro: [
-      "Een bouwdroger nodig in Maaseik voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Maaseik voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Maaseik",
@@ -20424,7 +20416,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Maaseik",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Maaseik, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Maaseik, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Maaseik",
@@ -20465,12 +20457,12 @@ const G: Gemeente[] = [
     slug: "kinrooi",
     title: "Bouwdroger huren Kinrooi, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kinrooi? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Kinrooi? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Kinrooi",
     kicker: "Kinrooi · levering op uw werf",
     rit: { afstand: "circa 105 km", tijd: "ongeveer een uur en een kwartier" },
     intro: [
-      "Een bouwdroger nodig in Kinrooi voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Kinrooi voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Kinrooi",
@@ -20501,7 +20493,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Kinrooi",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Kinrooi, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Kinrooi, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Kinrooi",
@@ -20542,12 +20534,12 @@ const G: Gemeente[] = [
     slug: "dilsen-stokkem",
     title: "Bouwdroger huren Dilsen-Stokkem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Dilsen-Stokkem? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Dilsen-Stokkem? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Dilsen-Stokkem",
     kicker: "Dilsen-Stokkem · levering op uw werf",
     rit: { afstand: "circa 105 km", tijd: "ongeveer een uur en een kwartier" },
     intro: [
-      "Een bouwdroger nodig in Dilsen-Stokkem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Dilsen-Stokkem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Dilsen-Stokkem",
@@ -20578,7 +20570,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Dilsen-Stokkem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Dilsen-Stokkem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Dilsen-Stokkem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Dilsen-Stokkem",
@@ -20619,12 +20611,12 @@ const G: Gemeente[] = [
     slug: "maasmechelen",
     title: "Bouwdroger huren Maasmechelen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Maasmechelen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Maasmechelen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Maasmechelen",
     kicker: "Maasmechelen · levering op uw werf",
     rit: { afstand: "circa 110 km", tijd: "ongeveer een uur en een kwartier" },
     intro: [
-      "Een bouwdroger nodig in Maasmechelen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Maasmechelen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Maasmechelen",
@@ -20655,7 +20647,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Maasmechelen",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Maasmechelen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Maasmechelen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Maasmechelen",
@@ -20696,12 +20688,12 @@ const G: Gemeente[] = [
     slug: "lanaken",
     title: "Bouwdroger huren Lanaken, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lanaken? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Lanaken? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Lanaken",
     kicker: "Lanaken · levering op uw werf",
     rit: { afstand: "circa 110 km", tijd: "ongeveer een uur en twintig minuten" },
     intro: [
-      "Een bouwdroger nodig in Lanaken voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Lanaken voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Lanaken",
@@ -20732,7 +20724,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Lanaken",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Lanaken, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Lanaken, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Lanaken",
@@ -20773,12 +20765,12 @@ const G: Gemeente[] = [
     slug: "sint-truiden",
     title: "Bouwdroger huren Sint-Truiden, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sint-Truiden? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Sint-Truiden? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Sint-Truiden",
     kicker: "Sint-Truiden · levering op uw werf",
     rit: { afstand: "circa 85 km", tijd: "ongeveer een uur en vijf minuten" },
     intro: [
-      "Een bouwdroger nodig in Sint-Truiden voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Sint-Truiden voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Sint-Truiden",
@@ -20809,7 +20801,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Sint-Truiden",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Sint-Truiden, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Sint-Truiden, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Sint-Truiden",
@@ -20850,12 +20842,12 @@ const G: Gemeente[] = [
     slug: "tongeren-borgloon",
     title: "Bouwdroger huren Tongeren-Borgloon, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Tongeren-Borgloon? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Tongeren-Borgloon? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Tongeren-Borgloon",
     kicker: "Tongeren-Borgloon · levering op uw werf",
     rit: { afstand: "circa 105 km", tijd: "ongeveer een uur en een kwartier" },
     intro: [
-      "Een bouwdroger nodig in Tongeren-Borgloon voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Tongeren-Borgloon voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Tongeren-Borgloon",
@@ -20886,7 +20878,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Tongeren-Borgloon",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Tongeren-Borgloon, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Tongeren-Borgloon, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Tongeren-Borgloon",
@@ -20927,12 +20919,12 @@ const G: Gemeente[] = [
     slug: "bilzen-hoeselt",
     title: "Bouwdroger huren Bilzen-Hoeselt, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bilzen-Hoeselt? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Bilzen-Hoeselt? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Bilzen-Hoeselt",
     kicker: "Bilzen-Hoeselt · levering op uw werf",
     rit: { afstand: "circa 100 km", tijd: "ongeveer een uur en tien minuten" },
     intro: [
-      "Een bouwdroger nodig in Bilzen-Hoeselt voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Bilzen-Hoeselt voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Bilzen-Hoeselt",
@@ -20963,7 +20955,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Bilzen-Hoeselt",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Bilzen-Hoeselt, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Bilzen-Hoeselt, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Bilzen-Hoeselt",
@@ -21004,12 +20996,12 @@ const G: Gemeente[] = [
     slug: "riemst",
     title: "Bouwdroger huren Riemst, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Riemst? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Riemst? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Riemst",
     kicker: "Riemst · levering op uw werf",
     rit: { afstand: "circa 115 km", tijd: "ongeveer een uur en twintig minuten" },
     intro: [
-      "Een bouwdroger nodig in Riemst voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Riemst voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Riemst",
@@ -21040,7 +21032,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Riemst",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Riemst, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Riemst, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Riemst",
@@ -21081,12 +21073,12 @@ const G: Gemeente[] = [
     slug: "wellen",
     title: "Bouwdroger huren Wellen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Wellen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Wellen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Wellen",
     kicker: "Wellen · levering op uw werf",
     rit: { afstand: "circa 95 km", tijd: "ongeveer een uur en tien minuten" },
     intro: [
-      "Een bouwdroger nodig in Wellen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Wellen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Wellen",
@@ -21117,7 +21109,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Wellen",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Wellen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Wellen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Wellen",
@@ -21158,12 +21150,12 @@ const G: Gemeente[] = [
     slug: "heers",
     title: "Bouwdroger huren Heers, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Heers? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Heers? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Heers",
     kicker: "Heers · levering op uw werf",
     rit: { afstand: "circa 95 km", tijd: "ongeveer een uur en tien minuten" },
     intro: [
-      "Een bouwdroger nodig in Heers voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Heers voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Heers",
@@ -21194,7 +21186,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Heers",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Heers, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Heers, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Heers",
@@ -21235,12 +21227,12 @@ const G: Gemeente[] = [
     slug: "gingelom",
     title: "Bouwdroger huren Gingelom, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Gingelom? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Gingelom? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Gingelom",
     kicker: "Gingelom · levering op uw werf",
     rit: { afstand: "circa 90 km", tijd: "ongeveer een uur en vijf minuten" },
     intro: [
-      "Een bouwdroger nodig in Gingelom voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Gingelom voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Gingelom",
@@ -21271,7 +21263,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Gingelom",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Gingelom, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Gingelom, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Gingelom",
@@ -21312,12 +21304,12 @@ const G: Gemeente[] = [
     slug: "herstappe",
     title: "Bouwdroger huren Herstappe, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Herstappe? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Herstappe? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Herstappe",
     kicker: "Herstappe · levering op uw werf",
     rit: { afstand: "circa 110 km", tijd: "ongeveer een uur en een kwartier" },
     intro: [
-      "Een bouwdroger nodig in Herstappe voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Herstappe voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Herstappe",
@@ -21348,7 +21340,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Herstappe",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Herstappe, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Herstappe, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Herstappe",
@@ -21389,12 +21381,12 @@ const G: Gemeente[] = [
     slug: "voeren",
     title: "Bouwdroger huren Voeren, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Voeren? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Voeren? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Voeren",
     kicker: "Voeren · levering op uw werf",
     rit: { afstand: "circa 140 km", tijd: "ongeveer twee uur" },
     intro: [
-      "Een bouwdroger huren in Voeren voor nieuwbouw, renovatie of waterschade? Vernast levert en plaatst de toestellen op uw werf. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online en neem contact op om het levermoment op uw adres af te spreken."
+      "Een bouwdroger huren in Voeren voor nieuwbouw, renovatie of waterschade? Vernast levert en plaatst de toestellen op uw werf. Bereken uw huurprijs online en neem contact op om het levermoment op uw adres af te spreken."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Voeren",
@@ -21425,7 +21417,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Voeren",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Voeren, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Voeren, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Voeren",
@@ -21466,12 +21458,12 @@ const G: Gemeente[] = [
     slug: "brussel-stad",
     title: "Bouwdroger huren Brussel stad en de Vijfhoek, Drooggarantie",
     description:
-      "Bouwdroger huren in Brussel stad en de Vijfhoek? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Brussel stad en de Vijfhoek? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Brussel stad en de Vijfhoek",
     kicker: "Brussel · levering op uw werf",
     rit: { afstand: "circa 45 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Brussel stad, Laken, Haren of Neder-Over-Heembeek? Huur bij Vernast voor nieuwbouw, renovatie of het drogen na waterschade. **Uw droogpakket omvat levering, plaatsing en ophaling.** Bereken uw huurprijs online of bel ons voor advies. Geef bij uw aanvraag ook de verdieping en de toegang tot het gebouw door."
+      "Een bouwdroger nodig in Brussel stad, Laken, Haren of Neder-Over-Heembeek? Huur bij Vernast voor nieuwbouw, renovatie of het drogen na waterschade. Bereken uw huurprijs online of bel ons voor advies. Geef bij uw aanvraag ook de verdieping en de toegang tot het gebouw door."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Brussel",
@@ -21502,7 +21494,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Brussel",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Brussel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Brussel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Brussel",
@@ -21543,12 +21535,12 @@ const G: Gemeente[] = [
     slug: "schaarbeek",
     title: "Bouwdroger huren Schaarbeek, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Schaarbeek? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Schaarbeek? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Schaarbeek",
     kicker: "Schaarbeek · levering op uw werf",
     rit: { afstand: "circa 45 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Schaarbeek voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Schaarbeek voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Schaarbeek",
@@ -21579,7 +21571,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Schaarbeek",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Schaarbeek, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Schaarbeek, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Schaarbeek",
@@ -21620,12 +21612,12 @@ const G: Gemeente[] = [
     slug: "sint-joost-ten-node",
     title: "Bouwdroger huren Sint-Joost-ten-Node, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sint-Joost-ten-Node? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Sint-Joost-ten-Node? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Sint-Joost-ten-Node",
     kicker: "Sint-Joost-ten-Node · levering op uw werf",
     rit: { afstand: "circa 45 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Sint-Joost-ten-Node voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Sint-Joost-ten-Node voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Sint-Joost-ten-Node",
@@ -21656,7 +21648,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Sint-Joost-ten-Node",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Sint-Joost-ten-Node, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Sint-Joost-ten-Node, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Sint-Joost-ten-Node",
@@ -21697,12 +21689,12 @@ const G: Gemeente[] = [
     slug: "sint-gillis",
     title: "Bouwdroger huren Sint-Gillis, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sint-Gillis? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Sint-Gillis? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Sint-Gillis",
     kicker: "Sint-Gillis · levering op uw werf",
     rit: { afstand: "circa 47 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Sint-Gillis voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Sint-Gillis voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Sint-Gillis",
@@ -21733,7 +21725,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Sint-Gillis",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Sint-Gillis, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Sint-Gillis, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Sint-Gillis",
@@ -21774,12 +21766,12 @@ const G: Gemeente[] = [
     slug: "elsene",
     title: "Bouwdroger huren Elsene, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Elsene? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Elsene? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Elsene",
     kicker: "Elsene · levering op uw werf",
     rit: { afstand: "circa 48 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Elsene voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Elsene voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Elsene",
@@ -21810,7 +21802,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Elsene",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Elsene, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Elsene, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Elsene",
@@ -21851,12 +21843,12 @@ const G: Gemeente[] = [
     slug: "etterbeek",
     title: "Bouwdroger huren Etterbeek, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Etterbeek? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Etterbeek? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Etterbeek",
     kicker: "Etterbeek · levering op uw werf",
     rit: { afstand: "circa 48 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Etterbeek voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Etterbeek voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Etterbeek",
@@ -21887,7 +21879,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Etterbeek",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Etterbeek, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Etterbeek, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Etterbeek",
@@ -21928,12 +21920,12 @@ const G: Gemeente[] = [
     slug: "anderlecht",
     title: "Bouwdroger huren Anderlecht, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Anderlecht? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Anderlecht? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Anderlecht",
     kicker: "Anderlecht · levering op uw werf",
     rit: { afstand: "circa 45 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Anderlecht voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Anderlecht voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Anderlecht",
@@ -21964,7 +21956,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Anderlecht",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Anderlecht, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Anderlecht, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Anderlecht",
@@ -22005,12 +21997,12 @@ const G: Gemeente[] = [
     slug: "sint-jans-molenbeek",
     title: "Bouwdroger huren Sint-Jans-Molenbeek, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sint-Jans-Molenbeek? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Sint-Jans-Molenbeek? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Sint-Jans-Molenbeek",
     kicker: "Sint-Jans-Molenbeek · levering op uw werf",
     rit: { afstand: "circa 44 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Sint-Jans-Molenbeek voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Sint-Jans-Molenbeek voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Sint-Jans-Molenbeek",
@@ -22041,7 +22033,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Sint-Jans-Molenbeek",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Sint-Jans-Molenbeek, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Sint-Jans-Molenbeek, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Sint-Jans-Molenbeek",
@@ -22082,12 +22074,12 @@ const G: Gemeente[] = [
     slug: "koekelberg",
     title: "Bouwdroger huren Koekelberg, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Koekelberg? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Koekelberg? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Koekelberg",
     kicker: "Koekelberg · levering op uw werf",
     rit: { afstand: "circa 43 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Koekelberg voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Koekelberg voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Koekelberg",
@@ -22118,7 +22110,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Koekelberg",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Koekelberg, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Koekelberg, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Koekelberg",
@@ -22159,12 +22151,12 @@ const G: Gemeente[] = [
     slug: "ganshoren",
     title: "Bouwdroger huren Ganshoren, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ganshoren? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Ganshoren? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Ganshoren",
     kicker: "Ganshoren · levering op uw werf",
     rit: { afstand: "circa 42 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Ganshoren voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Ganshoren voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Ganshoren",
@@ -22195,7 +22187,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Ganshoren",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Ganshoren, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Ganshoren, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Ganshoren",
@@ -22236,12 +22228,12 @@ const G: Gemeente[] = [
     slug: "jette",
     title: "Bouwdroger huren Jette, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Jette? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Jette? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Jette",
     kicker: "Jette · levering op uw werf",
     rit: { afstand: "circa 41 km", tijd: "ongeveer vijfendertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Jette voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Jette voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Jette",
@@ -22272,7 +22264,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Jette",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Jette, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Jette, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Jette",
@@ -22313,12 +22305,12 @@ const G: Gemeente[] = [
     slug: "sint-agatha-berchem",
     title: "Bouwdroger huren Sint-Agatha-Berchem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sint-Agatha-Berchem? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Sint-Agatha-Berchem? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Sint-Agatha-Berchem",
     kicker: "Sint-Agatha-Berchem · levering op uw werf",
     rit: { afstand: "circa 43 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Sint-Agatha-Berchem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Sint-Agatha-Berchem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Sint-Agatha-Berchem",
@@ -22349,7 +22341,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Sint-Agatha-Berchem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Sint-Agatha-Berchem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Sint-Agatha-Berchem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Sint-Agatha-Berchem",
@@ -22390,12 +22382,12 @@ const G: Gemeente[] = [
     slug: "vorst",
     title: "Bouwdroger huren Vorst, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Vorst? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Vorst? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Vorst",
     kicker: "Vorst · levering op uw werf",
     rit: { afstand: "circa 48 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Vorst voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Vorst voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Vorst",
@@ -22426,7 +22418,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Vorst",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Vorst, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Vorst, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Vorst",
@@ -22467,12 +22459,12 @@ const G: Gemeente[] = [
     slug: "ukkel",
     title: "Bouwdroger huren Ukkel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ukkel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Ukkel? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Ukkel",
     kicker: "Ukkel · levering op uw werf",
     rit: { afstand: "circa 50 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Ukkel voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Ukkel voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Ukkel",
@@ -22503,7 +22495,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Ukkel",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Ukkel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Ukkel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Ukkel",
@@ -22544,12 +22536,12 @@ const G: Gemeente[] = [
     slug: "watermaal-bosvoorde",
     title: "Bouwdroger huren Watermaal-Bosvoorde, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Watermaal-Bosvoorde? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Watermaal-Bosvoorde? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Watermaal-Bosvoorde",
     kicker: "Watermaal-Bosvoorde · levering op uw werf",
     rit: { afstand: "circa 52 km", tijd: "ongeveer vijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Watermaal-Bosvoorde voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Watermaal-Bosvoorde voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Watermaal-Bosvoorde",
@@ -22580,7 +22572,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Watermaal-Bosvoorde",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Watermaal-Bosvoorde, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Watermaal-Bosvoorde, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Watermaal-Bosvoorde",
@@ -22621,12 +22613,12 @@ const G: Gemeente[] = [
     slug: "oudergem",
     title: "Bouwdroger huren Oudergem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Oudergem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Oudergem? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Oudergem",
     kicker: "Oudergem · levering op uw werf",
     rit: { afstand: "circa 52 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Oudergem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Oudergem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Oudergem",
@@ -22657,7 +22649,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Oudergem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Oudergem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Oudergem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Oudergem",
@@ -22698,12 +22690,12 @@ const G: Gemeente[] = [
     slug: "sint-pieters-woluwe",
     title: "Bouwdroger huren Sint-Pieters-Woluwe, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sint-Pieters-Woluwe? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Sint-Pieters-Woluwe? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Sint-Pieters-Woluwe",
     kicker: "Sint-Pieters-Woluwe · levering op uw werf",
     rit: { afstand: "circa 50 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Sint-Pieters-Woluwe voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Sint-Pieters-Woluwe voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Sint-Pieters-Woluwe",
@@ -22734,7 +22726,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Sint-Pieters-Woluwe",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Sint-Pieters-Woluwe, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Sint-Pieters-Woluwe, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Sint-Pieters-Woluwe",
@@ -22775,12 +22767,12 @@ const G: Gemeente[] = [
     slug: "sint-lambrechts-woluwe",
     title: "Bouwdroger huren Sint-Lambrechts-Woluwe, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sint-Lambrechts-Woluwe? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Sint-Lambrechts-Woluwe? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Sint-Lambrechts-Woluwe",
     kicker: "Sint-Lambrechts-Woluwe · levering op uw werf",
     rit: { afstand: "circa 48 km", tijd: "ongeveer vijfenveertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Sint-Lambrechts-Woluwe voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Sint-Lambrechts-Woluwe voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Sint-Lambrechts-Woluwe",
@@ -22811,7 +22803,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Sint-Lambrechts-Woluwe",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Sint-Lambrechts-Woluwe, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Sint-Lambrechts-Woluwe, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Sint-Lambrechts-Woluwe",
@@ -22852,12 +22844,12 @@ const G: Gemeente[] = [
     slug: "evere",
     title: "Bouwdroger huren Evere, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Evere? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Evere? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Evere",
     kicker: "Evere · levering op uw werf",
     rit: { afstand: "circa 43 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Evere voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Evere voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Evere",
@@ -22888,7 +22880,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Evere",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Evere, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Evere, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Evere",
@@ -22927,12 +22919,12 @@ const G: Gemeente[] = [
     slug: "aartselaar",
     title: "Bouwdroger huren Aartselaar, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Aartselaar? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Aartselaar? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Aartselaar",
     kicker: "Aartselaar · levering op uw werf",
     rit: { afstand: "0 km", tijd: "we staan hier zelf" },
     intro: [
-      "Een bouwdroger nodig in Aartselaar voor nieuwbouw, renovatie of waterschade? Haal uw toestel op afspraak af bij ons magazijn aan de Boomsesteenweg 12, unit 11, of laat het op uw werf plaatsen. **Bij een droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Bereken uw huurprijs online of bel ons voor advies."
+      "Een bouwdroger nodig in Aartselaar voor nieuwbouw, renovatie of waterschade? Haal uw toestel op afspraak af bij ons magazijn aan de Boomsesteenweg 12, unit 11, of laat het op uw werf plaatsen. Bereken uw huurprijs online of bel ons voor advies."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Aartselaar",
@@ -22963,7 +22955,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Aartselaar",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Aartselaar, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Aartselaar, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Afhalen bij ons magazijn in Aartselaar",
@@ -23002,12 +22994,12 @@ const G: Gemeente[] = [
     slug: "mechelen",
     title: "Bouwdroger huren Mechelen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Mechelen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Mechelen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Mechelen",
     kicker: "Mechelen · levering op uw werf",
     rit: { afstand: "circa 20 km", tijd: "ongeveer een halfuur" },
     intro: [
-      "Een bouwdroger nodig in Mechelen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Mechelen voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Mechelen",
@@ -23038,7 +23030,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Mechelen",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Mechelen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Mechelen, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Mechelen",
@@ -23077,12 +23069,12 @@ const G: Gemeente[] = [
     slug: "turnhout",
     title: "Bouwdroger huren Turnhout, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Turnhout? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Turnhout? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Turnhout",
     kicker: "Turnhout · levering op uw werf",
     rit: { afstand: "circa 55 km", tijd: "ongeveer vijftig minuten" },
     intro: [
-      "Een bouwdroger nodig in Turnhout voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Turnhout voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Turnhout",
@@ -23113,7 +23105,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Turnhout",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Turnhout, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Turnhout, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Turnhout",
@@ -23152,12 +23144,12 @@ const G: Gemeente[] = [
     slug: "lier",
     title: "Bouwdroger huren Lier, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lier? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Lier? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Lier",
     kicker: "Lier · levering op uw werf",
     rit: { afstand: "circa 20 km", tijd: "ongeveer een halfuur" },
     intro: [
-      "Een bouwdroger nodig in Lier voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Lier voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Lier",
@@ -23188,7 +23180,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Lier",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Lier, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Lier, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Lier",
@@ -23227,12 +23219,12 @@ const G: Gemeente[] = [
     slug: "boom",
     title: "Bouwdroger huren Boom, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Boom? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Boom? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Boom",
     kicker: "Boom · levering op uw werf",
     rit: { afstand: "circa 7 km", tijd: "ongeveer een kwartier" },
     intro: [
-      "Een bouwdroger nodig in Boom voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Boom voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Boom",
@@ -23263,7 +23255,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Boom",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Boom, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Boom, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Boom",
@@ -23302,12 +23294,12 @@ const G: Gemeente[] = [
     slug: "kontich",
     title: "Bouwdroger huren Kontich, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kontich? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Kontich? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Kontich",
     kicker: "Kontich · levering op uw werf",
     rit: { afstand: "circa 5 km", tijd: "ongeveer tien minuten" },
     intro: [
-      "Een bouwdroger nodig in Kontich voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Kontich voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Kontich",
@@ -23338,7 +23330,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Kontich",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Kontich, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Kontich, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Kontich",
@@ -23377,12 +23369,12 @@ const G: Gemeente[] = [
     slug: "geel",
     title: "Bouwdroger huren Geel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Geel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Geel? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Geel",
     kicker: "Geel · levering op uw werf",
     rit: { afstand: "circa 50 km", tijd: "ongeveer drie kwartier" },
     intro: [
-      "Een bouwdroger nodig in Geel voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Geel voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Geel",
@@ -23413,7 +23405,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Geel",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Geel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Geel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Geel",
@@ -23452,12 +23444,12 @@ const G: Gemeente[] = [
     slug: "mol",
     title: "Bouwdroger huren Mol, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Mol? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Mol? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Mol",
     kicker: "Mol · levering op uw werf",
     rit: { afstand: "circa 60 km", tijd: "ongeveer een uur" },
     intro: [
-      "Een bouwdroger nodig in Mol voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Mol voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Mol",
@@ -23488,7 +23480,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Mol",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Mol, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Mol, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Mol",
@@ -23527,12 +23519,12 @@ const G: Gemeente[] = [
     slug: "herentals",
     title: "Bouwdroger huren Herentals, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Herentals? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Herentals? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Herentals",
     kicker: "Herentals · levering op uw werf",
     rit: { afstand: "circa 40 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Herentals voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Herentals voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Herentals",
@@ -23563,7 +23555,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Herentals",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Herentals, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Herentals, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Herentals",
@@ -23602,12 +23594,12 @@ const G: Gemeente[] = [
     slug: "heist-op-den-berg",
     title: "Bouwdroger huren Heist-op-den-Berg, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Heist-op-den-Berg? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Heist-op-den-Berg? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Heist-op-den-Berg",
     kicker: "Heist-op-den-Berg · levering op uw werf",
     rit: { afstand: "circa 35 km", tijd: "ongeveer veertig minuten" },
     intro: [
-      "Een bouwdroger nodig in Heist-op-den-Berg voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Heist-op-den-Berg voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Heist-op-den-Berg",
@@ -23638,7 +23630,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Heist-op-den-Berg",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Heist-op-den-Berg, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Heist-op-den-Berg, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Heist-op-den-Berg",
@@ -23677,12 +23669,12 @@ const G: Gemeente[] = [
     slug: "brasschaat",
     title: "Bouwdroger huren Brasschaat, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Brasschaat? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Brasschaat? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Brasschaat",
     kicker: "Brasschaat · levering op uw werf",
     rit: { afstand: "circa 22 km", tijd: "ongeveer een halfuur" },
     intro: [
-      "Een bouwdroger nodig in Brasschaat voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Brasschaat voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Brasschaat",
@@ -23713,7 +23705,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Brasschaat",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Brasschaat, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Brasschaat, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Brasschaat",
@@ -23752,12 +23744,12 @@ const G: Gemeente[] = [
     slug: "schoten",
     title: "Bouwdroger huren Schoten, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Schoten? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Schoten? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Schoten",
     kicker: "Schoten · levering op uw werf",
     rit: { afstand: "circa 20 km", tijd: "ongeveer een halfuur" },
     intro: [
-      "Een bouwdroger nodig in Schoten voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Schoten voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Schoten",
@@ -23788,7 +23780,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Schoten",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Schoten, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Schoten, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Schoten",
@@ -23827,12 +23819,12 @@ const G: Gemeente[] = [
     slug: "wilrijk",
     title: "Bouwdroger huren Wilrijk, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Wilrijk? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Wilrijk? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Wilrijk",
     kicker: "Wilrijk · levering op uw werf",
     rit: { afstand: "circa 7 km", tijd: "ongeveer een kwartier" },
     intro: [
-      "Een bouwdroger nodig in Wilrijk voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Wilrijk voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Wilrijk",
@@ -23863,7 +23855,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Wilrijk",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Wilrijk, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Wilrijk, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Wilrijk",
@@ -23902,12 +23894,12 @@ const G: Gemeente[] = [
     slug: "edegem",
     title: "Bouwdroger huren Edegem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Edegem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Edegem? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Edegem",
     kicker: "Edegem · levering op uw werf",
     rit: { afstand: "circa 5 km", tijd: "ongeveer tien minuten" },
     intro: [
-      "Een bouwdroger nodig in Edegem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Edegem voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Edegem",
@@ -23938,7 +23930,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Edegem",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Edegem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Edegem, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Edegem",
@@ -23977,12 +23969,12 @@ const G: Gemeente[] = [
     slug: "duffel",
     title: "Bouwdroger huren Duffel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Duffel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Duffel? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Duffel",
     kicker: "Duffel · levering op uw werf",
     rit: { afstand: "circa 15 km", tijd: "ongeveer twintig minuten" },
     intro: [
-      "Een bouwdroger nodig in Duffel voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Duffel voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Duffel",
@@ -24013,7 +24005,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Duffel",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Duffel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Duffel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Duffel",
@@ -24052,12 +24044,12 @@ const G: Gemeente[] = [
     slug: "mortsel",
     title: "Bouwdroger huren Mortsel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Mortsel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Mortsel? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Mortsel",
     kicker: "Mortsel · levering op uw werf",
     rit: { afstand: "circa 9 km", tijd: "ongeveer een kwartier" },
     intro: [
-      "Een bouwdroger nodig in Mortsel voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
+      "Een bouwdroger nodig in Mortsel voor nieuwbouw, renovatie of waterschade? Bij Vernast huurt u bouwdrogers voor het drogen van chape, pleisterwerk en natte ruimtes. Bereken uw huurprijs online of bel ons voor hulp bij het kiezen van de juiste toestellen."
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Mortsel",
@@ -24088,7 +24080,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Mortsel",
-      alinea: "**Bij uw droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Geef het adres in Mortsel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
+      alinea: "Geef het adres in Mortsel, uw gewenste startdatum en de bereikbaarheid door. Meld een verdieping zonder vaste trap, een smalle doorgang of beperkte parkeerruimte vooraf. De technieker plaatst de toestellen en legt uit hoe u de opstelling gebruikt en de condensafvoer controleert. De afgesproken levering vindt u terug in uw reservatie."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Mortsel",
@@ -24128,13 +24120,13 @@ const G: Gemeente[] = [
     slug: "tubeke",
     title: "Bouwdroger huren Tubeke, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Tubeke? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Tubeke? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Tubeke",
     kicker: "Tubeke · levering op afspraak",
     rit: { afstand: "circa 55 km", tijd: "ongeveer vijftig minuten" },
     intro: [
       "Tubeke ligt aan de Zenne, net over de taalgrens bij Halle. Bouwt of verbouwt u er een woning, of staat er water in de kelder? Bij Vernast huurt u de bouwdrogers en ventilatoren om chape, pleisterwerk en natte ruimtes droog te krijgen.",
-      "Vanuit ons magazijn in Aartselaar rijden we ongeveer vijftig minuten naar Tubeke. In Wallonië leveren we **op afspraak**: u kiest een leverdatum bij de reservatie en wij spreken het uur met u af. Levering, plaatsing en ophaling zitten in de prijs van uw droogpakket."
+      "Vanuit ons magazijn in Aartselaar rijden we ongeveer vijftig minuten naar Tubeke. In Wallonië leveren we **op afspraak**: u kiest een leverdatum bij de reservatie en wij spreken het uur met u af. De transportkosten hangen af van uw postcode."
     ],
     bouw: {
       kop: "Drogen na waterschade of nieuwbouw in Tubeke",
@@ -24200,7 +24192,7 @@ const G: Gemeente[] = [
     slug: "rebecq",
     title: "Bouwdroger huren Rebecq, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Rebecq? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Rebecq? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Rebecq",
     kicker: "Rebecq · levering op afspraak",
     rit: { afstand: "circa 65 km", tijd: "bijna een uur" },
@@ -24272,13 +24264,13 @@ const G: Gemeente[] = [
     slug: "kasteelbrakel",
     title: "Bouwdroger huren Kasteelbrakel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kasteelbrakel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Kasteelbrakel? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Kasteelbrakel",
     kicker: "Kasteelbrakel · levering op afspraak",
     rit: { afstand: "circa 55 km", tijd: "ongeveer vijftig minuten" },
     intro: [
       "Kasteelbrakel ligt in het westen van Waals-Brabant, tussen Tubeke en Eigenbrakel. Wie er een oudere woning renoveert, krijgt vaak te maken met nieuw pleisterwerk, een nieuwe chape of een kelder die vocht vasthoudt. Vernast verhuurt de drogers en ventilatoren die u daarvoor nodig hebt.",
-      "Vanuit Aartselaar zijn we ongeveer vijftig minuten onderweg naar Kasteelbrakel. Leveren in Wallonië doen we **op afspraak**: u kiest bij het reserveren de dag, wij bellen voor het uur. Levering, plaatsing en ophaling zijn in het droogpakket inbegrepen."
+      "Vanuit Aartselaar zijn we ongeveer vijftig minuten onderweg naar Kasteelbrakel. Leveren in Wallonië doen we **op afspraak**: u kiest bij het reserveren de dag, wij bellen voor het uur. De transportkosten hangen af van uw postcode."
     ],
     bouw: {
       kop: "Renovatie en waterschade in Kasteelbrakel",
@@ -24344,7 +24336,7 @@ const G: Gemeente[] = [
     slug: "itter",
     title: "Bouwdroger huren Itter, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Itter? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Itter? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Itter",
     kicker: "Itter · levering op afspraak",
     rit: { afstand: "circa 65 km", tijd: "bijna een uur" },
@@ -24416,13 +24408,13 @@ const G: Gemeente[] = [
     slug: "eigenbrakel",
     title: "Bouwdroger huren Eigenbrakel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Eigenbrakel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Eigenbrakel? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Eigenbrakel",
     kicker: "Eigenbrakel · levering op afspraak",
     rit: { afstand: "circa 60 km", tijd: "ongeveer vijftig minuten" },
     intro: [
       "Eigenbrakel is een stad in Waals-Brabant, naast Waterloo. Naast eengezinswoningen staan er veel appartementen, en daar moet vaak één verdieping of één wooneenheid drogen. Vernast verhuurt bouwdrogers in elke maat, van een compact toestel voor één kamer tot een droger voor een grote nieuwbouw.",
-      "Vanuit Aartselaar rijden we ongeveer vijftig minuten naar Eigenbrakel. U kiest bij de reservatie een leverdatum, en omdat we in Wallonië **op afspraak** leveren, bellen we daarna voor het uur. Levering, plaatsing en ophaling horen bij uw droogpakket."
+      "Vanuit Aartselaar rijden we ongeveer vijftig minuten naar Eigenbrakel. U kiest bij de reservatie een leverdatum, en omdat we in Wallonië **op afspraak** leveren, bellen we daarna voor het uur. De transportkosten hangen af van uw postcode."
     ],
     bouw: {
       kop: "Drogen in een appartement of op een verdieping",
@@ -24488,7 +24480,7 @@ const G: Gemeente[] = [
     slug: "waterloo",
     title: "Bouwdroger huren Waterloo, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Waterloo? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Waterloo? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Waterloo",
     kicker: "Waterloo · levering op afspraak",
     rit: { afstand: "circa 55 km", tijd: "ongeveer vijftig minuten" },
@@ -24560,13 +24552,13 @@ const G: Gemeente[] = [
     slug: "nijvel",
     title: "Bouwdroger huren Nijvel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Nijvel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Nijvel? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Nijvel",
     kicker: "Nijvel · levering op afspraak",
     rit: { afstand: "circa 70 km", tijd: "ongeveer een uur" },
     intro: [
       "Nijvel is de stad rond de Sint-Gertrudiscollegiale, in Waals-Brabant. In de binnenstad staan oudere rijwoningen, daarbuiten verkavelingen en nieuwbouw. Voor beide verhuurt Vernast bouwdrogers en ventilatoren om chape, pleisterwerk en natte muren te drogen.",
-      "De rit van Aartselaar naar Nijvel duurt ongeveer een uur. In Wallonië leveren we **op afspraak**: u kiest een leverdatum bij het reserveren, wij bellen nadien voor het uur. Levering, plaatsing en ophaling zitten in uw droogpakket."
+      "De rit van Aartselaar naar Nijvel duurt ongeveer een uur. In Wallonië leveren we **op afspraak**: u kiest een leverdatum bij het reserveren, wij bellen nadien voor het uur. De transportkosten hangen af van uw postcode."
     ],
     bouw: {
       kop: "Oudere woningen renoveren in Nijvel",
@@ -24632,7 +24624,7 @@ const G: Gemeente[] = [
     slug: "genepien",
     title: "Bouwdroger huren Genepiën, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Genepiën? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Genepiën? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Genepiën",
     kicker: "Genepiën · levering op afspraak",
     rit: { afstand: "circa 70 km", tijd: "ongeveer een uur" },
@@ -24704,13 +24696,13 @@ const G: Gemeente[] = [
     slug: "lasne",
     title: "Bouwdroger huren Lasne, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lasne? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Lasne? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Lasne",
     kicker: "Lasne · levering op afspraak",
     rit: { afstand: "circa 60 km", tijd: "bijna een uur" },
     intro: [
       "Lasne is een groene, residentiële gemeente in Waals-Brabant, naast Waterloo en Terhulpen. Er staan veel vrijstaande woningen, en bij een renovatie of nieuwbouw komt er vaak parket of een andere houten vloer op de chape. Juist dan moet de ondergrond goed droog zijn, en daarvoor verhuurt Vernast de bouwdrogers.",
-      "Van ons magazijn in Aartselaar naar Lasne is het bijna een uur rijden. Levering in Wallonië gebeurt **op afspraak**: u kiest bij de reservatie een leverdatum en wij bellen u voor het uur. Plaatsing en ophaling zijn in de prijs van het pakket inbegrepen."
+      "Van ons magazijn in Aartselaar naar Lasne is het bijna een uur rijden. Levering in Wallonië gebeurt **op afspraak**: u kiest bij de reservatie een leverdatum en wij bellen u voor het uur."
     ],
     bouw: {
       kop: "Een droge chape onder parket in Lasne",
@@ -24775,12 +24767,12 @@ const G: Gemeente[] = [
     slug: "terhulpen",
     title: "Bouwdroger huren Terhulpen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Terhulpen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Terhulpen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Terhulpen",
     kicker: "Terhulpen · levering op afspraak",
     rit: { afstand: "circa 55 km", tijd: "ongeveer vijftig minuten" },
     intro: [
-      "Droogt u chape, pleisterwerk of een ruimte na waterschade in Terhulpen? Vernast verhuurt bouwdrogers, ventilatoren en bouwkachels als droogpakket. **Levering, plaatsing en ophaling zijn inbegrepen.**",
+      "Droogt u chape, pleisterwerk of een ruimte na waterschade in Terhulpen? Vernast verhuurt bouwdrogers, ventilatoren en bouwkachels als droogpakket. **De transportkosten hangen af van uw postcode.**",
       "Ons magazijn in Aartselaar ligt op ongeveer vijftig minuten rijden. Terhulpen ligt in Wallonië, dus we leveren op afspraak: u kiest een leverdatum bij de reservatie en we leggen het levermoment daarna samen vast."
     ],
     bouw: {
@@ -24810,7 +24802,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Terhulpen",
-      alinea: "**Levering, plaatsing en ophaling zitten in uw droogpakket.** U kiest bij de reservatie een leverdatum; omdat Terhulpen in Wallonië ligt, spreken we het precieze levermoment daarna met u af. De rit vanuit Aartselaar duurt ongeveer vijftig minuten. Meld vooraf een verdieping zonder vaste trap of een moeilijke toegang. De technieker plaatst de toestellen en toont hoe u de condensafvoer controleert."
+      alinea: "**De transportkosten hangen af van uw postcode.** U kiest bij de reservatie een leverdatum; omdat Terhulpen in Wallonië ligt, spreken we het precieze levermoment daarna met u af. De rit vanuit Aartselaar duurt ongeveer vijftig minuten. Meld vooraf een verdieping zonder vaste trap of een moeilijke toegang. De technieker plaatst de toestellen en toont hoe u de condensafvoer controleert."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Terhulpen",
@@ -24847,7 +24839,7 @@ const G: Gemeente[] = [
     slug: "rixensart",
     title: "Bouwdroger huren Rixensart, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Rixensart? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Rixensart? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Rixensart",
     kicker: "Rixensart · levering op afspraak",
     rit: { afstand: "circa 58 km", tijd: "ongeveer vijftig minuten" },
@@ -24919,7 +24911,7 @@ const G: Gemeente[] = [
     slug: "waver",
     title: "Bouwdroger huren Waver, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Waver? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Waver? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Waver",
     kicker: "Waver · levering op afspraak",
     rit: { afstand: "circa 62 km", tijd: "ongeveer vijftig minuten" },
@@ -24991,12 +24983,12 @@ const G: Gemeente[] = [
     slug: "ottignies-louvain-la-neuve",
     title: "Bouwdroger huren Ottignies-Louvain-la-Neuve, Drooggarantie",
     description:
-      "Bouwdroger huren in Ottignies-Louvain-la-Neuve? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Ottignies-Louvain-la-Neuve? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Ottignies-Louvain-la-Neuve",
     kicker: "Ottignies-Louvain-la-Neuve · levering op afspraak",
     rit: { afstand: "circa 68 km", tijd: "ongeveer een uur" },
     intro: [
-      "Droogt u in Ottignies-Louvain-la-Neuve een nieuwe dekvloer, een gerenoveerde studio of een ruimte na een lek? Vernast stelt een droogpakket samen met bouwdrogers en ventilatoren. **Levering, plaatsing en ophaling zijn in het pakket inbegrepen.**",
+      "Droogt u in Ottignies-Louvain-la-Neuve een nieuwe dekvloer, een gerenoveerde studio of een ruimte na een lek? Vernast stelt een droogpakket samen met bouwdrogers en ventilatoren. **De transportkosten hangen af van uw postcode.**",
       "Vanuit Aartselaar rijden we ongeveer een uur tot in Ottignies of Louvain-la-Neuve. Bij de reservatie kiest u een leverdatum; het uur van levering stemmen we daarna met u af."
     ],
     bouw: {
@@ -25063,12 +25055,12 @@ const G: Gemeente[] = [
     slug: "court-saint-etienne",
     title: "Bouwdroger huren Court-Saint-Étienne, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Court-Saint-Étienne? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Court-Saint-Étienne? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Court-Saint-Étienne",
     kicker: "Court-Saint-Étienne · levering op afspraak",
     rit: { afstand: "circa 72 km", tijd: "ongeveer een uur" },
     intro: [
-      "Staat er in Court-Saint-Étienne een kelder onder water, of moet er een nieuwe chape drogen? Vernast verhuurt bouwdrogers als compleet pakket. **De levering, de plaatsing en het ophalen zijn inbegrepen.**",
+      "Staat er in Court-Saint-Étienne een kelder onder water, of moet er een nieuwe chape drogen? Vernast verhuurt bouwdrogers als compleet pakket.",
       "Ons magazijn in Aartselaar ligt op ongeveer een uur rijden. U legt bij de reservatie een leverdatum vast, en omdat de werf in Wallonië ligt, maken we daarna een afspraak voor het uur."
     ],
     bouw: {
@@ -25098,7 +25090,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Court-Saint-Étienne",
-      alinea: "**Levering, plaatsing en ophaling zijn bij uw droogpakket inbegrepen.** Kies een leverdatum bij de reservatie; het precieze levermoment in Court-Saint-Étienne leggen we daarna in overleg vast. Vanuit Aartselaar rijden we er ongeveer een uur over. Meld vooraf een smalle keldertrap of een moeilijk bereikbare ingang. Ter plaatse zet de technieker alles op en legt hij uit hoe u het opgevangen water afvoert."
+      alinea: "**De transportkosten hangen af van uw postcode.** Kies een leverdatum bij de reservatie; het precieze levermoment in Court-Saint-Étienne leggen we daarna in overleg vast. Vanuit Aartselaar rijden we er ongeveer een uur over. Meld vooraf een smalle keldertrap of een moeilijk bereikbare ingang. Ter plaatse zet de technieker alles op en legt hij uit hoe u het opgevangen water afvoert."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Court-Saint-Étienne",
@@ -25135,7 +25127,7 @@ const G: Gemeente[] = [
     slug: "mont-saint-guibert",
     title: "Bouwdroger huren Mont-Saint-Guibert, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Mont-Saint-Guibert? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Mont-Saint-Guibert? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Mont-Saint-Guibert",
     kicker: "Mont-Saint-Guibert · levering op afspraak",
     rit: { afstand: "circa 72 km", tijd: "ongeveer een uur" },
@@ -25207,7 +25199,7 @@ const G: Gemeente[] = [
     slug: "villers-la-ville",
     title: "Bouwdroger huren Villers-la-Ville, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Villers-la-Ville? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Villers-la-Ville? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Villers-la-Ville",
     kicker: "Villers-la-Ville · levering op afspraak",
     rit: { afstand: "circa 78 km", tijd: "iets meer dan een uur" },
@@ -25279,7 +25271,7 @@ const G: Gemeente[] = [
     slug: "chastre",
     title: "Bouwdroger huren Chastre, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Chastre? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Chastre? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Chastre",
     kicker: "Chastre · levering op afspraak",
     rit: { afstand: "circa 80 km", tijd: "iets meer dan een uur" },
@@ -25314,7 +25306,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering en plaatsing in Chastre",
-      alinea: "**Levering, plaatsing en ophaling zijn inbegrepen in uw droogpakket.** Na uw reservatie met leverdatum nemen we contact op om het uur van levering in Chastre af te spreken. We rijden er vanuit Aartselaar iets meer dan een uur over. Meld vooraf of de werf al stroom heeft en of er krachtstroom is voor een kachel. De technieker plaatst alles en legt uit hoe u de droger opvolgt."
+      alinea: "**De transportkosten hangen af van uw postcode.** Na uw reservatie met leverdatum nemen we contact op om het uur van levering in Chastre af te spreken. We rijden er vanuit Aartselaar iets meer dan een uur over. Meld vooraf of de werf al stroom heeft en of er krachtstroom is voor een kachel. De technieker plaatst alles en legt uit hoe u de droger opvolgt."
     },
     afhalen: {
       kop: "Zelf afhalen vanuit Chastre",
@@ -25351,7 +25343,7 @@ const G: Gemeente[] = [
     slug: "walhain",
     title: "Bouwdroger huren Walhain, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Walhain? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Walhain? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Walhain",
     kicker: "Walhain · levering op afspraak",
     rit: { afstand: "circa 78 km", tijd: "ongeveer een uur" },
@@ -25422,7 +25414,7 @@ const G: Gemeente[] = [
     slug: "graven",
     title: "Bouwdroger huren Graven, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Graven? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Graven? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Graven",
     kicker: "Waals-Brabant · valleien van Dijle en Train",
     rit: { afstand: "circa 60 km", tijd: "ongeveer een uur" },
@@ -25457,7 +25449,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering in Graven op afspraak",
-      alinea: "Vanuit Aartselaar rijden we **ongeveer een uur** naar Graven, via de E40 of de E411. U kiest bij de reservatie een leverdatum, daarna spreken we het tijdstip met u af. De technieker plaatst de toestellen, leidt de afvoer naar een putje of gootsteen en meet de vochtigheid van vloer en muren. Levering, plaatsing en ophaling zitten in uw droogpakket."
+      alinea: "Vanuit Aartselaar rijden we **ongeveer een uur** naar Graven, via de E40 of de E411. U kiest bij de reservatie een leverdatum, daarna spreken we het tijdstip met u af. De technieker plaatst de toestellen, leidt de afvoer naar een putje of gootsteen en meet de vochtigheid van vloer en muren. De transportkosten hangen af van uw postcode."
     },
     afhalen: {
       kop: "Zelf afhalen in Aartselaar",
@@ -25490,7 +25482,7 @@ const G: Gemeente[] = [
     slug: "chaumont-gistoux",
     title: "Bouwdroger huren Chaumont-Gistoux, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Chaumont-Gistoux? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Chaumont-Gistoux? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Chaumont-Gistoux",
     kicker: "Waals-Brabant · ten oosten van Waver",
     rit: { afstand: "circa 65 km", tijd: "ongeveer een uur" },
@@ -25525,7 +25517,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering in Chaumont-Gistoux op afspraak",
-      alinea: "Naar Chaumont-Gistoux zijn we vanuit Aartselaar **ongeveer een uur** onderweg. Bij de reservatie kiest u de leverdatum; het uur van levering spreken we nadien met u af. Ter plaatse zet de technieker de toestellen op, sluit de afvoer aan en doet een vochtmeting. Levering, plaatsing en ophaling horen bij uw droogpakket."
+      alinea: "Naar Chaumont-Gistoux zijn we vanuit Aartselaar **ongeveer een uur** onderweg. Bij de reservatie kiest u de leverdatum; het uur van levering spreken we nadien met u af. Ter plaatse zet de technieker de toestellen op, sluit de afvoer aan en doet een vochtmeting. De transportkosten hangen af van uw postcode."
     },
     afhalen: {
       kop: "Zelf afhalen in Aartselaar",
@@ -25558,7 +25550,7 @@ const G: Gemeente[] = [
     slug: "bevekom",
     title: "Bouwdroger huren Bevekom, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bevekom? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Bevekom? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Bevekom",
     kicker: "Waals-Brabant · aan de taalgrens",
     rit: { afstand: "circa 60 km", tijd: "ongeveer een uur" },
@@ -25626,7 +25618,7 @@ const G: Gemeente[] = [
     slug: "incourt",
     title: "Bouwdroger huren Incourt, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Incourt? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Incourt? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Incourt",
     kicker: "Waals-Brabant · landelijke dorpen",
     rit: { afstand: "circa 70 km", tijd: "ruim een uur" },
@@ -25694,7 +25686,7 @@ const G: Gemeente[] = [
     slug: "perwijs",
     title: "Bouwdroger huren Perwijs, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Perwijs? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Perwijs? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Perwijs",
     kicker: "Waals-Brabant · centrum en dorpen",
     rit: { afstand: "circa 75 km", tijd: "ruim een uur" },
@@ -25762,7 +25754,7 @@ const G: Gemeente[] = [
     slug: "ramillies",
     title: "Bouwdroger huren Ramillies, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ramillies? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Ramillies? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Ramillies",
     kicker: "Waals-Brabant · open landbouwstreek",
     rit: { afstand: "circa 85 km", tijd: "ongeveer vijf kwartier" },
@@ -25797,7 +25789,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering in Ramillies op afspraak",
-      alinea: "We rijden **ongeveer vijf kwartier** van Aartselaar naar Ramillies. Bij de reservatie kiest u de dag van levering, en het uur stemmen we telefonisch met u af. De technieker zet de kachel en de drogers op, controleert de aansluiting en meet de vochtigheid. Levering, plaatsing en ophaling zijn in uw droogpakket inbegrepen."
+      alinea: "We rijden **ongeveer vijf kwartier** van Aartselaar naar Ramillies. Bij de reservatie kiest u de dag van levering, en het uur stemmen we telefonisch met u af. De technieker zet de kachel en de drogers op, controleert de aansluiting en meet de vochtigheid. De transportkosten hangen af van uw postcode."
     },
     afhalen: {
       kop: "Zelf afhalen in Aartselaar",
@@ -25830,7 +25822,7 @@ const G: Gemeente[] = [
     slug: "geldenaken",
     title: "Bouwdroger huren Geldenaken, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Geldenaken? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Geldenaken? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Geldenaken",
     kicker: "Waals-Brabant · stadje aan de Grote Gete",
     rit: { afstand: "circa 72 km", tijd: "ongeveer een uur" },
@@ -25865,7 +25857,7 @@ const G: Gemeente[] = [
     ],
     levering: {
       kop: "Levering in Geldenaken op afspraak",
-      alinea: "Naar Geldenaken rijden we **ongeveer een uur**. Bij de reservatie geeft u de gewenste leverdatum op; het uur stemmen we daarna af, ook op de openingsuren van uw zaak. De technieker plaatst de toestellen, regelt de afvoer en meet het vocht in vloer en muren. Ook levering en ophaling zijn in de prijs van uw droogpakket inbegrepen."
+      alinea: "Naar Geldenaken rijden we **ongeveer een uur**. Bij de reservatie geeft u de gewenste leverdatum op; het uur stemmen we daarna af, ook op de openingsuren van uw zaak. De technieker plaatst de toestellen, regelt de afvoer en meet het vocht in vloer en muren."
     },
     afhalen: {
       kop: "Zelf afhalen in Aartselaar",
@@ -25898,7 +25890,7 @@ const G: Gemeente[] = [
     slug: "orp-jauche",
     title: "Bouwdroger huren Orp-Jauche, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Orp-Jauche? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Orp-Jauche? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Orp-Jauche",
     kicker: "Waals-Brabant · vallei van de Kleine Gete",
     rit: { afstand: "circa 85 km", tijd: "ongeveer vijf kwartier" },
@@ -25966,7 +25958,7 @@ const G: Gemeente[] = [
     slug: "helecine",
     title: "Bouwdroger huren Hélécine, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hélécine? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Hélécine? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Hélécine",
     kicker: "Waals-Brabant · aan de taalgrens bij Tienen",
     rit: { afstand: "circa 75 km", tijd: "ruim een uur" },
@@ -26033,7 +26025,7 @@ const G: Gemeente[] = [
     slug: "s-gravenbrakel",
     title: "Bouwdroger huren 's-Gravenbrakel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in 's-Gravenbrakel? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in 's-Gravenbrakel? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in 's-Gravenbrakel",
     kicker: "Henegouwen · het hellend vlak van Ronquières",
     rit: { afstand: "circa 75 km", tijd: "ongeveer een uur" },
@@ -26090,7 +26082,7 @@ const G: Gemeente[] = [
     slug: "le-roeulx",
     title: "Bouwdroger huren Le Rœulx, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Le Rœulx? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Le Rœulx? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Le Rœulx",
     kicker: "Henegouwen · het stadje van de Croÿ en de lift van Thieu",
     rit: { afstand: "circa 90 km", tijd: "ruim een uur" },
@@ -26147,7 +26139,7 @@ const G: Gemeente[] = [
     slug: "manage",
     title: "Bouwdroger huren Manage, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Manage? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Manage? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Manage",
     kicker: "Henegouwen · spoorknoop in de Centrumstreek",
     rit: { afstand: "circa 85 km", tijd: "ruim een uur" },
@@ -26204,7 +26196,7 @@ const G: Gemeente[] = [
     slug: "seneffe",
     title: "Bouwdroger huren Seneffe, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Seneffe? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Seneffe? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Seneffe",
     kicker: "Henegouwen · kasteel, kanalen en hardsteen van Feluy",
     rit: { afstand: "circa 80 km", tijd: "ongeveer een uur" },
@@ -26261,7 +26253,7 @@ const G: Gemeente[] = [
     slug: "zinnik",
     title: "Bouwdroger huren Zinnik, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zinnik? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Zinnik? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Zinnik",
     kicker: "Henegouwen · de stad van de blauwe hardsteen",
     rit: { afstand: "circa 80 km", tijd: "ongeveer een uur" },
@@ -26318,7 +26310,7 @@ const G: Gemeente[] = [
     slug: "ecaussinnes",
     title: "Bouwdroger huren Écaussinnes, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Écaussinnes? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Écaussinnes? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Écaussinnes",
     kicker: "Henegouwen · groeven en de burcht van Lalaing",
     rit: { afstand: "circa 80 km", tijd: "ongeveer een uur" },
@@ -26375,7 +26367,7 @@ const G: Gemeente[] = [
     slug: "binche",
     title: "Bouwdroger huren Binche, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Binche? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Binche? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Binche",
     kicker: "Henegouwen · de stad van de Gilles",
     rit: { afstand: "circa 100 km", tijd: "ruim een uur" },
@@ -26432,7 +26424,7 @@ const G: Gemeente[] = [
     slug: "estinnes",
     title: "Bouwdroger huren Estinnes, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Estinnes? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Estinnes? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Estinnes",
     kicker: "Henegouwen · hoeves op het open plateau",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -26489,7 +26481,7 @@ const G: Gemeente[] = [
     slug: "la-louviere",
     title: "Bouwdroger huren La Louvière, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in La Louvière? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in La Louvière? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in La Louvière",
     kicker: "Henegouwen · scheepsliften en mijnwijken",
     rit: { afstand: "circa 90 km", tijd: "ruim een uur" },
@@ -26546,7 +26538,7 @@ const G: Gemeente[] = [
     slug: "morlanwelz",
     title: "Bouwdroger huren Morlanwelz, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Morlanwelz? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Morlanwelz? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Morlanwelz",
     kicker: "Henegouwen · het domein van Mariemont",
     rit: { afstand: "circa 95 km", tijd: "ruim een uur" },
@@ -26603,7 +26595,7 @@ const G: Gemeente[] = [
     slug: "charleroi",
     title: "Bouwdroger huren Charleroi, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Charleroi? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Charleroi? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Charleroi",
     kicker: "Henegouwen · de stad aan de Samber",
     rit: { afstand: "circa 95 km", tijd: "ruim een uur" },
@@ -26660,7 +26652,7 @@ const G: Gemeente[] = [
     slug: "chatelet",
     title: "Bouwdroger huren Châtelet, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Châtelet? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Châtelet? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Châtelet",
     kicker: "Henegouwen · twee oevers van de Samber",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -26717,7 +26709,7 @@ const G: Gemeente[] = [
     slug: "courcelles",
     title: "Bouwdroger huren Courcelles, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Courcelles? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Courcelles? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Courcelles",
     kicker: "Henegouwen · het westen van het bekken",
     rit: { afstand: "circa 95 km", tijd: "ruim een uur" },
@@ -26774,7 +26766,7 @@ const G: Gemeente[] = [
     slug: "fleurus",
     title: "Bouwdroger huren Fleurus, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Fleurus? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Fleurus? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Fleurus",
     kicker: "Henegouwen · tussen bekken en leemplateau",
     rit: { afstand: "circa 100 km", tijd: "ruim een uur" },
@@ -26831,7 +26823,7 @@ const G: Gemeente[] = [
     slug: "farciennes",
     title: "Bouwdroger huren Farciennes, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Farciennes? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Farciennes? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Farciennes",
     kicker: "Henegouwen · een mijngemeente aan de Samber",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -26888,7 +26880,7 @@ const G: Gemeente[] = [
     slug: "aiseau-presles",
     title: "Bouwdroger huren Aiseau-Presles, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Aiseau-Presles? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Aiseau-Presles? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Aiseau-Presles",
     kicker: "Henegouwen · waar het bekken overgaat in het groen",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -26945,7 +26937,7 @@ const G: Gemeente[] = [
     slug: "chapelle-lez-herlaimont",
     title: "Bouwdroger huren Chapelle-lez-Herlaimont, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Chapelle-lez-Herlaimont? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Chapelle-lez-Herlaimont? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Chapelle-lez-Herlaimont",
     kicker: "Henegouwen · tussen Centre en Charleroi",
     rit: { afstand: "circa 90 km", tijd: "ruim een uur" },
@@ -27002,7 +26994,7 @@ const G: Gemeente[] = [
     slug: "fontaine-l-eveque",
     title: "Bouwdroger huren Fontaine-l'Évêque, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Fontaine-l'Évêque? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Fontaine-l'Évêque? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Fontaine-l'Évêque",
     kicker: "Henegouwen · westrand van Charleroi",
     rit: { afstand: "circa 100 km", tijd: "ruim een uur" },
@@ -27059,7 +27051,7 @@ const G: Gemeente[] = [
     slug: "gerpinnes",
     title: "Bouwdroger huren Gerpinnes, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Gerpinnes? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Gerpinnes? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Gerpinnes",
     kicker: "Henegouwen · Entre-Sambre-et-Meuse",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -27116,7 +27108,7 @@ const G: Gemeente[] = [
     slug: "les-bons-villers",
     title: "Bouwdroger huren Les Bons Villers, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Les Bons Villers? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Les Bons Villers? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Les Bons Villers",
     kicker: "Henegouwen · landbouwdorpen boven Charleroi",
     rit: { afstand: "circa 85 km", tijd: "ongeveer een uur" },
@@ -27173,7 +27165,7 @@ const G: Gemeente[] = [
     slug: "montigny-le-tilleul",
     title: "Bouwdroger huren Montigny-le-Tilleul, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Montigny-le-Tilleul? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Montigny-le-Tilleul? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Montigny-le-Tilleul",
     kicker: "Henegouwen · tussen Samber en Heure",
     rit: { afstand: "circa 100 km", tijd: "ruim een uur" },
@@ -27230,7 +27222,7 @@ const G: Gemeente[] = [
     slug: "pont-a-celles",
     title: "Bouwdroger huren Pont-à-Celles, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Pont-à-Celles? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Pont-à-Celles? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Pont-à-Celles",
     kicker: "Henegouwen · langs het kanaal Charleroi-Brussel",
     rit: { afstand: "circa 80 km", tijd: "ongeveer een uur" },
@@ -27287,7 +27279,7 @@ const G: Gemeente[] = [
     slug: "anderlues",
     title: "Bouwdroger huren Anderlues, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Anderlues? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Anderlues? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Anderlues",
     kicker: "Henegouwen · tussen Binche en Charleroi",
     rit: { afstand: "circa 100 km", tijd: "ruim een uur" },
@@ -27344,7 +27336,7 @@ const G: Gemeente[] = [
     slug: "bergen",
     title: "Bouwdroger huren Bergen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bergen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Bergen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Bergen",
     kicker: "Henegouwen · de provinciehoofdstad",
     rit: { afstand: "circa 100 km", tijd: "ruim een uur" },
@@ -27401,7 +27393,7 @@ const G: Gemeente[] = [
     slug: "jurbeke",
     title: "Bouwdroger huren Jurbeke, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Jurbeke? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Jurbeke? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Jurbeke",
     kicker: "Henegouwen · net ten noorden van Bergen",
     rit: { afstand: "circa 90 km", tijd: "ongeveer een uur" },
@@ -27458,7 +27450,7 @@ const G: Gemeente[] = [
     slug: "quevy",
     title: "Bouwdroger huren Quévy, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Quévy? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Quévy? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Quévy",
     kicker: "Henegouwen · landelijk, tegen de Franse grens",
     rit: { afstand: "circa 115 km", tijd: "ruim een uur" },
@@ -27515,7 +27507,7 @@ const G: Gemeente[] = [
     slug: "frameries",
     title: "Bouwdroger huren Frameries, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Frameries? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Frameries? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Frameries",
     kicker: "Henegouwen · de Borinage, ten zuidwesten van Bergen",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -27572,7 +27564,7 @@ const G: Gemeente[] = [
     slug: "quaregnon",
     title: "Bouwdroger huren Quaregnon, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Quaregnon? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Quaregnon? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Quaregnon",
     kicker: "Henegouwen · de Borinage, aan de Haine",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -27629,7 +27621,7 @@ const G: Gemeente[] = [
     slug: "saint-ghislain",
     title: "Bouwdroger huren Saint-Ghislain, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Saint-Ghislain? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Saint-Ghislain? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Saint-Ghislain",
     kicker: "Henegouwen · de Haine-vallei en het kanaal",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -27686,7 +27678,7 @@ const G: Gemeente[] = [
     slug: "lens",
     title: "Bouwdroger huren Lens, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lens? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Lens? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Lens",
     kicker: "Henegouwen · landelijk, tussen Aat en Bergen",
     rit: { afstand: "circa 95 km", tijd: "ongeveer een uur" },
@@ -27743,7 +27735,7 @@ const G: Gemeente[] = [
     slug: "boussu",
     title: "Bouwdroger huren Boussu, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Boussu? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Boussu? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Boussu",
     kicker: "Henegouwen · Borinage, Grand-Hornu en de Haine",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -27800,7 +27792,7 @@ const G: Gemeente[] = [
     slug: "colfontaine",
     title: "Bouwdroger huren Colfontaine, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Colfontaine? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Colfontaine? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Colfontaine",
     kicker: "Henegouwen · Pâturages, Wasmes en Warquignies",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -27857,7 +27849,7 @@ const G: Gemeente[] = [
     slug: "dour",
     title: "Bouwdroger huren Dour, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Dour? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Dour? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Dour",
     kicker: "Henegouwen · mijnstreek tegen de Franse grens",
     rit: { afstand: "circa 115 km", tijd: "ruim een uur" },
@@ -27914,7 +27906,7 @@ const G: Gemeente[] = [
     slug: "hensies",
     title: "Bouwdroger huren Hensies, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hensies? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Hensies? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Hensies",
     kicker: "Henegouwen · de Haine-vallei aan de Franse grens",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -27971,7 +27963,7 @@ const G: Gemeente[] = [
     slug: "honnelles",
     title: "Bouwdroger huren Honnelles, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Honnelles? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Honnelles? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Honnelles",
     kicker: "Henegouwen · dorpen in de valleien van de Honnelle",
     rit: { afstand: "circa 120 km", tijd: "ruim een uur" },
@@ -28028,7 +28020,7 @@ const G: Gemeente[] = [
     slug: "quievrain",
     title: "Bouwdroger huren Quiévrain, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Quiévrain? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Quiévrain? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Quiévrain",
     kicker: "Henegouwen · grensstadje op de weg naar Valenciennes",
     rit: { afstand: "circa 115 km", tijd: "ruim een uur" },
@@ -28085,7 +28077,7 @@ const G: Gemeente[] = [
     slug: "bernissart",
     title: "Bouwdroger huren Bernissart, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bernissart? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Bernissart? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Bernissart",
     kicker: "Henegouwen · iguanodons, kanaal en moerassen",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -28142,7 +28134,7 @@ const G: Gemeente[] = [
     slug: "aat",
     title: "Bouwdroger huren Aat, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Aat? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Aat? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Aat",
     kicker: "Henegouwen · de reuzenstad aan de Dender",
     rit: { afstand: "circa 90 km", tijd: "ruim een uur" },
@@ -28199,7 +28191,7 @@ const G: Gemeente[] = [
     slug: "beloeil",
     title: "Bouwdroger huren Belœil, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Belœil? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Belœil? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Belœil",
     kicker: "Henegouwen · rond het kasteel van de prinsen de Ligne",
     rit: { afstand: "circa 110 km", tijd: "bijna anderhalf uur" },
@@ -28256,7 +28248,7 @@ const G: Gemeente[] = [
     slug: "brugelette",
     title: "Bouwdroger huren Brugelette, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Brugelette? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Brugelette? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Brugelette",
     kicker: "Henegouwen · de vallei van de Westelijke Dender",
     rit: { afstand: "circa 95 km", tijd: "ruim een uur" },
@@ -28313,7 +28305,7 @@ const G: Gemeente[] = [
     slug: "chievres",
     title: "Bouwdroger huren Chièvres, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Chièvres? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Chièvres? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Chièvres",
     kicker: "Henegouwen · het stadje bij de vliegbasis",
     rit: { afstand: "circa 100 km", tijd: "ruim een uur" },
@@ -28370,7 +28362,7 @@ const G: Gemeente[] = [
     slug: "edingen",
     title: "Bouwdroger huren Edingen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Edingen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Edingen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Edingen",
     kicker: "Henegouwen · aan de taalgrens met het Pajottenland",
     rit: { afstand: "circa 65 km", tijd: "bijna een uur" },
@@ -28427,7 +28419,7 @@ const G: Gemeente[] = [
     slug: "elzele",
     title: "Bouwdroger huren Elzele, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Elzele? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Elzele? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Elzele",
     kicker: "Henegouwen · het heuvelland tegen de Vlaamse Ardennen",
     rit: { afstand: "circa 95 km", tijd: "ruim een uur" },
@@ -28484,7 +28476,7 @@ const G: Gemeente[] = [
     slug: "frasnes-lez-anvaing",
     title: "Bouwdroger huren Frasnes-lez-Anvaing, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Frasnes-lez-Anvaing? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Frasnes-lez-Anvaing? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Frasnes-lez-Anvaing",
     kicker: "Henegouwen · dorpen in het heuvelland",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -28541,7 +28533,7 @@ const G: Gemeente[] = [
     slug: "lessen",
     title: "Bouwdroger huren Lessen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lessen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Lessen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Lessen",
     kicker: "Henegouwen · de porfierstad aan de Dender",
     rit: { afstand: "circa 85 km", tijd: "ruim een uur" },
@@ -28598,7 +28590,7 @@ const G: Gemeente[] = [
     slug: "opzullik",
     title: "Bouwdroger huren Opzullik, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Opzullik? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Opzullik? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Opzullik",
     kicker: "Henegouwen · de dorpen langs de Sille",
     rit: { afstand: "circa 75 km", tijd: "ongeveer een uur" },
@@ -28655,7 +28647,7 @@ const G: Gemeente[] = [
     slug: "vloesberg",
     title: "Bouwdroger huren Vloesberg, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Vloesberg? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Vloesberg? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Vloesberg",
     kicker: "Henegouwen · faciliteitengemeente in het heuvelland",
     rit: { afstand: "circa 90 km", tijd: "ruim een uur" },
@@ -28712,7 +28704,7 @@ const G: Gemeente[] = [
     slug: "doornik",
     title: "Bouwdroger huren Doornik, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Doornik? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Doornik? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Doornik",
     kicker: "Henegouwen · de Scheldestad met de vijf torens",
     rit: { afstand: "circa 125 km", tijd: "ruim een uur" },
@@ -28769,7 +28761,7 @@ const G: Gemeente[] = [
     slug: "antoing",
     title: "Bouwdroger huren Antoing, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Antoing? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Antoing? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Antoing",
     kicker: "Henegouwen · kalkgroeven aan de Schelde",
     rit: { afstand: "circa 135 km", tijd: "ongeveer anderhalf uur" },
@@ -28826,7 +28818,7 @@ const G: Gemeente[] = [
     slug: "brunehaut",
     title: "Bouwdroger huren Brunehaut, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Brunehaut? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Brunehaut? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Brunehaut",
     kicker: "Henegouwen · dorpen in de Scheldevlakte",
     rit: { afstand: "circa 140 km", tijd: "ruim anderhalf uur" },
@@ -28883,7 +28875,7 @@ const G: Gemeente[] = [
     slug: "rumes",
     title: "Bouwdroger huren Rumes, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Rumes? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Rumes? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Rumes",
     kicker: "Henegouwen · grensdorpen tussen Doornik en Rijsel",
     rit: { afstand: "circa 135 km", tijd: "ongeveer anderhalf uur" },
@@ -28940,7 +28932,7 @@ const G: Gemeente[] = [
     slug: "pecq",
     title: "Bouwdroger huren Pecq, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Pecq? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Pecq? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Pecq",
     kicker: "Henegouwen · de Scheldevallei richting Kortrijk",
     rit: { afstand: "circa 120 km", tijd: "ruim een uur" },
@@ -28997,7 +28989,7 @@ const G: Gemeente[] = [
     slug: "celles",
     title: "Bouwdroger huren Celles, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Celles? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Celles? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Celles",
     kicker: "Henegouwen · tussen de Schelde en de Kluisberg",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -29054,7 +29046,7 @@ const G: Gemeente[] = [
     slug: "peruwelz",
     title: "Bouwdroger huren Péruwelz, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Péruwelz? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Péruwelz? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Péruwelz",
     kicker: "Henegouwen · Bon-Secours en de Scheldevlakte",
     rit: { afstand: "circa 130 km", tijd: "ongeveer anderhalf uur" },
@@ -29111,7 +29103,7 @@ const G: Gemeente[] = [
     slug: "moeskroen",
     title: "Bouwdroger huren Moeskroen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Moeskroen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Moeskroen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Moeskroen",
     kicker: "Henegouwen · textielstad tussen Kortrijk en Rijsel",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -29168,7 +29160,7 @@ const G: Gemeente[] = [
     slug: "komen-waasten",
     title: "Bouwdroger huren Komen-Waasten, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Komen-Waasten? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Komen-Waasten? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Komen-Waasten",
     kicker: "Henegouwen · de Leievallei tussen Wervik en Mesen",
     rit: { afstand: "circa 120 km", tijd: "bijna anderhalf uur" },
@@ -29225,7 +29217,7 @@ const G: Gemeente[] = [
     slug: "estaimpuis",
     title: "Bouwdroger huren Estaimpuis, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Estaimpuis? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Estaimpuis? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Estaimpuis",
     kicker: "Henegouwen · grensdorpen tegen Roubaix",
     rit: { afstand: "circa 115 km", tijd: "bijna anderhalf uur" },
@@ -29282,7 +29274,7 @@ const G: Gemeente[] = [
     slug: "mont-de-l-enclus",
     title: "Bouwdroger huren Mont-de-l'Enclus, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Mont-de-l'Enclus? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Mont-de-l'Enclus? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Mont-de-l'Enclus",
     kicker: "Henegouwen · de Waalse kant van de Kluisberg",
     rit: { afstand: "circa 90 km", tijd: "ruim een uur" },
@@ -29339,7 +29331,7 @@ const G: Gemeente[] = [
     slug: "leuze-en-hainaut",
     title: "Bouwdroger huren Leuze-en-Hainaut, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Leuze-en-Hainaut? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Leuze-en-Hainaut? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Leuze-en-Hainaut",
     kicker: "Henegouwen · aan de Dender tussen Aat en Doornik",
     rit: { afstand: "circa 100 km", tijd: "ruim een uur" },
@@ -29396,7 +29388,7 @@ const G: Gemeente[] = [
     slug: "thuin",
     title: "Bouwdroger huren Thuin, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Thuin? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Thuin? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Thuin",
     kicker: "Henegouwen · bovenstad en Samberkade",
     rit: { afstand: "circa 100 km", tijd: "ruim een uur" },
@@ -29453,7 +29445,7 @@ const G: Gemeente[] = [
     slug: "lobbes",
     title: "Bouwdroger huren Lobbes, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lobbes? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Lobbes? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Lobbes",
     kicker: "Henegouwen · de abdijkerk aan de Samber",
     rit: { afstand: "circa 100 km", tijd: "ruim een uur" },
@@ -29510,7 +29502,7 @@ const G: Gemeente[] = [
     slug: "merbes-le-chateau",
     title: "Bouwdroger huren Merbes-le-Château, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Merbes-le-Château? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Merbes-le-Château? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Merbes-le-Château",
     kicker: "Henegouwen · Samberdorpen voor de grens",
     rit: { afstand: "circa 105 km", tijd: "bijna anderhalf uur" },
@@ -29567,7 +29559,7 @@ const G: Gemeente[] = [
     slug: "erquelinnes",
     title: "Bouwdroger huren Erquelinnes, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Erquelinnes? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Erquelinnes? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Erquelinnes",
     kicker: "Henegouwen · grensstad aan de Samber",
     rit: { afstand: "circa 110 km", tijd: "ongeveer anderhalf uur" },
@@ -29624,7 +29616,7 @@ const G: Gemeente[] = [
     slug: "beaumont",
     title: "Bouwdroger huren Beaumont, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Beaumont? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Beaumont? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Beaumont",
     kicker: "Henegouwen · de poort van de Botte du Hainaut",
     rit: { afstand: "circa 115 km", tijd: "ongeveer anderhalf uur" },
@@ -29681,7 +29673,7 @@ const G: Gemeente[] = [
     slug: "sivry-rance",
     title: "Bouwdroger huren Sivry-Rance, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sivry-Rance? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Sivry-Rance? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Sivry-Rance",
     kicker: "Henegouwen · het land van het rode marmer",
     rit: { afstand: "circa 130 km", tijd: "bijna twee uur" },
@@ -29738,7 +29730,7 @@ const G: Gemeente[] = [
     slug: "froidchapelle",
     title: "Bouwdroger huren Froidchapelle, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Froidchapelle? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Froidchapelle? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Froidchapelle",
     kicker: "Henegouwen · aan de meren van de Eau d'Heure",
     rit: { afstand: "circa 125 km", tijd: "bijna twee uur" },
@@ -29795,7 +29787,7 @@ const G: Gemeente[] = [
     slug: "chimay",
     title: "Bouwdroger huren Chimay, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Chimay? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Chimay? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Chimay",
     kicker: "Henegouwen · kasteelstad in de Botte du Hainaut",
     rit: { afstand: "circa 140 km", tijd: "ongeveer twee uur" },
@@ -29852,7 +29844,7 @@ const G: Gemeente[] = [
     slug: "momignies",
     title: "Bouwdroger huren Momignies, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Momignies? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Momignies? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Momignies",
     kicker: "Henegouwen · de zuidpunt aan de Franse grens",
     rit: { afstand: "circa 150 km", tijd: "ongeveer twee uur" },
@@ -29909,7 +29901,7 @@ const G: Gemeente[] = [
     slug: "ham-sur-heure-nalinnes",
     title: "Bouwdroger huren Ham-sur-Heure-Nalinnes, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ham-sur-Heure-Nalinnes? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Ham-sur-Heure-Nalinnes? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Ham-sur-Heure-Nalinnes",
     kicker: "Henegouwen · de vallei van de Heure",
     rit: { afstand: "circa 95 km", tijd: "ruim een uur" },
@@ -29966,7 +29958,7 @@ const G: Gemeente[] = [
     slug: "namen-stad",
     title: "Bouwdroger huren Namen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Namen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Namen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Namen",
     kicker: "Provincie Namen · de stad aan Samber en Maas",
     rit: { afstand: "circa 95 km", tijd: "ongeveer een uur" },
@@ -30028,7 +30020,7 @@ const G: Gemeente[] = [
     slug: "gembloers",
     title: "Bouwdroger huren Gembloers, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Gembloers? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Gembloers? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Gembloers",
     kicker: "Provincie Namen · het leemplateau van Haspengouw",
     rit: { afstand: "circa 80 km", tijd: "ongeveer een uur" },
@@ -30086,7 +30078,7 @@ const G: Gemeente[] = [
     slug: "eghezee",
     title: "Bouwdroger huren Éghezée, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Éghezée? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Éghezée? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Éghezée",
     kicker: "Provincie Namen · graanland langs de E411",
     rit: { afstand: "circa 85 km", tijd: "ongeveer een uur" },
@@ -30144,7 +30136,7 @@ const G: Gemeente[] = [
     slug: "fernelmont",
     title: "Bouwdroger huren Fernelmont, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Fernelmont? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Fernelmont? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Fernelmont",
     kicker: "Provincie Namen · landbouwdorpen ten oosten van Namen",
     rit: { afstand: "circa 95 km", tijd: "ruim een uur" },
@@ -30202,7 +30194,7 @@ const G: Gemeente[] = [
     slug: "la-bruyere",
     title: "Bouwdroger huren La Bruyère, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in La Bruyère? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in La Bruyère? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in La Bruyère",
     kicker: "Provincie Namen · het plateau boven Namen",
     rit: { afstand: "circa 88 km", tijd: "ongeveer een uur" },
@@ -30260,7 +30252,7 @@ const G: Gemeente[] = [
     slug: "sombreffe",
     title: "Bouwdroger huren Sombreffe, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sombreffe? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Sombreffe? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Sombreffe",
     kicker: "Provincie Namen · Ligny en het plateau bij Fleurus",
     rit: { afstand: "circa 85 km", tijd: "ongeveer een uur" },
@@ -30318,7 +30310,7 @@ const G: Gemeente[] = [
     slug: "jemeppe-sur-sambre",
     title: "Bouwdroger huren Jemeppe-sur-Sambre, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Jemeppe-sur-Sambre? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Jemeppe-sur-Sambre? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Jemeppe-sur-Sambre",
     kicker: "Provincie Namen · de vallei van de Samber",
     rit: { afstand: "circa 95 km", tijd: "ruim een uur" },
@@ -30376,7 +30368,7 @@ const G: Gemeente[] = [
     slug: "sambreville",
     title: "Bouwdroger huren Sambreville, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sambreville? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Sambreville? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Sambreville",
     kicker: "Provincie Namen · Auvelais, Tamines en de Basse-Sambre",
     rit: { afstand: "circa 100 km", tijd: "ruim een uur" },
@@ -30433,7 +30425,7 @@ const G: Gemeente[] = [
     slug: "andenne",
     title: "Bouwdroger huren Andenne, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Andenne? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Andenne? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Andenne",
     kicker: "Namen · de Maasstad tussen Namen en Hoei",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -30491,7 +30483,7 @@ const G: Gemeente[] = [
     slug: "ohey",
     title: "Bouwdroger huren Ohey, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ohey? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Ohey? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Ohey",
     kicker: "Namen · landelijk Condroz boven de Maas",
     rit: { afstand: "circa 115 km", tijd: "bijna anderhalf uur" },
@@ -30549,7 +30541,7 @@ const G: Gemeente[] = [
     slug: "gesves",
     title: "Bouwdroger huren Gesves, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Gesves? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Gesves? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Gesves",
     kicker: "Namen · dorpen in de dalen van de Condroz",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -30607,7 +30599,7 @@ const G: Gemeente[] = [
     slug: "assesse",
     title: "Bouwdroger huren Assesse, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Assesse? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Assesse? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Assesse",
     kicker: "Namen · aan de E411 in de Condroz",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -30665,7 +30657,7 @@ const G: Gemeente[] = [
     slug: "profondeville",
     title: "Bouwdroger huren Profondeville, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Profondeville? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Profondeville? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Profondeville",
     kicker: "Namen · de Maasbocht onder de rotsen",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -30723,7 +30715,7 @@ const G: Gemeente[] = [
     slug: "floreffe",
     title: "Bouwdroger huren Floreffe, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Floreffe? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Floreffe? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Floreffe",
     kicker: "Namen · de abdij boven de Samber",
     rit: { afstand: "circa 100 km", tijd: "iets meer dan een uur" },
@@ -30781,7 +30773,7 @@ const G: Gemeente[] = [
     slug: "fosses-la-ville",
     title: "Bouwdroger huren Fosses-la-Ville, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Fosses-la-Ville? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Fosses-la-Ville? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Fosses-la-Ville",
     kicker: "Namen · de Chinels-stad tussen Samber en Maas",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -30839,7 +30831,7 @@ const G: Gemeente[] = [
     slug: "mettet",
     title: "Bouwdroger huren Mettet, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Mettet? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Mettet? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Mettet",
     kicker: "Namen · het circuit op het plateau",
     rit: { afstand: "circa 120 km", tijd: "bijna anderhalf uur" },
@@ -30896,7 +30888,7 @@ const G: Gemeente[] = [
     slug: "dinant",
     title: "Bouwdroger huren Dinant, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Dinant? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Dinant? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Dinant",
     kicker: "Namen · de stad tussen Maas en rots",
     rit: { afstand: "circa 115 km", tijd: "bijna anderhalf uur" },
@@ -30954,7 +30946,7 @@ const G: Gemeente[] = [
     slug: "yvoir",
     title: "Bouwdroger huren Yvoir, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Yvoir? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Yvoir? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Yvoir",
     kicker: "Namen · waar de Bocq in de Maas loopt",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -31012,7 +31004,7 @@ const G: Gemeente[] = [
     slug: "anhee",
     title: "Bouwdroger huren Anhée, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Anhée? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Anhée? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Anhée",
     kicker: "Namen · de vallei van de Molignée",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -31070,7 +31062,7 @@ const G: Gemeente[] = [
     slug: "hastiere",
     title: "Bouwdroger huren Hastière, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hastière? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Hastière? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Hastière",
     kicker: "Namen · aan de Maas, tegen de Franse grens",
     rit: { afstand: "circa 125 km", tijd: "ongeveer anderhalf uur" },
@@ -31128,7 +31120,7 @@ const G: Gemeente[] = [
     slug: "onhaye",
     title: "Bouwdroger huren Onhaye, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Onhaye? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Onhaye? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Onhaye",
     kicker: "Namen · dorpen op het plateau boven de Maas",
     rit: { afstand: "circa 120 km", tijd: "bijna anderhalf uur" },
@@ -31186,7 +31178,7 @@ const G: Gemeente[] = [
     slug: "houyet",
     title: "Bouwdroger huren Houyet, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Houyet? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Houyet? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Houyet",
     kicker: "Namen · aan de Lesse, tussen Famenne en Condroz",
     rit: { afstand: "circa 130 km", tijd: "ongeveer anderhalf uur" },
@@ -31244,7 +31236,7 @@ const G: Gemeente[] = [
     slug: "beauraing",
     title: "Bouwdroger huren Beauraing, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Beauraing? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Beauraing? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Beauraing",
     kicker: "Namen · bedevaartsoord in de Famenne",
     rit: { afstand: "circa 135 km", tijd: "ruim anderhalf uur" },
@@ -31301,7 +31293,7 @@ const G: Gemeente[] = [
     slug: "ciney",
     title: "Bouwdroger huren Ciney, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ciney? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Ciney? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Ciney",
     kicker: "Provincie Namen · de hoofdplaats van de Condroz",
     rit: { afstand: "circa 130 km", tijd: "ongeveer anderhalf uur" },
@@ -31359,7 +31351,7 @@ const G: Gemeente[] = [
     slug: "hamois",
     title: "Bouwdroger huren Hamois, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hamois? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Hamois? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Hamois",
     kicker: "Provincie Namen · dorpen op het Condrozisch plateau",
     rit: { afstand: "circa 125 km", tijd: "bijna anderhalf uur" },
@@ -31417,7 +31409,7 @@ const G: Gemeente[] = [
     slug: "havelange",
     title: "Bouwdroger huren Havelange, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Havelange? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Havelange? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Havelange",
     kicker: "Provincie Namen · de oostelijke Condroz",
     rit: { afstand: "circa 135 km", tijd: "ongeveer anderhalf uur" },
@@ -31475,7 +31467,7 @@ const G: Gemeente[] = [
     slug: "somme-leuze",
     title: "Bouwdroger huren Somme-Leuze, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Somme-Leuze? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Somme-Leuze? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Somme-Leuze",
     kicker: "Provincie Namen · tussen Condroz en Famenne",
     rit: { afstand: "circa 145 km", tijd: "ruim anderhalf uur" },
@@ -31533,7 +31525,7 @@ const G: Gemeente[] = [
     slug: "rochefort",
     title: "Bouwdroger huren Rochefort, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Rochefort? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Rochefort? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Rochefort",
     kicker: "Provincie Namen · Famenne, Lesse en Lomme",
     rit: { afstand: "circa 155 km", tijd: "ruim anderhalf uur" },
@@ -31591,7 +31583,7 @@ const G: Gemeente[] = [
     slug: "gedinne",
     title: "Bouwdroger huren Gedinne, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Gedinne? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Gedinne? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Gedinne",
     kicker: "Provincie Namen · de hoge Ardennen tegen Frankrijk",
     rit: { afstand: "circa 185 km", tijd: "ongeveer twee uur" },
@@ -31649,7 +31641,7 @@ const G: Gemeente[] = [
     slug: "bievre",
     title: "Bouwdroger huren Bièvre, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bièvre? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Bièvre? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Bièvre",
     kicker: "Provincie Namen · bosdorpen op het Ardens plateau",
     rit: { afstand: "circa 185 km", tijd: "ongeveer twee uur" },
@@ -31707,7 +31699,7 @@ const G: Gemeente[] = [
     slug: "vresse-sur-semois",
     title: "Bouwdroger huren Vresse-sur-Semois, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Vresse-sur-Semois? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Vresse-sur-Semois? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Vresse-sur-Semois",
     kicker: "Provincie Namen · de vallei van de Semois",
     rit: { afstand: "circa 205 km", tijd: "ruim twee uur" },
@@ -31764,7 +31756,7 @@ const G: Gemeente[] = [
     slug: "philippeville",
     title: "Bouwdroger huren Philippeville, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Philippeville? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Philippeville? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Philippeville",
     kicker: "Provincie Namen · de vestingstad in de Fagne",
     rit: { afstand: "circa 125 km", tijd: "ongeveer anderhalf uur" },
@@ -31821,7 +31813,7 @@ const G: Gemeente[] = [
     slug: "walcourt",
     title: "Bouwdroger huren Walcourt, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Walcourt? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Walcourt? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Walcourt",
     kicker: "Provincie Namen · de basiliek boven de Eau d'Heure",
     rit: { afstand: "circa 115 km", tijd: "bijna anderhalf uur" },
@@ -31878,7 +31870,7 @@ const G: Gemeente[] = [
     slug: "florennes",
     title: "Bouwdroger huren Florennes, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Florennes? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Florennes? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Florennes",
     kicker: "Provincie Namen · het plateau tussen Samber en Maas",
     rit: { afstand: "circa 125 km", tijd: "bijna anderhalf uur" },
@@ -31935,7 +31927,7 @@ const G: Gemeente[] = [
     slug: "cerfontaine",
     title: "Bouwdroger huren Cerfontaine, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Cerfontaine? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Cerfontaine? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Cerfontaine",
     kicker: "Provincie Namen · aan de meren van de Eau d'Heure",
     rit: { afstand: "circa 130 km", tijd: "ongeveer anderhalf uur" },
@@ -31992,7 +31984,7 @@ const G: Gemeente[] = [
     slug: "couvin",
     title: "Bouwdroger huren Couvin, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Couvin? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Couvin? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Couvin",
     kicker: "Provincie Namen · aan de Eau Noire",
     rit: { afstand: "circa 145 km", tijd: "ruim anderhalf uur" },
@@ -32049,7 +32041,7 @@ const G: Gemeente[] = [
     slug: "viroinval",
     title: "Bouwdroger huren Viroinval, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Viroinval? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Viroinval? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Viroinval",
     kicker: "Provincie Namen · de vallei van de Viroin",
     rit: { afstand: "circa 150 km", tijd: "bijna twee uur" },
@@ -32106,7 +32098,7 @@ const G: Gemeente[] = [
     slug: "doische",
     title: "Bouwdroger huren Doische, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Doische? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Doische? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Doische",
     kicker: "Provincie Namen · tegen de Franse grens",
     rit: { afstand: "circa 150 km", tijd: "bijna twee uur" },
@@ -32163,7 +32155,7 @@ const G: Gemeente[] = [
     slug: "marche-en-famenne",
     title: "Bouwdroger huren Marche-en-Famenne, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Marche-en-Famenne? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Marche-en-Famenne? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Marche-en-Famenne",
     kicker: "Provincie Luxemburg · de hoofdplaats van de Famenne",
     rit: { afstand: "circa 150 km", tijd: "bijna twee uur" },
@@ -32221,7 +32213,7 @@ const G: Gemeente[] = [
     slug: "durbuy",
     title: "Bouwdroger huren Durbuy, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Durbuy? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Durbuy? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Durbuy",
     kicker: "Provincie Luxemburg · het stadje aan de Ourthe",
     rit: { afstand: "circa 155 km", tijd: "bijna twee uur" },
@@ -32279,7 +32271,7 @@ const G: Gemeente[] = [
     slug: "hotton",
     title: "Bouwdroger huren Hotton, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hotton? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Hotton? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Hotton",
     kicker: "Provincie Luxemburg · Ourthedal en grotten",
     rit: { afstand: "circa 160 km", tijd: "bijna twee uur" },
@@ -32337,7 +32329,7 @@ const G: Gemeente[] = [
     slug: "la-roche-en-ardenne",
     title: "Bouwdroger huren La Roche-en-Ardenne, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in La Roche-en-Ardenne? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in La Roche-en-Ardenne? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in La Roche-en-Ardenne",
     kicker: "Provincie Luxemburg · het stadje in de Ourthebocht",
     rit: { afstand: "circa 175 km", tijd: "ongeveer twee uur" },
@@ -32395,7 +32387,7 @@ const G: Gemeente[] = [
     slug: "manhay",
     title: "Bouwdroger huren Manhay, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Manhay? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Manhay? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Manhay",
     kicker: "Provincie Luxemburg · het hoogland aan de E25",
     rit: { afstand: "circa 170 km", tijd: "bijna twee uur" },
@@ -32453,7 +32445,7 @@ const G: Gemeente[] = [
     slug: "nassogne",
     title: "Bouwdroger huren Nassogne, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Nassogne? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Nassogne? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Nassogne",
     kicker: "Provincie Luxemburg · waar de Famenne de Ardennen raakt",
     rit: { afstand: "circa 160 km", tijd: "bijna twee uur" },
@@ -32511,7 +32503,7 @@ const G: Gemeente[] = [
     slug: "rendeux",
     title: "Bouwdroger huren Rendeux, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Rendeux? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Rendeux? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Rendeux",
     kicker: "Provincie Luxemburg · het smalle Ourthedal",
     rit: { afstand: "circa 165 km", tijd: "bijna twee uur" },
@@ -32569,7 +32561,7 @@ const G: Gemeente[] = [
     slug: "tenneville",
     title: "Bouwdroger huren Tenneville, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Tenneville? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Tenneville? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Tenneville",
     kicker: "Provincie Luxemburg · het plateau aan de N4",
     rit: { afstand: "circa 175 km", tijd: "ongeveer twee uur" },
@@ -32627,7 +32619,7 @@ const G: Gemeente[] = [
     slug: "erezee",
     title: "Bouwdroger huren Érezée, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Érezée? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Érezée? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Érezée",
     kicker: "Provincie Luxemburg · het dal van de Aisne",
     rit: { afstand: "circa 165 km", tijd: "bijna twee uur" },
@@ -32684,7 +32676,7 @@ const G: Gemeente[] = [
     slug: "bastenaken",
     title: "Bouwdroger huren Bastenaken, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bastenaken? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Bastenaken? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Bastenaken",
     kicker: "Provincie Luxemburg · stad op het Ardense plateau",
     rit: { afstand: "circa 210 km", tijd: "ruim twee uur" },
@@ -32746,7 +32738,7 @@ const G: Gemeente[] = [
     slug: "fauvillers",
     title: "Bouwdroger huren Fauvillers, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Fauvillers? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Fauvillers? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Fauvillers",
     kicker: "Provincie Luxemburg · de Sûre bij de grens",
     rit: { afstand: "circa 240 km", tijd: "ongeveer tweeënhalf uur" },
@@ -32804,7 +32796,7 @@ const G: Gemeente[] = [
     slug: "gouvy",
     title: "Bouwdroger huren Gouvy, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Gouvy? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Gouvy? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Gouvy",
     kicker: "Provincie Luxemburg · de oostrand van de Ardennen",
     rit: { afstand: "circa 210 km", tijd: "ruim twee uur" },
@@ -32862,7 +32854,7 @@ const G: Gemeente[] = [
     slug: "houffalize",
     title: "Bouwdroger huren Houffalize, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Houffalize? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Houffalize? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Houffalize",
     kicker: "Provincie Luxemburg · het stadje in het Ourthedal",
     rit: { afstand: "circa 195 km", tijd: "ongeveer twee uur" },
@@ -32920,7 +32912,7 @@ const G: Gemeente[] = [
     slug: "sainte-ode",
     title: "Bouwdroger huren Sainte-Ode, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sainte-Ode? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Sainte-Ode? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Sainte-Ode",
     kicker: "Provincie Luxemburg · dorpen langs de Westelijke Ourthe",
     rit: { afstand: "circa 200 km", tijd: "ongeveer twee uur" },
@@ -32978,7 +32970,7 @@ const G: Gemeente[] = [
     slug: "vaux-sur-sure",
     title: "Bouwdroger huren Vaux-sur-Sûre, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Vaux-sur-Sûre? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Vaux-sur-Sûre? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Vaux-sur-Sûre",
     kicker: "Provincie Luxemburg · bij de bron van de Sûre",
     rit: { afstand: "circa 225 km", tijd: "ruim twee uur" },
@@ -33036,7 +33028,7 @@ const G: Gemeente[] = [
     slug: "vielsalm",
     title: "Bouwdroger huren Vielsalm, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Vielsalm? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Vielsalm? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Vielsalm",
     kicker: "Provincie Luxemburg · het Salmdal en de coticule",
     rit: { afstand: "circa 190 km", tijd: "ongeveer twee uur" },
@@ -33093,7 +33085,7 @@ const G: Gemeente[] = [
     slug: "libramont-chevigny",
     title: "Bouwdroger huren Libramont-Chevigny, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Libramont-Chevigny? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Libramont-Chevigny? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Libramont-Chevigny",
     kicker: "Provincie Luxemburg · het plateau aan de E411",
     rit: { afstand: "circa 195 km", tijd: "ongeveer twee uur" },
@@ -33150,7 +33142,7 @@ const G: Gemeente[] = [
     slug: "neufchateau",
     title: "Bouwdroger huren Neufchâteau, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Neufchâteau? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Neufchâteau? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Neufchâteau",
     kicker: "Provincie Luxemburg · arrondissementshoofdplaats op de hoogte",
     rit: { afstand: "circa 205 km", tijd: "ruim twee uur" },
@@ -33207,7 +33199,7 @@ const G: Gemeente[] = [
     slug: "saint-hubert",
     title: "Bouwdroger huren Saint-Hubert, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Saint-Hubert? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Saint-Hubert? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Saint-Hubert",
     kicker: "Provincie Luxemburg · de basiliek in het woud",
     rit: { afstand: "circa 185 km", tijd: "ongeveer twee uur" },
@@ -33264,7 +33256,7 @@ const G: Gemeente[] = [
     slug: "libin",
     title: "Bouwdroger huren Libin, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Libin? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Libin? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Libin",
     kicker: "Provincie Luxemburg · Redu en Transinne",
     rit: { afstand: "circa 180 km", tijd: "ongeveer twee uur" },
@@ -33321,7 +33313,7 @@ const G: Gemeente[] = [
     slug: "tellin",
     title: "Bouwdroger huren Tellin, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Tellin? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Tellin? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Tellin",
     kicker: "Provincie Luxemburg · op de rand van Famenne en Ardennen",
     rit: { afstand: "circa 170 km", tijd: "bijna twee uur" },
@@ -33378,7 +33370,7 @@ const G: Gemeente[] = [
     slug: "wellin",
     title: "Bouwdroger huren Wellin, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Wellin? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Wellin? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Wellin",
     kicker: "Provincie Luxemburg · dorpen van natuursteen op de Calestienne",
     rit: { afstand: "circa 165 km", tijd: "ruim anderhalf uur" },
@@ -33435,7 +33427,7 @@ const G: Gemeente[] = [
     slug: "bouillon",
     title: "Bouwdroger huren Bouillon, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bouillon? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Bouillon? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Bouillon",
     kicker: "Provincie Luxemburg · de Semoislus onder de burcht",
     rit: { afstand: "circa 205 km", tijd: "ruim twee uur" },
@@ -33493,7 +33485,7 @@ const G: Gemeente[] = [
     slug: "bertrix",
     title: "Bouwdroger huren Bertrix, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bertrix? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Bertrix? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Bertrix",
     kicker: "Provincie Luxemburg · de leisteengemeente op het plateau",
     rit: { afstand: "circa 195 km", tijd: "ongeveer twee uur" },
@@ -33551,7 +33543,7 @@ const G: Gemeente[] = [
     slug: "paliseul",
     title: "Bouwdroger huren Paliseul, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Paliseul? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Paliseul? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Paliseul",
     kicker: "Provincie Luxemburg · dorpen op het plateau tussen bos en weide",
     rit: { afstand: "circa 190 km", tijd: "ongeveer twee uur" },
@@ -33609,7 +33601,7 @@ const G: Gemeente[] = [
     slug: "herbeumont",
     title: "Bouwdroger huren Herbeumont, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Herbeumont? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Herbeumont? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Herbeumont",
     kicker: "Provincie Luxemburg · de kasteelruïne boven de Semois",
     rit: { afstand: "circa 205 km", tijd: "ruim twee uur" },
@@ -33667,7 +33659,7 @@ const G: Gemeente[] = [
     slug: "daverdisse",
     title: "Bouwdroger huren Daverdisse, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Daverdisse? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Daverdisse? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Daverdisse",
     kicker: "Provincie Luxemburg · het dorp aan de Lesse",
     rit: { afstand: "circa 175 km", tijd: "bijna twee uur" },
@@ -33725,7 +33717,7 @@ const G: Gemeente[] = [
     slug: "leglise",
     title: "Bouwdroger huren Léglise, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Léglise? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Léglise? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Léglise",
     kicker: "Provincie Luxemburg · aan de rand van het Anlierwoud",
     rit: { afstand: "circa 215 km", tijd: "ruim twee uur" },
@@ -33782,7 +33774,7 @@ const G: Gemeente[] = [
     slug: "aarlen",
     title: "Bouwdroger huren Aarlen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Aarlen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Aarlen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Aarlen",
     kicker: "Provincie Luxemburg · de hoofdstad op de heuvel",
     rit: { afstand: "circa 225 km", tijd: "ruim twee uur" },
@@ -33840,7 +33832,7 @@ const G: Gemeente[] = [
     slug: "attert",
     title: "Bouwdroger huren Attert, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Attert? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Attert? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Attert",
     kicker: "Provincie Luxemburg · de vallei van de Attert",
     rit: { afstand: "circa 230 km", tijd: "ruim twee uur" },
@@ -33898,7 +33890,7 @@ const G: Gemeente[] = [
     slug: "aubange",
     title: "Bouwdroger huren Aubange, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Aubange? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Aubange? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Aubange",
     kicker: "Provincie Luxemburg · aan het drielandenpunt",
     rit: { afstand: "circa 245 km", tijd: "ongeveer tweeënhalf uur" },
@@ -33956,7 +33948,7 @@ const G: Gemeente[] = [
     slug: "martelange",
     title: "Bouwdroger huren Martelange, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Martelange? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Martelange? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Martelange",
     kicker: "Provincie Luxemburg · aan de Sûre en de N4",
     rit: { afstand: "circa 210 km", tijd: "ruim twee uur" },
@@ -34014,7 +34006,7 @@ const G: Gemeente[] = [
     slug: "messancy",
     title: "Bouwdroger huren Messancy, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Messancy? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Messancy? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Messancy",
     kicker: "Provincie Luxemburg · ten zuiden van Aarlen",
     rit: { afstand: "circa 235 km", tijd: "ruim twee uur" },
@@ -34072,7 +34064,7 @@ const G: Gemeente[] = [
     slug: "habay",
     title: "Bouwdroger huren Habay, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Habay? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Habay? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Habay",
     kicker: "Provincie Luxemburg · aan het woud van Anlier",
     rit: { afstand: "circa 215 km", tijd: "ruim twee uur" },
@@ -34130,7 +34122,7 @@ const G: Gemeente[] = [
     slug: "etalle",
     title: "Bouwdroger huren Étalle, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Étalle? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Étalle? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Étalle",
     kicker: "Provincie Luxemburg · aan de bovenloop van de Semois",
     rit: { afstand: "circa 225 km", tijd: "ruim twee uur" },
@@ -34187,7 +34179,7 @@ const G: Gemeente[] = [
     slug: "virton",
     title: "Bouwdroger huren Virton, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Virton? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Virton? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Virton",
     kicker: "Provincie Luxemburg · hoofdplaats van de Gaume",
     rit: { afstand: "circa 245 km", tijd: "ongeveer tweeënhalf uur" },
@@ -34216,7 +34208,7 @@ const G: Gemeente[] = [
     afhalen: {
       kop: "Afhalen in Aartselaar: vanuit Virton zelden zinvol",
       alinea:
-        "Een los toestel afhalen kan, maar vanuit Virton bent u **ongeveer vijf uur onderweg**, heen en terug. Bij het terugbrengen rijdt u die rit opnieuw. Een bouwdroger moet bovendien rechtop vervoerd worden. Bij een droogpakket zijn **levering, plaatsing en ophaling inbegrepen**.",
+        "Een los toestel afhalen kan, maar vanuit Virton bent u **ongeveer vijf uur onderweg**, heen en terug. Bij het terugbrengen rijdt u die rit opnieuw. Een bouwdroger moet bovendien rechtop vervoerd worden. Bij een droogpakket **regelen wij het vervoer en de installatie**.",
     },
     buren: ["meix-devant-virton", "rouvroy", "musson", "saint-leger"],
     faq: [
@@ -34244,7 +34236,7 @@ const G: Gemeente[] = [
     slug: "chiny",
     title: "Bouwdroger huren Chiny, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Chiny? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Chiny? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Chiny",
     kicker: "Provincie Luxemburg · in een lus van de Semois",
     rit: { afstand: "circa 215 km", tijd: "ruim twee uur" },
@@ -34273,7 +34265,7 @@ const G: Gemeente[] = [
     afhalen: {
       kop: "Afhalen vanuit Chiny kost u een volle dag",
       alinea:
-        "Naar ons afhaalpunt in Aartselaar en terug is **ruim vier uur rijden**, en bij het terugbrengen nog eens. Voor een vakantiehuis dat u op afstand laat renoveren, is dat zelden haalbaar. Bij een droogpakket zijn **levering, plaatsing en ophaling inbegrepen**.",
+        "Naar ons afhaalpunt in Aartselaar en terug is **ruim vier uur rijden**, en bij het terugbrengen nog eens. Voor een vakantiehuis dat u op afstand laat renoveren, is dat zelden haalbaar. Bij een droogpakket **regelen wij het vervoer en de installatie**.",
     },
     buren: ["florenville", "tintigny", "herbeumont", "neufchateau", "leglise"],
     faq: [
@@ -34301,7 +34293,7 @@ const G: Gemeente[] = [
     slug: "florenville",
     title: "Bouwdroger huren Florenville, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Florenville? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Florenville? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Florenville",
     kicker: "Provincie Luxemburg · boven de Semois, bij Orval",
     rit: { afstand: "circa 220 km", tijd: "ruim twee uur" },
@@ -34330,7 +34322,7 @@ const G: Gemeente[] = [
     afhalen: {
       kop: "Afhalen in Aartselaar: van de Semois naar de A12",
       alinea:
-        "Een los toestel afhalen betekent **ruim vier uur rijden heen en terug**, en bij het terugbrengen nog eens. Vanuit Florenville loont dat zelden. Kiest u een droogpakket, dan zijn **levering, plaatsing en ophaling inbegrepen**.",
+        "Een los toestel afhalen betekent **ruim vier uur rijden heen en terug**, en bij het terugbrengen nog eens. Vanuit Florenville loont dat zelden. Kiest u een droogpakket, dan **regelen wij het vervoer en de installatie**.",
     },
     buren: ["chiny", "herbeumont", "bouillon", "meix-devant-virton"],
     faq: [
@@ -34348,7 +34340,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Hoe ver is Florenville van jullie magazijn?",
-        a: "Ongeveer 220 km, of ruim twee uur rijden buiten de spits. Het is een van onze verste ritten. Bij een droogpakket zijn levering en ophaling inbegrepen, en u kiest zelf de leverdatum.",
+        a: "Ongeveer 220 km, of ruim twee uur rijden buiten de spits. Het is een van onze verste ritten. Bij een droogpakket spreken we de transportprijs en leverdatum vooraf met u af.",
       },
     ],
     realisaties: [],
@@ -34358,7 +34350,7 @@ const G: Gemeente[] = [
     slug: "meix-devant-virton",
     title: "Bouwdroger huren Meix-devant-Virton, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Meix-devant-Virton? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Meix-devant-Virton? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Meix-devant-Virton",
     kicker: "Provincie Luxemburg · landelijke Gaume tegen Frankrijk",
     rit: { afstand: "circa 250 km", tijd: "bijna drie uur" },
@@ -34387,7 +34379,7 @@ const G: Gemeente[] = [
     afhalen: {
       kop: "Zelf afhalen? Vanuit de Gaume een lange dag",
       alinea:
-        "Naar Aartselaar en terug is **bijna zes uur rijden**, en bij het terugbrengen nog eens. Voor een grote droger heeft u bovendien een bestelwagen nodig. Bij een droogpakket zijn **levering, plaatsing en ophaling inbegrepen**, en staan de toestellen meteen op de juiste plek.",
+        "Naar Aartselaar en terug is **bijna zes uur rijden**, en bij het terugbrengen nog eens. Voor een grote droger heeft u bovendien een bestelwagen nodig. Bij een droogpakket **regelen wij het vervoer en de installatie**, en staan de toestellen meteen op de juiste plek.",
     },
     buren: ["virton", "florenville", "chiny"],
     faq: [
@@ -34415,7 +34407,7 @@ const G: Gemeente[] = [
     slug: "musson",
     title: "Bouwdroger huren Musson, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Musson? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Musson? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Musson",
     kicker: "Provincie Luxemburg · zuidelijke Gaume aan de grens",
     rit: { afstand: "circa 250 km", tijd: "bijna drie uur" },
@@ -34444,7 +34436,7 @@ const G: Gemeente[] = [
     afhalen: {
       kop: "Afhalen vanuit Musson: bijna zes uur rijden",
       alinea:
-        "Heen en terug naar ons afhaalpunt in Aartselaar kost u **een volle werkdag**, en bij het terugbrengen nog eens. Dat weegt zelden op tegen een droogpakket, waarin **levering, plaatsing en ophaling inbegrepen** zijn.",
+        "Heen en terug naar ons afhaalpunt in Aartselaar kost u **een volle werkdag**, en bij het terugbrengen nog eens. Dat weegt zelden op tegen een droogpakket, waarbij **wij het vervoer en de installatie regelen**.",
     },
     buren: ["virton", "saint-leger", "aubange"],
     faq: [
@@ -34472,7 +34464,7 @@ const G: Gemeente[] = [
     slug: "rouvroy",
     title: "Bouwdroger huren Rouvroy, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Rouvroy? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Rouvroy? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Rouvroy",
     kicker: "Provincie Luxemburg · het zuidelijkste dorp van België",
     rit: { afstand: "circa 255 km", tijd: "bijna drie uur" },
@@ -34501,7 +34493,7 @@ const G: Gemeente[] = [
     afhalen: {
       kop: "Afhalen in Aartselaar: vanuit Torgny niet aan te raden",
       alinea:
-        "Een los toestel afhalen betekent **bijna zes uur rijden** heen en terug, en dat twee keer. Een bouwdroger moet bovendien rechtop mee. Bij een droogpakket zijn **levering, plaatsing en ophaling inbegrepen**.",
+        "Een los toestel afhalen betekent **bijna zes uur rijden** heen en terug, en dat twee keer. Een bouwdroger moet bovendien rechtop mee. Bij een droogpakket **regelen wij het vervoer en de installatie**.",
     },
     buren: ["virton", "meix-devant-virton"],
     faq: [
@@ -34529,7 +34521,7 @@ const G: Gemeente[] = [
     slug: "saint-leger",
     title: "Bouwdroger huren Saint-Léger, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Saint-Léger? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Saint-Léger? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Saint-Léger",
     kicker: "Provincie Luxemburg · tussen Virton en Aarlen",
     rit: { afstand: "circa 240 km", tijd: "ongeveer tweeënhalf uur" },
@@ -34558,7 +34550,7 @@ const G: Gemeente[] = [
     afhalen: {
       kop: "Afhalen in Aartselaar: vijf uur heen en terug",
       alinea:
-        "Een los toestel afhalen vanuit Saint-Léger betekent **ongeveer vijf uur in de wagen**, en dat opnieuw bij het terugbrengen. Voor meerdere toestellen heeft u bovendien een bestelwagen nodig. Bij een droogpakket zijn **levering, plaatsing en ophaling inbegrepen**.",
+        "Een los toestel afhalen vanuit Saint-Léger betekent **ongeveer vijf uur in de wagen**, en dat opnieuw bij het terugbrengen. Voor meerdere toestellen heeft u bovendien een bestelwagen nodig. Bij een droogpakket **regelen wij het vervoer en de installatie**.",
     },
     buren: ["virton", "musson", "etalle", "aarlen"],
     faq: [
@@ -34586,7 +34578,7 @@ const G: Gemeente[] = [
     slug: "tintigny",
     title: "Bouwdroger huren Tintigny, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Tintigny? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Tintigny? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Tintigny",
     kicker: "Provincie Luxemburg · in de bovenloop van de Semois",
     rit: { afstand: "circa 225 km", tijd: "ruim twee uur" },
@@ -34615,7 +34607,7 @@ const G: Gemeente[] = [
     afhalen: {
       kop: "Afhalen vanuit Tintigny: reken op een hele dag",
       alinea:
-        "Naar Aartselaar en terug bent u **ruim vier uur onderweg**, en bij het terugbrengen nog eens. Voor een bouwkachel of meerdere drogers heeft u bovendien een bestelwagen nodig. Bij een droogpakket zijn **levering, plaatsing en ophaling inbegrepen**.",
+        "Naar Aartselaar en terug bent u **ruim vier uur onderweg**, en bij het terugbrengen nog eens. Voor een bouwkachel of meerdere drogers heeft u bovendien een bestelwagen nodig. Bij een droogpakket **regelen wij het vervoer en de installatie**.",
     },
     buren: ["chiny", "leglise", "habay", "etalle"],
     faq: [
@@ -34633,7 +34625,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Is Tintigny niet te ver voor een bouwdrogerverhuur uit Aartselaar?",
-        a: "Het is ver, ongeveer 225 km en ruim twee uur rijden, maar Tintigny ligt in onze leverzone. Bij een droogpakket zijn levering en ophaling inbegrepen. We spreken het uur vooraf af, zodat de technieker niet voor een gesloten deur staat.",
+        a: "Het is ver, ongeveer 225 km en ruim twee uur rijden, maar Tintigny ligt in onze leverzone. De prijs voor het vervoer hangt af van uw postcode. We spreken het uur vooraf af, zodat de technieker niet voor een gesloten deur staat.",
       },
     ],
     realisaties: [],
@@ -34643,7 +34635,7 @@ const G: Gemeente[] = [
     slug: "hannuit",
     title: "Bouwdroger huren Hannuit, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hannuit? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Hannuit? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Hannuit",
     kicker: "Provincie Luik · het marktstadje van Waals Haspengouw",
     rit: { afstand: "circa 95 km", tijd: "ongeveer een uur" },
@@ -34672,7 +34664,7 @@ const G: Gemeente[] = [
     afhalen: {
       kop: "Zelf afhalen: twee uur rijden voor één toestel",
       alinea:
-        "Ons afhaalpunt in Aartselaar ligt **ongeveer een uur** van Hannuit, dus heen en terug bent u een halve voormiddag kwijt. Voor een hoeve of een volledige woning laat u beter leveren: **levering en plaatsing zitten in de pakketprijs**, en u hoeft geen zware toestellen te tillen.",
+        "Ons afhaalpunt in Aartselaar ligt **ongeveer een uur** van Hannuit, dus heen en terug bent u een halve voormiddag kwijt. Voor een hoeve of een volledige woning laat u beter leveren: **de technieker zet de toestellen voor u klaar**, en u hoeft geen zware toestellen te tillen.",
     },
     buren: ["lijsem", "wasseiges", "braives", "geer"],
     faq: [
@@ -34701,7 +34693,7 @@ const G: Gemeente[] = [
     slug: "lijsem",
     title: "Bouwdroger huren Lijsem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lijsem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Lijsem? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Lijsem",
     kicker: "Provincie Luik · een dorp op de taalgrens",
     rit: { afstand: "circa 85 km", tijd: "ruim vijftig minuten" },
@@ -34759,7 +34751,7 @@ const G: Gemeente[] = [
     slug: "wasseiges",
     title: "Bouwdroger huren Wasseiges, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Wasseiges? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Wasseiges? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Wasseiges",
     kicker: "Provincie Luik · aan de Mehaigne, op de grens met Namen",
     rit: { afstand: "circa 100 km", tijd: "iets meer dan een uur" },
@@ -34817,7 +34809,7 @@ const G: Gemeente[] = [
     slug: "braives",
     title: "Bouwdroger huren Braives, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Braives? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Braives? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Braives",
     kicker: "Provincie Luik · de Mehaigne en de oude heerweg",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -34875,7 +34867,7 @@ const G: Gemeente[] = [
     slug: "burdinne",
     title: "Bouwdroger huren Burdinne, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Burdinne? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Burdinne? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Burdinne",
     kicker: "Provincie Luik · in de vallei van de Burdinale",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -34933,7 +34925,7 @@ const G: Gemeente[] = [
     slug: "geer",
     title: "Bouwdroger huren Geer, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Geer? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Geer? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Geer",
     kicker: "Provincie Luik · langs de jonge Jeker",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -34991,7 +34983,7 @@ const G: Gemeente[] = [
     slug: "berloz",
     title: "Bouwdroger huren Berloz, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Berloz? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Berloz? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Berloz",
     kicker: "Provincie Luik · tegen de Limburgse grens",
     rit: { afstand: "circa 100 km", tijd: "ongeveer een uur" },
@@ -35048,7 +35040,7 @@ const G: Gemeente[] = [
     slug: "borgworm",
     title: "Bouwdroger huren Borgworm, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Borgworm? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Borgworm? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Borgworm",
     kicker: "Luik · het centrum van Waals Haspengouw",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -35106,7 +35098,7 @@ const G: Gemeente[] = [
     slug: "oerle",
     title: "Bouwdroger huren Oerle, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Oerle? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Oerle? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Oerle",
     kicker: "Luik · aan de Jeker, tegen de taalgrens",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -35164,7 +35156,7 @@ const G: Gemeente[] = [
     slug: "crisnee",
     title: "Bouwdroger huren Crisnée, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Crisnée? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Crisnée? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Crisnée",
     kicker: "Luik · tussen het plateau en de Luikse rand",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -35222,7 +35214,7 @@ const G: Gemeente[] = [
     slug: "donceel",
     title: "Bouwdroger huren Donceel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Donceel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Donceel? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Donceel",
     kicker: "Luik · een landelijke gemeente bij Borgworm",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -35280,7 +35272,7 @@ const G: Gemeente[] = [
     slug: "faimes",
     title: "Bouwdroger huren Faimes, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Faimes? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Faimes? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Faimes",
     kicker: "Luik · vijf dorpen op het leemplateau",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -35338,7 +35330,7 @@ const G: Gemeente[] = [
     slug: "fexhe-le-haut-clocher",
     title: "Bouwdroger huren Fexhe-le-Haut-Clocher, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Fexhe-le-Haut-Clocher? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Fexhe-le-Haut-Clocher? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Fexhe-le-Haut-Clocher",
     kicker: "Luik · het dorp van de Vrede van Fexhe",
     rit: { afstand: "circa 115 km", tijd: "ruim een uur" },
@@ -35396,7 +35388,7 @@ const G: Gemeente[] = [
     slug: "remicourt",
     title: "Bouwdroger huren Remicourt, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Remicourt? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Remicourt? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Remicourt",
     kicker: "Luik · aan het spoor tussen Borgworm en Luik",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -35453,7 +35445,7 @@ const G: Gemeente[] = [
     slug: "luik-stad",
     title: "Bouwdroger huren Luik, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Luik? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Luik? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Luik",
     kicker: "Luik stad · waar Maas en Ourthe samenkomen",
     rit: { afstand: "circa 125 km", tijd: "ruim een uur" },
@@ -35515,7 +35507,7 @@ const G: Gemeente[] = [
     slug: "ans",
     title: "Bouwdroger huren Ans, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ans? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Ans? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Ans",
     kicker: "Provincie Luik · op het plateau boven de stad",
     rit: { afstand: "circa 115 km", tijd: "ruim een uur" },
@@ -35573,7 +35565,7 @@ const G: Gemeente[] = [
     slug: "awans",
     title: "Bouwdroger huren Awans, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Awans? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Awans? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Awans",
     kicker: "Provincie Luik · aan de rand van Haspengouw",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -35631,7 +35623,7 @@ const G: Gemeente[] = [
     slug: "grace-hollogne",
     title: "Bouwdroger huren Grâce-Hollogne, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Grâce-Hollogne? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Grâce-Hollogne? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Grâce-Hollogne",
     kicker: "Provincie Luik · de gemeente van de luchthaven",
     rit: { afstand: "circa 120 km", tijd: "ruim een uur" },
@@ -35689,7 +35681,7 @@ const G: Gemeente[] = [
     slug: "saint-nicolas",
     title: "Bouwdroger huren Saint-Nicolas, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Saint-Nicolas? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Saint-Nicolas? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Saint-Nicolas",
     kicker: "Provincie Luik · dicht bebouwd tegen de stad",
     rit: { afstand: "circa 120 km", tijd: "ruim een uur" },
@@ -35747,7 +35739,7 @@ const G: Gemeente[] = [
     slug: "flemalle",
     title: "Bouwdroger huren Flémalle, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Flémalle? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Flémalle? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Flémalle",
     kicker: "Provincie Luik · aan de Maas stroomopwaarts",
     rit: { afstand: "circa 130 km", tijd: "ruim een uur" },
@@ -35805,7 +35797,7 @@ const G: Gemeente[] = [
     slug: "seraing",
     title: "Bouwdroger huren Seraing, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Seraing? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Seraing? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Seraing",
     kicker: "Provincie Luik · de staalstad aan de Maas",
     rit: { afstand: "circa 130 km", tijd: "ruim een uur" },
@@ -35863,7 +35855,7 @@ const G: Gemeente[] = [
     slug: "juprelle",
     title: "Bouwdroger huren Juprelle, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Juprelle? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Juprelle? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Juprelle",
     kicker: "Provincie Luik · landelijk Haspengouw boven Luik",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -35920,7 +35912,7 @@ const G: Gemeente[] = [
     slug: "herstal",
     title: "Bouwdroger huren Herstal, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Herstal? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Herstal? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Herstal",
     kicker: "Luik · tussen de Maas en het Albertkanaal",
     rit: { afstand: "circa 115 km", tijd: "ruim een uur" },
@@ -35978,7 +35970,7 @@ const G: Gemeente[] = [
     slug: "oupeye",
     title: "Bouwdroger huren Oupeye, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Oupeye? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Oupeye? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Oupeye",
     kicker: "Luik · Basse-Meuse, van de Maas tot het plateau",
     rit: { afstand: "circa 115 km", tijd: "ruim een uur" },
@@ -36036,7 +36028,7 @@ const G: Gemeente[] = [
     slug: "wezet",
     title: "Bouwdroger huren Wezet, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Wezet? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Wezet? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Wezet",
     kicker: "Luik · Maasstad aan de Nederlandse grens",
     rit: { afstand: "circa 125 km", tijd: "bijna anderhalf uur" },
@@ -36094,7 +36086,7 @@ const G: Gemeente[] = [
     slug: "bitsingen",
     title: "Bouwdroger huren Bitsingen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bitsingen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Bitsingen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Bitsingen",
     kicker: "Luik · de Jekervallei aan de taalgrens",
     rit: { afstand: "circa 115 km", tijd: "ruim een uur" },
@@ -36152,7 +36144,7 @@ const G: Gemeente[] = [
     slug: "dalhem",
     title: "Bouwdroger huren Dalhem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Dalhem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Dalhem? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Dalhem",
     kicker: "Luik · het groene land langs de Berwijn",
     rit: { afstand: "circa 130 km", tijd: "bijna anderhalf uur" },
@@ -36210,7 +36202,7 @@ const G: Gemeente[] = [
     slug: "blegny",
     title: "Bouwdroger huren Blegny, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Blegny? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Blegny? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Blegny",
     kicker: "Luik · de gemeente van Blegny-Mine",
     rit: { afstand: "circa 130 km", tijd: "bijna anderhalf uur" },
@@ -36268,7 +36260,7 @@ const G: Gemeente[] = [
     slug: "beyne-heusay",
     title: "Bouwdroger huren Beyne-Heusay, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Beyne-Heusay? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Beyne-Heusay? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Beyne-Heusay",
     kicker: "Luik · aan de oostrand van de stad",
     rit: { afstand: "circa 125 km", tijd: "ruim een uur" },
@@ -36326,7 +36318,7 @@ const G: Gemeente[] = [
     slug: "fleron",
     title: "Bouwdroger huren Fléron, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Fléron? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Fléron? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Fléron",
     kicker: "Luik · op het plateau aan de E40",
     rit: { afstand: "circa 130 km", tijd: "bijna anderhalf uur" },
@@ -36384,7 +36376,7 @@ const G: Gemeente[] = [
     slug: "soumagne",
     title: "Bouwdroger huren Soumagne, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Soumagne? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Soumagne? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Soumagne",
     kicker: "Luik · de poort naar het Land van Herve",
     rit: { afstand: "circa 135 km", tijd: "ongeveer anderhalf uur" },
@@ -36441,7 +36433,7 @@ const G: Gemeente[] = [
     slug: "chaudfontaine",
     title: "Bouwdroger huren Chaudfontaine, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Chaudfontaine? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Chaudfontaine? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Chaudfontaine",
     kicker: "Luik · het kuuroord in het Vesdredal",
     rit: { afstand: "circa 135 km", tijd: "bijna anderhalf uur" },
@@ -36499,7 +36491,7 @@ const G: Gemeente[] = [
     slug: "trooz",
     title: "Bouwdroger huren Trooz, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Trooz? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Trooz? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Trooz",
     kicker: "Luik · dorpen aan de Vesdre",
     rit: { afstand: "circa 140 km", tijd: "ongeveer anderhalf uur" },
@@ -36557,7 +36549,7 @@ const G: Gemeente[] = [
     slug: "esneux",
     title: "Bouwdroger huren Esneux, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Esneux? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Esneux? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Esneux",
     kicker: "Luik · de meanders van de Ourthe",
     rit: { afstand: "circa 140 km", tijd: "ongeveer anderhalf uur" },
@@ -36619,7 +36611,7 @@ const G: Gemeente[] = [
     slug: "neupre",
     title: "Bouwdroger huren Neupré, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Neupré? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Neupré? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Neupré",
     kicker: "Luik · villawijken op de rand van de Condroz",
     rit: { afstand: "circa 140 km", tijd: "ongeveer anderhalf uur" },
@@ -36677,7 +36669,7 @@ const G: Gemeente[] = [
     slug: "sprimont",
     title: "Bouwdroger huren Sprimont, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sprimont? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Sprimont? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Sprimont",
     kicker: "Luik · de gemeente van de steengroeven",
     rit: { afstand: "circa 145 km", tijd: "ongeveer anderhalf uur" },
@@ -36735,7 +36727,7 @@ const G: Gemeente[] = [
     slug: "aywaille",
     title: "Bouwdroger huren Aywaille, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Aywaille? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Aywaille? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Aywaille",
     kicker: "Luik · aan de Amblève, poort van de Ardennen",
     rit: { afstand: "circa 155 km", tijd: "ruim anderhalf uur" },
@@ -36793,7 +36785,7 @@ const G: Gemeente[] = [
     slug: "comblain-au-pont",
     title: "Bouwdroger huren Comblain-au-Pont, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Comblain-au-Pont? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Comblain-au-Pont? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Comblain-au-Pont",
     kicker: "Luik · waar de Amblève in de Ourthe vloeit",
     rit: { afstand: "circa 150 km", tijd: "ruim anderhalf uur" },
@@ -36850,7 +36842,7 @@ const G: Gemeente[] = [
     slug: "hoei",
     title: "Bouwdroger huren Hoei, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hoei? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Hoei? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Hoei",
     kicker: "Provincie Luik · de stad van het fort aan de Maas",
     rit: { afstand: "circa 120 km", tijd: "ruim een uur" },
@@ -36879,7 +36871,7 @@ const G: Gemeente[] = [
     afhalen: {
       kop: "Afhalen in Aartselaar: ruim een uur enkele rit",
       alinea:
-        "Ons afhaalpunt ligt ruim een uur rijden van Hoei, en u maakt die rit twee keer: bij het afhalen en bij het terugbrengen. **Leveren zit in de prijs van een droogpakket**, en de technieker haalt de toestellen achteraf ook weer op.",
+        "Ons afhaalpunt ligt ruim een uur rijden van Hoei, en u maakt die rit twee keer: bij het afhalen en bij het terugbrengen. **U ziet de transportkosten bij de reservatie**, en de technieker haalt de toestellen achteraf ook weer op.",
     },
     buren: ["amay", "wanze", "villers-le-bouillet", "marchin"],
     faq: [
@@ -36912,7 +36904,7 @@ const G: Gemeente[] = [
     slug: "amay",
     title: "Bouwdroger huren Amay, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Amay? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Amay? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Amay",
     kicker: "Provincie Luik · Maasoevers en Haspengouwse rand",
     rit: { afstand: "circa 125 km", tijd: "ruim een uur" },
@@ -36970,7 +36962,7 @@ const G: Gemeente[] = [
     slug: "engis",
     title: "Bouwdroger huren Engis, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Engis? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Engis? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Engis",
     kicker: "Provincie Luik · een smalle strook langs de Maas",
     rit: { afstand: "circa 130 km", tijd: "ruim een uur" },
@@ -37028,7 +37020,7 @@ const G: Gemeente[] = [
     slug: "wanze",
     title: "Bouwdroger huren Wanze, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Wanze? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Wanze? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Wanze",
     kicker: "Provincie Luik · suikerfabriek en Mehaignevallei",
     rit: { afstand: "circa 120 km", tijd: "ruim een uur" },
@@ -37086,7 +37078,7 @@ const G: Gemeente[] = [
     slug: "villers-le-bouillet",
     title: "Bouwdroger huren Villers-le-Bouillet, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Villers-le-Bouillet? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Villers-le-Bouillet? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Villers-le-Bouillet",
     kicker: "Provincie Luik · op het plateau boven Hoei",
     rit: { afstand: "circa 115 km", tijd: "ruim een uur" },
@@ -37144,7 +37136,7 @@ const G: Gemeente[] = [
     slug: "verlaine",
     title: "Bouwdroger huren Verlaine, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Verlaine? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Verlaine? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Verlaine",
     kicker: "Provincie Luik · een landelijke gemeente in Haspengouw",
     rit: { afstand: "circa 115 km", tijd: "ruim een uur" },
@@ -37202,7 +37194,7 @@ const G: Gemeente[] = [
     slug: "heron",
     title: "Bouwdroger huren Héron, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Héron? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Héron? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Héron",
     kicker: "Provincie Luik · akkers boven de Maas, tussen Hannuit en Andenne",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -37260,7 +37252,7 @@ const G: Gemeente[] = [
     slug: "marchin",
     title: "Bouwdroger huren Marchin, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Marchin? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Marchin? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Marchin",
     kicker: "Provincie Luik · de Hoyouxvallei en de rand van de Condroz",
     rit: { afstand: "circa 130 km", tijd: "ongeveer anderhalf uur" },
@@ -37289,7 +37281,7 @@ const G: Gemeente[] = [
     afhalen: {
       kop: "Afhalen vanuit Marchin kost u bijna een halve dag",
       alinea:
-        "Aartselaar ligt ongeveer anderhalf uur rijden van Marchin. Heen en terug zit u **drie uur in de wagen** voor één toestel, en bij het terugbrengen nog eens. Leveren zit in de prijs van het droogpakket en bespaart u die ritten.",
+        "Aartselaar ligt ongeveer anderhalf uur rijden van Marchin. Heen en terug zit u **drie uur in de wagen** voor één toestel, en bij het terugbrengen nog eens. Levering op de werf bespaart u die ritten.",
     },
     buren: ["hoei", "modave"],
     faq: [
@@ -37318,7 +37310,7 @@ const G: Gemeente[] = [
     slug: "saint-georges-sur-meuse",
     title: "Bouwdroger huren Saint-Georges-sur-Meuse, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Saint-Georges-sur-Meuse? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Saint-Georges-sur-Meuse? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Saint-Georges-sur-Meuse",
     kicker: "Provincie Luik · op de rand van het plateau boven de Maas",
     rit: { afstand: "circa 120 km", tijd: "ruim een uur" },
@@ -37375,7 +37367,7 @@ const G: Gemeente[] = [
     slug: "modave",
     title: "Bouwdroger huren Modave, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Modave? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Modave? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Modave",
     kicker: "Provincie Luik · de Hoyouxvallei in de Condroz",
     rit: { afstand: "circa 145 km", tijd: "ruim anderhalf uur" },
@@ -37433,7 +37425,7 @@ const G: Gemeente[] = [
     slug: "clavier",
     title: "Bouwdroger huren Clavier, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Clavier? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Clavier? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Clavier",
     kicker: "Provincie Luik · zes dorpen in de Condroz",
     rit: { afstand: "circa 150 km", tijd: "ruim anderhalf uur" },
@@ -37491,7 +37483,7 @@ const G: Gemeente[] = [
     slug: "ouffet",
     title: "Bouwdroger huren Ouffet, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ouffet? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Ouffet? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Ouffet",
     kicker: "Provincie Luik · Condroz tussen Ourthe en Hoyoux",
     rit: { afstand: "circa 150 km", tijd: "ruim anderhalf uur" },
@@ -37549,7 +37541,7 @@ const G: Gemeente[] = [
     slug: "tinlot",
     title: "Bouwdroger huren Tinlot, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Tinlot? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Tinlot? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Tinlot",
     kicker: "Provincie Luik · open plateau in de Condroz",
     rit: { afstand: "circa 145 km", tijd: "ongeveer anderhalf uur" },
@@ -37607,7 +37599,7 @@ const G: Gemeente[] = [
     slug: "nandrin",
     title: "Bouwdroger huren Nandrin, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Nandrin? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Nandrin? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Nandrin",
     kicker: "Provincie Luik · de Condroz aan de rand van Luik",
     rit: { afstand: "circa 140 km", tijd: "ongeveer anderhalf uur" },
@@ -37665,7 +37657,7 @@ const G: Gemeente[] = [
     slug: "anthisnes",
     title: "Bouwdroger huren Anthisnes, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Anthisnes? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Anthisnes? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Anthisnes",
     kicker: "Provincie Luik · Condroz boven de Ourthe",
     rit: { afstand: "circa 145 km", tijd: "ruim anderhalf uur" },
@@ -37712,7 +37704,7 @@ const G: Gemeente[] = [
       },
       {
         q: "Hoeveel toestellen heb ik nodig voor een hoeve met drie woningen?",
-        a: "Reken op één droger per woning, met een kachel in de delen die nog geen verwarming hebben. Het juiste aantal hangt af van het volume en van de laagdikte van chape en pleister. In de Calculator ziet u vooraf de pakketprijs, met levering en twee metingen inbegrepen.",
+        a: "Reken op één droger per woning, met een kachel in de delen die nog geen verwarming hebben. Het juiste aantal hangt af van het volume en van de laagdikte van chape en pleister. In de Calculator ziet u vooraf de pakketprijs, met twee metingen en de transportkosten voor uw werf.",
       },
     ],
     realisaties: [],
@@ -37723,7 +37715,7 @@ const G: Gemeente[] = [
     slug: "ferrieres",
     title: "Bouwdroger huren Ferrières, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Ferrières? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Ferrières? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Ferrières",
     kicker: "Provincie Luik · tussen Ourthe en Ardennen",
     rit: { afstand: "circa 165 km", tijd: "ongeveer een uur en drie kwartier" },
@@ -37781,7 +37773,7 @@ const G: Gemeente[] = [
     slug: "hamoir",
     title: "Bouwdroger huren Hamoir, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hamoir? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Hamoir? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Hamoir",
     kicker: "Provincie Luik · een dorp aan de Ourthe",
     rit: { afstand: "circa 160 km", tijd: "ongeveer een uur en drie kwartier" },
@@ -37838,7 +37830,7 @@ const G: Gemeente[] = [
     slug: "verviers",
     title: "Bouwdroger huren Verviers, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Verviers? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Verviers? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Verviers",
     kicker: "Luik · de wolstad aan de Vesdre",
     rit: { afstand: "circa 150 km", tijd: "ruim anderhalf uur" },
@@ -37896,7 +37888,7 @@ const G: Gemeente[] = [
     slug: "dison",
     title: "Bouwdroger huren Dison, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Dison? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Dison? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Dison",
     kicker: "Luik · textielgemeente naast Verviers",
     rit: { afstand: "circa 148 km", tijd: "ongeveer anderhalf uur" },
@@ -37954,7 +37946,7 @@ const G: Gemeente[] = [
     slug: "herve",
     title: "Bouwdroger huren Herve, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Herve? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Herve? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Herve",
     kicker: "Luik · het hart van het Land van Herve",
     rit: { afstand: "circa 140 km", tijd: "ruim een uur" },
@@ -38012,7 +38004,7 @@ const G: Gemeente[] = [
     slug: "aubel",
     title: "Bouwdroger huren Aubel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Aubel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Aubel? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Aubel",
     kicker: "Luik · plateaudorp aan de grens met Voeren",
     rit: { afstand: "circa 145 km", tijd: "ongeveer anderhalf uur" },
@@ -38070,7 +38062,7 @@ const G: Gemeente[] = [
     slug: "thimister-clermont",
     title: "Bouwdroger huren Thimister-Clermont, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Thimister-Clermont? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Thimister-Clermont? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Thimister-Clermont",
     kicker: "Luik · twee dorpen op het plateau van Herve",
     rit: { afstand: "circa 145 km", tijd: "ruim een uur" },
@@ -38128,7 +38120,7 @@ const G: Gemeente[] = [
     slug: "olne",
     title: "Bouwdroger huren Olne, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Olne? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Olne? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Olne",
     kicker: "Luik · tussen de Vesdre en het plateau",
     rit: { afstand: "circa 140 km", tijd: "ruim een uur" },
@@ -38186,7 +38178,7 @@ const G: Gemeente[] = [
     slug: "pepinster",
     title: "Bouwdroger huren Pepinster, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Pepinster? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Pepinster? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Pepinster",
     kicker: "Luik · waar de Hoëgne in de Vesdre vloeit",
     rit: { afstand: "circa 145 km", tijd: "ruim anderhalf uur" },
@@ -38244,7 +38236,7 @@ const G: Gemeente[] = [
     slug: "limbourg",
     title: "Bouwdroger huren Limbourg, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Limbourg? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Limbourg? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Limbourg",
     kicker: "Luik · oude hoofdstad van het hertogdom Limburg",
     rit: { afstand: "circa 150 km", tijd: "ruim anderhalf uur" },
@@ -38302,7 +38294,7 @@ const G: Gemeente[] = [
     slug: "baelen",
     title: "Bouwdroger huren Baelen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Baelen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Baelen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Baelen",
     kicker: "Luik · aan de rand van het Hertogenwald",
     rit: { afstand: "circa 155 km", tijd: "ruim anderhalf uur" },
@@ -38360,7 +38352,7 @@ const G: Gemeente[] = [
     slug: "welkenraedt",
     title: "Bouwdroger huren Welkenraedt, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Welkenraedt? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Welkenraedt? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Welkenraedt",
     kicker: "Luik · aan de taalgrens en de spoorlijn naar Aken",
     rit: { afstand: "circa 155 km", tijd: "ruim anderhalf uur" },
@@ -38417,7 +38409,7 @@ const G: Gemeente[] = [
     slug: "eupen",
     title: "Bouwdroger huren Eupen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Eupen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Eupen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Eupen",
     kicker: "Luik · hoofdstad van de Duitstalige Gemeenschap",
     rit: { afstand: "circa 155 km", tijd: "ongeveer anderhalf uur" },
@@ -38475,7 +38467,7 @@ const G: Gemeente[] = [
     slug: "kelmis",
     title: "Bouwdroger huren Kelmis, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kelmis? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Kelmis? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Kelmis",
     kicker: "Luik · het zinkdorp van Neutraal Moresnet",
     rit: { afstand: "circa 150 km", tijd: "ongeveer anderhalf uur" },
@@ -38533,7 +38525,7 @@ const G: Gemeente[] = [
     slug: "lontzen",
     title: "Bouwdroger huren Lontzen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lontzen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Lontzen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Lontzen",
     kicker: "Luik · dorpen tussen Eupen en de grens",
     rit: { afstand: "circa 150 km", tijd: "ongeveer anderhalf uur" },
@@ -38591,7 +38583,7 @@ const G: Gemeente[] = [
     slug: "raeren",
     title: "Bouwdroger huren Raeren, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Raeren? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Raeren? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Raeren",
     kicker: "Luik · het pottenbakkersdorp aan de grens",
     rit: { afstand: "circa 160 km", tijd: "ruim anderhalf uur" },
@@ -38649,7 +38641,7 @@ const G: Gemeente[] = [
     slug: "plombieres",
     title: "Bouwdroger huren Plombières, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Plombières? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Plombières? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Plombières",
     kicker: "Luik · bij het drielandenpunt van Vaals",
     rit: { afstand: "circa 145 km", tijd: "ongeveer anderhalf uur" },
@@ -38707,7 +38699,7 @@ const G: Gemeente[] = [
     slug: "jalhay",
     title: "Bouwdroger huren Jalhay, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Jalhay? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Jalhay? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Jalhay",
     kicker: "Luik · aan de Gileppe en de Hoge Venen",
     rit: { afstand: "circa 155 km", tijd: "ongeveer anderhalf uur" },
@@ -38765,7 +38757,7 @@ const G: Gemeente[] = [
     slug: "spa",
     title: "Bouwdroger huren Spa, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Spa? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Spa? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Spa",
     kicker: "Luik · de stad van het kuuroord",
     rit: { afstand: "circa 150 km", tijd: "ongeveer anderhalf uur" },
@@ -38823,7 +38815,7 @@ const G: Gemeente[] = [
     slug: "theux",
     title: "Bouwdroger huren Theux, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Theux? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Theux? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Theux",
     kicker: "Luik · aan de Hoëgne onder Franchimont",
     rit: { afstand: "circa 145 km", tijd: "bijna anderhalf uur" },
@@ -38880,7 +38872,7 @@ const G: Gemeente[] = [
     slug: "malmedy",
     title: "Bouwdroger huren Malmedy, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Malmedy? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Malmedy? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Malmedy",
     kicker: "Provincie Luik · stad aan de Warche onder de Hoge Venen",
     rit: { afstand: "circa 175 km", tijd: "bijna twee uur" },
@@ -38938,7 +38930,7 @@ const G: Gemeente[] = [
     slug: "weismes",
     title: "Bouwdroger huren Weismes, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Weismes? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Weismes? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Weismes",
     kicker: "Provincie Luik · het dak van België",
     rit: { afstand: "circa 185 km", tijd: "ongeveer twee uur" },
@@ -38996,7 +38988,7 @@ const G: Gemeente[] = [
     slug: "stavelot",
     title: "Bouwdroger huren Stavelot, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Stavelot? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Stavelot? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Stavelot",
     kicker: "Provincie Luik · abdijstad aan de Amblève",
     rit: { afstand: "circa 170 km", tijd: "bijna twee uur" },
@@ -39054,7 +39046,7 @@ const G: Gemeente[] = [
     slug: "trois-ponts",
     title: "Bouwdroger huren Trois-Ponts, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Trois-Ponts? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Trois-Ponts? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Trois-Ponts",
     kicker: "Provincie Luik · waar de Salm in de Amblève stroomt",
     rit: { afstand: "circa 175 km", tijd: "bijna twee uur" },
@@ -39112,7 +39104,7 @@ const G: Gemeente[] = [
     slug: "stoumont",
     title: "Bouwdroger huren Stoumont, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Stoumont? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Stoumont? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Stoumont",
     kicker: "Provincie Luik · dorpen boven de Amblève",
     rit: { afstand: "circa 160 km", tijd: "ruim anderhalf uur" },
@@ -39170,7 +39162,7 @@ const G: Gemeente[] = [
     slug: "lierneux",
     title: "Bouwdroger huren Lierneux, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Lierneux? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Lierneux? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Lierneux",
     kicker: "Provincie Luik · het plateau langs de Lienne",
     rit: { afstand: "circa 185 km", tijd: "ongeveer twee uur" },
@@ -39227,7 +39219,7 @@ const G: Gemeente[] = [
     slug: "amel",
     title: "Bouwdroger huren Amel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Amel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Amel? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Amel",
     kicker: "Provincie Luik · Eifeldorpen in het dal van de Amel",
     rit: { afstand: "circa 205 km", tijd: "ruim twee uur" },
@@ -39285,7 +39277,7 @@ const G: Gemeente[] = [
     slug: "buellingen",
     title: "Bouwdroger huren Büllingen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Büllingen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Büllingen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Büllingen",
     kicker: "Provincie Luik · Oostkantons tegen de Duitse grens",
     rit: { afstand: "circa 210 km", tijd: "ruim twee uur" },
@@ -39343,7 +39335,7 @@ const G: Gemeente[] = [
     slug: "buetgenbach",
     title: "Bouwdroger huren Bütgenbach, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bütgenbach? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Bütgenbach? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Bütgenbach",
     kicker: "Provincie Luik · het stuwmeer aan de rand van de Hoge Venen",
     rit: { afstand: "circa 200 km", tijd: "ongeveer twee uur" },
@@ -39401,7 +39393,7 @@ const G: Gemeente[] = [
     slug: "sankt-vith",
     title: "Bouwdroger huren Sankt Vith, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sankt Vith? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Sankt Vith? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Sankt Vith",
     kicker: "Provincie Luik · het centrum van de Belgische Eifel",
     rit: { afstand: "circa 215 km", tijd: "ruim twee uur" },
@@ -39459,7 +39451,7 @@ const G: Gemeente[] = [
     slug: "burg-reuland",
     title: "Bouwdroger huren Burg-Reuland, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Burg-Reuland? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Burg-Reuland? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Burg-Reuland",
     kicker: "Provincie Luik · de Our-vallei op de drielandengrens",
     rit: { afstand: "circa 230 km", tijd: "ongeveer tweeënhalf uur" },
@@ -39516,7 +39508,7 @@ const G: Gemeente[] = [
     slug: "bergen-op-zoom",
     title: "Bouwdroger huren Bergen op Zoom, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bergen op Zoom? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Bergen op Zoom? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Bergen op Zoom",
     kicker: "Noord-Brabant · stad aan de Brabantse Wal",
     rit: { afstand: "circa 50 km", tijd: "ongeveer veertig minuten" },
@@ -39574,7 +39566,7 @@ const G: Gemeente[] = [
     slug: "woensdrecht",
     title: "Bouwdroger huren Woensdrecht, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Woensdrecht? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Woensdrecht? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Woensdrecht",
     kicker: "Noord-Brabant · dorpen op de Wal, tegen de grens",
     rit: { afstand: "circa 40 km", tijd: "ongeveer een halfuur" },
@@ -39632,7 +39624,7 @@ const G: Gemeente[] = [
     slug: "roosendaal",
     title: "Bouwdroger huren Roosendaal, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Roosendaal? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Roosendaal? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Roosendaal",
     kicker: "Noord-Brabant · spoorstad aan de grens",
     rit: { afstand: "circa 60 km", tijd: "ongeveer drie kwartier" },
@@ -39690,7 +39682,7 @@ const G: Gemeente[] = [
     slug: "steenbergen",
     title: "Bouwdroger huren Steenbergen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Steenbergen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Steenbergen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Steenbergen",
     kicker: "Noord-Brabant · polders op de zeeklei",
     rit: { afstand: "circa 65 km", tijd: "ongeveer vijftig minuten" },
@@ -39748,7 +39740,7 @@ const G: Gemeente[] = [
     slug: "halderberge",
     title: "Bouwdroger huren Halderberge, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Halderberge? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Halderberge? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Halderberge",
     kicker: "Noord-Brabant · van de basiliek naar de polder",
     rit: { afstand: "circa 75 km", tijd: "ongeveer een uur" },
@@ -39806,7 +39798,7 @@ const G: Gemeente[] = [
     slug: "rucphen",
     title: "Bouwdroger huren Rucphen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Rucphen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Rucphen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Rucphen",
     kicker: "Noord-Brabant · vijf dorpen op het zand",
     rit: { afstand: "circa 65 km", tijd: "ongeveer vijftig minuten" },
@@ -39864,7 +39856,7 @@ const G: Gemeente[] = [
     slug: "zundert",
     title: "Bouwdroger huren Zundert, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Zundert? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Zundert? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Zundert",
     kicker: "Noord-Brabant · het corsodorp aan de grens",
     rit: { afstand: "circa 50 km", tijd: "ongeveer veertig minuten" },
@@ -39922,7 +39914,7 @@ const G: Gemeente[] = [
     slug: "moerdijk",
     title: "Bouwdroger huren Moerdijk, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Moerdijk? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Moerdijk? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Moerdijk",
     kicker: "Noord-Brabant · aan het Hollandsch Diep",
     rit: { afstand: "circa 85 km", tijd: "ongeveer een uur" },
@@ -39979,7 +39971,7 @@ const G: Gemeente[] = [
     slug: "breda",
     title: "Bouwdroger huren Breda, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Breda? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Breda? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Breda",
     kicker: "Noord-Brabant · vestingstad aan de Mark",
     rit: { afstand: "circa 70 km", tijd: "ongeveer vijftig minuten" },
@@ -40037,7 +40029,7 @@ const G: Gemeente[] = [
     slug: "etten-leur",
     title: "Bouwdroger huren Etten-Leur, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Etten-Leur? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Etten-Leur? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Etten-Leur",
     kicker: "West-Brabant · tussen Breda en Roosendaal",
     rit: { afstand: "circa 70 km", tijd: "ongeveer vijftig minuten" },
@@ -40095,7 +40087,7 @@ const G: Gemeente[] = [
     slug: "oosterhout",
     title: "Bouwdroger huren Oosterhout, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Oosterhout? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Oosterhout? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Oosterhout",
     kicker: "Noord-Brabant · stad van slotjes en kloosters",
     rit: { afstand: "circa 80 km", tijd: "ongeveer een uur" },
@@ -40153,7 +40145,7 @@ const G: Gemeente[] = [
     slug: "drimmelen",
     title: "Bouwdroger huren Drimmelen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Drimmelen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Drimmelen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Drimmelen",
     kicker: "Biesbosch · polderdorpen langs de Amer",
     rit: { afstand: "circa 85 km", tijd: "ongeveer een uur" },
@@ -40211,7 +40203,7 @@ const G: Gemeente[] = [
     slug: "geertruidenberg",
     title: "Bouwdroger huren Geertruidenberg, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Geertruidenberg? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Geertruidenberg? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Geertruidenberg",
     kicker: "Noord-Brabant · vestingstadje aan de Donge",
     rit: { afstand: "circa 85 km", tijd: "ongeveer een uur" },
@@ -40269,7 +40261,7 @@ const G: Gemeente[] = [
     slug: "altena",
     title: "Bouwdroger huren Altena, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Altena? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Altena? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Altena",
     kicker: "Land van Altena · tussen Merwede en Maas",
     rit: { afstand: "circa 95 km", tijd: "ruim een uur" },
@@ -40327,7 +40319,7 @@ const G: Gemeente[] = [
     slug: "alphen-chaam",
     title: "Bouwdroger huren Alphen-Chaam, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Alphen-Chaam? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Alphen-Chaam? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Alphen-Chaam",
     kicker: "Noord-Brabant · landelijk tussen Breda en Baarle",
     rit: { afstand: "circa 70 km", tijd: "ongeveer een uur" },
@@ -40385,7 +40377,7 @@ const G: Gemeente[] = [
     slug: "baarle-nassau",
     title: "Bouwdroger huren Baarle-Nassau, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Baarle-Nassau? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Baarle-Nassau? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Baarle-Nassau",
     kicker: "Grensdorp · het Nederlandse deel van Baarle",
     rit: { afstand: "circa 50 km", tijd: "ongeveer drie kwartier" },
@@ -40442,7 +40434,7 @@ const G: Gemeente[] = [
     slug: "tilburg",
     title: "Bouwdroger huren Tilburg, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Tilburg? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Tilburg? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Tilburg",
     kicker: "Noord-Brabant · de oude wolstad",
     rit: { afstand: "circa 95 km", tijd: "ruim een uur" },
@@ -40500,7 +40492,7 @@ const G: Gemeente[] = [
     slug: "goirle",
     title: "Bouwdroger huren Goirle, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Goirle? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Goirle? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Goirle",
     kicker: "Noord-Brabant · tegen de grens bij Poppel",
     rit: { afstand: "circa 90 km", tijd: "ruim een uur" },
@@ -40558,7 +40550,7 @@ const G: Gemeente[] = [
     slug: "hilvarenbeek",
     title: "Bouwdroger huren Hilvarenbeek, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hilvarenbeek? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Hilvarenbeek? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Hilvarenbeek",
     kicker: "Noord-Brabant · kerkdorpen tussen Tilburg en de grens",
     rit: { afstand: "circa 95 km", tijd: "ruim een uur" },
@@ -40616,7 +40608,7 @@ const G: Gemeente[] = [
     slug: "oisterwijk",
     title: "Bouwdroger huren Oisterwijk, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Oisterwijk? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Oisterwijk? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Oisterwijk",
     kicker: "Noord-Brabant · tussen de bossen en vennen",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -40674,7 +40666,7 @@ const G: Gemeente[] = [
     slug: "dongen",
     title: "Bouwdroger huren Dongen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Dongen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Dongen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Dongen",
     kicker: "Noord-Brabant · aan de Dongense Vaart",
     rit: { afstand: "circa 85 km", tijd: "ongeveer een uur" },
@@ -40732,7 +40724,7 @@ const G: Gemeente[] = [
     slug: "gilze-en-rijen",
     title: "Bouwdroger huren Gilze en Rijen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Gilze en Rijen? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Gilze en Rijen? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Gilze en Rijen",
     kicker: "Noord-Brabant · vier kernen aan de A58",
     rit: { afstand: "circa 80 km", tijd: "ongeveer een uur" },
@@ -40790,7 +40782,7 @@ const G: Gemeente[] = [
     slug: "loon-op-zand",
     title: "Bouwdroger huren Loon op Zand, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Loon op Zand? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Loon op Zand? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Loon op Zand",
     kicker: "Noord-Brabant · Kaatsheuvel, Loon op Zand en De Moer",
     rit: { afstand: "circa 100 km", tijd: "ruim een uur" },
@@ -40848,7 +40840,7 @@ const G: Gemeente[] = [
     slug: "waalwijk",
     title: "Bouwdroger huren Waalwijk, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Waalwijk? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Waalwijk? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Waalwijk",
     kicker: "Noord-Brabant · het hart van de Langstraat",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -40906,7 +40898,7 @@ const G: Gemeente[] = [
     slug: "heusden",
     title: "Bouwdroger huren Heusden, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Heusden? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Heusden? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Heusden",
     kicker: "Noord-Brabant · vestingstad aan de Maas",
     rit: { afstand: "circa 115 km", tijd: "ruim een uur" },
@@ -40963,7 +40955,7 @@ const G: Gemeente[] = [
     slug: "s-hertogenbosch",
     title: "Bouwdroger huren 's-Hertogenbosch, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in 's-Hertogenbosch? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in 's-Hertogenbosch? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in 's-Hertogenbosch",
     kicker: "Noord-Brabant · vestingstad waar Dommel en Aa samenkomen",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -41025,7 +41017,7 @@ const G: Gemeente[] = [
     slug: "vught",
     title: "Bouwdroger huren Vught, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Vught? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Vught? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Vught",
     kicker: "Noord-Brabant · villadorp tussen bos, heide en Dommel",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -41083,7 +41075,7 @@ const G: Gemeente[] = [
     slug: "sint-michielsgestel",
     title: "Bouwdroger huren Sint-Michielsgestel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sint-Michielsgestel? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Sint-Michielsgestel? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Sint-Michielsgestel",
     kicker: "Noord-Brabant · dorpen langs de Dommel in de Meierij",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -41141,7 +41133,7 @@ const G: Gemeente[] = [
     slug: "boxtel",
     title: "Bouwdroger huren Boxtel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Boxtel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Boxtel? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Boxtel",
     kicker: "Noord-Brabant · aan de Dommel, tussen Den Bosch en Eindhoven",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -41199,7 +41191,7 @@ const G: Gemeente[] = [
     slug: "meierijstad",
     title: "Bouwdroger huren Meierijstad, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Meierijstad? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Meierijstad? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Meierijstad",
     kicker: "Noord-Brabant · Veghel, Schijndel en Sint-Oedenrode",
     rit: { afstand: "circa 125 km", tijd: "bijna anderhalf uur" },
@@ -41257,7 +41249,7 @@ const G: Gemeente[] = [
     slug: "bernheze",
     title: "Bouwdroger huren Bernheze, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bernheze? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Bernheze? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Bernheze",
     kicker: "Noord-Brabant · vijf dorpen tussen Den Bosch en Uden",
     rit: { afstand: "circa 120 km", tijd: "bijna anderhalf uur" },
@@ -41314,7 +41306,7 @@ const G: Gemeente[] = [
     slug: "oss",
     title: "Bouwdroger huren Oss, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Oss? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Oss? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Oss",
     kicker: "Noord-Brabant · industriestad aan de Maas",
     rit: { afstand: "circa 135 km", tijd: "ruim een uur" },
@@ -41376,7 +41368,7 @@ const G: Gemeente[] = [
     slug: "maashorst",
     title: "Bouwdroger huren Maashorst, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Maashorst? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Maashorst? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Maashorst",
     kicker: "Noord-Brabant · Uden en Landerd op de Peelrand",
     rit: { afstand: "circa 140 km", tijd: "ongeveer anderhalf uur" },
@@ -41434,7 +41426,7 @@ const G: Gemeente[] = [
     slug: "boekel",
     title: "Bouwdroger huren Boekel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Boekel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Boekel? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Boekel",
     kicker: "Noord-Brabant · dorp aan de rand van de Peel",
     rit: { afstand: "circa 130 km", tijd: "ruim een uur" },
@@ -41492,7 +41484,7 @@ const G: Gemeente[] = [
     slug: "gemert-bakel",
     title: "Bouwdroger huren Gemert-Bakel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Gemert-Bakel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Gemert-Bakel? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Gemert-Bakel",
     kicker: "Noord-Brabant · Gemert, Bakel en de Peeldorpen",
     rit: { afstand: "circa 125 km", tijd: "ruim een uur" },
@@ -41550,7 +41542,7 @@ const G: Gemeente[] = [
     slug: "land-van-cuijk",
     title: "Bouwdroger huren Land van Cuijk, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Land van Cuijk? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Land van Cuijk? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Land van Cuijk",
     kicker: "Noord-Brabant · van de Maas tot de Peel",
     rit: { afstand: "circa 150 km", tijd: "ruim anderhalf uur" },
@@ -41611,7 +41603,7 @@ const G: Gemeente[] = [
     slug: "eindhoven",
     title: "Bouwdroger huren Eindhoven, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Eindhoven? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Eindhoven? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Eindhoven",
     kicker: "Noord-Brabant · de lichtstad van Brainport",
     rit: { afstand: "circa 100 km", tijd: "ruim een uur" },
@@ -41669,7 +41661,7 @@ const G: Gemeente[] = [
     slug: "veldhoven",
     title: "Bouwdroger huren Veldhoven, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Veldhoven? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Veldhoven? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Veldhoven",
     kicker: "Noord-Brabant · gegroeid naast Eindhoven",
     rit: { afstand: "circa 95 km", tijd: "ongeveer een uur" },
@@ -41727,7 +41719,7 @@ const G: Gemeente[] = [
     slug: "best",
     title: "Bouwdroger huren Best, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Best? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Best? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Best",
     kicker: "Noord-Brabant · Batadorp aan de A2",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -41785,7 +41777,7 @@ const G: Gemeente[] = [
     slug: "son-en-breugel",
     title: "Bouwdroger huren Son en Breugel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Son en Breugel? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Son en Breugel? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Son en Breugel",
     kicker: "Noord-Brabant · tussen Dommel en Wilhelminakanaal",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -41843,7 +41835,7 @@ const G: Gemeente[] = [
     slug: "nuenen",
     title: "Bouwdroger huren Nuenen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Nuenen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Nuenen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Nuenen",
     kicker: "Noord-Brabant · het dorp van Van Gogh",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -41901,7 +41893,7 @@ const G: Gemeente[] = [
     slug: "geldrop-mierlo",
     title: "Bouwdroger huren Geldrop-Mierlo, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Geldrop-Mierlo? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Geldrop-Mierlo? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Geldrop-Mierlo",
     kicker: "Noord-Brabant · textielverleden aan de Kleine Dommel",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -41959,7 +41951,7 @@ const G: Gemeente[] = [
     slug: "waalre",
     title: "Bouwdroger huren Waalre, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Waalre? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Waalre? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Waalre",
     kicker: "Noord-Brabant · villa's tussen bos en Dommel",
     rit: { afstand: "circa 100 km", tijd: "ruim een uur" },
@@ -42017,7 +42009,7 @@ const G: Gemeente[] = [
     slug: "oirschot",
     title: "Bouwdroger huren Oirschot, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Oirschot? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Oirschot? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Oirschot",
     kicker: "Noord-Brabant · monumentaal dorp in de Kempen",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -42075,7 +42067,7 @@ const G: Gemeente[] = [
     slug: "valkenswaard",
     title: "Bouwdroger huren Valkenswaard, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Valkenswaard? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Valkenswaard? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Valkenswaard",
     kicker: "Noord-Brabant · aan de Dommel, vlak bij de grens",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -42133,7 +42125,7 @@ const G: Gemeente[] = [
     slug: "heeze-leende",
     title: "Bouwdroger huren Heeze-Leende, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Heeze-Leende? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Heeze-Leende? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Heeze-Leende",
     kicker: "Noord-Brabant · dorpen tussen heide en bos",
     rit: { afstand: "circa 115 km", tijd: "ruim een uur" },
@@ -42190,7 +42182,7 @@ const G: Gemeente[] = [
     slug: "bladel",
     title: "Bouwdroger huren Bladel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bladel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Bladel? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Bladel",
     kicker: "Noord-Brabant · Kempen aan de Belgische grens",
     rit: { afstand: "circa 80 km", tijd: "ongeveer een uur" },
@@ -42248,7 +42240,7 @@ const G: Gemeente[] = [
     slug: "eersel",
     title: "Bouwdroger huren Eersel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Eersel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Eersel? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Eersel",
     kicker: "Noord-Brabant · Kempendorpen langs de A67",
     rit: { afstand: "circa 90 km", tijd: "ongeveer een uur" },
@@ -42306,7 +42298,7 @@ const G: Gemeente[] = [
     slug: "bergeijk",
     title: "Bouwdroger huren Bergeijk, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bergeijk? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Bergeijk? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Bergeijk",
     kicker: "Noord-Brabant · lintdorp naast Lommel",
     rit: { afstand: "circa 95 km", tijd: "ruim een uur" },
@@ -42364,7 +42356,7 @@ const G: Gemeente[] = [
     slug: "reusel-de-mierden",
     title: "Bouwdroger huren Reusel-De Mierden, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Reusel-De Mierden? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Reusel-De Mierden? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Reusel-De Mierden",
     kicker: "Noord-Brabant · net over de grens bij Arendonk",
     rit: { afstand: "circa 75 km", tijd: "ongeveer vijftig minuten" },
@@ -42422,7 +42414,7 @@ const G: Gemeente[] = [
     slug: "cranendonck",
     title: "Bouwdroger huren Cranendonck, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Cranendonck? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Cranendonck? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Cranendonck",
     kicker: "Noord-Brabant · Budel en Maarheeze aan de A2",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -42480,7 +42472,7 @@ const G: Gemeente[] = [
     slug: "helmond",
     title: "Bouwdroger huren Helmond, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Helmond? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Helmond? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Helmond",
     kicker: "Noord-Brabant · stad aan de Zuid-Willemsvaart",
     rit: { afstand: "circa 115 km", tijd: "ruim een uur" },
@@ -42538,7 +42530,7 @@ const G: Gemeente[] = [
     slug: "laarbeek",
     title: "Bouwdroger huren Laarbeek, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Laarbeek? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Laarbeek? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Laarbeek",
     kicker: "Noord-Brabant · vier dorpen tussen Aa en kanaal",
     rit: { afstand: "circa 125 km", tijd: "bijna anderhalf uur" },
@@ -42596,7 +42588,7 @@ const G: Gemeente[] = [
     slug: "deurne-nb",
     title: "Bouwdroger huren Deurne (NB), 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Deurne (Noord-Brabant)? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Deurne (Noord-Brabant)? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Deurne (Noord-Brabant)",
     kicker: "Noord-Brabant · aan de rand van de Peel",
     rit: { afstand: "circa 125 km", tijd: "bijna anderhalf uur" },
@@ -42654,7 +42646,7 @@ const G: Gemeente[] = [
     slug: "asten",
     title: "Bouwdroger huren Asten, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Asten? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Asten? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Asten",
     kicker: "Noord-Brabant · aan de Groote Peel",
     rit: { afstand: "circa 120 km", tijd: "ruim een uur" },
@@ -42712,7 +42704,7 @@ const G: Gemeente[] = [
     slug: "someren",
     title: "Bouwdroger huren Someren, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Someren? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Someren? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Someren",
     kicker: "Noord-Brabant · tussen heide en Peel",
     rit: { afstand: "circa 115 km", tijd: "ruim een uur" },
@@ -42769,7 +42761,7 @@ const G: Gemeente[] = [
     slug: "hulst",
     title: "Bouwdroger huren Hulst, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Hulst? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Hulst? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Hulst",
     kicker: "Zeeland · vestingstad aan de grens met het Waasland",
     rit: { afstand: "circa 45 km", tijd: "ongeveer drie kwartier" },
@@ -42831,7 +42823,7 @@ const G: Gemeente[] = [
     slug: "sluis",
     title: "Bouwdroger huren Sluis, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sluis? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Sluis? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Sluis",
     kicker: "Zeeland · West-Zeeuws-Vlaanderen aan de kust",
     rit: { afstand: "circa 90 km", tijd: "ruim een uur" },
@@ -42889,7 +42881,7 @@ const G: Gemeente[] = [
     slug: "terneuzen",
     title: "Bouwdroger huren Terneuzen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Terneuzen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Terneuzen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Terneuzen",
     kicker: "Zeeland · havenstad aan het kanaal Gent-Terneuzen",
     rit: { afstand: "circa 65 km", tijd: "een klein uur" },
@@ -42947,7 +42939,7 @@ const G: Gemeente[] = [
     slug: "borsele",
     title: "Bouwdroger huren Borsele, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Borsele? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Borsele? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Borsele",
     kicker: "Zeeland · Zuid-Beveland aan de Westerschelde",
     rit: { afstand: "circa 85 km", tijd: "ongeveer een uur" },
@@ -43005,7 +42997,7 @@ const G: Gemeente[] = [
     slug: "goes",
     title: "Bouwdroger huren Goes, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Goes? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Goes? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Goes",
     kicker: "Zeeland · de stad van Zuid-Beveland",
     rit: { afstand: "circa 80 km", tijd: "ongeveer een uur" },
@@ -43063,7 +43055,7 @@ const G: Gemeente[] = [
     slug: "kapelle",
     title: "Bouwdroger huren Kapelle, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kapelle? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Kapelle? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Kapelle",
     kicker: "Zeeland · fruitdorpen op Zuid-Beveland",
     rit: { afstand: "circa 75 km", tijd: "een klein uur" },
@@ -43121,7 +43113,7 @@ const G: Gemeente[] = [
     slug: "reimerswaal",
     title: "Bouwdroger huren Reimerswaal, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Reimerswaal? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Reimerswaal? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Reimerswaal",
     kicker: "Zeeland · Oost-Zuid-Beveland en Yerseke",
     rit: { afstand: "circa 60 km", tijd: "ongeveer drie kwartier" },
@@ -43178,7 +43170,7 @@ const G: Gemeente[] = [
     slug: "middelburg",
     title: "Bouwdroger huren Middelburg, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Middelburg? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Middelburg? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Middelburg",
     kicker: "Zeeland · de hoofdstad van Walcheren",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -43236,7 +43228,7 @@ const G: Gemeente[] = [
     slug: "vlissingen",
     title: "Bouwdroger huren Vlissingen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Vlissingen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Vlissingen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Vlissingen",
     kicker: "Zeeland · havenstad aan de monding van de Westerschelde",
     rit: { afstand: "circa 100 km", tijd: "ruim een uur" },
@@ -43294,7 +43286,7 @@ const G: Gemeente[] = [
     slug: "veere",
     title: "Bouwdroger huren Veere, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Veere? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Veere? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Veere",
     kicker: "Zeeland · de kust van Walcheren",
     rit: { afstand: "circa 115 km", tijd: "bijna anderhalf uur" },
@@ -43352,7 +43344,7 @@ const G: Gemeente[] = [
     slug: "noord-beveland",
     title: "Bouwdroger huren Noord-Beveland, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Noord-Beveland? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Noord-Beveland? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Noord-Beveland",
     kicker: "Zeeland · eiland tussen Oosterschelde en Veerse Meer",
     rit: { afstand: "circa 100 km", tijd: "ruim een uur" },
@@ -43410,7 +43402,7 @@ const G: Gemeente[] = [
     slug: "schouwen-duiveland",
     title: "Bouwdroger huren Schouwen-Duiveland, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Schouwen-Duiveland? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Schouwen-Duiveland? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Schouwen-Duiveland",
     kicker: "Zeeland · Zierikzee en de dorpen tussen duin en dijk",
     rit: { afstand: "circa 115 km", tijd: "ongeveer anderhalf uur" },
@@ -43468,7 +43460,7 @@ const G: Gemeente[] = [
     slug: "tholen",
     title: "Bouwdroger huren Tholen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Tholen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Tholen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Tholen",
     kicker: "Zeeland · het eiland tegen de Brabantse Wal",
     rit: { afstand: "circa 60 km", tijd: "ongeveer vijftig minuten" },
@@ -43525,7 +43517,7 @@ const G: Gemeente[] = [
     slug: "venlo",
     title: "Bouwdroger huren Venlo, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Venlo? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Venlo? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Venlo",
     kicker: "Nederlands Limburg · stad aan beide oevers van de Maas",
     rit: { afstand: "circa 160 km", tijd: "ruim anderhalf uur" },
@@ -43583,7 +43575,7 @@ const G: Gemeente[] = [
     slug: "venray",
     title: "Bouwdroger huren Venray, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Venray? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Venray? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Venray",
     kicker: "Nederlands Limburg · stad met kerkdorpen tussen Peel en Maas",
     rit: { afstand: "circa 170 km", tijd: "bijna twee uur" },
@@ -43641,7 +43633,7 @@ const G: Gemeente[] = [
     slug: "horst-aan-de-maas",
     title: "Bouwdroger huren Horst aan de Maas, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Horst aan de Maas? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Horst aan de Maas? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Horst aan de Maas",
     kicker: "Nederlands Limburg · tuinbouw tussen Peel en Maas",
     rit: { afstand: "circa 165 km", tijd: "ruim anderhalf uur" },
@@ -43699,7 +43691,7 @@ const G: Gemeente[] = [
     slug: "peel-en-maas",
     title: "Bouwdroger huren Peel en Maas, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Peel en Maas? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Peel en Maas? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Peel en Maas",
     kicker: "Nederlands Limburg · van de Maasoever tot de Peel",
     rit: { afstand: "circa 155 km", tijd: "ruim anderhalf uur" },
@@ -43757,7 +43749,7 @@ const G: Gemeente[] = [
     slug: "beesel",
     title: "Bouwdroger huren Beesel, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Beesel? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Beesel? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Beesel",
     kicker: "Nederlands Limburg · de drakendorpen aan de Maas",
     rit: { afstand: "circa 165 km", tijd: "ruim anderhalf uur" },
@@ -43815,7 +43807,7 @@ const G: Gemeente[] = [
     slug: "bergen-limburg",
     title: "Bouwdroger huren Bergen (L.), 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Bergen (L.)? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Bergen (L.)? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Bergen (L.)",
     kicker: "Nederlands Limburg · tussen Maas en Maasduinen",
     rit: { afstand: "circa 180 km", tijd: "bijna twee uur" },
@@ -43873,7 +43865,7 @@ const G: Gemeente[] = [
     slug: "gennep",
     title: "Bouwdroger huren Gennep, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Gennep? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Gennep? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Gennep",
     kicker: "Nederlands Limburg · waar de Niers de Maas bereikt",
     rit: { afstand: "circa 195 km", tijd: "ongeveer twee uur" },
@@ -43931,7 +43923,7 @@ const G: Gemeente[] = [
     slug: "mook-en-middelaar",
     title: "Bouwdroger huren Mook en Middelaar, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Mook en Middelaar? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Mook en Middelaar? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Mook en Middelaar",
     kicker: "Nederlands Limburg · de noordelijkste gemeente aan de Maas",
     rit: { afstand: "circa 205 km", tijd: "ruim twee uur" },
@@ -43988,7 +43980,7 @@ const G: Gemeente[] = [
     slug: "echt-susteren",
     title: "Bouwdroger huren Echt-Susteren, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Echt-Susteren? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Echt-Susteren? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Echt-Susteren",
     kicker: "Nederlands Limburg · de smalste strook van Nederland",
     rit: { afstand: "circa 130 km", tijd: "ongeveer anderhalf uur" },
@@ -44046,7 +44038,7 @@ const G: Gemeente[] = [
     slug: "leudal",
     title: "Bouwdroger huren Leudal, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Leudal? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Leudal? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Leudal",
     kicker: "Nederlands Limburg · dorpen tussen de Peel en de Maas",
     rit: { afstand: "circa 120 km", tijd: "ruim een uur" },
@@ -44104,7 +44096,7 @@ const G: Gemeente[] = [
     slug: "maasgouw",
     title: "Bouwdroger huren Maasgouw, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Maasgouw? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Maasgouw? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Maasgouw",
     kicker: "Nederlands Limburg · Thorn en de Maasplassen",
     rit: { afstand: "circa 125 km", tijd: "bijna anderhalf uur" },
@@ -44162,7 +44154,7 @@ const G: Gemeente[] = [
     slug: "nederweert",
     title: "Bouwdroger huren Nederweert, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Nederweert? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Nederweert? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Nederweert",
     kicker: "Nederlands Limburg · aan de rand van de Peel",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -44220,7 +44212,7 @@ const G: Gemeente[] = [
     slug: "roerdalen",
     title: "Bouwdroger huren Roerdalen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Roerdalen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Roerdalen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Roerdalen",
     kicker: "Nederlands Limburg · het dal van de Roer",
     rit: { afstand: "circa 140 km", tijd: "ruim anderhalf uur" },
@@ -44278,7 +44270,7 @@ const G: Gemeente[] = [
     slug: "roermond",
     title: "Bouwdroger huren Roermond, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Roermond? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Roermond? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Roermond",
     kicker: "Nederlands Limburg · waar de Roer in de Maas stroomt",
     rit: { afstand: "circa 130 km", tijd: "ongeveer anderhalf uur" },
@@ -44336,7 +44328,7 @@ const G: Gemeente[] = [
     slug: "weert",
     title: "Bouwdroger huren Weert, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Weert? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Weert? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Weert",
     kicker: "Nederlands Limburg · over de grens bij Bocholt",
     rit: { afstand: "circa 105 km", tijd: "ruim een uur" },
@@ -44393,7 +44385,7 @@ const G: Gemeente[] = [
     slug: "maastricht",
     title: "Bouwdroger huren Maastricht, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Maastricht? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Maastricht? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Maastricht",
     kicker: "Nederlands Limburg · stad aan de Maas",
     rit: { afstand: "circa 115 km", tijd: "ruim een uur" },
@@ -44451,7 +44443,7 @@ const G: Gemeente[] = [
     slug: "eijsden-margraten",
     title: "Bouwdroger huren Eijsden-Margraten, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Eijsden-Margraten? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Eijsden-Margraten? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Eijsden-Margraten",
     kicker: "Nederlands Limburg · tussen de Maas en het plateau",
     rit: { afstand: "circa 125 km", tijd: "ruim een uur" },
@@ -44509,7 +44501,7 @@ const G: Gemeente[] = [
     slug: "meerssen",
     title: "Bouwdroger huren Meerssen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Meerssen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Meerssen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Meerssen",
     kicker: "Nederlands Limburg · waar de Geul de Maas nadert",
     rit: { afstand: "circa 115 km", tijd: "ruim een uur" },
@@ -44567,7 +44559,7 @@ const G: Gemeente[] = [
     slug: "valkenburg-aan-de-geul",
     title: "Bouwdroger huren Valkenburg aan de Geul, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Valkenburg aan de Geul? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Valkenburg aan de Geul? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Valkenburg aan de Geul",
     kicker: "Nederlands Limburg · het Geuldal en de mergelgrotten",
     rit: { afstand: "circa 125 km", tijd: "ruim een uur" },
@@ -44625,7 +44617,7 @@ const G: Gemeente[] = [
     slug: "gulpen-wittem",
     title: "Bouwdroger huren Gulpen-Wittem, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Gulpen-Wittem? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Gulpen-Wittem? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Gulpen-Wittem",
     kicker: "Nederlands Limburg · vakwerk in het Heuvelland",
     rit: { afstand: "circa 135 km", tijd: "ongeveer anderhalf uur" },
@@ -44683,7 +44675,7 @@ const G: Gemeente[] = [
     slug: "vaals",
     title: "Bouwdroger huren Vaals, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Vaals? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Vaals? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Vaals",
     kicker: "Nederlands Limburg · bij het Drielandenpunt",
     rit: { afstand: "circa 145 km", tijd: "ongeveer anderhalf uur" },
@@ -44741,7 +44733,7 @@ const G: Gemeente[] = [
     slug: "beek",
     title: "Bouwdroger huren Beek, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Beek? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Beek? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Beek",
     kicker: "Nederlands Limburg · bij het vliegveld",
     rit: { afstand: "circa 110 km", tijd: "ruim een uur" },
@@ -44799,7 +44791,7 @@ const G: Gemeente[] = [
     slug: "stein",
     title: "Bouwdroger huren Stein, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Stein? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Stein? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Stein",
     kicker: "Nederlands Limburg · aan de Maas en de haven",
     rit: { afstand: "circa 105 km", tijd: "ongeveer een uur" },
@@ -44856,7 +44848,7 @@ const G: Gemeente[] = [
     slug: "heerlen",
     title: "Bouwdroger huren Heerlen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Heerlen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Heerlen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Heerlen",
     kicker: "Nederlands Limburg · het hart van Parkstad",
     rit: { afstand: "circa 140 km", tijd: "ongeveer anderhalf uur" },
@@ -44914,7 +44906,7 @@ const G: Gemeente[] = [
     slug: "kerkrade",
     title: "Bouwdroger huren Kerkrade, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Kerkrade? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Kerkrade? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Kerkrade",
     kicker: "Nederlands Limburg · Parkstad aan de Duitse grens",
     rit: { afstand: "circa 150 km", tijd: "ruim anderhalf uur" },
@@ -44972,7 +44964,7 @@ const G: Gemeente[] = [
     slug: "landgraaf",
     title: "Bouwdroger huren Landgraaf, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Landgraaf? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Landgraaf? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Landgraaf",
     kicker: "Nederlands Limburg · Schaesberg, Nieuwenhagen en Ubach over Worms",
     rit: { afstand: "circa 145 km", tijd: "ruim anderhalf uur" },
@@ -45030,7 +45022,7 @@ const G: Gemeente[] = [
     slug: "brunssum",
     title: "Bouwdroger huren Brunssum, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Brunssum? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Brunssum? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Brunssum",
     kicker: "Nederlands Limburg · mijnstad aan de Brunssummerheide",
     rit: { afstand: "circa 140 km", tijd: "ongeveer anderhalf uur" },
@@ -45088,7 +45080,7 @@ const G: Gemeente[] = [
     slug: "simpelveld",
     title: "Bouwdroger huren Simpelveld, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Simpelveld? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Simpelveld? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Simpelveld",
     kicker: "Nederlands Limburg · heuvelland bij Bocholtz",
     rit: { afstand: "circa 150 km", tijd: "ruim anderhalf uur" },
@@ -45146,7 +45138,7 @@ const G: Gemeente[] = [
     slug: "voerendaal",
     title: "Bouwdroger huren Voerendaal, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Voerendaal? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Voerendaal? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Voerendaal",
     kicker: "Nederlands Limburg · Kunrade, Klimmen en Ubachsberg",
     rit: { afstand: "circa 140 km", tijd: "ongeveer anderhalf uur" },
@@ -45204,7 +45196,7 @@ const G: Gemeente[] = [
     slug: "beekdaelen",
     title: "Bouwdroger huren Beekdaelen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Beekdaelen? All-in droogpakket: vaste prijs en einddatum vooraf, levering en ophaling inbegrepen. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Beekdaelen? Vergelijk een los toestel met een droogpakket. Bekijk het transporttarief per postcode of haal zelf af in Aartselaar.",
     h1: "Bouwdroger huren in Beekdaelen",
     kicker: "Nederlands Limburg · Nuth, Schinnen en Onderbanken",
     rit: { afstand: "circa 130 km", tijd: "bijna anderhalf uur" },
@@ -45262,7 +45254,7 @@ const G: Gemeente[] = [
     slug: "sittard-geleen",
     title: "Bouwdroger huren Sittard-Geleen, 100% Drooggarantie",
     description:
-      "Bouwdroger huren in Sittard-Geleen? All-in droogpakket met vaste prijs en einddatum vooraf. 100% droog of u huurt kosteloos verder.",
+      "Bouwdroger huren in Sittard-Geleen? Bekijk de huurprijs, transportkosten per postcode en voorwaarden voor de drooggarantie op uw pakket.",
     h1: "Bouwdroger huren in Sittard-Geleen",
     kicker: "Nederlands Limburg · Westelijke Mijnstreek, tegen de Maas",
     rit: { afstand: "circa 125 km", tijd: "ruim een uur" },

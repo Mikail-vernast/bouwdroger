@@ -129,7 +129,7 @@ const KlantservicePage = () => {
 
       {/* ================= BETALINGEN ================= */}
       <section className="pay-sec" id="betalingen">
-        <img className="pay-man" src="/vernast/man-betaling-2.webp" alt={t.altPay} loading="lazy" decoding="async" />
+        <img className="pay-man" src="/vernast/man-betaling-2.webp" width={1440} height={961} alt={t.altPay} loading="lazy" decoding="async" />
         <div className="wrap">
           <div className="pay-content">
             <div className="sec-head">
@@ -258,7 +258,7 @@ const KlantservicePage = () => {
             </div>
           </div>
           <div className="fixbar">
-            <img className="fb-man" src="/vernast/man-klembord.webp" alt={t.altTech} loading="lazy" decoding="async" />
+            <img className="fb-man" src="/vernast/man-klembord.webp" width={1440} height={961} alt={t.altTech} loading="lazy" decoding="async" />
             <div className="fb-b">
               <h3>{t.fbH}</h3>
               <p>{t.fbP}</p>

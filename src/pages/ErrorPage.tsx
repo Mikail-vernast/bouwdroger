@@ -1,6 +1,8 @@
+import { useEffect, useState } from "react";
 import { isRouteErrorResponse, useRouteError } from "react-router-dom";
 import "@/styles/error-page.css";
 import { lokaalPad, useCopy, useTaal, type Copy } from "@/i18n/useTaal";
+import { herstelNaDeploy, isModuleLaadfout } from "@/lib/versieSkew";
 
 /**
  * Wat de bezoeker ziet als een route crasht.
@@ -37,6 +39,8 @@ interface PaginaTekst {
   start: string;
   hulp: string;
   details: string;
+  /** Tijdens de herlading na een deploy — zie `lib/versieSkew.ts`. */
+  herstel: string;
 }
 
 const COPY = {
@@ -63,6 +67,7 @@ const COPY = {
     start: "Naar de startpagina",
     hulp: "Liever meteen iemand spreken?",
     details: "Technische details (alleen zichtbaar in ontwikkeling)",
+    herstel: "Even geduld, we halen de pagina opnieuw op…",
   },
   fr: {
     fouten: {
@@ -87,6 +92,7 @@ const COPY = {
     start: "Vers la page d'accueil",
     hulp: "Vous préférez parler à quelqu'un tout de suite ?",
     details: "Détails techniques (visibles uniquement en développement)",
+    herstel: "Un instant, nous rechargeons la page…",
   },
   en: {
     fouten: {
@@ -111,6 +117,7 @@ const COPY = {
     start: "To the homepage",
     hulp: "Rather speak to someone straight away?",
     details: "Technical details (only visible in development)",
+    herstel: "One moment, we are reloading the page…",
   },
 } satisfies Copy<PaginaTekst>;
 
@@ -137,8 +144,37 @@ const ErrorPage = () => {
   const error = useRouteError();
   const t = useCopy(COPY);
   const taal = useTaal();
+
+  /*
+    Een chunk die na een deploy niet meer bestaat is geen fout om te tonen
+    maar om te herstellen: de pagina bestaat, alleen de JavaScript ervan is
+    van een versie geleden. Eén herlading haalt de nieuwe HTML op — die staat
+    op `max-age=0, must-revalidate` — en de bezoeker landt alsnog waar hij
+    heen klikte, in plaats van op "Er liep iets mis aan onze kant".
+
+    Lukt dat niet (het pad kreeg al een herlading deze sessie), dan valt de
+    foutpagina er alsnog over heen: twee keer dezelfde chunk missen is geen
+    deploy meer. Zie `lib/versieSkew.ts`.
+  */
+  const moduleFout = isModuleLaadfout(error);
+  const [herstelt, setHerstelt] = useState(moduleFout);
+  useEffect(() => {
+    if (!moduleFout) return;
+    if (!herstelNaDeploy(window.location.pathname)) setHerstelt(false);
+  }, [moduleFout]);
+
   const copy = describe(error, t);
   const details = technicalDetails(error);
+
+  if (herstelt) {
+    return (
+      <div className="err">
+        <p className="err-wacht" role="status">
+          {t.herstel}
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="err">

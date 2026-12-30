@@ -9,7 +9,7 @@ export const REGIO: RegioEn = {
   h1: "Construction dehumidifier hire in East Flanders",
   kicker: "Ghent · Aalst · Sint-Niklaas · Dendermonde",
   intro: [
-    "Need a construction dehumidifier in East Flanders to dry screed, plasterwork or a room after water damage? We deliver to your site in Ghent, Aalst, Sint-Niklaas and the rest of the province. **At Vernast you hire a drying package with delivery, installation and collection included.** Calculate your price online or tell us about your project.",
+    "Need a construction dehumidifier in East Flanders to dry screed, plasterwork or a room after water damage? We deliver to your site in Ghent, Aalst, Sint-Niklaas and the rest of the province. **Transport fees depend on your site postcode.** Calculate your price online or tell us about your project.",
   ],
   bouw: {
     kop: "Construction drying for your project in East Flanders",
@@ -48,11 +48,11 @@ export const REGIO: RegioEn = {
   levering: {
     kop: "Delivery and installation in East Flanders",
     alineas: [
-      "We deliver to Ghent, Aalst, Sint-Niklaas, Dendermonde and the other municipalities in East Flanders. **Delivery, installation and collection are included in your drying package.** Give us the full site address, your preferred start date and a contact person. Mention anything unusual, such as a narrow passage, a floor without a fixed staircase or limited loading space, before we arrange the delivery.",
+      "We deliver to Ghent, Aalst, Sint-Niklaas, Dendermonde and the other municipalities in East Flanders. **Transport fees depend on your site postcode.** Give us the full site address, your preferred start date and a contact person. Mention anything unusual, such as a narrow passage, a floor without a fixed staircase or limited loading space, before we arrange the delivery.",
       "The technician spreads the units over the agreed drying zones and explains how to use the set-up. We also go through the condensate drain and what you check yourself during the hire. Keep the access clear and make sure the agreed power supply is available. If something changes on site or water gets in again, get in touch with us.",
     ],
     feiten: [
-      { label: "Delivery, installation and collection", waarde: "Included in the drying package" },
+      { label: "Delivery, installation and collection", waarde: "Transport fee based on postcode" },
       { label: "Delivery time", waarde: "As per your booking" },
       { label: "Floor without a fixed staircase", waarde: `Discuss in advance; ladder surcharge ${LADDER_EN} per floor` },
       { label: "Condensate pump", waarde: `${POMP_EN} per dehumidifier per day, if chosen` },
@@ -68,7 +68,7 @@ export const REGIO: RegioEn = {
       { label: "Collection point", waarde: "Boomsesteenweg 12, unit 11, Aartselaar" },
       { label: "Collection time", waarde: "By appointment" },
       { label: "Transport", waarde: "As per the instructions for the chosen unit" },
-      { label: "Prefer delivery?", waarde: "Delivery and installation included in your drying package" },
+      { label: "Prefer delivery?", waarde: "Transport fee based on postcode" },
     ],
   },
   faq: [

@@ -1,102 +1,104 @@
-import { useCopy, type Copy } from "@/i18n/useTaal";
+import { Link } from "react-router-dom";
+import { useCopy, useLokaalPad, type Copy } from "@/i18n/useTaal";
 
-type Pillar = { icon: string; alt: string; title: string; body: string; foot: string };
+type Pillar = { icon: string; pad: string; title: string; body: string; foot: string };
 
 const PILLARS_NL: Pillar[] = [
   {
     icon: "/vernast/icon-brain.webp",
-    alt: "Hersenen: berekend in plaats van gegokt",
-    title: "Geen overcapaciteit",
-    body: "Een zware industriële droger in een rijwoning droogt niet sneller, hij verbruikt alleen meer. Onze calculatie dimensioneert het pakket exact op uw volume en droogdoel: wat u nodig heeft, niets meer.",
-    foot: "Exact gedimensioneerd",
+    pad: "/machines",
+    title: "Bereken het volume",
+    body: "Vermenigvuldig de lengte, breedte en hoogte van elke kamer. Tel de volumes op en vergelijk het resultaat met het bereik van onze bouwdrogers.",
+    foot: "Vergelijk de bouwdrogers",
   },
   {
     icon: "/vernast/icon-leaf.webp",
-    alt: "Groen blad: zuinig drogen, lager verbruik",
-    title: "Zuinig voor u én het milieu",
-    body: "Onze eco-toestellen halen meer liters vocht per kilowattuur, en doordat wij nooit overdimensioneren betaalt u minder stroom tijdens de volledige huurperiode. Duurzaam drogen is gewoon goedkoper drogen.",
-    foot: "Lager verbruik, lagere factuur",
+    pad: "/gids/stroomverbruik-bouwdroger",
+    title: "Schat de stroomkosten",
+    body: "Een toestel dat 0,5 kW opneemt en 12 uur op dat vermogen draait, verbruikt 6 kWh. Vul in onze rekentool uw eigen stroomtarief en de verwachte draaitijd in.",
+    foot: "Bereken uw stroomkosten",
   },
   {
     icon: "/vernast/icon-shield.webp",
-    alt: "Gouden schild: drooggarantie",
-    title: "100% droog, gegarandeerd",
-    body: "Omdat wij berekenen in plaats van gokken, durven wij beloven wat niemand anders belooft: uw pakket droogt uw woning binnen de berekende periode. Lukt dat niet, dan huurt u kosteloos verder.*",
-    foot: "Of u huurt kosteloos verder",
+    pad: "/drooggarantie",
+    title: "100% drooggarantie*",
+    body: "Wij leveren en plaatsen uw berekende droogpakket. Blijkt bij de eindmeting dat de streefwaarde nog niet bereikt is? Dan huurt u onder de garantievoorwaarden kosteloos verder.",
+    foot: "Bekijk de voorwaarden",
   },
 ];
 
 const PILLARS_FR: Pillar[] = [
   {
     icon: "/vernast/icon-brain.webp",
-    alt: "Cerveau : calculé plutôt que deviné",
-    title: "Pas de surcapacité",
-    body: "Un lourd déshumidificateur industriel dans une maison mitoyenne ne sèche pas plus vite, il consomme seulement davantage. Notre calcul dimensionne le pack exactement selon votre volume et votre objectif de séchage : ce dont vous avez besoin, rien de plus.",
-    foot: "Dimensionné avec précision",
+    pad: "/machines",
+    title: "Calculez le volume",
+    body: "Multipliez la longueur, la largeur et la hauteur de chaque pièce. Additionnez les volumes et comparez le résultat à la capacité de nos appareils.",
+    foot: "Comparer les appareils",
   },
   {
     icon: "/vernast/icon-leaf.webp",
-    alt: "Feuille verte : séchage économe, consommation réduite",
-    title: "Économe pour vous et pour l'environnement",
-    body: "Nos appareils éco extraient plus de litres d'humidité par kilowattheure, et comme nous ne surdimensionnons jamais, vous payez moins d'électricité pendant toute la durée de location. Sécher durablement, c'est tout simplement sécher moins cher.",
-    foot: "Moins de consommation, facture plus basse",
+    pad: "/gids/stroomverbruik-bouwdroger",
+    title: "Estimez le coût de l’électricité",
+    body: "Un appareil qui absorbe 0,5 kW pendant 12 heures consomme 6 kWh. Indiquez votre tarif et la durée de fonctionnement prévue dans notre outil.",
+    foot: "Calculer le coût",
   },
   {
     icon: "/vernast/icon-shield.webp",
-    alt: "Bouclier doré : garantie de séchage",
-    title: "Sec à 100 %, garanti",
-    body: "Parce que nous calculons au lieu de deviner, nous osons promettre ce que personne d'autre ne promet : votre pack sèche votre habitation dans la période calculée. Si ce n'est pas le cas, vous continuez à louer sans frais.*",
-    foot: "Ou vous continuez à louer sans frais",
+    pad: "/drooggarantie",
+    title: "Garantie de séchage à 100 %*",
+    body: "Nous livrons et installons le pack calculé pour votre logement. Si la mesure finale indique que la valeur cible n’est pas atteinte, vous prolongez la location sans frais selon les conditions de garantie.",
+    foot: "Voir les conditions",
   },
 ];
 
 const PILLARS_EN: Pillar[] = [
   {
     icon: "/vernast/icon-brain.webp",
-    alt: "Brain: calculated instead of guessed",
-    title: "No overcapacity",
-    body: "A heavy industrial dryer in a terraced house does not dry any faster, it just uses more. Our calculation sizes the package exactly to your volume and drying goal: what you need, nothing more.",
-    foot: "Sized exactly",
+    pad: "/machines",
+    title: "Calculate the volume",
+    body: "Multiply the length, width and height of each room. Add up the volumes and compare the total with the rated volume of each dehumidifier.",
+    foot: "Compare dehumidifiers",
   },
   {
     icon: "/vernast/icon-leaf.webp",
-    alt: "Green leaf: economical drying, lower consumption",
-    title: "Economical for you and the environment",
-    body: "Our eco units extract more litres of moisture per kilowatt hour, and because we never oversize, you pay for less electricity over the whole hire period. Sustainable drying is simply cheaper drying.",
-    foot: "Lower consumption, lower bill",
+    pad: "/gids/stroomverbruik-bouwdroger",
+    title: "Estimate electricity costs",
+    body: "A unit drawing 0.5 kW for 12 hours uses 6 kWh. Enter your electricity rate and the expected running time in our calculator.",
+    foot: "Calculate electricity costs",
   },
   {
     icon: "/vernast/icon-shield.webp",
-    alt: "Gold shield: drying guarantee",
-    title: "100% dry, guaranteed",
-    body: "Because we calculate instead of guessing, we dare to promise what nobody else does: your package dries your home within the calculated period. If it does not, you keep hiring at no extra cost.*",
-    foot: "Or keep hiring at no extra cost",
+    pad: "/drooggarantie",
+    title: "100% drying guarantee*",
+    body: "We deliver and install the package calculated for your home. If the final reading is above the target, you can continue hiring free of charge under the guarantee terms.",
+    foot: "Read the terms",
   },
 ];
 
 const COPY = {
   nl: {
     pillars: PILLARS_NL,
-    kick: "Duurzaam & berekend",
-    h2: "De markt zet toestellen. Wij zetten berekening.",
-    lede: "In de sector worden vaak standaard zware drogers geplaatst, machines gedimensioneerd op grote volumes, terwijl de meeste woningen vandaag net compacter worden. Dat betekent onnodig verbruik, onnodige huur en onnodige belasting van het milieu. Wij draaien het om: eerst berekenen, dan pas plaatsen.",
+    kick: "Uw droogplan",
+    h2: "Welke bouwdroger past bij uw woning?",
+    lede: "Een woonkamer van 40 m² met een plafond van 2,5 m heeft een volume van 100 m³. Ook de temperatuur, de dikte van de chape en het vocht in de muren bepalen welke toestellen u nodig hebt.",
   },
   fr: {
     pillars: PILLARS_FR,
-    kick: "Durable et calculé",
-    h2: "Le marché place des appareils. Nous plaçons un calcul.",
-    lede: "Dans le secteur, on installe souvent par défaut de lourds déshumidificateurs, des machines dimensionnées pour de grands volumes, alors que la plupart des habitations sont aujourd'hui justement plus compactes. Résultat : une consommation inutile, une location inutile et une charge inutile pour l'environnement. Nous faisons l'inverse : d'abord calculer, ensuite seulement installer.",
+    kick: "Votre plan de séchage",
+    h2: "Quel déshumidificateur choisir pour votre logement ?",
+    lede: "Un séjour de 40 m² avec un plafond à 2,5 m représente 100 m³. La température, l’épaisseur de la chape et l’humidité des murs comptent aussi dans le choix des appareils.",
   },
   en: {
     pillars: PILLARS_EN,
-    kick: "Sustainable & calculated",
-    h2: "The market places units. We place a calculation.",
-    lede: "In this sector, heavy standard dryers are often installed by default, machines sized for large volumes, while most homes today are actually getting more compact. That means unnecessary consumption, unnecessary hire and an unnecessary burden on the environment. We turn it around: calculate first, only then install.",
+    kick: "Your drying plan",
+    h2: "Which dehumidifier suits your home?",
+    lede: "A 40 m² room with a 2.5 m ceiling has a volume of 100 m³. Room temperature, screed thickness and moisture in the walls also affect the equipment you need.",
   },
 } satisfies Copy<{ pillars: Pillar[]; kick: string; h2: string; lede: string }>;
 
 const V3Market = () => {
   const t = useCopy(COPY);
+  const lp = useLokaalPad();
   return (
   <section className="mkt" id="duurzaam">
     <div className="wrap">
@@ -109,11 +111,11 @@ const V3Market = () => {
         {t.pillars.map((pillar) => (
           <div className="mk" key={pillar.title}>
             <div className="mki">
-              <img src={pillar.icon} alt={pillar.alt} loading="lazy" />
+              <img src={pillar.icon} width={34} height={34} alt="" loading="lazy" />
             </div>
             <h3>{pillar.title}</h3>
             <p>{pillar.body}</p>
-            <div className="mkf">{pillar.foot}</div>
+            <Link className="mkf" to={lp(pillar.pad)}>{pillar.foot} <span aria-hidden="true">→</span></Link>
           </div>
         ))}
       </div>

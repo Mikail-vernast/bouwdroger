@@ -31,6 +31,7 @@ import { GEMEENTEN_MET_EN } from "./gemeenten-en/aan/index.js";
 import type { Taal } from "../i18n/taal.js";
 
 export interface GemeenteRoute {
+  land: "BE" | "NL";
   slug: string;
   /** Zoals de gemeente in een zin staat: "in Mechelen", "in Heist-op-den-Berg". */
   name: string;
@@ -319,6 +320,7 @@ const gemeente = (
   postcode: string,
   regio = "antwerpen"
 ): GemeenteRoute => ({
+  land: BELGISCH.has(regio) ? "BE" : "NL",
   slug,
   name,
   path: `/bouwdroger-huren-${slug}`,

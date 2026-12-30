@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ChangeEvent, type ReactNode } from "react";
 import { isValidEmail, maskEmail, maskPhone } from "@/lib/inputMask";
+import { EVENTS, meldConversie } from "@/lib/gtm";
 import { MAX_FILES, filterAcceptable, uploadFormFiles } from "@/lib/formUploads";
 import { CONTACT } from "@/lib/site";
 import { useCopy, useTaal } from "@/i18n/useTaal";
@@ -88,11 +89,11 @@ const LEEG: Antwoorden = {
 };
 
 /** Foto's bij de oorzaken. "anders" blijft in het type voor oude antwoorden, maar is geen keuze meer. */
-const OORZAAK_FOTO: Record<Exclude<Keuze["oorzaak"], "anders">, string> = {
-  lek: "/simulator/ws-lek.webp",
-  overstroming: "/simulator/ws-overstroming.webp",
-  dak: "/simulator/ws-dak.webp",
-  bluswater: "/simulator/ws-bluswater.webp",
+const OORZAAK_FOTO: Record<Exclude<Keuze["oorzaak"], "anders">, { src: string; height: number }> = {
+  lek: { src: "/simulator/ws-lek.webp", height: 428 },
+  overstroming: { src: "/simulator/ws-overstroming.webp", height: 428 },
+  dak: { src: "/simulator/ws-dak.webp", height: 760 },
+  bluswater: { src: "/simulator/ws-bluswater.webp", height: 507 },
 };
 
 interface Props {
@@ -212,6 +213,12 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
         setFout((taal === "nl" ? data.error : undefined) ?? t.fout(CONTACT.phoneLocal));
         return;
       }
+      /* Lead voor Google Ads, pas nadat de server de aanvraag aanvaardde. */
+      meldConversie(
+        EVENTS.vraag,
+        { bron: "waterschade-simulator", wat: "waterschade" },
+        { email: a.email, telefoon: a.telefoon, naam: `${a.voornaam} ${a.achternaam}`.trim(), postcode: a.postcode },
+      );
       setScherm(KLAAR);
     } catch {
       setFout(t.fout(CONTACT.phoneLocal));
@@ -330,6 +337,7 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
         {scherm === 0 && (
           <>
             <h2>{t.s0Kop}</h2>
+            <p className="ds-sub">{t.s0Uitleg}</p>
             {/*
               One full photo per cause with its name on it, and a ring that turns into a green
               tick when picked — the house-type cards of the drying simulator. "Iets anders"
@@ -338,7 +346,7 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
             <div className="ds-wsfotos" role="radiogroup" aria-label={t.s0Kop}>
               {(Object.keys(OORZAAK_FOTO) as (keyof typeof OORZAAK_FOTO)[]).map((k) => (
                 <button key={k} type="button" role="radio" aria-checked={a.oorzaak === k} className={`ds-wsfoto${a.oorzaak === k ? " on" : ""}`} onClick={() => kiesOorzaak(k)}>
-                  <img src={OORZAAK_FOTO[k]} alt="" loading="lazy" decoding="async" />
+                  <img {...OORZAAK_FOTO[k]} width={760} alt="" loading="lazy" decoding="async" />
                   <span className="ds-wsfoto-t">
                     <b>{t.oorzaken[k]}</b>
                     <small>{t.oorzaakSub[k]}</small>

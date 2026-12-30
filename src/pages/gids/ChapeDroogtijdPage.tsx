@@ -96,7 +96,7 @@ const ChapeDroogtijdPage = () => {
     kick={t.kick}
     h1={t.h1}
     intro={t.intro}
-    heroImg={{ src: "/vernast/drie-vakmannen.webp", alt: t.heroAlt }}
+    heroImg={{ src: "/vernast/drie-vakmannen.webp", afmetingen: [1400, 934], alt: t.heroAlt }}
     heroBadge={
       <div className="fbadge" style={{ top: "-30px", left: "2%", zIndex: 0 }}>
         <span className="ic">
@@ -502,6 +502,7 @@ const ChapeDroogtijdPage = () => {
           <img
             className="mb-man"
             src="/vernast/man-duim-kabels.webp"
+            width={1400} height={934}
             alt={t.mbAlt}
             style={{ width: "min(30%,320px)" }}
           />

@@ -362,7 +362,16 @@
   font-size: 13px; font-weight: 700; background: #fff; border: 2px solid #e4e0dc;
   color: var(--txt-dim); box-shadow: 0 0 0 5px var(--page);
 }
-.as .steps .sl { font-size: 13.5px; font-weight: 600; color: var(--txt-dim); text-align: center; }
+/*
+  `max-width` en het breken zijn de vangnetten onder de zachte afbreekstreepjes
+  in de labels: een kolom is op een gsm nog geen 60 px, en een label dat niet
+  breekt loopt gewoon over zijn buren heen -- de bollen staan dan netjes maar de
+  tekst is onleesbaar.
+*/
+.as .steps .sl {
+  font-size: 13.5px; font-weight: 600; color: var(--txt-dim); text-align: center;
+  max-width: 100%; hyphens: auto; overflow-wrap: break-word; line-height: 1.25;
+}
 .as .steps li.done .sn { background: var(--red); border-color: var(--red); color: #fff; }
 .as .steps li.done .sl { color: var(--txt); }
 /* De ring zegt "u staat hier" zonder een vierde kleur toe te voegen. */
@@ -514,7 +523,14 @@
 
 /* ---------- responsief ---------- */
 @media (max-width: 1000px) {
-  .as .shop, .as .two { grid-template-columns: 1fr; }
+  /*
+    `1fr` is `minmax(auto, 1fr)`: de kolom wordt nooit smaller dan de
+    min-content van wat erin staat. Op een gsm duwde de winkelwagen zichzelf
+    daarmee op 474 px in een venster van 390, en `.v3c.as` (overflow-x: hidden)
+    sneed de rechterkant eraf — bedragen, de knop "Verder boeken" en de helft
+    van elke toestelnaam waren weg. `minmax(0, …)` laat de kolom wél krimpen.
+  */
+  .as .shop, .as .two { grid-template-columns: minmax(0, 1fr); }
   .as .mini { display: none; }
   .as .bar { display: flex; }
   .as .ovz { position: static; }

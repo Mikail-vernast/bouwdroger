@@ -172,6 +172,7 @@ const VerhuurAfhalenPage = () => {
 
         </div>
 
+        <h2 className="sr-only">Bouwdrogers, ventilatoren en kachels per week</h2>
         <div className="shop">
           <div className="grid">
             {zichtbaar.map((product) => {
@@ -191,7 +192,7 @@ const VerhuurAfhalenPage = () => {
                     aria-label={`Meer over ${product.short}`}
                     onClick={() => setInfo(product.key)}
                   >
-                    <img src={product.image} alt={product.name} loading="lazy" decoding="async" />
+                    <img src={product.image} width={600} height={600} alt={product.name} loading="lazy" decoding="async" />
                     {product.badge && <span className="tag">{product.badge}</span>}
                   </button>
                   <div className="bd">

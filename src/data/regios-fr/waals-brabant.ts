@@ -10,7 +10,7 @@ export const REGIO: RegioFr = {
   h1: "Location de déshumidificateur de chantier en Brabant wallon",
   kicker: "Brabant wallon · livraison dans les 27 communes",
   intro: [
-    "Vous cherchez un déshumidificateur de chantier à louer en Brabant wallon pour une construction neuve, une rénovation ou des dégâts des eaux ? Vernast livre et installe les appareils sur votre chantier à Wavre, Waterloo, Nivelles et dans le reste de la province. **Votre pack de séchage comprend la livraison, l'installation et la reprise des appareils.** Calculez votre prix de location en ligne ou contactez-nous pour un conseil sur votre projet.",
+    "Vous cherchez un déshumidificateur de chantier à louer en Brabant wallon pour une construction neuve, une rénovation ou des dégâts des eaux ? Vernast livre et installe les appareils sur votre chantier à Wavre, Waterloo, Nivelles et dans le reste de la province. **Les frais de transport dépendent du code postal du chantier.** Calculez votre prix de location en ligne ou contactez-nous pour un conseil sur votre projet.",
   ],
   bouw: {
     kop: "Le séchage de votre projet en Brabant wallon",
@@ -49,11 +49,11 @@ export const REGIO: RegioFr = {
   levering: {
     kop: "Livraison et installation en Brabant wallon",
     alineas: [
-      "Nous livrons à Wavre, Waterloo, Nivelles, Braine-l'Alleud et dans les autres communes du Brabant wallon. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Communiquez l'adresse complète du chantier, la date de début souhaitée et une personne de contact. Signalez les particularités, comme un passage étroit, un étage sans escalier fixe ou une zone de chargement limitée, avant que nous fixions la livraison.",
+      "Nous livrons à Wavre, Waterloo, Nivelles, Braine-l'Alleud et dans les autres communes du Brabant wallon. **Les frais de transport dépendent du code postal du chantier.** Communiquez l'adresse complète du chantier, la date de début souhaitée et une personne de contact. Signalez les particularités, comme un passage étroit, un étage sans escalier fixe ou une zone de chargement limitée, avant que nous fixions la livraison.",
       "Le technicien répartit les appareils sur les zones de séchage convenues et explique comment utiliser le dispositif. Nous parlons aussi de l'évacuation des condensats et de ce que vous contrôlez vous-même pendant la location. Gardez l'accès libre et veillez à ce que l'alimentation électrique convenue soit disponible. Si quelque chose change sur le chantier ou si l'eau entre à nouveau, contactez-nous.",
     ],
     feiten: [
-      { label: "Livraison, installation et reprise", waarde: "Comprises dans le pack de séchage" },
+      { label: "Livraison, installation et reprise", waarde: "Transport selon le code postal" },
       { label: "Moment de livraison", waarde: "Selon votre réservation" },
       { label: "Étage sans escalier fixe", waarde: `À signaler au préalable ; supplément échelle de ${LADDER_FR} par étage` },
       { label: "Pompe à condensats", waarde: `${POMP_FR} par déshumidificateur et par jour, si choisie` },
@@ -69,7 +69,7 @@ export const REGIO: RegioFr = {
       { label: "Point d'enlèvement", waarde: "Boomsesteenweg 12, unit 11, Aartselaar" },
       { label: "Moment d'enlèvement", waarde: "Sur rendez-vous" },
       { label: "Transport", waarde: "Selon les instructions de l'appareil choisi" },
-      { label: "Vous préférez la livraison ?", waarde: "Livraison et installation comprises dans votre pack de séchage" },
+      { label: "Vous préférez la livraison ?", waarde: "Transport selon le code postal" },
     ],
   },
   faq: [

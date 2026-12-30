@@ -15,9 +15,9 @@ import type { SeoEntry, SeoSleutel } from "./seo";
  */
 export const SEO_FR: Record<SeoSleutel, SeoEntry> = {
   home: {
-    title: "Location déshumidificateur de chantier en 24 h | Vernast",
+    title: "Location de déshumidificateurs de chantier | Vernast",
     description:
-      "Calculez le déshumidificateur de chantier qu'il vous faut et réservez en ligne. Livraison, installation, mesure d'humidité et enlèvement compris, en 24 h.",
+      "Louez un déshumidificateur seul ou en pack avec installation et mesures d’humidité. Consultez les frais de livraison ou retirez le matériel à Aartselaar.",
   },
 
   /* ---------- Applications ---------- */

@@ -816,7 +816,7 @@ const VerhuurPakketPage = () => {
                   <link rel="preconnect" href="https://zqzrdzpfxqlwrojxsqdl.supabase.co" />
                   <link rel="preload" href={gallery[0]} as="image" fetchPriority="high" />
                 </Head>
-                <img src={gallery[shot] ?? gallery[0]} alt={galleryAlts[shot] ?? galleryAlts[0]} fetchPriority="high" decoding="async" />
+                <img src={gallery[shot] ?? gallery[0]} width={600} height={600} alt={galleryAlts[shot] ?? galleryAlts[0]} fetchPriority="high" decoding="async" />
                 {/*
                   Geen rij miniaturen meer onder de foto: acht tegels duwden de pagina
                   een scherm lager zonder dat iemand ze nodig had om te boeken. De klant
@@ -857,7 +857,7 @@ const VerhuurPakketPage = () => {
                         aria-label={`${t.afbeelding(i + 1)}: ${galleryAlts[i]}`}
                         aria-pressed={i === shot}
                       >
-                        <img src={src} alt="" loading="lazy" decoding="async" />
+                        <img src={src} width={48} height={48} alt="" loading="lazy" decoding="async" />
                       </button>
                     ))}
                   </div>
@@ -1061,7 +1061,7 @@ const VerhuurPakketPage = () => {
             <img className="pk-bel-team" src="/vernast/man-zen-crop.webp" alt="" width={1225} height={1440} loading="lazy" decoding="async" />
             <div className="pk-bel-tekst">
               <div className="pk-bel-kicker">{t.belKicker}</div>
-              <h3>{t.belKop}</h3>
+              <h2>{t.belKop}</h2>
               <p>{t.belTekst}</p>
             </div>
             <div className="pk-bel-knoppen">
@@ -1094,7 +1094,7 @@ const VerhuurPakketPage = () => {
                   {items.map((it) => (
                     <div className="dev" key={it.k}>
                       {/* Eerst de foto, dan het aantal (07-12-2026): het toestel herken je, het getal lees je. */}
-                      <img src={toestelBeeld(it.k).src} alt={toestelBeeld(it.k).alt} loading="lazy" decoding="async" />
+                      <img src={toestelBeeld(it.k).src} width={52} height={52} alt={toestelBeeld(it.k).alt} loading="lazy" decoding="async" />
                       <span className="dq">{it.q}×</span>
                       {/*
                         Soort + model als titel ("Bouwdroger Boost"), daaronder
@@ -1215,7 +1215,7 @@ const VerhuurPakketPage = () => {
                 const beeld = toestelBeeld((["small", "axiaal", "kachel"] as const)[i] ?? "small");
                 return (
                   <div className="wp-p" key={titel}>
-                    <img src={beeld.src} alt="" loading="lazy" decoding="async" />
+                    <img src={beeld.src} width={34} height={34} alt="" loading="lazy" decoding="async" />
                     <h3>{titel}</h3>
                     <p>{t.rbKort[i]}</p>
                   </div>

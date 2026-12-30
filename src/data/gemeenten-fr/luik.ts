@@ -613,7 +613,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     afhalen: {
       kop: "Enlèvement : deux heures de route pour un appareil",
       alinea:
-        "Notre point d'enlèvement à Aartselaar est à **environ une heure** de Hannut : aller-retour, vous y perdez une demi-matinée. Pour une ferme ou une maison entière, mieux vaut choisir la livraison : **la livraison et l'installation sont comprises dans le prix du pack**, et vous ne devez pas soulever d'appareils lourds.",
+        "Notre point d'enlèvement à Aartselaar est à **environ une heure** de Hannut : aller-retour, vous y perdez une demi-matinée. Pour une ferme ou une maison entière, mieux vaut choisir la livraison : **le technicien installe les appareils**, et vous ne devez pas soulever d'appareils lourds.",
     },
     buren: ["lijsem", "wasseiges", "braives", "geer"],
     faq: [
@@ -1871,7 +1871,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     afhalen: {
       kop: "Venir chercher depuis Tinlot vous prend une demi-journée",
       alinea:
-        "Avec environ une heure et demie par trajet, vous passez **environ trois heures sur la route** aller et retour. Deux ou trois déshumidificateurs et un chauffage pour une construction neuve n'entrent d'ailleurs pas dans une voiture. **Un pack de séchage comprend la livraison et la reprise**, ainsi que la mesure d'humidité au départ et à la reprise.",
+        "Avec environ une heure et demie par trajet, vous passez **environ trois heures sur la route** aller et retour. Deux ou trois déshumidificateurs et un chauffage pour une construction neuve n'entrent d'ailleurs pas dans une voiture. **Nous organisons la livraison et la reprise**, ainsi que la mesure d'humidité au départ et à la reprise.",
     },
     buren: ["nandrin", "clavier", "ouffet"],
     faq: [
@@ -2915,7 +2915,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "Combien d'appareils me faut-il pour une ferme avec trois logements ?",
-        a: "Comptez un déshumidificateur par logement, avec un chauffage dans les parties qui n'ont pas encore de chauffage. Le nombre exact dépend du volume et de l'épaisseur de la chape et de l'enduit. Dans le calculateur, vous voyez à l'avance le prix du pack, livraison et deux mesures comprises.",
+        a: "Comptez un déshumidificateur par logement, avec un chauffage dans les parties qui n'ont pas encore de chauffage. Le nombre exact dépend du volume et de l'épaisseur de la chape et de l'enduit. Dans le calculateur, vous voyez à l'avance le prix du pack, avec deux mesures et les frais de transport.",
       },
     ],
     realisaties: [],
@@ -3011,7 +3011,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     afhalen: {
       kop: "Venir chercher depuis Clavier : comptez une demi-journée",
       alinea:
-        "Jusqu'à notre point d'enlèvement à Aartselaar et retour, vous êtes **plus de trois heures sur la route**, chaque fois un peu plus d'une heure et demie par trajet. Pour une rénovation de plusieurs semaines, vous devez aussi ramener les appareils ensuite : cela fait deux fois une demi-journée. **Avec un pack de séchage, la livraison et la reprise sont comprises.**",
+        "Jusqu'à notre point d'enlèvement à Aartselaar et retour, vous êtes **plus de trois heures sur la route**, chaque fois un peu plus d'une heure et demie par trajet. Pour une rénovation de plusieurs semaines, vous devez aussi ramener les appareils ensuite : cela fait deux fois une demi-journée. **Les frais de transport dépendent du code postal du chantier.**",
     },
     buren: ["modave", "tinlot", "ouffet", "havelange"],
     faq: [
@@ -3239,7 +3239,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     afhalen: {
       kop: "Venir chercher à Aartselaar : un peu plus d'une heure par trajet",
       alinea:
-        "Notre point d'enlèvement se trouve à un peu plus d'une heure de route de Huy, et vous faites ce trajet deux fois : pour venir chercher l'appareil et pour le ramener. **La livraison est comprise dans le prix d'un pack de séchage**, et le technicien reprend aussi les appareils ensuite.",
+        "Notre point d'enlèvement se trouve à un peu plus d'une heure de route de Huy, et vous faites ce trajet deux fois : pour venir chercher l'appareil et pour le ramener. **Le devis précise les frais de transport**, et le technicien reprend aussi les appareils ensuite.",
     },
     buren: ["amay", "wanze", "villers-le-bouillet", "marchin"],
     faq: [
@@ -3357,7 +3357,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     afhalen: {
       kop: "Venir chercher depuis Marchin vous coûte presque une demi-journée",
       alinea:
-        "Aartselaar se trouve à environ une heure et demie de route de Marchin. Aller-retour, vous passez **trois heures en voiture** pour un seul appareil, et autant pour le ramener. La livraison est comprise dans le prix du pack de séchage et vous épargne ces trajets.",
+        "Aartselaar se trouve à environ une heure et demie de route de Marchin. Aller-retour, vous passez **trois heures en voiture** pour un seul appareil, et autant pour le ramener. La livraison vous épargne ces trajets.",
     },
     buren: ["hoei", "modave"],
     faq: [

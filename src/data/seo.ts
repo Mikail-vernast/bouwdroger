@@ -21,22 +21,16 @@ export interface SeoEntry {
 
 export const SEO = {
   home: {
-    title: "Bouwdroger huren in Vlaanderen - morgen geleverd | Vernast",
-    /*
-      "Binnen 24 uur in heel Vlaanderen" stond hier terwijl Brugge en Ieper op
-      ruim honderd kilometer liggen en daar een transportvergoeding geldt. De
-      belofte is nu wat ze altijd al was in de buurt van het magazijn, met de
-      afstand er eerlijk naast.
-    */
+    title: "Bouwdroger huren | 100% drooggarantie op pakketten | Vernast",
     description:
-      "Bereken welke bouwdroger u nodig heeft en boek meteen online. Levering, installatie en ophaling inbegrepen binnen 50 km; daarbuiten een vaste vergoeding.",
+      "Bouwdroger huren in Vlaanderen? Kies een droogpakket met levering, plaatsing en vochtmetingen. Nog niet droog? Dan huurt u onder voorwaarden gratis verder.",
   },
 
   /* ---------- Toepassingen: elk een eigen zoekintentie ---------- */
   nieuwbouw: {
-    title: "Bouwdroger voor chape en pleisterwerk drogen | Vernast",
+    title: "Bouwdroging in nieuwbouw | Chape en pleisterwerk | Vernast",
     description:
-      "Chape gelegd of net gepleisterd? Droog tot vier keer sneller met een professionele bouwdroger. Levering aan huis, installatie en gratis vochtmeting inbegrepen.",
+      "Hoe lang moeten chape en pleisterwerk drogen? Bekijk de richttijden per laagdikte en bereken een droogpakket voor uw nieuwbouw met plaatsing en vochtmeting.",
   },
   /* Twee eigen dienstpagina's sinds 12-11-2026. "Chape drogen" en
      "pleisterwerk drogen" zijn twee zoekvragen van twee verschillende mensen;
@@ -90,14 +84,14 @@ export const SEO = {
 
   /* ---------- Aanbod ---------- */
   machines: {
-    title: "Bouwdrogers, ventilatoren en bouwkachels huren | Vernast",
+    title: "Welke bouwdroger heb ik nodig? Vergelijk modellen | Vernast",
     description:
-      "Bekijk alle toestellen die u bij ons huurt: condensontvochtigers van 50 tot 90 l per dag, axiaal- en radiaalventilatoren en elektrische bouwkachels.",
+      "Vergelijk bouwdrogers op bereik in m³, capaciteit, stroomverbruik en huurprijs. Ontdek wanneer u ook een ventilator of bouwkachel nodig hebt.",
   },
   prijzen: {
-    title: "Bouwdroger huren: prijzen en Drooggarantie | Vernast",
+    title: "Bouwdroger huren per week | Prijzen voor 1, 2 en 4 weken",
     description:
-      "Bekijk de prijs van een bouwdroger per dag, week of droogpakket. Geen waarborg en 100% Drooggarantie op berekende pakketten met plaatsing.",
+      "Vergelijk de huurprijs van drie bouwdrogers per dag en per week. Bekijk wat afhalen of leveren kost en bereken een droogpakket met plaatsing.",
   },
 
   /* ---------- Service ---------- */
@@ -204,15 +198,15 @@ export const SEO = {
   gidsStroomverbruik: {
     title: "Stroomverbruik bouwdroger: wat kost het per dag? | Vernast",
     description:
-      "Hoeveel stroom verbruikt een bouwdroger? Het vermogen van onze toestellen, een rekenvoorbeeld per dag en per week, en waarom hij 's nachts mag doordraaien.",
+      "Bereken het stroomverbruik van een bouwdroger in kWh en euro per dag, week of maand. Kies uw toestel, draaiuren en eigen elektriciteitstarief.",
   },
   /* "Luchtontvochtiger" en "ontvochtiger huren" stonden nergens op de site
      behalve in de realisaties, terwijl de toestellen zelf condensontvochtigers
      zijn. Commercieel, maar een ander woord dan /prijzen ("bouwdroger"). */
   luchtontvochtigerHuren: {
-    title: "Luchtontvochtiger huren voor kelder en bouw | Vernast",
+    title: "Luchtontvochtiger huren voor kelder of waterschade | Vernast",
     description:
-      "Luchtontvochtiger huren voor een vochtige kelder, na waterschade of in nieuwbouw. Condensontvochtigers van 50 tot 110 liter per dag, met dagprijs en levering.",
+      "Huur een luchtontvochtiger voor uw kelder of na een lek. Vergelijk modellen per ruimtevolume en weekprijs. Haal af in Aartselaar of kies voor levering.",
   },
 
   /* ---------- Juridisch ---------- */

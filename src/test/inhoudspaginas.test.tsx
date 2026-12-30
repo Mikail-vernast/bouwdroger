@@ -22,11 +22,11 @@ import { droogtermijnen, natuurlijkeChapeWeken, termijnLabel } from "@/lib/droog
 const MIN_WOORDEN = 800;
 
 const PAGINAS: { pad: string; Pagina: ComponentType; h1: RegExp }[] = [
-  { pad: "/nieuwbouw-drogen", Pagina: NieuwbouwPage, h1: /chape en pleisterwerk drogen/i },
+  { pad: "/nieuwbouw-drogen", Pagina: NieuwbouwPage, h1: /nieuwbouw drogen na chape en pleisterwerk/i },
   { pad: "/waterschade", Pagina: WaterschadePage, h1: /waterschade drogen/i },
   { pad: "/renovatie", Pagina: RenovatiePage, h1: /vochtige kelder/i },
-  { pad: "/prijzen", Pagina: PrijzenPage, h1: /bouwdroger huren: prijzen/i },
-  { pad: "/machines", Pagina: MachinesPage, h1: /bouwdrogers, ventilatoren/i },
+  { pad: "/prijzen", Pagina: PrijzenPage, h1: /wat kost een bouwdroger huren/i },
+  { pad: "/machines", Pagina: MachinesPage, h1: /welke bouwdroger heb ik nodig/i },
 ];
 
 function toon(pad: string, Pagina: ComponentType): HTMLElement {
@@ -45,6 +45,20 @@ function toon(pad: string, Pagina: ComponentType): HTMLElement {
 const woorden = (t: string) => t.split(/\s+/).filter(Boolean).length;
 
 describe("inhoudspagina's", () => {
+  it("biedt vanuit de machinekeuze een directe link naar de vergelijking en de huurprijzen", () => {
+    const main = toon("/machines", MachinesPage);
+    expect(main.querySelector('.hero a[href="#capaciteit"]')).toBeTruthy();
+    expect(main.querySelector("#capaciteit table")).toBeTruthy();
+    expect(main.querySelector('#capaciteit a[href="/prijzen"]')).toBeTruthy();
+  });
+
+  it("verbindt de droogpakketten voor nieuwbouw met prijzen en verhuur", () => {
+    const main = toon("/nieuwbouw-drogen", NieuwbouwPage);
+    for (const pad of ["/", "/prijzen", "/verhuur/machines"]) {
+      expect(main.querySelector(`#pakketten a[href="${pad}"]`)).toBeTruthy();
+    }
+  });
+
   it.each(PAGINAS)("$pad: minstens 800 woorden hoofdtekst", ({ pad, Pagina }) => {
     expect(woorden(toon(pad, Pagina).textContent ?? "")).toBeGreaterThanOrEqual(MIN_WOORDEN);
   });

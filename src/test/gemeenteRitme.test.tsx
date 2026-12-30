@@ -1,9 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { render } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, useLocation } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
-import GemeentePage from "@/pages/GemeentePage";
-import { GEMEENTE_ROUTES } from "@/data/gemeente-slugs";
+import GemeenteSjabloon from "@/pages/plaats/GemeenteSjabloon";
+import { GEMEENTE_BY_SLUG } from "@/data/gemeenten";
+import { REGIO_BY_SLUG } from "@/data/regios";
+import { GEMEENTE_BY_PATH, GEMEENTE_ROUTES } from "@/data/gemeente-slugs";
+
+function GemeentePage() {
+  const route = GEMEENTE_BY_PATH[useLocation().pathname];
+  return <GemeenteSjabloon gemeente={GEMEENTE_BY_SLUG[route.slug]} beeld={REGIO_BY_SLUG[route.regio].beeld} />;
+}
 
 /**
  * Dezelfde regel als op de provinciepagina's: wit en rood wisselen strikt af,

@@ -11,7 +11,19 @@ export default defineConfig(() => ({
       overlay: false,
     },
   },
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      name: "statische-routedata",
+      // Alleen de clientbuild van vite-react-ssg maakt een SSR-manifest.
+      // Bij een gewone Vite-build en in dev blijven de loaders actief.
+      config: ({ build }) => ({
+        define: {
+          "import.meta.env.SSG_CLIENT": JSON.stringify(Boolean(build?.ssrManifest && !build.ssr)),
+        },
+      }),
+    },
+  ],
   /*
     `SSG_ALLEEN_NL=1 npx vite-react-ssg build`: only the Dutch pages, for a
     quick local test build. Never for a deploy: /fr and /en would be missing.

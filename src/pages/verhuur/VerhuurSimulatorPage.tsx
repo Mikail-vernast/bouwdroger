@@ -1206,7 +1206,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   const startscherm = (
     <>
       <div className="ds-start-top">
-        <Link to={lp("/")}><img src="/vernast/logo-horizontal-black.webp" alt="Vernast" /></Link>
+        <Link to={lp("/")}><img src="/vernast/logo-horizontal-black.webp" width={400} height={67} alt="Vernast" /></Link>
         <a href={`tel:${CONTACT.phoneE164}`}>{CONTACT.phoneLocal}</a>
       </div>
       <div className="ds-start-midden">

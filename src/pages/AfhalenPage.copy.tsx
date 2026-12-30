@@ -192,7 +192,7 @@ export const AFHALEN_COPY = {
         ],
         [
           "Hoe lang kan ik een toestel afhalen, en kan ik verlengen?",
-          "U kiest bij de reservatie een periode in hele weken, van 1 tot 8 weken. Vanaf 4 weken zakt de huurprijs met 10%, oplopend tot 15% bij 8 weken. Is de ruimte op het einde nog niet droog, dan verlengt u online, u betaalt dan alleen de extra dagen aan hetzelfde dagtarief. Doe dat liefst vóór de einddatum: dan blijft het toestel voor u gereserveerd in plaats van naar de volgende klant te gaan.",
+          "U kiest bij de reservatie een periode in hele weken, van 1 tot 8 weken. U ziet de totale huurprijs voor de gekozen periode vóór u boekt. Is de ruimte op het einde nog niet droog, dan verlengt u online, u betaalt dan alleen de extra dagen aan hetzelfde dagtarief. Doe dat liefst vóór de einddatum: dan blijft het toestel voor u gereserveerd in plaats van naar de volgende klant te gaan.",
         ],
         [
           "Moet ik een waarborg betalen?",
@@ -378,7 +378,7 @@ export const AFHALEN_COPY = {
         ],
         [
           "Pour combien de temps puis-je enlever un appareil, et puis-je prolonger ?",
-          "Lors de la réservation, vous choisissez une période en semaines entières, de 1 à 8 semaines. À partir de 4 semaines, le prix de location baisse de 10 %, jusqu'à 15 % pour 8 semaines. Si la pièce n'est pas encore sèche à la fin, vous prolongez en ligne et ne payez que les jours supplémentaires au même tarif journalier. Faites-le de préférence avant la date de fin : l'appareil reste alors réservé pour vous au lieu de partir chez le client suivant.",
+          "Lors de la réservation, vous choisissez une période en semaines entières, de 1 à 8 semaines. Le prix total pour la durée choisie s’affiche avant la réservation. Si la pièce n'est pas encore sèche à la fin, vous prolongez en ligne et ne payez que les jours supplémentaires au même tarif journalier. Faites-le de préférence avant la date de fin : l'appareil reste alors réservé pour vous au lieu de partir chez le client suivant.",
         ],
         [
           "Dois-je payer une caution ?",
@@ -569,7 +569,7 @@ export const AFHALEN_COPY = {
         ],
         [
           "How long can I collect a machine for, and can I extend?",
-          "When booking you choose a period in whole weeks, from 1 to 8 weeks. From 4 weeks the hire price drops by 10%, rising to 15% for 8 weeks. If the room is still not dry at the end, you extend online and only pay for the extra days at the same daily rate. Ideally do that before the end date: the machine then stays reserved for you instead of going to the next customer.",
+          "When booking you choose a period in whole weeks, from 1 to 8 weeks. You can see the total price for your chosen period before booking. If the room is still not dry at the end, you extend online and only pay for the extra days at the same daily rate. Ideally do that before the end date: the machine then stays reserved for you instead of going to the next customer.",
         ],
         [
           "Do I have to pay a deposit?",

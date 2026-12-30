@@ -351,6 +351,7 @@ const MachinesPage = () => {
               <h1>{t.heroH1}</h1>
               <p>{t.heroP}</p>
               <div className="jump">
+                <a href="#capaciteit">{t.vergelijk}</a>
                 <a href="#bouwdrogers"><DropIcon size={15} /> {t.groepen.bouwdrogers.kop}</a>
                 <a href="#ventilatoren"><WindIcon size={15} /> {t.groepen.ventilatoren.kop}</a>
                 <a href="#verwarming"><ThermoIcon size={15} /> {t.groepen.verwarming.kop}</a>
@@ -476,7 +477,7 @@ const MachinesPage = () => {
       </section>
 
       {/* ================= CAPACITEIT ================= */}
-      <section className="sr">
+      <section className="sr" id="capaciteit">
         <div className="wrap">
           <div className="sec-head">
             <span className="kick">{t.capKick}</span>

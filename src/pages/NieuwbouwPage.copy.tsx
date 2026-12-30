@@ -139,24 +139,24 @@ const nl = {
   verderLezenKicker: "Verder lezen",
   verderLezenTitel: "Verder lezen over chape en pleisterwerk drogen",
 
-  schemaNaam: "Chape en pleisterwerk drogen",
+  schemaNaam: "Bouwdroging in nieuwbouw",
   schemaBeschrijving:
-    "Actieve droging van verse chape en pleisterwerk in nieuwbouw, zodat vloerder en schilder weken vroeger kunnen starten.",
+    "Droogpakketten voor chape en pleisterwerk met plaatsing en vochtmetingen bij de start en de oplevering.",
   schemaType: "Bouwdroging",
   home: "Home",
 
-  heroKicker: "Nieuwbouw & verbouwing",
-  heroH1: "Chape en pleisterwerk drogen in weken, niet in maanden.",
+  heroKicker: "Bouwdroging in nieuwbouw",
+  heroH1: "Uw nieuwbouw drogen na chape en pleisterwerk",
   heroP:
-    "In een nieuwbouwwoning zit al snel duizend liter water: in de chape, in het pleisterwerk, in het metselwerk. Dat moet eruit voor de vloerder en de schilder kunnen starten. Een bouwdroger, een ventilator en bij koud weer een bouwkachel halen het er gecontroleerd uit, in weken in plaats van maanden.",
+    "Wanneer kan de vloerder of schilder beginnen? Bekijk de richttijden per laagdikte en bereken uw droogpakket met de oppervlakte en plafondhoogte van uw woning. Laat het restvocht meten voor u de afwerking plant.",
   ctaPakket: "Bereken uw droogpakket",
   heroAlt: "Bouwdroger aan het werk op een verse chape in een nieuwbouwwoning",
   badge: `${kortsteTermijn} tot ${langsteTermijn} weken`,
   badgeSub: `in plaats van ± ${natuurlijkeChapeWeken(6)} weken natuurlijk`,
 
   vsKicker: "Het verschil",
-  vsH2: "Natuurlijk drogen duurt zo lang als het weer beslist.",
-  vsLede: `Een chape van 6 cm die op zichzelf droogt, doet daar onder goede omstandigheden zo'n ${natuurlijkeChapeWeken(6)} weken over. In november zijn die omstandigheden er niet, en dan wordt het wachten tot het voorjaar. Actief drogen haalt die onzekerheid eruit.`,
+  vsH2: "Hoeveel tijd voorziet u voor de droging?",
+  vsLede: `Een zandcementchape van 6 cm droogt onder goede omstandigheden in ongeveer ${natuurlijkeChapeWeken(6)} weken. In een koude, vochtige woning duurt het langer. Stem de start van de actieve droging af met uw chapper en controleer de voorschriften van de fabrikant.`,
   vsZonder: "Zonder bouwdroger",
   vsMet: "Met een Vernast-droogpakket",
 
@@ -199,10 +199,11 @@ const nl = {
     "Voor een standaard gezinswoning is de Performance het toestel dat we het vaakst leveren. Gaat het om een volledige woning, dan wordt het een droogpakket: de Calculator rekent uw volume en chapedikte door naar de juiste combinatie, met ventilator en bouwkachel waar uw werf die nodig heeft.",
   pNote: (lp: Lp): ReactNode => (
     <>
-      <b>Liever zelf ophalen?</b> Losse bouwdrogers, ventilatoren en bouwkachels haalt u aan
-      afhaalprijs op in ons <Link to={lp("/verhuur/machines")}>afhaalpunt langs de A12 in
-      Aartselaar</Link>. De vochtmeting en de drooggarantie horen dan niet bij de huur, maar
-      het toestel is hetzelfde.
+      <b>Zelf een bouwdroger plaatsen?</b> Bekijk de{" "}
+      <Link to={lp("/prijzen")}>huurprijzen per week</Link> en{" "}
+      <Link to={lp("/verhuur/machines")}>reserveer een los toestel</Link> voor afhaling of levering.
+      Wilt u een <Link to={lp("/")}>bouwdroger huren met plaatsing</Link>, dan zijn vochtmetingen
+      en drooggarantie inbegrepen bij een berekend droogpakket.
     </>
   ),
 

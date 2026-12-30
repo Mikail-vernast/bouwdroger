@@ -15,7 +15,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Gand · livraison sur votre chantier",
     rit: { afstand: "environ 60 km", tijd: "environ cinquante minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Gand pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Gand pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Gand",
@@ -46,7 +46,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Gand",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Gand, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Gand, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Gand",
@@ -90,7 +90,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Alost · livraison sur votre chantier",
     rit: { afstand: "environ 45 km", tijd: "environ quarante minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Alost pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Alost pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Alost",
@@ -121,7 +121,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Alost",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Alost, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Alost, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Alost",
@@ -165,7 +165,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Audenarde · livraison sur votre chantier",
     rit: { afstand: "environ 80 km", tijd: "environ une heure et dix minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Audenarde pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Audenarde pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Audenarde",
@@ -196,7 +196,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Audenarde",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Audenarde, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Audenarde, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Audenarde",
@@ -240,7 +240,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Renaix · livraison sur votre chantier",
     rit: { afstand: "environ 90 km", tijd: "environ une heure et quart" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Renaix pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Renaix pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Renaix",
@@ -271,7 +271,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Renaix",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Renaix, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Renaix, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Renaix",
@@ -315,7 +315,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Zottegem · livraison sur votre chantier",
     rit: { afstand: "environ 63 km", tijd: "environ cinquante-cinq minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Zottegem pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Zottegem pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Zottegem",
@@ -346,7 +346,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Zottegem",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Zottegem, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Zottegem, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Zottegem",
@@ -390,7 +390,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Brakel · livraison sur votre chantier",
     rit: { afstand: "environ 75 km", tijd: "environ une heure" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Brakel pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Brakel pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Brakel",
@@ -421,7 +421,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Brakel",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Brakel, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Brakel, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Brakel",
@@ -465,7 +465,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Kluisbergen · livraison sur votre chantier",
     rit: { afstand: "environ 88 km", tijd: "environ une heure et quart" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Kluisbergen pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Kluisbergen pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Kluisbergen",
@@ -496,7 +496,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Kluisbergen",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Kluisbergen, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Kluisbergen, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Kluisbergen",
@@ -540,7 +540,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Kruisem · livraison sur votre chantier",
     rit: { afstand: "environ 78 km", tijd: "environ une heure" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Kruisem pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Kruisem pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Kruisem",
@@ -571,7 +571,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Kruisem",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Kruisem, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Kruisem, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Kruisem",
@@ -615,7 +615,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Horebeke · livraison sur votre chantier",
     rit: { afstand: "environ 72 km", tijd: "environ une heure" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Horebeke pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Horebeke pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Horebeke",
@@ -646,7 +646,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Horebeke",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Horebeke, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Horebeke, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Horebeke",
@@ -690,7 +690,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Lierde · livraison sur votre chantier",
     rit: { afstand: "environ 70 km", tijd: "environ une heure" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Lierde pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Lierde pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Lierde",
@@ -721,7 +721,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Lierde",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Lierde, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Lierde, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Lierde",
@@ -765,7 +765,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Maarkedal · livraison sur votre chantier",
     rit: { afstand: "environ 80 km", tijd: "environ une heure et dix minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Maarkedal pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Maarkedal pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Maarkedal",
@@ -796,7 +796,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Maarkedal",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Maarkedal, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Maarkedal, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Maarkedal",
@@ -840,7 +840,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Wortegem-Petegem · livraison sur votre chantier",
     rit: { afstand: "environ 82 km", tijd: "environ une heure et dix minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Wortegem-Petegem pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Wortegem-Petegem pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Wortegem-Petegem",
@@ -871,7 +871,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Wortegem-Petegem",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Wortegem-Petegem, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Wortegem-Petegem, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Wortegem-Petegem",
@@ -915,7 +915,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Zwalm · livraison sur votre chantier",
     rit: { afstand: "environ 70 km", tijd: "environ une heure" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Zwalm pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Zwalm pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Zwalm",
@@ -946,7 +946,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Zwalm",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Zwalm, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Zwalm, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Zwalm",
@@ -990,7 +990,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Eeklo · livraison sur votre chantier",
     rit: { afstand: "environ 65 km", tijd: "environ cinquante-cinq minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Eeklo pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Eeklo pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Eeklo",
@@ -1021,7 +1021,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Eeklo",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Eeklo, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Eeklo, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Eeklo",
@@ -1065,7 +1065,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Maldegem · livraison sur votre chantier",
     rit: { afstand: "environ 72 km", tijd: "environ une heure" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Maldegem pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Maldegem pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Maldegem",
@@ -1096,7 +1096,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Maldegem",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Maldegem, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Maldegem, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Maldegem",
@@ -1140,7 +1140,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Aalter · livraison sur votre chantier",
     rit: { afstand: "environ 72 km", tijd: "environ une heure" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Aalter pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Aalter pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Aalter",
@@ -1171,7 +1171,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Aalter",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Aalter, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Aalter, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Aalter",
@@ -1215,7 +1215,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Assenede · livraison sur votre chantier",
     rit: { afstand: "environ 55 km", tijd: "environ cinquante minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Assenede pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Assenede pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Assenede",
@@ -1246,7 +1246,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Assenede",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Assenede, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Assenede, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Assenede",
@@ -1290,7 +1290,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Evergem · livraison sur votre chantier",
     rit: { afstand: "environ 55 km", tijd: "environ cinquante minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Evergem pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Evergem pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Evergem",
@@ -1321,7 +1321,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Evergem",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Evergem, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Evergem, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Evergem",
@@ -1365,7 +1365,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Kaprijke · livraison sur votre chantier",
     rit: { afstand: "environ 62 km", tijd: "environ cinquante-cinq minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Kaprijke pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Kaprijke pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Kaprijke",
@@ -1396,7 +1396,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Kaprijke",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Kaprijke, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Kaprijke, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Kaprijke",
@@ -1440,7 +1440,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Sint-Laureins · livraison sur votre chantier",
     rit: { afstand: "environ 65 km", tijd: "environ cinquante-cinq minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Sint-Laureins pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Sint-Laureins pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Sint-Laureins",
@@ -1471,7 +1471,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Sint-Laureins",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Sint-Laureins, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Sint-Laureins, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Sint-Laureins",
@@ -1515,7 +1515,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Lievegem · livraison sur votre chantier",
     rit: { afstand: "environ 63 km", tijd: "environ cinquante-cinq minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Lievegem pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Lievegem pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Lievegem",
@@ -1546,7 +1546,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Lievegem",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Lievegem, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Lievegem, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Lievegem",
@@ -1590,7 +1590,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Zelzate · livraison sur votre chantier",
     rit: { afstand: "environ 50 km", tijd: "environ quarante-cinq minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Zelzate pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Zelzate pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Zelzate",
@@ -1621,7 +1621,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Zelzate",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Zelzate, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Zelzate, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Zelzate",
@@ -1665,7 +1665,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Denderleeuw · livraison sur votre chantier",
     rit: { afstand: "environ 50 km", tijd: "environ quarante-cinq minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Denderleeuw pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Denderleeuw pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Denderleeuw",
@@ -1696,7 +1696,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Denderleeuw",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Denderleeuw, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Denderleeuw, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Denderleeuw",
@@ -1740,7 +1740,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Haaltert · livraison sur votre chantier",
     rit: { afstand: "environ 52 km", tijd: "environ quarante-cinq minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Haaltert pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Haaltert pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Haaltert",
@@ -1771,7 +1771,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Haaltert",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Haaltert, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Haaltert, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Haaltert",
@@ -1815,7 +1815,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Erpe-Mere · livraison sur votre chantier",
     rit: { afstand: "environ 50 km", tijd: "environ quarante-cinq minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Erpe-Mere pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Erpe-Mere pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Erpe-Mere",
@@ -1846,7 +1846,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Erpe-Mere",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Erpe-Mere, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Erpe-Mere, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Erpe-Mere",
@@ -1890,7 +1890,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Lede · livraison sur votre chantier",
     rit: { afstand: "environ 48 km", tijd: "environ quarante-cinq minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Lede pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Lede pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Lede",
@@ -1921,7 +1921,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Lede",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Lede, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Lede, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Lede",
@@ -1965,7 +1965,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Ninove · livraison sur votre chantier",
     rit: { afstand: "environ 55 km", tijd: "environ cinquante minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Ninove pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Ninove pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Ninove",
@@ -1996,7 +1996,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Ninove",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Ninove, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Ninove, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Ninove",
@@ -2040,7 +2040,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Grammont · livraison sur votre chantier",
     rit: { afstand: "environ 65 km", tijd: "environ une heure" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Grammont pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Grammont pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Grammont",
@@ -2071,7 +2071,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Grammont",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Grammont, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Grammont, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Grammont",
@@ -2115,7 +2115,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Herzele · livraison sur votre chantier",
     rit: { afstand: "environ 58 km", tijd: "environ cinquante minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Herzele pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Herzele pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Herzele",
@@ -2146,7 +2146,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Herzele",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Herzele, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Herzele, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Herzele",
@@ -2190,7 +2190,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Sint-Lievens-Houtem · livraison sur votre chantier",
     rit: { afstand: "environ 57 km", tijd: "environ cinquante minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Sint-Lievens-Houtem pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Sint-Lievens-Houtem pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Sint-Lievens-Houtem",
@@ -2221,7 +2221,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Sint-Lievens-Houtem",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Sint-Lievens-Houtem, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Sint-Lievens-Houtem, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Sint-Lievens-Houtem",
@@ -2265,7 +2265,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Termonde · livraison sur votre chantier",
     rit: { afstand: "environ 40 km", tijd: "environ quarante minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Termonde pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Termonde pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Termonde",
@@ -2296,7 +2296,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Termonde",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Termonde, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Termonde, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Termonde",
@@ -2340,7 +2340,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Hamme · livraison sur votre chantier",
     rit: { afstand: "environ 37 km", tijd: "environ quarante minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Hamme pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Hamme pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Hamme",
@@ -2371,7 +2371,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Hamme",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Hamme, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Hamme, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Hamme",
@@ -2415,7 +2415,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Zele · livraison sur votre chantier",
     rit: { afstand: "environ 43 km", tijd: "environ quarante minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Zele pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Zele pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Zele",
@@ -2446,7 +2446,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Zele",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Zele, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Zele, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Zele",
@@ -2490,7 +2490,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Berlare · livraison sur votre chantier",
     rit: { afstand: "environ 47 km", tijd: "environ quarante-cinq minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Berlare pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Berlare pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Berlare",
@@ -2521,7 +2521,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Berlare",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Berlare, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Berlare, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Berlare",
@@ -2565,7 +2565,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Buggenhout · livraison sur votre chantier",
     rit: { afstand: "environ 37 km", tijd: "environ trente-cinq minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Buggenhout pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Buggenhout pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Buggenhout",
@@ -2596,7 +2596,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Buggenhout",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Buggenhout, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Buggenhout, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Buggenhout",
@@ -2640,7 +2640,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Lebbeke · livraison sur votre chantier",
     rit: { afstand: "environ 40 km", tijd: "environ quarante minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Lebbeke pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Lebbeke pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Lebbeke",
@@ -2671,7 +2671,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Lebbeke",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Lebbeke, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Lebbeke, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Lebbeke",
@@ -2715,7 +2715,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Wichelen · livraison sur votre chantier",
     rit: { afstand: "environ 50 km", tijd: "environ quarante-cinq minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Wichelen pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Wichelen pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Wichelen",
@@ -2746,7 +2746,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Wichelen",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Wichelen, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Wichelen, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Wichelen",
@@ -2790,7 +2790,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Laarne · livraison sur votre chantier",
     rit: { afstand: "environ 52 km", tijd: "environ quarante-cinq minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Laarne pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Laarne pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Laarne",
@@ -2821,7 +2821,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Laarne",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Laarne, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Laarne, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Laarne",
@@ -2865,7 +2865,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Wetteren · livraison sur votre chantier",
     rit: { afstand: "environ 52 km", tijd: "environ quarante-cinq minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Wetteren pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Wetteren pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Wetteren",
@@ -2896,7 +2896,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Wetteren",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Wetteren, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Wetteren, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Wetteren",
@@ -2940,7 +2940,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Destelbergen · livraison sur votre chantier",
     rit: { afstand: "environ 57 km", tijd: "environ cinquante minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Destelbergen pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Destelbergen pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Destelbergen",
@@ -2971,7 +2971,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Destelbergen",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Destelbergen, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Destelbergen, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Destelbergen",
@@ -3015,7 +3015,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Lochristi · livraison sur votre chantier",
     rit: { afstand: "environ 50 km", tijd: "environ quarante-cinq minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Lochristi pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Lochristi pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Lochristi",
@@ -3046,7 +3046,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Lochristi",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Lochristi, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Lochristi, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Lochristi",
@@ -3090,7 +3090,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Merelbeke-Melle · livraison sur votre chantier",
     rit: { afstand: "environ 62 km", tijd: "environ cinquante-cinq minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Merelbeke-Melle pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Merelbeke-Melle pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Merelbeke-Melle",
@@ -3121,7 +3121,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Merelbeke-Melle",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Merelbeke-Melle, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Merelbeke-Melle, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Merelbeke-Melle",
@@ -3165,7 +3165,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Oosterzele · livraison sur votre chantier",
     rit: { afstand: "environ 66 km", tijd: "environ cinquante-cinq minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Oosterzele pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Oosterzele pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Oosterzele",
@@ -3196,7 +3196,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Oosterzele",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Oosterzele, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Oosterzele, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Oosterzele",
@@ -3240,7 +3240,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Laethem-Saint-Martin · livraison sur votre chantier",
     rit: { afstand: "environ 70 km", tijd: "environ une heure" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Laethem-Saint-Martin pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Laethem-Saint-Martin pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Laethem-Saint-Martin",
@@ -3271,7 +3271,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Laethem-Saint-Martin",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Laethem-Saint-Martin, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Laethem-Saint-Martin, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Laethem-Saint-Martin",
@@ -3315,7 +3315,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Nazareth-De Pinte · livraison sur votre chantier",
     rit: { afstand: "environ 70 km", tijd: "environ une heure" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Nazareth-De Pinte pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Nazareth-De Pinte pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Nazareth-De Pinte",
@@ -3346,7 +3346,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Nazareth-De Pinte",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Nazareth-De Pinte, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Nazareth-De Pinte, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Nazareth-De Pinte",
@@ -3390,7 +3390,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Gavere · livraison sur votre chantier",
     rit: { afstand: "environ 75 km", tijd: "environ une heure" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Gavere pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Gavere pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Gavere",
@@ -3421,7 +3421,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Gavere",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Gavere, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Gavere, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Gavere",
@@ -3465,7 +3465,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Deinze · livraison sur votre chantier",
     rit: { afstand: "environ 77 km", tijd: "environ une heure" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Deinze pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Deinze pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Deinze",
@@ -3496,7 +3496,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Deinze",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Deinze, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Deinze, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Deinze",
@@ -3540,7 +3540,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Zulte · livraison sur votre chantier",
     rit: { afstand: "environ 80 km", tijd: "environ une heure" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Zulte pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Zulte pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Zulte",
@@ -3571,7 +3571,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Zulte",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Zulte, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Zulte, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Zulte",
@@ -3615,7 +3615,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Tamise · livraison sur votre chantier",
     rit: { afstand: "environ 22 km", tijd: "environ vingt-cinq minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Tamise pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Tamise pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Tamise",
@@ -3646,7 +3646,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Tamise",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Tamise, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Tamise, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Tamise",
@@ -3690,7 +3690,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Beveren-Kruibeke-Zwijndrecht · livraison sur votre chantier",
     rit: { afstand: "environ 25 km", tijd: "environ vingt-cinq minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Beveren-Kruibeke-Zwijndrecht pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Beveren-Kruibeke-Zwijndrecht pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Beveren-Kruibeke-Zwijndrecht",
@@ -3721,7 +3721,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Beveren-Kruibeke-Zwijndrecht",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Beveren-Kruibeke-Zwijndrecht, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Beveren-Kruibeke-Zwijndrecht, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Beveren-Kruibeke-Zwijndrecht",
@@ -3765,7 +3765,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Saint-Nicolas · livraison sur votre chantier",
     rit: { afstand: "environ 28 km", tijd: "environ une demi-heure" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Saint-Nicolas pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Saint-Nicolas pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Saint-Nicolas",
@@ -3796,7 +3796,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Saint-Nicolas",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Saint-Nicolas, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Saint-Nicolas, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Saint-Nicolas",
@@ -3840,7 +3840,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Waasmunster · livraison sur votre chantier",
     rit: { afstand: "environ 32 km", tijd: "environ une demi-heure" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Waasmunster pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Waasmunster pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Waasmunster",
@@ -3871,7 +3871,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Waasmunster",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Waasmunster, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Waasmunster, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Waasmunster",
@@ -3915,7 +3915,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Lokeren · livraison sur votre chantier",
     rit: { afstand: "environ 38 km", tijd: "environ trente-cinq minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Lokeren pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Lokeren pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Lokeren",
@@ -3946,7 +3946,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Lokeren",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Lokeren, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Lokeren, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Lokeren",
@@ -3990,7 +3990,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Sint-Gillis-Waas · livraison sur votre chantier",
     rit: { afstand: "environ 33 km", tijd: "environ trente-cinq minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Sint-Gillis-Waas pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Sint-Gillis-Waas pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Sint-Gillis-Waas",
@@ -4021,7 +4021,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Sint-Gillis-Waas",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Sint-Gillis-Waas, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Sint-Gillis-Waas, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Sint-Gillis-Waas",
@@ -4065,7 +4065,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Stekene · livraison sur votre chantier",
     rit: { afstand: "environ 36 km", tijd: "environ trente-cinq minutes" },
     intro: [
-      "Besoin d'un déshumidificateur de chantier à Stekene pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
+      "Besoin d'un déshumidificateur de chantier à Stekene pour une construction neuve, une rénovation ou des dégâts des eaux ? Chez Vernast, vous louez des déshumidificateurs pour sécher une chape, un plafonnage et des pièces humides. Calculez votre prix de location en ligne ou appelez-nous pour vous aider à choisir les bons appareils.",
     ],
     bouw: {
       kop: "Le séchage de chantier pour votre projet à Stekene",
@@ -4096,7 +4096,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Livraison et installation à Stekene",
-      alinea: "**Avec votre pack de séchage, la livraison, l'installation et la reprise sont comprises.** Indiquez l'adresse à Stekene, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
+      alinea: "Indiquez l'adresse à Stekene, la date de début souhaitée et l'accessibilité. Signalez à l'avance un étage sans escalier fixe, un passage étroit ou un stationnement limité. Le technicien installe les appareils et vous explique comment utiliser le dispositif et contrôler l'évacuation des condensats. La livraison convenue figure dans votre réservation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Stekene",

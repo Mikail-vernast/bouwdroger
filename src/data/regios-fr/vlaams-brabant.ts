@@ -10,7 +10,7 @@ export const REGIO: RegioFr = {
   h1: "Location de déshumidificateur de chantier en Brabant flamand",
   kicker: "Louvain · Vilvorde · Hal · Aarschot · la périphérie bruxelloise",
   intro: [
-    "Louez un déshumidificateur de chantier pour votre construction neuve, votre rénovation ou après des dégâts des eaux en Brabant flamand. Vernast livre dans toute la province, de Louvain et Aarschot jusqu'à Hal et la périphérie bruxelloise. **La livraison, l'installation et la reprise sont comprises dans le prix de votre pack de séchage.** Calculez en ligne le pack adapté à votre chantier ou appelez-nous pour un conseil.",
+    "Louez un déshumidificateur de chantier pour votre construction neuve, votre rénovation ou après des dégâts des eaux en Brabant flamand. Vernast livre dans toute la province, de Louvain et Aarschot jusqu'à Hal et la périphérie bruxelloise. **Les frais de transport dépendent du code postal du chantier.** Calculez en ligne le pack adapté à votre chantier ou appelez-nous pour un conseil.",
   ],
   bouw: {
     kop: "Séchage de chantier pour votre projet en Brabant flamand",
@@ -49,11 +49,11 @@ export const REGIO: RegioFr = {
   levering: {
     kop: "Livraison et installation en Brabant flamand",
     alineas: [
-      "Nous livrons à Louvain, Vilvorde, Hal, Aarschot et dans les autres communes du Brabant flamand. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Communiquez l'adresse complète du chantier, la date de début souhaitée et une personne de contact. Signalez les particularités comme un passage étroit, un étage sans escalier fixe ou une zone de chargement limitée avant que nous convenions de la livraison.",
+      "Nous livrons à Louvain, Vilvorde, Hal, Aarschot et dans les autres communes du Brabant flamand. **Les frais de transport dépendent du code postal du chantier.** Communiquez l'adresse complète du chantier, la date de début souhaitée et une personne de contact. Signalez les particularités comme un passage étroit, un étage sans escalier fixe ou une zone de chargement limitée avant que nous convenions de la livraison.",
       "Le technicien répartit les appareils sur les zones de séchage convenues et explique comment utiliser le dispositif. Nous parlons aussi de l'évacuation des condensats et de ce que vous contrôlez vous-même pendant la location. Gardez l'accès libre et veillez à ce que l'alimentation électrique convenue soit disponible. Si quelque chose change sur le chantier ou si de l'eau entre à nouveau, contactez-nous.",
     ],
     feiten: [
-      { label: "Livraison, installation et reprise", waarde: "Comprises dans le pack de séchage" },
+      { label: "Livraison, installation et reprise", waarde: "Transport selon le code postal" },
       { label: "Moment de livraison", waarde: "Selon votre réservation" },
       { label: "Étage sans escalier fixe", waarde: `À discuter au préalable ; supplément échelle de ${LADDER_FR} par étage` },
       { label: "Pompe à condensats", waarde: `${POMP_FR} par déshumidificateur et par jour, si choisie` },
@@ -69,7 +69,7 @@ export const REGIO: RegioFr = {
       { label: "Point d'enlèvement", waarde: "Boomsesteenweg 12, unit 11, Aartselaar" },
       { label: "Moment d'enlèvement", waarde: "Sur rendez-vous" },
       { label: "Transport", waarde: "Selon les instructions de l'appareil choisi" },
-      { label: "Vous préférez la livraison ?", waarde: "Livraison et installation comprises avec votre pack de séchage" },
+      { label: "Vous préférez la livraison ?", waarde: "Transport selon le code postal" },
     ],
   },
   faq: [

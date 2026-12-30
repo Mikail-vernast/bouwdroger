@@ -51,10 +51,10 @@ export const REGIO: RegioFr = {
     kop: "Livraison en province de Liège : E40 et E313, à une heure convenue",
     alineas: [
       "Depuis Aartselaar, nous roulons vers l'est. **Nous rejoignons Hannut, Waremme et le reste de la Hesbaye en environ une heure par l'E40** ; la ville de Liège, Seraing et Herstal sont à une heure et quart, par l'E40 ou par l'E313 via Hasselt. Nous atteignons Huy, Verviers et Spa en une heure et demie. Pour Malmedy, Stavelot et les Cantons de l'Est autour de Saint-Vith et Burg-Reuland, nous comptons un peu plus de deux heures, et nous fixons l'heure de livraison avec vous.",
-      `À l'arrivée, le technicien mesure l'humidité dans le sol et les murs, place les appareils aux endroits les plus humides et dirige l'évacuation vers un siphon, un évier ou l'extérieur. **La montée par l'escalier jusqu'à l'étage est comprise dans le prix** ; s'il n'y a pas encore d'escalier, l'échelle coûte ${LADDER_FR} par étage. Nous ne facturons pas la distance : un chantier à Saint-Vith coûte le même pack de séchage qu'un chantier à Hannut.`,
+      `À l'arrivée, le technicien mesure l'humidité dans le sol et les murs, place les appareils aux endroits les plus humides et dirige l'évacuation vers un siphon, un évier ou l'extérieur. **La montée par l'escalier jusqu'à l'étage est comprise dans le prix** ; s'il n'y a pas encore d'escalier, l'échelle coûte ${LADDER_FR} par étage. Les frais de transport dépendent du code postal du chantier.`,
     ],
     feiten: [
-      { label: "Livraison et installation", waarde: "Comprises dans le pack de séchage, sans frais kilométriques" },
+      { label: "Livraison et installation", waarde: "Transport selon le code postal" },
       { label: "Délai de livraison", waarde: "Sur rendez-vous, nous fixons ensemble le jour de livraison" },
       { label: "Temps de trajet depuis notre entrepôt", waarde: "Environ une heure (Hannut) à un peu plus de deux heures (Saint-Vith)" },
       { label: "Étage par échelle", waarde: `${LADDER_FR} par étage, à signaler à l'avance` },
@@ -64,13 +64,13 @@ export const REGIO: RegioFr = {
   afhalen: {
     kop: "Enlèvement depuis la province de Liège : seulement si vous allez de toute façon vers Anvers",
     alineas: [
-      "L'enlèvement est possible dans notre entrepôt d'Aartselaar, le long de l'A12, au sud d'Anvers. Depuis Hannut, c'est une heure de route, depuis Verviers ou Spa une heure et demie, et vous faites ce trajet aller et retour, à l'enlèvement puis à nouveau au retour du matériel. **Avec un pack de séchage, vous n'y gagnez rien, puisque la livraison y est déjà comprise.** Si vous devez de toute façon passer près d'Anvers et qu'il vous faut un seul déshumidificateur ou ventilateur pour longtemps, réservez un créneau d'enlèvement fixe un jour ouvrable entre 7 h 30 et 17 h.",
+      "L'enlèvement est possible dans notre entrepôt d'Aartselaar, le long de l'A12, au sud d'Anvers. Depuis Hannut, c'est une heure de route, depuis Verviers ou Spa une heure et demie, et vous faites ce trajet aller et retour, à l'enlèvement puis à nouveau au retour du matériel. **Les frais de transport dépendent du code postal du chantier.** Si vous devez de toute façon passer près d'Anvers et qu'il vous faut un seul déshumidificateur ou ventilateur pour longtemps, réservez un créneau d'enlèvement fixe un jour ouvrable entre 7 h 30 et 17 h.",
     ],
     feiten: [
       { label: "Temps de trajet jusqu'à notre point d'enlèvement", waarde: "Une heure (Hannut) à un peu plus de deux heures (Cantons de l'Est)" },
       { label: "Caution", waarde: "Aucune" },
       { label: "Transport", waarde: "Debout ; transporté couché, laisser reposer 24 heures" },
-      { label: "Vous préférez la livraison ?", waarde: "Le trajet est déjà compris dans chaque prix de pack" },
+      { label: "Vous préférez la livraison ?", waarde: "Transport selon le code postal" },
     ],
   },
   faq: [
@@ -80,7 +80,7 @@ export const REGIO: RegioFr = {
     },
     {
       q: "Livrez-vous aussi dans les Cantons de l'Est, autour d'Eupen et de Saint-Vith ?",
-      a: "Oui, dans les neuf communes de la Communauté germanophone, de La Calamine et Raeren à Butgenbach et Burg-Reuland. Saint-Vith est à un peu plus de deux heures d'Aartselaar, nous convenons donc à l'avance de l'heure de livraison. Le prix est le même qu'en Hesbaye, sans supplément pour les kilomètres.",
+      a: "Oui, dans les neuf communes de la Communauté germanophone, de La Calamine et Raeren à Butgenbach et Burg-Reuland. Saint-Vith est à un peu plus de deux heures d'Aartselaar, nous convenons donc à l'avance de l'heure de livraison. Les frais de transport dépendent du code postal du chantier.",
     },
     {
       q: "Je cherche Luik, Hoei ou Wezet. Est-ce la même page ?",

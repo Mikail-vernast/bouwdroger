@@ -850,7 +850,7 @@ export const STREKEN_PER_REGIO: Record<string, Streek[]> = {
     {
       naam: "Gent en de Gentse rand",
       kenmerk:
-        "Smalle, diepe rijhuizen in de negentiende-eeuwse gordel en appartementen aan de Vaartkom. Per ruimte een compact toestel werkt er beter dan één groot in de gang.",
+        "Renoveert u een rijwoning in Gent met een achterbouw? Vermeld of de tussenruimtes open zijn en waar het condenswater weg kan. Dat helpt bij het kiezen van de opstelling.",
       gemeenten: [
         "Gent",
         "Destelbergen",

@@ -73,19 +73,31 @@ footer.site .lc img{height:25px;width:auto}
   De kop. Het accent stond op #E8384F — een opgelichte rode die op donkere
   grond leesbaar is, maar naast het logo als roze las in plaats van als het
   merkrood. Omgedraaid: de aanloop fijner en gedempt, de belofte vet wit.
+
+  De afbreking ligt nu vast op de zin in plaats van op de kolombreedte. Op
+  `max-width:13ch` met 27 px paste "Wij drogen vandaag." niet: het brak voor
+  "vandaag", dat alleen boven de vette belofte kwam te staan en daar als
+  losgeslagen woord las. De `em` is daarom een eigen regel en de letter is
+  kleiner — 21 px is de maat waarop de langste van de twee zinnen
+  ("Voor de bouw van morgen.", 24 tekens) binnen de ~290 px van deze kolom
+  blijft. `balance` kan weg: er valt niets meer te verdelen.
 */
 footer.site .say{
   font-family:'Plus Jakarta Sans','Urbanist',system-ui,sans-serif;
   font-weight:500;
-  font-size:clamp(21px,2.3vw,27px);
-  line-height:1.12;
+  font-size:clamp(18px,1.75vw,21px);
+  line-height:1.2;
   letter-spacing:-.022em;
   color:rgba(255,255,255,.62);
   margin:22px 0 0;
-  max-width:13ch;
-  text-wrap:balance;
 }
-footer.site .say em{font-style:normal;font-weight:800;color:#fff;letter-spacing:-.038em}
+footer.site .say em{
+  display:block;
+  font-style:normal;
+  font-weight:800;
+  color:#fff;
+  letter-spacing:-.038em;
+}
 /*
   Het nummer is de belangrijkste actie van de site en stond hier als gewone
   link van 14 px tussen de andere.
@@ -111,7 +123,6 @@ footer.site .lc .mail{
   padding-bottom:1px;
 }
 footer.site .lc .mail:hover{color:#fff;border-color:rgba(255,255,255,.6)}
-footer.site .lc .claim{font-size:13.5px;line-height:1.72;color:rgba(255,255,255,.5);margin:20px 0 0;max-width:32ch}
 
 
 /* ── De kaart ───────────────────────────────────────────────────────── */
@@ -187,16 +198,29 @@ footer.site .ft-regios ul{display:grid;grid-template-columns:1fr 1fr;gap:9px 18p
 footer.site .ft-regios ul a{line-height:1.35;display:inline-block}
 
 /* ── Feitenbalk ─────────────────────────────────────────────────────── */
+/*
+  Twee kolommen, en met opzet geen `repeat(2,1fr)`: met twee gegevens over de
+  volle 1164 px staat een adres van twee regels in een vak van 580 px en ligt
+  de scheidslijn een halve voet van de tekst waar ze bij hoort.
+
+  Ze staan gecentreerd en niet meer tegen de linkerrand. Met drie gegevens
+  liep de balk nog van rand tot rand en lag de uitlijning met de merkkolom
+  erboven voor de hand; met twee bleef rechts de halve breedte leeg en kleefde
+  het paar in de linkerhoek. Gecentreerd draagt het blok zijn eigen witruimte
+  aan beide kanten. De vakken krijgen daarom ook links en rechts dezelfde
+  padding — een eerste vak dat zijn linkerpadding weglaat is alleen zinnig
+  wanneer die rand de rand van de pagina is.
+*/
 footer.site .ft-feiten{
   display:grid;
-  grid-template-columns:repeat(3,1fr);
+  grid-template-columns:repeat(2,minmax(0,300px));
+  justify-content:center;
   gap:0;
   margin:0;
   border-top:1px solid rgba(255,255,255,.1);
 }
-footer.site .ft-feiten > div{padding:20px 26px 22px;border-left:1px solid rgba(255,255,255,.08)}
-footer.site .ft-feiten > div:first-child{padding-left:0;border-left:0}
-footer.site .ft-feiten > div:last-child{padding-right:0}
+footer.site .ft-feiten > div{padding:20px 30px 22px;border-left:1px solid rgba(255,255,255,.08)}
+footer.site .ft-feiten > div:first-child{border-left:0}
 footer.site .ft-feiten dt{
   font-size:10.5px;
   font-weight:700;
@@ -250,7 +274,29 @@ footer.site .fb a{color:rgba(255,255,255,.58)}
   Controleer bij een nieuwe klasse hier eerst:
   `grep -rn "\.naam[ ,{:.>]" src/styles/*.css | grep -v site-footer`
 */
-footer.site .fb .ft-legal{display:flex;gap:24px;flex-wrap:wrap}
+footer.site .fb .ft-legal{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+/*
+  "Cookie-instellingen" is een <button> en geen <a>: er zit geen pagina achter,
+  hij roept de banner terug (`HEROPEN_EVENT`). Een knop erft letter, grootte en
+  kleur niet van de footer, dus die staan hier — met dezelfde 13 px en dezelfde
+  58 % wit als de links ernaast, anders springt hij eruit.
+*/
+footer.site .fb .ft-cookies{
+  font:inherit;
+  font-size:13px;
+  line-height:inherit;
+  color:rgba(255,255,255,.58);
+  background:none;
+  border:0;
+  padding:0;
+  cursor:pointer;
+}
+footer.site .fb .ft-cookies:hover{color:#fff}
+footer.site .fb .ft-cookies:focus-visible{
+  outline:2px solid rgba(255,255,255,.85);
+  outline-offset:3px;
+  border-radius:2px;
+}
 /*
   De onderbalk staat op `space-between` met nu drie kinderen; zonder deze regel
   duwt de credit de juridische links naar het midden en gaat de rechterkant van
@@ -264,14 +310,16 @@ footer.site .fb .ft-credit a:hover{border-color:rgba(255,255,255,.6)}
 @media (max-width:1040px){
   footer.site .fg{grid-template-columns:1fr 1fr;gap:36px}
   footer.site .ft-kaartkolom{max-width:260px}
-  footer.site .ft-feiten{grid-template-columns:1fr 1fr}
-  footer.site .ft-feiten > div{padding:18px 22px;border-top:1px solid rgba(255,255,255,.08)}
-  footer.site .ft-feiten > div:nth-child(-n+2){border-top:0}
-  footer.site .ft-feiten > div:nth-child(odd){padding-left:0;border-left:0}
+  /*
+    De feitenbalk heeft hier geen eigen regels meer nodig: twee kolommen van
+    280 px passen tot ver onder deze breedte. Wat hier stond — een omslag naar
+    `1fr 1fr` met border-regels die de bovenrand van de tweede rij wegnamen —
+    hoorde bij de drie gegevens van vroeger en gold nog over één rij van twee.
+  */
 }
 @media (max-width:620px){
   footer.site .fg{grid-template-columns:1fr;gap:32px;padding:46px 0 26px}
-  footer.site .ft-feiten{grid-template-columns:1fr}
+  footer.site .ft-feiten{grid-template-columns:1fr;justify-content:stretch}
   footer.site .ft-feiten > div{padding:16px 0;border-left:0;border-top:1px solid rgba(255,255,255,.08)}
   footer.site .ft-feiten > div:first-child{border-top:0}
   footer.site .ft-kaartkolom{max-width:240px}

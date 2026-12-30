@@ -3,6 +3,7 @@ import { navigatie, regioNaam } from "@/data/navigation";
 import { REGIO_ROUTES, kaartVoor } from "@/data/regio-slugs";
 import { CONTACT, HEADQUARTERS, MAPS_URL, SITE_NAME } from "@/lib/site";
 import { useCopy, useLokaalPad, useTaal, type Copy } from "@/i18n/useTaal";
+import { HEROPEN_EVENT, toestemmingActief } from "@/lib/toestemming";
 import "@/styles/site-footer.css";
 
 const COPY = {
@@ -15,53 +16,50 @@ const COPY = {
     */
     say: "Wij drogen vandaag.",
     sayEm: "Voor de bouw van morgen.",
-    claim: "Drooggarantie inbegrepen. Levering op de datum die u kiest.",
     diensten: "Diensten",
     groep: "Vernast Groep",
     sitemap: "Sitemap",
     werkgebied: "Werkgebied",
-    bereikbaar: "Bereikbaar",
-    magazijn: "Magazijn en afhaalpunt",
+    magazijn: "Magazijn",
     open: "Open",
     uren: "Ma–Vr 08:00–17:00",
     zetel: "Zetel:",
     credit: "Ontwerp en realisatie door",
     voorwaarden: "Algemene voorwaarden",
     privacy: "Privacy",
+    cookies: "Cookie-instellingen",
   },
   fr: {
     say: "Nous séchons aujourd'hui.",
     sayEm: "Pour la construction de demain.",
-    claim: "Garantie de séchage comprise. Livraison à la date de votre choix.",
     diensten: "Services",
     groep: "Groupe Vernast",
     sitemap: "Plan du site",
     werkgebied: "Zone d'intervention",
-    bereikbaar: "Joignable",
-    magazijn: "Dépôt et point d'enlèvement",
+    magazijn: "Dépôt",
     open: "Ouvert",
     uren: "Lu–Ve 8 h–17 h",
     zetel: "Siège :",
     credit: "Conception et réalisation par",
     voorwaarden: "Conditions générales",
     privacy: "Confidentialité",
+    cookies: "Paramètres des cookies",
   },
   en: {
     say: "We dry today.",
     sayEm: "For tomorrow's construction.",
-    claim: "Drying guarantee included. Delivery on the date you choose.",
     diensten: "Services",
     groep: "Vernast Group",
     sitemap: "Sitemap",
     werkgebied: "Service area",
-    bereikbaar: "Get in touch",
-    magazijn: "Depot and collection point",
+    magazijn: "Depot",
     open: "Open",
     uren: "Mon–Fri 08:00–17:00",
     zetel: "Registered office:",
     credit: "Design and build by",
     voorwaarden: "Terms and conditions",
     privacy: "Privacy",
+    cookies: "Cookie settings",
   },
 } satisfies Copy<Record<string, string>>;
 
@@ -117,9 +115,6 @@ const V3Footer = () => {
           <a className="mail" href={`mailto:${CONTACT.email}`}>
             {CONTACT.email}
           </a>
-          <p className="claim">
-            {t.claim}
-          </p>
         </div>
 
         <div>
@@ -221,19 +216,17 @@ const V3Footer = () => {
       </div>
 
       {/*
-        Vier afleesbare gegevens in plaats van één alinea waarin het adres
-        wegvalt tussen de rest. Elk gegeven met zijn eigen label — dat is ook
-        wat een AI-antwoordmachine eruit moet kunnen halen.
+        Afleesbare gegevens in plaats van één alinea waarin het adres wegvalt
+        tussen de rest. Elk gegeven met zijn eigen label — dat is ook wat een
+        AI-antwoordmachine eruit moet kunnen halen.
+
+        Hier stond "Bereikbaar" met hetzelfde nummer en hetzelfde e-mailadres
+        als de merkkolom hierboven, een halve voet hoger. Twee keer dezelfde
+        twee regels onder elkaar leest als een fout, niet als nadruk: het
+        nummer staat boven als de grote actie, dit blok draagt nu enkel wat
+        daar níét staat.
       */}
       <dl className="ft-feiten">
-        <div>
-          <dt>{t.bereikbaar}</dt>
-          <dd>
-            <a href={`tel:${CONTACT.phoneE164}`}>{CONTACT.phoneLocal}</a>
-            <br />
-            <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-          </dd>
-        </div>
         <div>
           <dt>{t.magazijn}</dt>
           {/*
@@ -293,6 +286,22 @@ const V3Footer = () => {
         <div className="ft-legal">
           <Link to={lp("/algemene-voorwaarden")}>{t.voorwaarden}</Link>
           <Link to={lp("/privacy")}>{t.privacy}</Link>
+          {/*
+            De weg terug naar de cookiebanner, want artikel 7 van de
+            privacyverklaring belooft dat je je keuze op elk moment kunt
+            aanpassen "via de cookie-instellingen op de website". Een knop en
+            geen link: er is geen pagina achter, de banner komt gewoon terug.
+            Hij hangt in de Layout en luistert naar dit event.
+          */}
+          {toestemmingActief() && (
+            <button
+              type="button"
+              className="ft-cookies"
+              onClick={() => window.dispatchEvent(new Event(HEROPEN_EVENT))}
+            >
+              {t.cookies}
+            </button>
+          )}
           {/*
             De zichtbare sitemap (/sitemap), niet sitemap.xml. Dat XML-bestand
             is voor crawlers; wie hier klikt is een mens en kreeg een scherm

@@ -2865,7 +2865,7 @@
 .vh-pkg .pk-bel-team { align-self: end; width: 140px; height: 165px; object-fit: cover; object-position: top; display: block; }
 .vh-pkg .pk-bel-tekst { display: grid; gap: 8px; padding: 26px 0; }
 .vh-pkg .pk-bel-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.75); }
-.vh-pkg .pk-bel-tekst h3 { margin: 0; font-weight: 800; font-size: 26px; line-height: 1.15; letter-spacing: -.01em; color: #fff; }
+.vh-pkg .pk-bel-tekst h2 { margin: 0; font-weight: 800; font-size: 26px; line-height: 1.15; letter-spacing: -.01em; color: #fff; }
 .vh-pkg .pk-bel-tekst p { margin: 0; font-size: 15px; line-height: 1.5; opacity: .88; max-width: 560px; }
 .vh-pkg .pk-bel-knoppen { display: grid; gap: 10px; justify-items: stretch; }
 .vh-pkg .pk-bel-knop { display: inline-flex; align-items: center; justify-content: center; gap: 9px; white-space: nowrap; background: #fff; color: #141414; border-radius: 12px; padding: 16px 24px; font-size: 16px; font-weight: 800; text-decoration: none; box-shadow: 0 10px 24px -12px rgba(0,0,0,.5); }
@@ -2877,7 +2877,7 @@
   .vh-pkg .pk-bel-kaart { grid-template-columns: 1fr; gap: 16px; padding: 24px 20px; min-height: 0; }
   .vh-pkg .pk-bel-team { display: none; }
   .vh-pkg .pk-bel-tekst { padding: 0; }
-  .vh-pkg .pk-bel-tekst h3 { font-size: 22px; }
+  .vh-pkg .pk-bel-tekst h2 { font-size: 22px; }
 }
 /*
   "Vandaag te betalen" als eigen vak (09-12-2026, op vraag): het stond als

@@ -10,7 +10,7 @@ export const REGIO: RegioFr = {
   h1: "Location de déshumidificateur en province de Luxembourg",
   kicker: "Province de Luxembourg (Belgique) · 43 communes · nos trajets les plus longs",
   intro: [
-    "Vous souhaitez louer un déshumidificateur de chantier dans la province belge de Luxembourg, pour un gros œuvre sur le plateau ardennais, une ferme rénovée ou une maison de vacances humide après l'hiver ? Vernast apporte les appareils jusque sur votre chantier, de Durbuy à Virton et de Gouvy à Bouillon. **Le pack de séchage comprend la livraison, l'installation et la reprise.** Il s'agit ici de la province belge, pas du Grand-Duché : nous n'y livrons pas. Et quant à la distance, autant le dire tout de suite : **Durbuy et Marche-en-Famenne sont à une heure et demie ou deux heures de notre entrepôt**, Bastogne et Libramont à environ deux heures, et **Arlon et Virton à deux heures et demie ou trois heures. Ce sont nos trajets les plus longs.**",
+    "Vous souhaitez louer un déshumidificateur de chantier dans la province belge de Luxembourg, pour un gros œuvre sur le plateau ardennais, une ferme rénovée ou une maison de vacances humide après l'hiver ? Vernast apporte les appareils jusque sur votre chantier, de Durbuy à Virton et de Gouvy à Bouillon. **Les frais de transport dépendent du code postal du chantier.** Il s'agit ici de la province belge, pas du Grand-Duché : nous n'y livrons pas. Et quant à la distance, autant le dire tout de suite : **Durbuy et Marche-en-Famenne sont à une heure et demie ou deux heures de notre entrepôt**, Bastogne et Libramont à environ deux heures, et **Arlon et Virton à deux heures et demie ou trois heures. Ce sont nos trajets les plus longs.**",
   ],
   bouw: {
     kop: "Pourquoi loue-t-on un déshumidificateur en province de Luxembourg ?",
@@ -51,10 +51,10 @@ export const REGIO: RegioFr = {
     kop: "Livraison en province de Luxembourg : le plus long trajet, bien planifié",
     alineas: [
       "Depuis Aartselaar, nous passons par le ring de Bruxelles et l'E411, via Namur, vers le sud-est. **La Famenne, avec Marche, Hotton et Durbuy, est à une heure et demie ou deux heures.** Bastogne, Libramont, Neufchâteau et Saint-Hubert sont à environ deux heures. Pour Arlon, Virton, Florenville et le reste du sud, comptez deux heures et demie à trois heures. Comme chaque trajet est si long, nous combinons les chantiers de la province quand c'est possible et convenons à l'avance avec vous de l'heure de livraison.",
-      `Sur place, le technicien mesure l'humidité du sol et des murs, place les appareils là où il le faut et dirige l'évacuation vers un avaloir, un évier ou l'extérieur. **La montée à l'étage par l'escalier est comprise dans le prix** ; s'il faut passer par une échelle parce que l'escalier n'est pas encore posé, comptez ${LADDER_FR} par étage. Vous ne payez rien de plus pour les kilomètres : un chantier à Virton coûte le même pack de séchage qu'un chantier à Durbuy.`,
+      `Sur place, le technicien mesure l'humidité du sol et des murs, place les appareils là où il le faut et dirige l'évacuation vers un avaloir, un évier ou l'extérieur. **La montée à l'étage par l'escalier est comprise dans le prix** ; s'il faut passer par une échelle parce que l'escalier n'est pas encore posé, comptez ${LADDER_FR} par étage. Les frais de transport dépendent du code postal du chantier.`,
     ],
     feiten: [
-      { label: "Livraison et installation", waarde: "Comprises dans le pack de séchage, sans frais kilométriques" },
+      { label: "Livraison et installation", waarde: "Transport selon le code postal" },
       { label: "Délai de livraison", waarde: "Sur rendez-vous, nous convenons ensemble du jour de livraison" },
       { label: "Trajet depuis notre entrepôt", waarde: "Une heure et demie (Durbuy) à environ trois heures (Virton)" },
       { label: "Étage via l'échelle", waarde: `${LADDER_FR} par étage, à signaler à l'avance` },
@@ -64,13 +64,13 @@ export const REGIO: RegioFr = {
   afhalen: {
     kop: "Enlèvement depuis la province de Luxembourg : faites d'abord le calcul",
     alineas: [
-      "Si vous voulez venir chercher le matériel vous-même, vous vous rendez à notre entrepôt d'Aartselaar, le long de l'A12, au sud d'Anvers. Depuis Marche, cela représente environ deux heures de route, depuis Arlon ou Virton près de trois, et cela deux fois : à l'enlèvement et au retour. **Pour un pack de séchage, c'est une journée perdue, car la livraison est déjà comprise.** Seul celui qui doit de toute façon passer près d'Anvers et a besoin d'un seul déshumidificateur pour longtemps réserve un créneau d'enlèvement fixe, un jour ouvrable entre 7 h 30 et 17 h.",
+      "Si vous voulez venir chercher le matériel vous-même, vous vous rendez à notre entrepôt d'Aartselaar, le long de l'A12, au sud d'Anvers. Depuis Marche, cela représente environ deux heures de route, depuis Arlon ou Virton près de trois, et cela deux fois : à l'enlèvement et au retour. **Les frais de transport dépendent du code postal du chantier.** Seul celui qui doit de toute façon passer près d'Anvers et a besoin d'un seul déshumidificateur pour longtemps réserve un créneau d'enlèvement fixe, un jour ouvrable entre 7 h 30 et 17 h.",
     ],
     feiten: [
       { label: "Trajet jusqu'à notre point d'enlèvement", waarde: "Environ deux heures (Marche) à près de trois heures (Arlon, Virton)" },
       { label: "Caution", waarde: "Aucune" },
       { label: "Transport", waarde: "Debout ; transporté couché, laisser reposer 24 heures" },
-      { label: "Vous préférez la livraison ?", waarde: "Le trajet est déjà compris dans chaque prix de pack" },
+      { label: "Vous préférez la livraison ?", waarde: "Transport selon le code postal" },
     ],
   },
   faq: [
@@ -80,7 +80,7 @@ export const REGIO: RegioFr = {
     },
     {
       q: "Venez-vous vraiment jusqu'à Arlon ou Virton ?",
-      a: "Oui, même si, avec deux heures et demie à trois heures de route depuis Aartselaar, c'est notre trajet le plus long. C'est pourquoi nous regroupons les chantiers du sud quand c'est possible et convenons d'une heure fixe plutôt que d'une plage d'une demi-journée. Le prix reste le même : livraison, installation et reprise sont comprises dans le pack, sans supplément pour la distance.",
+      a: "Oui, même si, avec deux heures et demie à trois heures de route depuis Aartselaar, c'est notre trajet le plus long. C'est pourquoi nous regroupons les chantiers du sud quand c'est possible et convenons d'une heure fixe plutôt que d'une plage d'une demi-journée. Les frais de transport dépendent du code postal du chantier.",
     },
     {
       q: "Je cherche Arlon ou Bastogne. Suis-je sur la bonne page ?",

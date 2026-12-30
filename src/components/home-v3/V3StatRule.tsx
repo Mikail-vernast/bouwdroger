@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { PICKUP_DAYS } from "@/data/afhalen";
 import { REVIEWS } from "@/lib/site";
 import { useCopy, type Copy } from "@/i18n/useTaal";
 
@@ -16,10 +17,11 @@ type Stat = { count: string; suffix: string; label: string; kort: string };
   onszelf en dus wél hard te maken, en houdt de balk op vier blokken — met drie
   valt het ritme van de rode band uit elkaar.
 */
+const minimum = String(Math.min(...PICKUP_DAYS));
 const COPY = {
   nl: [
     { count: "450", suffix: "+", label: "Woningen en werven ondersteund", kort: "Werven gedroogd" },
-    { count: "24", suffix: "u", label: "Levering én installatie aan huis", kort: "Geleverd & geplaatst" },
+    { count: minimum, suffix: "dagen", label: "Minimumhuur voor losse toestellen", kort: "Minimumhuur" },
     REVIEWS
       ? {
           count: REVIEWS.display,
@@ -28,11 +30,11 @@ const COPY = {
           kort: `${REVIEWS.reviewCount} reviews`,
         }
       : { count: "100", suffix: "%", label: "Droog, of u huurt kosteloos verder", kort: "Droog-garantie" },
-    { count: "0", suffix: "€", label: "Voorschot · geen verborgen kosten", kort: "Voorschot" },
+    { count: "0", suffix: "€", label: "Waarborg bij het huren", kort: "Waarborg" },
   ],
   fr: [
     { count: "450", suffix: "+", label: "Habitations et chantiers accompagnés", kort: "Chantiers asséchés" },
-    { count: "24", suffix: "h", label: "Livraison et installation à domicile", kort: "Livré & installé" },
+    { count: minimum, suffix: "jours", label: "Location minimale d’un appareil seul", kort: "Durée minimale" },
     REVIEWS
       ? {
           count: REVIEWS.display,
@@ -41,11 +43,11 @@ const COPY = {
           kort: `${REVIEWS.reviewCount} avis`,
         }
       : { count: "100", suffix: "%", label: "Sec, ou vous continuez à louer sans frais", kort: "Garantie de séchage" },
-    { count: "0", suffix: "€", label: "Acompte · aucun frais caché", kort: "Acompte" },
+    { count: "0", suffix: "€", label: "Caution à la location", kort: "Caution" },
   ],
   en: [
     { count: "450", suffix: "+", label: "Homes and sites supported", kort: "Sites dried" },
-    { count: "24", suffix: "h", label: "Delivery and installation at your door", kort: "Delivered & installed" },
+    { count: minimum, suffix: "days", label: "Minimum hire for individual units", kort: "Minimum hire" },
     REVIEWS
       ? {
           count: REVIEWS.display,
@@ -54,7 +56,7 @@ const COPY = {
           kort: `${REVIEWS.reviewCount} reviews`,
         }
       : { count: "100", suffix: "%", label: "Dry, or keep hiring at no extra cost", kort: "Dry guarantee" },
-    { count: "0", suffix: "€", label: "Deposit · no hidden costs", kort: "Deposit" },
+    { count: "0", suffix: "€", label: "Security deposit", kort: "Security deposit" },
   ],
 } satisfies Copy<Stat[]>;
 
@@ -119,7 +121,7 @@ const V3StatRule = () => {
           {stats.map((stat) => (
             <div className="st" key={stat.label}>
               <div className="n">
-                <span data-count={stat.count}>0</span>
+                <span data-count={stat.count}>{stat.count}</span>
                 <em>{stat.suffix}</em>
               </div>
               <div className="l">

@@ -79,7 +79,7 @@ const DrooggarantiePage = () => {
               </div>
             </div>
             <div className="hero-vis rv d2">
-              <img src="/vernast/man-zen-crop.webp" alt={t.heroAlt} style={{ width: "min(78%,360px)", position: "relative", zIndex: 1 }} />
+              <img src="/vernast/man-zen-crop.webp" width={1225} height={1440} alt={t.heroAlt} style={{ width: "min(78%,360px)", position: "relative", zIndex: 1 }} />
               <div className="fbadge" style={{ top: "30%", right: "-14%", left: "auto", zIndex: 0 }}><span className="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="m9 12 2 2 4-4" /><circle cx="12" cy="12" r="10" /></svg></span><div>{t.badge}<small>{t.badgeSub}</small></div></div>
             </div>
           </div>
@@ -177,7 +177,7 @@ const DrooggarantiePage = () => {
               <p>{t.mbP}</p>
               <Link className="btn btn-white mb-cta" to={lp("/verhuur/simulator")}>{t.mbCta}<Arrow /></Link>
             </div>
-            <img className="mb-man" src="/vernast/man-duim-kabels.webp" alt={t.mbAlt} style={{ width: "min(30%,320px)" }} />
+            <img className="mb-man" src="/vernast/man-duim-kabels.webp" width={1400} height={934} alt={t.mbAlt} style={{ width: "min(30%,320px)" }} />
           </div>
         </div>
       </section>

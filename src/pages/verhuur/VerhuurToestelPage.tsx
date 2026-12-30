@@ -311,7 +311,7 @@ const VerhuurToestelPage = () => {
                   <link rel="preload" href="/vernast/bg-red-wide-2.webp" as="image" type="image/webp" fetchPriority="high" />
                 </Head>
                 <button type="button" className="gzoom" onClick={() => setGroot(true)} aria-label={t.vergroten}>
-                  <img src={shots[shot]?.src} alt={shots[shot]?.alt ?? ""} fetchPriority="high" decoding="async" />
+                  <img src={shots[shot]?.src} width={600} height={600} alt={shots[shot]?.alt ?? ""} fetchPriority="high" decoding="async" />
                 </button>
               </div>
               {/*
@@ -384,7 +384,7 @@ const VerhuurToestelPage = () => {
                         aria-label={t.afbeelding(i + 1)}
                         aria-pressed={i === shot}
                       >
-                        <img src={s.src} alt={s.alt} loading="lazy" decoding="async" />
+                        <img src={s.src} width={64} height={64} alt={s.alt} loading="lazy" decoding="async" />
                       </button>
                     ))}
                   </div>
@@ -651,6 +651,7 @@ const VerhuurToestelPage = () => {
             </div>
             <img
               src="/vernast/oudere-man.webp"
+              width={1360} height={1440}
               alt={t.zwaarAlt}
               loading="lazy"
             />
@@ -735,7 +736,7 @@ const VerhuurToestelPage = () => {
               </a>
             </div>
           </div>
-          <img className="cta-man" src="/vernast/man-klembord.webp" alt={t.expertAlt} loading="lazy" decoding="async" />
+          <img className="cta-man" src="/vernast/man-klembord.webp" width={1440} height={961} alt={t.expertAlt} loading="lazy" decoding="async" />
         </div>
       </section>
 

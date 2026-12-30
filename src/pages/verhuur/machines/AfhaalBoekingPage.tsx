@@ -24,6 +24,7 @@ import {
 import { EXTRAS, PUMP } from "@/data/verhuur";
 import { useKlant } from "@/i18n/useTaal";
 import { bookingFingerprint, DEPOSIT_GROSS, ONLINE_DISCOUNT } from "@/lib/booking";
+import { EVENTS, meldConversie, push as pushDataLaag } from "@/lib/gtm";
 import { isValidEmail, isValidPhone, maskEmail, maskPhone } from "@/lib/inputMask";
 import { STRIPE_APPEARANCE } from "@/lib/stripeAppearance";
 import { herkomstVoorCheckout } from "@/lib/herkomstBrowser";
@@ -359,6 +360,17 @@ const AfhaalBoekingPage = () => {
           );
           return;
         }
+        /*
+          Een gratis reservatie (€ 0, dus geen Stripe-sessie) is wél een
+          reservatie, maar geen omzet: ze gaat als `boeking_aangevraagd` en niet
+          als `machines_betaald`, zodat ze de conversiewaarde van een campagne
+          op omzet niet met nullen verdunt.
+        */
+        meldConversie(
+          EVENTS.boekingAangevraagd,
+          { bron: "machines-gratis", transactie_id: result.reference ?? null, wijze: wagen.wijze || null },
+          { email: mail, telefoon: phone, naam: name, postcode: wagen.postcode, land: wagen.land },
+        );
         navigate(`${AFHAAL.bevestiging}?ref=${encodeURIComponent(result.reference ?? "")}&gratis=1`);
         return;
       } finally {
@@ -415,6 +427,13 @@ const AfhaalBoekingPage = () => {
       setStripeJs(loadStripe(result.publishableKey));
       setSession({ id: result.sessionId, clientSecret: result.clientSecret, fingerprint });
       writeStored({ sessionId: result.sessionId, email: mail });
+      /*
+        Het betaalformulier staat op het scherm: vanaf hier kan Google Ads zien
+        hoeveel van de bezoekers die zo ver komen ook effectief betalen. Geen
+        conversie, dus geen bedrag — de omzet hangt aan `machines_betaald` op
+        de bevestiging.
+      */
+      pushDataLaag(EVENTS.afrekenen, { bron: "machines", wijze: wagen.wijze || undefined });
       setPayOpen(true);
     } catch {
       setError("Uw reservatie kon niet verstuurd worden. Controleer uw verbinding of bel ons op 03 689 90 65.");
@@ -440,11 +459,24 @@ const AfhaalBoekingPage = () => {
 
       <main className="page">
         <div className="wrap">
+          {/*
+            De zachte afbreekstreepjes (U+00AD) zijn er voor de gsm. Vijf
+            stappen naast elkaar laten op 390 px zo'n 72 px per kolom over, en
+            "Afhaalmoment" meet 79 px -- één woord dat niet kan breken, dus liep
+            het over "Gegevens" en "Extra's" heen. Op een breed scherm is het
+            streepje onzichtbaar.
+          */}
           <Stappen
             huidig={
               stap === "wijze" ? 0 : stap === "gegevens" ? 1 : stap === "moment" ? 2 : stap === "extras" ? 3 : 4
             }
-            labels={["Afhalen of leveren", "Gegevens", leveren ? "Bezorgadres" : "Afhaalmoment", "Extra's", "Betaling"]}
+            labels={[
+              "Afhalen of leveren",
+              "Gegevens",
+              leveren ? "Bezorg\u00ADadres" : "Afhaal\u00ADmoment",
+              "Extra's",
+              "Betaling",
+            ]}
           />
 
           {/*

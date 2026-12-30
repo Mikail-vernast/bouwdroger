@@ -119,7 +119,7 @@ export const REGIOS: Regio[] = [
     h1: "Bouwdroger huren in de provincie Antwerpen",
     kicker: "Hele provincie · magazijn in Aartselaar",
     intro: [
-      `Een bouwdroger huren in Antwerpen kan bij Vernast, met zetel in ${HEADQUARTERS.city} (${HEADQUARTERS.postalCode}) en magazijn in ${CONTACT.city}, op 10 km van de stad. **Een losse bouwdroger huurt u vanaf ${vanafDag} per dag, excl. btw.** Een droogpakket heeft één vaste prijs vooraf, inclusief levering, plaatsing, vochtmeting en ophaling, van de Antwerpse districten tot Mechelen, Lier en Turnhout.`,
+      `Een bouwdroger huren in Antwerpen kan bij Vernast, met zetel in ${HEADQUARTERS.city} (${HEADQUARTERS.postalCode}) en magazijn in ${CONTACT.city}, op 10 km van de stad. **Een losse bouwdroger huurt u vanaf ${vanafDag} per dag, excl. btw.** Een droogpakket heeft één vaste prijs vooraf, met plaatsing en vochtmeting. De transportkosten hangen af van uw postcode.`,
     ],
     kortom: [
       { label: "Bedrijf", waarde: "Vernast Bouwdrogers, verhuur van bouwdrogers en droogpakketten" },
@@ -133,7 +133,7 @@ export const REGIOS: Regio[] = [
       },
       { label: "Werkgebied", waarde: "Antwerpen-stad en districten, en de hele provincie" },
       { label: "Huurprijs", waarde: `losse bouwdroger vanaf ${vanafDag} per dag, excl. btw` },
-      { label: "Droogpakket", waarde: "vaste prijs vooraf, levering, plaatsing, vochtmeting en ophaling inbegrepen" },
+      { label: "Droogpakket", waarde: "plaatsing en vochtmeting inbegrepen, transport volgens postcode" },
       { label: "Zelf afhalen", waarde: `in ${CONTACT.city}, ma–vr 8–17 uur` },
       { label: "Waarborg", waarde: "geen" },
       { label: "Bereikbaar", waarde: `${CONTACT.phoneLocal} of ${CONTACT.email}` },
@@ -175,11 +175,11 @@ export const REGIOS: Regio[] = [
     levering: {
       kop: "Levering en plaatsing in Antwerpen",
       alineas: [
-        "We leveren in Antwerpen stad, Mechelen, Lier, Turnhout en de overige gemeenten van de provincie. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Geef het volledige werfadres, de gewenste startdatum en een contactpersoon door. Meld bijzonderheden zoals een smalle doorgang, een verdieping zonder vaste trap of een beperkte laadzone voordat we de levering afspreken.",
+        "We leveren in Antwerpen stad, Mechelen, Lier, Turnhout en de overige gemeenten van de provincie. Geef het volledige werfadres, de gewenste startdatum en een contactpersoon door. Meld bijzonderheden zoals een smalle doorgang, een verdieping zonder vaste trap of een beperkte laadzone voordat we de levering afspreken.",
         "De technieker verdeelt de toestellen over de afgesproken droogzones en legt uit hoe de opstelling gebruikt moet worden. Daarbij bespreken we de condensafvoer en wat u tijdens de huur zelf controleert. Houd de toegang vrij en zorg dat de afgesproken stroomvoorziening beschikbaar is. Verandert er iets aan de werf of komt er opnieuw water binnen, neem dan contact op."
       ],
       feiten: [
-{ label: "Levering, plaatsing en ophaling", waarde: "Inbegrepen in het droogpakket" },
+{ label: "Levering, plaatsing en ophaling", waarde: "Transport volgens postcode" },
 { label: "Levermoment", waarde: "Volgens uw reservatie" },
 { label: "Verdieping zonder vaste trap", waarde: `Vooraf bespreken; laddertoeslag ${euro(LADDER)} per verdieping` },
 { label: "Condenspomp", waarde: `${euro(POMP)} per bouwdroger per dag, indien gekozen` }
@@ -206,7 +206,7 @@ export const REGIOS: Regio[] = [
         },
         {
           label: "Liever laten leveren?",
-          waarde: "Levering en plaatsing inbegrepen bij uw droogpakket"
+          waarde: "Installatie op de werf, transport volgens postcode"
         }
       ],
     },
@@ -247,13 +247,13 @@ export const REGIOS: Regio[] = [
   /* ------------------------------------------------------------------ */
   {
     ...route("oost-vlaanderen"),
-    title: "Bouwdroger huren in Oost-Vlaanderen, 100% Drooggarantie",
+    title: "Bouwdroger huren in Oost-Vlaanderen | Prijzen en levering",
     description:
-      "Bouwdroger huren in Oost-Vlaanderen? All-in droogpakket in Gent, Aalst, Sint-Niklaas en elke andere gemeente. 100% droog of u huurt kosteloos verder.",
+      "Vergelijk de huurprijs van een losse bouwdroger met een droogpakket in Oost-Vlaanderen. Bekijk de transportkosten voor Gent, Aalst en Sint-Niklaas.",
     h1: "Bouwdroger huren in Oost-Vlaanderen",
     kicker: "Gent · Aalst · Sint-Niklaas · Dendermonde",
     intro: [
-      "Een bouwdroger nodig in Oost-Vlaanderen om chape, pleisterwerk of een ruimte na waterschade te drogen? Wij leveren op uw werf in Gent, Aalst, Sint-Niklaas en de rest van de provincie. **Bij Vernast huurt u een droogpakket inclusief levering, plaatsing en ophaling.** Bereken uw prijs online of bespreek uw project met ons.",
+      "Van het Waasland tot de Vlaamse Ardennen huurt u bij Vernast een losse bouwdroger of een pakket met plaatsing en vochtmetingen. **Uw werfpostcode bepaalt het transporttarief.** Vergelijk hieronder de kosten voor Gent, Aalst en Sint-Niklaas.",
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Oost-Vlaanderen",
@@ -292,11 +292,11 @@ export const REGIOS: Regio[] = [
     levering: {
       kop: "Levering en plaatsing in Oost-Vlaanderen",
       alineas: [
-        "We leveren in Gent, Aalst, Sint-Niklaas, Dendermonde en de overige gemeenten van Oost-Vlaanderen. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Geef het volledige werfadres, de gewenste startdatum en een contactpersoon door. Meld bijzonderheden zoals een smalle doorgang, een verdieping zonder vaste trap of een beperkte laadzone voordat we de levering afspreken.",
+        "We leveren in Gent, Aalst, Sint-Niklaas, Dendermonde en de overige gemeenten van Oost-Vlaanderen. Geef het volledige werfadres, de gewenste startdatum en een contactpersoon door. Meld bijzonderheden zoals een smalle doorgang, een verdieping zonder vaste trap of een beperkte laadzone voordat we de levering afspreken.",
         "De technieker verdeelt de toestellen over de afgesproken droogzones en legt uit hoe de opstelling gebruikt moet worden. Daarbij bespreken we de condensafvoer en wat u tijdens de huur zelf controleert. Houd de toegang vrij en zorg dat de afgesproken stroomvoorziening beschikbaar is. Verandert er iets aan de werf of komt er opnieuw water binnen, neem dan contact op."
       ],
       feiten: [
-{ label: "Levering, plaatsing en ophaling", waarde: "Inbegrepen in het droogpakket" },
+{ label: "Levering, plaatsing en ophaling", waarde: "Transport volgens postcode" },
 { label: "Levermoment", waarde: "Volgens uw reservatie" },
 { label: "Verdieping zonder vaste trap", waarde: `Vooraf bespreken; laddertoeslag ${euro(LADDER)} per verdieping` },
 { label: "Condenspomp", waarde: `${euro(POMP)} per bouwdroger per dag, indien gekozen` }
@@ -323,7 +323,7 @@ export const REGIOS: Regio[] = [
         },
         {
           label: "Liever laten leveren?",
-          waarde: "Levering en plaatsing inbegrepen bij uw droogpakket"
+          waarde: "Installatie op de werf, transport volgens postcode"
         }
       ],
     },
@@ -370,7 +370,7 @@ export const REGIOS: Regio[] = [
     h1: "Bouwdroger huren in Vlaams-Brabant",
     kicker: "Leuven · Vilvoorde · Halle · Aarschot · de Brusselse rand",
     intro: [
-      "Huur een bouwdroger voor uw nieuwbouw, renovatie of waterschade in Vlaams-Brabant. Vernast levert in de hele provincie, van Leuven en Aarschot tot Halle en de Brusselse rand. **Levering, plaatsing en ophaling zitten in de prijs van uw droogpakket.** Bereken online welk pakket bij uw werf past of bel ons voor advies.",
+      "Huur een bouwdroger voor uw nieuwbouw, renovatie of waterschade in Vlaams-Brabant. Vernast levert in de hele provincie, van Leuven en Aarschot tot Halle en de Brusselse rand. Bereken online welk pakket bij uw werf past of bel ons voor advies.",
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Vlaams-Brabant",
@@ -409,11 +409,11 @@ export const REGIOS: Regio[] = [
     levering: {
       kop: "Levering en plaatsing in Vlaams-Brabant",
       alineas: [
-        "We leveren in Leuven, Vilvoorde, Halle, Aarschot en de overige gemeenten van Vlaams-Brabant. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Geef het volledige werfadres, de gewenste startdatum en een contactpersoon door. Meld bijzonderheden zoals een smalle doorgang, een verdieping zonder vaste trap of een beperkte laadzone voordat we de levering afspreken.",
+        "We leveren in Leuven, Vilvoorde, Halle, Aarschot en de overige gemeenten van Vlaams-Brabant. Geef het volledige werfadres, de gewenste startdatum en een contactpersoon door. Meld bijzonderheden zoals een smalle doorgang, een verdieping zonder vaste trap of een beperkte laadzone voordat we de levering afspreken.",
         "De technieker verdeelt de toestellen over de afgesproken droogzones en legt uit hoe de opstelling gebruikt moet worden. Daarbij bespreken we de condensafvoer en wat u tijdens de huur zelf controleert. Houd de toegang vrij en zorg dat de afgesproken stroomvoorziening beschikbaar is. Verandert er iets aan de werf of komt er opnieuw water binnen, neem dan contact op."
       ],
       feiten: [
-{ label: "Levering, plaatsing en ophaling", waarde: "Inbegrepen in het droogpakket" },
+{ label: "Levering, plaatsing en ophaling", waarde: "Transport volgens postcode" },
 { label: "Levermoment", waarde: "Volgens uw reservatie" },
 { label: "Verdieping zonder vaste trap", waarde: `Vooraf bespreken; laddertoeslag ${euro(LADDER)} per verdieping` },
 { label: "Condenspomp", waarde: `${euro(POMP)} per bouwdroger per dag, indien gekozen` }
@@ -440,7 +440,7 @@ export const REGIOS: Regio[] = [
         },
         {
           label: "Liever laten leveren?",
-          waarde: "Levering en plaatsing inbegrepen bij uw droogpakket"
+          waarde: "Installatie op de werf, transport volgens postcode"
         }
       ],
     },
@@ -487,7 +487,7 @@ export const REGIOS: Regio[] = [
     h1: "Bouwdroger huren in Brussel",
     kicker: "Brussel · levering in alle negentien gemeenten",
     intro: [
-      "Een bouwdroger huren in Brussel voor uw woning, appartement of bedrijfspand? Vernast levert en plaatst toestellen in alle negentien gemeenten voor nieuwbouw, renovatie en het drogen na waterschade. **U huurt een droogpakket met levering, plaatsing en ophaling inbegrepen.** Bereken uw huurprijs of bel ons voor advies over uw ruimte en de bereikbaarheid.",
+      "Een bouwdroger huren in Brussel voor uw woning, appartement of bedrijfspand? Vernast levert en plaatst toestellen in alle negentien gemeenten voor nieuwbouw, renovatie en het drogen na waterschade. Bereken uw huurprijs of bel ons voor advies over uw ruimte en de bereikbaarheid.",
     ],
     heroFacts: [
       "Levering en plaatsing bij uw droogpakket",
@@ -531,11 +531,11 @@ export const REGIOS: Regio[] = [
     levering: {
       kop: "Levering en plaatsing in Brussel",
       alineas: [
-        "We leveren in Brussel stad en de achttien andere gemeenten van het Brussels Hoofdstedelijk Gewest. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Geef het volledige werfadres, de gewenste startdatum en een contactpersoon door. Meld bijzonderheden zoals een smalle doorgang, een verdieping zonder vaste trap of een beperkte laadzone voordat we de levering afspreken.",
+        "We leveren in Brussel stad en de achttien andere gemeenten van het Brussels Hoofdstedelijk Gewest. Geef het volledige werfadres, de gewenste startdatum en een contactpersoon door. Meld bijzonderheden zoals een smalle doorgang, een verdieping zonder vaste trap of een beperkte laadzone voordat we de levering afspreken.",
         "De technieker verdeelt de toestellen over de afgesproken droogzones en legt uit hoe de opstelling gebruikt moet worden. Daarbij bespreken we de condensafvoer en wat u tijdens de huur zelf controleert. Houd de toegang vrij en zorg dat de afgesproken stroomvoorziening beschikbaar is. Verandert er iets aan de werf of komt er opnieuw water binnen, neem dan contact op."
       ],
       feiten: [
-{ label: "Levering, plaatsing en ophaling", waarde: "Inbegrepen in het droogpakket" },
+{ label: "Levering, plaatsing en ophaling", waarde: "Transport volgens postcode" },
 { label: "Levermoment", waarde: "Volgens uw reservatie" },
 { label: "Verdieping zonder vaste trap", waarde: `Vooraf bespreken; laddertoeslag ${euro(LADDER)} per verdieping` },
 { label: "Condenspomp", waarde: `${euro(POMP)} per bouwdroger per dag, indien gekozen` }
@@ -562,7 +562,7 @@ export const REGIOS: Regio[] = [
         },
         {
           label: "Liever laten leveren?",
-          waarde: "Levering en plaatsing inbegrepen bij uw droogpakket"
+          waarde: "Installatie op de werf, transport volgens postcode"
         }
       ],
     },
@@ -612,7 +612,7 @@ export const REGIOS: Regio[] = [
     h1: "Bouwdroger huren in West-Vlaanderen",
     kicker: "Brugge · Kortrijk · Oostende · Roeselare · de kust",
     intro: [
-      "Een bouwdroger nodig voor chape, pleisterwerk of waterschade in West-Vlaanderen? Vernast levert op uw werf, van Brugge en Oostende tot Kortrijk en Roeselare. **De prijs van uw droogpakket omvat levering, plaatsing en ophaling.** Bereken uw pakket online of neem contact op voor hulp bij het kiezen van de juiste toestellen.",
+      "Een bouwdroger nodig voor chape, pleisterwerk of waterschade in West-Vlaanderen? Vernast levert op uw werf, van Brugge en Oostende tot Kortrijk en Roeselare. Bereken uw pakket online of neem contact op voor hulp bij het kiezen van de juiste toestellen.",
     ],
     heroFacts: [
       "Levering en plaatsing bij uw droogpakket",
@@ -656,11 +656,11 @@ export const REGIOS: Regio[] = [
     levering: {
       kop: "Levering en plaatsing in West-Vlaanderen",
       alineas: [
-        "We leveren in Brugge, Kortrijk, Roeselare, Oostende en de overige gemeenten van West-Vlaanderen. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Geef het volledige werfadres, de gewenste startdatum en een contactpersoon door. Meld bijzonderheden zoals een smalle doorgang, een verdieping zonder vaste trap of een beperkte laadzone voordat we de levering afspreken.",
+        "We leveren in Brugge, Kortrijk, Roeselare, Oostende en de overige gemeenten van West-Vlaanderen. Geef het volledige werfadres, de gewenste startdatum en een contactpersoon door. Meld bijzonderheden zoals een smalle doorgang, een verdieping zonder vaste trap of een beperkte laadzone voordat we de levering afspreken.",
         "De technieker verdeelt de toestellen over de afgesproken droogzones en legt uit hoe de opstelling gebruikt moet worden. Daarbij bespreken we de condensafvoer en wat u tijdens de huur zelf controleert. Houd de toegang vrij en zorg dat de afgesproken stroomvoorziening beschikbaar is. Verandert er iets aan de werf of komt er opnieuw water binnen, neem dan contact op."
       ],
       feiten: [
-{ label: "Levering, plaatsing en ophaling", waarde: "Inbegrepen in het droogpakket" },
+{ label: "Levering, plaatsing en ophaling", waarde: "Transport volgens postcode" },
 { label: "Levermoment", waarde: "Volgens uw reservatie" },
 { label: "Verdieping zonder vaste trap", waarde: `Vooraf bespreken; laddertoeslag ${euro(LADDER)} per verdieping` },
 { label: "Condenspomp", waarde: `${euro(POMP)} per bouwdroger per dag, indien gekozen` }
@@ -687,7 +687,7 @@ export const REGIOS: Regio[] = [
         },
         {
           label: "Liever laten leveren?",
-          waarde: "Levering en plaatsing inbegrepen bij uw droogpakket"
+          waarde: "Installatie op de werf, transport volgens postcode"
         }
       ],
     },
@@ -734,7 +734,7 @@ export const REGIOS: Regio[] = [
     h1: "Bouwdroger huren in Limburg",
     kicker: "Hasselt · Genk · Sint-Truiden · Tongeren · Maasland",
     intro: [
-      "Een bouwdroger nodig voor uw nieuwbouw, renovatie of na waterschade in Limburg? Vernast levert en plaatst bouwdrogers op uw werf, van Hasselt en Genk tot Sint-Truiden en het Maasland. **Bij een droogpakket zijn levering, plaatsing en ophaling inbegrepen.** Bereken uw pakket en huurprijs online of bel ons voor advies over de toestellen die u nodig hebt.",
+      "Een bouwdroger nodig voor uw nieuwbouw, renovatie of na waterschade in Limburg? Vernast levert en plaatst bouwdrogers op uw werf, van Hasselt en Genk tot Sint-Truiden en het Maasland. Bereken uw pakket en huurprijs online of bel ons voor advies over de toestellen die u nodig hebt.",
     ],
     bouw: {
       kop: "Bouwdroging voor uw project in Limburg",
@@ -773,11 +773,11 @@ export const REGIOS: Regio[] = [
     levering: {
       kop: "Levering en plaatsing in Limburg",
       alineas: [
-        "We leveren in Hasselt, Genk, Sint-Truiden, Maaseik en de overige gemeenten van Limburg. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Geef het volledige werfadres, de gewenste startdatum en een contactpersoon door. Meld bijzonderheden zoals een smalle doorgang, een verdieping zonder vaste trap of een beperkte laadzone voordat we de levering afspreken.",
+        "We leveren in Hasselt, Genk, Sint-Truiden, Maaseik en de overige gemeenten van Limburg. Geef het volledige werfadres, de gewenste startdatum en een contactpersoon door. Meld bijzonderheden zoals een smalle doorgang, een verdieping zonder vaste trap of een beperkte laadzone voordat we de levering afspreken.",
         "De technieker verdeelt de toestellen over de afgesproken droogzones en legt uit hoe de opstelling gebruikt moet worden. Daarbij bespreken we de condensafvoer en wat u tijdens de huur zelf controleert. Houd de toegang vrij en zorg dat de afgesproken stroomvoorziening beschikbaar is. Verandert er iets aan de werf of komt er opnieuw water binnen, neem dan contact op."
       ],
       feiten: [
-{ label: "Levering, plaatsing en ophaling", waarde: "Inbegrepen in het droogpakket" },
+{ label: "Levering, plaatsing en ophaling", waarde: "Transport volgens postcode" },
 { label: "Levermoment", waarde: "Volgens uw reservatie" },
 { label: "Verdieping zonder vaste trap", waarde: `Vooraf bespreken; laddertoeslag ${euro(LADDER)} per verdieping` },
 { label: "Condenspomp", waarde: `${euro(POMP)} per bouwdroger per dag, indien gekozen` }
@@ -804,7 +804,7 @@ export const REGIOS: Regio[] = [
         },
         {
           label: "Liever laten leveren?",
-          waarde: "Levering en plaatsing inbegrepen bij uw droogpakket"
+          waarde: "Installatie op de werf, transport volgens postcode"
         }
       ],
     },
@@ -889,11 +889,11 @@ export const REGIOS: Regio[] = [
     levering: {
       kop: "Levering en plaatsing in Waals-Brabant",
       alineas: [
-        "We leveren in Waver, Waterloo, Nijvel, Eigenbrakel en de overige gemeenten van Waals-Brabant. **Levering, plaatsing en ophaling zijn inbegrepen bij uw droogpakket.** Geef het volledige werfadres, de gewenste startdatum en een contactpersoon door. Meld bijzonderheden zoals een smalle doorgang, een verdieping zonder vaste trap of een beperkte laadzone voordat we de levering afspreken.",
+        "We leveren in Waver, Waterloo, Nijvel, Eigenbrakel en de overige gemeenten van Waals-Brabant. Geef het volledige werfadres, de gewenste startdatum en een contactpersoon door. Meld bijzonderheden zoals een smalle doorgang, een verdieping zonder vaste trap of een beperkte laadzone voordat we de levering afspreken.",
         "De technieker verdeelt de toestellen over de afgesproken droogzones en legt uit hoe de opstelling gebruikt moet worden. Daarbij bespreken we de condensafvoer en wat u tijdens de huur zelf controleert. Houd de toegang vrij en zorg dat de afgesproken stroomvoorziening beschikbaar is. Verandert er iets aan de werf of komt er opnieuw water binnen, neem dan contact op."
       ],
       feiten: [
-{ label: "Levering, plaatsing en ophaling", waarde: "Inbegrepen in het droogpakket" },
+{ label: "Levering, plaatsing en ophaling", waarde: "Transport volgens postcode" },
 { label: "Levermoment", waarde: "Volgens uw reservatie" },
 { label: "Verdieping zonder vaste trap", waarde: `Vooraf bespreken; laddertoeslag ${euro(LADDER)} per verdieping` },
 { label: "Condenspomp", waarde: `${euro(POMP)} per bouwdroger per dag, indien gekozen` }
@@ -920,7 +920,7 @@ export const REGIOS: Regio[] = [
         },
         {
           label: "Liever laten leveren?",
-          waarde: "Levering en plaatsing inbegrepen bij uw droogpakket"
+          waarde: "Installatie op de werf, transport volgens postcode"
         }
       ],
     },
@@ -1023,10 +1023,10 @@ export const REGIOS: Regio[] = [
       kop: "Leveren in Henegouwen: één provincie, drie afstanden",
       alineas: [
         "Vanuit Aartselaar rijden we over de Brusselse ring naar het zuiden, en daarna splitst de route. **Het noorden van de provincie, met Edingen, Opzullik en 's-Gravenbrakel, halen we in ongeveer drie kwartier.** Bergen en La Louvière over de E19, Charleroi over de A54 via Nijvel: dat is een uur tot vijf kwartier; Doornik en Moeskroen bereiken we via de E17 in ongeveer dezelfde tijd. Voor Thuin, Beaumont en de Botte du Hainaut rekenen we op rond de twee uur, en daar plannen we de rit samen met u in.",
-        `Op de werf meet de technieker het vocht in de muren en de vloer, zet de toestellen op de juiste plek en sluit de afvoer aan op een putje, een gootsteen of naar buiten. **De trap op naar de verdieping is inbegrepen**; staat er nog geen trap, dan geldt ${euro(LADDER)} per verdieping via de ladder. Voor de afstand rekenen we niets aan: een werf in Chimay kost hetzelfde pakket als een werf in Edingen.`,
+        `Op de werf meet de technieker het vocht in de muren en de vloer, zet de toestellen op de juiste plek en sluit de afvoer aan op een putje, een gootsteen of naar buiten. **De trap op naar de verdieping is inbegrepen**; staat er nog geen trap, dan geldt ${euro(LADDER)} per verdieping via de ladder. Uw postcode bepaalt de transportkosten.`,
       ],
       feiten: [
-        { label: "Levering en installatie", waarde: "Inbegrepen in het droogpakket, geen kilometerkost" },
+        { label: "Levering en installatie", waarde: "Transport volgens postcode" },
         { label: "Levertermijn", waarde: "Op afspraak, de leverdag spreken we samen af" },
         { label: "Rijtijd vanuit ons magazijn", waarde: "45 minuten (Edingen) tot rond twee uur (Chimay)" },
         { label: "Verdieping via ladder", waarde: `${euro(LADDER)} per verdieping, vooraf melden` },
@@ -1036,19 +1036,19 @@ export const REGIOS: Regio[] = [
     afhalen: {
       kop: "Afhalen vanuit Henegouwen: haast nooit de moeite",
       alineas: [
-        `Ons afhaalpunt ligt in Aartselaar, aan de A12 ten zuiden van Antwerpen. Vanuit Edingen is dat drie kwartier rijden, vanuit Charleroi of Doornik ruim een uur, en dat twee keer: bij het ophalen en bij het terugbrengen. **Omdat de levering al in het pakket zit, wint u daar voor een volledige droging niets mee.** Wie toch één losse droger of ventilator wil halen voor een lange periode, reserveert een vast afhaalmoment op een werkdag tussen 07:30 en 17:00.`,
+        `Ons afhaalpunt ligt in Aartselaar, aan de A12 ten zuiden van Antwerpen. Vanuit Edingen is dat drie kwartier rijden, vanuit Charleroi of Doornik ruim een uur, en dat twee keer: bij het ophalen en bij het terugbrengen. **Vergelijk de kosten van die ritten met het transporttarief voor uw postcode.** Wie toch één losse droger of ventilator wil halen voor een lange periode, reserveert een vast afhaalmoment op een werkdag tussen 07:30 en 17:00.`,
       ],
       feiten: [
         { label: "Rijtijd naar ons afhaalpunt", waarde: "Drie kwartier (Edingen) tot ruim een uur (Charleroi, Doornik)" },
         { label: "Waarborg", waarde: "Geen" },
         { label: "Vervoer", waarde: "Rechtop; plat vervoerd 24 uur laten staan" },
-        { label: "Liever laten leveren?", waarde: "De rit zit al in elke pakketprijs" },
+        { label: "Liever laten leveren?", waarde: "Transport volgens postcode" },
       ],
     },
     faq: [
       {
         q: "Leveren jullie ook in het zuiden van Henegouwen, rond Chimay?",
-        a: "Ja, ook in de Botte du Hainaut: Chimay, Momignies, Sivry-Rance en Froidchapelle. Het is wel onze langste rit, rond twee uur vanuit Aartselaar, dus spreken we het tijdstip met u af in plaats van u een willekeurig moment te geven. De prijs verandert niet: levering, plaatsing en ophaling zitten in het droogpakket.",
+        a: "Ja, ook in de Botte du Hainaut: Chimay, Momignies, Sivry-Rance en Froidchapelle. Het is wel onze langste rit, rond twee uur vanuit Aartselaar, dus spreken we het tijdstip met u af in plaats van u een willekeurig moment te geven. Het transporttarief hangt af van uw postcode.",
       },
       {
         q: "Ik zoek op Mons, Tournai of Mouscron. Is dat dezelfde pagina?",
@@ -1149,10 +1149,10 @@ export const REGIOS: Regio[] = [
       kop: "Leveren in de provincie Namen: over de E411, met een afgesproken uur",
       alineas: [
         "Vanuit Aartselaar rijden we over de Brusselse ring en dan de E411 af naar het zuidoosten. **Gembloers, Éghezée en Sombreffe liggen op ongeveer een uur, de stad Namen op vijf kwartier.** Voor de Maasvallei richting Dinant en voor het zuiden rond Philippeville en Florennes rekenen we anderhalf uur of meer. Couvin, Viroinval, Gedinne en Vresse-sur-Semois liggen op rond twee uur of iets langer, en daar leggen we het uur van levering samen met u vast.",
-        `De technieker meet bij aankomst hoe nat de muren en de vloer zijn, plaatst de toestellen waar het vocht zit en legt de afvoer naar een putje, een gootsteen of naar buiten. **Naar boven via de trap is inbegrepen**; ligt de trap er nog niet, dan rekenen we ${euro(LADDER)} per verdieping via de ladder. Kilometers rekenen we niet aan: een werf in Vresse-sur-Semois kost hetzelfde droogpakket als een werf in Gembloers.`,
+        `De technieker meet bij aankomst hoe nat de muren en de vloer zijn, plaatst de toestellen waar het vocht zit en legt de afvoer naar een putje, een gootsteen of naar buiten. **Naar boven via de trap is inbegrepen**; ligt de trap er nog niet, dan rekenen we ${euro(LADDER)} per verdieping via de ladder. Uw postcode bepaalt de transportkosten.`,
       ],
       feiten: [
-        { label: "Levering en installatie", waarde: "Inbegrepen in het droogpakket, geen kilometerkost" },
+        { label: "Levering en installatie", waarde: "Transport volgens postcode" },
         { label: "Levertermijn", waarde: "Op afspraak, de leverdag spreken we samen af" },
         { label: "Rijtijd vanuit ons magazijn", waarde: "Rond een uur (Gembloers, Éghezée) tot ruim twee uur (Vresse-sur-Semois)" },
         { label: "Verdieping via ladder", waarde: `${euro(LADDER)} per verdieping, vooraf melden` },
@@ -1162,13 +1162,13 @@ export const REGIOS: Regio[] = [
     afhalen: {
       kop: "Afhalen vanuit de provincie Namen: zelden een goed idee",
       alineas: [
-        `Ons afhaalpunt ligt in Aartselaar, aan de A12 net onder Antwerpen. Vanuit Gembloers is dat een uur rijden, vanuit Dinant of Ciney al snel het dubbele, en die rit maakt u twee keer. **Bij een volledig droogpakket bespaart u daarmee niets, want de levering zit al in de prijs.** Heeft u maar één droger of ventilator nodig voor een lange periode en komt u toch in de buurt van Antwerpen, dan reserveert u een vast afhaalmoment op een werkdag tussen 07:30 en 17:00.`,
+        `Ons afhaalpunt ligt in Aartselaar, aan de A12 net onder Antwerpen. Vanuit Gembloers is dat een uur rijden, vanuit Dinant of Ciney al snel het dubbele, en die rit maakt u twee keer. **Vergelijk de kosten van die ritten met het transporttarief voor uw postcode.** Heeft u maar één droger of ventilator nodig voor een lange periode en komt u toch in de buurt van Antwerpen, dan reserveert u een vast afhaalmoment op een werkdag tussen 07:30 en 17:00.`,
       ],
       feiten: [
         { label: "Rijtijd naar ons afhaalpunt", waarde: "Een uur (Gembloers) tot ruim twee uur (het zuiden)" },
         { label: "Waarborg", waarde: "Geen" },
         { label: "Vervoer", waarde: "Rechtop; plat vervoerd 24 uur laten staan" },
-        { label: "Liever laten leveren?", waarde: "De rit zit al in elke pakketprijs" },
+        { label: "Liever laten leveren?", waarde: "Transport volgens postcode" },
       ],
     },
     faq: [
@@ -1178,7 +1178,7 @@ export const REGIOS: Regio[] = [
       },
       {
         q: "Komen jullie ook tot in Couvin of Vresse-sur-Semois?",
-        a: "Ja, al is het met ruim twee uur rijden vanuit Aartselaar een van onze langste ritten. Daarom spreken we het uur van levering met u af, in plaats van u een venster van een halve dag te geven. De prijs blijft gelijk: levering, plaatsing en ophaling zitten in het droogpakket, zonder toeslag voor de kilometers.",
+        a: "Ja, al is het met ruim twee uur rijden vanuit Aartselaar een van onze langste ritten. Daarom spreken we het uur van levering met u af, in plaats van u een venster van een halve dag te geven. De transportkosten hangen af van uw postcode.",
       },
       {
         q: "Ik zoek op Namur of Dinant. Is dat dezelfde pagina?",
@@ -1274,10 +1274,10 @@ export const REGIOS: Regio[] = [
       kop: "Leveren in de provincie Luxemburg: de langste rit, goed gepland",
       alineas: [
         "Vanuit Aartselaar gaat het over de Brusselse ring en de E411 langs Namen naar het zuidoosten. **De Famenne, met Marche, Hotton en Durbuy, halen we in anderhalf à twee uur.** Bastenaken, Libramont, Neufchâteau en Saint-Hubert liggen op rond twee uur. Voor Aarlen, Virton, Florenville en de rest van het zuiden rekenen we tweeënhalf à drie uur. Omdat elke rit zo lang is, combineren we werven in de provincie waar het kan en spreken we het uur van levering vooraf met u af.",
-        `Ter plaatse meet de technieker het vocht in vloer en muren, zet de toestellen waar het nodig is en legt de afvoer naar een putje, een gootsteen of naar buiten. **Naar de verdieping via de trap zit in de prijs**; moet het via een ladder omdat de trap er nog niet ligt, dan geldt ${euro(LADDER)} per verdieping. Voor de kilometers betaalt u niets extra: een werf in Virton kost hetzelfde droogpakket als een werf in Durbuy.`,
+        `Ter plaatse meet de technieker het vocht in vloer en muren, zet de toestellen waar het nodig is en legt de afvoer naar een putje, een gootsteen of naar buiten. **Naar de verdieping via de trap zit in de prijs**; moet het via een ladder omdat de trap er nog niet ligt, dan geldt ${euro(LADDER)} per verdieping. Uw postcode bepaalt de transportkosten.`,
       ],
       feiten: [
-        { label: "Levering en installatie", waarde: "Inbegrepen in het droogpakket, geen kilometerkost" },
+        { label: "Levering en installatie", waarde: "Transport volgens postcode" },
         { label: "Levertermijn", waarde: "Op afspraak, de leverdag spreken we samen af" },
         { label: "Rijtijd vanuit ons magazijn", waarde: "Anderhalf uur (Durbuy) tot rond drie uur (Virton)" },
         { label: "Verdieping via ladder", waarde: `${euro(LADDER)} per verdieping, vooraf melden` },
@@ -1287,13 +1287,13 @@ export const REGIOS: Regio[] = [
     afhalen: {
       kop: "Afhalen vanuit de provincie Luxemburg: reken het eerst uit",
       alineas: [
-        `Wie zelf wil afhalen, rijdt naar ons magazijn in Aartselaar, aan de A12 onder Antwerpen. Vanuit Marche is dat ongeveer twee uur rijden, vanuit Aarlen of Virton bijna drie, en dat twee keer: bij het ophalen en bij het terugbrengen. **Voor een droogpakket is dat een verloren dag, want de levering is al inbegrepen.** Alleen wie toch in de buurt van Antwerpen moet zijn en één losse droger lang nodig heeft, reserveert een vast afhaalmoment op een werkdag tussen 07:30 en 17:00.`,
+        `Wie zelf wil afhalen, rijdt naar ons magazijn in Aartselaar, aan de A12 onder Antwerpen. Vanuit Marche is dat ongeveer twee uur rijden, vanuit Aarlen of Virton bijna drie, en dat twee keer: bij het ophalen en bij het terugbrengen. **Vergelijk de kosten van die ritten met het transporttarief voor uw postcode.** Alleen wie toch in de buurt van Antwerpen moet zijn en één losse droger lang nodig heeft, reserveert een vast afhaalmoment op een werkdag tussen 07:30 en 17:00.`,
       ],
       feiten: [
         { label: "Rijtijd naar ons afhaalpunt", waarde: "Rond twee uur (Marche) tot bijna drie uur (Aarlen, Virton)" },
         { label: "Waarborg", waarde: "Geen" },
         { label: "Vervoer", waarde: "Rechtop; plat vervoerd 24 uur laten staan" },
-        { label: "Liever laten leveren?", waarde: "De rit zit al in elke pakketprijs" },
+        { label: "Liever laten leveren?", waarde: "Transport volgens postcode" },
       ],
     },
     faq: [
@@ -1303,7 +1303,7 @@ export const REGIOS: Regio[] = [
       },
       {
         q: "Komen jullie echt tot in Aarlen of Virton?",
-        a: "Ja, al is het met tweeënhalf à drie uur rijden vanuit Aartselaar onze langste rit. Daarom bundelen we de werven in het zuiden waar het kan en spreken we een vast uur af in plaats van een venster van een halve dag. De prijs blijft dezelfde: levering, plaatsing en ophaling zitten in het pakket, zonder toeslag voor de afstand.",
+        a: "Ja, al is het met tweeënhalf à drie uur rijden vanuit Aartselaar onze langste rit. Daarom bundelen we de werven in het zuiden waar het kan en spreken we een vast uur af in plaats van een venster van een halve dag. Het transporttarief hangt af van uw postcode.",
       },
       {
         q: "Ik zoek op Arlon of Bastogne. Is dat dezelfde pagina?",
@@ -1404,10 +1404,10 @@ export const REGIOS: Regio[] = [
       kop: "Leveren in de provincie Luik: E40 en E313, en een afgesproken uur",
       alineas: [
         "Vanuit Aartselaar rijden we naar het oosten. **Hannuit, Borgworm en de rest van Haspengouw bereiken we in ongeveer een uur over de E40**; de stad Luik, Seraing en Herstal liggen op vijf kwartier, langs de E40 of de E313 via Hasselt. Hoei, Verviers en Spa halen we in anderhalf uur. Voor Malmedy, Stavelot en de Oostkantons rond Sankt Vith en Burg-Reuland rekenen we ruim twee uur, en daar leggen we het uur van levering samen met u vast.",
-        `Bij aankomst meet de technieker hoeveel vocht er in de vloer en de muren zit, zet de toestellen op de natste plekken en leidt de afvoer naar een putje, een gootsteen of naar buiten. **De trap op naar de verdieping is in de prijs inbegrepen**; is er nog geen trap, dan kost de ladder ${euro(LADDER)} per verdieping. De afstand rekenen we niet door: een werf in Sankt Vith kost hetzelfde droogpakket als een werf in Hannuit.`,
+        `Bij aankomst meet de technieker hoeveel vocht er in de vloer en de muren zit, zet de toestellen op de natste plekken en leidt de afvoer naar een putje, een gootsteen of naar buiten. **De trap op naar de verdieping is in de prijs inbegrepen**; is er nog geen trap, dan kost de ladder ${euro(LADDER)} per verdieping. Uw postcode bepaalt de transportkosten.`,
       ],
       feiten: [
-        { label: "Levering en installatie", waarde: "Inbegrepen in het droogpakket, geen kilometerkost" },
+        { label: "Levering en installatie", waarde: "Transport volgens postcode" },
         { label: "Levertermijn", waarde: "Op afspraak, de leverdag spreken we samen af" },
         { label: "Rijtijd vanuit ons magazijn", waarde: "Rond een uur (Hannuit) tot ruim twee uur (Sankt Vith)" },
         { label: "Verdieping via ladder", waarde: `${euro(LADDER)} per verdieping, vooraf melden` },
@@ -1417,13 +1417,13 @@ export const REGIOS: Regio[] = [
     afhalen: {
       kop: "Afhalen vanuit de provincie Luik: alleen als u toch naar Antwerpen moet",
       alineas: [
-        `Afhalen kan in ons magazijn in Aartselaar, aan de A12 aan de zuidkant van Antwerpen. Vanuit Hannuit is dat een uur rijden, vanuit Verviers of Spa anderhalf uur, en u rijdt die weg heen en terug, bij het ophalen en opnieuw bij het terugbrengen. **Bij een droogpakket levert dat niets op, omdat de levering er al in zit.** Moet u toch in de buurt van Antwerpen zijn en heeft u één droger of ventilator lang nodig, dan reserveert u een vast afhaalmoment op een werkdag tussen 07:30 en 17:00.`,
+        `Afhalen kan in ons magazijn in Aartselaar, aan de A12 aan de zuidkant van Antwerpen. Vanuit Hannuit is dat een uur rijden, vanuit Verviers of Spa anderhalf uur, en u rijdt die weg heen en terug, bij het ophalen en opnieuw bij het terugbrengen. **Vergelijk de kosten van die ritten met het transporttarief voor uw postcode.** Moet u toch in de buurt van Antwerpen zijn en heeft u één droger of ventilator lang nodig, dan reserveert u een vast afhaalmoment op een werkdag tussen 07:30 en 17:00.`,
       ],
       feiten: [
         { label: "Rijtijd naar ons afhaalpunt", waarde: "Een uur (Hannuit) tot ruim twee uur (Oostkantons)" },
         { label: "Waarborg", waarde: "Geen" },
         { label: "Vervoer", waarde: "Rechtop; plat vervoerd 24 uur laten staan" },
-        { label: "Liever laten leveren?", waarde: "De rit zit al in elke pakketprijs" },
+        { label: "Liever laten leveren?", waarde: "Transport volgens postcode" },
       ],
     },
     faq: [
@@ -1433,7 +1433,7 @@ export const REGIOS: Regio[] = [
       },
       {
         q: "Leveren jullie ook in de Oostkantons, rond Eupen en Sankt Vith?",
-        a: "Ja, in alle negen gemeenten van de Duitstalige Gemeenschap, van Kelmis en Raeren tot Bütgenbach en Burg-Reuland. Sankt Vith ligt op ruim twee uur van Aartselaar, dus spreken we het uur van levering vooraf af. De prijs is dezelfde als in Haspengouw, zonder toeslag voor de kilometers.",
+        a: "Ja, in alle negen gemeenten van de Duitstalige Gemeenschap, van Kelmis en Raeren tot Bütgenbach en Burg-Reuland. Sankt Vith ligt op ruim twee uur van Aartselaar, dus spreken we het uur van levering vooraf af. De transportkosten hangen af van uw postcode.",
       },
       {
         q: "Ik zoek op Liège, Huy of Visé. Is dat dezelfde pagina?",

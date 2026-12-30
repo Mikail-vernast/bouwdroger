@@ -176,14 +176,11 @@ export const COPY = {
       crumb: "Stroomverbruik van een bouwdroger",
       kick: "Gids · verbruik en kosten",
       h1: "Stroomverbruik van een bouwdroger: wat kost het per dag?",
-      intro1:
-        "Een bouwdroger draait dag en nacht, dus de vraag wat dat kost is terecht. De som is eenvoudig: vermogen maal uren maal dagen maal uw prijs per kWh.",
-      intro2: (v, zuiniger) => (
-        <>
-          <b style={{ color: "#fff" }}>Wij dimensioneren op het volume van uw ruimte.</b> Daarom staat er
-          bij ons {getal(v.kw, 2)} kW waar een verhuurder standaard {getal(CONCURRENT.kw, 2)} kW afzet.{" "}
-          Dat is {zuiniger} % minder stroom voor dezelfde droging.
-        </>
+      intro1: V
+        ? `Een bouwdroger van ${getal(V.kw, 2)} kW verbruikt bij 24 uur op vol vermogen ${getal(V.kwhDag)} kWh per dag. Bij ${PRIJS_TXT} per kWh kost dat ${bedrag(V.kostDag)} per dag of ${bedrag(V.kostDag * 7)} per week.`
+        : "Bereken uw stroomkosten met het vermogen van de bouwdroger, het aantal draaiuren en uw prijs per kWh.",
+      intro2: () => (
+        <>Gebruik de rekenhulp hieronder met <b style={{ color: "#fff" }}>uw eigen stroomtarief</b>. De huurprijs van de bouwdroger staat apart.</>
       ),
       heroAlt: "Zorgeloos drogen: de bouwdroger draait, u hoeft niets te doen",
       badge: (zuiniger) => (
@@ -216,10 +213,10 @@ export const COPY = {
             "Een bouwventilator verbruikt minder dan een bouwdroger. Een elektrische bouwkachel verbruikt veel meer: zij levert warmte, en dat kost het meeste energie. Haar thermostaat schakelt wel terug zodra de ruimte op temperatuur is.",
         },
         {
-          question: "Hoeveel watt verbruikt een bouwdroger per uur?",
+          question: "Wat is het verschil tussen watt en kWh bij een bouwdroger?",
           answer: V
-            ? `Het opgenomen vermogen is het verbruik per uur. Onze ${V.short} staat op ${getal(V.kw, 2)} kW, dus ${getal(V.kw * 1000, 0)} watt per draaiuur. In ons gamma loopt dat van 200 watt voor een bouwventilator tot 1 400 watt voor de grootste condensbouwdroger; grotere toestellen uit de verhuur halen 2 100 watt.`
-            : "Het opgenomen vermogen op het typeplaatje is het verbruik per draaiuur. Bij condensbouwdrogers ligt dat doorgaans tussen 750 en 2 100 watt.",
+            ? `Watt geeft het vermogen aan. Onze ${V.short} heeft een vermogen van ${getal(V.kw * 1000, 0)} watt. Eén uur op vol vermogen komt overeen met ${getal(V.kw, 2)} kWh elektriciteit.`
+            : "Watt geeft het vermogen aan. Deel het aantal watt door duizend en vermenigvuldig met het aantal draaiuren om het verbruik in kWh te berekenen.",
         },
         {
           question: "Wat kost een bouwdroger per week en per maand aan stroom?",
@@ -279,8 +276,8 @@ export const COPY = {
           titel: "Het juiste formaat",
           tekst: (
             <>
-              Een te klein toestel draait wekenlang op vol vermogen; een passend toestel is sneller klaar. De{" "}
-              <Link to={lp("/verhuur/simulator")}>droogcalculator</Link> rekent uit wat bij uw oppervlakte past.
+              Wilt u een <Link to={lp("/")}>bouwdroger huren</Link>? Vergelijk de capaciteit met het volume van uw ruimte. De{" "}
+              <Link to={lp("/verhuur/simulator")}>droogcalculator</Link> houdt ook rekening met wat er moet drogen.
             </>
           ),
         },

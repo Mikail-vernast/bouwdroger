@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { Head } from "vite-react-ssg";
 import { REVIEWS } from "@/lib/site";
+import { PICKUP_DAYS } from "@/data/afhalen";
+import { useDagprijsBouwdroger } from "@/hooks/useDagprijsBouwdroger";
 import { useCopy, useLokaalPad, type Copy } from "@/i18n/useTaal";
 import { ArrowRightIcon, GoogleIcon } from "./icons";
 
@@ -8,10 +10,8 @@ import { ArrowRightIcon, GoogleIcon } from "./icons";
  * De drie zwevende trust-kaartjes over de team-banner. In het design staan ze
  * absoluut gepositioneerd in de hoeken van de hero (`.hn`), elk met een
  * icoonvakje (`.hni`) en een titel + ondertitel (`.hnt`). Elk kaartje is een
- * link naar de pagina die zijn belofte waarmaakt (`pad` in `ICONS`): de
- * drooggarantie verloor zijn knop in de hero en hangt nu aan het derde kaartje. Onder 1080px
- * verbergt het design ze — vandaar dat de HTML géén begintoestand mag dragen
- * die de prerender onzichtbaar maakt; deze markup is altijd zichtbaar.
+ * link naar de pagina die zijn belofte waarmaakt (`pad` in `ICONS`). Op
+ * mobiel blijven de garantie en voorwaarden in de hoofdtekst zichtbaar.
  *
  * Twee lagen per kaartje: `.hn` zweeft, `.hn-glas` is de glasplaat die op de
  * muis reageert. Beide bewegingen zijn een `transform`, en op één element wint
@@ -38,41 +38,45 @@ type HeroCopy = {
   notes: { title: string; sub: string }[];
   reviews: string;
   h1: string;
-  intro: string;
-  /** Kortere versie voor gsm: daar duwt de lange intro de knop onder de vouw. */
-  introKort: string;
+  dienst: string;
+  belofte: string;
+  voorwaarden: string;
+  losseHuur: (prijs: string) => string;
   cta: string;
   afhalen: string;
   alt: string;
 };
 
+const minimum = Math.min(...PICKUP_DAYS);
 const COPY = {
   nl: {
     notes: [
       { title: "Online berekenen & boeken", sub: "Betalen en plannen inbegrepen" },
-      { title: "Één all-in prijs", sub: "Geen verborgen kosten" },
-      { title: "100% droog-garantie*", sub: "Of kosteloos verlengen" },
+      { title: "Prijs vooraf bekend", sub: "Transport volgens postcode" },
+      { title: "Vochtmetingen inbegrepen", sub: "Bij de start en de oplevering" },
     ],
     reviews: "Google reviews",
-    h1: "100% droog. Anders huurt u gratis verder.*",
-    intro:
-      "Bouwdroger huren als compleet pakket op maat van uw woning. Eén vaste prijs, levering en installatie inbegrepen. Het risico ligt bij ons, niet bij u.",
-    introKort: "Bouwdroger huren als compleet pakket. Eén vaste prijs, het risico ligt bij ons.",
-    cta: "Bereken uw bouwdroging",
-    afhalen: "Machines huren",
+    dienst: "Bouwdroger huren in Vlaanderen",
+    h1: "100% drooggarantie*",
+    belofte: "Wij berekenen, leveren en plaatsen uw droogpakket. Nog niet droog bij de eindmeting? Dan huurt u kosteloos verder.",
+    voorwaarden: "Bekijk de voorwaarden",
+    losseHuur: (prijs) => `Losse bouwdroger vanaf ${prijs} per dag bij afhaling in Aartselaar (minimaal ${minimum} dagen).`,
+    cta: "Droogpakket berekenen",
+    afhalen: "Los toestel huren",
     alt: "Het Vernast-team met het volledige toestellengamma",
   },
   fr: {
     notes: [
       { title: "Calculez et réservez en ligne", sub: "Paiement et planification inclus" },
-      { title: "Un prix tout compris", sub: "Aucun frais caché" },
-      { title: "Garantie de séchage 100 %*", sub: "Ou prolongation sans frais" },
+      { title: "Prix connu à l’avance", sub: "Transport selon le code postal" },
+      { title: "Mesures d’humidité incluses", sub: "Au début et à la fin du séchage" },
     ],
     reviews: "avis Google",
-    h1: "100 % sec. Sinon, la suite de la location est gratuite.*",
-    intro:
-      "Location de déshumidificateur de chantier en pack complet, sur mesure pour votre habitation. Un prix fixe, livraison et installation comprises. Le risque est pour nous, pas pour vous.",
-    introKort: "Location de déshumidificateur en pack complet. Un prix fixe, le risque est pour nous.",
+    dienst: "Location de déshumidificateurs de chantier",
+    h1: "Séchage garanti à 100 %*",
+    belofte: "Nous calculons, livrons et installons votre pack. Si le taux d’humidité prévu n’est pas atteint à la mesure finale, la location est prolongée sans frais.",
+    voorwaarden: "Voir les conditions",
+    losseHuur: (prijs) => `Déshumidificateur seul dès ${prijs} par jour avec retrait à Aartselaar (${minimum} jours minimum).`,
     cta: "Calculez votre séchage",
     afhalen: "Enlever des déshumidificateurs",
     alt: "L'équipe Vernast avec toute la gamme d'appareils",
@@ -80,14 +84,15 @@ const COPY = {
   en: {
     notes: [
       { title: "Calculate & book online", sub: "Payment and scheduling included" },
-      { title: "One all-in price", sub: "No hidden costs" },
-      { title: "100% drying guarantee*", sub: "Or extended at no cost" },
+      { title: "Price agreed up front", sub: "Transport by postcode" },
+      { title: "Moisture readings included", sub: "At installation and collection" },
     ],
     reviews: "Google reviews",
-    h1: "100% dry. Or keep hiring for free.*",
-    intro:
-      "Construction dehumidifier hire as a complete package tailored to your home. One fixed price, delivery and installation included. The risk is ours, not yours.",
-    introKort: "Dehumidifier hire as a complete package. One fixed price, the risk is ours.",
+    dienst: "Construction dehumidifier hire",
+    h1: "100% drying guarantee*",
+    belofte: "We size, deliver and install your drying package. If the final reading is still above the target, you keep the equipment at no extra hire cost.",
+    voorwaarden: "View the conditions",
+    losseHuur: (prijs) => `Dehumidifier only from ${prijs} per day for collection in Aartselaar (minimum ${minimum} days).`,
     cta: "Calculate your building drying",
     afhalen: "Collect dehumidifiers",
     alt: "The Vernast team with the full range of units",
@@ -105,6 +110,7 @@ const HERO_BG = "/vernast/bg-red-wide-2.webp";
 const V3Hero = () => {
   const t = useCopy(COPY);
   const lp = useLokaalPad();
+  const prijs = useDagprijsBouwdroger();
   return (
   <section className="hero">
     <Head>
@@ -129,14 +135,13 @@ const V3Hero = () => {
             </span>
           </div>
         )}
-        {/* De H1 draagt de belofte; "Bouwdroger huren" — de zoekvraag waarop deze
-            pagina moet landen (Search Console, sep 2026: pos. 45-68) — staat
-            daarom vooraan in de intro, in beide versies. Beide versies staan in
-            de HTML; de CSS kiest per schermbreedte (.intro-lang/.intro-kort). */}
-        <h1>{t.h1}</h1>
-        <p>
-          <span className="intro-lang">{t.intro}</span>
-          <span className="intro-kort">{t.introKort}</span>
+        <h1>
+          <span className="hero-dienst">{t.dienst}</span>{" "}
+          {t.h1}
+        </h1>
+        <p className="hero-belofte">
+          {t.belofte}{" "}
+          <Link to={`${lp("/drooggarantie")}#voorwaarden`}>{t.voorwaarden}</Link>
         </p>
         <div className="h-ctas">
           <Link className="btn btn-white" to={lp("/verhuur/simulator")}>
@@ -155,6 +160,7 @@ const V3Hero = () => {
             {t.afhalen}
           </Link>
         </div>
+        <p className="hero-los">{t.losseHuur(prijs)}</p>
       </div>
     </div>
     {/*

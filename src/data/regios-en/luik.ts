@@ -50,10 +50,10 @@ export const REGIO: RegioEn = {
     kop: "Delivery in the province of Liège: E40 and E313, at an agreed time",
     alineas: [
       "From Aartselaar we drive east. **We reach Hannut, Waremme and the rest of the Hesbaye in about an hour via the E40**; the city of Liège, Seraing and Herstal are an hour and a quarter away, via the E40 or the E313 through Hasselt. We get to Huy, Verviers and Spa in an hour and a half. For Malmedy, Stavelot and the East Cantons around Sankt Vith and Burg-Reuland, allow over two hours, and there we fix the delivery time together with you.",
-      `On arrival the technician measures how much moisture is in the floor and the walls, places the units at the wettest spots and runs the drain to a floor drain, a sink or outside. **Carrying the units up the stairs is included in the price**; if there is no staircase yet, the ladder costs ${LADDER_EN} per floor. We do not pass on the distance: a site in Sankt Vith costs the same drying package as a site in Hannut.`,
+      `On arrival the technician measures how much moisture is in the floor and the walls, places the units at the wettest spots and runs the drain to a floor drain, a sink or outside. **Carrying the units up the stairs is included in the price**; if there is no staircase yet, the ladder costs ${LADDER_EN} per floor. Transport fees depend on your site postcode.`,
     ],
     feiten: [
-      { label: "Delivery and installation", waarde: "Included in the drying package, no mileage charge" },
+      { label: "Delivery and installation", waarde: "Transport fee based on postcode" },
       { label: "Delivery time", waarde: "By appointment, we agree the delivery day together" },
       { label: "Driving time from our warehouse", waarde: "Around an hour (Hannut) to over two hours (Sankt Vith)" },
       { label: "Floor via ladder", waarde: `${LADDER_EN} per floor, let us know in advance` },
@@ -63,13 +63,13 @@ export const REGIO: RegioEn = {
   afhalen: {
     kop: "Collecting from the province of Liège: only if you are going to Antwerp anyway",
     alineas: [
-      "You can collect from our warehouse in Aartselaar, on the A12 on the south side of Antwerp. From Hannut that is an hour's drive, from Verviers or Spa an hour and a half, and you drive there and back, once to collect and again to return. **With a drying package that gains you nothing, because delivery is already included.** If you need to be near Antwerp anyway and need one dehumidifier or fan for a long time, book a fixed collection slot on a working day between 7.30 am and 5 pm.",
+      "You can collect from our warehouse in Aartselaar, on the A12 on the south side of Antwerp. From Hannut that is an hour's drive, from Verviers or Spa an hour and a half, and you drive there and back, once to collect and again to return. **Transport fees depend on your site postcode.** If you need to be near Antwerp anyway and need one dehumidifier or fan for a long time, book a fixed collection slot on a working day between 7.30 am and 5 pm.",
     ],
     feiten: [
       { label: "Driving time to our collection point", waarde: "An hour (Hannut) to over two hours (East Cantons)" },
       { label: "Deposit", waarde: "None" },
       { label: "Transport", waarde: "Upright; if carried lying down, let it stand for 24 hours" },
-      { label: "Prefer delivery?", waarde: "The trip is already included in every package price" },
+      { label: "Prefer delivery?", waarde: "Transport fee based on postcode" },
     ],
   },
   faq: [
@@ -79,7 +79,7 @@ export const REGIO: RegioEn = {
     },
     {
       q: "Do you also deliver in the East Cantons, around Eupen and Sankt Vith?",
-      a: "Yes, in all nine municipalities of the German-speaking Community, from Kelmis and Raeren to Bütgenbach and Burg-Reuland. Sankt Vith is over two hours from Aartselaar, so we agree the delivery time in advance. The price is the same as in the Hesbaye, with no surcharge for the mileage.",
+      a: "Yes, in all nine municipalities of the German-speaking Community, from Kelmis and Raeren to Bütgenbach and Burg-Reuland. Sankt Vith is over two hours from Aartselaar, so we agree the delivery time in advance. Transport fees depend on your site postcode.",
     },
     {
       q: "I searched for Luik, Hoei or Wezet. Is this the same page?",

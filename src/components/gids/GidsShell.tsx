@@ -40,6 +40,7 @@ interface GidsShellProps {
     src: string;
     alt: string;
     width?: string;
+    afmetingen: [number, number];
     /**
      * Een echte foto in plaats van een uitgesneden beeld: afgeronde hoeken en
      * een slagschaduw onder het kader. De andere gidsen tonen de ploeg als
@@ -261,6 +262,10 @@ const GidsShell = ({
               <img
                 className={heroImg.rond ? "rond" : undefined}
                 src={heroImg.src}
+                width={heroImg.afmetingen[0]}
+                height={heroImg.afmetingen[1]}
+                fetchPriority="high"
+                decoding="async"
                 alt={heroImg.alt}
                 style={{ width: heroImg.width ?? "min(100%,520px)", position: "relative", zIndex: 1 }}
               />

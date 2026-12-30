@@ -14,6 +14,8 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 
 const DIST = "dist";
+const origin = (process.env.VITE_SITE_URL || "https://vernast-bouwdrogers.be").replace(/\/$/, "");
+const taalLinks = new Map();
 /** Aantal zichtbare tekens waaronder een pagina te dun is om te citeren. */
 const MIN_TEXT = 300;
 const LIVE = process.argv.includes("--live");
@@ -71,6 +73,9 @@ const PLACEHOLDERS = [
 const rows = [];
 const problems = [];
 const titles = new Map();
+// Slechts één voorbeeldpagina per doel bewaren, ook bij duizenden menulinks.
+const internePaden = new Map();
+const lokaleBeelden = new Map();
 /*
   Ook de H1's, niet alleen de titels.
   Op 12-11-2026 kregen /bouwdroger-huren-antwerpen (de provincie) en
@@ -123,11 +128,18 @@ for (const file of htmlFiles(DIST)) {
     }
   }
 
-  /* Afbeeldingen zonder afmetingen reserveren geen plek, dus verspringt de
-     pagina zodra ze binnenkomen. Eén los geval is ruis; een pagina die er
-     tien heeft, verschuift zichtbaar onder de vinger van de bezoeker. */
+  // Afmetingen in HTML helpen om de plaats van een afbeelding vrij te houden.
   const imgs = [...(html.split(/<body[^>]*>/)[1] ?? "").matchAll(/<img\b[^>]*>/gi)].map((m) => m[0]);
-  const unsized = imgs.filter((t) => !/\bwidth=/.test(t) || !/\bheight=/.test(t)).length;
+  const unsized = imgs.filter((t) => !/\swidth="[1-9]\d*"/i.test(t) || !/\sheight="[1-9]\d*"/i.test(t)).length;
+  if (!noindex) {
+    for (const [, pad] of html.matchAll(/<a\b[^>]*\shref="(\/(?!\/)[^"?#]*)/gi)) {
+      if (!internePaden.has(pad)) internePaden.set(pad, route);
+    }
+    for (const img of imgs) {
+      const pad = tag(img, /\ssrc="(\/(?!\/)[^"?#]*)/i);
+      if (pad && !lokaleBeelden.has(pad)) lokaleBeelden.set(pad, route);
+    }
+  }
 
   rows.push({ route, title, description, canonical, h1, jsonLd, text, noindex, imgs: imgs.length, unsized });
 
@@ -145,6 +157,17 @@ for (const file of htmlFiles(DIST)) {
     fail(`description is ${description.length} tekens (streef 120–160)`);
   }
   if (!canonical) fail("geen canonical");
+  if (!noindex) {
+    if (canonical !== origin + route) fail(`canonical wijst naar ${canonical}`);
+    const links = [...html.matchAll(/<link\b[^>]*\bhreflang="([^"]+)"[^>]*>/gi)].map(([link, taal]) =>
+      [taal, tag(link, /\shref="([^"]+)"/i)]
+    );
+    const lang = tag(html, /<html\b[^>]*\slang="([^"]+)"/i);
+    if (links.length && !links.some(([taal, url]) => taal === lang && url === canonical)) {
+      fail("eigen taalversie ontbreekt in hreflang");
+    }
+    taalLinks.set(canonical, { lang, links });
+  }
   if (h1 === 0 && !noindex) fail("geen <h1>");
   if (h1 > 1) fail(`${h1} <h1>-tags`);
   if (text < MIN_TEXT && !noindex) fail(`slechts ${text} tekens zichtbare tekst`);
@@ -167,7 +190,7 @@ for (const file of htmlFiles(DIST)) {
   if (!ldTypes.length && !noindex) fail("geen JSON-LD");
   // Een kruimelpad vertelt de crawler waar de pagina in de site hangt. De
   // homepage is zelf de wortel en heeft er dus geen.
-  if (!noindex && route !== "/" && !ldTypes.includes("BreadcrumbList")) {
+  if (!noindex && !["/", "/fr", "/en"].includes(route) && !ldTypes.includes("BreadcrumbList")) {
     fail("geen BreadcrumbList");
   }
   if (FAQ_EXPECTED.includes(route) && !ldTypes.includes("FAQPage")) {
@@ -175,7 +198,9 @@ for (const file of htmlFiles(DIST)) {
   }
 
   if (h1Text && !noindex) {
-    h1s.set(h1Text, [...(h1s.get(h1Text) ?? []), route]);
+    // "Sitemap" is ook in het Engels de gewone naam. Controleer per taal.
+    const sleutel = `${taalLinks.get(canonical).lang} ${h1Text}`;
+    h1s.set(sleutel, [...(h1s.get(sleutel) ?? []), route]);
   }
 
   if (title && !noindex) {
@@ -183,6 +208,66 @@ for (const file of htmlFiles(DIST)) {
   }
   if (description && !noindex) {
     descriptions.set(description, [...(descriptions.get(description) ?? []), route]);
+  }
+}
+
+// De XML-sitemap, de hoofdversie en de taalwissels moeten dezelfde URL's noemen.
+// Volg alleen lokale sitemapbestanden uit de index.
+const xml = readFileSync(join(DIST, "sitemap.xml"), "utf8");
+const locaties = (inhoud) => [...inhoud.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+const urls = new Map();
+const delen = xml.includes("<sitemapindex") ? locaties(xml).map((loc) => {
+  const naam = loc.slice(origin.length + 1);
+  if (!loc.startsWith(origin + "/") || !/^sitemap-[a-z-]+\.xml$/.test(naam)) {
+    throw new Error(`Onverwachte deelsitemap: ${loc}`);
+  }
+  return [naam, readFileSync(join(DIST, naam), "utf8")];
+}) : [["sitemap.xml", xml]];
+for (const [naam, deel] of delen) {
+  const paginaUrls = locaties(deel);
+  console.log(`${naam}: ${paginaUrls.length} URL's`);
+  for (const url of paginaUrls) {
+    if (!taalLinks.has(url)) problems.push(`Geen indexeerbare pagina voor ${url} in sitemap`);
+    if (urls.has(url)) problems.push(`Dubbele URL in sitemap: ${url}`);
+    urls.set(url, naam);
+  }
+}
+// Houd de belangrijkste verhuurpagina's en de regiopagina's apart meetbaar.
+// Alleen de taalversies controleren die in deze build zijn opgenomen.
+if (xml.includes("<sitemapindex")) {
+  const steden = JSON.parse(readFileSync(new URL("../src/data/steden.json", import.meta.url), "utf8"));
+  const stadUrls = new Set(steden.map((slug) => `${origin}/bouwdroger-huren-${slug}`));
+  for (const url of stadUrls) {
+    if (urls.get(url) !== "sitemap-steden.xml") problems.push(`${url}: ontbreekt in sitemap-steden.xml`);
+  }
+  for (const [url, naam] of urls) {
+    if (naam === "sitemap-steden.xml" && !stadUrls.has(url)) problems.push(`Onverwachte stad: ${url}`);
+  }
+  for (const [pad, groep] of [
+    ["/", "verhuur"], ["/prijzen", "verhuur"], ["/machines", "verhuur"],
+    ["/verhuur/machines", "verhuur"], ["/verhuur/simulator", "verhuur"],
+    ["/bouwdroger-huren-oost-vlaanderen", "regios"], ["/bouwdroger-huren-brussel", "regios"],
+    ["/gids/stroomverbruik-bouwdroger", "gidsen"], ["/realisaties", "realisaties"],
+    ["/verhuur/toebehoren/condenspomp", "toestellen"],
+  ]) {
+    const url = origin + pad;
+    const varianten = taalLinks.get(url)?.links.map(([, href]) => href) ?? [];
+    for (const doel of new Set([url, ...varianten])) {
+      if (taalLinks.has(doel) && urls.get(doel) !== `sitemap-${groep}.xml`) {
+        problems.push(`${doel}: verwacht in sitemap-${groep}.xml`);
+      }
+    }
+  }
+}
+for (const [url, { lang, links }] of taalLinks) {
+  if (!urls.has(url)) problems.push(`Ontbreekt in XML-sitemap: ${url}`);
+  for (const [taal, doel] of links) {
+    const ander = taalLinks.get(doel);
+    if (!ander || (taal !== "x-default" && ander.lang !== taal)) {
+      problems.push(`${url}: verkeerde taal of niet indexeerbaar: ${taal} → ${doel}`);
+    } else if (!ander.links.some(([t, href]) => t === lang && href === url)) {
+      problems.push(`${url}: geen hreflang terug vanaf ${doel}`);
+    }
   }
 }
 
@@ -262,18 +347,29 @@ console.log(
   } tekens`
 );
 
-/**
- * Afbeeldingen zonder afmetingen: geteld, niet afgekeurd.
- *
- * Gemeten op de echte site blijft CLS ruim onder de drempel — het beeld dat
- * de indruk bepaalt heeft wél `width`/`height` en `fetchpriority`. Hier hard
- * op falen zou de gate op veertig pagina's laten afgaan, en een gate die
- * altijd rood staat leest niemand nog. Als het cijfer stijgt, is dit de plek
- * waar dat zichtbaar wordt.
- */
+// CSS kan ook een vaste plek reserveren. Toon de pagina's voor visuele controle.
 const unsizedTotal = indexable.reduce((n, r) => n + r.unsized, 0);
 const imgTotal = indexable.reduce((n, r) => n + r.imgs, 0);
-console.log(`Afbeeldingen:  ${unsizedTotal} van ${imgTotal} zonder width/height (aandachtspunt, geen fout)`);
+console.log(`Afbeeldingen:  ${unsizedTotal} van ${imgTotal} zonder geldige width/height`);
+for (const r of indexable.filter(r => r.unsized > 0).slice(0, 10)) {
+  console.warn(`  ${r.route} — ${r.unsized} zonder afmetingen`);
+}
+
+// Ook niet-geïndexeerde routes zoals de boekingspagina zijn geldige linkdoelen.
+const gebouwdePaden = new Set(rows.map(r => r.route));
+const lokaalBestand = (pad) => {
+  const bestand = join(DIST, pad);
+  return bestand.startsWith(DIST + sep) && existsSync(bestand) && statSync(bestand).isFile();
+};
+for (const [pad, bron] of internePaden) {
+  if (!gebouwdePaden.has(pad) && !pad.startsWith("/api/") && !lokaalBestand(pad)) {
+    problems.push(`${bron} linkt naar ${pad}, dat ontbreekt in de build`);
+  }
+}
+for (const [pad, bron] of lokaleBeelden) {
+  if (!lokaalBestand(pad)) problems.push(`${bron} verwijst naar de ontbrekende afbeelding ${pad}`);
+}
+console.log(`Lokale doelen gecontroleerd: ${internePaden.size} paden en ${lokaleBeelden.size} afbeeldingen`);
 
 /**
  * Elke geïndexeerde pagina moet vanaf de sitemap van haar taal te bereiken zijn.

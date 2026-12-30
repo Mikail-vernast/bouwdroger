@@ -1,3 +1,4 @@
+import Stroomkosten from "@/components/gids/Stroomkosten";
 import { Link } from "react-router-dom";
 import GidsShell, { GidsFaqSectie, type GidsFaq } from "@/components/gids/GidsShell";
 import ContactBlok from "@/components/content/ContactBlok";
@@ -282,7 +283,7 @@ const StroomverbruikPage = () => {
       </>
     }
     heroImg={{
-      src: "/vernast/man-zen-crop.webp",
+      src: "/vernast/man-zen-crop.webp", afmetingen: [1225, 1440],
       alt: t.heroAlt,
       width: "min(78%,360px)",
     }}
@@ -440,6 +441,7 @@ const StroomverbruikPage = () => {
           </Reveal>
         )}
       </div>
+      {nl && <div className="wrap"><Stroomkosten drogers={DROGERS} prijs={VOORBEELD_PRIJS_KWH} /></div>}
     </section>
 
     {/* ============ HET VERMOGEN VAN DE TOESTELLEN ============ */}
@@ -764,6 +766,7 @@ const StroomverbruikPage = () => {
           <img
             className="mb-man"
             src="/vernast/man-duim-kabels.webp"
+            width={1400} height={934}
             alt={t.mbAlt}
             style={{ width: "min(30%,320px)" }}
           />

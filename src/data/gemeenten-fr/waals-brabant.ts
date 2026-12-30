@@ -15,7 +15,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Wavre · livraison sur rendez-vous",
     rit: { afstand: "environ 62 km", tijd: "environ cinquante minutes" },
     intro: [
-      "Une nouvelle chape, un plafonnage frais ou des dégâts des eaux à faire sécher à Wavre ? Vernast loue des déshumidificateurs de chantier et des ventilateurs et compose avec eux un pack de séchage adapté à votre chantier. **La livraison, l'installation et la reprise sont comprises.**",
+      "Une nouvelle chape, un plafonnage frais ou des dégâts des eaux à faire sécher à Wavre ? Vernast loue des déshumidificateurs de chantier et des ventilateurs et compose avec eux un pack de séchage adapté à votre chantier.",
       "Wavre se trouve à environ cinquante minutes de notre entrepôt d'Aartselaar. Lors de la réservation, vous choisissez une date de livraison, et nous fixons ensuite le moment exact de la livraison à Wavre par téléphone ou par e-mail.",
     ],
     bouw: {
@@ -46,7 +46,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     levering: {
       kop: "Livraison et installation à Wavre",
       alinea:
-        "**La livraison, l'installation et la reprise font partie de votre pack de séchage.** Vous indiquez une date de livraison lors de la réservation ; comme Wavre se trouve en Wallonie, nous fixons ensuite un rendez-vous pour l'heure précise. Depuis Aartselaar, nous sommes en route environ cinquante minutes. Faites-nous savoir à l'avance s'il y a une zone de chargement ou une place de stationnement devant la porte. Le technicien installe tout et explique comment suivre l'évacuation des condensats.",
+        "Vous indiquez une date de livraison lors de la réservation ; comme Wavre se trouve en Wallonie, nous fixons ensuite un rendez-vous pour l'heure précise. Depuis Aartselaar, nous sommes en route environ cinquante minutes. Faites-nous savoir à l'avance s'il y a une zone de chargement ou une place de stationnement devant la porte. Le technicien installe tout et explique comment suivre l'évacuation des condensats.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Wavre",
@@ -88,7 +88,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     rit: { afstand: "environ 70 km", tijd: "environ une heure" },
     intro: [
       "Nivelles est la ville de la collégiale Sainte-Gertrude, dans le Brabant wallon. Le centre-ville compte des maisons mitoyennes anciennes, et au-delà des lotissements et des constructions neuves. Pour les unes comme pour les autres, Vernast loue des déshumidificateurs de chantier et des ventilateurs pour sécher la chape, le plafonnage et les murs humides.",
-      "Le trajet d'Aartselaar à Nivelles dure environ une heure. En Wallonie, nous livrons **sur rendez-vous** : vous choisissez une date de livraison lors de la réservation, et nous vous appelons ensuite pour l'heure. La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.",
+      "Le trajet d'Aartselaar à Nivelles dure environ une heure. En Wallonie, nous livrons **sur rendez-vous** : vous choisissez une date de livraison lors de la réservation, et nous vous appelons ensuite pour l'heure. Les frais de transport dépendent du code postal du chantier.",
     ],
     bouw: {
       kop: "Rénover une maison ancienne à Nivelles",
@@ -229,7 +229,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Chastre · livraison sur rendez-vous",
     rit: { afstand: "environ 80 km", tijd: "un peu plus d'une heure" },
     intro: [
-      "Vous construisez ou rénovez à Chastre, et une chape ou un plafonnage doit sécher ? Chez Vernast, vous louez déshumidificateurs de chantier, ventilateurs et chauffages de chantier en un seul pack. **La livraison, l'installation et la reprise sont comprises.**",
+      "Vous construisez ou rénovez à Chastre, et une chape ou un plafonnage doit sécher ? Chez Vernast, vous louez déshumidificateurs de chantier, ventilateurs et chauffages de chantier en un seul pack.",
       "Chastre se trouve à un peu plus d'une heure de notre entrepôt d'Aartselaar. Vous choisissez une date de livraison lors de la réservation ; pour une livraison en Wallonie, nous convenons ensuite de l'heure avec vous.",
     ],
     bouw: {
@@ -260,7 +260,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     levering: {
       kop: "Livraison et installation à Chastre",
       alinea:
-        "**La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Après votre réservation avec date de livraison, nous vous contactons pour fixer l'heure de la livraison à Chastre. Depuis Aartselaar, nous sommes en route un peu plus d'une heure. Signalez à l'avance si le chantier a déjà du courant et s'il dispose du triphasé pour un chauffage. Le technicien installe tout et vous explique comment suivre le déshumidificateur.",
+        "Après votre réservation avec date de livraison, nous vous contactons pour fixer l'heure de la livraison à Chastre. Depuis Aartselaar, nous sommes en route un peu plus d'une heure. Signalez à l'avance si le chantier a déjà du courant et s'il dispose du triphasé pour un chauffage. Le technicien installe tout et vous explique comment suivre le déshumidificateur.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Chastre",
@@ -371,7 +371,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Court-Saint-Étienne · livraison sur rendez-vous",
     rit: { afstand: "environ 72 km", tijd: "environ une heure" },
     intro: [
-      "Une cave inondée à Court-Saint-Étienne, ou une nouvelle chape à faire sécher ? Vernast loue des déshumidificateurs de chantier sous forme de pack complet. **La livraison, l'installation et la reprise sont comprises.**",
+      "Une cave inondée à Court-Saint-Étienne, ou une nouvelle chape à faire sécher ? Vernast loue des déshumidificateurs de chantier sous forme de pack complet.",
       "Notre entrepôt d'Aartselaar se trouve à environ une heure de route. Vous fixez une date de livraison lors de la réservation, et comme le chantier se trouve en Wallonie, nous convenons ensuite d'un rendez-vous pour l'heure.",
     ],
     bouw: {
@@ -402,7 +402,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     levering: {
       kop: "Livraison et installation à Court-Saint-Étienne",
       alinea:
-        "**La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Choisissez une date de livraison lors de la réservation ; le moment précis de la livraison à Court-Saint-Étienne, nous le fixons ensuite ensemble. Depuis Aartselaar, nous roulons environ une heure. Signalez à l'avance un escalier de cave étroit ou une entrée difficile d'accès. Sur place, le technicien installe tout et vous explique comment évacuer l'eau récupérée.",
+        "Choisissez une date de livraison lors de la réservation ; le moment précis de la livraison à Court-Saint-Étienne, nous le fixons ensuite ensemble. Depuis Aartselaar, nous roulons environ une heure. Signalez à l'avance un escalier de cave étroit ou une entrée difficile d'accès. Sur place, le technicien installe tout et vous explique comment évacuer l'eau récupérée.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Court-Saint-Étienne",
@@ -548,7 +548,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     levering: {
       kop: "Livraison à Jodoigne sur rendez-vous",
       alinea:
-        "Jusqu'à Jodoigne, nous roulons **environ une heure**. Lors de la réservation, vous indiquez la date de livraison souhaitée ; l'heure, nous la convenons ensuite, en tenant compte aussi des heures d'ouverture de votre commerce. Le technicien installe les appareils, règle l'évacuation et mesure l'humidité du sol et des murs. La livraison et la reprise sont elles aussi comprises dans le prix de votre pack de séchage.",
+        "Jusqu'à Jodoigne, nous roulons **environ une heure**. Lors de la réservation, vous indiquez la date de livraison souhaitée ; l'heure, nous la convenons ensuite, en tenant compte aussi des heures d'ouverture de votre commerce. Le technicien installe les appareils, règle l'évacuation et mesure l'humidité du sol et des murs. Les frais de transport dépendent du code postal du chantier.",
     },
     afhalen: {
       kop: "Venir chercher vous-même à Aartselaar",
@@ -690,7 +690,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     levering: {
       kop: "Livraison à Grez-Doiceau sur rendez-vous",
       alinea:
-        "Depuis Aartselaar, nous roulons **environ une heure** jusqu'à Grez-Doiceau, par l'E40 ou l'E411. Vous choisissez une date de livraison lors de la réservation, puis nous convenons de l'heure avec vous. Le technicien installe les appareils, dirige l'évacuation vers un avaloir ou un évier et mesure l'humidité du sol et des murs. La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.",
+        "Depuis Aartselaar, nous roulons **environ une heure** jusqu'à Grez-Doiceau, par l'E40 ou l'E411. Vous choisissez une date de livraison lors de la réservation, puis nous convenons de l'heure avec vous. Le technicien installe les appareils, dirige l'évacuation vers un avaloir ou un évier et mesure l'humidité du sol et des murs. Les frais de transport dépendent du code postal du chantier.",
     },
     afhalen: {
       kop: "Venir chercher vous-même à Aartselaar",
@@ -828,7 +828,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     levering: {
       kop: "Livraison à Ramillies sur rendez-vous",
       alinea:
-        "Nous roulons **environ une heure et quart** d'Aartselaar à Ramillies. Lors de la réservation, vous choisissez le jour de livraison, et nous convenons de l'heure avec vous par téléphone. Le technicien installe le chauffage et les déshumidificateurs, contrôle le raccordement et mesure l'humidité. La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.",
+        "Nous roulons **environ une heure et quart** d'Aartselaar à Ramillies. Lors de la réservation, vous choisissez le jour de livraison, et nous convenons de l'heure avec vous par téléphone. Le technicien installe le chauffage et les déshumidificateurs, contrôle le raccordement et mesure l'humidité. Les frais de transport dépendent du code postal du chantier.",
     },
     afhalen: {
       kop: "Venir chercher vous-même à Aartselaar",
@@ -867,7 +867,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     rit: { afstand: "environ 65 km", tijd: "près d'une heure" },
     intro: [
       "Rebecq se trouve dans l'ouest du Brabant wallon, dans la vallée de la Senne et tout près de Tubize. Qui y rénove une maison ancienne ou construit du neuf apporte beaucoup d'eau dans la maison avec la chape et le plafonnage. Vernast loue les déshumidificateurs de chantier, les ventilateurs et les chauffages de chantier pour retirer cette humidité.",
-      "Notre entrepôt d'Aartselaar se trouve à près d'une heure de route de Rebecq. En Wallonie, nous travaillons **sur rendez-vous** : lors de la réservation, vous choisissez une date de livraison, puis nous fixons l'heure ensemble. La livraison, l'installation et la reprise sont comprises dans le prix du pack de séchage.",
+      "Notre entrepôt d'Aartselaar se trouve à près d'une heure de route de Rebecq. En Wallonie, nous travaillons **sur rendez-vous** : lors de la réservation, vous choisissez une date de livraison, puis nous fixons l'heure ensemble. Les frais de transport dépendent du code postal du chantier.",
     ],
     bouw: {
       kop: "Sécher la chape et le plafonnage à Rebecq",
@@ -970,7 +970,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     levering: {
       kop: "Livraison et installation à Rixensart",
       alinea:
-        "**Votre pack de séchage comprend la livraison, l'installation et la reprise.** Après votre réservation avec date de livraison, nous vous contactons pour fixer le moment de livraison à Rixensart. Comptez environ cinquante minutes de route depuis Aartselaar. Dites-nous à l'avance si le stationnement est limité ou l'accès difficile. Lors de l'installation, le technicien vous montre comment contrôler le bac à eau ou le tuyau d'évacuation.",
+        "Après votre réservation avec date de livraison, nous vous contactons pour fixer le moment de livraison à Rixensart. Comptez environ cinquante minutes de route depuis Aartselaar. Dites-nous à l'avance si le stationnement est limité ou l'accès difficile. Lors de l'installation, le technicien vous montre comment contrôler le bac à eau ou le tuyau d'évacuation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Rixensart",
@@ -1012,7 +1012,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "La Hulpe · livraison sur rendez-vous",
     rit: { afstand: "environ 55 km", tijd: "environ cinquante minutes" },
     intro: [
-      "Vous faites sécher une chape, un plafonnage ou une pièce après des dégâts des eaux à La Hulpe ? Vernast loue des déshumidificateurs de chantier, des ventilateurs et des chauffages de chantier sous forme de pack de séchage. **La livraison, l'installation et la reprise sont comprises.**",
+      "Vous faites sécher une chape, un plafonnage ou une pièce après des dégâts des eaux à La Hulpe ? Vernast loue des déshumidificateurs de chantier, des ventilateurs et des chauffages de chantier sous forme de pack de séchage.",
       "Notre entrepôt d'Aartselaar se trouve à environ cinquante minutes de route. La Hulpe étant en Wallonie, nous livrons sur rendez-vous : vous choisissez une date de livraison lors de la réservation, et nous fixons ensuite ensemble le moment de livraison.",
     ],
     bouw: {
@@ -1043,7 +1043,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     levering: {
       kop: "Livraison et installation à La Hulpe",
       alinea:
-        "**La livraison, l'installation et la reprise font partie de votre pack de séchage.** Vous choisissez une date de livraison lors de la réservation ; comme La Hulpe se trouve en Wallonie, nous convenons ensuite avec vous du moment précis de la livraison. Le trajet depuis Aartselaar dure environ cinquante minutes. Signalez à l'avance un étage sans escalier fixe ou un accès difficile. Le technicien installe les appareils et vous montre comment contrôler l'évacuation des condensats.",
+        "Vous choisissez une date de livraison lors de la réservation ; comme La Hulpe se trouve en Wallonie, nous convenons ensuite avec vous du moment précis de la livraison. Le trajet depuis Aartselaar dure environ cinquante minutes. Signalez à l'avance un étage sans escalier fixe ou un accès difficile. Le technicien installe les appareils et vous montre comment contrôler l'évacuation des condensats.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis La Hulpe",
@@ -1086,7 +1086,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     rit: { afstand: "environ 55 km", tijd: "environ cinquante minutes" },
     intro: [
       "Tubize se trouve sur la Senne, juste de l'autre côté de la frontière linguistique, près de Hal. Vous y construisez ou transformez une maison, ou il y a de l'eau dans la cave ? Chez Vernast, vous louez les déshumidificateurs de chantier et les ventilateurs pour faire sécher chape, plafonnage et pièces humides.",
-      "Depuis notre entrepôt d'Aartselaar, nous roulons environ cinquante minutes jusqu'à Tubize. En Wallonie, nous livrons **sur rendez-vous** : vous choisissez une date de livraison lors de la réservation et nous convenons de l'heure avec vous. La livraison, l'installation et la reprise sont comprises dans le prix de votre pack de séchage.",
+      "Depuis notre entrepôt d'Aartselaar, nous roulons environ cinquante minutes jusqu'à Tubize. En Wallonie, nous livrons **sur rendez-vous** : vous choisissez une date de livraison lors de la réservation et nous convenons de l'heure avec vous. Les frais de transport dépendent du code postal du chantier.",
     ],
     bouw: {
       kop: "Sécher après des dégâts des eaux ou une construction neuve à Tubize",
@@ -1189,7 +1189,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     levering: {
       kop: "Livraison et installation à Villers-la-Ville",
       alinea:
-        "**La livraison, l'installation et la reprise font partie de votre pack de séchage.** Vous indiquez une date de livraison lors de la réservation ; nous vous appelons ou vous écrivons ensuite pour fixer le moment de livraison à Villers-la-Ville. Le trajet depuis Aartselaar dure un peu plus d'une heure. Faites-nous savoir à l'avance s'il y a du courant triphasé pour un chauffage de chantier et comment le chantier est accessible. Après l'installation, le technicien explique comment suivre les appareils.",
+        "Vous indiquez une date de livraison lors de la réservation ; nous vous appelons ou vous écrivons ensuite pour fixer le moment de livraison à Villers-la-Ville. Le trajet depuis Aartselaar dure un peu plus d'une heure. Faites-nous savoir à l'avance s'il y a du courant triphasé pour un chauffage de chantier et comment le chantier est accessible. Après l'installation, le technicien explique comment suivre les appareils.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Villers-la-Ville",
@@ -1262,7 +1262,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     levering: {
       kop: "Livraison et installation à Walhain",
       alinea:
-        "**Votre pack de séchage comprend la livraison, l'installation et la reprise.** Lors de la réservation, vous choisissez une date de livraison ; nous fixons ensuite avec vous le moment précis de la livraison à Walhain. Depuis Aartselaar, nous roulons environ une heure. Signalez à l'avance un accès étroit, un chemin de campagne ou un étage sans escalier fixe. Lors de l'installation, le technicien vous montre comment utiliser les appareils.",
+        "Lors de la réservation, vous choisissez une date de livraison ; nous fixons ensuite avec vous le moment précis de la livraison à Walhain. Depuis Aartselaar, nous roulons environ une heure. Signalez à l'avance un accès étroit, un chemin de campagne ou un étage sans escalier fixe. Lors de l'installation, le technicien vous montre comment utiliser les appareils.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Walhain",
@@ -1408,7 +1408,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     levering: {
       kop: "Livraison à Incourt sur rendez-vous",
       alinea:
-        "Depuis Aartselaar, il faut **un peu plus d'une heure** pour rejoindre Incourt. Vous choisissez une date de livraison lors de la réservation ; nous convenons ensuite de l'heure précise avec vous par téléphone. Le technicien met les appareils en place, veille à l'évacuation des condensats et mesure l'humidité du sol et des murs. La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.",
+        "Depuis Aartselaar, il faut **un peu plus d'une heure** pour rejoindre Incourt. Vous choisissez une date de livraison lors de la réservation ; nous convenons ensuite de l'heure précise avec vous par téléphone. Le technicien met les appareils en place, veille à l'évacuation des condensats et mesure l'humidité du sol et des murs. Les frais de transport dépendent du code postal du chantier.",
     },
     afhalen: {
       kop: "Venir chercher vous-même à Aartselaar",
@@ -1520,7 +1520,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     rit: { afstand: "environ 55 km", tijd: "environ cinquante minutes" },
     intro: [
       "Braine-le-Château se trouve dans l'ouest du Brabant wallon, entre Tubize et Braine-l'Alleud. Qui y rénove une maison ancienne a souvent affaire à un nouveau plafonnage, une nouvelle chape ou une cave qui retient l'humidité. Vernast loue les déshumidificateurs et les ventilateurs dont vous avez besoin pour cela.",
-      "Depuis Aartselaar, nous mettons environ cinquante minutes pour rejoindre Braine-le-Château. En Wallonie, nous livrons **sur rendez-vous** : vous choisissez le jour lors de la réservation, nous vous appelons pour l'heure. La livraison, l'installation et la reprise sont comprises dans le pack de séchage.",
+      "Depuis Aartselaar, nous mettons environ cinquante minutes pour rejoindre Braine-le-Château. En Wallonie, nous livrons **sur rendez-vous** : vous choisissez le jour lors de la réservation, nous vous appelons pour l'heure. Les frais de transport dépendent du code postal du chantier.",
     ],
     bouw: {
       kop: "Rénovation et dégâts des eaux à Braine-le-Château",
@@ -1807,7 +1807,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Ottignies-Louvain-la-Neuve · livraison sur rendez-vous",
     rit: { afstand: "environ 68 km", tijd: "environ une heure" },
     intro: [
-      "Vous devez faire sécher à Ottignies-Louvain-la-Neuve une nouvelle chape, un studio rénové ou une pièce après une fuite ? Vernast compose un pack de séchage avec des déshumidificateurs de chantier et des ventilateurs. **La livraison, l'installation et la reprise sont comprises dans le pack.**",
+      "Vous devez faire sécher à Ottignies-Louvain-la-Neuve une nouvelle chape, un studio rénové ou une pièce après une fuite ? Vernast compose un pack de séchage avec des déshumidificateurs de chantier et des ventilateurs. **Les frais de transport dépendent du code postal du chantier.**",
       "Depuis Aartselaar, il nous faut environ une heure jusqu'à Ottignies ou Louvain-la-Neuve. Lors de la réservation, vous choisissez une date de livraison ; nous convenons ensuite avec vous de l'heure de livraison.",
     ],
     bouw: {
@@ -1838,7 +1838,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     levering: {
       kop: "Livraison et installation à Ottignies-Louvain-la-Neuve",
       alinea:
-        "**La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Vous choisissez une date de livraison lors de la réservation, puis nous fixons ensemble le moment de la livraison à Ottignies-Louvain-la-Neuve. Le trajet depuis Aartselaar dure environ une heure. Indiquez à l'avance si nous devons nous rendre dans le centre piétonnier et où nous pouvons nous arrêter. Le technicien installe les appareils et vous montre comment vérifier l'évacuation.",
+        "Vous choisissez une date de livraison lors de la réservation, puis nous fixons ensemble le moment de la livraison à Ottignies-Louvain-la-Neuve. Le trajet depuis Aartselaar dure environ une heure. Indiquez à l'avance si nous devons nous rendre dans le centre piétonnier et où nous pouvons nous arrêter. Le technicien installe les appareils et vous montre comment vérifier l'évacuation.",
     },
     afhalen: {
       kop: "Venir chercher vous-même depuis Ottignies-Louvain-la-Neuve",

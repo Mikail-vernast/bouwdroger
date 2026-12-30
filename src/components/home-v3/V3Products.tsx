@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 import { ArrowRightIcon, InfoIcon } from "./icons";
 import { PRODUCTS, toestelChips, toestelPad, type Product } from "@/data/verhuur";
 import { prijsPerDag } from "@/lib/afhalen";
-import { DAY_PRICE_MIN } from "@/data/tarieflijst";
 import {
   useCopy,
   useLokaalPad,
@@ -499,7 +498,8 @@ interface ProdCopy {
   support: ProductCard[];
   kick: string;
   h2: string;
-  lede: (bedrag: string, label: string) => string;
+  lede: string;
+  prijzen: string;
   pnote: (link: (tekst: string) => ReactNode) => ReactNode;
   huren: string;
   vanaf: string;
@@ -517,14 +517,12 @@ const COPY = {
     main: MAIN_NL,
     support: SUPPORT_NL,
     kick: "Het gamma",
-    h2: "Professionele toestellen voor elke droogsituatie.",
-    lede: (bedrag, label) =>
-      `Van één kamer tot grotere werven, van nieuwbouw tot waterschade: u kiest geen toestel, maar een oplossing die past bij uw ruimte en droogdoel. Prijzen vanaf ${bedrag} per dag, ${label}.`,
+    h2: "Welke bouwdroger hebt u nodig?",
+    lede: "Vergelijk de capaciteit en het stroomverbruik van de toestellen. Voor de keuze tellen ook het volume van de ruimte, de temperatuur en het materiaal dat moet drogen.",
+    prijzen: "Vergelijk de huurprijzen voor 1, 2 en 4 weken",
     pnote: (link) => (
       <>
-        <b>Losse toestellen huurt u af te halen in Aartselaar</b>, tegen lagere afhaalprijzen, via
-        de {link("aparte afhaal-checkout")}. Leveren en installeren doen wij uitsluitend per
-        pakket, alleen zo kunnen wij onze droog-garantie waarmaken.
+        <b>Een losse bouwdroger huren?</b> U kunt het toestel zelf afhalen in Aartselaar of tegen betaling laten leveren. {link("Kies uw toestel en huurperiode")}.
       </>
     ),
     huren: "Product info",
@@ -532,7 +530,7 @@ const COPY = {
     perDag: "/dag",
     pkbAlt: "Zorgeloos drogen met Vernast",
     pkbH3: "Liever niet zelf puzzelen? Bouw uw pakket op maat.",
-    pkbP: "Onze Calculator stelt het exacte pakket samen voor uw woning, drogers, ventilatoren en verwarming in de juiste verhouding. Geleverd, geplaatst en afgesteld. En met één belofte:",
+    pkbP: "De droogsimulator berekent welke bouwdrogers, ventilatoren en verwarming uw woning nodig heeft. Wij leveren, plaatsen en stellen alles af.",
     pkbBelofte: "100% droog binnen de berekende periode, of u huurt kosteloos verder.*",
     pkbBtn: "Bouw uw pakket op maat",
     pkbNote:
@@ -542,14 +540,12 @@ const COPY = {
     main: MAIN_NL.map(naarFr),
     support: SUPPORT_NL.map(naarFr),
     kick: "La gamme",
-    h2: "Des appareils professionnels pour chaque situation de séchage.",
-    lede: (bedrag, label) =>
-      `D'une seule pièce aux grands chantiers, de la nouvelle construction aux dégâts des eaux\u202f: vous ne choisissez pas un appareil, mais une solution adaptée à votre espace et à votre objectif de séchage. Prix à partir de ${bedrag} par jour, ${label}.`,
+    h2: "Quel déshumidificateur choisir ?",
+    lede: "Comparez la capacité et la puissance des appareils en tenant compte du volume, de la température et des matériaux à sécher.",
+    prijzen: "Comparez les tarifs pour 1, 2 et 4 semaines",
     pnote: (link) => (
       <>
-        <b>Les appareils seuls se louent à enlever à Aartselaar</b>, à des prix d'enlèvement plus
-        bas, via le {link("parcours de commande séparé pour l'enlèvement")}. Nous livrons et
-        installons uniquement par pack{"\u202f"}: c'est la seule façon de tenir notre garantie de séchage.
+        <b>Besoin d’un seul appareil ?</b> Retirez-le à Aartselaar. {link("Choisissez votre appareil et la durée de location")}.
       </>
     ),
     huren: "Infos produit",
@@ -557,8 +553,8 @@ const COPY = {
     perDag: "/jour",
     pkbAlt: "Sécher sans souci avec Vernast",
     pkbH3: "Pas envie de tout assembler vous-même ? Composez votre pack sur mesure.",
-    pkbP: "Notre calculateur compose le pack exact pour votre habitation : déshumidificateurs, ventilateurs et chauffage dans les bonnes proportions. Livré, installé et réglé. Avec une seule promesse :",
-    pkbBelofte: "sec à 100 % dans la période calculée, ou vous continuez à louer sans frais.*",
+    pkbP: "Le simulateur détermine les déshumidificateurs, ventilateurs et chauffages adaptés à votre logement. Nous livrons, installons et réglons les appareils.",
+    pkbBelofte: "Sec à 100 % dans la période calculée, ou vous continuez à louer sans frais.*",
     pkbBtn: "Composez votre pack sur mesure",
     pkbNote:
       "* La garantie s'applique lorsque les conditions extérieures (chauffage, ventilation, électricité) respectent nos directives.",
@@ -567,14 +563,12 @@ const COPY = {
     main: MAIN_NL.map(naarEn),
     support: SUPPORT_NL.map(naarEn),
     kick: "The range",
-    h2: "Professional units for every drying situation.",
-    lede: (bedrag, label) =>
-      `From a single room to larger sites, from new builds to water damage: you are not choosing a unit, but a solution that fits your space and drying goal. Prices from ${bedrag} per day, ${label}.`,
+    h2: "Which dehumidifier do you need?",
+    lede: "Compare extraction capacity and power consumption. Consider the room volume, temperature and materials you need to dry.",
+    prijzen: "Compare hire prices for 1, 2 and 4 weeks",
     pnote: (link) => (
       <>
-        <b>Individual units are hired for collection in Aartselaar</b>, at lower collection prices,
-        via the {link("separate collection checkout")}. We only deliver and install per package,
-        as that is the only way we can honour our drying guarantee.
+        <b>Hiring a single unit?</b> Collect it from Aartselaar. {link("Choose your machine and hire period")}.
       </>
     ),
     huren: "Product info",
@@ -582,7 +576,7 @@ const COPY = {
     perDag: "/day",
     pkbAlt: "Worry-free drying with Vernast",
     pkbH3: "Rather not piece it together yourself? Build your package to measure.",
-    pkbP: "Our Calculator puts together the exact package for your home: dryers, fans and heating in the right proportions. Delivered, set up and adjusted. And with one promise:",
+    pkbP: "The drying simulator works out which dehumidifiers, fans and heaters your home needs. We deliver, install and adjust the equipment.",
     pkbBelofte: "100% dry within the calculated period, or keep hiring at no extra cost.*",
     pkbBtn: "Build your package to measure",
     pkbNote:
@@ -663,7 +657,6 @@ const V3Products = () => {
     dezelfde knop aan de webshop geeft.
   */
   const toon = useToonBedrag();
-  const vanaf = toon(DAY_PRICE_MIN);
 
   return (
   <section className="prods" id="toestellen">
@@ -672,7 +665,12 @@ const V3Products = () => {
         <div className="sec-head">
           <span className="kick">{t.kick}</span>
           <h2 className="sec">{t.h2}</h2>
-          <p className="lede">{t.lede(vanaf.tekst, vanaf.label)}</p>
+          <p className="lede">
+            {t.lede}{" "}
+            <Link to={lp("/prijzen")} style={{ color: "var(--red)", textDecoration: "underline" }}>
+              {t.prijzen}
+            </Link>
+          </p>
         </div>
         {/*
           De pnote staat in het design rechts naast de kop (phead-right), niet

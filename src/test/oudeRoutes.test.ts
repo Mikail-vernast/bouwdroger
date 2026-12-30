@@ -29,6 +29,7 @@ const redirect = (pad: string) => matchRedirect(new URL(`https://vernast-bouwdro
 
 describe("oude routes", () => {
   it.each([
+    ["/bouwdroger-huren", "/"],
     ["/reserveren", "/verhuur/simulator"],
     ["/shop", "/machines"],
     // De calculator is op 08-12-2026 weg: de simulator is de enige ingang, in elke taal.
@@ -40,6 +41,13 @@ describe("oude routes", () => {
     ["/verhuur/afhalen/winkelwagen", "/verhuur/machines/winkelwagen"],
   ])("%s → %s, permanent", (pad, doel) => {
     expect(redirect(pad)).toEqual({ location: doel, status: 308 });
+  });
+
+  it("houdt de homepage en de aparte lokale verhuurpagina's bereikbaar", () => {
+    for (const pad of ["/", "/bouwdroger-huren-gent", "/bouwdroger-huren-hasselt"]) {
+      expect(redirect(pad)).toBeNull();
+    }
+    expect(redirect("/bouwdroger-huren?utm_source=x")?.location).toBe("/?utm_source=x");
   });
 
   it("houdt de querystring vast", () => {

@@ -616,7 +616,7 @@ const VerhuurAfhalenVertaaldPage = () => {
                               elders blijft de alt wél leeg: daar draagt de
                               knop al een `aria-label` en staat de naam ernaast.
                             */}
-                            <img src={product.image} alt={product.name} loading="lazy" />
+                            <img src={product.image} width={600} height={600} alt={product.name} loading="lazy" />
                           </span>
                           <span className="pi">
                             <b>{product.name}</b>

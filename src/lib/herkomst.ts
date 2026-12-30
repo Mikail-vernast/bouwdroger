@@ -162,12 +162,15 @@ export function normalizeLanding(raw: string): string | undefined {
   return landingOf(url);
 }
 
+export function isPaidMedium(medium: string | null): boolean {
+  return PAID_MEDIUM.test(medium?.trim() ?? "");
+}
+
 /** Kwam dit bezoek binnen via een betaalde klik? */
 export function isPaidClick(url: URL): boolean {
   if (PAID_CLICK_IDS.some((key) => hasValue(url, key))) return true;
   // Een betaald medium volstaat; `fbclid` zonder betaald medium is organisch.
-  const medium = url.searchParams.get("utm_medium")?.trim();
-  return medium ? PAID_MEDIUM.test(medium) : false;
+  return isPaidMedium(url.searchParams.get("utm_medium"));
 }
 
 /**

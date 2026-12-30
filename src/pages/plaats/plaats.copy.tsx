@@ -80,7 +80,6 @@ export interface GedeeldeCopy {
       gemeente. Een alt beschrijft wat er te zien is én in welke context het
       staat; dat tweede deel mag de plaats zijn.
     */
-    beeldAlt: (waar: string) => string;
     badge: string;
     badgeKlein: string;
   };
@@ -208,21 +207,18 @@ export const GEDEELD: Copy<GedeeldeCopy> = {
       kick: "Eén aanspreekpunt voor uw werf",
       lede2: (
         <>
-          U huurt <b>een droogpakket</b> berekend op het volume, het materiaal en de temperatuur
-          van uw werf. <b>De prijs is vooraf bekend</b> en omvat de levering, de installatie, de
-          vochtmeting bij de start en bij de oplevering en de ophaling. Niet droog binnen de
-          berekende termijn? Dan loopt de huur volgens de voorwaarden <b>kosteloos verder</b>.
+          <b>Hoeveel u betaalt voor transport hangt af van uw postcode.</b> Bij een
+          droogpakket plaatsen wij de toestellen en meten we het vocht bij de start en de ophaling.
         </>
       ),
       feiten: [
-        { dt: "Eén losse bouwdroger, zelf geplaatst", dd: (p) => `vanaf ${p} per dag, excl. btw` },
+        { dt: "Eén losse bouwdroger, zelf geplaatst", dd: (p) => `vanaf ${p} per dag bij 1 week huur` },
         { dt: "Droogpakket op maat van uw werf", dd: "één vaste prijs, vooraf berekend" },
-        { dt: "Levering, plaatsing, vochtmeting en ophaling", dd: "inbegrepen in elk pakket" },
+        { dt: "Plaatsing en vochtmeting", dd: "inbegrepen in elk pakket" },
         { dt: "Waarborg", dd: "geen" },
       ],
       knopPakket: "Bereken uw pakketprijs",
       knopPrijzen: "Bekijk alle huurprijzen",
-      beeldAlt: (waar) => `Bouwdroger huren in ${waar}: één prijs vooraf, levering en ophaling inbegrepen, geen waarborg`,
       badge: "Prijs vooraf bekend",
       badgeKlein: "geen waarborg, geen nacalculatie",
     },
@@ -361,28 +357,24 @@ export const GEDEELD: Copy<GedeeldeCopy> = {
       kick: "Un seul interlocuteur pour votre chantier",
       lede2: (
         <>
-          Vous louez <b>un pack de séchage</b> calculé selon le volume, le matériau et la
-          température de votre chantier. <b>Le prix est connu à l'avance</b> et comprend la
-          livraison, l'installation, la mesure d'humidité au début et à la fin, ainsi que la
-          reprise. Pas sec dans le délai calculé ? La location se poursuit alors{" "}
-          <b>sans frais</b>, selon les conditions.
+          <b>Les frais de transport dépendent du code postal du chantier.</b> Avec un pack,
+          nous installons les appareils et mesurons l’humidité à la livraison et à la reprise.
         </>
       ),
       feiten: [
         {
           dt: "Un déshumidificateur seul, installé par vous",
-          dd: (p) => `à partir de ${p} par jour, HTVA`,
+          dd: (p) => `dès ${p} par jour pour une semaine`,
         },
         { dt: "Pack de séchage adapté à votre chantier", dd: "un prix fixe, calculé à l'avance" },
         {
-          dt: "Livraison, installation, mesure d'humidité et reprise",
+          dt: "Installation et mesure d’humidité",
           dd: "comprises dans chaque pack",
         },
         { dt: "Caution", dd: "aucune" },
       ],
       knopPakket: "Calculez le prix de votre pack",
       knopPrijzen: "Voir tous les prix de location",
-      beeldAlt: (waar) => `Location de déshumidificateur à ${waar} : un prix connu à l'avance, livraison et reprise comprises, sans caution`,
       badge: "Prix connu à l'avance",
       badgeKlein: "sans caution, sans supplément après coup",
     },
@@ -522,25 +514,21 @@ export const GEDEELD: Copy<GedeeldeCopy> = {
       kick: "One point of contact for your site",
       lede2: (
         <>
-          You hire <b>a drying package</b> calculated on the volume, the material and the
-          temperature of your site. <b>The price is known in advance</b> and covers delivery,
-          installation, the moisture reading at the start and at handover, and collection. Not dry
-          within the calculated period? Then the hire <b>continues free of charge</b>, under the
-          terms.
+          <b>Transport fees depend on your site postcode.</b> With a package, we install
+          the units and measure moisture levels at delivery and collection.
         </>
       ),
       feiten: [
         {
           dt: "A single construction dehumidifier, set up yourself",
-          dd: (p) => `from ${p} per day, excl. VAT`,
+          dd: (p) => `from ${p} per day for one week`,
         },
         { dt: "Drying package tailored to your site", dd: "one fixed price, calculated in advance" },
-        { dt: "Delivery, installation, moisture reading and collection", dd: "included in every package" },
+        { dt: "Installation and moisture readings", dd: "included in every package" },
         { dt: "Deposit", dd: "none" },
       ],
       knopPakket: "Calculate your package price",
       knopPrijzen: "See all hire prices",
-      beeldAlt: (waar) => `Dehumidifier hire in ${waar}: one price up front, delivery and collection included, no deposit`,
       badge: "Price known in advance",
       badgeKlein: "no deposit, no extra charges afterwards",
     },

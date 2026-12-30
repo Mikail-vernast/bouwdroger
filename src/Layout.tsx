@@ -3,13 +3,24 @@ import { Outlet, useLocation } from "react-router-dom";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import ScrollToTop from "@/components/ScrollToTop";
 import { captureClickIds } from "@/hooks/useFunnelMeting";
+import { meldPagina, volgContactKliks, volgToestemming } from "@/lib/gtm";
 import { useVoorkeur } from "@/i18n/useTaal";
+import { HEROPEN_EVENT, isBeantwoord } from "@/lib/toestemming";
 
 /*
   De keuzepopup (taal, particulier/bedrijf, land) laadt lui: zijn code en zijn
   foto's horen niet in de entry-chunk van wie hem al ooit beantwoordde.
 */
 const KeuzePopup = lazy(() => import("@/components/KeuzePopup"));
+
+/*
+  De cookiebanner laadt om dezelfde reden lui, en staat hier en niet in een
+  schil: hij hoort op élke route te verschijnen, ook op de verhuurfunnel die
+  geen header en geen footer heeft. Wie uit een advertentie rechtstreeks op
+  /verhuur/boeking of /verhuur/machines landt, is precies degene met een
+  klik-ID in zijn adresbalk en kreeg de vraag tot 15-12-2026 nooit.
+*/
+const CookieBanner = lazy(() => import("@/components/CookieBanner"));
 
 /*
   Pagina's waar de popup niet mag verschijnen: de QR-betaling bij de
@@ -77,16 +88,74 @@ const Layout = () => {
   const [gemount, setGemount] = useState(false);
   const [popupDicht, setPopupDicht] = useState(false);
   useEffect(() => setGemount(true), []);
-  // Klik-ID van een advertentie vastleggen op de pagina waar het bezoek binnenkomt.
+  /*
+    Klik-ID van een advertentie vastleggen op de pagina waar het bezoek
+    binnenkomt. `captureClickIds` doet zelf niets zonder toestemming voor
+    marketing; de banner roept hem opnieuw aan zodra die er wel is, want dan
+    staat de gclid nog altijd in de adresbalk van deze pagina.
+  */
   useEffect(() => captureClickIds(), []);
+
+  /*
+    Elke route een `pagina_bekeken` in de dataLayer, ook de eerste.
+
+    De router wisselt van pagina zonder dat de browser iets herlaadt, dus
+    `gtm.js` in de schil vuurt maar één keer: zonder dit telde Google Ads van
+    een bezoeker die van /machines naar /verhuur/boeking klikt één pagina.
+    GTM heeft daar een eigen trigger voor ("Geschiedeniswijziging"), maar die
+    gaat ook af op de `replace`-navigaties waarmee de boeking haar eigen
+    querystring opruimt (`session_id`, `betaling`, `bc`, `?d=`) — en dan staat
+    er een tweede paginaweergave op dezelfde pagina. Dit event vuurt op het
+    pad, niet op de querystring, en is daarmee de enige trigger die GTM nodig
+    heeft.
+
+    `document.title` staat op dat moment al goed: PageMeta rendert met de
+    pagina mee, en de titel van de geprerenderde HTML klopt sowieso al.
+  */
+  useEffect(() => {
+    meldPagina(location.pathname, document.title);
+  }, [location.pathname]);
+
+  /* Elke wijziging van de cookiekeuze meteen naar Google. Zie `src/lib/gtm.ts`. */
+  useEffect(() => volgToestemming(), []);
+
+  /*
+    Bellen, mailen en WhatsApp: één luisteraar hier in plaats van een handler
+    op elke link. Zie `volgContactKliks` voor waarom.
+  */
+  useEffect(() => volgContactKliks(), []);
+
+  /*
+    De banner zolang er nog geen antwoord staat — en opnieuw wanneer de
+    footerlink "Cookie-instellingen" het event stuurt. Nooit vóór mount: anders
+    belandt de overlay in de geprerenderde HTML en leest een antwoordmachine
+    zonder JavaScript hem over de pagina heen.
+  */
+  const [toonCookies, setToonCookies] = useState(false);
+  useEffect(() => {
+    if (!isBeantwoord()) setToonCookies(true);
+    const heropen = () => setToonCookies(true);
+    window.addEventListener(HEROPEN_EVENT, heropen);
+    return () => window.removeEventListener(HEROPEN_EVENT, heropen);
+  }, []);
   /*
     `?taalkeuze` in de URL toont de popup opnieuw, ook als er al een keuze
     bewaard is — om hem na te kijken, of voor een klant die zijn keuze wil
     overdoen zonder zijn browsergegevens te wissen.
   */
   const opnieuw = gemount && new URLSearchParams(location.search).has("taalkeuze");
+  /*
+    Nooit tegelijk met de cookiebanner: twee vensters over elkaar, en de vraag
+    die er juridisch toe doet staat dan onder die naar taal en klanttype. De
+    keuzepopup wacht tot er geantwoord is — op de funnelpagina's verschijnt hij
+    sowieso niet, dus daar blijft het bij die ene balk.
+  */
   const toonPopup =
-    gemount && (!voorkeur || opnieuw) && !popupDicht && !ZONDER_POPUP.test(location.pathname);
+    gemount &&
+    !toonCookies &&
+    (!voorkeur || opnieuw) &&
+    !popupDicht &&
+    !ZONDER_POPUP.test(location.pathname);
   const navigated = useRef(false);
   if (!navigated.current && location.pathname !== initialPath.current) {
     // Eén keer wegklikken is genoeg: vanaf dan animeert elke pagina, ook als de
@@ -108,6 +177,16 @@ const Layout = () => {
   return (
     <>
       <ScrollToTop />
+      {gemount && toonCookies && (
+        <Suspense fallback={null}>
+          <CookieBanner
+            onKlaar={() => {
+              setToonCookies(false);
+              captureClickIds();
+            }}
+          />
+        </Suspense>
+      )}
       {toonPopup && (
         <Suspense fallback={null}>
           <KeuzePopup onKlaar={() => setPopupDicht(true)} />

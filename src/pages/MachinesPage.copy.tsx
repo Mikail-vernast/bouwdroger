@@ -27,10 +27,11 @@ const nl = {
   home: "Home",
   machines: "Machines",
 
-  heroKick: "Ons productgamma",
-  heroH1: "Bouwdrogers, ventilatoren en kachels huren.",
+  vergelijk: "Vergelijk drogers",
+  heroKick: "Bouwdrogers, ventilatoren en bouwkachels",
+  heroH1: "Welke bouwdroger heb ik nodig?",
   heroP:
-    "Acht toestellen, gekozen uit wat er wereldwijd gebouwd wordt en niet uit wat een Belgische leverancier toevallig op voorraad had. De ontvochtiger haalt het vocht uit de lucht, de ventilator brengt die droge lucht bij het natte materiaal, en de kachel zorgt dat de ruimte warm genoeg is om het vocht los te laten. Hieronder staat het hele gamma, elk toestel met zijn dagprijs.",
+    "Begin met het volume van uw ruimte. Een verdieping van 80 m² met een plafond van 2,5 m is 200 m³. Vergelijk dat met het bereik van elke bouwdroger. Ook de temperatuur, de hoeveelheid vocht en de indeling bepalen hoeveel toestellen u nodig hebt.",
   heroAlt: "De Vernast vakmannen met hun materiaal",
   heroBadge: "Wereldwijd gezocht",
   heroBadgeSub: "op onze eigen werven getest",
@@ -51,15 +52,15 @@ const nl = {
   } as Record<string, { kop: string; lede: string }>,
 
   gammaKick: "Het gamma",
-  gammaH2: "Alle toestellen die wij verhuren, in één overzicht.",
+  gammaH2: "Bouwdrogers en toebehoren te huur",
   gammaLede:
-    "Acht toestellen, meer niet. Elk toestel hieronder staat in ons depot, heeft een eigen pagina met zijn volledige specificaties en is vandaag te huur tegen de prijs die erbij staat. Wat wij niet zelf plaatsen en onderhouden, staat er niet bij.",
+    "De dagprijs geldt bij één week huur. Voor een volledig overzicht van de kosten vergelijkt u ook het stroomverbruik en de transportkosten.",
   gammaNote: (lp: Lp): ReactNode => (
     <>
-      <b>Losse toestellen haalt u af in Aartselaar</b>, tegen lagere afhaalprijzen, via de{" "}
-      <Link to={lp("/verhuur/machines")}>afhaal-checkout</Link>. Leveren, plaatsen en afstellen doen
-      wij enkel per pakket: alleen dan kunnen we de <Link to={lp("/drooggarantie")}>drooggarantie</Link>{" "}
-      waarmaken. De <Link to={lp("/verhuur/simulator")}>Calculator</Link> stelt dat pakket samen.
+      <Link to={lp("/verhuur/machines")}>Reserveer een los toestel</Link> en haal het af in
+      Aartselaar of laat het tegen betaling leveren. Voor plaatsing, vochtmetingen en{" "}
+      <Link to={lp("/drooggarantie")}>drooggarantie</Link> kunt u een{" "}
+      <Link to={lp("/verhuur/simulator")}>droogpakket berekenen</Link>.
     </>
   ),
 
@@ -218,6 +219,7 @@ const nl = {
       kop: "Kiezen en berekenen",
       links: [
         { to: "/verhuur/simulator", label: "Bereken welk pakket bij uw ruimte past" },
+        { to: "/", label: "Een bouwdroger huren voor uw werf" },
         { to: "/gids/condensdroger-of-adsorptiedroger", label: "Gids: condensdroger of adsorptiedroger?" },
         { to: "/gids/stroomverbruik-bouwdroger", label: "Gids: wat verbruikt een bouwdroger aan stroom?" },
         { to: "/prijzen", label: "Huurprijzen per dag en per week" },
@@ -254,6 +256,7 @@ const fr: typeof nl = {
   home: "Accueil",
   machines: "Machines",
 
+  vergelijk: "Comparer les modèles",
   heroKick: "Notre gamme",
   heroH1: "Louer des déshumidificateurs, ventilateurs et chauffages de chantier.",
   heroP:
@@ -283,11 +286,10 @@ const fr: typeof nl = {
     "Huit appareils, pas plus. Chaque appareil ci-dessous se trouve dans notre dépôt, a sa propre page avec ses spécifications complètes et peut être loué aujourd'hui au prix indiqué. Ce que nous ne plaçons et n'entretenons pas nous-mêmes n'y figure pas.",
   gammaNote: (lp: Lp): ReactNode => (
     <>
-      <b>Les appareils seuls s'enlèvent à Aartselaar</b>, à des prix d'enlèvement plus bas, via la{" "}
-      <Link to={lp("/verhuur/machines")}>réservation pour enlèvement</Link>. Livrer, placer et régler,
-      nous le faisons uniquement par pack : ce n'est qu'ainsi que nous pouvons tenir la{" "}
-      <Link to={lp("/drooggarantie")}>garantie de séchage</Link>. Le{" "}
-      <Link to={lp("/verhuur/simulator")}>calculateur</Link> compose ce pack.
+      <Link to={lp("/verhuur/machines")}>Réservez un appareil seul</Link> avec retrait à
+      Aartselaar ou livraison payante. Pour une installation avec mesures d'humidité et{" "}
+      <Link to={lp("/drooggarantie")}>garantie de séchage</Link>,{" "}
+      <Link to={lp("/verhuur/simulator")}>calculez votre pack</Link>.
     </>
   ),
 
@@ -483,6 +485,7 @@ const en: typeof nl = {
   home: "Home",
   machines: "Machines",
 
+  vergelijk: "Compare dryers",
   heroKick: "Our range",
   heroH1: "Hire construction dehumidifiers, fans and heaters.",
   heroP:
@@ -512,11 +515,10 @@ const en: typeof nl = {
     "Eight machines, no more. Every machine below is in our depot, has its own page with its full specifications and can be hired today at the price shown. What we do not install and maintain ourselves is not listed.",
   gammaNote: (lp: Lp): ReactNode => (
     <>
-      <b>Individual machines are collected from Aartselaar</b>, at lower collection prices, via the{" "}
-      <Link to={lp("/verhuur/machines")}>collection checkout</Link>. We only deliver, install and
-      set up as part of a package: that is the only way we can honour the{" "}
-      <Link to={lp("/drooggarantie")}>drying guarantee</Link>. The{" "}
-      <Link to={lp("/verhuur/simulator")}>Calculator</Link> puts that package together.
+      <Link to={lp("/verhuur/machines")}>Book a single machine</Link> for collection in
+      Aartselaar or delivery for a fee. For installation, moisture readings and a{" "}
+      <Link to={lp("/drooggarantie")}>drying guarantee</Link>,{" "}
+      <Link to={lp("/verhuur/simulator")}>calculate a drying package</Link>.
     </>
   ),
 

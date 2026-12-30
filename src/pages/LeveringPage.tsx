@@ -130,7 +130,7 @@ const LeveringPage = () => {
               </div>
             </div>
             <div className="hero-vis">
-              <img src="/vernast/man-duim-kabels.webp" alt={t.hero.imgAlt} style={{ width: "min(115%,720px)", maxWidth: "none" }} />
+              <img src="/vernast/man-duim-kabels.webp" width={1400} height={934} alt={t.hero.imgAlt} style={{ width: "min(115%,720px)", maxWidth: "none" }} />
               <div className="fbadge" style={{ top: "-30px", right: 0, left: "auto", zIndex: 0 }}><span className="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg></span><div>{t.hero.badge}<small>{t.hero.badgeSub}</small></div></div>
             </div>
           </div>
@@ -277,7 +277,7 @@ const LeveringPage = () => {
           </div>
           <div className="note note2" style={{ marginTop: "14px" }}>{t.rol.note(lp)}</div>
         </div>
-        <img className="chkred-man" src="/vernast/man-bestelwagen.webp" alt={t.rol.imgAlt} />
+        <img className="chkred-man" src="/vernast/man-bestelwagen.webp" width={1440} height={960} loading="lazy" alt={t.rol.imgAlt} />
       </section>
 
       {/* ================= RODE KAART ================= */}
@@ -295,7 +295,7 @@ const LeveringPage = () => {
           </div>
           <div className="note note3" style={{ marginTop: "14px" }}>{t.rood.note(lp)}</div>
         </div>
-        <img className="rood-man" src="/vernast/man-rode-kaart.webp" alt={t.rood.imgAlt} />
+        <img className="rood-man" src="/vernast/man-rode-kaart.webp" width={1440} height={1438} loading="lazy" alt={t.rood.imgAlt} />
       </section>
 
       {/* ================= VRAAGFORMULIER ================= */}

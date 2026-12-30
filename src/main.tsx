@@ -1,6 +1,7 @@
 import { ViteReactSSG } from "vite-react-ssg";
 import { routes } from "./App";
 import { captureEntry } from "./lib/herkomstBrowser";
+import { meldToestemming } from "./lib/gtm";
 import "./index.css";
 
 /**
@@ -12,7 +13,15 @@ import "./index.css";
  * De callback draait in de browser één keer per volledige paginalading, vóór
  * de eerste render — het moment waarop `location` en `document.referrer` nog
  * die van de binnenkomst zijn. Zie `src/lib/herkomstBrowser.ts`.
+ *
+ * Hier staat ook de toestemmingsupdate voor Google Tag Manager, en niet in de
+ * Layout: `index.html` zet Consent Mode op geweigerd met `wait_for_update`, dus
+ * hoe eerder de echte keuze aankomt, hoe minder tags op die klok wachten. Dit
+ * is het vroegste punt waarop de bundel aan het woord is. Zie `src/lib/gtm.ts`.
  */
 export const createRoot = ViteReactSSG({ routes }, ({ isClient }) => {
-  if (isClient) captureEntry();
+  if (isClient) {
+    captureEntry();
+    meldToestemming();
+  }
 });

@@ -469,7 +469,7 @@ const CondensAdsorptiePage = () => {
     kick={t.kick}
     h1={t.h1}
     intro={<p>{t.intro}</p>}
-    heroImg={{ src: "/vernast/lineup-dryers.webp", alt: t.heroAlt }}
+    heroImg={{ src: "/vernast/lineup-dryers.webp", afmetingen: [1440, 1183], alt: t.heroAlt }}
     articlePublished="2026-09-29"
     faq={t.faq}
     jsonLd={[

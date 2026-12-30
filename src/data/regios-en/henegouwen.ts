@@ -49,10 +49,10 @@ export const REGIO: RegioEn = {
     kop: "Delivering in Hainaut: one province, three distances",
     alineas: [
       "From Aartselaar we take the Brussels ring road south, and then the route splits. **We reach the north of the province, with Enghien, Silly and Braine-le-Comte, in about three quarters of an hour.** Mons and La Louvière via the E19, Charleroi via the A54 past Nivelles: that is an hour to an hour and a quarter; we reach Tournai and Mouscron via the E17 in about the same time. For Thuin, Beaumont and the Botte du Hainaut we allow around two hours, and we plan that trip together with you.",
-      `On site, the technician takes a moisture reading of the walls and the floor, puts the units in the right place and connects the drain to a floor drain, a sink or to the outside. **Carrying the units up the stairs to an upper floor is included**; if there is no staircase yet, ${LADDER_EN} per floor applies for access by ladder. We charge nothing for the distance: a site in Chimay costs the same package as a site in Enghien.`,
+      `On site, the technician takes a moisture reading of the walls and the floor, puts the units in the right place and connects the drain to a floor drain, a sink or to the outside. **Carrying the units up the stairs to an upper floor is included**; if there is no staircase yet, ${LADDER_EN} per floor applies for access by ladder. Transport fees depend on your site postcode.`,
     ],
     feiten: [
-      { label: "Delivery and installation", waarde: "Included in the drying package, no mileage charge" },
+      { label: "Delivery and installation", waarde: "Transport fee based on postcode" },
       { label: "Delivery time", waarde: "By appointment, we agree the delivery day together" },
       { label: "Driving time from our warehouse", waarde: "45 minutes (Enghien) to around two hours (Chimay)" },
       { label: "Upper floor by ladder", waarde: `${LADDER_EN} per floor, let us know in advance` },
@@ -74,7 +74,7 @@ export const REGIO: RegioEn = {
   faq: [
     {
       q: "Do you also deliver in the south of Hainaut, around Chimay?",
-      a: "Yes, in the Botte du Hainaut too: Chimay, Momignies, Sivry-Rance and Froidchapelle. It is our longest trip, though, around two hours from Aartselaar, so we agree the time with you rather than giving you a random slot. The price does not change: delivery, installation and collection are included in the drying package.",
+      a: "Yes, in the Botte du Hainaut too: Chimay, Momignies, Sivry-Rance and Froidchapelle. It is our longest trip, though, around two hours from Aartselaar, so we agree the time with you rather than giving you a random slot. Transport fees depend on your site postcode.",
     },
     {
       q: "I have also seen the names Bergen, Doornik and Moeskroen. Is that the same place?",

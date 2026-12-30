@@ -53,7 +53,7 @@ const OverOnsPage = () => {
           <div className="ov-chip ch1"><span className="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" /><path d="M8 6h8" /><path d="M8 10h8" /><path d="M8 14h4" /></svg></span><div>{t.chip1}</div></div>
           <div className="ov-chip ch2"><span className="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" /></svg></span><div>{t.chip2}</div></div>
           <div className="ov-chip ch3"><span className="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg></span><div>{t.chip3}</div></div>
-          <img className="ov-team" src="/vernast/team-drie.webp" alt={t.altTeam} />
+          <img className="ov-team" src="/vernast/team-drie.webp" width={1440} height={884} alt={t.altTeam} />
         </div>
       </section>
 
@@ -110,7 +110,7 @@ const OverOnsPage = () => {
               <blockquote className="cap-bq"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M10 7H6a3 3 0 0 0-3 3v4a3 3 0 0 0 3 3h2a3 3 0 0 0 3-3v-7a4 4 0 0 0-1-2.65zM21 7h-4a3 3 0 0 0-3 3v4a3 3 0 0 0 3 3h2a3 3 0 0 0 3-3v-7a4 4 0 0 0-1-2.65z" opacity=".45" /></svg>{t.capBq}</blockquote>
             </div>
             <figure className="cap-man">
-              <img src="/vernast/man-meter-upright.webp" alt={t.altMan} />
+              <img src="/vernast/man-meter-upright.webp" width={572} height={588} loading="lazy" alt={t.altMan} />
               <figcaption><span className="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 12 2 2 4-4" /><circle cx="12" cy="12" r="10" /></svg></span><div>{t.gemeten}</div></figcaption>
             </figure>
           </div>
@@ -127,28 +127,28 @@ const OverOnsPage = () => {
           </div>
           <div className="team-grid">
             <div className="tm">
-              <div className="tphoto"><img src="/vernast/man-klembord.webp" alt={t.altTm1} /></div>
+              <div className="tphoto"><img src="/vernast/man-klembord.webp" width={1440} height={961} loading="lazy" alt={t.altTm1} /></div>
               <div className="tbody">
                 <h3>{t.tm1H}</h3>
                 <p>{t.tm1P}</p>
               </div>
             </div>
             <div className="tm">
-              <div className="tphoto"><img src="/vernast/worker-thumb.webp" alt={t.altTm2} /></div>
+              <div className="tphoto"><img src="/vernast/worker-thumb.webp" width={1440} height={961} loading="lazy" alt={t.altTm2} /></div>
               <div className="tbody">
                 <h3>{t.tm2H}</h3>
                 <p>{t.tm2P}</p>
               </div>
             </div>
             <div className="tm">
-              <div className="tphoto"><img src="/vernast/koppel-digitaal.webp" alt={t.altTm3} /></div>
+              <div className="tphoto"><img src="/vernast/koppel-digitaal.webp" width={1440} height={961} loading="lazy" alt={t.altTm3} /></div>
               <div className="tbody">
                 <h3>{t.tm3H}</h3>
                 <p>{t.tm3P}</p>
               </div>
             </div>
             <div className="tm">
-              <div className="tphoto"><img src="/vernast/man-zen-crop.webp" alt={t.altTm4} /></div>
+              <div className="tphoto"><img src="/vernast/man-zen-crop.webp" width={1225} height={1440} alt={t.altTm4} /></div>
               <div className="tbody">
                 <h3>{t.tm4H}</h3>
                 <p>{t.tm4P}</p>
@@ -160,7 +160,7 @@ const OverOnsPage = () => {
               <h3>{t.belgH}</h3>
               <p>{t.belgP}</p>
             </div>
-            <img src="/vernast/drie-vakmannen.webp" alt={t.altVak} />
+            <img src="/vernast/drie-vakmannen.webp" width={1400} height={934} loading="lazy" alt={t.altVak} />
           </div>
         </div>
       </section>
@@ -294,21 +294,21 @@ const OverOnsPage = () => {
           </div>
           <div className="gr-grid">
             <Link className="gr" to={lp("/")}>
-              <div className="gphoto"><img src="/vernast/groep-bouwdroging.webp" alt={t.altGr1} style={{ objectFit: "cover" }} /></div>
+              <div className="gphoto"><img src="/vernast/groep-bouwdroging.webp" width={1253} height={1156} loading="lazy" alt={t.altGr1} style={{ objectFit: "cover" }} /></div>
               <span className="gi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v3" /><path d="M18.4 5.6l-2.1 2.1" /><path d="M21 12h-3" /><path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12z" /></svg></span>
               <h3>Vernast BouwDroging</h3>
               <p>{t.gr1P}</p>
               <span className="gl">{t.gr1L}</span>
             </Link>
             <a className="gr hot" href="https://vernast-vochtbestrijding.be/">
-              <div className="gphoto"><img src="/vernast/groep-vochtbestrijding.webp" alt="Vernast Vochtbestrijding" style={{ objectFit: "cover" }} /></div>
+              <div className="gphoto"><img src="/vernast/groep-vochtbestrijding.webp" width={1122} height={1402} loading="lazy" alt="Vernast Vochtbestrijding" style={{ objectFit: "cover" }} /></div>
               <span className="gi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2s7 8 7 13a7 7 0 0 1-14 0c0-5 7-13 7-13z" /></svg></span>
               <h3>Vernast Vochtbestrijding</h3>
               <p>{t.gr2P}</p>
               <span className="gl">{t.gr2L}</span>
             </a>
             <a className="gr" href="https://www.vernast-schilderwerken.be/">
-              <div className="gphoto"><img src="/vernast/groep-schilderwerken.webp" alt={t.altGr3} style={{ objectFit: "cover" }} /></div>
+              <div className="gphoto"><img src="/vernast/groep-schilderwerken.webp" width={1252} height={1156} loading="lazy" alt={t.altGr3} style={{ objectFit: "cover" }} /></div>
               <span className="gi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M19 3H5a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z" /><path d="M12 11v4a2 2 0 0 1-2 2H8a2 2 0 0 0-2 2v2" /></svg></span>
               <h3>Vernast Schilderwerken</h3>
               <p>{t.gr3P}</p>

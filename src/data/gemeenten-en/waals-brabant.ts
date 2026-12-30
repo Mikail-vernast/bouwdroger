@@ -156,7 +156,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     rit: { afstand: "about 55 km", tijd: "about fifty minutes" },
     intro: [
       "Tubize lies on the Senne, just across the language border from Halle. Building or renovating a home there, or is there water in the cellar? At Vernast you hire the construction dehumidifiers and fans to get screed, plasterwork and wet rooms dry.",
-      "From our warehouse in Aartselaar we drive about fifty minutes to Tubize. In Wallonia we deliver **by appointment**: you choose a delivery date when you book, and we agree the time with you. Delivery, installation and collection are included in the price of your drying package.",
+      "From our warehouse in Aartselaar we drive about fifty minutes to Tubize. In Wallonia we deliver **by appointment**: you choose a delivery date when you book, and we agree the time with you. Transport fees depend on your site postcode.",
     ],
     bouw: {
       kop: "Drying after water damage or a new build in Tubize",
@@ -226,7 +226,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     rit: { afstand: "about 65 km", tijd: "almost an hour" },
     intro: [
       "Rebecq lies in the west of Walloon Brabant, in the Senne valley and close to Tubize. Renovate an older house there or build a new one, and screed and plasterwork bring a lot of water indoors. Vernast hires out the construction dehumidifiers, fans and site heaters to get that moisture out again.",
-      "Our warehouse in Aartselaar is almost an hour's drive from Rebecq. For Wallonia we work **by appointment**: you choose a delivery date when you book, and afterwards we set the time together. Delivery, installation and collection are included in the price of the drying package.",
+      "Our warehouse in Aartselaar is almost an hour's drive from Rebecq. For Wallonia we work **by appointment**: you choose a delivery date when you book, and afterwards we set the time together. Transport fees depend on your site postcode.",
     ],
     bouw: {
       kop: "Drying screed and plasterwork in Rebecq",
@@ -296,7 +296,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     rit: { afstand: "about 55 km", tijd: "about fifty minutes" },
     intro: [
       "Braine-le-Château lies in the west of Walloon Brabant, between Tubize and Braine-l'Alleud. Renovating an older house there often means new plasterwork, a new screed or a cellar that holds on to moisture. Vernast hires out the dehumidifiers and fans you need for that.",
-      "From Aartselaar we are about fifty minutes on the road to Braine-le-Château. In Wallonia we deliver **by appointment**: you choose the day when you book, and we call about the time. Delivery, installation and collection are included in the drying package.",
+      "From Aartselaar we are about fifty minutes on the road to Braine-le-Château. In Wallonia we deliver **by appointment**: you choose the day when you book, and we call about the time. Transport fees depend on your site postcode.",
     ],
     bouw: {
       kop: "Renovation and water damage in Braine-le-Château",
@@ -506,7 +506,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     rit: { afstand: "about 70 km", tijd: "about an hour" },
     intro: [
       "Nivelles is the town around the Collegiate Church of St Gertrude, in Walloon Brabant. The town centre has older terraced houses, with housing estates and new builds beyond. For both, Vernast hires out construction dehumidifiers and fans to dry screed, plasterwork and damp walls.",
-      "The drive from Aartselaar to Nivelles takes about an hour. In Wallonia we deliver **by appointment**: you choose a delivery date when you book, and we call afterwards about the time. Delivery, installation and collection are included in your drying package.",
+      "The drive from Aartselaar to Nivelles takes about an hour. In Wallonia we deliver **by appointment**: you choose a delivery date when you book, and we call afterwards about the time. Transport fees depend on your site postcode.",
     ],
     bouw: {
       kop: "Renovating older homes in Nivelles",
@@ -715,7 +715,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "La Hulpe · delivery by appointment",
     rit: { afstand: "about 55 km", tijd: "about fifty minutes" },
     intro: [
-      "Drying screed, plasterwork or a room after water damage in La Hulpe? Vernast hires out construction dehumidifiers, fans and site heaters as a drying package. **Delivery, installation and collection are included.**",
+      "Drying screed, plasterwork or a room after water damage in La Hulpe? Vernast hires out construction dehumidifiers, fans and site heaters as a drying package.",
       "Our warehouse in Aartselaar is about fifty minutes' drive away. La Hulpe is in Wallonia, so we deliver by appointment: you choose a delivery date when you book, and we then fix the delivery time together.",
     ],
     bouw: {
@@ -815,7 +815,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Rixensart",
-      alinea: "**Your drying package includes delivery, installation and collection.** Once you have booked with a delivery date, we get in touch to fix the delivery time in Rixensart. Allow about fifty minutes' drive from Aartselaar. Tell us beforehand if parking is limited or access is awkward. During installation, the technician shows you how to check the water tank or the drain hose.",
+      alinea: "**Transport fees depend on your site postcode.** Once you have booked with a delivery date, we get in touch to fix the delivery time in Rixensart. Allow about fifty minutes' drive from Aartselaar. Tell us beforehand if parking is limited or access is awkward. During installation, the technician shows you how to check the water tank or the drain hose.",
     },
     afhalen: {
       kop: "Collecting it yourself from Rixensart",
@@ -855,7 +855,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Ottignies-Louvain-la-Neuve · delivery by appointment",
     rit: { afstand: "about 68 km", tijd: "about an hour" },
     intro: [
-      "Drying a new screed, a renovated studio or a room after a leak in Ottignies-Louvain-la-Neuve? Vernast puts together a drying package of construction dehumidifiers and fans. **Delivery, installation and collection are included in the package.**",
+      "Drying a new screed, a renovated studio or a room after a leak in Ottignies-Louvain-la-Neuve? Vernast puts together a drying package of construction dehumidifiers and fans. **Transport fees depend on your site postcode.**",
       "From Aartselaar we drive about an hour to Ottignies or Louvain-la-Neuve. When you book, you choose a delivery date; we then agree the delivery time with you.",
     ],
     bouw: {
@@ -885,7 +885,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Ottignies-Louvain-la-Neuve",
-      alinea: "**Your drying package includes delivery, installation and collection.** You choose a delivery date when you book, after which we fix the delivery time in Ottignies-Louvain-la-Neuve together. The drive from Aartselaar takes about an hour. Tell us beforehand whether we need to be in the car-free centre and where we can stop. The technician installs the units and shows you how to check the drain.",
+      alinea: "**Transport fees depend on your site postcode.** You choose a delivery date when you book, after which we fix the delivery time in Ottignies-Louvain-la-Neuve together. The drive from Aartselaar takes about an hour. Tell us beforehand whether we need to be in the car-free centre and where we can stop. The technician installs the units and shows you how to check the drain.",
     },
     afhalen: {
       kop: "Collecting it yourself from Ottignies-Louvain-la-Neuve",
@@ -925,7 +925,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Court-Saint-Étienne · delivery by appointment",
     rit: { afstand: "about 72 km", tijd: "about an hour" },
     intro: [
-      "Is there a flooded cellar in Court-Saint-Étienne, or does a new screed need to dry? Vernast hires out construction dehumidifiers as a complete package. **Delivery, installation and collection are included.**",
+      "Is there a flooded cellar in Court-Saint-Étienne, or does a new screed need to dry? Vernast hires out construction dehumidifiers as a complete package.",
       "Our warehouse in Aartselaar is about an hour's drive away. You fix a delivery date when you book, and because the site is in Wallonia, we then make an appointment for the time.",
     ],
     bouw: {
@@ -955,7 +955,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Court-Saint-Étienne",
-      alinea: "**Delivery, installation and collection are included in your drying package.** Choose a delivery date when you book; we then fix the exact delivery time in Court-Saint-Étienne in consultation with you. From Aartselaar it takes us about an hour. Let us know in advance about narrow cellar stairs or an entrance that is hard to reach. On site, the technician sets everything up and explains how to drain the collected water.",
+      alinea: "Choose a delivery date when you book; we then fix the exact delivery time in Court-Saint-Étienne in consultation with you. From Aartselaar it takes us about an hour. Let us know in advance about narrow cellar stairs or an entrance that is hard to reach. On site, the technician sets everything up and explains how to drain the collected water.",
     },
     afhalen: {
       kop: "Collecting it yourself from Court-Saint-Étienne",
@@ -1135,7 +1135,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     kicker: "Chastre · delivery by appointment",
     rit: { afstand: "about 80 km", tijd: "just over an hour" },
     intro: [
-      "Building or renovating in Chastre, with screed or plasterwork that needs to dry? At Vernast you hire construction dehumidifiers, fans and site heaters as one package. **Delivery, installation and collection are included.**",
+      "Building or renovating in Chastre, with screed or plasterwork that needs to dry? At Vernast you hire construction dehumidifiers, fans and site heaters as one package.",
       "Chastre is just over an hour from our warehouse in Aartselaar. You choose a delivery date when you book; for a delivery in Wallonia, we then make an appointment for the time.",
     ],
     bouw: {
@@ -1165,7 +1165,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Chastre",
-      alinea: "**Delivery, installation and collection are included in your drying package.** Once you have booked with a delivery date, we get in touch to agree the delivery time in Chastre. From Aartselaar it takes us just over an hour. Tell us beforehand whether the site already has power and whether there is three-phase power for a heater. The technician installs everything and explains how to keep an eye on the dehumidifier.",
+      alinea: "Once you have booked with a delivery date, we get in touch to agree the delivery time in Chastre. From Aartselaar it takes us just over an hour. Tell us beforehand whether the site already has power and whether there is three-phase power for a heater. The technician installs everything and explains how to keep an eye on the dehumidifier.",
     },
     afhalen: {
       kop: "Collecting it yourself from Chastre",
@@ -1235,7 +1235,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery and installation in Walhain",
-      alinea: "**Your drying package covers delivery, installation and collection.** You choose a delivery date when you book; we then fix the exact delivery time in Walhain with you. From Aartselaar we drive about an hour. Tell us in advance about narrow access, a country lane or a floor without a fixed staircase. During installation, the technician shows you how to operate the units.",
+      alinea: "You choose a delivery date when you book; we then fix the exact delivery time in Walhain with you. From Aartselaar we drive about an hour. Tell us in advance about narrow access, a country lane or a floor without a fixed staircase. During installation, the technician shows you how to operate the units.",
     },
     afhalen: {
       kop: "Collecting it yourself from Walhain",
@@ -1305,7 +1305,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery in Grez-Doiceau by appointment",
-      alinea: "From Aartselaar we drive **about an hour** to Grez-Doiceau, via the E40 or the E411. You choose a delivery date when you book, and we then agree the time with you. The technician installs the units, runs the drain to a floor drain or sink and measures the moisture in floor and walls. Delivery, installation and collection are included in your drying package.",
+      alinea: "From Aartselaar we drive **about an hour** to Grez-Doiceau, via the E40 or the E411. You choose a delivery date when you book, and we then agree the time with you. The technician installs the units, runs the drain to a floor drain or sink and measures the moisture in floor and walls. Transport fees depend on your site postcode.",
     },
     afhalen: {
       kop: "Collecting it yourself in Aartselaar",
@@ -1635,7 +1635,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery in Ramillies by appointment",
-      alinea: "We drive **about an hour and a quarter** from Aartselaar to Ramillies. When you book, you choose the delivery day, and we agree the time with you by phone. The technician sets up the heater and the dehumidifiers, checks the connection and measures the moisture. Delivery, installation and collection are included in your drying package.",
+      alinea: "We drive **about an hour and a quarter** from Aartselaar to Ramillies. When you book, you choose the delivery day, and we agree the time with you by phone. The technician sets up the heater and the dehumidifiers, checks the connection and measures the moisture. Transport fees depend on your site postcode.",
     },
     afhalen: {
       kop: "Collecting it yourself in Aartselaar",
@@ -1701,7 +1701,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     ],
     levering: {
       kop: "Delivery in Jodoigne by appointment",
-      alinea: "We drive **about an hour** to Jodoigne. When you book, you give the delivery date you want; we then agree the time, taking your opening hours into account too. The technician installs the units, sorts out the drain and measures the moisture in floor and walls. Delivery and collection are also included in the price of your drying package.",
+      alinea: "We drive **about an hour** to Jodoigne. When you book, you give the delivery date you want; we then agree the time, taking your opening hours into account too. The technician installs the units, sorts out the drain and measures the moisture in floor and walls. Transport fees depend on your site postcode.",
     },
     afhalen: {
       kop: "Collecting it yourself in Aartselaar",

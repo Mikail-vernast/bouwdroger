@@ -12,21 +12,11 @@ import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 
 const DIST = "dist";
+const STEDEN = new Set(
+  JSON.parse(readFileSync(new URL("../src/data/steden.json", import.meta.url), "utf8"))
+    .map((slug) => `/bouwdroger-huren-${slug}`),
+);
 const SITE_URL = (process.env.VITE_SITE_URL || "https://vernast-bouwdrogers.be").replace(/\/$/, "");
-
-/** Hoe vaak een sectie verandert, en hoe zwaar ze weegt binnen de site. */
-const PRIORITY = [
-  { test: (p) => p === "/", priority: "1.0", changefreq: "weekly" },
-  {
-    test: (p) => ["/nieuwbouw-drogen", "/waterschade", "/renovatie", "/prijzen", "/machines"].includes(p),
-    priority: "0.9",
-    changefreq: "monthly",
-  },
-  { test: (p) => p.startsWith("/bouwdroger-huren-"), priority: "0.9", changefreq: "monthly" },
-  { test: (p) => p.startsWith("/verhuur/"), priority: "0.8", changefreq: "monthly" },
-  { test: (p) => p.startsWith("/product/"), priority: "0.7", changefreq: "monthly" },
-  { test: (p) => p.startsWith("/levering/pakket/"), priority: "0.6", changefreq: "monthly" },
-];
 
 function htmlFiles(dir) {
   return readdirSync(dir).flatMap((name) => {
@@ -46,7 +36,18 @@ function toRoute(file) {
 
 function isIndexable(file) {
   const html = readFileSync(file, "utf8");
-  return !/<meta[^>]+name="robots"[^>]+content="[^"]*noindex/i.test(html);
+  const head = html.split("</head>", 1)[0];
+  const attr = (tag, key) => tag.match(new RegExp(`\\s${key}=["']([^"']*)["']`, "i"))?.[1];
+  for (const [tag] of head.matchAll(/<meta\b[^>]*>/gi)) {
+    if (/^(robots|googlebot)$/i.test(attr(tag, "name")) && /\b(noindex|none)\b/i.test(attr(tag, "content"))) return false;
+  }
+  if (toRoute(file).includes("*") || toRoute(file) === "/404") return false;
+  const canonical = [...head.matchAll(/<link\b[^>]*>/gi)]
+    .map(([tag]) => tag).filter((tag) => attr(tag, "rel")?.toLowerCase() === "canonical");
+  if (canonical.length !== 1 || attr(canonical[0], "href") !== SITE_URL + toRoute(file)) {
+    throw new Error(`[seo] ${file} mist een unieke, eigen canonical. Controleer de route vóór publicatie.`);
+  }
+  return true;
 }
 
 /**
@@ -113,8 +114,8 @@ const ALTERNATES = new Map(htmlPages.map((file) => [toRoute(file), alternates(fi
  * De Nederlandse route achter een vertaalde pagina: de `nl-BE`-alternate.
  *
  * Een Franse pagina komt uit hetzelfde sjabloon en dezelfde data als de
- * Nederlandse — op het Franse copybestand na — dus haar lastmod, prioriteit en
- * changefreq volgen de Nederlandse. Zonder deze stap kwamen alle Franse routes
+ * Nederlandse — op het Franse copybestand na — dus we gebruiken het Nederlandse pad
+ * voor de sitemapindeling en om de bronbestanden te bepalen. Zonder deze stap kwamen alle Franse routes
  * in `unmappedRoutes` en pingde IndexNow ze bij elke deploy.
  */
 function nlRoute(route) {
@@ -123,8 +124,8 @@ function nlRoute(route) {
   return (nl && padVan(nl.href)) || route;
 }
 
-const routes = htmlPages
-  .filter(isIndexable)
+const indexeerbarePaginas = htmlPages.filter(isIndexable);
+const routes = indexeerbarePaginas
   .map(toRoute)
   // De catch-all van de router levert een 404-pagina op; die hoort er niet in.
   .filter((route) => !route.includes("*") && route !== "/404")
@@ -146,39 +147,55 @@ const today = new Date().toISOString().slice(0, 10);
  */
 const ROUTE_SOURCES = {
   "/waterschade-luchtkussen-techniek": "src/pages/LuchtkussenDrogenPage.tsx",
-  "/": "src/pages/Index.tsx",
-  "/afhalen": "src/pages/AfhalenPage.tsx",
+  "/": ["src/data/steden.json", "src/pages/Index.tsx", "src/components/home-v3", "src/data/tarieflijst.ts", "src/data/afhalen.ts", "src/data/tarieven.ts", "src/data/levering.ts"],
+  "/afhalen": ["src/pages/AfhalenPage.tsx", "src/pages/AfhalenPage.copy.tsx"],
   "/contact": "src/pages/ContactPage.tsx",
   "/drooggarantie": "src/pages/DrooggarantiePage.tsx",
   "/hoe-drogen-werkt": "src/pages/HoeDrogenWerktPage.tsx",
   "/klantservice": "src/pages/KlantservicePage.tsx",
   "/levering": "src/pages/LeveringPage.tsx",
-  "/machines": "src/pages/MachinesPage.tsx",
-  "/nieuwbouw-drogen": "src/pages/NieuwbouwPage.tsx",
+  "/machines": [
+    "src/pages/MachinesPage.tsx", "src/pages/MachinesPage.copy.tsx",
+    "src/data/tarieflijst.ts", "src/data/afhalen.ts", "src/data/verhuur.ts", "src/data/tarieven.ts",
+  ],
+  "/nieuwbouw-drogen": [
+    "src/pages/NieuwbouwPage.tsx", "src/pages/NieuwbouwPage.copy.tsx",
+    "src/lib/droogtijden.ts", "src/data/tarieven.ts",
+  ],
   "/over-ons": "src/pages/OverOnsPage.tsx",
-  "/prijzen": "src/pages/PrijzenPage.tsx",
+  "/prijzen": [
+    "src/pages/PrijzenPage.tsx", "src/pages/PrijzenPage.copy.tsx",
+    "src/data/tarieflijst.ts", "src/data/afhalen.ts", "src/data/tarieven.ts", "src/data/levering.ts",
+  ],
   "/realisaties": "src/pages/RealisatiesPage.tsx",
   "/renovatie": "src/pages/RenovatiePage.tsx",
   "/ozonbehandeling": "src/pages/OzonbehandelingPage.tsx",
   "/ontschimmeling": "src/pages/OntschimmelingPage.tsx",
   "/waterschade": "src/pages/WaterschadePage.tsx",
   "/waarom-bouwdroging": "src/pages/WaaromBouwdrogingPage.tsx",
-  "/verhuur/machines": "src/pages/verhuur/VerhuurAfhalenPage.tsx",
+  "/verhuur/machines": ["src/pages/verhuur/VerhuurAfhalenPage.tsx", "src/data/afhalen.ts"],
   "/verhuur/pakket": "src/pages/verhuur/VerhuurPakketPage.tsx",
   "/verhuur/simulator": "src/pages/verhuur/VerhuurSimulatorPage.tsx",
-  "/verhuur/waterschade-simulator": "src/pages/verhuur/VerhuurSimulatorPage.tsx",
-  "/luchtontvochtiger-huren": "src/pages/LuchtontvochtigerHurenPage.tsx",
+  "/verhuur/waterschade-simulator": ["src/pages/verhuur/VerhuurSimulatorPage.tsx", "src/components/simulator/WaterschadeAanvraag.copy.ts"],
+  "/luchtontvochtiger-huren": [
+    "src/pages/LuchtontvochtigerHurenPage.tsx", "src/pages/LuchtontvochtigerHurenPage.copy.tsx",
+    "src/data/tarieflijst.ts", "src/data/afhalen.ts", "src/data/verhuur.ts", "src/data/tarieven.ts",
+  ],
   "/chape-drogen": "src/pages/ChapeDrogenPage.tsx",
   "/pleisterwerk-drogen": "src/pages/PleisterwerkDrogenPage.tsx",
   "/gids": "src/pages/gids/GidsIndexPage.tsx",
   "/gids/hoe-lang-moet-pleisterwerk-drogen": "src/pages/gids/PleisterwerkDroogtijdPage.tsx",
   "/gids/hoe-lang-moet-chape-drogen": "src/pages/gids/ChapeDroogtijdPage.tsx",
   "/gids/condensdroger-of-adsorptiedroger": "src/pages/gids/CondensAdsorptiePage.tsx",
-  "/gids/stroomverbruik-bouwdroger": "src/pages/gids/StroomverbruikPage.tsx",
+  "/gids/natuurlijk-drogen-of-bouwdroger": "src/pages/gids/NatuurlijkDrogenPage.tsx",
+  "/gids/stroomverbruik-bouwdroger": [
+    "src/pages/gids/StroomverbruikPage.tsx", "src/pages/gids/StroomverbruikPage.copy.tsx",
+    "src/components/gids/Stroomkosten.tsx",
+  ],
 };
 
 /** Toestelpagina's komen alle vijf uit hetzelfde sjabloon en dezelfde data. */
-const TOESTEL_SOURCES = ["src/pages/verhuur/VerhuurToestelPage.tsx", "src/data/verhuur.ts"];
+const TOESTEL_SOURCES = ["src/pages/verhuur/VerhuurToestelPage.tsx", "src/data/verhuur.ts", "src/data/afhalen.ts"];
 /**
  * Toebehoren-fiches. Hun teksten en cijfers staan in `data/toebehoren.ts`, dus
  * een wijziging daar hoort de lastmod te verzetten — net als bij de toestellen.
@@ -189,8 +206,11 @@ const TOEBEHOREN_SOURCES = [
 ];
 /** Realisatiepagina's ook: één sjabloon, één datalijst. */
 const REALISATIE_SOURCES = ["src/pages/RealisatieDetailPage.tsx", "src/data/realisaties.ts"];
-/** De vijf regiopagina's: één sjabloon, de teksten in één databestand. */
-const REGIO_SOURCES = ["src/pages/RegioPage.tsx", "src/data/regios.ts"];
+const PLAATS_SOURCES = [
+  "src/pages/plaats/plaats.copy.tsx", "src/pages/plaats/Transportkosten.tsx",
+  "src/data/levering.ts", "src/data/leverzones.ts", "src/data/steden.json",
+];
+const REGIO_SOURCES = [...PLAATS_SOURCES, "src/pages/plaats/RegioSjabloon.tsx", "src/pages/RegioPage.tsx"];
 /**
  * De gemeentepagina's, apart van de provincies.
  *
@@ -200,7 +220,7 @@ const REGIO_SOURCES = ["src/pages/RegioPage.tsx", "src/data/regios.ts"];
  * wijziging aan `gemeenten.ts` juist onzichtbaar bleef. Dat is precies de fout
  * waartegen `unmappedRoutes` hieronder bestaat.
  */
-const GEMEENTE_SOURCES = ["src/pages/GemeentePage.tsx", "src/data/gemeenten.ts"];
+const GEMEENTE_SOURCES = [...PLAATS_SOURCES, "src/pages/plaats/GemeenteSjabloon.tsx", "src/pages/GemeentePage.tsx"];
 /**
  * De zichtbare sitemap verandert mee met de navigatie waaruit hij opgebouwd
  * wordt, niet alleen met zijn eigen sjabloon. Zou hier enkel de pagina staan,
@@ -213,7 +233,8 @@ const REGIO_SLUGS = [
   "oost-vlaanderen",
   "vlaams-brabant",
   "west-vlaanderen",
-  "limburg",
+  "limburg", "brussel", "waals-brabant", "henegouwen", "namen", "luxemburg", "luik",
+  "noord-brabant", "zeeland", "nederlands-limburg",
 ].map((slug) => `/bouwdroger-huren-${slug}`);
 
 /**
@@ -224,7 +245,15 @@ const REGIO_SLUGS = [
  */
 const unmappedRoutes = new Set();
 
+// Dezelfde bronnen komen duizenden keren terug in de sitemap en JSON-LD.
+const datums = new Map();
 function lastCommitDate(paths) {
+  const key = paths.join("\n");
+  if (!datums.has(key)) datums.set(key, gitDatum(paths));
+  return datums.get(key);
+}
+
+function gitDatum(paths) {
   try {
     const out = execFileSync("git", ["log", "-1", "--format=%cs", "--", ...paths], {
       encoding: "utf8",
@@ -241,10 +270,22 @@ function lastmodFor(vertaaldeRoute) {
   if (/^\/verhuur\/(bouwdroger|ventilator|kachel)\//.test(route)) return lastCommitDate(TOESTEL_SOURCES);
   if (route.startsWith("/verhuur/toebehoren/")) return lastCommitDate(TOEBEHOREN_SOURCES);
   if (route.startsWith("/realisaties/")) return lastCommitDate(REALISATIE_SOURCES);
-  if (REGIO_SLUGS.includes(route)) return lastCommitDate(REGIO_SOURCES);
-  if (route.startsWith("/bouwdroger-huren-")) return lastCommitDate(GEMEENTE_SOURCES);
+  const taal = vertaaldeRoute.match(/^\/(fr|en)\//)?.[1];
+  if (REGIO_SLUGS.includes(route)) {
+    const data = taal ? `src/data/regios-${taal}/${route.slice("/bouwdroger-huren-".length)}.ts` : "src/data/regios.ts";
+    return lastCommitDate([...REGIO_SOURCES, data]);
+  }
+  if (route.startsWith("/bouwdroger-huren-")) {
+    const bron = taal ? `src/data/gemeenten-${taal}` : "src/data/gemeenten.ts";
+    const voorbeeld = taal ? [] : ["src/pages/plaats/Huurvoorbeeld.tsx", "src/data/afhalen.ts", "src/lib/afhalen.ts"];
+    const advies = STEDEN.has(vertaaldeRoute) ? ["src/pages/plaats/stadsadvies.ts"] : [];
+    return lastCommitDate([...GEMEENTE_SOURCES, bron, ...voorbeeld, ...advies]);
+  }
+  if (route.startsWith("/levering/pakket/")) {
+    return lastCommitDate(["src/pages/PackageDetailPage.tsx", "src/data/packages.ts", "src/data/tarieven.ts"]);
+  }
   const source = ROUTE_SOURCES[route];
-  if (source) return lastCommitDate([source]);
+  if (source) return lastCommitDate(Array.isArray(source) ? source : [source]);
   unmappedRoutes.add(route);
   return today;
 }
@@ -266,53 +307,35 @@ const alternateRegels = (route) =>
     })
     .map((a) => `    <xhtml:link rel="alternate" hreflang="${escapeXml(a.hreflang)}" href="${escapeXml(a.href)}"/>`);
 
-const urlBlok = (route) => {
-    const rule = PRIORITY.find((r) => r.test(nlRoute(route)));
-    return [
-      "  <url>",
-      `    <loc>${SITE_URL}${route === "/" ? "/" : route}</loc>`,
-      ...alternateRegels(route),
-      `    <lastmod>${lastmodFor(route)}</lastmod>`,
-      `    <changefreq>${rule?.changefreq ?? "yearly"}</changefreq>`,
-      `    <priority>${rule?.priority ?? "0.5"}</priority>`,
-      "  </url>",
-    ].join("\n");
-};
+const urlBlok = (route) => [
+  "  <url>",
+  `    <loc>${escapeXml(SITE_URL + route)}</loc>`,
+  ...alternateRegels(route),
+  `    <lastmod>${lastmodFor(route)}</lastmod>`,
+  "  </url>",
+].join("\n");
 
-/*
-  Eén sitemap of een index met deelsitemaps maakt voor de vindbaarheid niets
-  uit -- Google behandelt 2050 URL's in één bestand precies zoals vijf keer
-  410. Het verschil zit in Search Console: daar is de indexering **per
-  sitemap** af te lezen. Met één hoop van 2050 is niet te zien of de gidsen
-  opgenomen zijn terwijl de gemeentepagina's blijven liggen, en precies dat
-  onderscheid bepaalt of er gesnoeid of doorgebouwd moet worden.
+// Search Console kan de indexering per onderdeel tonen. Gebruik één indeling
+// voor alle talen, ook als het vertaalde pad een andere vorm heeft.
+const VERHUUR = new Set([
+  "/", "/prijzen", "/machines", "/verhuur/machines", "/verhuur/pakket",
+  "/verhuur/simulator", "/levering", "/afhalen", "/drooggarantie", "/luchtontvochtiger-huren",
+]);
 
-  De opdeling volgt daarom de vraag die we willen beantwoorden, niet de
-  mappenstructuur: per taal apart (de Engelse set is de twijfelgevallen), en
-  de inhoudspagina's los van de locatielaag.
-*/
-const DEELSITEMAPS = [
-  ["gemeenten-nl", (r) => /^\/bouwdroger-huren-/.test(r)],
-  ["gemeenten-fr", (r) => /^\/fr\/location-deshumidificateur-/.test(r)],
-  ["gemeenten-en", (r) => /^\/en\/dehumidifier-hire-/.test(r)],
-  ["gidsen", (r) => /^\/(gids|fr\/guide|en\/guide)\//.test(r)],
-  ["realisaties", (r) => /^\/(realisaties|fr\/realisations|en\/projects)\//.test(r)],
-  /*
-    De toestelpagina's staan per soort in het pad (`TOESTEL_SOORT`):
-    /verhuur/bouwdroger/50-liter, /verhuur/kachel/30-kw, en de vertaalde
-    varianten daarvan. Niet onder /verhuur/toestel/ -- dat was de vorm van
-    vóór 12-2026 en die leeft alleen nog in de redirects.
-  */
-  [
-    "toestellen",
-    (r) =>
-      /^\/verhuur\/(bouwdroger|ventilator|kachel)\//.test(r) ||
-      /^\/fr\/location\/(deshumidificateur|ventilateur|chauffage)\//.test(r) ||
-      /^\/en\/rental\/(dehumidifier|fan|heater)\//.test(r),
-  ],
-  /* Alles wat hierboven niet gevangen is: de inhoudspagina's en de funnel. */
-  ["paginas", () => true],
-];
+function sitemapVoor(route) {
+  const nl = nlRoute(route);
+  if (STEDEN.has(route)) return "steden";
+  if (VERHUUR.has(nl)) return "verhuur";
+  if (REGIO_SLUGS.includes(nl)) return "regios";
+  if (nl.startsWith("/bouwdroger-huren-")) {
+    const taal = route.match(/^\/(fr|en)\//)?.[1] ?? "nl";
+    return `gemeenten-${taal}`;
+  }
+  if (/^\/gids(\/|$)/.test(nl)) return "gidsen";
+  if (/^\/realisaties(\/|$)/.test(nl)) return "realisaties";
+  if (/^\/verhuur\/(bouwdroger|ventilator|kachel|toebehoren)\//.test(nl)) return "toestellen";
+  return "paginas";
+}
 
 const xmlVan = (lijst) =>
   [
@@ -323,10 +346,10 @@ const xmlVan = (lijst) =>
     "",
   ].join("\n");
 
-/* Per route één deelsitemap: de eerste regel die past, wint. */
-const perDeel = new Map(DEELSITEMAPS.map(([naam]) => [naam, []]));
+const perDeel = new Map();
 for (const route of routes) {
-  const [naam] = DEELSITEMAPS.find(([, test]) => test(route)) ?? ["paginas"];
+  const naam = sitemapVoor(route);
+  if (!perDeel.has(naam)) perDeel.set(naam, []);
   perDeel.get(naam).push(urlBlok(route));
 }
 
@@ -349,7 +372,6 @@ const index = [
     [
       "  <sitemap>",
       `    <loc>${SITE_URL}/sitemap-${naam}.xml</loc>`,
-      `    <lastmod>${today}</lastmod>`,
       "  </sitemap>",
     ].join("\n"),
   ),
@@ -398,8 +420,10 @@ function injectDateModified(file, route) {
     inLanguage: lang,
     dateModified: lastmodFor(route),
   };
-  const tag = `<script type="application/ld+json">${JSON.stringify(node)}</script>`;
-  writeFileSync(file, html.replace("</head>", `${tag}</head>`));
+  // Ook bij opnieuw draaien op dezelfde build maar één datum per pagina.
+  const tag = `<script data-seo-date type="application/ld+json">${JSON.stringify(node)}</script>`;
+  const schoon = html.replace(/<script data-seo-date type="application\/ld\+json">[^<]*<\/script>/g, "");
+  writeFileSync(file, schoon.replace("</head>", `${tag}</head>`));
   return true;
 }
 
@@ -408,7 +432,7 @@ function injectDateModified(file, route) {
   geven zegt niets — die pagina hoort sowieso nergens in een antwoord.
 */
 let dated = 0;
-for (const file of htmlPages.filter(isIndexable)) {
+for (const file of indexeerbarePaginas) {
   const route = toRoute(file);
   if (route.includes("*") || route === "/404") continue;
   // Tel wat er écht geschreven is, niet wat we geprobeerd hebben: de vorige
@@ -570,6 +594,7 @@ const KEY_PAGES = [
   "/gids/stroomverbruik-bouwdroger",
   "/bouwdroger-huren-antwerpen",
   "/bouwdroger-huren-oost-vlaanderen",
+  ...STEDEN,
   "/bouwdroger-huren-vlaams-brabant",
   "/bouwdroger-huren-west-vlaanderen",
   "/bouwdroger-huren-limburg",
@@ -581,8 +606,8 @@ const KEY_PAGES = [
 const llms = `# Vernast Bouwdrogers
 
 > Belgisch familiebedrijf uit Aartselaar dat professionele bouwdrogers,
-> ventilatoren en bouwkachels verhuurt in heel Vlaanderen, inclusief levering,
-> installatie en vochtmeting.
+> ventilatoren en bouwkachels verhuurt. U kunt losse toestellen huren of een
+> droogpakket met plaatsing en vochtmetingen laten berekenen.
 
 ## Kerngegevens
 
@@ -591,18 +616,15 @@ const llms = `# Vernast Bouwdrogers
 - Telefoon: +32 3 689 90 65
 - E-mail: info@vernast-bouwdrogers.be
 - Openingsuren: maandag t/m vrijdag, 08:00–17:00
-- Servicegebied: Antwerpen, Vlaams-Brabant, Oost-Vlaanderen, West-Vlaanderen, Limburg
-- Levering: binnen 24 uur, installatie inbegrepen
-- Afhalen: mogelijk in Aartselaar, € 25 korting
-- Voorwaarden: één dagprijs, geen waarborg, dagelijks opzegbaar
-- Btw: alle prijzen exclusief btw; 21 % van toepassing op verhuur
+- [Levering en ophaling](${SITE_URL}/levering) op afspraak. De transportkosten hangen af van de postcode en van de keuze tussen losse toestellen en een droogpakket.
+- [Zelf afhalen in Aartselaar](${SITE_URL}/afhalen) op afspraak, zonder transportkosten.
 
 ## Huurprijzen per toestel
 
 ${priceLines().join("\n")}
 
-De weekprijs is de dagprijs maal het aantal dagen; er is geen toeslag voor een
-korte huurperiode. Levering en ophaling zijn gratis vanaf vier weken huur.
+Het huurtarief hangt af van de huurperiode. Bekijk de
+[huurprijzen en voorwaarden](${SITE_URL}/prijzen) voor uw gewenste duur.
 
 ## Belangrijkste pagina's
 

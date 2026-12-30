@@ -31,13 +31,13 @@ const COPY = {
     points: [
       {
         id: "calculator",
-        title: "Slimme droogcalculator",
+        title: "Droogsimulator",
         body: "Berekent op basis van volume, situatie en toepassing welke droogoplossing nodig is. Zo vermijdt u onder- én overcapaciteit.",
       },
       {
         id: "prijs",
-        title: "All-in prijs zonder verrassingen",
-        body: "Levering, ophaling, installatie op gelijkvloers en standaard toebehoren zoals verlengkabels zijn inbegrepen.",
+        title: "Prijs per postcode",
+        body: "Vul uw postcode in om vóór het boeken te zien wat levering en ophaling van uw droogpakket kosten.",
       },
       {
         id: "gamma",
@@ -51,8 +51,8 @@ const COPY = {
       },
       {
         id: "verlengen",
-        title: "Flexibel verlengen",
-        body: "Niet op tijd droog? Met een beperkte verlengoptie loopt uw planning niet vast en houdt u uw project onder controle.",
+        title: "100% drooggarantie op pakketten*",
+        body: "Wij controleren het vochtgehalte. Is de afgesproken waarde nog niet bereikt, dan huurt u onder de garantievoorwaarden kosteloos verder.",
       },
     ],
     kick: "Waarom Vernast anders is",
@@ -69,13 +69,13 @@ const COPY = {
     points: [
       {
         id: "calculator",
-        title: "Calculateur de séchage intelligent",
+        title: "Simulateur de séchage",
         body: "Détermine, sur la base du volume, de la situation et de l'application, quelle solution de séchage est nécessaire. Vous évitez ainsi la sous-capacité comme la surcapacité.",
       },
       {
         id: "prijs",
-        title: "Un prix tout compris sans surprises",
-        body: "La livraison, l'enlèvement, l'installation au rez-de-chaussée et les accessoires standard comme les rallonges sont inclus.",
+        title: "Prix selon le code postal",
+        body: "Indiquez votre code postal pour connaître les frais de livraison et d’enlèvement du pack avant la réservation.",
       },
       {
         id: "gamma",
@@ -89,8 +89,8 @@ const COPY = {
       },
       {
         id: "verlengen",
-        title: "Prolongation flexible",
-        body: "Pas sec à temps ? Grâce à une option de prolongation limitée, votre planning ne se bloque pas et vous gardez votre projet sous contrôle.",
+        title: "Garantie de séchage des packs*",
+        body: "Nous mesurons l’humidité. Si la valeur cible n’est pas atteinte, vous prolongez la location sans frais selon les conditions de garantie.",
       },
     ],
     kick: "Pourquoi Vernast est différent",
@@ -108,13 +108,13 @@ const COPY = {
     points: [
       {
         id: "calculator",
-        title: "Smart drying calculator",
+        title: "Drying simulator",
         body: "Works out which drying solution is needed based on volume, situation and application. That way you avoid both under- and overcapacity.",
       },
       {
         id: "prijs",
-        title: "All-in price without surprises",
-        body: "Delivery, collection, ground-floor installation and standard accessories such as extension leads are included.",
+        title: "Price by postcode",
+        body: "Enter your postcode before you book to see the cost of delivering and collecting your drying package.",
       },
       {
         id: "gamma",
@@ -128,8 +128,8 @@ const COPY = {
       },
       {
         id: "verlengen",
-        title: "Flexible extension",
-        body: "Not dry in time? With a limited extension option your schedule does not grind to a halt and you keep your project under control.",
+        title: "Drying guarantee for packages*",
+        body: "We measure the moisture level. If it is still above the target, you can continue hiring free of charge under the guarantee terms.",
       },
     ],
     kick: "Why Vernast is different",

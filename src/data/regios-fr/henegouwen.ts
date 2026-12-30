@@ -10,7 +10,7 @@ export const REGIO: RegioFr = {
   h1: "Location de déshumidificateur de chantier dans le Hainaut",
   kicker: "Hainaut · 69 communes · d'Enghien à Chimay",
   intro: [
-    "Vous cherchez un déshumidificateur de chantier à louer dans le Hainaut pour une rénovation, une nouvelle chape ou une cave après des dégâts des eaux ? Vernast livre et installe les appareils sur votre chantier, d'Enghien à Charleroi et de Mouscron à Chimay. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Le Hainaut est toutefois la province la plus étendue que nous desservons, et nous préférons le dire d'emblée : **Enghien et Braine-le-Comte sont à environ trois quarts d'heure de notre entrepôt**, Mons et Charleroi à une heure ou une heure et quart, et la Botte du Hainaut autour de Chimay est notre trajet le plus long.",
+    "Vous cherchez un déshumidificateur de chantier à louer dans le Hainaut pour une rénovation, une nouvelle chape ou une cave après des dégâts des eaux ? Vernast livre et installe les appareils sur votre chantier, d'Enghien à Charleroi et de Mouscron à Chimay. **Les frais de transport dépendent du code postal du chantier.** Le Hainaut est toutefois la province la plus étendue que nous desservons, et nous préférons le dire d'emblée : **Enghien et Braine-le-Comte sont à environ trois quarts d'heure de notre entrepôt**, Mons et Charleroi à une heure ou une heure et quart, et la Botte du Hainaut autour de Chimay est notre trajet le plus long.",
   ],
   bouw: {
     kop: "Pourquoi loue-t-on un déshumidificateur dans le Hainaut ?",
@@ -50,10 +50,10 @@ export const REGIO: RegioFr = {
     kop: "Livrer dans le Hainaut : une province, trois distances",
     alineas: [
       "Depuis Aartselaar, nous prenons le ring de Bruxelles vers le sud, puis l'itinéraire se divise. **Le nord de la province, avec Enghien, Silly et Braine-le-Comte, nous l'atteignons en environ trois quarts d'heure.** Mons et La Louvière par l'E19, Charleroi par l'A54 via Nivelles : cela représente une heure à une heure et quart ; Tournai et Mouscron, nous les rejoignons par l'E17 à peu près dans le même temps. Pour Thuin, Beaumont et la Botte du Hainaut, nous comptons environ deux heures, et nous planifions alors le trajet avec vous.",
-      `Sur le chantier, le technicien mesure l'humidité des murs et du sol, place les appareils au bon endroit et raccorde l'évacuation à un siphon de sol, un évier ou vers l'extérieur. **La montée à l'étage par l'escalier est comprise** ; s'il n'y a pas encore d'escalier, un supplément de ${LADDER_FR} par étage s'applique pour l'accès par échelle. Nous ne facturons rien pour la distance : un chantier à Chimay coûte le même pack qu'un chantier à Enghien.`,
+      `Sur le chantier, le technicien mesure l'humidité des murs et du sol, place les appareils au bon endroit et raccorde l'évacuation à un siphon de sol, un évier ou vers l'extérieur. **La montée à l'étage par l'escalier est comprise** ; s'il n'y a pas encore d'escalier, un supplément de ${LADDER_FR} par étage s'applique pour l'accès par échelle. Les frais de transport dépendent du code postal du chantier.`,
     ],
     feiten: [
-      { label: "Livraison et installation", waarde: "Comprises dans le pack de séchage, sans frais kilométriques" },
+      { label: "Livraison et installation", waarde: "Transport selon le code postal" },
       { label: "Délai de livraison", waarde: "Sur rendez-vous, nous fixons ensemble le jour de livraison" },
       { label: "Temps de trajet depuis notre entrepôt", waarde: "45 minutes (Enghien) à environ deux heures (Chimay)" },
       { label: "Étage par échelle", waarde: `${LADDER_FR} par étage, à signaler au préalable` },
@@ -63,19 +63,19 @@ export const REGIO: RegioFr = {
   afhalen: {
     kop: "Venir chercher depuis le Hainaut : rarement intéressant",
     alineas: [
-      "Notre point d'enlèvement se trouve à Aartselaar, le long de l'A12 au sud d'Anvers. Depuis Enghien, cela représente trois quarts d'heure de route, depuis Charleroi ou Tournai plus d'une heure, et cela deux fois : à l'enlèvement et au retour. **Comme la livraison est déjà comprise dans le pack, vous n'y gagnez rien pour un séchage complet.** Si vous souhaitez tout de même venir chercher un seul déshumidificateur ou ventilateur pour une longue période, réservez un moment d'enlèvement fixe un jour ouvrable entre 07:30 et 17:00.",
+      "Notre point d'enlèvement se trouve à Aartselaar, le long de l'A12 au sud d'Anvers. Depuis Enghien, cela représente trois quarts d'heure de route, depuis Charleroi ou Tournai plus d'une heure, et cela deux fois : à l'enlèvement et au retour. **Les frais de transport dépendent du code postal du chantier.** Si vous souhaitez tout de même venir chercher un seul déshumidificateur ou ventilateur pour une longue période, réservez un moment d'enlèvement fixe un jour ouvrable entre 07:30 et 17:00.",
     ],
     feiten: [
       { label: "Trajet jusqu'à notre point d'enlèvement", waarde: "Trois quarts d'heure (Enghien) à plus d'une heure (Charleroi, Tournai)" },
       { label: "Caution", waarde: "Aucune" },
       { label: "Transport", waarde: "Debout ; transporté couché, le laisser reposer 24 heures" },
-      { label: "Vous préférez la livraison ?", waarde: "Le trajet est déjà compris dans chaque prix de pack" },
+      { label: "Vous préférez la livraison ?", waarde: "Transport selon le code postal" },
     ],
   },
   faq: [
     {
       q: "Livrez-vous aussi dans le sud du Hainaut, autour de Chimay ?",
-      a: "Oui, également dans la Botte du Hainaut : Chimay, Momignies, Sivry-Rance et Froidchapelle. C'est toutefois notre trajet le plus long, environ deux heures depuis Aartselaar, c'est pourquoi nous convenons de l'heure avec vous plutôt que de vous donner un moment au hasard. Le prix ne change pas : la livraison, l'installation et la reprise sont comprises dans le pack de séchage.",
+      a: "Oui, également dans la Botte du Hainaut : Chimay, Momignies, Sivry-Rance et Froidchapelle. C'est toutefois notre trajet le plus long, environ deux heures depuis Aartselaar, c'est pourquoi nous convenons de l'heure avec vous plutôt que de vous donner un moment au hasard. Les frais de transport dépendent du code postal du chantier.",
     },
     {
       q: "Je cherche Bergen, Doornik ou Moeskroen. Est-ce la même page ?",

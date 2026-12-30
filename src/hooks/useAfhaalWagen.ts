@@ -2,6 +2,7 @@ import { useCallback, useSyncExternalStore } from "react";
 import { PICKUP_BY_KEY } from "@/data/afhalen";
 import { WAGEN_EVENT, WAGEN_KEY } from "@/hooks/useWagenAantal";
 import { normalizeDays, normalizeExtras, normalizeSlot, parseSelection, serializeSelection, type PickupExtras } from "@/lib/afhalen";
+import { EVENTS, push as pushDataLaag } from "@/lib/gtm";
 
 /**
  * De winkelwagen van de afhaalwebshop.
@@ -141,7 +142,17 @@ export function useAfhaalWagen() {
   const zetAantal = useCallback((key: string, aantal: number) => {
     const max = PICKUP_BY_KEY[key]?.max ?? 0;
     const huidig = lees();
-    schrijf({ ...huidig, qty: { ...huidig.qty, [key]: Math.max(0, Math.min(max, Math.floor(aantal))) } });
+    const nieuw = Math.max(0, Math.min(max, Math.floor(aantal)));
+    schrijf({ ...huidig, qty: { ...huidig.qty, [key]: nieuw } });
+    /*
+      Alleen een toestel erbíj is een signaal voor Google Ads; een toestel
+      wegnemen of het aantal terugzetten is er geen. Zonder die vergelijking
+      telde elke klik op de min-knop ook als "winkelwagen gevuld" en was het
+      event waardeloos om op te bieden.
+    */
+    if (nieuw > (huidig.qty[key] ?? 0)) {
+      pushDataLaag(EVENTS.winkelwagen, { toestel: key, aantal: nieuw, dagen: huidig.days });
+    }
   }, []);
 
   const stap = useCallback(

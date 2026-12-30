@@ -255,19 +255,19 @@ const ContactPage = () => {
           </div>
           <div className="rt-grid">
             <div className="rt">
-              <div className="im"><span className="n">1</span><img src="/vernast/route-1.webp" alt={t.alt1} loading="lazy" decoding="async" /></div>
+              <div className="im"><span className="n">1</span><img src="/vernast/route-1.webp" width={1440} height={871} alt={t.alt1} loading="lazy" decoding="async" /></div>
               <p>{t.route[0]}</p>
             </div>
             <div className="rt">
-              <div className="im"><span className="n">2</span><img src="/vernast/route-2.webp" alt={t.alt2} loading="lazy" decoding="async" /></div>
+              <div className="im"><span className="n">2</span><img src="/vernast/route-2.webp" width={1440} height={640} alt={t.alt2} loading="lazy" decoding="async" /></div>
               <p>{t.route[1]}</p>
             </div>
             <div className="rt">
-              <div className="im"><span className="n">3</span><img src="/vernast/route-3.webp" alt={t.alt3} loading="lazy" decoding="async" /></div>
+              <div className="im"><span className="n">3</span><img src="/vernast/route-3.webp" width={1440} height={827} alt={t.alt3} loading="lazy" decoding="async" /></div>
               <p>{t.route[2]}</p>
             </div>
             <div className="rt">
-              <div className="im"><span className="n">4</span><img src="/vernast/route-4.webp" alt={t.alt4} loading="lazy" decoding="async" /></div>
+              <div className="im"><span className="n">4</span><img src="/vernast/route-4.webp" width={1440} height={1074} alt={t.alt4} loading="lazy" decoding="async" /></div>
               <p>{t.route[3]}</p>
             </div>
           </div>

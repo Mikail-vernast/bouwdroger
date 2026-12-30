@@ -1891,7 +1891,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     afhalen: {
       kop: "Collecting from Chiny costs you a full day",
       alinea:
-        "To our collection point in Aartselaar and back is **over four hours' drive**, and the same again when you return the units. For a holiday home you are having renovated from a distance, that is rarely feasible. With a drying package, **delivery, installation and collection are included**.",
+        "To our collection point in Aartselaar and back is **over four hours' drive**, and the same again when you return the units. For a holiday home you are having renovated from a distance, that is rarely feasible. With a drying package, **we arrange delivery, installation and collection**.",
     },
     buren: ["florenville", "tintigny", "herbeumont", "neufchateau", "leglise"],
     faq: [
@@ -1947,7 +1947,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     afhalen: {
       kop: "Collecting in Aartselaar: from the Semois to the A12",
       alinea:
-        "Collecting a single unit means **over four hours' driving there and back**, and the same again when you return it. From Florenville that rarely pays off. If you choose a drying package, **delivery, installation and collection are included**.",
+        "Collecting a single unit means **over four hours' driving there and back**, and the same again when you return it. From Florenville that rarely pays off. If you choose a drying package, **we arrange delivery, installation and collection**.",
     },
     buren: ["chiny", "herbeumont", "bouillon", "meix-devant-virton"],
     faq: [
@@ -1965,7 +1965,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "How far is Florenville from your warehouse?",
-        a: "About 220 km, or over two hours' drive outside rush hour. It is one of our longest trips. With a drying package delivery and collection are included, and you choose the delivery date yourself.",
+        a: "About 220 km, or over two hours' drive outside rush hour. It is one of our longest trips. With a drying package we arrange delivery and collection, and you choose the delivery date yourself.",
       },
     ],
     realisaties: [],
@@ -2059,7 +2059,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     afhalen: {
       kop: "Collecting it yourself? A long day from the Gaume",
       alinea:
-        "To Aartselaar and back is **almost six hours' drive**, and the same again when you return the units. For a large dehumidifier you also need a van. With a drying package, **delivery, installation and collection are included**, and the units are in the right place straight away.",
+        "To Aartselaar and back is **almost six hours' drive**, and the same again when you return the units. For a large dehumidifier you also need a van. With a drying package, **we arrange delivery, installation and collection**, and the units are in the right place straight away.",
     },
     buren: ["virton", "florenville", "chiny"],
     faq: [
@@ -2115,7 +2115,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     afhalen: {
       kop: "Collecting from Musson: almost six hours' driving",
       alinea:
-        "There and back to our collection point in Aartselaar costs you **a full working day**, and the same again when you return the units. That rarely outweighs a drying package, in which **delivery, installation and collection are included**.",
+        "There and back to our collection point in Aartselaar costs you **a full working day**, and the same again when you return the units. That rarely outweighs a drying package, in which **we arrange delivery, installation and collection**.",
     },
     buren: ["virton", "saint-leger", "aubange"],
     faq: [
@@ -2171,7 +2171,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     afhalen: {
       kop: "Collecting in Aartselaar: not recommended from Torgny",
       alinea:
-        "Collecting a single unit means **almost six hours' driving** there and back, and you do it twice. A construction dehumidifier also has to travel upright. With a drying package, **delivery, installation and collection are included**.",
+        "Collecting a single unit means **almost six hours' driving** there and back, and you do it twice. A construction dehumidifier also has to travel upright. With a drying package, **we arrange delivery, installation and collection**.",
     },
     buren: ["virton", "meix-devant-virton"],
     faq: [
@@ -2227,7 +2227,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     afhalen: {
       kop: "Collecting in Aartselaar: five hours there and back",
       alinea:
-        "Collecting a single unit from Saint-Léger means **about five hours in the car**, and the same again when you return it. For several units you also need a van. With a drying package, **delivery, installation and collection are included**.",
+        "Collecting a single unit from Saint-Léger means **about five hours in the car**, and the same again when you return it. For several units you also need a van. With a drying package, **we arrange delivery, installation and collection**.",
     },
     buren: ["virton", "musson", "etalle", "aarlen"],
     faq: [
@@ -2283,7 +2283,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     afhalen: {
       kop: "Collecting from Tintigny: allow a whole day",
       alinea:
-        "To Aartselaar and back you are **on the road for over four hours**, and the same again when you return the units. For a site heater or several dehumidifiers you also need a van. With a drying package, **delivery, installation and collection are included**.",
+        "To Aartselaar and back you are **on the road for over four hours**, and the same again when you return the units. For a site heater or several dehumidifiers you also need a van. With a drying package, **we arrange delivery, installation and collection**.",
     },
     buren: ["chiny", "leglise", "habay", "etalle"],
     faq: [
@@ -2301,7 +2301,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
       },
       {
         q: "Isn't Tintigny too far for a dehumidifier hire company based in Aartselaar?",
-        a: "It is far, about 225 km and over two hours' drive, but Tintigny is within our delivery area. With a drying package delivery and collection are included. We agree the time in advance, so the technician does not arrive at a closed door.",
+        a: "It is far, about 225 km and over two hours' drive, but Tintigny is within our delivery area. With a drying package we arrange delivery and collection. We agree the time in advance, so the technician does not arrive at a closed door.",
       },
     ],
     realisaties: [],
@@ -2339,7 +2339,7 @@ export const GEMEENTEN: Record<string, Gemeente> = {
     afhalen: {
       kop: "Collecting in Aartselaar: rarely sensible from Virton",
       alinea:
-        "Collecting a single unit is possible, but from Virton you are **on the road for about five hours**, there and back. When you return it, you make that trip again. A construction dehumidifier also has to be transported upright. With a drying package, **delivery, installation and collection are included**.",
+        "Collecting a single unit is possible, but from Virton you are **on the road for about five hours**, there and back. When you return it, you make that trip again. A construction dehumidifier also has to be transported upright. With a drying package, **we arrange delivery, installation and collection**.",
     },
     buren: ["meix-devant-virton", "rouvroy", "musson", "saint-leger"],
     faq: [

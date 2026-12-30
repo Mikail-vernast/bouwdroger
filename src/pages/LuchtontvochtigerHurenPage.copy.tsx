@@ -52,14 +52,15 @@ const nl = {
   crumb: "Luchtontvochtiger huren",
   home: "Home",
   kick: "Verhuur · luchtontvochtigers",
-  h1: "Luchtontvochtiger huren voor kelder, waterschade en nieuwbouw",
+  h1: "Luchtontvochtiger huren voor uw kelder of na waterschade",
   intro: (c: Cijfers, b: Bedragen): ReactNode => (
     <p>
-      Een vochtige kelder, een lek dat de vloer onder water zette of een nieuwbouw vol natte chape: een
-      professionele luchtontvochtiger haalt het vocht eruit, dag en nacht.
-      {c.litersMin && c.litersMax ? ` Onze condensontvochtigers verwijderen ${c.litersMin} tot ${c.litersMax} liter water per dag` : ""}
-      {c.vanaf !== null ? `, te huur vanaf ${b.prijs(c.vanaf)} per dag ${b.btw}.` : "."} Zelf afhalen of laten
-      leveren en installeren, in heel Vlaanderen.
+      Is het lek hersteld en het water weggepompt? Een luchtontvochtiger helpt de vochtige ruimte
+      verder drogen. Meet de lengte, breedte en hoogte van de kamer om het juiste toestel te kiezen.
+      {c.goedkoopsteWeek !== null
+        ? ` U huurt een luchtontvochtiger vanaf ${b.prijs(c.goedkoopsteWeek)} per week ${b.btw} bij afhaling in Aartselaar.`
+        : ""}
+      {" "}Levering van een los toestel betaalt u apart.
     </p>
   ),
   faq: (c: Cijfers, b: Bedragen): GidsFaq[] => [
@@ -83,7 +84,7 @@ const nl = {
     },
     {
       question: "Kan ik een luchtontvochtiger zelf ophalen?",
-      answer: `Ja. Losse toestellen haalt u af in ons magazijn aan de ${CONTACT.street} in ${CONTACT.city}, op werkdagen van 08:00 tot 17:00. Liever geleverd en geplaatst? Kies dan een droogpakket met levering en installatie.`,
+      answer: `Ja. Losse toestellen haalt u af in ons magazijn aan de ${CONTACT.street} in ${CONTACT.city}, op het tijdstip uit uw reservatiebevestiging. Liever geleverd en geplaatst? Kies dan een droogpakket met levering en installatie.`,
     },
   ],
   catalogusNaam: "Luchtontvochtigers te huur",
@@ -106,10 +107,11 @@ const nl = {
   kaartMeer: (kort: string) => `Bekijk de ${kort}`,
   note: (lp: Lp): ReactNode => (
     <>
-      <b>Niet zeker welk formaat?</b> De <Link to={lp("/verhuur/simulator")}>droogcalculator</Link> rekent uit
-      hoeveel liter per dag uw ruimte nodig heeft. Wil u meteen een volledig pakket met ventilatoren en
-      levering, gebruik dan de <Link to={lp("/verhuur/simulator")}>droogcalculator</Link>. Alle bedragen per
-      periode staan op <Link to={lp("/prijzen")}>onze prijspagina</Link>.
+      <b>Voorbeeld voor een kelder.</b> Een ruimte van 8 m lang, 5 m breed en 2,2 m hoog
+      heeft een volume van 88 m³. Vergelijk dat met het bereik hierboven. Bij een lage temperatuur of erg natte muren
+      kan de droging langer duren. Bekijk de{" "}
+      <Link to={lp("/prijzen")}>huurprijzen per week</Link> of{" "}
+      <Link to={lp("/verhuur/simulator")}>bereken een droogpakket met plaatsing</Link>.
     </>
   ),
 
@@ -118,7 +120,7 @@ const nl = {
   kelderP: (lp: Lp, kachelPad: string): ReactNode => (
     <>
       Kelders zijn koel en vaak slecht verlucht, waardoor de luchtvochtigheid hoog blijft en er een
-      muffe geur of schimmel ontstaat. Een luchtontvochtiger haalt die vochtige lucht omlaag. Let op
+      muffe geur of schimmel ontstaat. Een luchtontvochtiger verlaagt de luchtvochtigheid. Let op
       de temperatuur: onder ongeveer 15 °C werkt een condensontvochtiger duidelijk minder goed. In een
       koude kelder zetten we daarom een <Link to={lp(kachelPad)}>elektrische bouwkachel</Link>{" "}
       bij. Meer over kelders en schimmel leest u op <Link to={lp("/renovatie")}>vochtige kelder of

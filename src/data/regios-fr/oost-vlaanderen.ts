@@ -10,7 +10,7 @@ export const REGIO: RegioFr = {
   h1: "Location de déshumidificateur de chantier en Flandre orientale",
   kicker: "Gand · Alost · Saint-Nicolas · Termonde",
   intro: [
-    "Besoin d'un déshumidificateur de chantier en Flandre orientale pour sécher une chape, un plafonnage ou une pièce après des dégâts des eaux ? Nous livrons sur votre chantier à Gand, Alost, Saint-Nicolas et dans le reste de la province. **Chez Vernast, vous louez un pack de séchage avec livraison, installation et reprise comprises.** Calculez votre prix en ligne ou parlez-nous de votre projet.",
+    "Besoin d'un déshumidificateur de chantier en Flandre orientale pour sécher une chape, un plafonnage ou une pièce après des dégâts des eaux ? Nous livrons sur votre chantier à Gand, Alost, Saint-Nicolas et dans le reste de la province. **Les frais de transport dépendent du code postal du chantier.** Calculez votre prix en ligne ou parlez-nous de votre projet.",
   ],
   bouw: {
     kop: "Le séchage de chantier pour votre projet en Flandre orientale",
@@ -49,11 +49,11 @@ export const REGIO: RegioFr = {
   levering: {
     kop: "Livraison et installation en Flandre orientale",
     alineas: [
-      "Nous livrons à Gand, Alost, Saint-Nicolas, Termonde et dans les autres communes de Flandre orientale. **La livraison, l'installation et la reprise sont comprises dans votre pack de séchage.** Communiquez l'adresse complète du chantier, la date de début souhaitée et une personne de contact. Signalez les particularités, comme un passage étroit, un étage sans escalier fixe ou une zone de chargement limitée, avant que nous convenions de la livraison.",
+      "Nous livrons à Gand, Alost, Saint-Nicolas, Termonde et dans les autres communes de Flandre orientale. **Les frais de transport dépendent du code postal du chantier.** Communiquez l'adresse complète du chantier, la date de début souhaitée et une personne de contact. Signalez les particularités, comme un passage étroit, un étage sans escalier fixe ou une zone de chargement limitée, avant que nous convenions de la livraison.",
       "Le technicien répartit les appareils sur les zones de séchage convenues et explique comment utiliser le dispositif. Nous abordons aussi l'évacuation des condensats et ce que vous contrôlez vous-même pendant la location. Gardez l'accès libre et veillez à ce que l'alimentation électrique convenue soit disponible. Si quelque chose change sur le chantier ou si l'eau entre à nouveau, prenez contact avec nous.",
     ],
     feiten: [
-      { label: "Livraison, installation et reprise", waarde: "Comprises dans le pack de séchage" },
+      { label: "Livraison, installation et reprise", waarde: "Transport selon le code postal" },
       { label: "Moment de livraison", waarde: "Selon votre réservation" },
       { label: "Étage sans escalier fixe", waarde: `À discuter au préalable ; supplément échelle ${LADDER_FR} par étage` },
       { label: "Pompe à condensats", waarde: `${POMP_FR} par déshumidificateur et par jour, si choisie` },
@@ -69,7 +69,7 @@ export const REGIO: RegioFr = {
       { label: "Point d'enlèvement", waarde: "Boomsesteenweg 12, unit 11, Aartselaar" },
       { label: "Moment d'enlèvement", waarde: "Sur rendez-vous" },
       { label: "Transport", waarde: "Selon les instructions de l'appareil choisi" },
-      { label: "Vous préférez une livraison ?", waarde: "Livraison et installation comprises dans votre pack de séchage" },
+      { label: "Vous préférez une livraison ?", waarde: "Transport selon le code postal" },
     ],
   },
   faq: [

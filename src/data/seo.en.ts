@@ -15,9 +15,9 @@ import type { SeoEntry, SeoSleutel } from "./seo";
  */
 export const SEO_EN: Record<SeoSleutel, SeoEntry> = {
   home: {
-    title: "Construction dehumidifier hire, delivered in 24 h | Vernast",
+    title: "Construction dehumidifier hire in Belgium | Vernast",
     description:
-      "Work out which construction dehumidifier you need and book online. Delivery, installation, moisture reading and collection included, within 24 hours.",
+      "Hire a dehumidifier or choose a drying package with installation and moisture readings. Check delivery fees or collect from Aartselaar.",
   },
 
   /* ---------- Applications ---------- */
