@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef } from "react";
 import { cleanUrl, clickId, readClickIds, type FunnelDetail, type FunnelEvent, type FunnelEventType, type FunnelFlow } from "@/lib/funnel";
 import { leesContact } from "@/lib/contactVooraf";
+import { EVENTS, push as pushDataLaag } from "@/lib/gtm";
 
 /**
  * Meet de huurflow voor Vernast › Marketing › Conversies: `view` bij het openen
@@ -159,6 +160,27 @@ function send(type: FunnelEventType, step?: number, stepKey?: string, detail?: F
     contact_email: contact.mail ?? null,
     contact_phone: contact.tel ?? null,
   };
+  /*
+    Dezelfde stap ook naar Google Tag Manager. Google Ads kan bieden op een
+    microconversie — wie het droogplan haalt, wie aan de betaling begint — en
+    dat zijn precies de stappen die hier toch al langskomen; ze een tweede keer
+    los instrumenteren zou betekenen dat de twee tellingen uit elkaar gaan
+    lopen.
+
+    Niet bij `ping` ("nog hier" is geen stap) en niet bij `submit`: de betaalde
+    boeking stuurt haar eigen conversie mét bedrag en referentie vanuit
+    `VerhuurBoekingPage`, en twee events voor één betaling is in Google Ads een
+    dubbele conversie.
+  */
+  if (type === "view" || type === "step") {
+    pushDataLaag(EVENTS.funnelStap, {
+      stap_nummer: step,
+      stap: stepKey,
+      soort: type,
+      flow: event.flow,
+    });
+  }
+
   // keepalive: de submit valt vlak voor een navigatie, en die mag hem niet afbreken.
   void fetch("/api/funnel", {
     method: "POST",

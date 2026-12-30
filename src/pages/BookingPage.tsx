@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/select";
 import { ArrowLeft, Building2, User, Check } from "lucide-react";
 import { products } from "@/data/products";
+import { EVENTS, meldConversie } from "@/lib/gtm";
 import { useToast } from "@/hooks/use-toast";
 import { Toaster } from "@/components/ui/toaster";
 import PageMeta from "@/components/PageMeta";
@@ -258,6 +259,23 @@ const BookingPage = () => {
         setIsSubmitting(false);
         return;
       }
+
+      /*
+        Een boekingsaanvraag langs de oudere weg: er is nog niets betaald, dus
+        is dit een lead en geen omzet. Het bedrag gaat mee als `bedrag_aanvraag`
+        en niet als `waarde`, zodat het in Google Ads niet als gerealiseerde
+        omzet meetelt zolang de boeking niet bevestigd is.
+      */
+      meldConversie(
+        EVENTS.boekingAangevraagd,
+        {
+          bron: "booking",
+          transactie_id: bookingNumber,
+          wat: bookingData.package_tier,
+          bedrag_aanvraag: bookingData.total_price ?? undefined,
+        },
+        { email, telefoon: phone, naam: `${firstName} ${lastName}`.trim(), postcode: postalCode },
+      );
 
       // Navigate to success
       navigate(lp("/booking/success"), {

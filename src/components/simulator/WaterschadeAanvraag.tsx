@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ChangeEvent, type ReactNode } from "react";
 import { isValidEmail, maskEmail, maskPhone } from "@/lib/inputMask";
+import { EVENTS, meldConversie } from "@/lib/gtm";
 import { MAX_FILES, filterAcceptable, uploadFormFiles } from "@/lib/formUploads";
 import { CONTACT } from "@/lib/site";
 import { useCopy, useTaal } from "@/i18n/useTaal";
@@ -276,6 +277,12 @@ export default function WaterschadeAanvraag({ onTerug, onOpnieuw, onWijzig, onSc
         setFout((taal === "nl" ? data.error : undefined) ?? t.fout(CONTACT.phoneLocal));
         return;
       }
+      /* Lead voor Google Ads, pas nadat de server de aanvraag aanvaardde. */
+      meldConversie(
+        EVENTS.vraag,
+        { bron: "waterschade-simulator", wat: "waterschade" },
+        { email: a.email, telefoon: a.telefoon, naam: `${a.voornaam} ${a.achternaam}`.trim(), postcode: a.postcode },
+      );
       setScherm(KLAAR);
     } catch {
       setFout(t.fout(CONTACT.phoneLocal));

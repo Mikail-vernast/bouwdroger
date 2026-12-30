@@ -71,6 +71,12 @@ function orderSummary(session: Stripe.Checkout.Session): Record<string, unknown>
     rentalEnd: meta(session, "huur_eind"),
     rentalDays: number("huurdagen"),
     total: number("totaal_incl_btw"),
+    /*
+      Hetzelfde totaal exclusief btw. Dát is het bedrag dat als conversiewaarde
+      naar Google Ads gaat (zie `src/lib/gtm.ts`): omzet is omzet zonder btw, en
+      anders staat er in Ads 21% meer dan het portaal factureert.
+    */
+    totalExcl: number("totaal"),
     paid: number("nu_betaald"),
     balance: number("saldo_bij_levering"),
   };

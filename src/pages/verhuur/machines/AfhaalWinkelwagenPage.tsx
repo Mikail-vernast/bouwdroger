@@ -11,6 +11,7 @@ import { PICKUP_PERIODS } from "@/data/afhalen";
 import { toestelLabel } from "@/data/navigation";
 import { SEO } from "@/data/seo";
 import { earliestPickupDate, langhuurVoor, parseSelection, pickupSummary, pickupTotals } from "@/lib/afhalen";
+import { EVENTS, meldConversie } from "@/lib/gtm";
 import { isValidEmail, maskEmail } from "@/lib/inputMask";
 import { useAfhaalWagen, wagenSelectie } from "@/hooks/useAfhaalWagen";
 import { useKlant } from "@/i18n/useTaal";
@@ -301,6 +302,10 @@ function Bewaren({ selectie, days }: { selectie: string; days: number }) {
         }),
       });
       setStaat(response.ok ? "ok" : "fout");
+      /* Een bewaarde wagen is een lead: e-mailadres plus een concrete selectie. */
+      if (response.ok) {
+        meldConversie(EVENTS.vraag, { bron: "winkelwagen-bewaren", wat: selectie, dagen: days }, { email: mail });
+      }
     } catch {
       setStaat("fout");
     }
