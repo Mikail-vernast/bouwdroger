@@ -62,3 +62,22 @@
 .pv-page .btn-white:hover{color:#000}
 .pv-page .btn-ghost{background:#141414;border-color:#141414;color:#fff}
 .pv-page .btn-ghost:hover{background:#2b2b2b;border-color:#2b2b2b;color:#fff}
+
+/*
+  5. De knop onder artikel 7 die de cookiebanner terugroept. Een <button> erft
+     letter noch kleur van de artikeltekst; hier staat hij als de link die hij
+     visueel hoort te zijn, met de rode accentkleur van de pagina.
+*/
+.pv-page .pv-cookieknop {
+  font: inherit;
+  font-weight: 600;
+  color: var(--red, #c8102e);
+  background: none;
+  border: 0;
+  padding: 0;
+  margin-top: 10px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.pv-page .pv-cookieknop:hover { color: #a90d26; }

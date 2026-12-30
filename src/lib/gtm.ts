@@ -26,16 +26,16 @@
  * Twee dingen die deze site anders maken dan een gewone pagina:
  *
  * 1. **Toestemming.** `src/lib/toestemming.ts` is de enige bron. `index.html`
- *    zet Consent Mode v2 op geweigerd en `meldToestemming()` werkt dat vlak
- *    vóór de eerste render bij. Zo staat de logica van "mag dit" op één plek
- *    en niet half in een inline script.
+ *    zet Consent Mode v2 op geweigerd; `meldToestemming()` geeft de keuze door
+ *    en laadt de container pas na een ja op marketing. Er vertrekt dus niets
+ *    naar Google vóór dat antwoord — zo staat het in de privacyverklaring.
  * 2. **Eén document, veel pagina's.** De router wisselt van pagina zonder dat
  *    de browser iets herlaadt, dus `gtm.js` vuurt maar één keer. Elke route
  *    stuurt daarom zelf `pagina_bekeken` (zie `Layout.tsx`) — ook de eerste,
  *    zodat je in GTM op dat ene event kunt afgaan in plaats van op een
  *    mengeling van "Alle pagina's" en "Geschiedeniswijziging".
  */
-import { abonneer, magMarketing, magMeten } from "./toestemming.js";
+import { abonneer, magMarketing, magMeten, naAntwoord } from "./toestemming.js";
 
 /** De container van vernast-bouwdrogers.be. */
 export const GTM_ID = "GTM-KW3D468Q";
@@ -133,6 +133,10 @@ function dataLaag(): DataLaag | null {
  * een lege waarde door; dan staat er in Google Ads een bestelling van € 0.
  */
 export function push(event: GtmEvent, velden: Velden = {}): void {
+  naAntwoord(() => schrijf(event, velden));
+}
+
+function schrijf(event: GtmEvent, velden: Velden): void {
   const laag = dataLaag();
   /*
     Meting óf marketing volstaat, en niet meting alleen. Een conversie is
@@ -203,7 +207,56 @@ export function toestemmingSignalen(): Record<string, Signaal> {
  */
 export function meldToestemming(): void {
   if (!echteBezoeker()) return;
+  // De eerste aanroep valt vóór de eerste render: dan staat de klik-ID nog in de URL.
+  klikBijBinnenkomst ??= klikParameters();
   zorgVoorGtag()?.("consent", "update", toestemmingSignalen());
+  if (magMarketing()) laadContainer();
+  /*
+    Een container die eenmaal draait is niet meer te stoppen; na het intrekken
+    zou hij cookieloze pings blijven sturen. Opnieuw laden is de enige manier.
+  */
+  else if (containerGeladen) window.location.reload();
+}
+
+let containerGeladen = false;
+let klikBijBinnenkomst: Array<[string, string]> | null = null;
+
+const KLIK_PARAMETERS = ["gclid", "gbraid", "wbraid", "gad_source", "gad_campaignid"];
+
+function klikParameters(): Array<[string, string]> {
+  const p = new URLSearchParams(window.location.search);
+  return KLIK_PARAMETERS.flatMap((naam) => {
+    const waarde = p.get(naam);
+    return waarde ? [[naam, waarde] as [string, string]] : [];
+  });
+}
+
+/**
+ * De snippet van Tag Manager, maar pas na toestemming. Antwoordt de bezoeker
+ * een pagina later dan waar de advertentie hem bracht, dan is de klik-ID uit de
+ * adresbalk verdwenen; de Google-tag leest hem alleen daar, dus zetten we hem
+ * er terug bij.
+ */
+function laadContainer(): void {
+  if (containerGeladen) return;
+  containerGeladen = true;
+  if (klikBijBinnenkomst?.length && klikParameters().length === 0) {
+    const url = new URL(window.location.href);
+    for (const [naam, waarde] of klikBijBinnenkomst) url.searchParams.set(naam, waarde);
+    window.history.replaceState(window.history.state, "", url);
+  }
+  // Zonder deze regel laadt de container wel en vuurt er geen enkele tag.
+  dataLaag()?.push({ "gtm.start": Date.now(), event: "gtm.js" });
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
+  document.head.append(script);
+}
+
+/** Alleen voor de tests: alsof de pagina opnieuw geladen is. */
+export function _vergeetContainer(): void {
+  containerGeladen = false;
+  klikBijBinnenkomst = null;
 }
 
 /**
@@ -235,13 +288,16 @@ export function meldConversie(
   klant?: Klantgegevens,
 ): void {
   const { waarde, transactie_id, ...rest } = gegevens;
-  push(event, {
-    ...rest,
-    ...(typeof waarde === "number" && Number.isFinite(waarde) ? { waarde: Math.round(waarde * 100) / 100 } : {}),
-    valuta: "EUR",
-    transactie_id: transactie_id ?? undefined,
-    ...klantVelden(klant),
-  });
+  // Pas na het antwoord: `klantVelden` hangt van de keuze af.
+  naAntwoord(() =>
+    push(event, {
+      ...rest,
+      ...(typeof waarde === "number" && Number.isFinite(waarde) ? { waarde: Math.round(waarde * 100) / 100 } : {}),
+      valuta: "EUR",
+      transactie_id: transactie_id ?? undefined,
+      ...klantVelden(klant),
+    }),
+  );
 }
 
 /** Zie `Klantgegevens`: alleen met toestemming voor marketing. */

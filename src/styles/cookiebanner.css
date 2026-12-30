@@ -1,0 +1,190 @@
+/*
+  De opmaak van <CookieBanner>.
+
+  Net als site-footer.css staat ze *niet* onder een paginawortel en draagt ze
+  haar eigen lettertype: de banner verschijnt op élke route — de v3-schil, de
+  oude shadcn-schil én de verhuurfunnel die helemaal geen schil heeft — en moet
+  er overal hetzelfde uitzien. `--red` krijgt een fallback omdat die variabele
+  per paginastylesheet gezet wordt en op de funnelpagina's ontbreekt.
+
+  Linksonder en niet over het hele scherm: wie uit een advertentie op
+  /verhuur/boeking landt, is bezig met een prijs. Een laag dat de hele pagina
+  afdekt zet zich dwars voor precies die handeling, en een bezoeker die niets
+  meer kan lezen klikt "alles aanvaarden" om van het scherm af te zijn — dat is
+  geen vrije keuze.
+*/
+.ck{
+  position:fixed;
+  left:16px;
+  bottom:16px;
+  /* Boven de keuzepopup (1000) en de WhatsApp-knop (40): de vraag naar
+     toestemming komt vóór de vraag naar taal en klanttype. */
+  z-index:1100;
+  width:min(440px,calc(100vw - 32px));
+  font-family:'Urbanist',system-ui,sans-serif;
+}
+.ck-kaart{
+  background:#fff;
+  color:#1a1a1c;
+  border-radius:16px;
+  padding:20px 20px 16px;
+  box-shadow:0 18px 50px rgba(0,0,0,.22),0 2px 6px rgba(0,0,0,.08);
+  max-height:calc(100dvh - 32px);
+  overflow-y:auto;
+}
+.ck-titel{
+  font-size:16px;
+  font-weight:800;
+  letter-spacing:-.02em;
+  margin:0 0 6px;
+  color:#0a0a0c;
+}
+.ck-tekst{
+  font-size:13.5px;
+  line-height:1.5;
+  color:#4a4a50;
+  margin:0 0 14px;
+}
+
+/* ---- het instellingenpaneel ---- */
+.ck-lijst{
+  border-top:1px solid #e8e6e6;
+  margin:0 0 14px;
+}
+.ck-rij{
+  border-bottom:1px solid #e8e6e6;
+  padding:12px 0;
+}
+.ck-rij-kop{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  cursor:pointer;
+}
+.ck-rij:first-child .ck-rij-kop{cursor:default}
+.ck-rij-titel{
+  font-size:13.5px;
+  font-weight:700;
+  color:#0a0a0c;
+  flex:1;
+}
+.ck-altijd{
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:#8a8a90;
+}
+.ck-rij-tekst{
+  font-size:12.5px;
+  line-height:1.5;
+  color:#5a5a60;
+  margin:6px 0 0;
+}
+/*
+  De checkbox blijft in het document staan maar onzichtbaar: hij draagt de
+  stand voor een schermlezer en vangt de spatiebalk. Niet `display:none` —
+  dan haalt hij geen focus meer en is de schakelaar met het toetsenbord dood.
+*/
+.ck-vink{
+  position:absolute;
+  opacity:0;
+  width:1px;
+  height:1px;
+  margin:0;
+  pointer-events:none;
+}
+.ck-sch{
+  flex:0 0 auto;
+  width:38px;
+  height:22px;
+  border-radius:99px;
+  background:#d6d4d4;
+  position:relative;
+  transition:background .15s ease;
+}
+.ck-sch::after{
+  content:"";
+  position:absolute;
+  top:3px;
+  left:3px;
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 1px 3px rgba(0,0,0,.25);
+  transition:transform .15s ease;
+}
+.ck-vink:checked + .ck-sch{background:var(--red,#C8102E)}
+.ck-vink:checked + .ck-sch::after{transform:translateX(16px)}
+.ck-vink:focus-visible + .ck-sch{outline:2px solid var(--red,#C8102E);outline-offset:2px}
+
+/* ---- knoppen ---- */
+.ck-knoppen{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+}
+/*
+  Aanvaarden en weigeren zijn dezelfde knop in dezelfde maat. Alleen de grond
+  verschilt, en dat verschil is er omdat één van de twee de primaire actie
+  moet lijken — niet omdat de andere weggemoffeld mag worden.
+*/
+.ck-knop{
+  flex:1 1 auto;
+  min-width:130px;
+  font:inherit;
+  font-size:13.5px;
+  font-weight:700;
+  padding:11px 16px;
+  border-radius:99px;
+  border:1px solid #d6d4d4;
+  background:#fff;
+  color:#0a0a0c;
+  cursor:pointer;
+  transition:background .15s ease,border-color .15s ease;
+}
+.ck-knop:hover{background:#f4f2f2}
+.ck-ja{
+  background:var(--red,#C8102E);
+  border-color:var(--red,#C8102E);
+  color:#fff;
+}
+.ck-ja:hover{background:#a90d26;border-color:#a90d26}
+.ck-tekstknop{
+  flex:0 0 auto;
+  font:inherit;
+  font-size:13px;
+  font-weight:600;
+  color:#5a5a60;
+  background:none;
+  border:0;
+  padding:8px 6px;
+  text-decoration:underline;
+  text-underline-offset:3px;
+  cursor:pointer;
+}
+.ck-tekstknop:hover{color:#0a0a0c}
+.ck-knop:focus-visible,.ck-tekstknop:focus-visible,.ck-meer:focus-visible{
+  outline:2px solid var(--red,#C8102E);
+  outline-offset:2px;
+  border-radius:99px;
+}
+.ck-meer{
+  display:inline-block;
+  margin-top:12px;
+  font-size:12.5px;
+  color:#5a5a60;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.ck-meer:hover{color:#0a0a0c}
+
+@media (max-width:560px){
+  .ck{left:8px;right:8px;bottom:8px;width:auto}
+  .ck-kaart{padding:16px 16px 14px;border-radius:14px}
+  /* Op een gsm staan drie knoppen naast elkaar te verkruimelen. */
+  .ck-knop{flex:1 1 100%}
+  .ck-tekstknop{flex:1 1 100%;text-align:center}
+}

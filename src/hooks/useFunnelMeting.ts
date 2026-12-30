@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef } from "react";
 import { cleanUrl, clickId, readClickIds, type FunnelDetail, type FunnelEvent, type FunnelEventType, type FunnelFlow } from "@/lib/funnel";
 import { leesContact } from "@/lib/contactVooraf";
 import { EVENTS, push as pushDataLaag } from "@/lib/gtm";
+import { magMarketing, magMeten, naAntwoord } from "@/lib/toestemming";
 
 /**
  * Meet de huurflow voor Vernast › Marketing › Conversies: `view` bij het openen
@@ -11,6 +12,9 @@ import { EVENTS, push as pushDataLaag } from "@/lib/gtm";
  *
  * Alles is fire-and-forget: een mislukte meting mag de flow nooit blokkeren.
  * Draait alleen in effects, dus niet tijdens het prerenderen.
+ *
+ * Alles hangt aan de toestemming uit `src/lib/toestemming.ts`: geen event
+ * zonder `meting`, geen klik-ID en geen contact zonder `marketing`.
  */
 
 const SESSION_KEY = "vernast_funnel_session:bouwdroger-huren";
@@ -25,6 +29,8 @@ interface StoredClick {
   at: number;
 }
 
+let laatsteKlik: StoredClick | null = null;
+
 /**
  * Bewaart de klik-ID uit het adres waarop het bezoek binnenkomt. Wie via een advertentie op
  * de homepage landt en dan naar de simulator klikt, heeft daar geen gclid meer in de
@@ -34,10 +40,11 @@ interface StoredClick {
 export function captureClickIds(): void {
   if (typeof window === "undefined") return;
   const ids = readClickIds(window.location.href);
-  if (!ids.gclid && !ids.fbclid) return;
+  // In het geheugen tot er een antwoord is: dat komt soms pas een pagina later.
+  if (ids.gclid || ids.fbclid) laatsteKlik = { ...ids, at: Date.now() };
+  if (!laatsteKlik || !magMarketing()) return;
   try {
-    const stored: StoredClick = { ...ids, at: Date.now() };
-    window.localStorage.setItem(CLICK_KEY, JSON.stringify(stored));
+    window.localStorage.setItem(CLICK_KEY, JSON.stringify(laatsteKlik));
   } catch {
     /* geen opslag: dan telt alleen een klik op deze pagina zelf */
   }
@@ -78,6 +85,7 @@ const FLOW_KEY = "vernast_funnel_flow:bouwdroger-huren";
  * pakket- en boekingspagina hun stappen bij dezelfde conversie tellen.
  */
 function rememberFlow(flow: FunnelFlow): void {
+  if (!magMeten()) return;
   try {
     window.sessionStorage.setItem(FLOW_KEY, flow);
   } catch {
@@ -132,22 +140,31 @@ function isRealVisitor(): boolean {
   return host !== "localhost" && host !== "127.0.0.1" && !host.endsWith(".local");
 }
 
-function send(type: FunnelEventType, step?: number, stepKey?: string, detail?: FunnelDetail): void {
-  if (typeof window === "undefined" || !isRealVisitor()) return;
-  const url = new URL(window.location.href);
+function send(
+  type: FunnelEventType,
+  step?: number,
+  stepKey?: string,
+  detail?: FunnelDetail,
+  // De pagina waar het gebeurde: een event dat op toestemming wachtte vertrekt soms een pagina later.
+  href = window.location.href,
+): void {
+  // Vóór `sessionId()`, zodat een weigeraar ook geen sessiesleutel krijgt.
+  if (!isRealVisitor() || !magMeten()) return;
+  const url = new URL(href);
   captureClickIds();
   const clicks = storedClickIds();
   const internal = isInternal();
   // Het contact van het startscherm gaat mee met elk event (de bezoeker kreeg te lezen dat we het
-  // bewaren); Vernast koppelt het aan deze sessie.
-  const contact = leesContact();
+  // bewaren); Vernast koppelt het aan deze sessie. Dat is marketing: een bestelling stuurt de
+  // gegevens los hiervan, want die horen bij de overeenkomst.
+  const contact = magMarketing() ? leesContact() : {};
   const event: FunnelEvent = {
     session_id: sessionId(),
     event_type: type,
     step_index: step,
     step_key: stepKey ?? null,
     // Zonder querystring (op utm na): na Stripe staat er een session_id in.
-    landing_page: cleanUrl(window.location.href, true),
+    landing_page: cleanUrl(href, true),
     referrer: cleanUrl(document.referrer, false),
     device_type: window.matchMedia("(max-width: 768px)").matches ? "mobile" : "desktop",
     utm_source: internal ? "test" : url.searchParams.get("utm_source"),
@@ -209,12 +226,15 @@ export function useFunnelMeting({ step, stepKey, flow, enabled = true, detail }:
 
   const once = useCallback((type: FunnelEventType, s?: number, key?: string, d?: FunnelDetail | null) => {
     if (!enabled) return;
-    // Vóór het eerste event, zodat ook de view van deze pagina bij de juiste conversie telt.
-    if (flow) rememberFlow(flow);
     const k = `${type}:${s ?? -1}`;
     if (sent.current.has(k)) return;
     sent.current.add(k);
-    send(type, s, key, d ?? undefined);
+    const href = window.location.href;
+    naAntwoord(() => {
+      // Vóór het eerste event, zodat ook de view van deze pagina bij de juiste conversie telt.
+      if (flow) rememberFlow(flow);
+      send(type, s, key, d ?? undefined, href);
+    });
   }, [enabled, flow]);
 
   // The detail travels with the step event, but must not re-fire it when it changes.

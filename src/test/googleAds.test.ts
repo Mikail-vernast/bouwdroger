@@ -6,7 +6,18 @@
  * precies de dingen die bij de eerste installatie mis kunnen gaan.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { EVENTS, GTM_ID, meldConversie, meldPagina, push, toestemmingSignalen, volgContactKliks } from "@/lib/gtm";
+import {
+  _vergeetContainer,
+  EVENTS,
+  GTM_ID,
+  meldConversie,
+  meldPagina,
+  meldToestemming,
+  push,
+  toestemmingSignalen,
+  volgContactKliks,
+  volgToestemming,
+} from "@/lib/gtm";
 import { _zetActief, bewaarToestemming, vergeetCache } from "@/lib/toestemming";
 
 /*
@@ -57,15 +68,16 @@ describe("de container", () => {
     expect(GTM_ID).toBe("GTM-KW3D468Q");
   });
 
-  it("staat in de schil van elke route, met het gtm.js-event erbij", async () => {
+  /*
+    De privacyverklaring belooft dat wij Google pas na toestemming aanspreken.
+    Een snippet in de schil laadt vóór elke vraag en breekt die belofte.
+  */
+  it("staat niet in de schil, maar wel de weigering vooraf", async () => {
     const { readFileSync } = await import("node:fs");
     const schil = readFileSync("index.html", "utf8");
-    expect(schil).toContain("googletagmanager.com/gtm.js?id=");
-    expect(schil).toContain(GTM_ID);
-    // Zonder deze push laadt de container wel en vuurt er geen enkele tag.
-    expect(schil).toContain("event: 'gtm.js'");
-    // De dataLayer moet bestaan vóór het script hem gebruikt.
-    expect(schil.indexOf("window.dataLayer = window.dataLayer")).toBeLessThan(schil.indexOf("w[l].push({ 'gtm.start'"));
+    expect(schil).not.toContain("googletagmanager.com");
+    expect(schil).toContain("gtag('consent', 'default'");
+    expect(schil).not.toContain("granted");
   });
 
   it("mag van de CSP laden — anders komt de container er nooit in", async () => {
@@ -145,6 +157,66 @@ describe("de toestemming", () => {
     bewaarToestemming({ meting: false, marketing: true });
     meldConversie(EVENTS.boekingBetaald, { waarde: 500, transactie_id: "BDR-2026-0001" });
     expect(laag()[0]).toMatchObject({ event: EVENTS.boekingBetaald, waarde: 500 });
+  });
+});
+
+describe("de container laden", () => {
+  const scripts = () => [...document.head.querySelectorAll<HTMLScriptElement>('script[src*="googletagmanager"]')];
+  let stop = () => {};
+
+  beforeEach(() => {
+    _vergeetContainer();
+    // Hangt nog aan de dataLayer van de vorige test.
+    delete window.gtag;
+    scripts().forEach((s) => s.remove());
+    _zetActief(true);
+    stop = volgToestemming();
+  });
+  afterEach(() => stop());
+
+  it("wacht op een ja: zonder antwoord of na een weigering gaat er niets naar Google", () => {
+    meldToestemming();
+    expect(scripts()).toHaveLength(0);
+    bewaarToestemming({ meting: true, marketing: false });
+    expect(scripts()).toHaveLength(0);
+  });
+
+  it("laadt één keer na een ja, met de toestemming vóór het startsein", () => {
+    meldToestemming();
+    bewaarToestemming({ meting: true, marketing: true });
+    bewaarToestemming({ meting: true, marketing: true });
+    expect(scripts().map((s) => s.src)).toEqual([`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`]);
+    const start = laag().findIndex((r) => r.event === "gtm.js");
+    const ja = laag().findIndex((r) => (r[2] as Record<string, string> | undefined)?.ad_storage === "granted");
+    expect(ja).toBeGreaterThan(-1);
+    expect(start).toBeGreaterThan(ja);
+  });
+
+  it("stuurt de paginaweergave en de conversie van vóór het antwoord alsnog, met klantgegevens", () => {
+    meldToestemming();
+    meldPagina("/verhuur/boeking", "Boeking");
+    meldConversie(EVENTS.boekingBetaald, { waarde: 10, transactie_id: "BDR-1" }, { email: "jan@voorbeeld.be" });
+    expect(laag().some((r) => r.event === EVENTS.pagina)).toBe(false);
+    bewaarToestemming({ meting: true, marketing: true });
+    expect(laag().filter((r) => r.event === EVENTS.pagina)).toHaveLength(1);
+    expect(laag().filter((r) => r.event === EVENTS.boekingBetaald)).toEqual([
+      expect.objectContaining({ waarde: 10, klant_email: "jan@voorbeeld.be" }),
+    ]);
+  });
+
+  it("vergeet wat er vóór een weigering gebeurde", () => {
+    meldConversie(EVENTS.boekingBetaald, { waarde: 10, transactie_id: "BDR-1" });
+    bewaarToestemming({ meting: false, marketing: false });
+    expect(laag().some((r) => r.event)).toBe(false);
+  });
+
+  it("zet de advertentieklik terug in de adresbalk bij een antwoord op een latere pagina", () => {
+    alsBezoeker("https://vernast-bouwdrogers.be/?gclid=klik123");
+    meldToestemming();
+    alsBezoeker("https://vernast-bouwdrogers.be/machines?x=1");
+    const vervang = vi.spyOn(window.history, "replaceState").mockImplementation(() => undefined);
+    bewaarToestemming({ meting: true, marketing: true });
+    expect(String(vervang.mock.calls[0][2])).toBe("https://vernast-bouwdrogers.be/machines?x=1&gclid=klik123");
   });
 });
 

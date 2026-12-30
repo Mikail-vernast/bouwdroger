@@ -1,4 +1,9 @@
 import "@testing-library/jest-dom";
+import { _zetActief } from "@/lib/toestemming";
+
+// De cookiebanner staat aan op de site. Een test over iets anders hoort hem niet tegen te komen;
+// wie de toestemming zelf test, zet hem met `_zetActief(true)` aan.
+_zetActief(false);
 
 /*
   Deze setup draait vóór élk testbestand, ook vóór bestanden die bewust

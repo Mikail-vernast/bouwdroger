@@ -35,25 +35,10 @@
       hoort op elke pagina te staan, ook op de verhuurfunnel die geen header en
       geen footer heeft — en precies dáár landt het advertentieverkeer.
 
-      Drie dingen die in de snippet uit Google Ads ontbraken en zonder welke de
-      container niets doet:
-
-      1. `gtm.start` + `event: 'gtm.js'`. Daar gaat een "Alle pagina's"-trigger
-         op af. `gtag('js', new Date())` hoort bij gtag.js en is hier geen
-         vervanging: zonder deze regel laadt de container wel en vuurt er geen
-         enkele tag.
-      2. De dataLayer bestaat vóór het script, niet erna. De snippet van Google
-         zette het async script eerst; dan kan gtm.js draaien vóór de regel die
-         de dataLayer aanmaakt.
-      3. Consent Mode v2 staat op geweigerd tot de bezoeker geantwoord heeft.
-         `src/lib/toestemming.ts` blijft de enige bron van die keuze: zodra de
-         bundel binnen is stuurt `meldToestemming()` een `consent update` met
-         wat daar bekend is. Daarom staat hier geen tweede kopie van die
-         logica, en daarom blijven de defaults hier altijd 'denied'.
-
-      `wait_for_update` geeft die update 2 seconden de tijd. Komt ze niet
-      (JavaScript geblokkeerd), dan blijft alles geweigerd en ziet Google Ads
-      hoogstens een cookieloze ping — de veilige kant.
+      Hier staan alleen de dataLayer en Consent Mode v2 op geweigerd. Het script
+      van Google zelf laadt `laadContainer()` in `src/lib/gtm.ts`, en pas nadat
+      de bezoeker marketing aanvaardde: de privacyverklaring belooft dat wij
+      Google niet eerder aanspreken. Zet de snippet hier dus niet terug.
     -->
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -65,16 +50,7 @@
         ad_user_data: 'denied',
         ad_personalization: 'denied',
         analytics_storage: 'denied',
-        wait_for_update: 2000,
       });
-      (function (w, d, s, l, i) {
-        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-        var f = d.getElementsByTagName(s)[0],
-          j = d.createElement(s);
-        j.async = true;
-        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i;
-        f.parentNode.insertBefore(j, f);
-      })(window, document, 'script', 'dataLayer', 'GTM-KW3D468Q');
     </script>
   </head>
 

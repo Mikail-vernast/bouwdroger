@@ -1,9 +1,8 @@
 # Google Ads-meting
 
 De site draagt één Google-tag: de Tag Manager-container **GTM-KW3D468Q**,
-geladen vanuit `index.html` — de schil van élke route, dus ook van de
-verhuurfunnel die geen header en geen footer heeft, en precies dáár landt het
-advertentieverkeer.
+na toestemming geladen op élke route, dus ook in de verhuurfunnel die geen
+header en geen footer heeft, en precies dáár landt het advertentieverkeer.
 
 Alles wat de site erin duwt staat in `src/lib/gtm.ts`. Google Ads en GA4
 hangen in de container, niet in deze repo: een conversielabel hoort niet in
@@ -37,15 +36,21 @@ geen van beide:
    `scripts/generate-cloudflare-routing.mjs` naar `dist/_headers`, de Worker
    via `worker/vercelRouting.ts`).
 
-De juiste vorm staat in `index.html`, met de uitleg erbij.
+De juiste vorm staat in `laadContainer()` in `src/lib/gtm.ts`.
 
 ## Toestemming
 
-`index.html` zet Consent Mode v2 op **geweigerd** met `wait_for_update: 2000`.
-`src/lib/toestemming.ts` blijft de enige bron van de echte keuze:
-`meldToestemming()` stuurt vlak vóór de eerste render (`src/main.tsx`) een
-`consent update`, en `volgToestemming()` doet dat opnieuw bij elke wijziging
-van de cookiebanner.
+`index.html` zet Consent Mode v2 op **geweigerd** en laadt niets van Google. De
+container komt er pas bij nadat de bezoeker marketing aanvaardde
+(`laadContainer()` in `src/lib/gtm.ts`): de privacyverklaring belooft dat wij
+Google niet eerder aanspreken. `src/lib/toestemming.ts` is de enige bron van de
+keuze; `meldToestemming()` geeft ze door vóór de eerste render en bij elke
+wijziging.
+
+Wat vóór het antwoord gebeurt, wacht in het geheugen van de pagina
+(`naAntwoord()`) en vertrekt na een ja alsnog. Intrekken wist de klik-ID en de
+`_gcl`-cookies en herlaadt de pagina, want een draaiende container is niet te
+stoppen.
 
 De vertaling:
 
@@ -54,10 +59,7 @@ De vertaling:
 | `meting` | `analytics_storage` |
 | `marketing` | `ad_storage`, `ad_user_data`, `ad_personalization` |
 
-De toestemmingspoort staat vandaag nog **uit** (`actief = false` in
-`toestemming.ts`): dan zegt `magMeten()`/`magMarketing()` ja en staan alle vier
-de signalen op `granted`. Wordt de poort aangezet, dan schakelt Google Ads
-vanzelf mee en meet het alleen nog na een antwoord.
+De poort staat **aan** sinds 30-12-2026 (`actief` in `toestemming.ts`).
 
 ## De events
 
@@ -109,7 +111,8 @@ Drie regels die achter die tabel zitten:
 
 ## Nakijken
 
-- **Voorbeeldmodus van GTM**: de CSP laat `tagmanager.google.com` toe. Werkt de
+- **Voorbeeldmodus van GTM**: aanvaard eerst de cookies, anders laadt de
+  container niet en vindt Tag Assistant geen tag. De CSP laat `tagmanager.google.com` toe. Werkt de
   voorbeeldmodus niet, controleer dan eerst de console op een CSP-melding.
 - **Lokaal** meet de site niet (`localhost` valt af, net als bij de
   trechtermeting). `?gtm_debug=1` zet het aan.
