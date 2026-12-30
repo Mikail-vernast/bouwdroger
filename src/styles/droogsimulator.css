@@ -4242,3 +4242,10 @@
 .ds-sim .ds-stage[data-schuift],.ds-stage[data-schuift] .ds-canvas{overflow:visible}
 .ds-stage[data-schuift] .ds-canvas{will-change:transform}
 .ds-canvas > .ds-startbeeld{overflow:visible}
+
+/* De vaste 3D-straat (straat3d/StraatLaag.tsx) ligt over het bestaande huis en vloeit in en uit. */
+.ds-straat3d{position:absolute;inset:0;z-index:1;opacity:0;pointer-events:none;transition:opacity .5s ease}
+.ds-straat3d[data-aan]{opacity:1;pointer-events:auto}
+.ds-straat3d-knop{position:absolute;right:14px;top:14px;z-index:2;padding:9px 14px;border:1px solid var(--ink,#1a1a1a);border-radius:99px;background:#fffdf9;color:var(--ink,#1a1a1a);font:600 12.5px/1 var(--fb,inherit);cursor:pointer}
+.ds-straat3d-knop:hover{background:#fff}
+@media (prefers-reduced-motion:reduce){.ds-straat3d{transition:none}}

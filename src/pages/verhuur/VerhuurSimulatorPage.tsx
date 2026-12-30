@@ -5,6 +5,8 @@ import NatteMuur from "@/components/simulator/NatteMuur";
 import { useStartOvergang } from "./startOvergang";
 import IsoHouse from "@/components/simulator/IsoHouse";
 import IsoHouseAuto, { StartBeeld } from "@/components/simulator/IsoHouseAuto";
+import StraatLaag from "@/components/simulator/straat3d/StraatLaag";
+import { straatStand } from "@/components/simulator/straat3d/straatKeuze";
 import WaterschadeAanvraag from "@/components/simulator/WaterschadeAanvraag";
 import { COPY as WS_COPY, type Antwoorden as WsAntwoorden } from "@/components/simulator/WaterschadeAanvraag.copy";
 import { BLUS_OPEN, DAK_OPEN, lekKamer, OVERSTROMING_OPEN } from "@/components/simulator/waterschade/plaatsing";
@@ -311,7 +313,12 @@ function volledig(s: State, wat: Wat | null): SimAnswers {
  * waterschade-aanvraag in hetzelfde 3D-huis. Ze deelden eerst één pagina met een
  * keuzescherm vooraf.
  */
-export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
+/**
+ * `straat3d`: de V2 op /verhuur/simulator/v2. Een rijwoning staat daar als het echte huis in de
+ * 3D-straat (straat3d/), met de camera van straat naar huis naar binnen. Zonder die vlag blijft
+ * alles zoals op de live simulator.
+ */
+export function DroogSimulator({ soort, straat3d = false }: { soort: "werf" | "water"; straat3d?: boolean }) {
   const t = useCopy(COPY);
   const taal = useTaal();
   const lp = useLokaalPad();
@@ -426,6 +433,10 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   const [deel, setDeel] = useState<0 | 1>(0);
   /** Stap 0, tweede scherm: renovatie of nieuwbouw, na het woningtype. */
   const [bouwScherm, setBouwScherm] = useState(false);
+  /** Droogplan van een rijwoning: de plattegrond met de film in plaats van de 3D-straat. */
+  const [plattegrond, setPlattegrond] = useState(false);
+  /** De 3D-straat vult het beeld (geladen en getoond). */
+  const [straatAan, setStraatAan] = useState(false);
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 899px)");
     const kijk = () => setGsm(mq.matches);
@@ -911,6 +922,12 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
   const handSeg = segmenten.find((sg) => sg.modus === "drogen" && sg.v === verd);
   const filmSeg = stap === 4 ? (handmatig ? handSeg : segment) : undefined;
   const toonVerd = stap === 4 && filmSeg ? filmSeg.v : verd;
+  // De vaste 3D-straat, waar ze klopt met de antwoorden (straatKeuze.ts); anders het huis dat meebuigt.
+  const straat = !straat3d ? null : straatStand({ soort, woning, gekozen: s.woning !== null, nieuwbouw, lagen, dak, stap, bouwScherm, toonPlan, fase: s.fase, plattegrond });
+  const straatToestellen = useMemo(() => {
+    const beneden = new Set(kamers.filter((k) => k.verdieping === 0).map((k) => k.id));
+    return plaatsingen.filter((p) => beneden.has(p.kamer)).map((p) => p.k);
+  }, [kamers, plaatsingen]);
   const maxLagen = maxBouwlagen(woning);
   const maatwerk = isMaatwerk(antwoorden);
   // Staat een bouwlaag op haar maximum door de oppervlakte (niet door de gevel), dan zeggen we hoe het meer wordt.
@@ -1326,6 +1343,7 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
     <div className="vh-calc ds-sim" data-stap={stap} data-soort={soort} data-bouw={stap === 0 && bouwScherm ? "" : undefined} data-start={opStart ? "" : undefined} ref={root}>
       <PageMeta
         {...seo}
+        {...(straat3d ? { noindex: true } : {})}
         jsonLd={[
           serviceSchema({
             name: dienst.name,
@@ -2086,12 +2104,13 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                   </Suspense>
                 )}
               </IsoHouseAuto>
+              <StraatLaag stand={straat} toestellen={straatToestellen} onZichtbaar={setStraatAan} />
               {/* The storm over the whole picture, street included: OverstromingEffect and DakEffect set --storm and --flits. */}
               {(wsOorzaak === "overstroming" || wsOorzaak === "dak") && <div className="ds-storm" aria-hidden="true" />}
               {/* Smoke, firelight and the blue lights over the whole picture: BluswaterEffect sets --rook, --gloed and --zwaai. */}
               {wsOorzaak === "bluswater" && <div className="ds-brand" aria-hidden="true" />}
               {/* "Detail A — doorsnede" weg (07-12-2026, op vraag): het leidde af van de woning zelf. */}
-              {stap === 4 && resultaat && (
+              {stap === 4 && resultaat && !straatAan && (
                 <DagTeller
                   key={`${filmSeg?.modus}-${toonVerd}-${resultaat.dagen}-${ronde}-${filmKlaar}-${handmatig}`}
                   segment={filmSeg}
@@ -2102,7 +2121,12 @@ export function DroogSimulator({ soort }: { soort: "werf" | "water" }) {
                   klaar={filmKlaar}
                 />
               )}
-              {stap === 4 && resultaat && filmKlaar && (
+              {stap === 4 && resultaat && (straatAan || plattegrond) && (
+                <button type="button" className="ds-straat3d-knop" onClick={() => { if (straatAan) opnieuwAfspelen(); setPlattegrond(straatAan); }}>
+                  {straatAan ? t.toonPlattegrond : t.toonStraat}
+                </button>
+              )}
+              {stap === 4 && resultaat && filmKlaar && !straatAan && (
                 <button type="button" className="ds-herhaal" onClick={opnieuwAfspelen}>
                   <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4M2.5 2.5v3h3" /></svg>
                   {t.opnieuwAfspelen}

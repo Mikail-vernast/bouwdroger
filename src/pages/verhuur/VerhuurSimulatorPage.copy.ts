@@ -277,6 +277,8 @@ export interface SimCopy {
   tekening: string;
   lagen: (n: number) => string;
   opnieuwAfspelen: string;
+  toonPlattegrond: string;
+  toonStraat: string;
   verdieping: string;
   toestelTel: (n: number) => string;
   legende: string;
@@ -588,6 +590,8 @@ export const COPY: Copy<SimCopy> = {
     tekening: "Tekening van uw woning",
     lagen: (n) => `${n} ${n === 1 ? "laag" : "lagen"}`,
     opnieuwAfspelen: "Opnieuw afspelen",
+    toonPlattegrond: "Toon de droogfilm per verdieping",
+    toonStraat: "Toon de woning in de straat",
     verdieping: "Verdieping",
     toestelTel: (n) => `${n} ${n === 1 ? "toestel" : "toestellen"}`,
     legende: "Legende",
@@ -896,6 +900,8 @@ export const COPY: Copy<SimCopy> = {
     tekening: "Dessin de votre logement",
     lagen: (n) => `${n} ${n === 1 ? "niveau" : "niveaux"}`,
     opnieuwAfspelen: "Rejouer",
+    toonPlattegrond: "Voir le séchage par étage",
+    toonStraat: "Voir la maison dans la rue",
     verdieping: "Étage",
     toestelTel: (n) => `${n} ${n === 1 ? "appareil" : "appareils"}`,
     legende: "Légende",
@@ -1203,6 +1209,8 @@ export const COPY: Copy<SimCopy> = {
     tekening: "Drawing of your home",
     lagen: (n) => `${n} ${n === 1 ? "storey" : "storeys"}`,
     opnieuwAfspelen: "Replay",
+    toonPlattegrond: "Show the drying plan per floor",
+    toonStraat: "Show the house in the street",
     verdieping: "Floor",
     toestelTel: (n) => `${n} ${n === 1 ? "unit" : "units"}`,
     legende: "Key",

@@ -304,6 +304,13 @@ const NL_ROUTES: RouteRecord[] = [
         }),
       },
       {
+        // V2 met de 3D-straat (testversie, noindex): een rijwoning staat in de echte straat.
+        path: "verhuur/simulator/v2",
+        lazy: async () => ({
+          Component: (await import("./pages/verhuur/VerhuurSimulatorV2Page")).default,
+        }),
+      },
+      {
         path: "verhuur/waterschade-simulator",
         lazy: async () => ({
           Component: (await import("./pages/verhuur/VerhuurWaterschadeSimulatorPage")).default,
