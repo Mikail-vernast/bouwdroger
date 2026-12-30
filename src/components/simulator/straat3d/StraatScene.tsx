@@ -11,6 +11,7 @@ interface Straat {
   draai(dx: number, dy: number): void;
   leven(aan: boolean): void;
   toestellen(lijst: DeviceKey[], aan?: boolean): Promise<void>;
+  opruimen(): Promise<void>;
 }
 
 interface Props {
@@ -89,9 +90,15 @@ export default function StraatScene({ stand, basis = "/simulator/straat-3d/", li
     // op "huis" tegen dat het model binnen is, en dan zou niemand de straat zien.
     const begin: StraatStand = doel.current === "huis" && !rustig ? "straat" : doel.current;
     let vlieg = 0;
-    laadStraat({ renderer, scene, camera, basis, bestand: licht ? "straat-licht.glb" : "straat.glb", begin, gz: true })
+    // Verlaat de bezoeker de straat vóór ze binnen is, dan stopt de download.
+    const stop = new AbortController();
+    // iOS en Android nemen een WebGL-context soms af (app wisselen, geheugendruk): dan weg met de
+    // straat, zodat het huis eronder weer zichtbaar is, in plaats van een zwart vlak.
+    const kwijt = (e: Event) => { e.preventDefault(); terug.current.onFout?.(new Error("WebGL-context verloren")); };
+    c.addEventListener("webglcontextlost", kwijt);
+    laadStraat({ renderer, scene, camera, basis, bestand: licht ? "straat-licht.glb" : "straat.glb", begin, gz: true, signal: stop.signal })
       .then((s: Straat) => {
-        if (weg) return;
+        if (weg) { void s.opruimen(); return; }
         straat.current = s;
         if (rustig) s.leven(false);
         if (begin === doel.current) s.naar(doel.current, { duur: 0 });
@@ -106,7 +113,7 @@ export default function StraatScene({ stand, basis = "/simulator/straat-3d/", li
         });
         terug.current.onKlaar?.();
       })
-      .catch((fout: unknown) => { if (!weg) terug.current.onFout?.(fout); });
+      .catch((fout: unknown) => { if (!weg && !stop.signal.aborted) terug.current.onFout?.(fout); });
 
     let vorige: PointerEvent | null = null;
     const neer = (e: PointerEvent) => { vorige = e; c.setPointerCapture(e.pointerId); };
@@ -123,7 +130,10 @@ export default function StraatScene({ stand, basis = "/simulator/straat-3d/", li
 
     return () => {
       weg = true;
+      stop.abort();
       window.clearTimeout(vlieg);
+      c.removeEventListener("webglcontextlost", kwijt);
+      void straat.current?.opruimen();
       straat.current = null;
       kijker.disconnect();
       renderer.setAnimationLoop(null);
@@ -136,6 +146,8 @@ export default function StraatScene({ stand, basis = "/simulator/straat-3d/", li
           x.dispose();
         }
       });
+      // Zonder dit blijft de context leven tot de browser er zelf een afsluit (hoogstens ~16).
+      if (!renderer.getContext().isContextLost()) renderer.forceContextLoss();
       renderer.dispose();
       c.remove();
     };

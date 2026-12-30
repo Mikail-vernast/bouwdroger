@@ -923,7 +923,14 @@ export function DroogSimulator({ soort, straat3d = false }: { soort: "werf" | "w
   const filmSeg = stap === 4 ? (handmatig ? handSeg : segment) : undefined;
   const toonVerd = stap === 4 && filmSeg ? filmSeg.v : verd;
   // De vaste 3D-straat, waar ze klopt met de antwoorden (straatKeuze.ts); anders het huis dat meebuigt.
-  const straat = !straat3d ? null : straatStand({ soort, woning, gekozen: s.woning !== null, nieuwbouw, lagen, dak, stap, bouwScherm, toonPlan, fase: s.fase, plattegrond });
+  const straatVraag = { soort, woning, gekozen: s.woning !== null, nieuwbouw, lagen, dak, stap, bouwScherm, toonPlan, fase: s.fase };
+  const straat = !straat3d ? null : straatStand({ ...straatVraag, plattegrond });
+  // Kan de straat hier staan? Zo niet, dan geen knop "toon de woning in de straat" die niets doet.
+  const straatKan = straat3d && straatStand({ ...straatVraag, plattegrond: false }) !== null;
+  // Wie het droogplan verlaat, krijgt er de volgende keer weer de straat.
+  useEffect(() => {
+    if (stap !== 4) setPlattegrond(false);
+  }, [stap]);
   const straatToestellen = useMemo(() => {
     const beneden = new Set(kamers.filter((k) => k.verdieping === 0).map((k) => k.id));
     return plaatsingen.filter((p) => beneden.has(p.kamer)).map((p) => p.k);
@@ -2092,7 +2099,8 @@ export function DroogSimulator({ soort, straat3d = false }: { soort: "werf" | "w
                 actief={soort === "water" ? wsToonVerd : stap === 4 ? toonVerd : stap >= 1 ? verd : 0}
                 kelder={soort === "water" && scene.kelder}
                 plaatsingen={filmKlaar ? GEEN_PLAATSINGEN : plaatsingen}
-                werkend={stap === 4 && !!resultaat && !filmKlaar}
+                // Onder de 3D-straat speelt de film niet: anders tekenen twee 3D-scènes tegelijk.
+                werkend={stap === 4 && !!resultaat && !filmKlaar && !straatAan}
                 materiaal={stap === 4 && filmKlaar ? { ...materiaal, vocht: 0 } : materiaal}
                 cyclus={CYCLUS}
                 filmPlan={filmSeg}
@@ -2121,7 +2129,7 @@ export function DroogSimulator({ soort, straat3d = false }: { soort: "werf" | "w
                   klaar={filmKlaar}
                 />
               )}
-              {stap === 4 && resultaat && (straatAan || plattegrond) && (
+              {stap === 4 && resultaat && (straatAan || (plattegrond && straatKan)) && (
                 <button type="button" className="ds-straat3d-knop" onClick={() => { if (straatAan) opnieuwAfspelen(); setPlattegrond(straatAan); }}>
                   {straatAan ? t.toonPlattegrond : t.toonStraat}
                 </button>

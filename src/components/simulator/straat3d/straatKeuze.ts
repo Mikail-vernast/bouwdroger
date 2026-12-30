@@ -37,6 +37,7 @@ export function straatStand(v: StraatVraag): StraatStand | null {
   if (v.stap === 1) return v.toonPlan ? null : "huis";
   // Een werf in ruwbouw heeft geen zetel: zodra er een andere fase gekozen is, het bestaande huis.
   if (v.stap === 2 || v.stap === 3) return v.fase === null || v.fase === "afgewerkt" ? "binnen" : null;
-  if (v.stap === 4) return v.plattegrond ? null : "binnen";
+  // Het droogplan volgt dezelfde regel: een ingericht huis past niet bij ruwbouw of chape.
+  if (v.stap === 4) return v.plattegrond || (v.fase !== null && v.fase !== "afgewerkt") ? null : "binnen";
   return null;
 }

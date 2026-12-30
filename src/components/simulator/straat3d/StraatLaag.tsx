@@ -48,7 +48,8 @@ function welkeStraat(): Gewicht | null {
   const keuze = vraag.get("straat");
   if (keuze === "vol" || keuze === "licht") return keuze;
   const n = navigator as Navigator & { deviceMemory?: number };
-  const sterk = window.matchMedia("(min-width: 900px)").matches && budget === "meteen" && groteTexturen
+  // Een muis en hover: een tablet (Safari meldt geen geheugen) krijgt zo nooit de volle straat.
+  const sterk = window.matchMedia("(min-width: 900px) and (pointer: fine) and (hover: hover)").matches && budget === "meteen" && groteTexturen
     && (n.deviceMemory === undefined || n.deviceMemory >= 8) && (n.hardwareConcurrency ?? 8) >= 6;
   return sterk ? "vol" : "licht";
 }
@@ -67,12 +68,26 @@ export default function StraatLaag({ stand, toestellen, onZichtbaar }: Props) {
   const [gewicht, setGewicht] = useState<Gewicht | null>(null);
   const [klaar, setKlaar] = useState(false);
   const [fout, setFout] = useState(false);
+  // Op 3G pas laden na de eerste klik of toets: de foto's van de eerste vraag gaan voor.
+  const [mag, setMag] = useState(() => budget3D() !== "later");
   useEffect(() => {
-    if (!stand) return;
+    if (mag) return;
+    const ja = () => setMag(true);
+    window.addEventListener("pointerdown", ja, { once: true });
+    window.addEventListener("keydown", ja, { once: true });
+    return () => { window.removeEventListener("pointerdown", ja); window.removeEventListener("keydown", ja); };
+  }, [mag]);
+  useEffect(() => {
+    if (!stand) {
+      // Nog niet binnen en niet meer nodig (bv. een appartement gekozen): download stoppen.
+      if (laatste && !klaar) setLaatste(null);
+      return;
+    }
     if (laatste) { setLaatste(stand); return; }
+    if (!mag) return;
     const g = welkeStraat();
     if (g) { setGewicht(g); setLaatste(stand); }
-  }, [stand, laatste]);
+  }, [stand, laatste, klaar, mag]);
 
   const zichtbaar = !!stand && !!laatste && klaar && !fout;
   useEffect(() => onZichtbaar?.(zichtbaar), [zichtbaar, onZichtbaar]);

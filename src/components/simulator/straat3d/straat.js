@@ -59,24 +59,25 @@ export function zetToon(renderer, belichting = 1.3) {
 // Een GLB laden. Bestaat er een .gz-kopie, dan pakt de browser die zelf uit: Cloudflare comprimeert .glb niet.
 // Texturen gaan via TextureLoader en niet via ImageBitmapLoader: die doet fetch() op een blob:-adres,
 // en dat weigert een CSP zonder blob: in connect-src.
-async function laadGlb(url, gz, opVoortgang) {
+async function laadGlb(url, gz, opVoortgang, signal) {
   const lader = new GLTFLoader();
   lader.register(p => { p.textureLoader = new THREE.TextureLoader(p.options.manager); return { name: 'texturen-zonder-fetch' }; });
   if (gz && typeof DecompressionStream !== 'undefined') {
     try {
-      const a = await fetch(url + '.gz'); if (!a.ok) throw new Error(a.status);
+      const a = await fetch(url + '.gz', { signal }); if (!a.ok) throw new Error(a.status);
       let buf = await a.arrayBuffer(); const b = new Uint8Array(buf, 0, 2);
       if (b[0] === 0x1f && b[1] === 0x8b) buf = await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
       return await lader.parseAsync(buf, url.slice(0, url.lastIndexOf('/') + 1));
-    } catch { /* dan het gewone bestand */ }
+    } catch (e) { if (signal?.aborted) throw e; /* anders het gewone bestand */ }
   }
+  if (signal?.aborted) throw new DOMException('afgebroken', 'AbortError');
   return lader.loadAsync(url, opVoortgang);
 }
 
-export async function laadStraat({ renderer, scene, camera, basis = './', bestand = 'straat.glb', begin = 'straat', gz = false, toestelBasis = '/simulator/3d/', opVoortgang } = {}) {
+export async function laadStraat({ renderer, scene, camera, basis = './', bestand = 'straat.glb', begin = 'straat', gz = false, toestelBasis = '/simulator/3d/', opVoortgang, signal } = {}) {
   const tex = new THREE.TextureLoader();
   const [gltf, lucht, omgeving] = await Promise.all([
-    laadGlb(basis + bestand, gz, e => opVoortgang?.(e.loaded, e.total)),
+    laadGlb(basis + bestand, gz, e => opVoortgang?.(e.loaded, e.total), signal),
     tex.loadAsync(basis + 'sky.jpg'), tex.loadAsync(basis + 'env.jpg'),
   ]);
   for (const t of [lucht, omgeving]) { t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace; }
@@ -169,6 +170,14 @@ export async function laadStraat({ renderer, scene, camera, basis = './', bestan
     _oog: v(STANDEN[begin].oog),
     /** toestellen neerzetten: lijst van 'small' | 'medium' | 'axiaal' | 'kachel'; `aan` laat de ventilatoren draaien */
     toestellen(lijst, aan = true) { return zetToestellen(lijst, aan); },
+    /** Alles vrijgeven wat niet aan een mesh van de scène hangt: lucht, spiegelingen, toestellen, vlekken. */
+    async opruimen() {
+      ronde++; lucht.dispose(); env.dispose(); vlekM.map.dispose(); vlekM.dispose(); vlekG.dispose(); leven.opruimen();
+      for (const p of Object.values(modellen)) {
+        const g = await p.catch(() => null);
+        g?.traverse(o => { if (o.isMesh) { o.geometry.dispose(); for (const v of Object.values(o.material)) if (v instanceof THREE.Texture) v.dispose(); o.material.dispose(); } });
+      }
+    },
     /** beweging in de straat aan of uit */
     leven(aan) { leven.aan = aan; },
     update(dt = 0.016) {
@@ -220,7 +229,7 @@ function brengTotLeven(groep, tijd) {
   const blad = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), N), B = [], obj = new THREE.Object3D(); blad.frustumCulled = false;
   for (let i = 0; i < N; i++) { B.push({ x: 8.5 + Math.random() * 7, y: Math.random() * 7, z: 2 - Math.random() * 44, f: Math.random() * 6.3, s: .5 + Math.random() * .5 }); blad.setColorAt(i, new THREE.Color(kl[i % 5])); }
   groep.add(blad);
-  const L = { aan: true, stap(dt, camera) {
+  const L = { aan: true, opruimen() { vlekM.map.dispose(); vlekM.dispose(); geo.dispose(); blad.material.dispose(); blad.dispose(); }, stap(dt, camera) {
     if (!L.aan) return; tijd.value += dt;
     for (const p of lopers) {
       p.o.position.z += p.d * p.s * dt; if ((p.b - p.o.position.z) * p.d < 0) p.o.position.z = p.a;

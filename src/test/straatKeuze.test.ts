@@ -17,7 +17,8 @@ describe("wanneer de 3D-straat in beeld komt", () => {
     expect(met({ bouwScherm: true })).toBe("huis");
     expect(met({ stap: 1 })).toBe("huis");
     expect(met({ stap: 2 })).toBe("binnen");
-    expect(met({ stap: 4, fase: "chape" })).toBe("binnen");
+    expect(met({ stap: 4 })).toBe("binnen");
+    expect(met({ stap: 4, fase: "afgewerkt" })).toBe("binnen");
   });
   it("laat het bestaande huis staan waar de vaste woning niet klopt", () => {
     expect(met({ gekozen: false, stap: 1 })).toBeNull();
@@ -32,5 +33,7 @@ describe("wanneer de 3D-straat in beeld komt", () => {
     expect(met({ stap: 2, fase: "ruwbouw" })).toBeNull();
     expect(met({ stap: 2, fase: "afgewerkt" })).toBe("binnen");
     expect(met({ stap: 4, plattegrond: true })).toBeNull();
+    expect(met({ stap: 4, fase: "chape" })).toBeNull();
+    expect(met({ stap: 4, fase: "ruwbouw" })).toBeNull();
   });
 });
