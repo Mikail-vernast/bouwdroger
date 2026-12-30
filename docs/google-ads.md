@@ -72,7 +72,7 @@ De site stuurt Nederlandse eventnamen; ze staan in `EVENTS` in
 | `afrekenen_gestart` | het betaalformulier staat op het scherm | `bron`, `wijze` |
 | `boeking_betaald` | betaalde boeking van een droogpakket | `waarde`, `valuta`, `transactie_id`, `wat`, `huurdagen`, `nu_betaald`, `saldo` |
 | `machines_betaald` | betaalde afhaling of losse levering | `waarde`, `valuta`, `transactie_id`, `wijze` |
-| `boeking_aangevraagd` | boeking/reservatie zonder betaling | `bron`, `transactie_id`, `bedrag_aanvraag` |
+| `boeking_aangevraagd` | boeking/reservatie zonder betaling, ook een boeking via overschrijving (`bron: overschrijving`) | `bron`, `transactie_id`, `bedrag_aanvraag` |
 | `offerte_aangevraagd` | transport buiten de zones | `bron`, `wat` |
 | `vraag_verzonden` | contact-, vraag- of bewaarformulier aanvaard | `bron`, `wat` |
 | `contact_klik` | klik op `tel:`, `mailto:` of wa.me | `kanaal`, `pagina_pad` |
@@ -121,6 +121,9 @@ Drie regels die achter die tabel zitten:
   vanzelf, dat gebeurt met `npm run deploy:cf`.
 
 ## Wat er níét gebeurt
+
+Een boeking via overschrijving telt als aanvraag, niet als aankoop: het geld komt
+pas later binnen en dan is er geen browser meer die iets kan melden.
 
 Er gaat geen conversie naar Google vanaf de server. De drie wegen waarlangs een
 betaalde order het portaal bereikt (`api/stripe-webhook.ts`,

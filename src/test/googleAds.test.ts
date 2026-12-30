@@ -81,6 +81,25 @@ describe("de container", () => {
     const scriptSrc = csp!.split(";").find((deel) => deel.trim().startsWith("script-src"));
     expect(scriptSrc).toContain("https://www.googletagmanager.com");
   });
+
+  /*
+    De container laden is niet genoeg: een conversie vertrekt als script, als
+    pixel én als fetch, elk naar eigen hosts. Ontbreekt er één, dan staat de tag
+    in Google Ads op "mislukt" terwijl de site er normaal uitziet (30-12-2026).
+  */
+  it.each([
+    ["script-src", ["https://www.googleadservices.com", "https://googleads.g.doubleclick.net"]],
+    ["img-src", ["https://www.googleadservices.com", "https://googleads.g.doubleclick.net", "https://www.google.com", "https://www.google.be", "https://google.com", "https://ad.doubleclick.net"]],
+    ["connect-src", ["https://www.googleadservices.com", "https://*.g.doubleclick.net", "https://www.google.com", "https://www.google.be", "https://google.com", "https://ad.doubleclick.net", "https://pagead2.googlesyndication.com"]],
+  ])("laat een Ads-conversie vertrekken via %s", async (richtlijn, hosts) => {
+    const { readFileSync } = await import("node:fs");
+    const config = JSON.parse(readFileSync("vercel.json", "utf8")) as {
+      headers: Array<{ headers: Array<{ key: string; value: string }> }>;
+    };
+    const csp = config.headers.flatMap((blok) => blok.headers).find((h) => h.key === "Content-Security-Policy")!.value;
+    const bronnen = csp.split(";").map((deel) => deel.trim().split(/\s+/)).find(([naam]) => naam === richtlijn) ?? [];
+    for (const host of hosts) expect(bronnen).toContain(host);
+  });
 });
 
 describe("de toestemming", () => {

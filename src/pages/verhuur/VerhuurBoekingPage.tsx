@@ -1701,6 +1701,23 @@ const VerhuurBoekingPage = () => {
         betaalUiterlijk: data.betaalUiterlijk ?? startDate,
         test: data.test === true,
       });
+      /*
+        De boeking ligt vast maar is nog niet betaald: een aanvraag dus, geen
+        omzet. Het bedrag gaat mee als `bedrag_aanvraag` en niet als `waarde`,
+        net als bij /booking — of de overschrijving ook echt binnenkomt, weet
+        alleen het portaal. Een test-order telt niet mee.
+      */
+      if (data.test !== true) {
+        meldConversie(
+          EVENTS.boekingAangevraagd,
+          {
+            bron: "overschrijving",
+            transactie_id: data.reference,
+            bedrag_aanvraag: typeof data.cents === "number" ? data.cents / 100 : undefined,
+          },
+          { email: customer.mail, telefoon: customer.tel, naam: customer.name, postcode: customer.post, land: customer.land },
+        );
+      }
       setOv("");
       setBcPaneel(null);
       goTo(STEP_VERIFY);
